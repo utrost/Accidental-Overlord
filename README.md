@@ -16,13 +16,13 @@ Open the Vite URL, usually `http://localhost:5173/`.
 
 Controls:
 - `D` — dig mode; click/drag rock tiles to carve corridors.
-- `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 gold.
-- `SPACE` — start a greed-scaled wave.
+- `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
+- `SPACE` — start a rumor-scaled wave.
 - `H` — spawn one hero for quick testing.
 - `C` — reset the prototype.
 - On compact/mobile screens, use the bottom touch buttons: DIG, RAT, WAVE, HERO, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the turnip box.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, loot/materials/rumor/wave counters, and win/loss pressure on the turnip box.
 
 ## Design documents
 
@@ -35,7 +35,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, click-digging, 
 
 ## CI and Alice Tailscale preview
 
-GitHub Actions runs `npm ci` and `npm run build` on pushes and PRs.
+GitHub Actions runs `npm ci`, `npm test`, and `npm run build` on pushes and PRs.
 
 To deploy a private preview server on Alice over Tailscale:
 

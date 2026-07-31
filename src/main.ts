@@ -1,29 +1,38 @@
 import Phaser from 'phaser';
+import {
+  COLS,
+  HEART,
+  HERO_ENTRY,
+  ROWS,
+  Tile,
+  createInitialResources,
+  createInitialTiles,
+  digTile,
+  findPath,
+  resourceLabels,
+  type GridPoint,
+  type Resources,
+} from './gameLogic';
 import './style.css';
 
-type TileKind = 'rock' | 'dug' | 'heart';
 type Mode = 'dig' | 'rat';
-type Tile = { row: number; col: number; kind: TileKind };
 type Rat = { row: number; col: number; hp: number; cooldown: number; sprite: Phaser.GameObjects.Arc };
-type Hero = { row: number; col: number; hp: number; progress: number; path: Phaser.Math.Vector2[]; sprite: Phaser.GameObjects.Arc };
+type Hero = { row: number; col: number; hp: number; progress: number; path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
 
-const ROWS = 20;
-const COLS = 20;
 const TILE_W = 58;
 const TILE_H = 30;
-const HEART = new Phaser.Math.Vector2(10, 10);
 
 class GameScene extends Phaser.Scene {
   private tiles: Tile[][] = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
+  private pathGraphics!: Phaser.GameObjects.Graphics;
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
   private touchButtons: Phaser.GameObjects.Text[] = [];
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
-  private gold = 18;
-  private greed = 0;
+  private resources: Resources = createInitialResources();
   private wave = 0;
   private heartHp = 20;
   private lastDugKey = '';
@@ -32,16 +41,9 @@ class GameScene extends Phaser.Scene {
   create() {
     this.cameras.main.setBackgroundColor('#151018');
     this.tileGraphics = this.add.graphics();
+    this.pathGraphics = this.add.graphics().setDepth(1500);
 
-    for (let row = 0; row < ROWS; row += 1) {
-      const line: Tile[] = [];
-      for (let col = 0; col < COLS; col += 1) line.push({ row, col, kind: 'rock' });
-      this.tiles.push(line);
-    }
-
-    this.digAt(HEART.x, HEART.y, true);
-    this.tiles[HEART.x][HEART.y].kind = 'heart';
-    for (const [row, col] of [[10, 9], [10, 8], [9, 10], [11, 10], [0, 0]]) this.digAt(row, col, true);
+    this.tiles = createInitialTiles();
 
     const compact = this.isCompact();
     this.hud = this.add.text(10, 10, '', {
@@ -79,8 +81,8 @@ class GameScene extends Phaser.Scene {
         rat.cooldown = 0.7;
         this.pulse(rat.sprite, 1.35);
         if (target.hp <= 0) {
-          this.gold += 3;
-          this.greed += 2;
+          this.resources.loot += 3;
+          this.resources.rumor += 2;
           this.killHero(target, 'rat swarm');
         }
       }
@@ -99,7 +101,7 @@ class GameScene extends Phaser.Scene {
         continue;
       }
 
-      if (hero.row === HEART.x && hero.col === HEART.y) {
+      if (hero.row === HEART.row && hero.col === HEART.col) {
         hero.progress += dt;
         if (hero.progress >= 0.8) {
           hero.progress = 0;
@@ -113,11 +115,11 @@ class GameScene extends Phaser.Scene {
       hero.progress += dt * 1.65;
       if (hero.progress >= 1) {
         hero.progress = 0;
-        hero.path = this.findPath(hero.row, hero.col, HEART.x, HEART.y);
+        hero.path = findPath(this.tiles, hero.row, hero.col, HEART.row, HEART.col);
         if (hero.path.length > 1) {
           const next = hero.path[1];
-          hero.row = next.x;
-          hero.col = next.y;
+          hero.row = next.row;
+          hero.col = next.col;
           this.positionEntity(hero.sprite, hero.row, hero.col, -11);
         } else {
           this.message = 'A hero is lost; your maze is doing actual work.';
@@ -141,83 +143,49 @@ class GameScene extends Phaser.Scene {
 
   private startWave() {
     this.wave += 1;
-    const count = Math.min(2 + this.wave + Math.floor(this.greed / 5), 10);
+    const count = Math.min(2 + this.wave + Math.floor(this.resources.rumor / 5), 10);
     for (let i = 0; i < count; i += 1) this.time.delayedCall(i * 650, () => this.spawnHero());
     this.message = `Wave ${this.wave}: ${count} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero() {
-    const entries = [new Phaser.Math.Vector2(0, 0), new Phaser.Math.Vector2(0, COLS - 1), new Phaser.Math.Vector2(ROWS - 1, 0), new Phaser.Math.Vector2(ROWS - 1, COLS - 1)];
-    let best = entries[0];
-    let bestPath: Phaser.Math.Vector2[] = [];
-    for (const entry of entries) {
-      this.digAt(entry.x, entry.y, true);
-      const path = this.findPath(entry.x, entry.y, HEART.x, HEART.y);
-      if (path.length > bestPath.length) { best = entry; bestPath = path; }
+    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    if (path.length === 0) {
+      this.message = 'No known route to the turnip box. The heroes argue outside.';
+      return;
     }
-    const pos = this.tileToScreen(best.x, best.y);
-    const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(best.x + best.y + 2000);
-    this.heroes.push({ row: best.x, col: best.y, hp: 6 + this.wave, progress: 0, path: bestPath, sprite });
+    const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
+    const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(HERO_ENTRY.row + HERO_ENTRY.col + 2000);
+    this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: 6 + this.wave, progress: 0, path, sprite });
     this.redrawTiles();
   }
 
   private digAt(row: number, col: number, free = false) {
-    if (!this.inBounds(row, col)) return;
-    const tile = this.tiles[row][col];
-    if (tile.kind === 'rock' && (free || this.gold > 0)) {
-      tile.kind = 'dug';
-      if (!free) { this.gold -= 1; this.greed += 1; }
+    if (digTile(this.tiles, this.resources, row, col, free)) {
       this.redrawTiles();
     }
   }
 
   private placeRat(row: number, col: number) {
-    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.gold < 2) return;
+    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < 2) return;
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(row + col + 2500);
     this.rats.push({ row, col, hp: 5, cooldown: 0, sprite });
-    this.gold -= 2;
+    this.resources.loot -= 2;
     this.message = 'Rat stationed. It will fight autonomously if heroes pass nearby.';
   }
 
   private killHero(hero: Hero, cause: string) {
     this.heroes = this.heroes.filter(item => item !== hero);
     hero.sprite.destroy();
-    this.message = `Hero defeated by ${cause}. +3 gold, +2 greed.`;
+    this.message = `Hero defeated by ${cause}. +3 loot, +2 rumor.`;
   }
 
   private killRat(rat: Rat) {
     this.rats = this.rats.filter(item => item !== rat);
     rat.sprite.destroy();
     this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
-  }
-
-  private findPath(startRow: number, startCol: number, goalRow: number, goalCol: number): Phaser.Math.Vector2[] {
-    const start = `${startRow},${startCol}`;
-    const goal = `${goalRow},${goalCol}`;
-    const queue = [start];
-    const cameFrom = new Map<string, string | null>([[start, null]]);
-    while (queue.length > 0) {
-      const current = queue.shift()!;
-      if (current === goal) break;
-      const [row, col] = current.split(',').map(Number);
-      for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
-        const key = `${nr},${nc}`;
-        if (!this.inBounds(nr, nc) || cameFrom.has(key) || this.tiles[nr][nc].kind === 'rock') continue;
-        cameFrom.set(key, current);
-        queue.push(key);
-      }
-    }
-    if (!cameFrom.has(goal)) return [];
-    const path: Phaser.Math.Vector2[] = [];
-    let current: string | null = goal;
-    while (current) {
-      const [row, col] = current.split(',').map(Number);
-      path.push(new Phaser.Math.Vector2(row, col));
-      current = cameFrom.get(current) ?? null;
-    }
-    return path.reverse();
   }
 
   private redrawTiles() {
@@ -233,17 +201,36 @@ class GameScene extends Phaser.Scene {
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
       }
     }
+    this.drawPathPreview();
+  }
+
+  private drawPathPreview() {
+    this.pathGraphics.clear();
+    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    if (path.length < 2) return;
+    this.pathGraphics.lineStyle(3, 0x6db7ff, 0.58);
+    this.pathGraphics.beginPath();
+    path.forEach((point, index) => {
+      const pos = this.tileToScreen(point.row, point.col);
+      if (index === 0) this.pathGraphics.moveTo(pos.x, pos.y - 3);
+      else this.pathGraphics.lineTo(pos.x, pos.y - 3);
+    });
+    this.pathGraphics.strokePath();
+    for (const point of path) {
+      const pos = this.tileToScreen(point.row, point.col);
+      this.pathGraphics.fillStyle(0x6db7ff, 0.42).fillCircle(pos.x, pos.y - 3, 3);
+    }
   }
 
   private updateHud() {
     const lines = this.isCompact()
       ? [
-          `AO greybox  ${this.mode.toUpperCase()}  G:${this.gold}  Gr:${this.greed}  Box:${this.heartHp}  W:${this.wave}`,
+          `AO ${this.mode.toUpperCase()}  ${resourceLabels.loot}:${this.resources.loot}  Mat:${this.resources.materials}  ${resourceLabels.rumor}:${this.resources.rumor}  Box:${this.heartHp}  W:${this.wave}`,
           'Tap buttons below. Drag map to dig/place.',
         ]
       : [
           'Accidental Overlord — greybox',
-          `Mode: ${this.mode.toUpperCase()}   Gold: ${this.gold}   Greed: ${this.greed}   Turnip Box: ${this.heartHp}   Wave: ${this.wave}`,
+          `Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
           'D: dig   R: rat   SPACE: wave   H: single hero   C: reset',
         ];
     this.hud.setText(lines);
@@ -254,7 +241,7 @@ class GameScene extends Phaser.Scene {
     this.mode = mode;
     this.message = mode === 'dig'
       ? 'Dig mode: tap/drag rock to carve corridors.'
-      : 'Rat mode: tap dug tiles to station rats (2 gold).';
+      : 'Rat mode: tap dug tiles to station rats (2 loot).';
     this.updateTouchButtons();
   }
 
