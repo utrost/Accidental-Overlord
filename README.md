@@ -1,6 +1,5 @@
 # Accidental Overlord — Project Vision & Technical Specification
 
-**Genre codename:** Dungeon Keeper TD
 **Platform:** Web browser (desktop-first, mobile-friendly stretch goal)
 **Genre:** Isometric dungeon-builder / reverse tower defense
 **Stack:** Phaser 3 + TypeScript + Vite
