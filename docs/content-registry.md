@@ -1,0 +1,174 @@
+# Content Registry
+
+Accidental Overlord should move toward data-defined content before adding many more gameplay objects. Heroes, creatures, rooms, traps, and terrain tiles should be described in standardized JSON-compatible records, while the simulation code interprets those records.
+
+This is not a full modding system yet. The goal is to prevent hardcoded-special-case growth while keeping TypeScript refactors fast and safe.
+
+## Design rule
+
+Content definitions describe **what exists**. Simulation code decides **what happens**.
+
+Content files may contain:
+
+- strings
+- numbers
+- booleans
+- arrays
+- plain objects
+- ids that point to known behavior hooks
+
+Content files must not contain:
+
+- functions
+- Phaser objects
+- DOM/window access
+- mutable runtime state
+- random values
+
+## Three layers
+
+### 1. Static content data
+
+Examples:
+
+- hero HP
+- creature attack damage
+- movement rate
+- trap trigger id
+- room material cost
+- tile passability
+- sprite/color presentation hints
+
+### 2. Runtime simulation state
+
+Examples:
+
+- this thief currently has 2 HP
+- this rat is standing at row/col
+- this trap already fired this wave
+- this thief stole 3 Loot and is escaping
+
+### 3. Behavior code
+
+Examples:
+
+- objective `turnip-box` paths to the Turnip Box
+- objective `treasury` paths to a Treasury tile
+- ability `steal-loot` subtracts Loot and switches objective to `escape`
+- trap trigger `hero-enters-tile` fires on movement events
+
+## Content modules for v0
+
+Use TypeScript modules containing JSON-shaped objects first. They can later be copied to actual `.json` files if external editing/modding becomes useful.
+
+```text
+src/content/
+  schema.ts      # reusable definition types and JSON compatibility helper
+  heroes.ts      # fighter, thief
+  creatures.ts   # rat
+  rooms.ts       # treasury, lair
+  traps.ts       # empty now; spike trap next
+  tiles.ts       # rock, dug, heart
+  balance.ts     # only global run/wave constants
+```
+
+## v0 schema shape
+
+### Hero definitions
+
+```ts
+type HeroDefinition = {
+  id: 'fighter' | 'thief';
+  label: string;
+  hp: number;
+  hpPerWave: number;
+  moveRate: number;
+  attackDamage: number;
+  attackInterval: number;
+  objective: 'turnip-box' | 'treasury';
+  abilities: string[];
+  presentation: {
+    color: number;
+    strokeColor: number;
+  };
+};
+```
+
+### Creature definitions
+
+```ts
+type CreatureDefinition = {
+  id: 'rat';
+  label: string;
+  hp: number;
+  cost: { loot?: number; materials?: number };
+  damage: number;
+  moveCooldown: number;
+  attackCooldown: number;
+  role: 'swarm-defender';
+};
+```
+
+### Room definitions
+
+```ts
+type RoomDefinition = {
+  id: 'treasury' | 'lair';
+  label: string;
+  materialCost: number;
+  effects: {
+    waveRumor?: number;
+    ratCapacity?: number;
+  };
+};
+```
+
+### Trap definitions
+
+```ts
+type TrapDefinition = {
+  id: string;
+  label: string;
+  materialCost: number;
+  trigger: 'hero-enters-tile';
+  damage: number;
+  usesPerWave: number;
+  resetCost?: { materials?: number; loot?: number };
+  affects: Array<'fighter' | 'thief'>;
+};
+```
+
+### Tile definitions
+
+```ts
+type TileDefinition = {
+  id: 'rock' | 'dug' | 'heart';
+  label: string;
+  passable: boolean;
+  diggable: boolean;
+  objective?: 'turnip-box';
+};
+```
+
+## Validation expectations
+
+Tests should prove:
+
+1. Every content registry is JSON-compatible.
+2. Every hero kind used in wave composition has a definition.
+3. Every creature kind used in simulation has a definition.
+4. Every room kind used in placement has a definition.
+5. Current fighter/thief/rat behavior still reads from definitions.
+6. Trap v0 can be added by filling `trapDefinitions` and adding behavior code, not by introducing new magic constants.
+
+## Migration policy
+
+Move content in small slices:
+
+1. Move existing fighter/thief/rat/room/tile constants into registries.
+2. Keep behavior exactly the same.
+3. Update code to read from registries.
+4. Keep `balance.ts` for globals only: initial resources, Turnip Box HP, wave spawn interval, max heroes.
+5. Add traps using the registry rather than new inline constants.
+
+Do not block the prototype on a full schema validator or editor. TypeScript plus JSON-compatibility tests are enough for now.

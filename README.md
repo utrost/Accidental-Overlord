@@ -34,6 +34,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.
 - [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.
 - [Economy and Combat Design](docs/economy-and-combat.md) — resource model, monster/trap costs, real-time phases, lightweight combat rules.
+- [Content Registry](docs/content-registry.md) — JSON-compatible data definitions for heroes, creatures, rooms, traps, and tiles.
 - [Architecture](docs/architecture.md) — module boundaries, renderer-independence rules, future simulation shape.
 - [Development Guidelines](docs/development-guidelines.md) — TDD, quality gates, coding conventions, documentation rules.
 - [Code Quality Review](docs/code-quality-review.md) — current architecture risks and prioritized refactor plan.

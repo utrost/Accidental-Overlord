@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { heroDefinitions } from './heroes';
+import { creatureDefinitions } from './creatures';
+import { roomDefinitions } from './rooms';
+import { tileDefinitions } from './tiles';
+import { trapDefinitions } from './traps';
+import { assertJsonCompatibleContent, contentIds } from './schema';
+
+describe('content registries', () => {
+  it('keeps all content definitions JSON-compatible', () => {
+    expect(() => assertJsonCompatibleContent({
+      heroes: heroDefinitions,
+      creatures: creatureDefinitions,
+      rooms: roomDefinitions,
+      tiles: tileDefinitions,
+      traps: trapDefinitions,
+    })).not.toThrow();
+  });
+
+  it('defines the current hero, creature, room, tile, and trap ids in standard registries', () => {
+    expect(contentIds(heroDefinitions)).toEqual(['fighter', 'thief']);
+    expect(contentIds(creatureDefinitions)).toEqual(['rat']);
+    expect(contentIds(roomDefinitions)).toEqual(['lair', 'treasury']);
+    expect(contentIds(tileDefinitions)).toEqual(['dug', 'heart', 'rock']);
+    expect(contentIds(trapDefinitions)).toEqual([]);
+  });
+
+  it('captures current fighter and thief tuning as content data', () => {
+    expect(heroDefinitions.fighter).toMatchObject({
+      id: 'fighter', label: 'Fighter', hp: 6, hpPerWave: 1, moveRate: 1.65,
+      attackDamage: 1, attackInterval: 0.8, objective: 'turnip-box', abilities: ['melee-attack'],
+    });
+    expect(heroDefinitions.thief).toMatchObject({
+      id: 'thief', label: 'Thief', hp: 4, hpPerWave: 1, moveRate: 1.65,
+      attackDamage: 1, attackInterval: 0.8, objective: 'treasury', abilities: ['melee-attack', 'steal-loot', 'escape'],
+      stealLoot: 3, escapeRumor: 1,
+    });
+  });
+
+  it('captures current rat and room tuning as content data', () => {
+    expect(creatureDefinitions.rat).toMatchObject({
+      id: 'rat', label: 'Rat', hp: 5, damage: 2, moveCooldown: 0.45, attackCooldown: 0.7,
+      cost: { loot: 2 }, role: 'swarm-defender',
+    });
+    expect(roomDefinitions.treasury).toMatchObject({ id: 'treasury', label: 'Treasury', materialCost: 4, effects: { waveRumor: 1 } });
+    expect(roomDefinitions.lair).toMatchObject({ id: 'lair', label: 'Lair', materialCost: 3, effects: { ratCapacity: 1 } });
+  });
+});

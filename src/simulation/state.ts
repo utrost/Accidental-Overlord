@@ -1,4 +1,5 @@
 import { balance } from '../content/balance';
+import type { CreatureContentId } from '../content/creatures';
 import {
   createInitialGuardZones,
   createInitialResources,
@@ -16,7 +17,7 @@ import {
 } from '../gameLogic';
 
 export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
-export type CreatureKind = 'rat';
+export type CreatureKind = CreatureContentId;
 export type EntityId = string;
 
 export type CreatureState = {

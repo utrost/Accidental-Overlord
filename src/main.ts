@@ -39,6 +39,10 @@ import {
   type RunStats,
 } from './gameLogic';
 import { balance } from './content/balance';
+import { creatureDefinitions } from './content/creatures';
+import { heroDefinitions } from './content/heroes';
+import { roomDefinitions } from './content/rooms';
+import { tileDefinitions } from './content/tiles';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
@@ -246,8 +250,9 @@ class GameScene extends Phaser.Scene {
     }
     if (fromWave) this.heroesSpawnedThisWave += 1;
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
-    const spriteColor = kind === 'thief' ? 0xffd166 : 0x6db7ff;
-    const strokeColor = kind === 'thief' ? 0xfff0b3 : 0xd7f0ff;
+    const definition = heroDefinitions[kind];
+    const spriteColor = definition.presentation.color;
+    const strokeColor = definition.presentation.strokeColor ?? 0xffffff;
     const sprite = this.add.circle(pos.x, pos.y - 12, 8, spriteColor, 1).setStrokeStyle(2, strokeColor).setDepth(tileDepth(HERO_ENTRY, 2000));
     this.uiCamera.ignore(sprite);
     this.heroes.push({
@@ -255,7 +260,7 @@ class GameScene extends Phaser.Scene {
       kind,
       row: HERO_ENTRY.row,
       col: HERO_ENTRY.col,
-      hp: (kind === 'thief' ? balance.thief.baseHp : balance.hero.baseHp) + this.wave * balance.hero.hpPerWave,
+      hp: definition.hp + this.wave * definition.hpPerWave,
       progress: 0,
       objective,
       path,
@@ -286,16 +291,19 @@ class GameScene extends Phaser.Scene {
       this.message = `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
       return;
     }
-    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < balance.rat.costLoot) return;
+    const ratDefinition = creatureDefinitions.rat;
+    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < (ratDefinition.cost.loot ?? 0)) return;
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const home = getGuardZoneForPoint(this.guardZones, { row, col }) ?? getNearestGuardZone(this.guardZones, { row, col }) ?? undefined;
     const pos = this.tileToScreen(row, col);
-    const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(tileDepth({ row, col }, 2500));
+    const sprite = this.add.circle(pos.x, pos.y - 10, 9, ratDefinition.presentation.color, 1)
+      .setStrokeStyle(2, ratDefinition.presentation.strokeColor ?? 0xffffff)
+      .setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
-    this.rats.push({ id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: balance.rat.hp, cooldown: 0, home, sprite });
+    this.rats.push({ id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: ratDefinition.hp, cooldown: 0, home, sprite });
     this.nextRatId += 1;
-    this.resources.loot -= balance.rat.costLoot;
+    this.resources.loot -= ratDefinition.cost.loot ?? 0;
     this.message = home
       ? `Rat stationed for guard zone ${home.row},${home.col}. It will respond inside that territory.`
       : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
@@ -314,11 +322,12 @@ class GameScene extends Phaser.Scene {
   private placeRoomAt(row: number, col: number, kind: RoomKind) {
     if (this.phase === 'game-over') return;
     const cost = ROOM_MATERIAL_COST[kind];
+    const label = roomDefinitions[kind].label;
     if (placeRoom(this.rooms, this.tiles, this.resources, row, col, kind)) {
       this.redrawTiles();
-      this.message = `${kind === 'treasury' ? 'Treasury' : 'Lair'} tile built. -${cost} materials.`;
+      this.message = `${label} tile built. -${cost} materials.`;
     } else {
-      this.message = `${kind === 'treasury' ? 'Treasury' : 'Lair'} needs a dug empty tile and ${cost} materials.`;
+      this.message = `${label} needs a dug empty tile and ${cost} materials.`;
     }
   }
 
@@ -384,20 +393,21 @@ class GameScene extends Phaser.Scene {
       for (let col = 0; col < COLS; col += 1) {
         const tile = this.tiles[row][col];
         const pos = this.tileToScreen(row, col);
-        const color = tile.kind === 'heart' ? 0x7b4a35 : tile.kind === 'dug' ? 0x51402f : 0x24212f;
-        const outline = tile.kind === 'heart' ? 0xffd08a : tile.kind === 'dug' ? 0x7c6447 : 0x393443;
+        const tilePresentation = tileDefinitions[tile.kind].presentation;
+        const color = tilePresentation.color;
+        const outline = tilePresentation.strokeColor ?? 0xffffff;
         const isPreviewPath = previewPathTiles.has(`${row},${col}`);
         this.tileGraphics.fillStyle(color, 1).lineStyle(1, outline, 0.75);
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
 
         if (tile.kind === 'rock' && (row * 7 + col * 11) % 5 === 0) {
-          this.addTileSprite('oga-rocks', row, col, -4, 0.72, 80, 0.78);
+          this.addTileSprite(tileDefinitions.rock.presentation.assetKey ?? 'oga-rocks', row, col, -4, 0.72, 80, 0.78);
         }
         if (tile.kind === 'dug' && !isPreviewPath && (row * 3 + col * 5) % 4 === 0) {
-          this.addTileSprite('oga-dug-hole', row, col, -2, 0.68, 82, 0.7);
+          this.addTileSprite(tileDefinitions.dug.presentation.assetKey ?? 'oga-dug-hole', row, col, -2, 0.68, 82, 0.7);
         }
         if (tile.kind === 'heart') {
-          this.addTileSprite('oga-turnip-box', row, col, -12, 1.05, 180);
+          this.addTileSprite(tileDefinitions.heart.presentation.assetKey ?? 'oga-turnip-box', row, col, -12, 1.05, 180);
         }
 
         const guardZone = this.guardZones[row]?.[col];
@@ -410,11 +420,12 @@ class GameScene extends Phaser.Scene {
 
         const room = this.rooms[row]?.[col];
         if (room) {
-          const roomColor = room === 'treasury' ? 0xd9a441 : 0x6bb36b;
-          const roomOutline = room === 'treasury' ? 0xffe0a3 : 0xb5f0a4;
+          const roomDefinition = roomDefinitions[room];
+          const roomColor = roomDefinition.presentation.color;
+          const roomOutline = roomDefinition.presentation.strokeColor ?? 0xffffff;
           this.tileGraphics.fillStyle(roomColor, 0.5).lineStyle(2, roomOutline, 0.9);
           this.drawDiamond(this.tileGraphics, pos.x, pos.y - 2, TILE_W * 0.62, TILE_H * 0.62);
-          this.addTileSprite(room === 'treasury' ? 'oga-treasury' : 'oga-lair', row, col, -12, 1, 160);
+          this.addTileSprite(roomDefinition.presentation.assetKey ?? '', row, col, -12, 1, 160);
         }
       }
     }
@@ -527,14 +538,14 @@ class GameScene extends Phaser.Scene {
     this.message = mode === 'dig'
       ? 'Dig mode: tap/drag rock to carve corridors.'
       : mode === 'rat'
-        ? `Rat mode: tap dug tiles to station rats (${balance.rat.costLoot} loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
+        ? `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
         : mode === 'pan'
           ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
           : mode === 'guard'
             ? `Guard mode: tap dug tiles to define rat territory (${GUARD_ZONE_MATERIAL_COST} materials).`
             : mode === 'treasury'
-              ? `Treasury mode: tap dug tiles to build wealth storage (${ROOM_MATERIAL_COST.treasury} materials). Adds rumor at wave start.`
-              : `Lair mode: tap dug tiles to build rat capacity (${ROOM_MATERIAL_COST.lair} materials).`;
+              ? `Treasury mode: tap dug tiles to build wealth storage (${roomDefinitions.treasury.materialCost} materials). Adds rumor at wave start.`
+              : `Lair mode: tap dug tiles to build rat capacity (${roomDefinitions.lair.materialCost} materials).`;
     this.updateTouchButtons();
   }
 

@@ -8,7 +8,7 @@ The game is not “Phaser logic with some helpers.” The intended shape is:
 
 1. **Pure game rules and simulation** own what happens.
 2. **Renderer/input layers** show that state and convert player input into commands.
-3. **Content data** defines rooms, creatures, heroes, costs, tuning, and assets.
+3. **Content data** defines rooms, creatures, heroes, traps, tiles, costs, tuning, and presentation hints.
 
 This protects the core design principle: **the dungeon is the tower**. Layout, economy, room placement, guard territory, and autonomous creatures should be testable without a browser canvas.
 
@@ -20,7 +20,9 @@ Current source files:
   - Pure TypeScript helpers for map setup, resources, rooms, guard zones, pathfinding, wave rewards, and camera math.
   - Has no Phaser import. This is good and should stay true.
 - `src/content/balance.ts`
-  - Centralized greybox tuning: initial resources, heart HP, rat/hero stats, cooldowns, and wave limits.
+  - Centralized global tuning: initial resources, Turnip Box HP, and wave limits/spawn timing.
+- `src/content/schema.ts`, `src/content/heroes.ts`, `src/content/creatures.ts`, `src/content/rooms.ts`, `src/content/tiles.ts`, `src/content/traps.ts`
+  - JSON-compatible content registry for current fighter/thief/rat/rooms/terrain and future traps.
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/state.ts`
@@ -46,11 +48,14 @@ Target module boundaries:
 ```text
 src/
   content/
-    balance.ts              # numeric tuning: HP, costs, cooldowns, wave limits
-    assets.ts               # Phaser asset keys and source paths
+    schema.ts               # JSON-compatible content definition types and validation helpers
+    balance.ts              # global run/wave tuning only
+    tiles.ts                # terrain definitions: passability, diggability, presentation
     rooms.ts                # room definitions and effects
     creatures.ts            # rat/bruiser/etc definitions
     heroes.ts               # fighter/thief/etc definitions
+    traps.ts                # trap definitions; empty until Trap v0
+    assets.ts               # Phaser asset keys and source paths, if presentation outgrows registries
   simulation/
     GameState.ts            # renderer-free state model
     commands.ts             # dig/build/place/start-wave commands

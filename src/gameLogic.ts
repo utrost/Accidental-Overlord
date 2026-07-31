@@ -1,4 +1,6 @@
 import { balance } from './content/balance';
+import { heroDefinitions, type HeroContentId } from './content/heroes';
+import { roomDefinitions } from './content/rooms';
 
 export type TileKind = 'rock' | 'dug' | 'heart';
 export type RoomKind = 'treasury' | 'lair';
@@ -11,7 +13,7 @@ export type GuardZoneGrid = GuardZoneCell[][];
 export type Tile = { row: number; col: number; kind: TileKind };
 export type GridPoint = { row: number; col: number };
 export type Resources = { loot: number; materials: number; rumor: number };
-export type HeroKind = 'fighter' | 'thief';
+export type HeroKind = HeroContentId;
 export type RunStats = {
   heroesDefeated: number;
   ratsLost: number;
@@ -30,7 +32,10 @@ export const HEART: GridPoint = { row: 10, col: 10 };
 export const HERO_ENTRY: GridPoint = { row: 0, col: 0 };
 export const MIN_CAMERA_ZOOM = 0.55;
 export const MAX_CAMERA_ZOOM = 1.8;
-export const ROOM_MATERIAL_COST: Record<RoomKind, number> = { treasury: 4, lair: 3 };
+export const ROOM_MATERIAL_COST: Record<RoomKind, number> = {
+  treasury: roomDefinitions.treasury.materialCost,
+  lair: roomDefinitions.lair.materialCost,
+};
 export const GUARD_ZONE_MATERIAL_COST = 2;
 export const GUARD_ZONE_RADIUS = 3;
 export const GUARD_ZONE_CAPACITY = 1;
@@ -96,7 +101,7 @@ export function createInitialRunStats(): RunStats {
 
 export function createWavePlan(wave: number, rumor: number, treasuryCount = 0): WavePlan {
   const heroesToSpawn = Math.min(2 + wave + Math.floor(rumor / 5), balance.wave.maxHeroes);
-  const heroKinds: HeroKind[] = Array.from({ length: heroesToSpawn }, () => 'fighter');
+  const heroKinds: HeroKind[] = Array.from({ length: heroesToSpawn }, () => heroDefinitions.fighter.id);
   if (wave >= 2 && treasuryCount > 0 && heroKinds.length > 0) heroKinds[heroKinds.length - 1] = 'thief';
   return { wave, heroesToSpawn, heroKinds };
 }
@@ -194,7 +199,7 @@ export function getTreasuryTargets(rooms: RoomGrid): GridPoint[] {
 }
 
 export function getRatCapacity(rooms: RoomGrid): number {
-  return BASE_RAT_CAPACITY + getRoomCounts(rooms).lair;
+  return BASE_RAT_CAPACITY + getRoomCounts(rooms).lair * (roomDefinitions.lair.effects.ratCapacity ?? 0);
 }
 
 export function canPlaceRat(currentRatCount: number, rooms: RoomGrid): boolean {
@@ -202,7 +207,7 @@ export function canPlaceRat(currentRatCount: number, rooms: RoomGrid): boolean {
 }
 
 export function calculateRoomWaveRumor(rooms: RoomGrid): number {
-  return getRoomCounts(rooms).treasury;
+  return getRoomCounts(rooms).treasury * (roomDefinitions.treasury.effects.waveRumor ?? 0);
 }
 
 export function placeRoom(

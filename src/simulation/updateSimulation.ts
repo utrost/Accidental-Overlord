@@ -1,4 +1,6 @@
 import { balance } from '../content/balance';
+import { creatureDefinitions } from '../content/creatures';
+import { heroDefinitions } from '../content/heroes';
 import { HEART, HERO_ENTRY, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import type { SimEvent } from './events';
@@ -23,13 +25,13 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
 
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
       moveCreatureToward(state, creature, target, events);
-      creature.cooldown = balance.rat.moveCooldown;
+      creature.cooldown = creatureDefinitions.rat.moveCooldown;
     } else if (target && creature.cooldown === 0) {
-      damageHero(state, target, balance.rat.damage, 'rat swarm', events);
-      creature.cooldown = balance.rat.attackCooldown;
+      damageHero(state, target, creatureDefinitions.rat.damage, 'rat swarm', events);
+      creature.cooldown = creatureDefinitions.rat.attackCooldown;
     } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
       moveCreatureToward(state, creature, creature.home!, events);
-      creature.cooldown = balance.rat.moveCooldown;
+      creature.cooldown = creatureDefinitions.rat.moveCooldown;
     }
   }
 }
@@ -41,9 +43,10 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     const nearbyCreature = state.creatures.find(creature => manhattanDistance(creature, hero) <= 1);
     if (nearbyCreature) {
       hero.progress += dt;
-      if (hero.progress >= balance.hero.attackInterval) {
+      const definition = heroDefinitions[hero.kind];
+      if (hero.progress >= definition.attackInterval) {
         hero.progress = 0;
-        damageCreature(state, nearbyCreature, balance.hero.attackDamage, events);
+        damageCreature(state, nearbyCreature, definition.attackDamage, events);
       }
       continue;
     }
@@ -52,14 +55,15 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
 
     if (hero.row === HEART.row && hero.col === HEART.col) {
       hero.progress += dt;
-      if (hero.progress >= balance.hero.attackInterval) {
+      const definition = heroDefinitions[hero.kind];
+      if (hero.progress >= definition.attackInterval) {
         hero.progress = 0;
-        damageHeart(state, balance.hero.attackDamage, events);
+        damageHeart(state, definition.attackDamage, events);
       }
       continue;
     }
 
-    hero.progress += dt * balance.hero.moveRate;
+    hero.progress += dt * heroDefinitions[hero.kind].moveRate;
     if (hero.progress >= 1) {
       hero.progress = 0;
       const path = findPath(state.tiles, hero.row, hero.col, hero.objective.row, hero.objective.col);
@@ -80,13 +84,13 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
 
   if ((hero.stolenLoot ?? 0) > 0 && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
     state.heroes = state.heroes.filter(item => item !== hero);
-    state.resources.rumor += balance.thief.escapeRumor;
+    state.resources.rumor += heroDefinitions.thief.escapeRumor ?? 0;
     events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: hero.stolenLoot ?? 0 });
     return true;
   }
 
   if ((hero.stolenLoot ?? 0) === 0 && state.rooms[hero.row]?.[hero.col] === 'treasury') {
-    const stolenLoot = Math.min(balance.thief.stealLoot, state.resources.loot);
+    const stolenLoot = Math.min(heroDefinitions.thief.stealLoot ?? 0, state.resources.loot);
     state.resources.loot -= stolenLoot;
     hero.stolenLoot = stolenLoot;
     hero.objective = HERO_ENTRY;

@@ -22,16 +22,16 @@ That was acceptable while proving the greybox loop, but it should not continue t
 
 Measured excluding `.git`, `node_modules`, and `dist`:
 
-- TypeScript: 14 source/test files after simulation extraction v1.
+- TypeScript: 21 source/test files after Content Registry v0.
 - Markdown: 12 project documentation files.
 - CI workflow: 1 YAML file.
-- Tests: 43 Vitest tests.
+- Tests: 47 Vitest tests.
 
-Current verification state after simulation extraction v1:
+Current verification state after Content Registry v0:
 
 ```text
 npm test
-✓ 43 tests passed
+✓ 47 tests passed
 
 npm run build
 ✓ built

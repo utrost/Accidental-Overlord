@@ -20,6 +20,7 @@ The repo has a first playable greybox prototype:
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
 - Treasury-targeting Thief v0: later waves can include a thief when Treasury exists; thieves path to Treasury, steal Loot, then try to escape back to the entry and raise Rumor if successful.
+- Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and future traps; `balance.ts` now holds only global run/wave constants.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
 This is intentionally small and still placeholder-heavy. Its job is to validate whether layout-first defense feels promising before investing in custom Accidental Overlord tiles and sprites.
@@ -130,4 +131,4 @@ Exit criteria:
 5. **Wave composition v1** — more role variation from Rumor thresholds.
 6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: Trap v0. Treasury now matters as a lure/liability; a simple material trap is the next smallest way to make corridor design matter beyond rat placement.
+Recommended next task: Trap v0. The content registry is now in place, so a first trap should be added as data in `src/content/traps.ts` plus a small simulation trigger instead of new scattered constants.

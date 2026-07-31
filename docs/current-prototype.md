@@ -108,6 +108,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Guarded rats respond to heroes in that territory and return home when idle.
 - Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.
 - Rats without a Guard Zone still behave like old adjacent defenders.
+- Hero, creature, room, tile, and future trap tuning now lives in JSON-compatible content registries under `src/content/`.
 
 ## Current entities
 
@@ -192,6 +193,7 @@ Covered by Vitest:
 - camera zoom/pan helpers
 - extracted isometric coordinate projection/picking/depth helpers
 - centralized balance constants
+- JSON-compatible content registry for heroes, creatures, rooms, tiles, and traps
 - initial renderer-free simulation state, commands/events, and entity territory helpers
 - pure hero/rat movement, melee combat, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards

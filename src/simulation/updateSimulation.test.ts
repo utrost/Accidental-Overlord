@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
+import { creatureDefinitions } from '../content/creatures';
+import { heroDefinitions } from '../content/heroes';
 import { HEART, HERO_ENTRY } from '../gameLogic';
 import { createInitialGameState, type CreatureState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
@@ -10,7 +12,7 @@ function fighter(overrides: Partial<HeroState> = {}): HeroState {
     kind: 'fighter',
     row: HERO_ENTRY.row,
     col: HERO_ENTRY.col,
-    hp: balance.hero.baseHp,
+    hp: heroDefinitions.fighter.hp,
     progress: 0,
     objective: HEART,
     ...overrides,
@@ -23,7 +25,7 @@ function rat(overrides: Partial<CreatureState> = {}): CreatureState {
     kind: 'rat',
     row: 0,
     col: 1,
-    hp: balance.rat.hp,
+    hp: creatureDefinitions.rat.hp,
     cooldown: 0,
     ...overrides,
   };
@@ -37,14 +39,14 @@ describe('updateSimulation', () => {
 
     const events = updateSimulation(state, 1);
 
-    expect(state.creatures[0]).toMatchObject({ row: 0, col: 2, cooldown: balance.rat.moveCooldown });
+    expect(state.creatures[0]).toMatchObject({ row: 0, col: 2, cooldown: creatureDefinitions.rat.moveCooldown });
     expect(events).toContainEqual({ type: 'creature-moved', creatureId: 'rat-1', to: { row: 0, col: 2 } });
   });
 
   it('has adjacent rats damage and defeat heroes through pure state/events', () => {
     const state = createInitialGameState();
     state.creatures = [rat({ row: 0, col: 1 })];
-    state.heroes = [fighter({ row: 0, col: 2, hp: balance.rat.damage })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: creatureDefinitions.rat.damage })];
 
     const events = updateSimulation(state, 1);
 
@@ -59,7 +61,7 @@ describe('updateSimulation', () => {
     const state = createInitialGameState();
     state.heroes = [fighter({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, progress: 0 })];
 
-    const events = updateSimulation(state, 1 / balance.hero.moveRate);
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
 
     expect(state.heroes[0]).toMatchObject({ row: 0, col: 1, progress: 0 });
     expect(events).toContainEqual({ type: 'hero-moved', heroId: 'hero-1', to: { row: 0, col: 1 } });
@@ -94,15 +96,15 @@ describe('updateSimulation', () => {
 
   it('damages the Turnip Box and switches to game-over when heart HP reaches zero', () => {
     const state = createInitialGameState();
-    state.heartHp = balance.hero.attackDamage;
+    state.heartHp = heroDefinitions.fighter.attackDamage;
     state.phase = 'wave-active';
-    state.heroes = [fighter({ row: HEART.row, col: HEART.col, progress: balance.hero.attackInterval })];
+    state.heroes = [fighter({ row: HEART.row, col: HEART.col, progress: heroDefinitions.fighter.attackInterval })];
 
     const events = updateSimulation(state, 0);
 
     expect(state.heartHp).toBe(0);
     expect(state.phase).toBe('game-over');
-    expect(events).toContainEqual({ type: 'heart-damaged', amount: balance.hero.attackDamage });
+    expect(events).toContainEqual({ type: 'heart-damaged', amount: heroDefinitions.fighter.attackDamage });
     expect(events).toContainEqual({ type: 'game-over' });
   });
 
