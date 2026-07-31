@@ -1,5 +1,6 @@
 # Accidental Overlord — Project Vision & Technical Specification
 
+**Repo/project slug:** accidental-overlord
 **Platform:** Web browser (desktop-first, mobile-friendly stretch goal)
 **Genre:** Isometric dungeon-builder / reverse tower defense
 **Stack:** Phaser 3 + TypeScript + Vite
@@ -10,7 +11,7 @@
 
 You are not the hero. You are the thing under the mountain.
 
-Dungeon Keeper TD inverts the classic tower-defense formula. Instead of placing towers along a fixed path toward your base, you **excavate and build a living dungeon** from solid rock. Rooms you construct generate resources and house creatures. Those creatures **defend autonomously** — you don't aim or fire anything directly. Your core loop is architectural and economic: dig the right rooms, attract and place the right creatures, and shape the terrain itself into a killbox for the heroes who come to loot your treasure.
+Accidental Overlord inverts the classic tower-defense formula. Instead of placing towers along a fixed path toward your base, you **excavate and build a living dungeon** from solid rock. Rooms you construct generate resources and house creatures. Those creatures **defend autonomously** — you don't aim or fire anything directly. Your core loop is architectural and economic: dig the right rooms, attract and place the right creatures, and shape the terrain itself into a killbox for the heroes who come to loot your treasure.
 
 The tension of the game comes from **layout as strategy**: corridor width, room adjacency, chokepoints, and creature placement all matter more than any single click during combat.
 
