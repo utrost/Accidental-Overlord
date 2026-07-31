@@ -5,6 +5,24 @@
 **Genre:** Isometric dungeon-builder / reverse tower defense
 **Stack:** Phaser 3 + TypeScript + Vite
 
+## Play the current greybox prototype
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL, usually `http://localhost:5173/`.
+
+Controls:
+- `D` — dig mode; click/drag rock tiles to carve corridors.
+- `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 gold.
+- `SPACE` — start a greed-scaled wave.
+- `H` — spawn one hero for quick testing.
+- `C` — reset the prototype.
+
+Current slice: a 20×20 isometric rock grid, a Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the Heart.
+
 ---
 
 ## 1. Vision
