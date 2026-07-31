@@ -1,4 +1,8 @@
 export type TileKind = 'rock' | 'dug' | 'heart';
+export type RoomKind = 'treasury' | 'lair';
+export type RoomCell = RoomKind | null;
+export type RoomGrid = RoomCell[][];
+export type RoomCounts = Record<RoomKind, number>;
 export type Tile = { row: number; col: number; kind: TileKind };
 export type GridPoint = { row: number; col: number };
 export type Resources = { loot: number; materials: number; rumor: number };
@@ -20,6 +24,8 @@ export const HEART: GridPoint = { row: 10, col: 10 };
 export const HERO_ENTRY: GridPoint = { row: 0, col: 0 };
 export const MIN_CAMERA_ZOOM = 0.55;
 export const MAX_CAMERA_ZOOM = 1.8;
+export const ROOM_MATERIAL_COST: Record<RoomKind, number> = { treasury: 4, lair: 3 };
+export const BASE_RAT_CAPACITY = 2;
 
 export const resourceLabels = {
   loot: 'Loot',
@@ -110,6 +116,48 @@ export function finishWave(resources: Resources, stats: RunStats, wave: number):
     completed: true,
     message: `Wave ${wave} survived. Aftermath: +${lootReward} loot, +${materialsReward} materials.`,
   };
+}
+
+export function createInitialRooms(): RoomGrid {
+  return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
+}
+
+export function getRoomCounts(rooms: RoomGrid): RoomCounts {
+  return rooms.flat().reduce<RoomCounts>((counts, room) => {
+    if (room) counts[room] += 1;
+    return counts;
+  }, { treasury: 0, lair: 0 });
+}
+
+export function getRatCapacity(rooms: RoomGrid): number {
+  return BASE_RAT_CAPACITY + getRoomCounts(rooms).lair;
+}
+
+export function canPlaceRat(currentRatCount: number, rooms: RoomGrid): boolean {
+  return currentRatCount < getRatCapacity(rooms);
+}
+
+export function calculateRoomWaveRumor(rooms: RoomGrid): number {
+  return getRoomCounts(rooms).treasury;
+}
+
+export function placeRoom(
+  rooms: RoomGrid,
+  tiles: Tile[][],
+  resources: Resources,
+  row: number,
+  col: number,
+  kind: RoomKind,
+): boolean {
+  if (!inBounds(row, col)) return false;
+  if (tiles[row][col].kind !== 'dug') return false;
+  if (rooms[row][col] !== null) return false;
+  const cost = ROOM_MATERIAL_COST[kind];
+  if (resources.materials < cost) return false;
+
+  rooms[row][col] = kind;
+  resources.materials -= cost;
+  return true;
 }
 
 export function createInitialTiles(): Tile[][] {

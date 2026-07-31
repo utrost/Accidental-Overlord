@@ -4,8 +4,11 @@ import {
   HEART,
   ROWS,
   applyCameraPan,
+  calculateRoomWaveRumor,
+  canPlaceRat,
   clampCameraZoom,
   createInitialResources,
+  createInitialRooms,
   createInitialRunStats,
   createInitialTiles,
   createWavePlan,
@@ -16,6 +19,9 @@ import {
   markRatLost,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
+  placeRoom,
+  getRatCapacity,
+  getRoomCounts,
   resourceLabels,
 } from './gameLogic';
 
@@ -79,6 +85,56 @@ describe('dig economy', () => {
 
     expect(result).toBe(false);
     expect(resources).toEqual(before);
+  });
+});
+
+describe('rooms', () => {
+  it('creates an empty room overlay matching the tile grid', () => {
+    const rooms = createInitialRooms();
+
+    expect(rooms).toHaveLength(ROWS);
+    expect(rooms.every(row => row.length === COLS)).toBe(true);
+    expect(getRoomCounts(rooms)).toEqual({ treasury: 0, lair: 0 });
+  });
+
+  it('places treasury only on dug tiles and spends materials', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { ...createInitialResources(), materials: 5 };
+
+    const placed = placeRoom(rooms, tiles, resources, 0, 1, 'treasury');
+    const blockedByRock = placeRoom(rooms, tiles, resources, 2, 2, 'treasury');
+
+    expect(placed).toBe(true);
+    expect(blockedByRock).toBe(false);
+    expect(rooms[0][1]).toBe('treasury');
+    expect(resources.materials).toBe(1);
+    expect(getRoomCounts(rooms)).toEqual({ treasury: 1, lair: 0 });
+  });
+
+  it('places lairs to increase rat capacity', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { ...createInitialResources(), materials: 6 };
+
+    expect(placeRoom(rooms, tiles, resources, 0, 2, 'lair')).toBe(true);
+    expect(placeRoom(rooms, tiles, resources, 0, 3, 'lair')).toBe(true);
+
+    expect(getRoomCounts(rooms)).toEqual({ treasury: 0, lair: 2 });
+    expect(getRatCapacity(rooms)).toBe(4);
+    expect(canPlaceRat(3, rooms)).toBe(true);
+    expect(canPlaceRat(4, rooms)).toBe(false);
+  });
+
+  it('adds rumor pressure from treasury tiles at wave start', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { ...createInitialResources(), materials: 8 };
+
+    placeRoom(rooms, tiles, resources, 0, 1, 'treasury');
+    placeRoom(rooms, tiles, resources, 0, 2, 'treasury');
+
+    expect(calculateRoomWaveRumor(rooms)).toBe(2);
   });
 });
 

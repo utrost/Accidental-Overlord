@@ -92,11 +92,11 @@ Primary loss target and emotional center of the dungeon. Mechanically it behaves
 
 ### Treasury
 
-Stores gold and increases greed. Required to afford growth, but also attracts danger.
+Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one Rumor at wave start. Later it should attract thieves and make room position a lure/liability.
 
 ### Lair
 
-Provides creature capacity and rest.
+Provides creature capacity and rest. In the greybox, each Lair tile costs Materials and increases rat capacity by one, making defender population depend on dungeon support space.
 
 ### Guard Post
 

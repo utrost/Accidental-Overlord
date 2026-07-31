@@ -15,6 +15,7 @@ The repo has a first playable greybox prototype:
 - Rumor-scaled waves.
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
+- Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, and Lair-based rat capacity.
 
 This is intentionally ugly and small. Its job is to validate whether layout-first defense feels promising.
 
@@ -117,10 +118,10 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Rooms v0** — rectangular Treasury/Lair designations with simple effects.
-2. **Guard zones** — replace static rat placement with station/response areas.
+1. **Guard zones** — replace static rat placement with station/response areas.
+2. **Treasury-targeting thief** — first hero role that attacks/stolen loot objectives instead of only the Turnip Box.
 3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
 4. **Wave composition v0** — add first hero role variation from Rumor thresholds.
 5. **Trap v0** — one material/labor-style trap with reset cost.
 
-Recommended next task: Rooms v0. The prototype now has the Phase 0 wave/result loop needed to judge whether room placement changes outcomes.
+Recommended next task: Guard Zones. Rooms now make space economically meaningful; guard zones will make defender placement less like static tower placement and more like dungeon ecology.

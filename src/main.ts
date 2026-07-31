@@ -5,9 +5,13 @@ import {
   HERO_ENTRY,
   ROWS,
   Tile,
+  ROOM_MATERIAL_COST,
   applyCameraPan,
+  calculateRoomWaveRumor,
+  canPlaceRat,
   clampCameraZoom,
   createInitialResources,
+  createInitialRooms,
   createInitialRunStats,
   createInitialTiles,
   createWavePlan,
@@ -18,14 +22,19 @@ import {
   markRatLost,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
+  placeRoom,
+  getRatCapacity,
+  getRoomCounts,
   resourceLabels,
   type GridPoint,
   type Resources,
+  type RoomGrid,
+  type RoomKind,
   type RunStats,
 } from './gameLogic';
 import './style.css';
 
-type Mode = 'dig' | 'rat' | 'pan';
+type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair';
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = { row: number; col: number; hp: number; cooldown: number; sprite: Phaser.GameObjects.Arc };
 type Hero = { row: number; col: number; hp: number; progress: number; path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
@@ -35,6 +44,7 @@ const TILE_H = 30;
 
 class GameScene extends Phaser.Scene {
   private tiles: Tile[][] = [];
+  private rooms: RoomGrid = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
   private hud!: Phaser.GameObjects.Text;
@@ -65,6 +75,7 @@ class GameScene extends Phaser.Scene {
     this.uiCamera.ignore([this.tileGraphics, this.pathGraphics]);
 
     this.tiles = createInitialTiles();
+    this.rooms = createInitialRooms();
     this.configureCamera();
 
     const compact = this.isCompact();
@@ -98,6 +109,8 @@ class GameScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-D', () => this.setMode('dig'));
     this.input.keyboard?.on('keydown-R', () => this.setMode('rat'));
     this.input.keyboard?.on('keydown-P', () => this.setMode('pan'));
+    this.input.keyboard?.on('keydown-T', () => this.setMode('treasury'));
+    this.input.keyboard?.on('keydown-L', () => this.setMode('lair'));
     this.input.keyboard?.on('keydown-H', () => this.spawnHero());
     this.input.keyboard?.on('keydown-PLUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1));
     this.input.keyboard?.on('keydown-MINUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1));
@@ -191,7 +204,11 @@ class GameScene extends Phaser.Scene {
     if (this.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
       if (key !== this.lastDugKey) { this.digAt(tile.row, tile.col); this.lastDugKey = key; }
-    } else this.placeRat(tile.row, tile.col);
+    } else if (this.mode === 'rat') {
+      this.placeRat(tile.row, tile.col);
+    } else {
+      this.placeRoomAt(tile.row, tile.col, this.mode);
+    }
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
@@ -225,6 +242,8 @@ class GameScene extends Phaser.Scene {
     }
 
     this.wave += 1;
+    const roomRumor = calculateRoomWaveRumor(this.rooms);
+    if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const plan = createWavePlan(this.wave, this.resources.rumor);
@@ -261,6 +280,10 @@ class GameScene extends Phaser.Scene {
 
   private placeRat(row: number, col: number) {
     if (this.phase === 'game-over') return;
+    if (!canPlaceRat(this.rats.length, this.rooms)) {
+      this.message = `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
+      return;
+    }
     if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < 2) return;
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const pos = this.tileToScreen(row, col);
@@ -269,6 +292,17 @@ class GameScene extends Phaser.Scene {
     this.rats.push({ row, col, hp: 5, cooldown: 0, sprite });
     this.resources.loot -= 2;
     this.message = 'Rat stationed. It will fight autonomously if heroes pass nearby.';
+  }
+
+  private placeRoomAt(row: number, col: number, kind: RoomKind) {
+    if (this.phase === 'game-over') return;
+    const cost = ROOM_MATERIAL_COST[kind];
+    if (placeRoom(this.rooms, this.tiles, this.resources, row, col, kind)) {
+      this.redrawTiles();
+      this.message = `${kind === 'treasury' ? 'Treasury' : 'Lair'} tile built. -${cost} materials.`;
+    } else {
+      this.message = `${kind === 'treasury' ? 'Treasury' : 'Lair'} needs a dug empty tile and ${cost} materials.`;
+    }
   }
 
   private killHero(hero: Hero, cause: string) {
@@ -307,6 +341,13 @@ class GameScene extends Phaser.Scene {
         const outline = tile.kind === 'heart' ? 0xffd08a : tile.kind === 'dug' ? 0x8a694d : 0x41394a;
         this.tileGraphics.fillStyle(color, 1).lineStyle(1, outline, 0.75);
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
+        const room = this.rooms[row]?.[col];
+        if (room) {
+          const roomColor = room === 'treasury' ? 0xd9a441 : 0x6bb36b;
+          const roomOutline = room === 'treasury' ? 0xffe0a3 : 0xb5f0a4;
+          this.tileGraphics.fillStyle(roomColor, 0.72).lineStyle(2, roomOutline, 0.95);
+          this.drawDiamond(this.tileGraphics, pos.x, pos.y - 2, TILE_W * 0.62, TILE_H * 0.62);
+        }
       }
     }
     this.drawPathPreview();
@@ -375,17 +416,20 @@ class GameScene extends Phaser.Scene {
 
   private updateHud() {
     const summary = `Def:${this.stats.heroesDefeated} Rats:${this.stats.ratsLost} Surv:${this.stats.wavesSurvived}`;
+    const rooms = getRoomCounts(this.rooms);
+    const ratCapacity = getRatCapacity(this.rooms);
+    const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} Rats:${this.rats.length}/${ratCapacity}`;
     const compactPhase = this.phase === 'wave-active' ? 'WAVE' : this.phase === 'wave-complete' ? 'DONE' : this.phase === 'game-over' ? 'OVER' : 'PREP';
     const lines = this.isCompact()
       ? [
           `AO ${compactPhase} ${this.mode.toUpperCase()}  L:${this.resources.loot} M:${this.resources.materials} R:${this.resources.rumor} Box:${this.heartHp} W:${this.wave}`,
-          summary,
+          `${roomSummary}  ${summary}`,
         ]
       : [
           'Accidental Overlord — greybox',
           `Phase: ${this.phase}   Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
-          `${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
-          'D: dig   R: rat   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
+          `${roomSummary}   ${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
+          'D: dig   R: rat   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
         ];
     this.hud.setText(lines);
     this.banner.setText(this.message);
@@ -397,8 +441,12 @@ class GameScene extends Phaser.Scene {
     this.message = mode === 'dig'
       ? 'Dig mode: tap/drag rock to carve corridors.'
       : mode === 'rat'
-        ? 'Rat mode: tap dug tiles to station rats (2 loot).'
-        : 'Pan mode: drag the map. Pinch or mouse wheel to zoom.';
+        ? `Rat mode: tap dug tiles to station rats (2 loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
+        : mode === 'pan'
+          ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
+          : mode === 'treasury'
+            ? `Treasury mode: tap dug tiles to build wealth storage (${ROOM_MATERIAL_COST.treasury} materials). Adds rumor at wave start.`
+            : `Lair mode: tap dug tiles to build rat capacity (${ROOM_MATERIAL_COST.lair} materials).`;
     this.updateTouchButtons();
   }
 
@@ -406,6 +454,7 @@ class GameScene extends Phaser.Scene {
     const labels: Array<[string, () => void]> = [
       ['DIG', () => this.setMode('dig')],
       ['RAT', () => this.setMode('rat')],
+      ['ROOM', () => this.setMode(this.mode === 'treasury' ? 'lair' : 'treasury')],
       ['PAN', () => this.setMode('pan')],
       ['WAVE', () => this.startWave()],
       ['RESET', () => this.scene.restart()],
@@ -433,7 +482,7 @@ class GameScene extends Phaser.Scene {
 
   private updateTouchButtons() {
     for (const button of this.touchButtons) {
-      const active = button.text === this.mode.toUpperCase();
+      const active = button.text === this.mode.toUpperCase() || (button.text === 'ROOM' && (this.mode === 'treasury' || this.mode === 'lair'));
       button.setStyle({ backgroundColor: active ? '#6b4d35ee' : '#352735dd' });
     }
   }
