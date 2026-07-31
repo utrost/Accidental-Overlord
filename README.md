@@ -1,1 +1,166 @@
-# Accidental-Overlord
+# Accidental Overlord — Project Vision & Technical Specification
+
+**Genre codename:** Dungeon Keeper TD
+**Platform:** Web browser (desktop-first, mobile-friendly stretch goal)
+**Genre:** Isometric dungeon-builder / reverse tower defense
+**Stack:** Phaser 3 + TypeScript + Vite
+
+---
+
+## 1. Vision
+
+You are not the hero. You are the thing under the mountain.
+
+Dungeon Keeper TD inverts the classic tower-defense formula. Instead of placing towers along a fixed path toward your base, you **excavate and build a living dungeon** from solid rock. Rooms you construct generate resources and house creatures. Those creatures **defend autonomously** — you don't aim or fire anything directly. Your core loop is architectural and economic: dig the right rooms, attract and place the right creatures, and shape the terrain itself into a killbox for the heroes who come to loot your treasure.
+
+The tension of the game comes from **layout as strategy**: corridor width, room adjacency, chokepoints, and creature placement all matter more than any single click during combat.
+
+### Design pillars
+- **Indirect control.** The player designs the system; the system fights the battle. No unit micromanagement during waves.
+- **The dungeon is the tower.** Every strategic decision (dig here, build this room, station this creature) is the equivalent of "placing a tower," but expressed through space and economy instead of a build menu on a fixed lane.
+- **Legible chaos.** Isometric view must make it easy to read what's happening at a glance — creature states, intruder paths, room boundaries — even as fights get busy.
+
+### 1.1 Narrative Framing
+
+**Tone:** playful, comedic, escalating absurdity.
+
+You play a simple farmer who wanted exactly two things: turnips and quiet. An adventurer broke in looking to loot a "forgotten crypt" that was, in fact, a root cellar, and got a pitchfork to the sternum for their trouble — entirely self-defense. Their coin, rations, and sword got buried in the cellar rather than reported to anyone. Then a second adventurer showed up, having heard a farmer killed a hero and has treasure now. Self-defense again. More loot. The cellar grows.
+
+By the dozenth adventurer, the farmer has recruited some unusually large rats. By the thirtieth, the turnip patch has a moat. Eventually the Crown sends actual knights to investigate a string of missing persons, and finds not a farmhouse but a fortress sitting on a small kingdom's worth of hoarded treasure — guarded by things with too many teeth. The farmer, watching from a newly reinforced burrow, maintains throughout that all he wanted was to be left alone.
+
+**Why it matters mechanically:** this gives a diegetic justification for escalating difficulty. The bigger the hoard, the more attention it draws, and the more (and tougher) adventurers show up — turning "wave scaling" from an arbitrary counter into "word is getting out about how much treasure is down there." It also naturally answers the open design question on wave pacing in favor of **greed-triggered** escalation over a fixed schedule.
+
+---
+
+## 2. Core Gameplay Loop
+
+1. **Dig** — spend mana/labor to carve tiles out of solid rock, extending the dungeon.
+2. **Build** — designate carved tiles as rooms (Lair, Treasury, Training Room, Hatchery, Guard Post, etc.).
+3. **Attract / Summon** — rooms passively attract wandering creatures, or the player spends resources to summon them directly.
+4. **Assign** — place creatures in rooms or patrol zones; they act autonomously based on role and AI state.
+5. **Defend** — on a schedule (or triggered by depth/greed thresholds), intruder parties spawn at the map edge and path toward the dungeon's Heart/Treasury. Creatures engage automatically.
+6. **Expand** — surviving a wave grants resources/reputation to dig deeper, unlock new room types and creature tiers, and escalate the loop.
+
+Loss condition: the Heart is destroyed. Win condition (per level): survive N waves, or accumulate a gold/reputation target.
+
+---
+
+## 3. Technical Architecture
+
+### 3.1 Stack rationale
+- **Phaser 3** — mature 2D engine with solid input, camera, tilemap, and scene management. No native isometric support, but that math is straightforward to own directly and identical in effort across any 2D engine.
+- **TypeScript** — type safety for the amount of state (tile grid, entity data, AI state machines) this genre accumulates.
+- **Vite** — fast dev server and build, minimal config, pairs cleanly with Phaser + TS templates.
+- **No backend for MVP.** Single-player, client-only. State persists via `localStorage`. A backend (leaderboards, saved dungeons) is a post-MVP stretch goal.
+
+### 3.2 Project structure
+```
+dungeon-keeper-td/
+├── src/
+│   ├── main.ts                  # Phaser game config & bootstrap
+│   ├── scenes/
+│   │   ├── BootScene.ts         # asset loading
+│   │   ├── GameScene.ts         # main gameplay
+│   │   └── UIScene.ts           # HUD overlay (parallel scene)
+│   ├── iso/
+│   │   ├── IsoGrid.ts           # coordinate transforms, tile math
+│   │   └── DepthSort.ts         # render-order / z-index helpers
+│   ├── dungeon/
+│   │   ├── DungeonMap.ts        # tile grid data model, dig/build ops
+│   │   ├── Room.ts              # room definitions & effects
+│   │   └── TileTypes.ts
+│   ├── entities/
+│   │   ├── Creature.ts          # base class + state machine
+│   │   ├── Intruder.ts
+│   │   └── CreatureRoster.ts    # per-type stats/behavior config
+│   ├── ai/
+│   │   ├── Pathfinding.ts       # A* over the dungeon grid
+│   │   └── CombatResolver.ts    # engagement/damage resolution
+│   ├── economy/
+│   │   └── ResourceManager.ts   # gold, mana, upkeep
+│   ├── ui/
+│   │   ├── BuildPalette.ts
+│   │   └── HUD.ts
+│   └── data/
+│       └── config.ts            # tunable constants (costs, speeds, etc.)
+├── assets/
+├── index.html
+├── vite.config.ts
+└── tsconfig.json
+```
+
+### 3.3 Isometric grid & rendering
+- Logical world state lives on a **2D grid** (row, col); isometric is purely a rendering projection, not the data model.
+- Standard 2:1 isometric transform:
+  ```
+  screenX = (col - row) * (tileWidth / 2)
+  screenY = (col + row) * (tileHeight / 2)
+  ```
+- **Depth sorting:** every sprite's render depth = `row + col` (plus a small offset for height/elevation layers), recalculated when entities move. Phaser's `setDepth()` per-frame on moving entities; static tiles get depth set once at placement.
+- Tile elevation (dug-out vs. solid rock vs. built room) affects sprite offset but not grid logic, keeping pathfinding simple.
+
+### 3.4 Dungeon data model
+- `DungeonMap` holds a flat array of `Tile` objects: `{ row, col, state: 'rock' | 'dug' | 'room', roomType?, hp? }`.
+- Digging is an action with cost + time (mana/labor and a duration), transitioning `rock → dug`.
+- Building assigns a `roomType` to contiguous `dug` tiles meeting size/shape requirements per room.
+- Rooms are the unit of gameplay effect: a `Room` object references its constituent tiles and exposes effects (attraction rate, resource generation, creature capacity).
+
+### 3.5 Creatures & AI
+- **State machine per creature:** `Idle → Patrol/Work → Alert → Combat → (Flee | Dead)`.
+- Creatures are attracted to rooms matching their preferences (e.g., a Troll wants a Lair near a Treasury); summoning directly bypasses this via cost.
+- Combat is **stat + role resolution**, not projectile simulation — melee/ranged/support roles with simple to-hit and damage formulas, resolved on a tick rather than physics collision, to keep large fights performant and readable.
+
+### 3.6 Intruder AI & pathfinding
+- Intruders spawn at map-edge entry points and run **A\*** across the dungeon grid toward the Heart tile, using known/explored tiles only (fog-of-war optional stretch goal).
+- Path costs can be weighted (e.g., traps or guard posts increase perceived cost), letting dungeon layout "steer" intruders without literal walls if desired.
+- Intruders react to spotting a creature: may re-route, engage, or flee to call reinforcements, depending on type.
+
+### 3.7 Economy
+- Two primary resources: **Gold** (build/summon cost) and **Mana or Labor** (digging/action cost, regenerates over time or via specific rooms).
+- Upkeep: creatures consume resources over time, creating a soft cap on dungeon size relative to economy — this is the primary pacing lever.
+
+### 3.8 Performance considerations
+- Target: smooth performance with dozens of creatures/intruders on screen simultaneously.
+- Tile rendering should use a single tilemap layer where possible rather than per-tile sprites, to keep draw calls low; dynamic entities (creatures, intruders) as a separate sprite pool with object reuse instead of constant instantiate/destroy.
+
+---
+
+## 4. MVP Scope (Phase 1)
+
+The smallest playable slice that proves the core loop:
+
+- [ ] Isometric grid rendering with correct depth sorting
+- [ ] Dig mechanic (click-drag to carve rock → dug tile)
+- [ ] One buildable room type (Lair) + one resource room (Treasury)
+- [ ] One creature type with basic Idle/Alert/Combat state machine
+- [ ] One intruder type with A* pathing to the Heart
+- [ ] Basic combat resolution (melee only)
+- [ ] Minimal HUD: gold counter, build palette, wave indicator
+- [ ] Single hand-built level, 3–5 waves, win/lose conditions
+
+## 5. Post-MVP / Stretch Goals
+
+- Multiple creature tiers with distinct roles (ranged, support/healer, elite)
+- Traps and environmental hazards
+- Procedurally generated levels
+- Fog of war / limited intruder knowledge of the dungeon
+- Save/load via `localStorage`, multiple save slots
+- Mobile touch controls
+- Sound design and ambient dungeon audio
+- Meta-progression across levels (persistent unlocks)
+- Level editor
+
+## 6. Explicit Non-Goals (for now)
+
+- No multiplayer
+- No backend/server component
+- No direct unit control or manual targeting during combat
+- No 3D models — sprite-based isometric only
+
+---
+
+## 7. Open Design Questions
+
+- How aggressively should path-cost weighting let the player "shape" intruder routes vs. requiring literal wall/corridor control?
+- ~~Wave pacing: fixed schedule vs. greed-triggered?~~ **Resolved:** greed-triggered, per the Narrative Framing (§1.1) — hoard size drives attention and escalation.
+- Should creatures have needs/happiness (à la the genre's namesake) or stay purely functional for a leaner MVP?
