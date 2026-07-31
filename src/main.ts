@@ -18,6 +18,7 @@ class GameScene extends Phaser.Scene {
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
+  private touchButtons: Phaser.GameObjects.Text[] = [];
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
@@ -42,23 +43,27 @@ class GameScene extends Phaser.Scene {
     this.tiles[HEART.x][HEART.y].kind = 'heart';
     for (const [row, col] of [[10, 9], [10, 8], [9, 10], [11, 10], [0, 0]]) this.digAt(row, col, true);
 
-    this.hud = this.add.text(16, 14, '', {
-      fontFamily: 'monospace', fontSize: '16px', color: '#f5e6c8',
-      backgroundColor: '#241a20cc', padding: { x: 12, y: 10 },
+    const compact = this.isCompact();
+    this.hud = this.add.text(10, 10, '', {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '16px', color: '#f5e6c8',
+      backgroundColor: '#241a20cc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 10 },
+      wordWrap: { width: compact ? this.scale.width - 20 : 720 },
     }).setScrollFactor(0).setDepth(10_000);
-    this.banner = this.add.text(16, 120, '', {
-      fontFamily: 'monospace', fontSize: '14px', color: '#dbc392',
-      backgroundColor: '#241a20aa', padding: { x: 12, y: 8 }, wordWrap: { width: 560 },
+    this.banner = this.add.text(10, compact ? 88 : 120, '', {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392',
+      backgroundColor: '#241a20aa', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
+      wordWrap: { width: compact ? this.scale.width - 20 : 560 },
     }).setScrollFactor(0).setDepth(10_000);
 
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
     this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => { if (pointer.isDown) this.handlePointer(pointer); });
     this.input.on('pointerup', () => { this.lastDugKey = ''; });
-    this.input.keyboard?.on('keydown-D', () => { this.mode = 'dig'; this.message = 'Dig mode: click/drag rock to carve corridors.'; });
-    this.input.keyboard?.on('keydown-R', () => { this.mode = 'rat'; this.message = 'Rat mode: click dug tiles to station rats (2 gold).'; });
+    this.input.keyboard?.on('keydown-D', () => this.setMode('dig'));
+    this.input.keyboard?.on('keydown-R', () => this.setMode('rat'));
     this.input.keyboard?.on('keydown-H', () => this.spawnHero());
     this.input.keyboard?.on('keydown-SPACE', () => this.startWave());
     this.input.keyboard?.on('keydown-C', () => this.scene.restart());
+    if (compact) this.createTouchControls();
 
     this.redrawTiles();
     this.updateHud();
@@ -124,6 +129,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private handlePointer(pointer: Phaser.Input.Pointer) {
+    if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
     const tile = this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
@@ -230,8 +236,65 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
-    this.hud.setText(['Accidental Overlord — greybox', `Mode: ${this.mode.toUpperCase()}   Gold: ${this.gold}   Greed: ${this.greed}   Heart: ${this.heartHp}   Wave: ${this.wave}`, 'D: dig   R: rat   SPACE: wave   H: single hero   C: reset']);
+    const lines = this.isCompact()
+      ? [
+          `AO greybox  ${this.mode.toUpperCase()}  G:${this.gold}  Gr:${this.greed}  H:${this.heartHp}  W:${this.wave}`,
+          'Tap buttons below. Drag map to dig/place.',
+        ]
+      : [
+          'Accidental Overlord — greybox',
+          `Mode: ${this.mode.toUpperCase()}   Gold: ${this.gold}   Greed: ${this.greed}   Heart: ${this.heartHp}   Wave: ${this.wave}`,
+          'D: dig   R: rat   SPACE: wave   H: single hero   C: reset',
+        ];
+    this.hud.setText(lines);
     this.banner.setText(this.message);
+  }
+
+  private setMode(mode: Mode) {
+    this.mode = mode;
+    this.message = mode === 'dig'
+      ? 'Dig mode: tap/drag rock to carve corridors.'
+      : 'Rat mode: tap dug tiles to station rats (2 gold).';
+    this.updateTouchButtons();
+  }
+
+  private createTouchControls() {
+    const labels: Array<[string, () => void]> = [
+      ['DIG', () => this.setMode('dig')],
+      ['RAT', () => this.setMode('rat')],
+      ['WAVE', () => this.startWave()],
+      ['HERO', () => this.spawnHero()],
+      ['RESET', () => this.scene.restart()],
+    ];
+    const buttonWidth = Math.max(58, Math.floor((this.scale.width - 24) / labels.length));
+    labels.forEach(([label, action], index) => {
+      const button = this.add.text(10 + index * buttonWidth, this.scale.height - 58, label, {
+        fontFamily: 'monospace',
+        fontSize: '12px',
+        color: '#f5e6c8',
+        backgroundColor: '#352735dd',
+        padding: { x: 8, y: 10 },
+        align: 'center',
+        fixedWidth: buttonWidth - 4,
+      }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
+      button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+        pointer.event.stopPropagation();
+        action();
+      });
+      this.touchButtons.push(button);
+    });
+    this.updateTouchButtons();
+  }
+
+  private updateTouchButtons() {
+    for (const button of this.touchButtons) {
+      const active = button.text === this.mode.toUpperCase();
+      button.setStyle({ backgroundColor: active ? '#6b4d35ee' : '#352735dd' });
+    }
+  }
+
+  private isCompact() {
+    return this.scale.width < 700 || this.scale.height < 720;
   }
 
   private drawDiamond(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) {

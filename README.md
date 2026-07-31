@@ -20,6 +20,7 @@ Controls:
 - `SPACE` — start a greed-scaled wave.
 - `H` — spawn one hero for quick testing.
 - `C` — reset the prototype.
+- On compact/mobile screens, use the bottom touch buttons: DIG, RAT, WAVE, HERO, RESET.
 
 Current slice: a 20×20 isometric rock grid, a Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the Heart.
 
@@ -29,6 +30,18 @@ Current slice: a 20×20 isometric rock grid, a Heart, click-digging, hero pathfi
 - [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.
+
+## CI and Alice Tailscale preview
+
+GitHub Actions runs `npm ci` and `npm run build` on pushes and PRs.
+
+To deploy a private preview server on Alice over Tailscale:
+
+```bash
+./scripts/deploy-alice-tailscale.sh
+```
+
+The script builds the app and installs/restarts a user-level `accidental-overlord.service` bound to Alice's current Tailscale IP on port `5174`.
 
 ---
 
