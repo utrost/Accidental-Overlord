@@ -18,6 +18,8 @@ export const ROWS = 20;
 export const COLS = 20;
 export const HEART: GridPoint = { row: 10, col: 10 };
 export const HERO_ENTRY: GridPoint = { row: 0, col: 0 };
+export const MIN_CAMERA_ZOOM = 0.55;
+export const MAX_CAMERA_ZOOM = 1.8;
 
 export const resourceLabels = {
   loot: 'Loot',
@@ -37,6 +39,32 @@ const starterRoute: GridPoint[] = [
 
 export function createInitialResources(): Resources {
   return { loot: 18, materials: 0, rumor: 0 };
+}
+
+export function clampCameraZoom(zoom: number): number {
+  return Math.min(MAX_CAMERA_ZOOM, Math.max(MIN_CAMERA_ZOOM, zoom));
+}
+
+export function nextCameraZoomFromWheel(currentZoom: number, deltaY: number): number {
+  const direction = deltaY > 0 ? -1 : 1;
+  return clampCameraZoom(currentZoom + direction * 0.1);
+}
+
+export function nextCameraZoomFromPinch(currentZoom: number, previousDistance: number, currentDistance: number): number {
+  if (previousDistance <= 0 || currentDistance <= 0) return currentZoom;
+  return clampCameraZoom(currentZoom * (currentDistance / previousDistance));
+}
+
+export function applyCameraPan(
+  camera: { scrollX: number; scrollY: number },
+  drag: { dx: number; dy: number },
+  zoom: number,
+): { scrollX: number; scrollY: number } {
+  const safeZoom = Math.max(zoom, MIN_CAMERA_ZOOM);
+  return {
+    scrollX: camera.scrollX - drag.dx / safeZoom,
+    scrollY: camera.scrollY - drag.dy / safeZoom,
+  };
 }
 
 export function createInitialRunStats(): RunStats {

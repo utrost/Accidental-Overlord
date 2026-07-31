@@ -3,15 +3,19 @@ import {
   COLS,
   HEART,
   ROWS,
+  applyCameraPan,
+  clampCameraZoom,
   createInitialResources,
+  createInitialRunStats,
   createInitialTiles,
+  createWavePlan,
   digTile,
   findPath,
-  createInitialRunStats,
-  createWavePlan,
   finishWave,
   markHeroDefeated,
   markRatLost,
+  nextCameraZoomFromPinch,
+  nextCameraZoomFromWheel,
   resourceLabels,
 } from './gameLogic';
 
@@ -75,6 +79,30 @@ describe('dig economy', () => {
 
     expect(result).toBe(false);
     expect(resources).toEqual(before);
+  });
+});
+
+describe('camera controls', () => {
+  it('clamps zoom to a playable mobile-friendly range', () => {
+    expect(clampCameraZoom(0.2)).toBe(0.55);
+    expect(clampCameraZoom(1.1)).toBe(1.1);
+    expect(clampCameraZoom(2.5)).toBe(1.8);
+  });
+
+  it('zooms out on positive mouse-wheel delta and zooms in on negative delta', () => {
+    expect(nextCameraZoomFromWheel(1, 100)).toBeCloseTo(0.9);
+    expect(nextCameraZoomFromWheel(1, -100)).toBeCloseTo(1.1);
+  });
+
+  it('zooms proportionally from pinch distance changes', () => {
+    expect(nextCameraZoomFromPinch(1, 100, 125)).toBeCloseTo(1.25);
+    expect(nextCameraZoomFromPinch(1, 100, 80)).toBeCloseTo(0.8);
+    expect(nextCameraZoomFromPinch(1, 0, 80)).toBe(1);
+  });
+
+  it('converts screen drag deltas into camera scroll changes at current zoom', () => {
+    expect(applyCameraPan({ scrollX: 10, scrollY: 20 }, { dx: 30, dy: -15 }, 1)).toEqual({ scrollX: -20, scrollY: 35 });
+    expect(applyCameraPan({ scrollX: 10, scrollY: 20 }, { dx: 30, dy: -15 }, 0.6)).toEqual({ scrollX: -40, scrollY: 45 });
   });
 });
 

@@ -5,6 +5,8 @@ import {
   HERO_ENTRY,
   ROWS,
   Tile,
+  applyCameraPan,
+  clampCameraZoom,
   createInitialResources,
   createInitialRunStats,
   createInitialTiles,
@@ -14,6 +16,8 @@ import {
   finishWave,
   markHeroDefeated,
   markRatLost,
+  nextCameraZoomFromPinch,
+  nextCameraZoomFromWheel,
   resourceLabels,
   type GridPoint,
   type Resources,
@@ -21,7 +25,7 @@ import {
 } from './gameLogic';
 import './style.css';
 
-type Mode = 'dig' | 'rat';
+type Mode = 'dig' | 'rat' | 'pan';
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = { row: number; col: number; hp: number; cooldown: number; sprite: Phaser.GameObjects.Arc };
 type Hero = { row: number; col: number; hp: number; progress: number; path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
@@ -35,6 +39,7 @@ class GameScene extends Phaser.Scene {
   private pathGraphics!: Phaser.GameObjects.Graphics;
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
+  private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
@@ -48,32 +53,54 @@ class GameScene extends Phaser.Scene {
   private heartHp = 20;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
+  private panPointer?: { x: number; y: number };
+  private previousPinchDistance = 0;
+  private previousPinchCenter?: { x: number; y: number };
 
   create() {
     this.cameras.main.setBackgroundColor('#151018');
     this.tileGraphics = this.add.graphics();
     this.pathGraphics = this.add.graphics().setDepth(1500);
+    this.uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height).setScroll(0, 0).setZoom(1);
+    this.uiCamera.ignore([this.tileGraphics, this.pathGraphics]);
 
     this.tiles = createInitialTiles();
+    this.configureCamera();
 
     const compact = this.isCompact();
     this.hud = this.add.text(10, 10, '', {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '16px', color: '#f5e6c8',
       backgroundColor: '#241a20cc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 10 },
-      wordWrap: { width: compact ? this.scale.width - 20 : 720 },
+      wordWrap: { width: compact ? this.uiWidth() - 20 : 720 },
     }).setScrollFactor(0).setDepth(10_000);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392',
       backgroundColor: '#241a20aa', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
-      wordWrap: { width: compact ? this.scale.width - 20 : 560 },
+      wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
     }).setScrollFactor(0).setDepth(10_000);
+    this.cameras.main.ignore([this.hud, this.banner]);
 
+    this.input.addPointer(2);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
-    this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => { if (pointer.isDown) this.handlePointer(pointer); });
-    this.input.on('pointerup', () => { this.lastDugKey = ''; });
+    this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
+      if (this.handlePinch()) return;
+      if (pointer.isDown) this.handlePointer(pointer);
+    });
+    this.input.on('pointerup', () => {
+      this.lastDugKey = '';
+      this.panPointer = undefined;
+      this.previousPinchDistance = 0;
+      this.previousPinchCenter = undefined;
+    });
+    this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
+      this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy));
+    });
     this.input.keyboard?.on('keydown-D', () => this.setMode('dig'));
     this.input.keyboard?.on('keydown-R', () => this.setMode('rat'));
+    this.input.keyboard?.on('keydown-P', () => this.setMode('pan'));
     this.input.keyboard?.on('keydown-H', () => this.spawnHero());
+    this.input.keyboard?.on('keydown-PLUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1));
+    this.input.keyboard?.on('keydown-MINUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1));
     this.input.keyboard?.on('keydown-SPACE', () => this.startWave());
     this.input.keyboard?.on('keydown-C', () => this.scene.restart());
     if (compact) this.createTouchControls();
@@ -153,6 +180,11 @@ class GameScene extends Phaser.Scene {
   }
   private handlePointer(pointer: Phaser.Input.Pointer) {
     if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
+    if (this.mode === 'pan') {
+      this.panCamera(pointer);
+      return;
+    }
+
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
     const tile = this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
@@ -160,6 +192,22 @@ class GameScene extends Phaser.Scene {
       const key = `${tile.row},${tile.col}`;
       if (key !== this.lastDugKey) { this.digAt(tile.row, tile.col); this.lastDugKey = key; }
     } else this.placeRat(tile.row, tile.col);
+  }
+
+  private panCamera(pointer: Phaser.Input.Pointer) {
+    if (!this.panPointer) {
+      this.panPointer = { x: pointer.x, y: pointer.y };
+      this.message = 'Pan mode: drag the map. Mouse wheel or pinch to zoom.';
+      return;
+    }
+
+    const next = applyCameraPan(
+      { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
+      { dx: pointer.x - this.panPointer.x, dy: pointer.y - this.panPointer.y },
+      this.cameras.main.zoom,
+    );
+    this.cameras.main.setScroll(next.scrollX, next.scrollY);
+    this.panPointer = { x: pointer.x, y: pointer.y };
   }
 
   private startWave() {
@@ -199,6 +247,7 @@ class GameScene extends Phaser.Scene {
     if (fromWave) this.heroesSpawnedThisWave += 1;
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
     const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(HERO_ENTRY.row + HERO_ENTRY.col + 2000);
+    this.uiCamera.ignore(sprite);
     this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: 6 + this.wave, progress: 0, path, sprite });
     this.redrawTiles();
   }
@@ -216,6 +265,7 @@ class GameScene extends Phaser.Scene {
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(row + col + 2500);
+    this.uiCamera.ignore(sprite);
     this.rats.push({ row, col, hp: 5, cooldown: 0, sprite });
     this.resources.loot -= 2;
     this.message = 'Rat stationed. It will fight autonomously if heroes pass nearby.';
@@ -280,18 +330,62 @@ class GameScene extends Phaser.Scene {
     }
   }
 
+  private configureCamera() {
+    const camera = this.cameras.main;
+    const initialZoom = this.isCompact() ? 0.72 : 0.95;
+    camera.setZoom(initialZoom);
+    camera.centerOn(this.scale.width / 2, this.scale.height / 2 + 160);
+  }
+
+  private handlePinch() {
+    const p1 = this.input.pointer1;
+    const p2 = this.input.pointer2;
+    if (!p1?.isDown || !p2?.isDown) return false;
+
+    const distance = Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y);
+    const center = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+
+    if (this.previousPinchDistance > 0) {
+      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.previousPinchDistance, distance));
+    }
+
+    if (this.previousPinchCenter) {
+      const next = applyCameraPan(
+        { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
+        { dx: center.x - this.previousPinchCenter.x, dy: center.y - this.previousPinchCenter.y },
+        this.cameras.main.zoom,
+      );
+      this.cameras.main.setScroll(next.scrollX, next.scrollY);
+    }
+
+    this.previousPinchDistance = distance;
+    this.previousPinchCenter = center;
+    this.message = 'Pinch zoom / two-finger pan active.';
+    return true;
+  }
+
+  private zoomAt(screenX: number, screenY: number, zoom: number) {
+    const camera = this.cameras.main;
+    const before = camera.getWorldPoint(screenX, screenY);
+    camera.setZoom(clampCameraZoom(zoom));
+    const after = camera.getWorldPoint(screenX, screenY);
+    camera.scrollX += before.x - after.x;
+    camera.scrollY += before.y - after.y;
+  }
+
   private updateHud() {
-    const summary = `Defeated:${this.stats.heroesDefeated} Rats lost:${this.stats.ratsLost} Survived:${this.stats.wavesSurvived}`;
+    const summary = `Def:${this.stats.heroesDefeated} Rats:${this.stats.ratsLost} Surv:${this.stats.wavesSurvived}`;
+    const compactPhase = this.phase === 'wave-active' ? 'WAVE' : this.phase === 'wave-complete' ? 'DONE' : this.phase === 'game-over' ? 'OVER' : 'PREP';
     const lines = this.isCompact()
       ? [
-          `AO ${this.phase.toUpperCase()} ${this.mode.toUpperCase()}  ${resourceLabels.loot}:${this.resources.loot}  Mat:${this.resources.materials}  ${resourceLabels.rumor}:${this.resources.rumor}  Box:${this.heartHp}  W:${this.wave}`,
+          `AO ${compactPhase} ${this.mode.toUpperCase()}  L:${this.resources.loot} M:${this.resources.materials} R:${this.resources.rumor} Box:${this.heartHp} W:${this.wave}`,
           summary,
         ]
       : [
           'Accidental Overlord — greybox',
           `Phase: ${this.phase}   Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
           `${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
-          'D: dig   R: rat   SPACE: wave   H: single hero   C: reset',
+          'D: dig   R: rat   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
         ];
     this.hud.setText(lines);
     this.banner.setText(this.message);
@@ -299,9 +393,12 @@ class GameScene extends Phaser.Scene {
 
   private setMode(mode: Mode) {
     this.mode = mode;
+    this.panPointer = undefined;
     this.message = mode === 'dig'
       ? 'Dig mode: tap/drag rock to carve corridors.'
-      : 'Rat mode: tap dug tiles to station rats (2 loot).';
+      : mode === 'rat'
+        ? 'Rat mode: tap dug tiles to station rats (2 loot).'
+        : 'Pan mode: drag the map. Pinch or mouse wheel to zoom.';
     this.updateTouchButtons();
   }
 
@@ -309,11 +406,11 @@ class GameScene extends Phaser.Scene {
     const labels: Array<[string, () => void]> = [
       ['DIG', () => this.setMode('dig')],
       ['RAT', () => this.setMode('rat')],
+      ['PAN', () => this.setMode('pan')],
       ['WAVE', () => this.startWave()],
-      ['HERO', () => this.spawnHero()],
       ['RESET', () => this.scene.restart()],
     ];
-    const buttonWidth = Math.max(58, Math.floor((this.scale.width - 24) / labels.length));
+    const buttonWidth = Math.floor((this.uiWidth() - 20) / labels.length);
     labels.forEach(([label, action], index) => {
       const button = this.add.text(10 + index * buttonWidth, this.scale.height - 58, label, {
         fontFamily: 'monospace',
@@ -324,6 +421,7 @@ class GameScene extends Phaser.Scene {
         align: 'center',
         fixedWidth: buttonWidth - 4,
       }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
+      this.cameras.main.ignore(button);
       button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         pointer.event.stopPropagation();
         action();
@@ -338,6 +436,11 @@ class GameScene extends Phaser.Scene {
       const active = button.text === this.mode.toUpperCase();
       button.setStyle({ backgroundColor: active ? '#6b4d35ee' : '#352735dd' });
     }
+  }
+
+  private uiWidth() {
+    const measured = document.documentElement.clientWidth || window.innerWidth || this.scale.width;
+    return this.isCompact() ? Math.min(measured, 390) : measured;
   }
 
   private isCompact() {

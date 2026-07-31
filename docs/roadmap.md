@@ -14,6 +14,7 @@ The repo has a first playable greybox prototype:
 - Simple melee combat.
 - Rumor-scaled waves.
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
+- Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 
 This is intentionally ugly and small. Its job is to validate whether layout-first defense feels promising.
 
