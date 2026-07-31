@@ -120,10 +120,11 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Treasury-targeting thief** — first hero role that attacks/stolen loot objectives instead of only the Turnip Box.
-2. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
-3. **Wave composition v0** — add first hero role variation from Rumor thresholds.
-4. **Trap v0** — one material/labor-style trap with reset cost.
-5. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
+1. **Architecture slice** — extract balance constants, isometric coordinate math, and initial simulation state/events before the next major gameplay feature.
+2. **Treasury-targeting thief** — first hero role that attacks/stolen loot objectives instead of only the Turnip Box.
+3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
+4. **Wave composition v0** — add first hero role variation from Rumor thresholds.
+5. **Trap v0** — one material/labor-style trap with reset cost.
+6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: Treasury-targeting Thief. Guard zones now make defender territory meaningful; a thief will make room placement and alternate hero objectives meaningful.
+Recommended next task: Architecture slice. Guard zones now make defender territory meaningful; before adding Treasury-targeting Thief, move more entity behavior out of `src/main.ts` so new hero objectives land on a cleaner simulation layer.

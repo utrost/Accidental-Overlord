@@ -1,0 +1,246 @@
+# Development Guidelines
+
+These guidelines exist to keep Accidental Overlord clean and extensible while it is still small.
+
+## Primary rule
+
+Keep gameplay rules testable without Phaser.
+
+If a feature changes what happens in the game, prefer adding or extending pure logic in `src/gameLogic.ts` or a new `src/simulation/*` module before wiring it into `src/main.ts`.
+
+## Current quality gate
+
+Before committing any change:
+
+```bash
+npm test
+npm run build
+```
+
+For documentation changes, also run the markdown link check used in prior commits:
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import re, sys
+errors=[]
+for md in Path('.').glob('**/*.md'):
+    if any(part in {'.git','node_modules','dist'} for part in md.parts):
+        continue
+    text=md.read_text(encoding='utf-8')
+    for match in re.finditer(r'\[[^\]]+\]\(([^)#][^)]*)\)', text):
+        target=match.group(1)
+        if '://' in target or target.startswith('mailto:'):
+            continue
+        path=(md.parent/target.split('#')[0]).resolve()
+        if target.split('#')[0] and not path.exists():
+            errors.append(f'{md}:{target}')
+if errors:
+    print('\n'.join(errors))
+    sys.exit(1)
+print('Markdown links OK')
+PY
+```
+
+When deploying to Alice preview:
+
+```bash
+./scripts/deploy-alice-tailscale.sh
+curl -I --max-time 10 http://100.123.149.120:5174/
+```
+
+## TDD rule
+
+For new gameplay behavior:
+
+1. Write or extend a Vitest test first.
+2. Run the focused test and confirm it fails for the expected reason.
+3. Implement the smallest code that makes it pass.
+4. Run `npm test`.
+5. Wire Phaser rendering/input only after pure behavior is covered.
+6. Run `npm run build` and visually smoke-test the browser preview.
+
+Good examples already in `src/gameLogic.test.ts`:
+
+- starter route reaches the Turnip Box
+- pathfinding avoids rock
+- dig economy
+- room placement/costs
+- guard-zone radius/placement
+- camera helper math
+- wave completion/rewards
+
+## What belongs in pure logic
+
+Put these in pure modules:
+
+- map creation
+- pathfinding
+- resource changes
+- room effects
+- guard zone assignment and radius checks
+- wave planning and completion
+- hero/creature stats and behavior rules
+- placement validation
+- command result/failure reasons
+- isometric coordinate math once extracted
+
+## What belongs in Phaser code
+
+Keep these in Phaser-facing modules:
+
+- sprite creation/destruction
+- graphics drawing
+- camera setup and movement
+- input event binding
+- UI text and touch buttons
+- tweens/shake/sound
+- asset loading
+- browser smoke-test concerns
+
+## Avoid these early traps
+
+### Do not let `src/main.ts` become the game engine
+
+`src/main.ts` is already large because greybox speed mattered. New features should reduce its responsibility, not increase it.
+
+If a new feature adds more than one of the following to `src/main.ts`, consider extracting first:
+
+- new entity state
+- new combat rule
+- new targeting rule
+- new placement rule
+- new resource effect
+- new wave behavior
+- new objective
+
+### Do not duplicate placement checks
+
+Room, guard-zone, trap, rat, and future door placement should not each invent their own checks in UI code. Centralize validation and return reasons.
+
+Preferred shape:
+
+```ts
+type PlacementFailure =
+  | 'out-of-bounds'
+  | 'not-dug'
+  | 'occupied'
+  | 'not-enough-materials'
+  | 'not-enough-loot';
+```
+
+### Do not hardcode future content in conditionals everywhere
+
+Small unions are fine, but avoid scattering every new room/hero/creature across many switch statements. Move toward typed definition registries:
+
+```ts
+const roomDefinitions = {
+  treasury: { label: 'Treasury', materialCost: 4, waveRumor: 1 },
+  lair: { label: 'Lair', materialCost: 3, ratCapacity: 1 },
+} as const;
+```
+
+### Do not import Phaser into simulation code
+
+If a pure module imports Phaser, stop and split the type/state into renderer-free and renderer-specific parts.
+
+Bad:
+
+```ts
+type Rat = { row: number; col: number; sprite: Phaser.GameObjects.Arc };
+```
+
+Better:
+
+```ts
+type CreatureState = { id: string; row: number; col: number; kind: CreatureKind; hp: number };
+type CreatureSprites = Map<string, Phaser.GameObjects.Arc>;
+```
+
+## TypeScript conventions
+
+- Keep `strict` mode on.
+- Prefer explicit domain types over loosely shaped objects.
+- Use discriminated unions for game commands/events.
+- Avoid `as` casts unless bridging renderer/input code to a narrow pure type.
+- Prefer named constants in content/balance modules over magic numbers in scene code.
+- Keep helper functions small and behavior-named.
+
+## Testing conventions
+
+Tests should describe behavior, not implementation.
+
+Good:
+
+```ts
+it('places guard zones only on dug tiles and spends materials', () => { ... });
+```
+
+Less useful:
+
+```ts
+it('updates array cell', () => { ... });
+```
+
+Test categories to maintain:
+
+- starter scenario contracts
+- pathfinding contracts
+- economy/resource contracts
+- placement validation
+- wave lifecycle
+- hero objectives
+- creature behavior
+- camera/coordinate math
+- renderer smoke checks through browser tooling when UI changes
+
+## Documentation conventions
+
+Keep README concise. Put detailed design in `docs/`.
+
+Recommended docs:
+
+- `docs/story.md` — premise/tone/escalation/barks
+- `docs/mechanics.md` — verbs/resources/rooms/heroes/creatures
+- `docs/economy-and-combat.md` — resource/combat design
+- `docs/art-direction.md` — vibe/readability/UI tone
+- `docs/low-poly-aesthetic.md` — visual language
+- `docs/architecture.md` — system boundaries and future structure
+- `docs/development-guidelines.md` — engineering rules
+- `docs/code-quality-review.md` — current critical review and refactor priorities
+- `docs/roadmap.md` — phases and next tasks
+
+When a core premise changes, update all layers:
+
+1. story docs
+2. mechanics docs
+3. architecture/roadmap if affected
+4. README/current slice
+5. in-game HUD/messages
+6. tests/build/link checks
+
+## Git and CI expectations
+
+Every meaningful slice should be:
+
+1. Tested locally.
+2. Built locally.
+3. Deployed to Alice preview if it affects playability/UI.
+4. Committed with a clear message.
+5. Pushed.
+6. Verified in GitHub Actions.
+
+Known harmless warning:
+
+- Vite chunk-size warning from Phaser bundle size. Ignore until performance or load time becomes a real issue.
+
+## Near-term refactor sequence
+
+Before adding many more features, prefer this order:
+
+1. Extract `src/content/balance.ts` for HP/costs/cooldowns/spawn timing.
+2. Extract `src/iso/coordinates.ts` and test tile/screen round trips.
+3. Define `GameState`, `GameCommand`, and `SimEvent` types.
+4. Move hero/rat update behavior from `GameScene.update()` into pure simulation.
+5. Keep Phaser sprites in a renderer-side registry keyed by entity id.
+6. Add Treasury-targeting Thief on top of that cleaner simulation model.

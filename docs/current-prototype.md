@@ -1,0 +1,209 @@
+# Current Prototype Guide
+
+This guide describes what is playable right now. It is intentionally factual and implementation-facing so testing feedback can be mapped to code and design documents.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL, usually:
+
+```text
+http://localhost:5173/
+```
+
+## Alice/Tailscale preview
+
+Deploy/update the private preview:
+
+```bash
+./scripts/deploy-alice-tailscale.sh
+```
+
+Current preview URL:
+
+```text
+http://100.123.149.120:5174/
+```
+
+## Controls
+
+Desktop:
+
+- `D` — Dig mode
+- `R` — Rat placement mode
+- `G` — Guard Zone mode
+- `T` — Treasury room mode
+- `L` — Lair room mode
+- `P` — Pan mode
+- mouse wheel — zoom
+- `+` / `-` — zoom
+- `SPACE` — start wave
+- `H` — spawn one hero for quick testing
+- `C` — reset
+
+Mobile/compact:
+
+- `DIG`
+- `RAT`
+- `GUARD`
+- `ROOM` — cycles Treasury/Lair
+- `PAN`
+- `WAVE`
+- `RESET`
+
+Touch gestures:
+
+- drag in `PAN` mode to move the map
+- pinch to zoom
+- two-finger movement pans while pinching
+
+## Current resources
+
+### Loot
+
+Flexible currency from defeated heroes and aftermath rewards. Digging currently costs Loot, and rats cost Loot.
+
+### Materials
+
+Construction resource. Digging rock produces Materials. Treasury, Lair, and Guard Zones cost Materials.
+
+### Rumor
+
+Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts.
+
+### Turnip Box
+
+The loss target. Mechanically it is the dungeon Heart. Narratively it is the farmer's original box of turnips, wildly misidentified by heroes as the First Turnip/relic.
+
+## Current structures
+
+### Dug tile
+
+Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile. Rock blocks movement.
+
+### Treasury
+
+- Build on dug tiles.
+- Costs Materials.
+- Adds one Rumor at wave start per Treasury tile.
+- Future purpose: alternate thief objective and lure/liability.
+
+### Lair
+
+- Build on dug tiles.
+- Costs Materials.
+- Adds rat capacity.
+- Current capacity formula: base capacity plus Lair tile count.
+
+### Guard Zone
+
+- Build on dug tiles.
+- Costs Materials.
+- Shows a territory radius.
+- Rats placed near/in a Guard Zone get it as home territory.
+- Guarded rats respond to heroes in that territory and return home when idle.
+- Rats without a Guard Zone still behave like old adjacent defenders.
+
+## Current entities
+
+### Rat
+
+- Costs Loot.
+- Has HP, attack cooldown, and simple movement cooldown.
+- Fights heroes autonomously.
+- If assigned to a Guard Zone, responds within that territory.
+- Can die; lost rats are tracked in run summary.
+
+### Hero / Fighter
+
+- Current only hero role.
+- Spawns from entry.
+- Paths to the Turnip Box.
+- Attacks adjacent rats.
+- Damages the Turnip Box when reaching it.
+- Drops Loot and increases Rumor when defeated.
+
+## Wave lifecycle
+
+Current phases:
+
+- `preparing`
+- `wave-active`
+- `wave-complete`
+- `game-over`
+
+Rules:
+
+1. Start wave with `SPACE` or `WAVE`.
+2. If no route exists, heroes argue outside and Rumor rises.
+3. Wave number and Rumor determine scheduled hero count.
+4. Heroes spawn over time.
+5. Wave completes when all scheduled heroes have spawned and no heroes remain.
+6. Aftermath reward grants Loot and Materials.
+7. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
+
+## Current rendering
+
+- Logical grid is 20×20.
+- Isometric rendering is a projection of a 2D grid.
+- Blue line shows current hero path from entry to Turnip Box.
+- Procedural diamonds remain the readability fallback.
+- Temporary CC0 OpenGameArt sprites add texture but are not final art.
+- HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
+
+## Known limitations
+
+- `src/main.ts` still owns too much simulation behavior.
+- Rats/hero behavior is simple and partly Phaser-coupled.
+- There is only one hero role.
+- No traps yet.
+- No Treasury-targeting thief yet.
+- No save/load.
+- No sound.
+- No custom final tiles/sprites yet.
+- No true room rectangles/contiguity rules yet; rooms are currently tile overlays.
+- No explicit station assignment UI; rat home is inferred from nearest/covering Guard Zone.
+
+## Current test coverage
+
+Covered by Vitest:
+
+- starter route reaches Turnip Box
+- grid dimensions
+- pathfinding avoids rock
+- resource labels
+- dig economy
+- room placement/costs/counts
+- rat capacity from Lair
+- Treasury wave Rumor
+- guard-zone grid/placement/radius/nearest lookup
+- camera zoom/pan helpers
+- wave scaling and wave completion rewards
+- run summary counters
+
+Not yet covered:
+
+- Phaser rendering details
+- touch layout by automated tests
+- sprite lifecycle
+- full hero/rat movement simulation outside Phaser
+- actual browser interaction sequences
+
+## Recommended next testing notes
+
+While testing manually, note:
+
+- Can you tell what mode you are in?
+- Can you see the path after OGA sprites are visible?
+- Do guard-zone radius overlays help or clutter?
+- Do rats return sensibly after responding?
+- Does building Treasury/Lair/Guard Zone feel like a meaningful tradeoff?
+- Does mobile button density still work with seven buttons?
+- Are there situations where the hero or rat appears stuck?
+- Is it clear why a placement failed?
+
+These observations should feed the next architecture slice and then Treasury-targeting Thief.

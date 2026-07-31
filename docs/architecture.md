@@ -1,0 +1,233 @@
+# Architecture
+
+Accidental Overlord is currently a small Phaser greybox, but the architecture should be treated as if the game may grow into a larger simulation or get a later 3D renderer spike.
+
+## Architectural thesis
+
+The game is not “Phaser logic with some helpers.” The intended shape is:
+
+1. **Pure game rules and simulation** own what happens.
+2. **Renderer/input layers** show that state and convert player input into commands.
+3. **Content data** defines rooms, creatures, heroes, costs, tuning, and assets.
+
+This protects the core design principle: **the dungeon is the tower**. Layout, economy, room placement, guard territory, and autonomous creatures should be testable without a browser canvas.
+
+## Current implementation state
+
+Current source files:
+
+- `src/gameLogic.ts`
+  - Pure TypeScript helpers for map setup, resources, rooms, guard zones, pathfinding, wave rewards, and camera math.
+  - Has no Phaser import. This is good and should stay true.
+- `src/gameLogic.test.ts`
+  - Vitest coverage for starter scenario, pathfinding, resources, rooms, guard zones, camera helpers, and wave lifecycle.
+- `src/main.ts`
+  - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, combat loop, hero movement, rat behavior, wave spawning, and camera controls.
+  - This file is productive for greybox speed, but it is now carrying too many responsibilities.
+- `public/assets/oga/`
+  - Temporary CC0 prototype sprites and credits.
+
+## Desired medium-term shape
+
+Target module boundaries:
+
+```text
+src/
+  content/
+    balance.ts              # numeric tuning: HP, costs, cooldowns, wave limits
+    assets.ts               # Phaser asset keys and source paths
+    rooms.ts                # room definitions and effects
+    creatures.ts            # rat/bruiser/etc definitions
+    heroes.ts               # fighter/thief/etc definitions
+  simulation/
+    GameState.ts            # renderer-free state model
+    commands.ts             # dig/build/place/start-wave commands
+    updateSimulation.ts     # tick: movement, combat, objectives, events
+    events.ts               # sim events emitted for renderer/UI
+    placement.ts            # centralized placement/occupancy validation
+    pathfinding.ts          # pathing independent of map globals
+  iso/
+    coordinates.ts          # tileToScreen/screenToTile/depth helpers
+  phaser/
+    GameScene.ts            # scene composition only
+    DungeonRenderer.ts      # tile/entity/path/overlay drawing
+    HudView.ts              # HUD, banner, touch controls
+    InputController.ts      # keyboard/touch/pointer to commands
+  gameLogic.ts              # temporary bridge while extracting modules
+```
+
+This does not need to be created all at once. Extract modules when a feature touches the responsibility.
+
+## Renderer independence rule
+
+Game rules must not depend on Phaser objects.
+
+Allowed in pure modules:
+
+- numbers, strings, booleans
+- TypeScript types/interfaces
+- arrays/maps/sets
+- plain objects
+- deterministic helper functions
+
+Forbidden in pure modules:
+
+- `Phaser.*`
+- sprites, cameras, graphics, tweens
+- DOM/window/document
+- timers tied to browser APIs
+- random values without injected seed/source
+
+## State model direction
+
+The current state is split across `GameScene` fields:
+
+- tiles
+- rooms
+- guard zones
+- resources
+- stats
+- phase
+- wave
+- heart HP
+- heroes
+- rats
+
+Longer term, collect these into a renderer-free `GameState`:
+
+```ts
+type GameState = {
+  tiles: Tile[][];
+  rooms: RoomGrid;
+  guardZones: GuardZoneGrid;
+  resources: Resources;
+  stats: RunStats;
+  phase: GamePhase;
+  wave: number;
+  heartHp: number;
+  heroes: HeroState[];
+  creatures: CreatureState[];
+};
+```
+
+Renderer-specific sprite references should live outside simulation state, keyed by entity id:
+
+```ts
+type SpriteRegistry = Map<EntityId, Phaser.GameObjects.GameObject>;
+```
+
+## Commands and events
+
+Player input should become commands:
+
+```ts
+type GameCommand =
+  | { type: 'dig'; row: number; col: number }
+  | { type: 'place-room'; row: number; col: number; room: RoomKind }
+  | { type: 'place-guard-zone'; row: number; col: number }
+  | { type: 'place-creature'; row: number; col: number; creature: CreatureKind }
+  | { type: 'start-wave' }
+  | { type: 'reset' };
+```
+
+Simulation should return events:
+
+```ts
+type SimEvent =
+  | { type: 'message'; text: string }
+  | { type: 'hero-spawned'; heroId: string }
+  | { type: 'hero-defeated'; heroId: string; cause: string }
+  | { type: 'creature-lost'; creatureId: string }
+  | { type: 'heart-damaged'; amount: number }
+  | { type: 'wave-complete'; wave: number };
+```
+
+Phaser reacts to events with sprites, tweens, sounds, and HUD messages. The simulation does not know how these are displayed.
+
+## Map and occupancy direction
+
+The current terrain/room/guard data is split across parallel grids. That is acceptable for the greybox, but placement rules must be centralized before traps/thieves/doors are added.
+
+Near-term rule:
+
+- Do not let UI methods independently invent placement rules.
+- Add pure validation functions such as `canPlaceStructure(...)` or `getPlacementFailure(...)`.
+- Return structured failure reasons instead of bare booleans when possible.
+
+Longer-term cell model:
+
+```ts
+type Cell = {
+  terrain: 'rock' | 'dug' | 'heart';
+  room?: RoomKind;
+  guardZone?: GuardZoneId;
+  trap?: TrapKind;
+  occupants: EntityId[];
+};
+```
+
+## Pathfinding direction
+
+Current pathfinding is simple BFS over global `ROWS`/`COLS` and avoids rock. That is enough for now.
+
+Before adding thieves and multiple objectives, refactor pathfinding to accept:
+
+- start point
+- goal point
+- passability function
+- map dimensions
+- optional movement costs
+
+This will support:
+
+- thieves targeting Treasury
+- fighters targeting Turnip Box
+- scouts avoiding traps
+- creatures returning to guard zones
+- multiple entries/objectives
+
+## Asset strategy
+
+Current OGA assets are temporary CC0 feel-testing assets. They must stay isolated under `public/assets/oga/` with credits.
+
+Rules:
+
+- CC0-only by default for checked-in prototype assets.
+- Mixed-license assets require explicit documentation before import.
+- Final visual identity should become custom Accidental Overlord art: rural root-cellar, turnips, farm tools, rats, cozy menace.
+- Keep procedural/debug overlays available until custom readability is proven.
+
+## Performance posture
+
+Current full redraw/destroy/recreate tile sprite approach is fine for a 20×20 greybox.
+
+Refactor trigger points:
+
+- larger maps
+- animated tiles
+- many traps/rooms/entities
+- mobile FPS issues
+- frequent hover redraws
+
+Expected next step is separating static terrain from dynamic overlays/path/entity layers.
+
+## Non-goals for now
+
+- No backend.
+- No multiplayer.
+- No full 3D migration.
+- No deep crafting simulation.
+- No full RPG ruleset.
+- No save/load until the core loop is proven.
+
+## Architecture decision record
+
+Current decisions:
+
+1. Browser playable via Phaser 3 + TypeScript + Vite.
+2. Logic grid is 2D; isometric is rendering only.
+3. Turnip Box is mechanically the Heart/loss target.
+4. Rumor is pressure, not spendable currency.
+5. Rooms and guard zones should create spatial/economic decisions.
+6. Phaser is temporary renderer/input glue, not the owner of game rules.
+7. A later 3D spike is allowed only if the simulation layer stays renderer-independent.
