@@ -28,6 +28,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, click-digging, 
 
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.
+- [Economy and Combat Design](docs/economy-and-combat.md) — resource model, monster/trap costs, real-time phases, lightweight combat rules.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

@@ -117,8 +117,10 @@ Exit criteria:
 
 1. **Starter scenario** — create a known-good pre-dug route and first wave so testing is easy.
 2. **Path preview** — show where heroes intend to walk; this directly supports layout strategy.
-3. **Wave resolution** — detect wave complete and pay rewards once, not only per kill.
-4. **Rooms v0** — rectangular Treasury/Lair designations with simple effects.
-5. **Tests** — extract pathfinding/grid math into pure functions and test them.
+3. **Resource label pass** — align prototype labels to Loot/Rumor/Turnip Box, matching [Economy and Combat Design](economy-and-combat.md).
+4. **Materials from digging** — add a simple Materials counter so digging starts feeding construction/trap economy.
+5. **Wave resolution** — detect wave complete and pay rewards once, not only per kill.
+6. **Rooms v0** — rectangular Treasury/Lair designations with simple effects.
+7. **Tests** — extract pathfinding/grid math into pure functions and test them.
 
 Recommended next task: starter scenario + path preview. It will make the prototype easier to evaluate from a phone later and clarify the core promise quickly.
