@@ -105,7 +105,7 @@ class GameScene extends Phaser.Scene {
           hero.progress = 0;
           this.heartHp -= 1;
           this.cameras.main.shake(80, 0.004);
-          if (this.heartHp <= 0) this.message = 'The Heart is smashed. The turnips are avenged. Press C to reset.';
+          if (this.heartHp <= 0) this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C to reset.';
         }
         continue;
       }
@@ -143,7 +143,7 @@ class GameScene extends Phaser.Scene {
     this.wave += 1;
     const count = Math.min(2 + this.wave + Math.floor(this.greed / 5), 10);
     for (let i = 0; i < count; i += 1) this.time.delayedCall(i * 650, () => this.spawnHero());
-    this.message = `Wave ${this.wave}: ${count} heroes heard there is treasure in the cellar.`;
+    this.message = `Wave ${this.wave}: ${count} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero() {
@@ -238,12 +238,12 @@ class GameScene extends Phaser.Scene {
   private updateHud() {
     const lines = this.isCompact()
       ? [
-          `AO greybox  ${this.mode.toUpperCase()}  G:${this.gold}  Gr:${this.greed}  H:${this.heartHp}  W:${this.wave}`,
+          `AO greybox  ${this.mode.toUpperCase()}  G:${this.gold}  Gr:${this.greed}  Box:${this.heartHp}  W:${this.wave}`,
           'Tap buttons below. Drag map to dig/place.',
         ]
       : [
           'Accidental Overlord — greybox',
-          `Mode: ${this.mode.toUpperCase()}   Gold: ${this.gold}   Greed: ${this.greed}   Heart: ${this.heartHp}   Wave: ${this.wave}`,
+          `Mode: ${this.mode.toUpperCase()}   Gold: ${this.gold}   Greed: ${this.greed}   Turnip Box: ${this.heartHp}   Wave: ${this.wave}`,
           'D: dig   R: rat   SPACE: wave   H: single hero   C: reset',
         ];
     this.hud.setText(lines);

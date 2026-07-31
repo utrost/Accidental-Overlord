@@ -22,7 +22,7 @@ Controls:
 - `C` — reset the prototype.
 - On compact/mobile screens, use the bottom touch buttons: DIG, RAT, WAVE, HERO, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the Heart.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the turnip box.
 
 ## Design documents
 
@@ -63,7 +63,7 @@ The tension of the game comes from **layout as strategy**: corridor width, room 
 
 **Tone:** playful, comedic, escalating absurdity.
 
-You play a simple farmer who wanted exactly two things: turnips and quiet. An adventurer broke in looking to loot a "forgotten crypt" that was, in fact, a root cellar, and got a pitchfork to the sternum for their trouble — entirely self-defense. Their coin, rations, and sword got buried in the cellar rather than reported to anyone. Then a second adventurer showed up, having heard a farmer killed a hero and has treasure now. Self-defense again. More loot. The cellar grows.
+You play a simple farmer who wanted exactly two things: turnips and quiet. An adventurer broke in looking to loot a "forgotten crypt" that was, in fact, a root cellar, and tried to take the farmer's first stored box of turnips as if it were a holy relic. The farmer defended himself — entirely self-defense. Their coin, rations, and sword got buried nearby rather than reported to anyone, but the original box of turnips stayed in place as the cellar's absurdly misidentified prize. Then a second adventurer showed up, having heard a farmer killed a hero and has treasure now. Self-defense again. More loot. The cellar grows.
 
 By the dozenth adventurer, the farmer has recruited some unusually large rats. By the thirtieth, the turnip patch has a moat. Eventually the Crown sends actual knights to investigate a string of missing persons, and finds not a farmhouse but a fortress sitting on a small kingdom's worth of hoarded treasure — guarded by things with too many teeth. The farmer, watching from a newly reinforced burrow, maintains throughout that all he wanted was to be left alone.
 
@@ -77,10 +77,10 @@ By the dozenth adventurer, the farmer has recruited some unusually large rats. B
 2. **Build** — designate carved tiles as rooms (Lair, Treasury, Training Room, Hatchery, Guard Post, etc.).
 3. **Attract / Summon** — rooms passively attract wandering creatures, or the player spends resources to summon them directly.
 4. **Assign** — place creatures in rooms or patrol zones; they act autonomously based on role and AI state.
-5. **Defend** — on a schedule (or triggered by depth/greed thresholds), intruder parties spawn at the map edge and path toward the dungeon's Heart/Treasury. Creatures engage automatically.
+5. **Defend** — on a schedule (or triggered by depth/greed thresholds), intruder parties spawn at the map edge and path toward the dungeon's Turnip Box Heart/Treasury. Creatures engage automatically.
 6. **Expand** — surviving a wave grants resources/reputation to dig deeper, unlock new room types and creature tiers, and escalate the loop.
 
-Loss condition: the Heart is destroyed. Win condition (per level): survive N waves, or accumulate a gold/reputation target.
+Loss condition: the Turnip Box Heart is destroyed or stolen. Win condition (per level): survive N waves, or accumulate a gold/reputation target.
 
 ---
 
@@ -150,7 +150,7 @@ dungeon-keeper-td/
 - Combat is **stat + role resolution**, not projectile simulation — melee/ranged/support roles with simple to-hit and damage formulas, resolved on a tick rather than physics collision, to keep large fights performant and readable.
 
 ### 3.6 Intruder AI & pathfinding
-- Intruders spawn at map-edge entry points and run **A\*** across the dungeon grid toward the Heart tile, using known/explored tiles only (fog-of-war optional stretch goal).
+- Intruders spawn at map-edge entry points and run **A\*** across the dungeon grid toward the Turnip Box Heart tile, using known/explored tiles only (fog-of-war optional stretch goal).
 - Path costs can be weighted (e.g., traps or guard posts increase perceived cost), letting dungeon layout "steer" intruders without literal walls if desired.
 - Intruders react to spotting a creature: may re-route, engage, or flee to call reinforcements, depending on type.
 
@@ -172,7 +172,7 @@ The smallest playable slice that proves the core loop:
 - [ ] Dig mechanic (click-drag to carve rock → dug tile)
 - [ ] One buildable room type (Lair) + one resource room (Treasury)
 - [ ] One creature type with basic Idle/Alert/Combat state machine
-- [ ] One intruder type with A* pathing to the Heart
+- [ ] One intruder type with A* pathing to the Turnip Box Heart
 - [ ] Basic combat resolution (melee only)
 - [ ] Minimal HUD: gold counter, build palette, wave indicator
 - [ ] Single hand-built level, 3–5 waves, win/lose conditions

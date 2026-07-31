@@ -14,7 +14,7 @@ See [Low-Poly Aesthetic Design](low-poly-aesthetic.md) for the detailed visual l
 
 Combat can become busy, but the player must always understand:
 
-- Where the Heart is.
+- Where the Turnip Box Heart is.
 - Where heroes are going.
 - Which creatures are fighting, idle, fleeing, or dead.
 - Which rooms are active.
@@ -42,7 +42,7 @@ The dungeon should feel weirdly domestic:
 
 - Rock: dark purple/charcoal.
 - Dug earth: warm brown.
-- Heart: red/orange cellar core.
+- Heart / turnip box: red/orange cellar core with visible pale turnips/crate silhouette.
 - Heroes: bright blue/cyan.
 - Defenders: purple/magenta.
 - Gold/greed: warm yellow.

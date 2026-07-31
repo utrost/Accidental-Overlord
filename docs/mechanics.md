@@ -84,9 +84,9 @@ The game should reward these choices:
 
 ## Rooms
 
-### Heart / Cellar Core
+### Turnip Box / Cellar Heart
 
-Loss target. Heroes try to destroy or loot it.
+Primary loss target and emotional center of the dungeon. Mechanically it behaves like the Heart: if heroes destroy or steal it, the run ends. Narratively, it is not an ancient relic or treasure chest; it is the farmer's original box of turnips, which everyone else has wildly misinterpreted as something important.
 
 ### Treasury
 
@@ -146,7 +146,7 @@ Improves path knowledge, reveals traps, speeds party decisions.
 
 ### Thief
 
-Targets treasury over Heart and flees with loot.
+Targets treasury over the Turnip Box Heart and flees with loot.
 
 ### Priest
 
@@ -183,12 +183,12 @@ Possible later rules:
 
 The next implementation phase should prove this loop:
 
-1. Player digs a route from entry to Heart.
+1. Player digs a route from entry to the Turnip Box Heart.
 2. Player spends gold on rats/guard zones.
 3. Hero party follows a path.
 4. Rats fight autonomously.
 5. Hero death grants gold and greed.
 6. Greed makes next wave worse.
-7. If the Heart falls, the run ends.
+7. If the turnip box falls, the run ends.
 
 Everything else is optional until that loop creates interesting choices.

@@ -7,7 +7,7 @@ The repo has a first playable greybox prototype:
 - Phaser 3 + TypeScript + Vite.
 - Isometric grid rendering.
 - Click/drag digging.
-- Heart tile.
+- Turnip Box Heart tile.
 - Gold and greed counters.
 - Hero spawning and grid pathfinding through dug tiles.
 - Autonomous rat defenders.
@@ -27,7 +27,7 @@ Build small loops that answer one question at a time. Commit each useful slice. 
 Goal: make the current prototype testable and less brittle.
 
 - Add a deterministic starter corridor so mobile/quick testing is easier.
-- Add visible path preview from selected entry to Heart.
+- Add visible path preview from selected entry to the Turnip Box Heart.
 - Add clearer tile hover/selection feedback.
 - Add game-over and wave-complete states.
 - Add simple run summary: heroes defeated, gold gained, greed reached.
@@ -47,7 +47,7 @@ Goal: prove that layout choices create different outcomes.
 - Add entry selection or multiple entry points.
 - Add corridor width consequences: congestion, blocking, or engagement limits.
 - Add guard zones instead of manually placing rats as static dots.
-- Add room rectangles: Heart, Treasury, Lair.
+- Add room rectangles: Turnip Box Heart, Treasury, Lair.
 - Make Treasury position matter by influencing hero target/path.
 - Add greed from stored gold and room footprint.
 - Add wave composition based on greed thresholds.
@@ -78,7 +78,7 @@ Exit criteria:
 Goal: make enemies more interesting than hit points.
 
 - Add hero roles: fighter, thief, torchbearer/scout, priest.
-- Add party objectives: destroy Heart, steal gold, inspect and escape.
+- Add party objectives: loot the Turnip Box Heart, steal gold, inspect and escape.
 - Add morale/flee behavior for at least one role.
 - Make escaped heroes increase future greed/attention.
 - Add wave intro text driven by party type.

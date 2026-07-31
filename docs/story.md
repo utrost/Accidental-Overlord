@@ -4,7 +4,7 @@
 
 A turnip farmer accidentally becomes the villain of a growing heroic legend.
 
-The farmer did not set out to rule anything. He wanted quiet, turnips, and a cellar that stayed un-looted. The first adventurer mistook the root cellar for a forgotten crypt. The farmer defended himself. The loot was hidden. Rumors grew. More adventurers came. The defensive cellar slowly became a dungeon, then a lair, then a regional problem.
+The farmer did not set out to rule anything. He wanted quiet and one good box of turnips stored safely in the cellar. The first adventurer mistook the root cellar for a forgotten crypt and, inexplicably, tried to loot the turnips. The farmer defended himself. The hero's gear was hidden nearby, but the real prize — the sacred, stupid, initial box of turnips — stayed in the cellar. Rumors grew. More adventurers came. The defensive cellar slowly became a dungeon, then a lair, then a regional problem.
 
 ## Tone
 
@@ -17,7 +17,7 @@ The farmer did not set out to rule anything. He wanted quiet, turnips, and a cel
 
 The story is not a linear campaign first. It is a justification for systemic escalation:
 
-- More treasure attracts more attention.
+- More visible loot attracts more attention, but the object the farmer actually defends is still the turnip box.
 - More defeated heroes create bigger rumors.
 - Bigger rumors attract stronger parties.
 - Stronger parties force deeper excavation and stranger allies.
@@ -29,7 +29,7 @@ This makes **greed** the central narrative/statistical pressure meter.
 ### Act 1: Root Cellar Misunderstanding
 
 - Enemies: amateur adventurer, bard, apprentice thief, village tough.
-- Rooms: Cellar Heart, Rat Nook, Coin Pile.
+- Rooms: Turnip Box Heart, Rat Nook, Coin Pile.
 - Creatures: rats, angry geese, cellar spiders.
 - Mood: comic accident.
 
@@ -60,6 +60,7 @@ This makes **greed** the central narrative/statistical pressure meter.
 - Official letters escalate from warnings to treaties.
 - Hero parties leave reviews or rumors after surviving.
 - The Crown misunderstands the farmer as a mastermind because the dungeon layout is effective.
+- Everyone assumes the box must contain relics, royal jewels, or forbidden magic; it contains turnips.
 - Monsters respect the farmer because he pays on time and provides dry bedding.
 
 ## Story delivery for MVP
@@ -80,3 +81,5 @@ No dialogue trees, cutscenes, or heavy narrative system until the core loop is f
 - "A knight demands lawful inspection of the turnip cellar."
 - "A survivor reports organized rats. The Crown is concerned."
 - "The treasury is now visible from the road. This may have been a mistake."
+- "A rumor says the cellar contains the First Turnip. The farmer insists it is just a box."
+- "The heroes shout, 'Relinquish the relic!' The farmer checks whether they mean the turnips."

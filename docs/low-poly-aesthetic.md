@@ -62,7 +62,7 @@ The dungeon should be threatening, but not grimdark.
 
 - Warm cellar browns against cold heroic blues.
 - Monsters look dangerous but slightly domestic.
-- The Heart should feel like a root cellar core, not a demonic organ at first.
+- The Heart should feel like the original turnip crate/root-cellar core, not a demonic organ or magic relic.
 - As greed rises, the visual language can shift toward true overlord territory.
 
 ## Camera and projection
@@ -93,7 +93,7 @@ A full 3D renderer is not needed for MVP. If real 3D is explored later, it shoul
 - Rock: chunky dark faceted diamonds, slightly raised.
 - Dug earth: lower, warmer, smoother, with a few broad planar facets.
 - Rooms: dug tiles with colored insets and simple props.
-- Heart: distinct shape, red/orange glow, central anchor.
+- Heart: distinct crate/turnip-box shape, red/orange glow, central anchor.
 - Entry points: bright/cold edge markers with heroic banners/torchlight.
 
 ### Heroes
@@ -130,7 +130,7 @@ Defenders should feel like inhabitants rather than placed towers:
 
 The farmer does not need to be directly controllable in MVP. If represented:
 
-- Small plain figure near the Heart or UI portrait.
+- Small plain figure near the Turnip Box Heart or UI portrait.
 - Straw hat / pitchfork silhouette.
 - Gradually gains more ridiculous title props as greed increases.
 
@@ -177,8 +177,8 @@ Use a small material set so assets stay consistent:
 - Dug edge: `#8a694d`
 - Wood: `#8b5a35`
 - Straw/turnip leaf warmth: `#c59f4a`
-- Heart red: `#b53d4a`
-- Heart glow: `#ffd08a`
+- Heart / turnip box red: `#b53d4a`
+- Heart / turnip box glow: `#ffd08a`
 - Defender purple: `#c76dff`
 - Hero blue: `#6db7ff`
 - Gold: `#f2c84b`
@@ -208,7 +208,7 @@ Potential UI labels:
 
 - Gold = `Loot buried`
 - Greed = `Rumor`
-- Heart = `Cellar integrity`
+- Heart = `Turnip box integrity`
 - Wave = `Visitors`
 
 These may be fun, but do not rename everything until onboarding is clear.
@@ -222,7 +222,7 @@ Low-poly animation should be simple and snappy:
 - Heroes: confident bobbing march.
 - Combat: short squash/pulse and impact flash.
 - Death: piece tips over or pops into loot.
-- Heart damage: shake + glow flicker.
+- Turnip box damage: shake + glow flicker.
 
 Do not build full skeletal animation early. Use tweens and sprite swaps first.
 
@@ -234,7 +234,7 @@ Keep Phaser 2D. Improve the current vector shapes:
 
 - Add shaded facets to diamonds.
 - Add per-tile shadow plane.
-- Add simple low-poly props for Heart, entry, rats, heroes.
+- Add simple low-poly props for the Turnip Box Heart, entry, rats, heroes.
 - Add hover/selection outline.
 - Add mobile-safe HUD/buttons.
 
@@ -244,7 +244,7 @@ Create a small consistent tileset:
 
 - Rock tile.
 - Dug tile.
-- Heart tile.
+- Turnip Box Heart tile.
 - Entry tile.
 - Treasury marker.
 - Lair marker.
@@ -292,7 +292,7 @@ Replace the current flat diamonds/circles with low-poly-inspired vector shapes w
 
 1. Add a `drawLowPolyDiamond()` helper with top/left/right facet colors.
 2. Draw rock tiles raised and dug tiles lower.
-3. Draw the Heart as a faceted red crystal/root-cellar core.
+3. Draw the Heart as the original faceted turnip crate/root-cellar core.
 4. Draw rats as tiny purple triangular clusters.
 5. Draw heroes as bright blue low-poly pawn shapes.
 6. Verify on desktop and phone via the Tailscale preview URL.
@@ -300,7 +300,7 @@ Replace the current flat diamonds/circles with low-poly-inspired vector shapes w
 ### Success criteria
 
 - Screenshot immediately reads as low-poly/isometric rather than flat grid.
-- Player can still distinguish rock, dug path, Heart, rats, heroes.
+- Player can still distinguish rock, dug path, Turnip Box Heart, rats, heroes.
 - Mobile HUD remains usable.
 - `npm run build` passes.
 
