@@ -16,8 +16,9 @@ The repo has a first playable greybox prototype:
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, and Lair-based rat capacity.
+- Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
-This is intentionally ugly and small. Its job is to validate whether layout-first defense feels promising.
+This is intentionally small and still placeholder-heavy. Its job is to validate whether layout-first defense feels promising before investing in custom Accidental Overlord tiles and sprites.
 
 ## Development principle
 
