@@ -90,7 +90,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Build on dug tiles.
 - Costs Materials.
 - Adds one Rumor at wave start per Treasury tile.
-- Future purpose: alternate thief objective and lure/liability.
+- Acts as an alternate thief objective and lure/liability.
 
 ### Lair
 
@@ -121,12 +121,19 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 
 ### Hero / Fighter
 
-- Current only hero role.
+- Current only fighter/combat hero role.
 - Spawns from entry.
 - Paths to the Turnip Box.
 - Attacks adjacent rats.
 - Damages the Turnip Box when reaching it.
 - Drops Loot and increases Rumor when defeated.
+
+### Thief
+
+- Appears in later waves when at least one Treasury exists.
+- Paths to the first Treasury target instead of the Turnip Box.
+- Steals up to 3 Loot, switches objective to the entry, and tries to escape.
+- If the thief escapes, Rumor rises by 1 and the stolen Loot is gone.
 
 ## Wave lifecycle
 
@@ -160,9 +167,9 @@ Rules:
 
 - `src/main.ts` still owns rendering/input/UI and scene-side sprite bookkeeping, but current combat/movement outcomes are now emitted by `src/simulation/updateSimulation.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
-- There is only one hero role.
+- There are two hero roles, but thief behavior is still intentionally minimal.
 - No traps yet.
-- No Treasury-targeting thief yet.
+- Thieves target one Treasury tile; there is no target selection UI or escape-path preview yet.
 - No save/load.
 - No sound.
 - No custom final tiles/sprites yet.
@@ -186,7 +193,7 @@ Covered by Vitest:
 - extracted isometric coordinate projection/picking/depth helpers
 - centralized balance constants
 - initial renderer-free simulation state, commands/events, and entity territory helpers
-- pure hero/rat movement, melee combat, Turnip Box damage, and wave-completion simulation updates
+- pure hero/rat movement, melee combat, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 
@@ -210,4 +217,4 @@ While testing manually, note:
 - Are there situations where the hero or rat appears stuck?
 - Is it clear why a placement failed?
 
-These observations should feed the next architecture slice and then Treasury-targeting Thief.
+These observations should feed Trap v0 and thief readability polish.

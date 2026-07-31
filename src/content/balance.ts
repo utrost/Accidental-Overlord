@@ -15,6 +15,11 @@ export const balance = {
     attackDamage: 1,
     attackInterval: 0.8,
   },
+  thief: {
+    baseHp: 4,
+    stealLoot: 3,
+    escapeRumor: 1,
+  },
   wave: {
     spawnIntervalMs: 650,
     maxHeroes: 10,

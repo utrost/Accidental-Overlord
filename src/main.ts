@@ -27,10 +27,12 @@ import {
   placeRoom,
   getRatCapacity,
   getRoomCounts,
+  getTreasuryTargets,
   resourceLabels,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
+  type HeroKind,
   type Resources,
   type RoomGrid,
   type RoomKind,
@@ -218,40 +220,57 @@ class GameScene extends Phaser.Scene {
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
-    const plan = createWavePlan(this.wave, this.resources.rumor);
+    const treasuryCount = getRoomCounts(this.rooms).treasury;
+    const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
-      this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true));
+      this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
     }
-    this.message = `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
+    const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
+    this.message = thiefCount > 0
+      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including a thief, heard your Treasury is real.`
+      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
 
-  private spawnHero(fromWave = false) {
+  private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
     if (this.phase === 'game-over') return;
-    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    const objective = this.getHeroObjective(kind);
+    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, objective.row, objective.col);
     if (path.length === 0) {
       this.resources.rumor += 1;
-      this.message = 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
+      this.message = kind === 'thief'
+        ? 'No known route to the Treasury. The thief spreads rumors about impossible wealth anyway.'
+        : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
       if (fromWave) this.heroesScheduled = this.heroesSpawnedThisWave;
       return;
     }
     if (fromWave) this.heroesSpawnedThisWave += 1;
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
-    const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(tileDepth(HERO_ENTRY, 2000));
+    const spriteColor = kind === 'thief' ? 0xffd166 : 0x6db7ff;
+    const strokeColor = kind === 'thief' ? 0xfff0b3 : 0xd7f0ff;
+    const sprite = this.add.circle(pos.x, pos.y - 12, 8, spriteColor, 1).setStrokeStyle(2, strokeColor).setDepth(tileDepth(HERO_ENTRY, 2000));
     this.uiCamera.ignore(sprite);
     this.heroes.push({
       id: `hero-${this.nextHeroId}`,
-      kind: 'fighter',
+      kind,
       row: HERO_ENTRY.row,
       col: HERO_ENTRY.col,
-      hp: balance.hero.baseHp + this.wave * balance.hero.hpPerWave,
+      hp: (kind === 'thief' ? balance.thief.baseHp : balance.hero.baseHp) + this.wave * balance.hero.hpPerWave,
       progress: 0,
-      objective: HEART,
+      objective,
       path,
       sprite,
     });
     this.nextHeroId += 1;
     this.redrawTiles();
+  }
+
+  private getHeroObjective(kind: HeroKind): GridPoint {
+    if (kind === 'thief') {
+      const treasuryTarget = getTreasuryTargets(this.rooms)[0];
+      if (treasuryTarget) return treasuryTarget;
+    }
+    return HEART;
   }
 
   private digAt(row: number, col: number, free = false) {
@@ -335,6 +354,12 @@ class GameScene extends Phaser.Scene {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.destroy();
         this.message = `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
+      } else if (event.type === 'loot-stolen') {
+        this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
+      } else if (event.type === 'hero-escaped') {
+        const hero = previousHeroes.find(item => item.id === event.heroId);
+        hero?.sprite.destroy();
+        this.message = `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`;
       } else if (event.type === 'creature-lost') {
         const rat = previousRats.find(item => item.id === event.creatureId);
         rat?.sprite.destroy();

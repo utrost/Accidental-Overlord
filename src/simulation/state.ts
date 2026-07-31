@@ -8,6 +8,7 @@ import {
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
+  type HeroKind,
   type Resources,
   type RoomGrid,
   type RunStats,
@@ -16,7 +17,6 @@ import {
 
 export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 export type CreatureKind = 'rat';
-export type HeroKind = 'fighter';
 export type EntityId = string;
 
 export type CreatureState = {
@@ -37,6 +37,7 @@ export type HeroState = {
   hp: number;
   progress: number;
   objective: GridPoint;
+  stolenLoot?: number;
 };
 
 export type GameState = {

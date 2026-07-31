@@ -25,13 +25,13 @@ Measured excluding `.git`, `node_modules`, and `dist`:
 - TypeScript: 14 source/test files after simulation extraction v1.
 - Markdown: 12 project documentation files.
 - CI workflow: 1 YAML file.
-- Tests: 39 Vitest tests.
+- Tests: 43 Vitest tests.
 
 Current verification state after simulation extraction v1:
 
 ```text
 npm test
-✓ 39 tests passed
+✓ 43 tests passed
 
 npm run build
 ✓ built

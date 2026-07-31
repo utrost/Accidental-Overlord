@@ -92,7 +92,7 @@ Primary loss target and emotional center of the dungeon. Mechanically it behaves
 
 ### Treasury
 
-Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one Rumor at wave start. Later it should attract thieves and make room position a lure/liability.
+Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one Rumor at wave start. It now attracts thieves, making room position a lure/liability.
 
 ### Lair
 
@@ -148,7 +148,7 @@ Improves path knowledge, reveals traps, speeds party decisions.
 
 ### Thief
 
-Targets treasury over the Turnip Box Heart and flees with loot.
+Targets Treasury over the Turnip Box Heart, steals a small amount of Loot, switches objective to the entry, and raises Rumor if it escapes.
 
 ### Priest
 

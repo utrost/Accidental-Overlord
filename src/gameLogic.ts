@@ -11,6 +11,7 @@ export type GuardZoneGrid = GuardZoneCell[][];
 export type Tile = { row: number; col: number; kind: TileKind };
 export type GridPoint = { row: number; col: number };
 export type Resources = { loot: number; materials: number; rumor: number };
+export type HeroKind = 'fighter' | 'thief';
 export type RunStats = {
   heroesDefeated: number;
   ratsLost: number;
@@ -20,7 +21,7 @@ export type RunStats = {
   lastRewardedWave: number;
   rewardedHeroesDefeated: number;
 };
-export type WavePlan = { wave: number; heroesToSpawn: number };
+export type WavePlan = { wave: number; heroesToSpawn: number; heroKinds: HeroKind[] };
 export type WaveCompletion = { completed: boolean; message: string };
 
 export const ROWS = 20;
@@ -93,8 +94,11 @@ export function createInitialRunStats(): RunStats {
   };
 }
 
-export function createWavePlan(wave: number, rumor: number): WavePlan {
-  return { wave, heroesToSpawn: Math.min(2 + wave + Math.floor(rumor / 5), balance.wave.maxHeroes) };
+export function createWavePlan(wave: number, rumor: number, treasuryCount = 0): WavePlan {
+  const heroesToSpawn = Math.min(2 + wave + Math.floor(rumor / 5), balance.wave.maxHeroes);
+  const heroKinds: HeroKind[] = Array.from({ length: heroesToSpawn }, () => 'fighter');
+  if (wave >= 2 && treasuryCount > 0 && heroKinds.length > 0) heroKinds[heroKinds.length - 1] = 'thief';
+  return { wave, heroesToSpawn, heroKinds };
 }
 
 export function markHeroDefeated(stats: RunStats, lootGained = 0): void {
@@ -177,6 +181,16 @@ export function getRoomCounts(rooms: RoomGrid): RoomCounts {
     if (room) counts[room] += 1;
     return counts;
   }, { treasury: 0, lair: 0 });
+}
+
+export function getTreasuryTargets(rooms: RoomGrid): GridPoint[] {
+  const targets: GridPoint[] = [];
+  for (let row = 0; row < rooms.length; row += 1) {
+    for (let col = 0; col < rooms[row].length; col += 1) {
+      if (rooms[row][col] === 'treasury') targets.push({ row, col });
+    }
+  }
+  return targets;
 }
 
 export function getRatCapacity(rooms: RoomGrid): number {

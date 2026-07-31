@@ -27,6 +27,7 @@ import {
   placeRoom,
   getRatCapacity,
   getRoomCounts,
+  getTreasuryTargets,
   resourceLabels,
 } from './gameLogic';
 
@@ -223,6 +224,14 @@ describe('wave lifecycle', () => {
     expect(createWavePlan(20, 100).heroesToSpawn).toBe(10);
   });
 
+  it('adds one thief to later waves when there is Treasury loot to steal', () => {
+    const plan = createWavePlan(2, 5, 1);
+
+    expect(plan.heroesToSpawn).toBe(5);
+    expect(plan.heroKinds).toHaveLength(5);
+    expect(plan.heroKinds.filter(kind => kind === 'thief')).toHaveLength(1);
+  });
+
   it('records run summary counters for defeated heroes and lost rats', () => {
     const stats = createInitialRunStats();
 
@@ -270,5 +279,17 @@ describe('wave lifecycle', () => {
     expect(resources.loot).toBe(afterWaveOne.loot + 1);
     expect(resources.materials).toBe(afterWaveOne.materials + 1);
     expect(stats.wavesSurvived).toBe(2);
+  });
+});
+
+describe('thief objectives', () => {
+  it('finds Treasury tiles as thief targets', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { loot: 20, materials: 4, rumor: 0 };
+
+    expect(placeRoom(rooms, tiles, resources, 0, 2, 'treasury')).toBe(true);
+
+    expect(getTreasuryTargets(rooms)).toEqual([{ row: 0, col: 2 }]);
   });
 });

@@ -26,7 +26,7 @@ Controls:
 - `C` — reset the prototype.
 - On compact/mobile screens, use the bottom touch buttons: DIG, RAT, GUARD, ROOM, PAN, WAVE, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, rat capacity, camera pan/zoom, simple melee combat, loot/materials/rumor/wave counters, prototype CC0 OpenGameArt sprites for feel-testing, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves, loot/materials/rumor/wave counters, prototype CC0 OpenGameArt sprites for feel-testing, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
 
 ## Design documents
 

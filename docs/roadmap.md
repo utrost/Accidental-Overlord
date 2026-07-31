@@ -19,6 +19,7 @@ The repo has a first playable greybox prototype:
 - Guard Zones v0: material-cost guard markers, visible territory radius, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
+- Treasury-targeting Thief v0: later waves can include a thief when Treasury exists; thieves path to Treasury, steal Loot, then try to escape back to the entry and raise Rumor if successful.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
 This is intentionally small and still placeholder-heavy. Its job is to validate whether layout-first defense feels promising before investing in custom Accidental Overlord tiles and sprites.
@@ -122,11 +123,11 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Treasury-targeting thief** — first hero role that attacks/stolen loot objectives instead of only the Turnip Box.
-2. **Objective/pathfinding generalization** — let simulation path heroes toward arbitrary objectives, including Treasury tiles and exits.
-3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
-4. **Wave composition v0** — add first hero role variation from Rumor thresholds.
-5. **Trap v0** — one material/labor-style trap with reset cost.
+1. **Trap v0** — one material/labor-style trap with reset cost so corridors have non-creature defenses.
+2. **Thief polish** — clearer stolen-loot state, escape path preview, and Treasury danger messaging.
+3. **Objective/pathfinding generalization** — formalize arbitrary objectives/exits before more hero roles.
+4. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
+5. **Wave composition v1** — more role variation from Rumor thresholds.
 6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: Treasury-targeting thief, with a small objective/pathfinding generalization first if needed. The simulation now owns the current fighter-vs-rat tick loop, so the next gameplay slice can add the first alternate hero objective without growing the Phaser scene back into the game engine.
+Recommended next task: Trap v0. Treasury now matters as a lure/liability; a simple material trap is the next smallest way to make corridor design matter beyond rat placement.

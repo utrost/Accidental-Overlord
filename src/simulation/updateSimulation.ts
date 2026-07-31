@@ -1,5 +1,5 @@
 import { balance } from '../content/balance';
-import { HEART, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
+import { HEART, HERO_ENTRY, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import type { SimEvent } from './events';
 import type { CreatureState, GameState, HeroState } from './state';
@@ -48,6 +48,8 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       continue;
     }
 
+    if (processThiefObjective(state, hero, events)) continue;
+
     if (hero.row === HEART.row && hero.col === HEART.col) {
       hero.progress += dt;
       if (hero.progress >= balance.hero.attackInterval) {
@@ -71,6 +73,30 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       }
     }
   }
+}
+
+function processThiefObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
+  if (hero.kind !== 'thief') return false;
+
+  if ((hero.stolenLoot ?? 0) > 0 && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+    state.heroes = state.heroes.filter(item => item !== hero);
+    state.resources.rumor += balance.thief.escapeRumor;
+    events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: hero.stolenLoot ?? 0 });
+    return true;
+  }
+
+  if ((hero.stolenLoot ?? 0) === 0 && state.rooms[hero.row]?.[hero.col] === 'treasury') {
+    const stolenLoot = Math.min(balance.thief.stealLoot, state.resources.loot);
+    state.resources.loot -= stolenLoot;
+    hero.stolenLoot = stolenLoot;
+    hero.objective = HERO_ENTRY;
+    hero.progress = 0;
+    events.push({ type: 'loot-stolen', heroId: hero.id, amount: stolenLoot, from: { row: hero.row, col: hero.col } });
+    events.push({ type: 'message', text: `A thief grabs ${stolenLoot} loot from the Treasury and runs for the exit.` });
+    return true;
+  }
+
+  return false;
 }
 
 function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]) {
