@@ -1,0 +1,126 @@
+import { balance } from '../content/balance';
+import { HEART, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
+import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import type { SimEvent } from './events';
+import type { CreatureState, GameState, HeroState } from './state';
+
+export function updateSimulation(state: GameState, dt: number): SimEvent[] {
+  if (state.phase === 'game-over') return [];
+
+  const events: SimEvent[] = [];
+  updateCreatures(state, dt, events);
+  updateHeroes(state, dt, events);
+  completeWaveIfReady(state, events);
+  return events;
+}
+
+function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
+  for (const creature of [...state.creatures]) {
+    if (!state.creatures.includes(creature)) continue;
+
+    creature.cooldown = Math.max(0, creature.cooldown - dt);
+    const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
+
+    if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
+      moveCreatureToward(state, creature, target, events);
+      creature.cooldown = balance.rat.moveCooldown;
+    } else if (target && creature.cooldown === 0) {
+      damageHero(state, target, balance.rat.damage, 'rat swarm', events);
+      creature.cooldown = balance.rat.attackCooldown;
+    } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
+      moveCreatureToward(state, creature, creature.home!, events);
+      creature.cooldown = balance.rat.moveCooldown;
+    }
+  }
+}
+
+function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
+  for (const hero of [...state.heroes]) {
+    if (!state.heroes.includes(hero)) continue;
+
+    const nearbyCreature = state.creatures.find(creature => manhattanDistance(creature, hero) <= 1);
+    if (nearbyCreature) {
+      hero.progress += dt;
+      if (hero.progress >= balance.hero.attackInterval) {
+        hero.progress = 0;
+        damageCreature(state, nearbyCreature, balance.hero.attackDamage, events);
+      }
+      continue;
+    }
+
+    if (hero.row === HEART.row && hero.col === HEART.col) {
+      hero.progress += dt;
+      if (hero.progress >= balance.hero.attackInterval) {
+        hero.progress = 0;
+        damageHeart(state, balance.hero.attackDamage, events);
+      }
+      continue;
+    }
+
+    hero.progress += dt * balance.hero.moveRate;
+    if (hero.progress >= 1) {
+      hero.progress = 0;
+      const path = findPath(state.tiles, hero.row, hero.col, hero.objective.row, hero.objective.col);
+      if (path.length > 1) {
+        const next = path[1];
+        hero.row = next.row;
+        hero.col = next.col;
+        events.push({ type: 'hero-moved', heroId: hero.id, to: next });
+      } else {
+        events.push({ type: 'message', text: 'A hero is lost; your maze is doing actual work.' });
+      }
+    }
+  }
+}
+
+function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]) {
+  const next = getNextStepToward(state.tiles, creature, target);
+  if (!next) return;
+  if (state.creatures.some(other => other !== creature && other.row === next.row && other.col === next.col)) return;
+
+  creature.row = next.row;
+  creature.col = next.col;
+  events.push({ type: 'creature-moved', creatureId: creature.id, to: next });
+}
+
+function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[]) {
+  hero.hp -= amount;
+  if (hero.hp > 0) return;
+
+  state.heroes = state.heroes.filter(item => item !== hero);
+  markHeroDefeated(state.stats, 3);
+  state.resources.loot += 3;
+  state.resources.rumor += 2;
+  events.push({ type: 'hero-defeated', heroId: hero.id, cause });
+}
+
+function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[]) {
+  creature.hp -= amount;
+  if (creature.hp > 0) return;
+
+  state.creatures = state.creatures.filter(item => item !== creature);
+  markRatLost(state.stats);
+  events.push({ type: 'creature-lost', creatureId: creature.id });
+}
+
+function damageHeart(state: GameState, amount: number, events: SimEvent[]) {
+  state.heartHp = Math.max(0, state.heartHp - amount);
+  events.push({ type: 'heart-damaged', amount });
+  if (state.heartHp > 0) return;
+
+  state.phase = 'game-over';
+  state.heroesScheduled = state.heroesSpawnedThisWave;
+  events.push({ type: 'game-over' });
+}
+
+function completeWaveIfReady(state: GameState, events: SimEvent[]) {
+  if (state.phase !== 'wave-active') return;
+  if (state.heroesSpawnedThisWave < state.heroesScheduled || state.heroes.length > 0) return;
+
+  const result = finishWave(state.resources, state.stats, state.wave);
+  if (!result.completed) return;
+
+  state.phase = 'wave-complete';
+  events.push({ type: 'wave-complete', wave: state.wave });
+  events.push({ type: 'message', text: `${result.message} Press SPACE for the next wave.` });
+}

@@ -106,6 +106,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Shows a territory radius.
 - Rats placed near/in a Guard Zone get it as home territory.
 - Guarded rats respond to heroes in that territory and return home when idle.
+- Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.
 - Rats without a Guard Zone still behave like old adjacent defenders.
 
 ## Current entities
@@ -157,8 +158,8 @@ Rules:
 
 ## Known limitations
 
-- `src/main.ts` still owns too much simulation behavior.
-- Rats/hero behavior is simple and partly Phaser-coupled.
+- `src/main.ts` still owns rendering/input/UI and scene-side sprite bookkeeping, but current combat/movement outcomes are now emitted by `src/simulation/updateSimulation.ts`.
+- Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There is only one hero role.
 - No traps yet.
 - No Treasury-targeting thief yet.
@@ -185,6 +186,7 @@ Covered by Vitest:
 - extracted isometric coordinate projection/picking/depth helpers
 - centralized balance constants
 - initial renderer-free simulation state, commands/events, and entity territory helpers
+- pure hero/rat movement, melee combat, Turnip Box damage, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 
@@ -193,7 +195,6 @@ Not yet covered:
 - Phaser rendering details
 - touch layout by automated tests
 - sprite lifecycle
-- full hero/rat movement simulation outside Phaser
 - actual browser interaction sequences
 
 ## Recommended next testing notes

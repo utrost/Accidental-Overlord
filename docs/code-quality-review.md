@@ -22,16 +22,16 @@ That was acceptable while proving the greybox loop, but it should not continue t
 
 Measured excluding `.git`, `node_modules`, and `dist`:
 
-- TypeScript: 11 source/test files after the architecture slice.
+- TypeScript: 14 source/test files after simulation extraction v1.
 - Markdown: 12 project documentation files.
 - CI workflow: 1 YAML file.
-- Tests: 34 Vitest tests.
+- Tests: 39 Vitest tests.
 
-Current verification state after this architecture slice:
+Current verification state after simulation extraction v1:
 
 ```text
 npm test
-✓ 34 tests passed
+✓ 39 tests passed
 
 npm run build
 ✓ built
@@ -43,13 +43,13 @@ Known warning:
 
 ## High-priority findings
 
-### P1 — Simulation behavior is still coupled to Phaser scene state
+### P1 — Simulation behavior is still partially coupled to Phaser scene state
 
 Evidence:
 
-- `src/main.ts` defines `Rat` and `Hero` with Phaser sprite references.
-- `GameScene.update()` owns rat AI, hero movement, combat, heart damage, and wave completion.
-- `spawnHero`, `killHero`, and `killRat` mutate game data and Phaser objects together.
+- `src/main.ts` still defines scene-side `Rat` and `Hero` objects with Phaser sprite references.
+- `GameScene.update()` now delegates the tick to `updateSimulation()`, which owns rat AI, hero movement, combat, heart damage, and wave completion.
+- Phaser reacts to simulation events for tweens, sprite destruction, camera shake, and messages.
 
 Why it matters:
 
@@ -60,7 +60,7 @@ Why it matters:
 
 Recommendation:
 
-Extract a pure simulation layer before implementing Treasury-targeting Thief.
+Continue the simulation extraction while implementing Treasury-targeting Thief.
 
 Minimum target:
 
@@ -71,7 +71,7 @@ type SimEvent = { ... };
 function updateSimulation(state: GameState, dt: number): SimEvent[];
 ```
 
-Phaser should render state and consume events, not decide core game outcomes.
+This function now exists. The remaining cleanup is to move sprite references into a scene-side registry and keep extending objectives/pathfinding in pure code.
 
 ### P1 — `src/main.ts` has too many responsibilities
 

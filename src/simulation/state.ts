@@ -48,6 +48,8 @@ export type GameState = {
   phase: GamePhase;
   wave: number;
   heartHp: number;
+  heroesScheduled: number;
+  heroesSpawnedThisWave: number;
   heroes: HeroState[];
   creatures: CreatureState[];
 };
@@ -62,6 +64,8 @@ export function createInitialGameState(): GameState {
     phase: 'preparing',
     wave: 0,
     heartHp: balance.heartHp,
+    heroesScheduled: 0,
+    heroesSpawnedThisWave: 0,
     heroes: [],
     creatures: [],
   };

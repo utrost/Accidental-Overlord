@@ -29,11 +29,13 @@ Current source files:
   - Initial command/event union types for renderer-independent player intent and simulation outcomes.
 - `src/simulation/entityRules.ts`
   - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
+- `src/simulation/updateSimulation.ts`
+  - Renderer-free tick loop for current heroes and rats: movement, melee damage, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
-  - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, combat loop, hero movement, rat behavior, wave spawning, and camera controls.
-  - This file is productive for greybox speed, but it is now carrying too many responsibilities.
+  - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
+  - It still has many UI/rendering responsibilities, but current combat and movement outcomes have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 
@@ -125,6 +127,8 @@ Renderer-specific sprite references should live outside simulation state, keyed 
 ```ts
 type SpriteRegistry = Map<EntityId, Phaser.GameObjects.GameObject>;
 ```
+
+The current Phaser scene still keeps sprite refs on local `Hero`/`Rat` objects and casts those objects through the pure state boundary. This is an acceptable transition step for the greybox, but the next renderer cleanup should move sprites into an explicit id-to-sprite registry so pure entity state can be stored directly.
 
 ## Commands and events
 

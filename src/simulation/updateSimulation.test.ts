@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest';
+import { balance } from '../content/balance';
+import { HEART, HERO_ENTRY } from '../gameLogic';
+import { createInitialGameState, type CreatureState, type HeroState } from './state';
+import { updateSimulation } from './updateSimulation';
+
+function fighter(overrides: Partial<HeroState> = {}): HeroState {
+  return {
+    id: 'hero-1',
+    kind: 'fighter',
+    row: HERO_ENTRY.row,
+    col: HERO_ENTRY.col,
+    hp: balance.hero.baseHp,
+    progress: 0,
+    objective: HEART,
+    ...overrides,
+  };
+}
+
+function rat(overrides: Partial<CreatureState> = {}): CreatureState {
+  return {
+    id: 'rat-1',
+    kind: 'rat',
+    row: 0,
+    col: 1,
+    hp: balance.rat.hp,
+    cooldown: 0,
+    ...overrides,
+  };
+}
+
+describe('updateSimulation', () => {
+  it('moves a guarded rat toward a hero inside its territory and emits a creature-moved event', () => {
+    const state = createInitialGameState();
+    state.creatures = [rat({ row: 0, col: 1, home: { row: 0, col: 1, radius: 3, capacity: 1 } })];
+    state.heroes = [fighter({ row: 0, col: 4 })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(state.creatures[0]).toMatchObject({ row: 0, col: 2, cooldown: balance.rat.moveCooldown });
+    expect(events).toContainEqual({ type: 'creature-moved', creatureId: 'rat-1', to: { row: 0, col: 2 } });
+  });
+
+  it('has adjacent rats damage and defeat heroes through pure state/events', () => {
+    const state = createInitialGameState();
+    state.creatures = [rat({ row: 0, col: 1 })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: balance.rat.damage })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.resources.loot).toBe(balance.initialResources.loot + 3);
+    expect(state.resources.rumor).toBe(balance.initialResources.rumor + 2);
+    expect(state.stats.heroesDefeated).toBe(1);
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'rat swarm' });
+  });
+
+  it('moves heroes toward their objective on the dug path and emits a hero-moved event', () => {
+    const state = createInitialGameState();
+    state.heroes = [fighter({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / balance.hero.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1, progress: 0 });
+    expect(events).toContainEqual({ type: 'hero-moved', heroId: 'hero-1', to: { row: 0, col: 1 } });
+  });
+
+  it('damages the Turnip Box and switches to game-over when heart HP reaches zero', () => {
+    const state = createInitialGameState();
+    state.heartHp = balance.hero.attackDamage;
+    state.phase = 'wave-active';
+    state.heroes = [fighter({ row: HEART.row, col: HEART.col, progress: balance.hero.attackInterval })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.heartHp).toBe(0);
+    expect(state.phase).toBe('game-over');
+    expect(events).toContainEqual({ type: 'heart-damaged', amount: balance.hero.attackDamage });
+    expect(events).toContainEqual({ type: 'game-over' });
+  });
+
+  it('emits and rewards wave completion exactly once when scheduled heroes are gone', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 1;
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [];
+
+    const firstEvents = updateSimulation(state, 0);
+    const secondEvents = updateSimulation(state, 0);
+
+    expect(state.phase).toBe('wave-complete');
+    expect(state.resources.loot).toBe(balance.initialResources.loot + 1);
+    expect(state.stats.wavesSurvived).toBe(1);
+    expect(firstEvents).toContainEqual({ type: 'wave-complete', wave: 1 });
+    expect(secondEvents).not.toContainEqual({ type: 'wave-complete', wave: 1 });
+  });
+});

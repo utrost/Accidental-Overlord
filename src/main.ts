@@ -19,11 +19,8 @@ import {
   createWavePlan,
   digTile,
   findPath,
-  finishWave,
   getGuardZoneForPoint,
   getNearestGuardZone,
-  markHeroDefeated,
-  markRatLost,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
   placeGuardZone,
@@ -41,13 +38,15 @@ import {
 } from './gameLogic';
 import { balance } from './content/balance';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
-import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './simulation/entityRules';
+import { updateSimulation } from './simulation/updateSimulation';
+import type { SimEvent } from './simulation/events';
+import type { CreatureState, GameState, HeroState } from './simulation/state';
 import './style.css';
 
 type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard';
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
-type Rat = { row: number; col: number; hp: number; cooldown: number; home?: GuardZone; sprite: Phaser.GameObjects.Arc };
-type Hero = { row: number; col: number; hp: number; progress: number; path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
+type Rat = CreatureState & { sprite: Phaser.GameObjects.Arc };
+type Hero = HeroState & { path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
 
 const TILE_W = 58;
 const TILE_H = 30;
@@ -73,6 +72,8 @@ class GameScene extends Phaser.Scene {
   private heroesScheduled = 0;
   private heroesSpawnedThisWave = 0;
   private heartHp: number = balance.heartHp;
+  private nextRatId = 1;
+  private nextHeroId = 1;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
   private panPointer?: { x: number; y: number };
@@ -145,78 +146,19 @@ class GameScene extends Phaser.Scene {
   }
 
   update(_: number, deltaMs: number) {
-    if (this.phase === 'game-over') {
-      this.updateHud();
-      return;
-    }
+    const previousHeroes = [...this.heroes];
+    const previousRats = [...this.rats];
+    const state = this.toSimulationState();
+    const events = updateSimulation(state, deltaMs / 1000);
 
-    const dt = deltaMs / 1000;
-    for (const rat of this.rats) {
-      rat.cooldown = Math.max(0, rat.cooldown - dt);
-      const target = this.heroes.find(hero => this.ratWillEngage(rat, hero));
-      if (target && this.distance(rat.row, rat.col, target.row, target.col) > 1 && rat.cooldown === 0) {
-        this.moveRatToward(rat, target);
-        rat.cooldown = balance.rat.moveCooldown;
-      } else if (target && rat.cooldown === 0) {
-        target.hp -= balance.rat.damage;
-        rat.cooldown = balance.rat.attackCooldown;
-        this.pulse(rat.sprite, 1.35);
-        if (target.hp <= 0) {
-          this.resources.loot += 3;
-          this.resources.rumor += 2;
-          this.killHero(target, 'rat swarm');
-        }
-      } else if (!target && shouldCreatureReturnHome({ id: 'scene-rat', kind: 'rat', row: rat.row, col: rat.col, hp: rat.hp, cooldown: rat.cooldown, home: rat.home }) && rat.cooldown === 0) {
-        this.moveRatToward(rat, rat.home!);
-        rat.cooldown = balance.rat.attackCooldown;
-      }
-    }
+    this.phase = state.phase;
+    this.heartHp = state.heartHp;
+    this.heroesScheduled = state.heroesScheduled;
+    this.heroesSpawnedThisWave = state.heroesSpawnedThisWave;
+    this.heroes = state.heroes as Hero[];
+    this.rats = state.creatures as Rat[];
 
-    for (const hero of [...this.heroes]) {
-      const nearbyRat = this.rats.find(rat => this.distance(rat.row, rat.col, hero.row, hero.col) <= 1);
-      if (nearbyRat) {
-        hero.progress += dt;
-        if (hero.progress >= balance.hero.attackInterval) {
-          hero.progress = 0;
-          nearbyRat.hp -= balance.hero.attackDamage;
-          this.pulse(hero.sprite, 1.35);
-          if (nearbyRat.hp <= 0) this.killRat(nearbyRat);
-        }
-        continue;
-      }
-
-      if (hero.row === HEART.row && hero.col === HEART.col) {
-        hero.progress += dt;
-        if (hero.progress >= balance.hero.attackInterval) {
-          hero.progress = 0;
-          this.heartHp -= balance.hero.attackDamage;
-          this.cameras.main.shake(80, 0.004);
-          if (this.heartHp <= 0) {
-            this.heartHp = 0;
-            this.phase = 'game-over';
-            this.heroesScheduled = this.heroesSpawnedThisWave;
-            this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';
-          }
-        }
-        continue;
-      }
-
-      hero.progress += dt * balance.hero.moveRate;
-      if (hero.progress >= 1) {
-        hero.progress = 0;
-        hero.path = findPath(this.tiles, hero.row, hero.col, HEART.row, HEART.col);
-        if (hero.path.length > 1) {
-          const next = hero.path[1];
-          hero.row = next.row;
-          hero.col = next.col;
-          this.positionEntity(hero.sprite, hero.row, hero.col, -11);
-        } else {
-          this.message = 'A hero is lost; your maze is doing actual work.';
-        }
-      }
-    }
-
-    this.checkWaveComplete();
+    this.applySimulationEvents(events, previousHeroes, previousRats);
     this.updateHud();
   }
   private handlePointer(pointer: Phaser.Input.Pointer) {
@@ -297,7 +239,18 @@ class GameScene extends Phaser.Scene {
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
     const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(tileDepth(HERO_ENTRY, 2000));
     this.uiCamera.ignore(sprite);
-    this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: balance.hero.baseHp + this.wave * balance.hero.hpPerWave, progress: 0, path, sprite });
+    this.heroes.push({
+      id: `hero-${this.nextHeroId}`,
+      kind: 'fighter',
+      row: HERO_ENTRY.row,
+      col: HERO_ENTRY.col,
+      hp: balance.hero.baseHp + this.wave * balance.hero.hpPerWave,
+      progress: 0,
+      objective: HEART,
+      path,
+      sprite,
+    });
+    this.nextHeroId += 1;
     this.redrawTiles();
   }
 
@@ -319,8 +272,10 @@ class GameScene extends Phaser.Scene {
     const home = getGuardZoneForPoint(this.guardZones, { row, col }) ?? getNearestGuardZone(this.guardZones, { row, col }) ?? undefined;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(tileDepth({ row, col }, 2500));
+    this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
-    this.rats.push({ row, col, hp: balance.rat.hp, cooldown: 0, home, sprite });
+    this.rats.push({ id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: balance.rat.hp, cooldown: 0, home, sprite });
+    this.nextRatId += 1;
     this.resources.loot -= balance.rat.costLoot;
     this.message = home
       ? `Rat stationed for guard zone ${home.row},${home.col}. It will respond inside that territory.`
@@ -348,28 +303,49 @@ class GameScene extends Phaser.Scene {
     }
   }
 
-  private killHero(hero: Hero, cause: string) {
-    this.heroes = this.heroes.filter(item => item !== hero);
-    hero.sprite.destroy();
-    markHeroDefeated(this.stats, 3);
-    this.message = `Hero defeated by ${cause}. +3 loot, +2 rumor.`;
+  private toSimulationState(): GameState {
+    return {
+      tiles: this.tiles,
+      rooms: this.rooms,
+      guardZones: this.guardZones,
+      resources: this.resources,
+      stats: this.stats,
+      phase: this.phase,
+      wave: this.wave,
+      heartHp: this.heartHp,
+      heroesScheduled: this.heroesScheduled,
+      heroesSpawnedThisWave: this.heroesSpawnedThisWave,
+      heroes: this.heroes,
+      creatures: this.rats,
+    };
   }
 
-  private killRat(rat: Rat) {
-    this.rats = this.rats.filter(item => item !== rat);
-    rat.sprite.destroy();
-    markRatLost(this.stats);
-    this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
-  }
-
-  private checkWaveComplete() {
-    if (this.phase !== 'wave-active') return;
-    if (this.heroesSpawnedThisWave < this.heroesScheduled || this.heroes.length > 0) return;
-
-    const result = finishWave(this.resources, this.stats, this.wave);
-    if (result.completed) {
-      this.phase = 'wave-complete';
-      this.message = `${result.message} Press SPACE for the next wave.`;
+  private applySimulationEvents(events: SimEvent[], previousHeroes: Hero[], previousRats: Rat[]) {
+    for (const event of events) {
+      if (event.type === 'creature-moved') {
+        const rat = previousRats.find(item => item.id === event.creatureId);
+        if (rat) {
+          this.tweenEntityToTile(rat.sprite, event.to.row, event.to.col, -10);
+          this.showAlert(event.to.row, event.to.col, '!');
+        }
+      } else if (event.type === 'hero-moved') {
+        const hero = previousHeroes.find(item => item.id === event.heroId);
+        if (hero) this.tweenEntityToTile(hero.sprite, event.to.row, event.to.col, -11);
+      } else if (event.type === 'hero-defeated') {
+        const hero = previousHeroes.find(item => item.id === event.heroId);
+        hero?.sprite.destroy();
+        this.message = `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
+      } else if (event.type === 'creature-lost') {
+        const rat = previousRats.find(item => item.id === event.creatureId);
+        rat?.sprite.destroy();
+        this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
+      } else if (event.type === 'heart-damaged') {
+        this.cameras.main.shake(80, 0.004);
+      } else if (event.type === 'game-over') {
+        this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';
+      } else if (event.type === 'message') {
+        this.message = event.text;
+      }
     }
   }
 
@@ -615,28 +591,31 @@ class GameScene extends Phaser.Scene {
     sprite.setPosition(pos.x, pos.y + yOffset).setDepth(tileDepth({ row, col }, 2500));
   }
 
+  private tweenEntityToTile(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
+    const pos = this.tileToScreen(row, col);
+    sprite.setDepth(tileDepth({ row, col }, 2500));
+    this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + yOffset, duration: 180, ease: 'Sine.easeOut' });
+  }
+
   private pulse(sprite: Phaser.GameObjects.Arc, scale: number) {
     this.tweens.add({ targets: sprite, scale, duration: 90, yoyo: true, ease: 'Quad.easeOut' });
   }
 
-  private ratWillEngage(rat: Rat, hero: Hero) {
-    return shouldRatEngageHero(
-      { id: 'scene-rat', kind: 'rat', row: rat.row, col: rat.col, hp: rat.hp, cooldown: rat.cooldown, home: rat.home },
-      { id: 'scene-hero', kind: 'fighter', row: hero.row, col: hero.col, hp: hero.hp, progress: hero.progress, objective: HEART },
-    );
-  }
-
-  private moveRatToward(rat: Rat, target: GridPoint) {
-    const next = getNextStepToward(this.tiles, rat, target);
-    if (!next) return;
-    if (this.rats.some(other => other !== rat && other.row === next.row && other.col === next.col)) return;
-    rat.row = next.row;
-    rat.col = next.col;
-    this.positionEntity(rat.sprite, rat.row, rat.col, -10);
-  }
-
-  private distance(aRow: number, aCol: number, bRow: number, bCol: number) {
-    return Math.abs(aRow - bRow) + Math.abs(aCol - bCol);
+  private showAlert(row: number, col: number, text: string) {
+    const pos = this.tileToScreen(row, col);
+    const alert = this.add.text(pos.x + 6, pos.y - 34, text, {
+      fontFamily: 'monospace', fontSize: '16px', color: '#ffe27a',
+      stroke: '#241a20', strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 2600));
+    this.uiCamera.ignore(alert);
+    this.tweens.add({
+      targets: alert,
+      y: alert.y - 12,
+      alpha: 0,
+      duration: 520,
+      ease: 'Quad.easeOut',
+      onComplete: () => alert.destroy(),
+    });
   }
 
   private inBounds(row: number, col: number) {
