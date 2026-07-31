@@ -23,6 +23,13 @@ Controls:
 
 Current slice: a 20×20 isometric rock grid, a Heart, click-digging, hero pathfinding through dug tiles, rat defenders, simple melee combat, gold/greed/wave counters, and win/loss pressure on the Heart.
 
+## Design documents
+
+- [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
+- [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.
+- [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
+- [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.
+
 ---
 
 ## 1. Vision

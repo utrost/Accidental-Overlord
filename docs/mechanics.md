@@ -1,0 +1,194 @@
+# Mechanics Direction
+
+## Design thesis
+
+The dungeon is the tower.
+
+The player should win or lose mostly because of spatial and economic decisions made before combat, not because of twitch control during combat.
+
+## Player verbs
+
+### Dig
+
+- Carve rock into navigable dungeon tiles.
+- Digging increases greed/noise/attention because the dungeon footprint grows.
+- Early prototype: instant click-digging with gold cost.
+- Later: digging takes labor/time and may require imps/workers.
+
+### Build
+
+- Convert dug tiles into rooms.
+- Rooms are spatial structures, not menu upgrades.
+- Room shape/size/adjacency should matter.
+
+### Attract
+
+- Rooms attract creatures passively.
+- Direct summoning is allowed but more expensive.
+- Creature choice should feel like ecology, not just purchasing towers.
+
+### Assign
+
+- The player can station creatures in rooms or zones.
+- No mid-combat micromanagement.
+- Good assignment creates preparedness; bad assignment creates comic disaster.
+
+### Endure
+
+- Heroes enter with goals and pathfinding.
+- The player watches the system resolve.
+- Between waves, the player adapts the dungeon.
+
+## Core resources
+
+### Gold
+
+Used for rooms, creatures, and later upgrades. Comes from defeated heroes, treasure rooms, and possibly risky hoarding.
+
+### Labor / Mana
+
+Used for digging and construction pacing. The MVP can avoid this, but the real game likely needs a second resource to stop gold from doing everything.
+
+### Greed / Attention
+
+The most important pacing variable.
+
+Greed should increase when the dungeon becomes more worth raiding:
+
+- Stored gold
+- Treasury size
+- Defeated heroes
+- Dungeon footprint
+- Famous creatures
+- Visible defenses
+
+Greed should drive:
+
+- Wave size
+- Enemy tier
+- Party composition
+- Boss/inspection events
+- Rumor text
+
+## Spatial strategy levers
+
+The game should reward these choices:
+
+- Long paths buy time.
+- Chokepoints increase defender efficiency.
+- Wide halls reduce congestion but expose defenders.
+- Room adjacency creates bonuses/risks.
+- Guard posts create reliable defense but increase attention.
+- Treasury placement is a lure and liability.
+- Dead ends can waste hero time if heroes have imperfect knowledge.
+
+## Rooms
+
+### Heart / Cellar Core
+
+Loss target. Heroes try to destroy or loot it.
+
+### Treasury
+
+Stores gold and increases greed. Required to afford growth, but also attracts danger.
+
+### Lair
+
+Provides creature capacity and rest.
+
+### Guard Post
+
+Defines patrol/station zones. Improves response time.
+
+### Training Pit
+
+Improves creature stats over time. Creates noisy attention.
+
+### Hatchery / Food Room
+
+Supports upkeep. Without food, creatures become unhappy or leave.
+
+### Workshop
+
+Unlocks traps and reinforced doors.
+
+## Creature roles
+
+### Swarm defender
+
+Cheap, many bodies, good in chokepoints. Example: rats.
+
+### Bruiser
+
+Slow, high health, blocks corridors. Example: troll.
+
+### Skirmisher
+
+Fast response, low durability. Example: goblin stabber.
+
+### Support
+
+Heals, buffs, or repairs. Example: fungus shaman.
+
+### Worker
+
+Digs/builds/repairs instead of fighting well. Example: imp or farmhand who asks no questions.
+
+## Hero roles
+
+### Fighter
+
+Default melee intruder.
+
+### Torchbearer / Scout
+
+Improves path knowledge, reveals traps, speeds party decisions.
+
+### Thief
+
+Targets treasury over Heart and flees with loot.
+
+### Priest
+
+Counters undead/demonic creatures and heals allies.
+
+### Knight
+
+Armored tank; slow but hard to kill.
+
+### Bureaucrat / Inspector
+
+Not a combat threat first. If they escape, greed/attention spikes.
+
+## Combat model
+
+Keep combat deterministic-ish and legible:
+
+- Grid/tick based engagement.
+- No physics projectile chaos for MVP.
+- Small stat set: hp, damage, attack interval, armor, morale.
+- Roles matter more than raw numbers.
+
+## Morale
+
+Morale is a high-potential mechanic, but not MVP-critical.
+
+Possible later rules:
+
+- Heroes flee when isolated, injured, or seeing too many corpses.
+- Fleeing heroes increase rumor severity if they escape.
+- Monsters flee when unpaid, hungry, or unsupported.
+
+## MVP mechanics target
+
+The next implementation phase should prove this loop:
+
+1. Player digs a route from entry to Heart.
+2. Player spends gold on rats/guard zones.
+3. Hero party follows a path.
+4. Rats fight autonomously.
+5. Hero death grants gold and greed.
+6. Greed makes next wave worse.
+7. If the Heart falls, the run ends.
+
+Everything else is optional until that loop creates interesting choices.
