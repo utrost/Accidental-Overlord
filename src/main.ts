@@ -343,20 +343,23 @@ class GameScene extends Phaser.Scene {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
     this.clearTileSprites();
+    const previewPath = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    const previewPathTiles = new Set(previewPath.map(point => `${point.row},${point.col}`));
     for (let row = 0; row < ROWS; row += 1) {
       for (let col = 0; col < COLS; col += 1) {
         const tile = this.tiles[row][col];
         const pos = this.tileToScreen(row, col);
-        const color = tile.kind === 'heart' ? 0x7b4a35 : tile.kind === 'dug' ? 0x51402f : 0x24212b;
+        const color = tile.kind === 'heart' ? 0x7b4a35 : tile.kind === 'dug' ? 0x51402f : 0x24212f;
         const outline = tile.kind === 'heart' ? 0xffd08a : tile.kind === 'dug' ? 0x7c6447 : 0x393443;
+        const isPreviewPath = previewPathTiles.has(`${row},${col}`);
         this.tileGraphics.fillStyle(color, 1).lineStyle(1, outline, 0.75);
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
 
-        if (tile.kind === 'rock' && (row + col) % 2 === 0) {
-          this.addTileSprite('oga-rocks', row, col, -4, 0.88, 80);
+        if (tile.kind === 'rock' && (row * 7 + col * 11) % 5 === 0) {
+          this.addTileSprite('oga-rocks', row, col, -4, 0.72, 80, 0.78);
         }
-        if (tile.kind === 'dug' && (row + col) % 3 === 0) {
-          this.addTileSprite('oga-dug-hole', row, col, -2, 0.82, 82);
+        if (tile.kind === 'dug' && !isPreviewPath && (row * 3 + col * 5) % 4 === 0) {
+          this.addTileSprite('oga-dug-hole', row, col, -2, 0.68, 82, 0.7);
         }
         if (tile.kind === 'heart') {
           this.addTileSprite('oga-turnip-box', row, col, -12, 1.05, 180);
@@ -380,12 +383,13 @@ class GameScene extends Phaser.Scene {
     this.tileSprites = [];
   }
 
-  private addTileSprite(key: string, row: number, col: number, yOffset: number, scale: number, depthOffset: number) {
+  private addTileSprite(key: string, row: number, col: number, yOffset: number, scale: number, depthOffset: number, alpha = 1) {
     if (!this.textures.exists(key)) return;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.image(pos.x, pos.y + yOffset, key)
       .setOrigin(0.5, 0.5)
       .setScale(scale)
+      .setAlpha(alpha)
       .setDepth(row + col + depthOffset);
     this.uiCamera?.ignore(sprite);
     this.tileSprites.push(sprite);
@@ -395,7 +399,7 @@ class GameScene extends Phaser.Scene {
     this.pathGraphics.clear();
     const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
     if (path.length < 2) return;
-    this.pathGraphics.lineStyle(3, 0x6db7ff, 0.58);
+    this.pathGraphics.lineStyle(2, 0x6db7ff, 0.44);
     this.pathGraphics.beginPath();
     path.forEach((point, index) => {
       const pos = this.tileToScreen(point.row, point.col);
@@ -405,7 +409,7 @@ class GameScene extends Phaser.Scene {
     this.pathGraphics.strokePath();
     for (const point of path) {
       const pos = this.tileToScreen(point.row, point.col);
-      this.pathGraphics.fillStyle(0x6db7ff, 0.42).fillCircle(pos.x, pos.y - 3, 3);
+      this.pathGraphics.fillStyle(0x6db7ff, 0.34).fillCircle(pos.x, pos.y - 3, 2.4);
     }
   }
 
