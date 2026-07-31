@@ -6,16 +6,23 @@ import {
   ROWS,
   Tile,
   createInitialResources,
+  createInitialRunStats,
   createInitialTiles,
+  createWavePlan,
   digTile,
   findPath,
+  finishWave,
+  markHeroDefeated,
+  markRatLost,
   resourceLabels,
   type GridPoint,
   type Resources,
+  type RunStats,
 } from './gameLogic';
 import './style.css';
 
 type Mode = 'dig' | 'rat';
+type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = { row: number; col: number; hp: number; cooldown: number; sprite: Phaser.GameObjects.Arc };
 type Hero = { row: number; col: number; hp: number; progress: number; path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
 
@@ -33,7 +40,11 @@ class GameScene extends Phaser.Scene {
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
   private resources: Resources = createInitialResources();
+  private stats: RunStats = createInitialRunStats();
+  private phase: GamePhase = 'preparing';
   private wave = 0;
+  private heroesScheduled = 0;
+  private heroesSpawnedThisWave = 0;
   private heartHp = 20;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
@@ -72,6 +83,11 @@ class GameScene extends Phaser.Scene {
   }
 
   update(_: number, deltaMs: number) {
+    if (this.phase === 'game-over') {
+      this.updateHud();
+      return;
+    }
+
     const dt = deltaMs / 1000;
     for (const rat of this.rats) {
       rat.cooldown = Math.max(0, rat.cooldown - dt);
@@ -107,7 +123,12 @@ class GameScene extends Phaser.Scene {
           hero.progress = 0;
           this.heartHp -= 1;
           this.cameras.main.shake(80, 0.004);
-          if (this.heartHp <= 0) this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C to reset.';
+          if (this.heartHp <= 0) {
+            this.heartHp = 0;
+            this.phase = 'game-over';
+            this.heroesScheduled = this.heroesSpawnedThisWave;
+            this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';
+          }
         }
         continue;
       }
@@ -127,9 +148,9 @@ class GameScene extends Phaser.Scene {
       }
     }
 
+    this.checkWaveComplete();
     this.updateHud();
   }
-
   private handlePointer(pointer: Phaser.Input.Pointer) {
     if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
@@ -142,18 +163,40 @@ class GameScene extends Phaser.Scene {
   }
 
   private startWave() {
-    this.wave += 1;
-    const count = Math.min(2 + this.wave + Math.floor(this.resources.rumor / 5), 10);
-    for (let i = 0; i < count; i += 1) this.time.delayedCall(i * 650, () => this.spawnHero());
-    this.message = `Wave ${this.wave}: ${count} heroes heard the cellar contains the First Turnip.`;
-  }
-
-  private spawnHero() {
-    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
-    if (path.length === 0) {
-      this.message = 'No known route to the turnip box. The heroes argue outside.';
+    if (this.phase === 'game-over') return;
+    if (this.phase === 'wave-active') {
+      this.message = 'A wave is already in the cellar. Let the system resolve first.';
       return;
     }
+
+    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    if (path.length === 0) {
+      this.resources.rumor += 1;
+      this.message = 'No known route to the turnip box. Heroes argue outside; rumor still rises by 1.';
+      return;
+    }
+
+    this.wave += 1;
+    this.phase = 'wave-active';
+    this.heroesSpawnedThisWave = 0;
+    const plan = createWavePlan(this.wave, this.resources.rumor);
+    this.heroesScheduled = plan.heroesToSpawn;
+    for (let i = 0; i < plan.heroesToSpawn; i += 1) {
+      this.time.delayedCall(i * 650, () => this.spawnHero(true));
+    }
+    this.message = `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
+  }
+
+  private spawnHero(fromWave = false) {
+    if (this.phase === 'game-over') return;
+    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    if (path.length === 0) {
+      this.resources.rumor += 1;
+      this.message = 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
+      if (fromWave) this.heroesScheduled = this.heroesSpawnedThisWave;
+      return;
+    }
+    if (fromWave) this.heroesSpawnedThisWave += 1;
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
     const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(HERO_ENTRY.row + HERO_ENTRY.col + 2000);
     this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: 6 + this.wave, progress: 0, path, sprite });
@@ -161,12 +204,14 @@ class GameScene extends Phaser.Scene {
   }
 
   private digAt(row: number, col: number, free = false) {
+    if (this.phase === 'game-over') return;
     if (digTile(this.tiles, this.resources, row, col, free)) {
       this.redrawTiles();
     }
   }
 
   private placeRat(row: number, col: number) {
+    if (this.phase === 'game-over') return;
     if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < 2) return;
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const pos = this.tileToScreen(row, col);
@@ -179,13 +224,26 @@ class GameScene extends Phaser.Scene {
   private killHero(hero: Hero, cause: string) {
     this.heroes = this.heroes.filter(item => item !== hero);
     hero.sprite.destroy();
+    markHeroDefeated(this.stats, 3);
     this.message = `Hero defeated by ${cause}. +3 loot, +2 rumor.`;
   }
 
   private killRat(rat: Rat) {
     this.rats = this.rats.filter(item => item !== rat);
     rat.sprite.destroy();
+    markRatLost(this.stats);
     this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
+  }
+
+  private checkWaveComplete() {
+    if (this.phase !== 'wave-active') return;
+    if (this.heroesSpawnedThisWave < this.heroesScheduled || this.heroes.length > 0) return;
+
+    const result = finishWave(this.resources, this.stats, this.wave);
+    if (result.completed) {
+      this.phase = 'wave-complete';
+      this.message = `${result.message} Press SPACE for the next wave.`;
+    }
   }
 
   private redrawTiles() {
@@ -223,14 +281,16 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
+    const summary = `Defeated:${this.stats.heroesDefeated} Rats lost:${this.stats.ratsLost} Survived:${this.stats.wavesSurvived}`;
     const lines = this.isCompact()
       ? [
-          `AO ${this.mode.toUpperCase()}  ${resourceLabels.loot}:${this.resources.loot}  Mat:${this.resources.materials}  ${resourceLabels.rumor}:${this.resources.rumor}  Box:${this.heartHp}  W:${this.wave}`,
-          'Tap buttons below. Drag map to dig/place.',
+          `AO ${this.phase.toUpperCase()} ${this.mode.toUpperCase()}  ${resourceLabels.loot}:${this.resources.loot}  Mat:${this.resources.materials}  ${resourceLabels.rumor}:${this.resources.rumor}  Box:${this.heartHp}  W:${this.wave}`,
+          summary,
         ]
       : [
           'Accidental Overlord — greybox',
-          `Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
+          `Phase: ${this.phase}   Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
+          `${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
           'D: dig   R: rat   SPACE: wave   H: single hero   C: reset',
         ];
     this.hud.setText(lines);

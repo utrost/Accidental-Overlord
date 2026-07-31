@@ -2,6 +2,17 @@ export type TileKind = 'rock' | 'dug' | 'heart';
 export type Tile = { row: number; col: number; kind: TileKind };
 export type GridPoint = { row: number; col: number };
 export type Resources = { loot: number; materials: number; rumor: number };
+export type RunStats = {
+  heroesDefeated: number;
+  ratsLost: number;
+  lootGained: number;
+  materialsGained: number;
+  wavesSurvived: number;
+  lastRewardedWave: number;
+  rewardedHeroesDefeated: number;
+};
+export type WavePlan = { wave: number; heroesToSpawn: number };
+export type WaveCompletion = { completed: boolean; message: string };
 
 export const ROWS = 20;
 export const COLS = 20;
@@ -26,6 +37,51 @@ const starterRoute: GridPoint[] = [
 
 export function createInitialResources(): Resources {
   return { loot: 18, materials: 0, rumor: 0 };
+}
+
+export function createInitialRunStats(): RunStats {
+  return {
+    heroesDefeated: 0,
+    ratsLost: 0,
+    lootGained: 0,
+    materialsGained: 0,
+    wavesSurvived: 0,
+    lastRewardedWave: 0,
+    rewardedHeroesDefeated: 0,
+  };
+}
+
+export function createWavePlan(wave: number, rumor: number): WavePlan {
+  return { wave, heroesToSpawn: Math.min(2 + wave + Math.floor(rumor / 5), 10) };
+}
+
+export function markHeroDefeated(stats: RunStats, lootGained = 0): void {
+  stats.heroesDefeated += 1;
+  stats.lootGained += lootGained;
+}
+
+export function markRatLost(stats: RunStats): void {
+  stats.ratsLost += 1;
+}
+
+export function finishWave(resources: Resources, stats: RunStats, wave: number): WaveCompletion {
+  if (wave <= 0 || stats.lastRewardedWave >= wave) return { completed: false, message: '' };
+
+  const newlyDefeatedHeroes = Math.max(0, stats.heroesDefeated - stats.rewardedHeroesDefeated);
+  const lootReward = Math.max(1, newlyDefeatedHeroes);
+  const materialsReward = Math.max(1, newlyDefeatedHeroes);
+  resources.loot += lootReward;
+  resources.materials += materialsReward;
+  stats.lootGained += lootReward;
+  stats.materialsGained += materialsReward;
+  stats.wavesSurvived = Math.max(stats.wavesSurvived, wave);
+  stats.lastRewardedWave = wave;
+  stats.rewardedHeroesDefeated = stats.heroesDefeated;
+
+  return {
+    completed: true,
+    message: `Wave ${wave} survived. Aftermath: +${lootReward} loot, +${materialsReward} materials.`,
+  };
 }
 
 export function createInitialTiles(): Tile[][] {

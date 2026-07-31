@@ -8,11 +8,12 @@ The repo has a first playable greybox prototype:
 - Isometric grid rendering.
 - Click/drag digging.
 - Turnip Box Heart tile.
-- Gold and greed counters.
+- Loot, Materials, and Rumor counters.
 - Hero spawning and grid pathfinding through dug tiles.
 - Autonomous rat defenders.
 - Simple melee combat.
-- Greed-scaled waves.
+- Rumor-scaled waves.
+- Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 
 This is intentionally ugly and small. Its job is to validate whether layout-first defense feels promising.
 
@@ -30,7 +31,7 @@ Goal: make the current prototype testable and less brittle.
 - Add visible path preview from selected entry to the Turnip Box Heart.
 - Add clearer tile hover/selection feedback.
 - Add game-over and wave-complete states.
-- Add simple run summary: heroes defeated, gold gained, greed reached.
+- Add simple run summary: heroes defeated, loot gained, rumor reached.
 - Fix pathing behavior so heroes do not spawn if no route exists, or explicitly mark them as scouting/lost.
 - Add a few lightweight unit tests for grid conversion and pathfinding.
 
@@ -49,8 +50,8 @@ Goal: prove that layout choices create different outcomes.
 - Add guard zones instead of manually placing rats as static dots.
 - Add room rectangles: Turnip Box Heart, Treasury, Lair.
 - Make Treasury position matter by influencing hero target/path.
-- Add greed from stored gold and room footprint.
-- Add wave composition based on greed thresholds.
+- Add rumor from stored loot and room footprint.
+- Add wave composition based on rumor thresholds.
 
 Exit criteria:
 
@@ -115,12 +116,10 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Starter scenario** — create a known-good pre-dug route and first wave so testing is easy.
-2. **Path preview** — show where heroes intend to walk; this directly supports layout strategy.
-3. **Resource label pass** — align prototype labels to Loot/Rumor/Turnip Box, matching [Economy and Combat Design](economy-and-combat.md).
-4. **Materials from digging** — add a simple Materials counter so digging starts feeding construction/trap economy.
-5. **Wave resolution** — detect wave complete and pay rewards once, not only per kill.
-6. **Rooms v0** — rectangular Treasury/Lair designations with simple effects.
-7. **Tests** — extract pathfinding/grid math into pure functions and test them.
+1. **Rooms v0** — rectangular Treasury/Lair designations with simple effects.
+2. **Guard zones** — replace static rat placement with station/response areas.
+3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
+4. **Wave composition v0** — add first hero role variation from Rumor thresholds.
+5. **Trap v0** — one material/labor-style trap with reset cost.
 
-Recommended next task: starter scenario + path preview. It will make the prototype easier to evaluate from a phone later and clarify the core promise quickly.
+Recommended next task: Rooms v0. The prototype now has the Phase 0 wave/result loop needed to judge whether room placement changes outcomes.
