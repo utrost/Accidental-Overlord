@@ -6,7 +6,9 @@ import {
   applyCameraPan,
   calculateRoomWaveRumor,
   canPlaceRat,
+  canPlaceGuardZone,
   clampCameraZoom,
+  createInitialGuardZones,
   createInitialResources,
   createInitialRooms,
   createInitialRunStats,
@@ -15,10 +17,13 @@ import {
   digTile,
   findPath,
   finishWave,
+  getGuardZoneForPoint,
+  getNearestGuardZone,
   markHeroDefeated,
   markRatLost,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
+  placeGuardZone,
   placeRoom,
   getRatCapacity,
   getRoomCounts,
@@ -135,6 +140,55 @@ describe('rooms', () => {
     placeRoom(rooms, tiles, resources, 0, 2, 'treasury');
 
     expect(calculateRoomWaveRumor(rooms)).toBe(2);
+  });
+});
+
+describe('guard zones', () => {
+  it('creates an empty guard-zone overlay matching the tile grid', () => {
+    const guardZones = createInitialGuardZones();
+
+    expect(guardZones).toHaveLength(ROWS);
+    expect(guardZones.every(row => row.length === COLS)).toBe(true);
+    expect(guardZones.flat().every(cell => cell === null)).toBe(true);
+  });
+
+  it('places guard zones only on dug tiles and spends materials', () => {
+    const tiles = createInitialTiles();
+    const guardZones = createInitialGuardZones();
+    const resources = { ...createInitialResources(), materials: 4 };
+
+    const placed = placeGuardZone(guardZones, tiles, resources, 0, 1);
+    const blockedByRock = placeGuardZone(guardZones, tiles, resources, 2, 2);
+
+    expect(placed).toBe(true);
+    expect(blockedByRock).toBe(false);
+    expect(guardZones[0][1]).toEqual({ row: 0, col: 1, radius: 3, capacity: 1 });
+    expect(resources.materials).toBe(2);
+  });
+
+  it('finds the nearest guard zone covering a hero position', () => {
+    const tiles = createInitialTiles();
+    const guardZones = createInitialGuardZones();
+    const resources = { ...createInitialResources(), materials: 8 };
+
+    placeGuardZone(guardZones, tiles, resources, 0, 2);
+    placeGuardZone(guardZones, tiles, resources, 0, 8);
+
+    expect(getGuardZoneForPoint(guardZones, { row: 0, col: 4 })).toEqual({ row: 0, col: 2, radius: 3, capacity: 1 });
+    expect(getGuardZoneForPoint(guardZones, { row: 5, col: 5 })).toBeNull();
+    expect(getNearestGuardZone(guardZones, { row: 0, col: 6 })).toEqual({ row: 0, col: 8, radius: 3, capacity: 1 });
+  });
+
+  it('blocks duplicate guard zones and respects zone capacity', () => {
+    const tiles = createInitialTiles();
+    const guardZones = createInitialGuardZones();
+    const resources = { ...createInitialResources(), materials: 4 };
+
+    expect(placeGuardZone(guardZones, tiles, resources, 0, 1)).toBe(true);
+    expect(placeGuardZone(guardZones, tiles, resources, 0, 1)).toBe(false);
+
+    expect(canPlaceGuardZone(guardZones, 0, 1)).toBe(false);
+    expect(guardZones[0][1]?.capacity).toBe(1);
   });
 });
 

@@ -98,9 +98,9 @@ Stores loot and increases Rumor. In the greybox, Treasury is a buildable room ov
 
 Provides creature capacity and rest. In the greybox, each Lair tile costs Materials and increases rat capacity by one, making defender population depend on dungeon support space.
 
-### Guard Post
+### Guard Post / Guard Zone
 
-Defines patrol/station zones. Improves response time.
+Defines patrol/station territory. In the greybox, a Guard Zone is a single dug-tile marker that costs Materials, shows a radius, and gives nearby/stationed rats a home territory: they respond to heroes inside the radius, then return instead of chasing forever.
 
 ### Training Pit
 
@@ -186,11 +186,11 @@ Possible later rules:
 The next implementation phase should prove this loop:
 
 1. Player digs a route from entry to the Turnip Box Heart.
-2. Player spends gold on rats/guard zones.
+2. Player spends Loot and Materials on rats, rooms, and guard zones.
 3. Hero party follows a path.
-4. Rats fight autonomously.
-5. Hero death grants gold and greed.
-6. Greed makes next wave worse.
+4. Rats fight autonomously within/around their stationed territory.
+5. Hero death grants Loot and raises Rumor.
+6. Rumor makes next wave worse.
 7. If the turnip box falls, the run ends.
 
 Everything else is optional until that loop creates interesting choices.
