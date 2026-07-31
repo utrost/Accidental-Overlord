@@ -236,11 +236,18 @@ Known harmless warning:
 
 ## Near-term refactor sequence
 
-Before adding many more features, prefer this order:
+Current completed architecture-slice steps:
 
-1. Extract `src/content/balance.ts` for HP/costs/cooldowns/spawn timing.
-2. Extract `src/iso/coordinates.ts` and test tile/screen round trips.
-3. Define `GameState`, `GameCommand`, and `SimEvent` types.
-4. Move hero/rat update behavior from `GameScene.update()` into pure simulation.
-5. Keep Phaser sprites in a renderer-side registry keyed by entity id.
-6. Add Treasury-targeting Thief on top of that cleaner simulation model.
+1. `src/content/balance.ts` centralizes first greybox tuning constants.
+2. `src/iso/coordinates.ts` extracts isometric projection/picking/depth helpers.
+3. `src/simulation/state.ts` defines an initial renderer-free `GameState` and entity state types.
+4. `src/simulation/events.ts` defines initial `GameCommand` and `SimEvent` unions.
+5. `src/simulation/entityRules.ts` extracts first rat/hero territory helpers.
+
+Remaining extraction before heavier feature growth:
+
+1. Move the rest of hero/rat update behavior from `GameScene.update()` into pure simulation.
+2. Keep Phaser sprites in a renderer-side registry keyed by entity id.
+3. Add tests for heart damage/game-over and wave completion through the simulation layer.
+4. Add Treasury-targeting Thief on top of the simulation layer.
+

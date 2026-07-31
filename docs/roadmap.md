@@ -17,6 +17,7 @@ The repo has a first playable greybox prototype:
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, and Lair-based rat capacity.
 - Guard Zones v0: material-cost guard markers, visible territory radius, and rats that respond within/return to assigned territory.
+- Architecture slice v0: centralized balance constants, tested isometric coordinate helpers, initial renderer-free `GameState`/command/event types, and first pure entity territory helpers.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
 This is intentionally small and still placeholder-heavy. Its job is to validate whether layout-first defense feels promising before investing in custom Accidental Overlord tiles and sprites.
@@ -120,11 +121,11 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Architecture slice** — extract balance constants, isometric coordinate math, and initial simulation state/events before the next major gameplay feature.
+1. **Simulation extraction v1** — move hero/rat tick updates, heart damage, and wave-completion event emission out of `src/main.ts`.
 2. **Treasury-targeting thief** — first hero role that attacks/stolen loot objectives instead of only the Turnip Box.
 3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
 4. **Wave composition v0** — add first hero role variation from Rumor thresholds.
 5. **Trap v0** — one material/labor-style trap with reset cost.
 6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: Architecture slice. Guard zones now make defender territory meaningful; before adding Treasury-targeting Thief, move more entity behavior out of `src/main.ts` so new hero objectives land on a cleaner simulation layer.
+Recommended next task: Simulation extraction v1. Guard zones now make defender territory meaningful and architecture slice v0 created the first pure modules; before adding Treasury-targeting Thief, move tick behavior and game-outcome events out of `src/main.ts`.

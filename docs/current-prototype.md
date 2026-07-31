@@ -182,6 +182,9 @@ Covered by Vitest:
 - Treasury wave Rumor
 - guard-zone grid/placement/radius/nearest lookup
 - camera zoom/pan helpers
+- extracted isometric coordinate projection/picking/depth helpers
+- centralized balance constants
+- initial renderer-free simulation state, commands/events, and entity territory helpers
 - wave scaling and wave completion rewards
 - run summary counters
 

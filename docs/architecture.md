@@ -19,8 +19,18 @@ Current source files:
 - `src/gameLogic.ts`
   - Pure TypeScript helpers for map setup, resources, rooms, guard zones, pathfinding, wave rewards, and camera math.
   - Has no Phaser import. This is good and should stay true.
-- `src/gameLogic.test.ts`
-  - Vitest coverage for starter scenario, pathfinding, resources, rooms, guard zones, camera helpers, and wave lifecycle.
+- `src/content/balance.ts`
+  - Centralized greybox tuning: initial resources, heart HP, rat/hero stats, cooldowns, and wave limits.
+- `src/iso/coordinates.ts`
+  - Renderer-free isometric projection, reverse tile picking, and depth helpers.
+- `src/simulation/state.ts`
+  - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
+- `src/simulation/events.ts`
+  - Initial command/event union types for renderer-independent player intent and simulation outcomes.
+- `src/simulation/entityRules.ts`
+  - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
+- `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
+  - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
   - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, combat loop, hero movement, rat behavior, wave spawning, and camera controls.
   - This file is productive for greybox speed, but it is now carrying too many responsibilities.

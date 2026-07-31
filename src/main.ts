@@ -39,6 +39,9 @@ import {
   type RoomKind,
   type RunStats,
 } from './gameLogic';
+import { balance } from './content/balance';
+import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
+import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './simulation/entityRules';
 import './style.css';
 
 type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard';
@@ -69,7 +72,7 @@ class GameScene extends Phaser.Scene {
   private wave = 0;
   private heroesScheduled = 0;
   private heroesSpawnedThisWave = 0;
-  private heartHp = 20;
+  private heartHp: number = balance.heartHp;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
   private panPointer?: { x: number; y: number };
@@ -153,19 +156,19 @@ class GameScene extends Phaser.Scene {
       const target = this.heroes.find(hero => this.ratWillEngage(rat, hero));
       if (target && this.distance(rat.row, rat.col, target.row, target.col) > 1 && rat.cooldown === 0) {
         this.moveRatToward(rat, target);
-        rat.cooldown = 0.45;
+        rat.cooldown = balance.rat.moveCooldown;
       } else if (target && rat.cooldown === 0) {
-        target.hp -= 2;
-        rat.cooldown = 0.7;
+        target.hp -= balance.rat.damage;
+        rat.cooldown = balance.rat.attackCooldown;
         this.pulse(rat.sprite, 1.35);
         if (target.hp <= 0) {
           this.resources.loot += 3;
           this.resources.rumor += 2;
           this.killHero(target, 'rat swarm');
         }
-      } else if (!target && rat.home && this.distance(rat.row, rat.col, rat.home.row, rat.home.col) > 0 && rat.cooldown === 0) {
-        this.moveRatToward(rat, rat.home);
-        rat.cooldown = 0.7;
+      } else if (!target && shouldCreatureReturnHome({ id: 'scene-rat', kind: 'rat', row: rat.row, col: rat.col, hp: rat.hp, cooldown: rat.cooldown, home: rat.home }) && rat.cooldown === 0) {
+        this.moveRatToward(rat, rat.home!);
+        rat.cooldown = balance.rat.attackCooldown;
       }
     }
 
@@ -173,9 +176,9 @@ class GameScene extends Phaser.Scene {
       const nearbyRat = this.rats.find(rat => this.distance(rat.row, rat.col, hero.row, hero.col) <= 1);
       if (nearbyRat) {
         hero.progress += dt;
-        if (hero.progress >= 0.8) {
+        if (hero.progress >= balance.hero.attackInterval) {
           hero.progress = 0;
-          nearbyRat.hp -= 1;
+          nearbyRat.hp -= balance.hero.attackDamage;
           this.pulse(hero.sprite, 1.35);
           if (nearbyRat.hp <= 0) this.killRat(nearbyRat);
         }
@@ -184,9 +187,9 @@ class GameScene extends Phaser.Scene {
 
       if (hero.row === HEART.row && hero.col === HEART.col) {
         hero.progress += dt;
-        if (hero.progress >= 0.8) {
+        if (hero.progress >= balance.hero.attackInterval) {
           hero.progress = 0;
-          this.heartHp -= 1;
+          this.heartHp -= balance.hero.attackDamage;
           this.cameras.main.shake(80, 0.004);
           if (this.heartHp <= 0) {
             this.heartHp = 0;
@@ -198,7 +201,7 @@ class GameScene extends Phaser.Scene {
         continue;
       }
 
-      hero.progress += dt * 1.65;
+      hero.progress += dt * balance.hero.moveRate;
       if (hero.progress >= 1) {
         hero.progress = 0;
         hero.path = findPath(this.tiles, hero.row, hero.col, HEART.row, HEART.col);
@@ -276,7 +279,7 @@ class GameScene extends Phaser.Scene {
     const plan = createWavePlan(this.wave, this.resources.rumor);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
-      this.time.delayedCall(i * 650, () => this.spawnHero(true));
+      this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true));
     }
     this.message = `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
@@ -292,9 +295,9 @@ class GameScene extends Phaser.Scene {
     }
     if (fromWave) this.heroesSpawnedThisWave += 1;
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
-    const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(HERO_ENTRY.row + HERO_ENTRY.col + 2000);
+    const sprite = this.add.circle(pos.x, pos.y - 12, 8, 0x6db7ff, 1).setStrokeStyle(2, 0xd7f0ff).setDepth(tileDepth(HERO_ENTRY, 2000));
     this.uiCamera.ignore(sprite);
-    this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: 6 + this.wave, progress: 0, path, sprite });
+    this.heroes.push({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: balance.hero.baseHp + this.wave * balance.hero.hpPerWave, progress: 0, path, sprite });
     this.redrawTiles();
   }
 
@@ -311,14 +314,14 @@ class GameScene extends Phaser.Scene {
       this.message = `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
       return;
     }
-    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < 2) return;
+    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < balance.rat.costLoot) return;
     if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const home = getGuardZoneForPoint(this.guardZones, { row, col }) ?? getNearestGuardZone(this.guardZones, { row, col }) ?? undefined;
     const pos = this.tileToScreen(row, col);
-    const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(row + col + 2500);
+    const sprite = this.add.circle(pos.x, pos.y - 10, 9, 0xc76dff, 1).setStrokeStyle(2, 0xf3d4ff).setDepth(tileDepth({ row, col }, 2500));
     this.uiCamera.ignore(sprite);
-    this.rats.push({ row, col, hp: 5, cooldown: 0, home, sprite });
-    this.resources.loot -= 2;
+    this.rats.push({ row, col, hp: balance.rat.hp, cooldown: 0, home, sprite });
+    this.resources.loot -= balance.rat.costLoot;
     this.message = home
       ? `Rat stationed for guard zone ${home.row},${home.col}. It will respond inside that territory.`
       : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
@@ -429,7 +432,7 @@ class GameScene extends Phaser.Scene {
       .setOrigin(0.5, 0.5)
       .setScale(scale)
       .setAlpha(alpha)
-      .setDepth(row + col + depthOffset);
+      .setDepth(tileDepth({ row, col }, depthOffset));
     this.uiCamera?.ignore(sprite);
     this.tileSprites.push(sprite);
   }
@@ -523,7 +526,7 @@ class GameScene extends Phaser.Scene {
     this.message = mode === 'dig'
       ? 'Dig mode: tap/drag rock to carve corridors.'
       : mode === 'rat'
-        ? `Rat mode: tap dug tiles to station rats (2 loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
+        ? `Rat mode: tap dug tiles to station rats (${balance.rat.costLoot} loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
         : mode === 'pan'
           ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
           : mode === 'guard'
@@ -595,24 +598,21 @@ class GameScene extends Phaser.Scene {
   }
 
   private tileToScreen(row: number, col: number) {
-    const originX = this.scale.width / 2;
-    const originY = 88;
-    return new Phaser.Math.Vector2(originX + (col - row) * (TILE_W / 2), originY + (col + row) * (TILE_H / 2));
+    const point = isoTileToScreen({ row, col }, this.isoConfig());
+    return new Phaser.Math.Vector2(point.x, point.y);
   }
 
   private screenToTile(x: number, y: number) {
-    const originX = this.scale.width / 2;
-    const originY = 88;
-    const dx = x - originX;
-    const dy = y - originY;
-    const col = Math.round((dy / (TILE_H / 2) + dx / (TILE_W / 2)) / 2);
-    const row = Math.round((dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2);
-    return { row, col };
+    return isoScreenToTile({ x, y }, this.isoConfig());
+  }
+
+  private isoConfig(): IsoConfig {
+    return { tileWidth: TILE_W, tileHeight: TILE_H, originX: this.scale.width / 2, originY: 88 };
   }
 
   private positionEntity(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
     const pos = this.tileToScreen(row, col);
-    sprite.setPosition(pos.x, pos.y + yOffset).setDepth(row + col + 2500);
+    sprite.setPosition(pos.x, pos.y + yOffset).setDepth(tileDepth({ row, col }, 2500));
   }
 
   private pulse(sprite: Phaser.GameObjects.Arc, scale: number) {
@@ -620,15 +620,15 @@ class GameScene extends Phaser.Scene {
   }
 
   private ratWillEngage(rat: Rat, hero: Hero) {
-    if (!rat.home) return this.distance(rat.row, rat.col, hero.row, hero.col) <= 1;
-    const heroInsideHome = this.distance(rat.home.row, rat.home.col, hero.row, hero.col) <= rat.home.radius;
-    return heroInsideHome || this.distance(rat.row, rat.col, hero.row, hero.col) <= 1;
+    return shouldRatEngageHero(
+      { id: 'scene-rat', kind: 'rat', row: rat.row, col: rat.col, hp: rat.hp, cooldown: rat.cooldown, home: rat.home },
+      { id: 'scene-hero', kind: 'fighter', row: hero.row, col: hero.col, hp: hero.hp, progress: hero.progress, objective: HEART },
+    );
   }
 
   private moveRatToward(rat: Rat, target: GridPoint) {
-    const path = findPath(this.tiles, rat.row, rat.col, target.row, target.col);
-    if (path.length < 2) return;
-    const next = path[1];
+    const next = getNextStepToward(this.tiles, rat, target);
+    if (!next) return;
     if (this.rats.some(other => other !== rat && other.row === next.row && other.col === next.col)) return;
     rat.row = next.row;
     rat.col = next.col;

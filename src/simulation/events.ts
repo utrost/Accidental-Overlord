@@ -1,0 +1,24 @@
+import type { GridPoint, RoomKind } from '../gameLogic';
+import type { CreatureKind, EntityId } from './state';
+
+export type GameCommand =
+  | { type: 'dig'; row: number; col: number }
+  | { type: 'place-room'; row: number; col: number; room: RoomKind }
+  | { type: 'place-guard-zone'; row: number; col: number }
+  | { type: 'place-creature'; row: number; col: number; creature: CreatureKind }
+  | { type: 'start-wave' }
+  | { type: 'reset' };
+
+export type SimEvent =
+  | { type: 'message'; text: string }
+  | { type: 'hero-spawned'; heroId: EntityId }
+  | { type: 'hero-defeated'; heroId: EntityId; cause: string }
+  | { type: 'creature-lost'; creatureId: EntityId }
+  | { type: 'creature-moved'; creatureId: EntityId; to: GridPoint }
+  | { type: 'heart-damaged'; amount: number }
+  | { type: 'wave-complete'; wave: number }
+  | { type: 'game-over' };
+
+export function makeMessageEvent(text: string): SimEvent {
+  return { type: 'message', text };
+}

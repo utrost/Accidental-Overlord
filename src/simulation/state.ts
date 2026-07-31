@@ -1,0 +1,68 @@
+import { balance } from '../content/balance';
+import {
+  createInitialGuardZones,
+  createInitialResources,
+  createInitialRooms,
+  createInitialRunStats,
+  createInitialTiles,
+  type GridPoint,
+  type GuardZone,
+  type GuardZoneGrid,
+  type Resources,
+  type RoomGrid,
+  type RunStats,
+  type Tile,
+} from '../gameLogic';
+
+export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
+export type CreatureKind = 'rat';
+export type HeroKind = 'fighter';
+export type EntityId = string;
+
+export type CreatureState = {
+  id: EntityId;
+  kind: CreatureKind;
+  row: number;
+  col: number;
+  hp: number;
+  cooldown: number;
+  home?: GuardZone;
+};
+
+export type HeroState = {
+  id: EntityId;
+  kind: HeroKind;
+  row: number;
+  col: number;
+  hp: number;
+  progress: number;
+  objective: GridPoint;
+};
+
+export type GameState = {
+  tiles: Tile[][];
+  rooms: RoomGrid;
+  guardZones: GuardZoneGrid;
+  resources: Resources;
+  stats: RunStats;
+  phase: GamePhase;
+  wave: number;
+  heartHp: number;
+  heroes: HeroState[];
+  creatures: CreatureState[];
+};
+
+export function createInitialGameState(): GameState {
+  return {
+    tiles: createInitialTiles(),
+    rooms: createInitialRooms(),
+    guardZones: createInitialGuardZones(),
+    resources: createInitialResources(),
+    stats: createInitialRunStats(),
+    phase: 'preparing',
+    wave: 0,
+    heartHp: balance.heartHp,
+    heroes: [],
+    creatures: [],
+  };
+}

@@ -22,16 +22,16 @@ That was acceptable while proving the greybox loop, but it should not continue t
 
 Measured excluding `.git`, `node_modules`, and `dist`:
 
-- TypeScript: 4 files, about 1,208 lines.
-- Markdown: 8 files, about 1,743 lines before this review/docs pass.
+- TypeScript: 11 source/test files after the architecture slice.
+- Markdown: 12 project documentation files.
 - CI workflow: 1 YAML file.
-- Tests: 22 Vitest tests.
+- Tests: 34 Vitest tests.
 
-Current verification state before this docs pass:
+Current verification state after this architecture slice:
 
 ```text
 npm test
-✓ 22 tests passed
+✓ 34 tests passed
 
 npm run build
 ✓ built
@@ -335,4 +335,6 @@ A future feature is architecturally healthy if:
 
 The project is still clean enough to steer. The next few commits matter: either we extract simulation boundaries now, or every new feature will make `src/main.ts` harder to untangle.
 
-Recommendation: **pause feature growth for one architecture slice**, then implement Treasury-targeting Thief on top of the cleaner structure.
+The first architecture slice is now underway: balance constants, isometric coordinate math, initial renderer-free state/events, and first entity helpers have been extracted. The remaining risk is that `GameScene.update()` still owns most tick orchestration and sprite-coupled entity arrays.
+
+Recommendation: **do one more simulation extraction slice before Treasury-targeting Thief**, moving hero/rat tick updates and heart damage into pure simulation events.

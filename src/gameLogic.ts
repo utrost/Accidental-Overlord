@@ -1,3 +1,5 @@
+import { balance } from './content/balance';
+
 export type TileKind = 'rock' | 'dug' | 'heart';
 export type RoomKind = 'treasury' | 'lair';
 export type RoomCell = RoomKind | null;
@@ -50,7 +52,7 @@ const starterRoute: GridPoint[] = [
 ];
 
 export function createInitialResources(): Resources {
-  return { loot: 18, materials: 0, rumor: 0 };
+  return { ...balance.initialResources };
 }
 
 export function clampCameraZoom(zoom: number): number {
@@ -92,7 +94,7 @@ export function createInitialRunStats(): RunStats {
 }
 
 export function createWavePlan(wave: number, rumor: number): WavePlan {
-  return { wave, heroesToSpawn: Math.min(2 + wave + Math.floor(rumor / 5), 10) };
+  return { wave, heroesToSpawn: Math.min(2 + wave + Math.floor(rumor / 5), balance.wave.maxHeroes) };
 }
 
 export function markHeroDefeated(stats: RunStats, lootGained = 0): void {
