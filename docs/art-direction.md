@@ -2,9 +2,11 @@
 
 ## Visual goal
 
-Readable isometric toybox first, atmospheric dungeon later.
+Readable low-poly isometric toybox first, atmospheric dungeon later.
 
-The project should not chase polished art before the mechanics work. The right early look is a charming board-game prototype: clean isometric tiles, strong silhouettes, clear colors, and tiny expressive entities.
+The project should not chase polished art before the mechanics work. The right early look is a charming low-poly board-game prototype: clean isometric tiles, strong silhouettes, clear colors, and tiny expressive entities.
+
+See [Low-Poly Aesthetic Design](low-poly-aesthetic.md) for the detailed visual language, palette, shape rules, and first visual spike.
 
 ## Style pillars
 

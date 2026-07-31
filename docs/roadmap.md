@@ -92,7 +92,7 @@ Exit criteria:
 
 Goal: make a shareable 5-minute browser game.
 
-- Replace shape placeholders with simple sprite/tileset art.
+- Replace shape placeholders with low-poly-inspired sprite/tileset art.
 - Add title screen and tutorial prompts.
 - Add 5-wave scenario with ending text.
 - Add save-free run loop with restart.
