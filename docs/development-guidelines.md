@@ -236,10 +236,12 @@ Completed architecture-slice steps:
 10. `src/simulation/placement.ts` centralizes placement validation and player-readable failure reasons for digging, rooms, Guard Zones, traps, and rats.
 11. `src/simulation/commands.ts` applies current placement commands in pure state after validation.
 12. `src/simulation/scenarios.test.ts` captures current-loop regression scenarios across placement, traps, thief escape, and wave rewards.
-13. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
+13. `src/simulation/pathfinding.ts` generalizes grid pathfinding behind the compatibility `findPath(...)` helper.
+14. `src/simulation/objectives.ts` centralizes fighter/thief spawn objectives and escaping thief active objectives.
+15. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
 
 Remaining extraction before heavier feature growth:
 
-1. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
-2. Split Phaser rendering/input controllers only when the next touched area needs it.
+1. Split Phaser rendering/input controllers only when the next touched area needs it.
+2. Use the pathfinding movement-cost seam when adding trap-aware routing or scouts/disarmers.
 

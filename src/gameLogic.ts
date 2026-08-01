@@ -2,6 +2,7 @@ import { balance } from './content/balance';
 import { heroDefinitions, type HeroContentId } from './content/heroes';
 import { roomDefinitions } from './content/rooms';
 import { trapDefinitions, type TrapContentId } from './content/traps';
+import { findGridPath } from './simulation/pathfinding';
 
 export type TileKind = 'rock' | 'dug' | 'heart';
 export type RoomKind = 'treasury' | 'lair';
@@ -321,32 +322,13 @@ export function digTile(tiles: Tile[][], resources: Resources, row: number, col:
 }
 
 export function findPath(tiles: Tile[][], startRow: number, startCol: number, goalRow: number, goalCol: number): GridPoint[] {
-  const start = `${startRow},${startCol}`;
-  const goal = `${goalRow},${goalCol}`;
-  const queue = [start];
-  const cameFrom = new Map<string, string | null>([[start, null]]);
-
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    if (current === goal) break;
-    const [row, col] = current.split(',').map(Number);
-    for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
-      const key = `${nr},${nc}`;
-      if (!inBounds(nr, nc) || cameFrom.has(key) || tiles[nr][nc].kind === 'rock') continue;
-      cameFrom.set(key, current);
-      queue.push(key);
-    }
-  }
-
-  if (!cameFrom.has(goal)) return [];
-  const path: GridPoint[] = [];
-  let current: string | null = goal;
-  while (current) {
-    const [row, col] = current.split(',').map(Number);
-    path.push({ row, col });
-    current = cameFrom.get(current) ?? null;
-  }
-  return path.reverse();
+  return findGridPath({
+    start: { row: startRow, col: startCol },
+    goal: { row: goalRow, col: goalCol },
+    rows: tiles.length,
+    cols: tiles[0]?.length ?? 0,
+    isPassable: point => tiles[point.row][point.col].kind !== 'rock',
+  });
 }
 
 export function inBounds(row: number, col: number): boolean {

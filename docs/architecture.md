@@ -31,6 +31,10 @@ Current source files:
   - Initial command/event union types for renderer-independent player intent and simulation outcomes.
 - `src/simulation/entityRules.ts`
   - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
+- `src/simulation/pathfinding.ts`
+  - Renderer-free grid pathfinding with injected bounds/passability and an optional movement-cost seam for future route steering.
+- `src/simulation/objectives.ts`
+  - Renderer-free hero objective resolution for fighter, thief, Treasury fallback, and escaping thief behavior.
 - `src/simulation/placement.ts`
   - Renderer-free validation for current placement commands and structured failure reasons.
 - `src/simulation/commands.ts`
@@ -71,6 +75,7 @@ src/
     events.ts               # sim events emitted for renderer/UI
     placement.ts            # centralized placement/occupancy validation
     pathfinding.ts          # pathing independent of map globals
+    objectives.ts           # hero spawn/active objective resolution
   iso/
     coordinates.ts          # tileToScreen/screenToTile/depth helpers
   phaser/
@@ -210,15 +215,26 @@ type Cell = {
 
 ## Pathfinding direction
 
-Current pathfinding is simple BFS over global `ROWS`/`COLS` and avoids rock. That is enough for now.
+Current pathfinding now goes through `src/simulation/pathfinding.ts`. The compatibility helper `findPath(...)` still exists in `src/gameLogic.ts`, but delegates to `findGridPath(...)` with injected bounds/passability. The new helper supports an optional movement-cost seam for future route steering while preserving current unweighted behavior when no cost function is provided.
 
-The greybox already supports fighters targeting the Turnip Box, thieves targeting the nearest reachable Treasury, and creatures returning to guard zones. Before adding more objective types or smarter enemy roles, refactor pathfinding to accept:
+Current API shape:
 
-- start point
-- goal point
-- passability function
-- map dimensions
-- optional movement costs
+```ts
+findGridPath({
+  start,
+  goal,
+  rows,
+  cols,
+  isPassable,
+  movementCost,
+});
+```
+
+Hero spawn and active objectives are centralized in `src/simulation/objectives.ts`:
+
+- fighters target the Turnip Box
+- thieves target the nearest reachable Treasury, falling back to the Turnip Box
+- escaping thieves target the entry
 
 This will support:
 

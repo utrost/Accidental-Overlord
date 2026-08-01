@@ -18,7 +18,6 @@ import {
   createInitialTraps,
   createWavePlan,
   findPath,
-  getNearestReachableTreasuryTarget,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
   resetTrapsForWave,
@@ -43,6 +42,7 @@ import { tileDefinitions } from './content/tiles';
 import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
+import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
@@ -285,8 +285,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private getHeroObjective(kind: HeroKind): GridPoint {
-    if (kind === 'thief') return getNearestReachableTreasuryTarget(this.tiles, this.rooms) ?? HEART;
-    return HEART;
+    return resolveSpawnObjective(this.toSimulationState(), kind);
   }
 
   private digAt(row: number, col: number, free = false) {

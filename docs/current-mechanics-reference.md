@@ -11,6 +11,7 @@ For design intent and possible future systems, see [Mechanics Direction](mechani
 - Heroes enter at `0,0`.
 - The Turnip Box is at `10,10`.
 - The isometric view is only a rendering projection; pathfinding and simulation use the 2D grid.
+- `src/simulation/pathfinding.ts` owns renderer-free grid pathfinding with injected bounds/passability and an optional movement-cost seam.
 - Starter tiles form a known-good dug route from the entry to the Turnip Box.
 
 ## Phases
