@@ -96,7 +96,9 @@ Loss condition: the Turnip Box Heart is destroyed or stolen. Win condition (per 
 
 ---
 
-## 3. Technical Architecture
+## 3. Target Technical Architecture
+
+This section is the original/target architecture for a larger version of the project, not the exact current file layout. For the implemented greybox architecture today, see [Architecture](docs/architecture.md).
 
 ### 3.1 Stack rationale
 - **Phaser 3** — mature 2D engine with solid input, camera, tilemap, and scene management. No native isometric support, but that math is straightforward to own directly and identical in effort across any 2D engine.
@@ -176,9 +178,9 @@ dungeon-keeper-td/
 
 ---
 
-## 4. MVP Scope (Phase 1)
+## 4. Original MVP Scope (Phase 1)
 
-The smallest playable slice that proves the core loop:
+This checklist is preserved as the original scope framing. It is not the live implementation status tracker; the current playable slice is summarized near the top of this README and in [Current Prototype Guide](docs/current-prototype.md).
 
 - [ ] Isometric grid rendering with correct depth sorting
 - [ ] Dig mechanic (click-drag to carve rock → dug tile)

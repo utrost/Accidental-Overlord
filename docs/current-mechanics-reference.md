@@ -77,7 +77,7 @@ Touch gestures:
 - Desktop initial zoom: 0.95.
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
-- Orange path preview appears for thieves escaping with stolen Loot.
+- Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
 
 ## Resources
 
@@ -117,7 +117,7 @@ Current sources:
 - Digging increases Rumor.
 - Treasury tiles add Rumor at wave start.
 - Defeating heroes with rats increases Rumor.
-- Thieves escaping with stolen Loot increase Rumor.
+- Thieves escaping from the entry after visiting Treasury increase Rumor, even if they found no Loot.
 - Trying to start a wave with no route to the Turnip Box increases Rumor.
 - Trying to spawn a hero or thief with no route to its objective increases Rumor.
 
@@ -161,6 +161,15 @@ Digging fails if:
 ## Rooms
 
 Rooms are currently single-tile overlays on dug tiles. There are no room rectangles, contiguity checks, adjacency bonuses, or room HP yet.
+
+Current overlay stacking rule:
+
+- The terrain, room, Guard Zone, trap, and entity layers are separate.
+- Room placement only blocks another room.
+- Guard Zone placement only blocks another Guard Zone.
+- Trap placement only blocks another trap.
+- Rat placement only blocks another rat and rock.
+- As a result, a dug tile can currently combine overlays such as room + trap + Guard Zone + rat unless one specific placement rule blocks it. This is greybox behavior, not final room/occupancy design.
 
 Room placement fails if:
 
@@ -277,7 +286,7 @@ A hero is removed when:
 
 - defeated by rats
 - defeated by a trap
-- a thief escapes with stolen Loot
+- a thief escapes, even if it stole 0 Loot
 
 ### Fighter
 
@@ -320,10 +329,10 @@ Behavior:
 - A thief chooses the nearest reachable Treasury by path length from the entry.
 - If no reachable Treasury exists, it falls back to the Turnip Box objective.
 - If adjacent to a rat, it attacks the rat instead of moving.
-- On reaching a Treasury tile, it steals up to 3 Loot from current resources.
-- After stealing, it switches objective to the entry.
+- On reaching a Treasury tile, it steals up to 3 Loot from current resources. If no Loot is available, it steals 0.
+- After reaching Treasury, it enters an explicit escaping state and switches objective to the entry, even when it stole 0 Loot.
 - While escaping, it is highlighted and an orange route to the entry is shown.
-- If it reaches the entry with stolen Loot, it leaves the wave and Rumor increases by 1.
+- If it reaches the entry while escaping, it leaves the wave and Rumor increases by 1.
 - Stolen Loot is gone if the thief escapes.
 - If a thief is defeated after stealing, the prototype does not currently restore stolen Loot.
 
@@ -334,6 +343,12 @@ Simulation update order:
 1. Creatures update.
 2. Heroes update.
 3. Wave completion is checked.
+
+Combat range and occupancy:
+
+- Current entity occupancy is soft: moving heroes do not reserve or avoid rat-occupied tiles.
+- Melee range is Manhattan distance `<= 1`, so same-tile overlap and orthogonal adjacency both count as melee range.
+- Diagonal tiles are not melee range.
 
 Creature update:
 

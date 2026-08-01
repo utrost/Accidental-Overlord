@@ -8,6 +8,12 @@ describe('simulation events and commands', () => {
     expect(command).toEqual({ type: 'place-guard-zone', row: 0, col: 2 });
   });
 
+  it('includes trap placement as renderer-independent player intent', () => {
+    const command: GameCommand = { type: 'place-trap', row: 0, col: 3, trap: 'spike-trap' };
+
+    expect(command).toEqual({ type: 'place-trap', row: 0, col: 3, trap: 'spike-trap' });
+  });
+
   it('represents simulation outcomes as plain data', () => {
     const event: SimEvent = makeMessageEvent('Guard zone built.');
 

@@ -41,6 +41,7 @@ export type HeroState = {
   progress: number;
   objective: GridPoint;
   stolenLoot?: number;
+  escaping?: boolean;
 };
 
 export type GameState = {

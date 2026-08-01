@@ -236,18 +236,20 @@ Known harmless warning:
 
 ## Near-term refactor sequence
 
-Current completed architecture-slice steps:
+Completed architecture-slice steps:
 
 1. `src/content/balance.ts` centralizes first greybox tuning constants.
 2. `src/iso/coordinates.ts` extracts isometric projection/picking/depth helpers.
 3. `src/simulation/state.ts` defines an initial renderer-free `GameState` and entity state types.
 4. `src/simulation/events.ts` defines initial `GameCommand` and `SimEvent` unions.
 5. `src/simulation/entityRules.ts` extracts first rat/hero territory helpers.
+6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers, thief steal/escape behavior, Turnip Box damage, and wave completion.
+7. Content registries define current heroes, creatures, rooms, tiles, and traps as JSON-compatible data.
 
 Remaining extraction before heavier feature growth:
 
-1. Move the rest of hero/rat update behavior from `GameScene.update()` into pure simulation.
-2. Keep Phaser sprites in a renderer-side registry keyed by entity id.
-3. Add tests for heart damage/game-over and wave completion through the simulation layer.
-4. Add Treasury-targeting Thief on top of the simulation layer.
+1. Keep Phaser sprites in a renderer-side registry keyed by entity id instead of carrying sprite refs through scene-local entity objects.
+2. Centralize placement validation/failure reasons for rooms, traps, Guard Zones, rats, and future doors.
+3. Extend the command layer so Phaser input paths dispatch typed commands, including `place-trap`.
+4. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
 

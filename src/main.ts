@@ -397,13 +397,18 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'loot-stolen') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
-        this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
-        this.message = `Thief stole ${event.amount} Loot — intercept them before they escape.`;
+        if (event.amount > 0) this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
+        else this.showAlert(event.from.row, event.from.col, '0');
+        this.message = event.amount > 0
+          ? `Thief stole ${event.amount} Loot — intercept them before they escape.`
+          : 'Thief found no Loot, but still runs back to spread the story.';
         this.drawPathPreview();
       } else if (event.type === 'hero-escaped') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.destroy();
-        this.message = `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`;
+        this.message = event.stolenLoot > 0
+          ? `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`
+          : 'A thief escaped empty-handed but spread the story. Rumor rises.';
       } else if (event.type === 'creature-lost') {
         const rat = previousRats.find(item => item.id === event.creatureId);
         rat?.sprite.destroy();
@@ -502,7 +507,7 @@ class GameScene extends Phaser.Scene {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);
     }
 
-    const escapingThieves = this.heroes.filter(hero => hero.kind === 'thief' && (hero.stolenLoot ?? 0) > 0);
+    const escapingThieves = this.heroes.filter(hero => hero.kind === 'thief' && hero.escaping);
     for (const thief of escapingThieves) {
       const escapePath = findPath(this.tiles, thief.row, thief.col, HERO_ENTRY.row, HERO_ENTRY.col);
       if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);

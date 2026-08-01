@@ -96,21 +96,24 @@ function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEve
 function processThiefObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
   if (hero.kind !== 'thief') return false;
 
-  if ((hero.stolenLoot ?? 0) > 0 && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
     state.heroes = state.heroes.filter(item => item !== hero);
     state.resources.rumor += heroDefinitions.thief.escapeRumor ?? 0;
     events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: hero.stolenLoot ?? 0 });
     return true;
   }
 
-  if ((hero.stolenLoot ?? 0) === 0 && state.rooms[hero.row]?.[hero.col] === 'treasury') {
+  if (!hero.escaping && state.rooms[hero.row]?.[hero.col] === 'treasury') {
     const stolenLoot = Math.min(heroDefinitions.thief.stealLoot ?? 0, state.resources.loot);
     state.resources.loot -= stolenLoot;
     hero.stolenLoot = stolenLoot;
+    hero.escaping = true;
     hero.objective = HERO_ENTRY;
     hero.progress = 0;
     events.push({ type: 'loot-stolen', heroId: hero.id, amount: stolenLoot, from: { row: hero.row, col: hero.col } });
-    events.push({ type: 'message', text: `Thief stole ${stolenLoot} Loot — intercept them before they reach the entry.` });
+    events.push({ type: 'message', text: stolenLoot > 0
+      ? `Thief stole ${stolenLoot} Loot — intercept them before they reach the entry.`
+      : 'Thief found no Loot, but still runs back to spread the story.' });
     return true;
   }
 

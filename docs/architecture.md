@@ -22,7 +22,7 @@ Current source files:
 - `src/content/balance.ts`
   - Centralized global tuning: initial resources, Turnip Box HP, and wave limits/spawn timing.
 - `src/content/schema.ts`, `src/content/heroes.ts`, `src/content/creatures.ts`, `src/content/rooms.ts`, `src/content/tiles.ts`, `src/content/traps.ts`
-  - JSON-compatible content registry for current fighter/thief/rat/rooms/terrain and future traps.
+  - JSON-compatible content registry for current fighter/thief/rat/rooms/terrain/traps and future content additions.
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/state.ts`
@@ -54,7 +54,7 @@ src/
     rooms.ts                # room definitions and effects
     creatures.ts            # rat/bruiser/etc definitions
     heroes.ts               # fighter/thief/etc definitions
-    traps.ts                # trap definitions; empty until Trap v0
+    traps.ts                # trap definitions and presentation hints
     assets.ts               # Phaser asset keys and source paths, if presentation outgrows registries
   simulation/
     GameState.ts            # renderer-free state model
@@ -116,12 +116,15 @@ Longer term, collect these into a renderer-free `GameState`:
 type GameState = {
   tiles: Tile[][];
   rooms: RoomGrid;
+  traps: TrapGrid;
   guardZones: GuardZoneGrid;
   resources: Resources;
   stats: RunStats;
   phase: GamePhase;
   wave: number;
   heartHp: number;
+  heroesScheduled: number;
+  heroesSpawnedThisWave: number;
   heroes: HeroState[];
   creatures: CreatureState[];
 };
@@ -144,10 +147,13 @@ type GameCommand =
   | { type: 'dig'; row: number; col: number }
   | { type: 'place-room'; row: number; col: number; room: RoomKind }
   | { type: 'place-guard-zone'; row: number; col: number }
+  | { type: 'place-trap'; row: number; col: number; trap: TrapKind }
   | { type: 'place-creature'; row: number; col: number; creature: CreatureKind }
   | { type: 'start-wave' }
   | { type: 'reset' };
 ```
+
+The current command union in `src/simulation/events.ts` is an early seam and does not yet drive every Phaser input path. Keep it aligned whenever a placement mechanic becomes command-driven.
 
 Simulation should return events:
 
@@ -155,17 +161,23 @@ Simulation should return events:
 type SimEvent =
   | { type: 'message'; text: string }
   | { type: 'hero-spawned'; heroId: string }
+  | { type: 'hero-moved'; heroId: string; to: GridPoint }
   | { type: 'hero-defeated'; heroId: string; cause: string }
+  | { type: 'trap-triggered'; heroId: string; trap: TrapKind; at: GridPoint; damage: number }
+  | { type: 'hero-escaped'; heroId: string; stolenLoot: number }
+  | { type: 'loot-stolen'; heroId: string; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: string }
+  | { type: 'creature-moved'; creatureId: string; to: GridPoint }
   | { type: 'heart-damaged'; amount: number }
-  | { type: 'wave-complete'; wave: number };
+  | { type: 'wave-complete'; wave: number }
+  | { type: 'game-over' };
 ```
 
 Phaser reacts to events with sprites, tweens, sounds, and HUD messages. The simulation does not know how these are displayed.
 
 ## Map and occupancy direction
 
-The current terrain/room/guard data is split across parallel grids. That is acceptable for the greybox, but placement rules must be centralized before traps/thieves/doors are added.
+The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox, but placement rules should be centralized before adding more structure layers such as doors, room rectangles, manual rearming, disarmers, or path-cost steering.
 
 Near-term rule:
 
@@ -189,7 +201,7 @@ type Cell = {
 
 Current pathfinding is simple BFS over global `ROWS`/`COLS` and avoids rock. That is enough for now.
 
-Before adding thieves and multiple objectives, refactor pathfinding to accept:
+The greybox already supports fighters targeting the Turnip Box, thieves targeting the nearest reachable Treasury, and creatures returning to guard zones. Before adding more objective types or smarter enemy roles, refactor pathfinding to accept:
 
 - start point
 - goal point

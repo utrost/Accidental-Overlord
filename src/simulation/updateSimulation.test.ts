@@ -106,18 +106,45 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'loot-stolen', heroId: 'thief-1', amount: 3, from: { row: 0, col: 2 } });
   });
 
+  it('turns a thief around even when the Treasury has no loot left to steal', () => {
+    const state = createInitialGameState();
+    state.rooms[0][2] = 'treasury';
+    state.resources.loot = 0;
+    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: 0, col: 2, objective: { row: 0, col: 2 } })];
+
+    updateSimulation(state, 0);
+    const events = updateSimulation(state, 1 / heroDefinitions.thief.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ kind: 'thief', row: 0, col: 1, stolenLoot: 0, objective: HERO_ENTRY, escaping: true });
+    expect(events).toContainEqual({ type: 'hero-moved', heroId: 'thief-1', to: { row: 0, col: 1 } });
+  });
+
   it('removes an escaping thief at the entry and raises rumor', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';
     state.heroesScheduled = 1;
     state.heroesSpawnedThisWave = 1;
-    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: HERO_ENTRY.row, col: HERO_ENTRY.col, objective: HERO_ENTRY, stolenLoot: 3 })];
+    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: HERO_ENTRY.row, col: HERO_ENTRY.col, objective: HERO_ENTRY, stolenLoot: 3, escaping: true })];
 
     const events = updateSimulation(state, 0);
 
     expect(state.heroes).toEqual([]);
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
     expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', stolenLoot: 3 });
+  });
+
+  it('removes an empty-handed escaping thief at the entry and still raises rumor', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: HERO_ENTRY.row, col: HERO_ENTRY.col, objective: HERO_ENTRY, stolenLoot: 0, escaping: true })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', stolenLoot: 0 });
   });
 
   it('damages the Turnip Box and switches to game-over when heart HP reaches zero', () => {

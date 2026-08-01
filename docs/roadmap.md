@@ -33,6 +33,8 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
+The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
+
 ## Phase 0: Greybox loop hardening
 
 Goal: make the current prototype testable and less brittle.

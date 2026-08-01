@@ -136,7 +136,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 
 ### Hero / Fighter
 
-- Current only fighter/combat hero role.
+- Current main combat hero role.
 - Spawns from entry.
 - Paths to the Turnip Box.
 - Attacks adjacent rats.
@@ -148,6 +148,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Appears in later waves when at least one Treasury exists.
 - Paths to the nearest reachable Treasury target instead of the Turnip Box.
 - Steals up to 3 Loot, switches objective to the entry, and tries to escape.
+- If the Treasury has no Loot, still enters the escaping state and runs back to spread the story.
 - While escaping, the thief is highlighted and an orange escape route to the entry is shown.
 - If the thief escapes, Rumor rises by 1 and the stolen Loot is gone.
 
@@ -176,7 +177,7 @@ Rules:
 - Logical grid is 20×20.
 - Isometric rendering is a projection of a 2D grid.
 - Blue line shows current hero path from entry to Turnip Box.
-- Orange line appears while a thief is escaping with stolen Loot.
+- Orange line appears while a thief is escaping back to the entry, including a thief that found no Loot.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.

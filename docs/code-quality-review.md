@@ -1,6 +1,8 @@
 # Code Quality Review
 
-This review captures the current architecture/code-quality state after the greybox reached rooms, guard zones, mobile controls, camera pan/zoom, and temporary OGA sprites.
+This review captures an earlier architecture/code-quality state after the greybox reached rooms, guard zones, mobile controls, camera pan/zoom, and temporary OGA sprites. It is preserved as historical review material; for exact current mechanics use [Current Mechanics Reference](current-mechanics-reference.md), and for the current architecture target use [Architecture](architecture.md).
+
+Later work has added content registries, traps, Thief v1, and more renderer-free simulation coverage, so metrics and sequencing notes below may be stale even when the architectural risks remain useful.
 
 ## Executive summary
 

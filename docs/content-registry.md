@@ -74,23 +74,37 @@ src/content/
 
 ## v0 schema shape
 
+### Shared shapes
+
+```ts
+type ResourceCost = {
+  loot?: number;
+  materials?: number;
+};
+
+type PresentationDefinition = {
+  color: number;
+  strokeColor?: number;
+  assetKey?: string;
+};
+```
+
 ### Hero definitions
 
 ```ts
 type HeroDefinition = {
-  id: 'fighter' | 'thief';
+  id: string;
   label: string;
   hp: number;
   hpPerWave: number;
   moveRate: number;
   attackDamage: number;
   attackInterval: number;
-  objective: 'turnip-box' | 'treasury';
-  abilities: string[];
-  presentation: {
-    color: number;
-    strokeColor: number;
-  };
+  objective: 'turnip-box' | 'treasury' | 'escape';
+  abilities: Array<'melee-attack' | 'steal-loot' | 'escape'>;
+  stealLoot?: number;
+  escapeRumor?: number;
+  presentation: PresentationDefinition;
 };
 ```
 
@@ -98,14 +112,15 @@ type HeroDefinition = {
 
 ```ts
 type CreatureDefinition = {
-  id: 'rat';
+  id: string;
   label: string;
   hp: number;
-  cost: { loot?: number; materials?: number };
+  cost: ResourceCost;
   damage: number;
   moveCooldown: number;
   attackCooldown: number;
   role: 'swarm-defender';
+  presentation: PresentationDefinition;
 };
 ```
 
@@ -113,13 +128,14 @@ type CreatureDefinition = {
 
 ```ts
 type RoomDefinition = {
-  id: 'treasury' | 'lair';
+  id: string;
   label: string;
   materialCost: number;
   effects: {
     waveRumor?: number;
     ratCapacity?: number;
   };
+  presentation: PresentationDefinition;
 };
 ```
 
@@ -127,26 +143,30 @@ type RoomDefinition = {
 
 ```ts
 type TrapDefinition = {
-  id: 'spike-trap';
+  id: string;
   label: string;
   materialCost: number;
   trigger: 'hero-enters-tile';
   damage: number;
   usesPerWave: number;
-  resetCost?: { materials?: number; loot?: number };
-  affects: Array<'fighter' | 'thief'>;
+  resetCost?: ResourceCost;
+  affects: string[];
+  presentation: PresentationDefinition;
 };
 ```
+
+Current Spike Trap data uses `affects: ['hero']` as descriptive targeting data. The current simulation hook still applies `hero-enters-tile` traps to any hero entering the tile; future trap logic should either interpret `affects` explicitly or remove the field if generic hero traps remain enough.
 
 ### Tile definitions
 
 ```ts
 type TileDefinition = {
-  id: 'rock' | 'dug' | 'heart';
+  id: string;
   label: string;
   passable: boolean;
   diggable: boolean;
-  objective?: 'turnip-box';
+  objective?: 'turnip-box' | 'treasury' | 'escape';
+  presentation: PresentationDefinition;
 };
 ```
 
