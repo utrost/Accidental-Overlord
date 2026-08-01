@@ -6,6 +6,7 @@ import {
   createInitialRooms,
   createInitialRunStats,
   createInitialTiles,
+  createInitialTraps,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
@@ -14,6 +15,7 @@ import {
   type RoomGrid,
   type RunStats,
   type Tile,
+  type TrapGrid,
 } from '../gameLogic';
 
 export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
@@ -44,6 +46,7 @@ export type HeroState = {
 export type GameState = {
   tiles: Tile[][];
   rooms: RoomGrid;
+  traps: TrapGrid;
   guardZones: GuardZoneGrid;
   resources: Resources;
   stats: RunStats;
@@ -60,6 +63,7 @@ export function createInitialGameState(): GameState {
   return {
     tiles: createInitialTiles(),
     rooms: createInitialRooms(),
+    traps: createInitialTraps(),
     guardZones: createInitialGuardZones(),
     resources: createInitialResources(),
     stats: createInitialRunStats(),

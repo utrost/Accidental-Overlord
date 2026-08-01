@@ -1,11 +1,15 @@
 import { balance } from './content/balance';
 import { heroDefinitions, type HeroContentId } from './content/heroes';
 import { roomDefinitions } from './content/rooms';
+import { trapDefinitions, type TrapContentId } from './content/traps';
 
 export type TileKind = 'rock' | 'dug' | 'heart';
 export type RoomKind = 'treasury' | 'lair';
+export type TrapKind = TrapContentId;
 export type RoomCell = RoomKind | null;
+export type TrapCell = { kind: TrapKind; usesRemaining: number } | null;
 export type RoomGrid = RoomCell[][];
+export type TrapGrid = TrapCell[][];
 export type RoomCounts = Record<RoomKind, number>;
 export type GuardZone = { row: number; col: number; radius: number; capacity: number };
 export type GuardZoneCell = GuardZone | null;
@@ -139,6 +143,10 @@ export function createInitialRooms(): RoomGrid {
   return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
 }
 
+export function createInitialTraps(): TrapGrid {
+  return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
+}
+
 export function createInitialGuardZones(): GuardZoneGrid {
   return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
 }
@@ -227,6 +235,33 @@ export function placeRoom(
   rooms[row][col] = kind;
   resources.materials -= cost;
   return true;
+}
+
+export function placeTrap(
+  traps: TrapGrid,
+  tiles: Tile[][],
+  resources: Resources,
+  row: number,
+  col: number,
+  kind: TrapKind,
+): boolean {
+  if (!inBounds(row, col)) return false;
+  if (tiles[row][col].kind !== 'dug') return false;
+  if (traps[row][col] !== null) return false;
+  const definition = trapDefinitions[kind];
+  if (resources.materials < definition.materialCost) return false;
+
+  traps[row][col] = { kind, usesRemaining: definition.usesPerWave };
+  resources.materials -= definition.materialCost;
+  return true;
+}
+
+export function resetTrapsForWave(traps: TrapGrid): void {
+  for (const row of traps) {
+    for (const trap of row) {
+      if (trap) trap.usesRemaining = trapDefinitions[trap.kind].usesPerWave;
+    }
+  }
 }
 
 export function createInitialTiles(): Tile[][] {

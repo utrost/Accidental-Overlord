@@ -1,6 +1,7 @@
 import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
+import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import type { SimEvent } from './events';
@@ -72,11 +73,24 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
         hero.row = next.row;
         hero.col = next.col;
         events.push({ type: 'hero-moved', heroId: hero.id, to: next });
+        triggerTrapOnHeroTile(state, hero, events);
       } else {
         events.push({ type: 'message', text: 'A hero is lost; your maze is doing actual work.' });
       }
     }
   }
+}
+
+function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEvent[]): void {
+  const trap = state.traps[hero.row]?.[hero.col];
+  if (!trap || trap.usesRemaining <= 0) return;
+
+  const definition = trapDefinitions[trap.kind];
+  if (definition.trigger !== 'hero-enters-tile') return;
+
+  trap.usesRemaining -= 1;
+  events.push({ type: 'trap-triggered', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col }, damage: definition.damage });
+  damageHero(state, hero, definition.damage, definition.label, events, 0, 0);
 }
 
 function processThiefObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
@@ -113,14 +127,14 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
   events.push({ type: 'creature-moved', creatureId: creature.id, to: next });
 }
 
-function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[]) {
+function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2) {
   hero.hp -= amount;
   if (hero.hp > 0) return;
 
   state.heroes = state.heroes.filter(item => item !== hero);
-  markHeroDefeated(state.stats, 3);
-  state.resources.loot += 3;
-  state.resources.rumor += 2;
+  markHeroDefeated(state.stats, lootReward);
+  state.resources.loot += lootReward;
+  state.resources.rumor += rumorReward;
   events.push({ type: 'hero-defeated', heroId: hero.id, cause });
 }
 

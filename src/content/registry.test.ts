@@ -22,7 +22,7 @@ describe('content registries', () => {
     expect(contentIds(creatureDefinitions)).toEqual(['rat']);
     expect(contentIds(roomDefinitions)).toEqual(['lair', 'treasury']);
     expect(contentIds(tileDefinitions)).toEqual(['dug', 'heart', 'rock']);
-    expect(contentIds(trapDefinitions)).toEqual([]);
+    expect(contentIds(trapDefinitions)).toEqual(['spike-trap']);
   });
 
   it('captures current fighter and thief tuning as content data', () => {
@@ -44,5 +44,9 @@ describe('content registries', () => {
     });
     expect(roomDefinitions.treasury).toMatchObject({ id: 'treasury', label: 'Treasury', materialCost: 4, effects: { waveRumor: 1 } });
     expect(roomDefinitions.lair).toMatchObject({ id: 'lair', label: 'Lair', materialCost: 3, effects: { ratCapacity: 1 } });
+    expect(trapDefinitions['spike-trap']).toMatchObject({
+      id: 'spike-trap', label: 'Spike Trap', materialCost: 2,
+      trigger: 'hero-enters-tile', damage: 2, usesPerWave: 1,
+    });
   });
 });

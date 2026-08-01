@@ -1,4 +1,4 @@
-import type { GridPoint, RoomKind } from '../gameLogic';
+import type { GridPoint, RoomKind, TrapKind } from '../gameLogic';
 import type { CreatureKind, EntityId } from './state';
 
 export type GameCommand =
@@ -14,6 +14,7 @@ export type SimEvent =
   | { type: 'hero-spawned'; heroId: EntityId }
   | { type: 'hero-moved'; heroId: EntityId; to: GridPoint }
   | { type: 'hero-defeated'; heroId: EntityId; cause: string }
+  | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number }
   | { type: 'hero-escaped'; heroId: EntityId; stolenLoot: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: EntityId }

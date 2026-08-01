@@ -67,7 +67,7 @@ src/content/
   heroes.ts      # fighter, thief
   creatures.ts   # rat
   rooms.ts       # treasury, lair
-  traps.ts       # empty now; spike trap next
+  traps.ts       # spike-trap
   tiles.ts       # rock, dug, heart
   balance.ts     # only global run/wave constants
 ```
@@ -127,7 +127,7 @@ type RoomDefinition = {
 
 ```ts
 type TrapDefinition = {
-  id: string;
+  id: 'spike-trap';
   label: string;
   materialCost: number;
   trigger: 'hero-enters-tile';
@@ -159,7 +159,7 @@ Tests should prove:
 3. Every creature kind used in simulation has a definition.
 4. Every room kind used in placement has a definition.
 5. Current fighter/thief/rat behavior still reads from definitions.
-6. Trap v0 can be added by filling `trapDefinitions` and adding behavior code, not by introducing new magic constants.
+6. Spike Trap v0 is defined as content data and interpreted by simulation trigger code, not scattered inline constants.
 
 ## Migration policy
 
@@ -169,6 +169,6 @@ Move content in small slices:
 2. Keep behavior exactly the same.
 3. Update code to read from registries.
 4. Keep `balance.ts` for globals only: initial resources, Turnip Box HP, wave spawn interval, max heroes.
-5. Add traps using the registry rather than new inline constants.
+5. Add further traps by extending the registry and narrow behavior hooks rather than new inline constants.
 
 Do not block the prototype on a full schema validator or editor. TypeScript plus JSON-compatibility tests are enough for now.

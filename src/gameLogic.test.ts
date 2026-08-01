@@ -11,6 +11,7 @@ import {
   createInitialGuardZones,
   createInitialResources,
   createInitialRooms,
+  createInitialTraps,
   createInitialRunStats,
   createInitialTiles,
   createWavePlan,
@@ -25,6 +26,8 @@ import {
   nextCameraZoomFromWheel,
   placeGuardZone,
   placeRoom,
+  placeTrap,
+  resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
   getTreasuryTargets,
@@ -190,6 +193,44 @@ describe('guard zones', () => {
 
     expect(canPlaceGuardZone(guardZones, 0, 1)).toBe(false);
     expect(guardZones[0][1]?.capacity).toBe(1);
+  });
+});
+
+describe('traps', () => {
+  it('creates an empty trap overlay matching the tile grid', () => {
+    const traps = createInitialTraps();
+
+    expect(traps).toHaveLength(ROWS);
+    expect(traps.every(row => row.length === COLS)).toBe(true);
+    expect(traps.flat().every(cell => cell === null)).toBe(true);
+  });
+
+  it('places spike traps only on dug tiles and spends materials', () => {
+    const tiles = createInitialTiles();
+    const traps = createInitialTraps();
+    const resources = { ...createInitialResources(), materials: 4 };
+
+    const placed = placeTrap(traps, tiles, resources, 0, 1, 'spike-trap');
+    const blockedByRock = placeTrap(traps, tiles, resources, 2, 2, 'spike-trap');
+    const blockedByDuplicate = placeTrap(traps, tiles, resources, 0, 1, 'spike-trap');
+
+    expect(placed).toBe(true);
+    expect(blockedByRock).toBe(false);
+    expect(blockedByDuplicate).toBe(false);
+    expect(traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
+    expect(resources.materials).toBe(2);
+  });
+
+  it('resets per-wave trap uses from content definitions', () => {
+    const tiles = createInitialTiles();
+    const traps = createInitialTraps();
+    const resources = { ...createInitialResources(), materials: 4 };
+    placeTrap(traps, tiles, resources, 0, 1, 'spike-trap');
+    traps[0][1]!.usesRemaining = 0;
+
+    resetTrapsForWave(traps);
+
+    expect(traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
   });
 });
 

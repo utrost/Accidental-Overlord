@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
+import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY } from '../gameLogic';
 import { createInitialGameState, type CreatureState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
@@ -65,6 +66,31 @@ describe('updateSimulation', () => {
 
     expect(state.heroes[0]).toMatchObject({ row: 0, col: 1, progress: 0 });
     expect(events).toContainEqual({ type: 'hero-moved', heroId: 'hero-1', to: { row: 0, col: 1 } });
+  });
+
+  it('triggers a spike trap when a hero enters its tile and spends one trap use', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: heroDefinitions.fighter.hp, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1, hp: heroDefinitions.fighter.hp - trapDefinitions['spike-trap'].damage });
+    expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 0 });
+    expect(events).toContainEqual({ type: 'trap-triggered', heroId: 'hero-1', trap: 'spike-trap', at: { row: 0, col: 1 }, damage: 2 });
+  });
+
+  it('lets a spike trap defeat a weakened hero without granting loot', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ hp: trapDefinitions['spike-trap'].damage, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.stats.heroesDefeated).toBe(1);
+    expect(state.resources.loot).toBe(balance.initialResources.loot);
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Spike Trap' });
   });
 
   it('lets a thief steal loot from a Treasury tile and switch to escape objective', () => {

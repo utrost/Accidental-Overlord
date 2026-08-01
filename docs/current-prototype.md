@@ -35,6 +35,7 @@ Desktop:
 
 - `D` — Dig mode
 - `R` — Rat placement mode
+- `S` — Spike Trap placement mode
 - `G` — Guard Zone mode
 - `T` — Treasury room mode
 - `L` — Lair room mode
@@ -49,6 +50,7 @@ Mobile/compact:
 
 - `DIG`
 - `RAT`
+- `TRAP`
 - `GUARD`
 - `ROOM` — cycles Treasury/Lair
 - `PAN`
@@ -69,7 +71,7 @@ Flexible currency from defeated heroes and aftermath rewards. Digging currently 
 
 ### Materials
 
-Construction resource. Digging rock produces Materials. Treasury, Lair, and Guard Zones cost Materials.
+Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zones, and Spike Traps cost Materials.
 
 ### Rumor
 
@@ -108,7 +110,16 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Guarded rats respond to heroes in that territory and return home when idle.
 - Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.
 - Rats without a Guard Zone still behave like old adjacent defenders.
-- Hero, creature, room, tile, and future trap tuning now lives in JSON-compatible content registries under `src/content/`.
+- Hero, creature, room, tile, and trap tuning now lives in JSON-compatible content registries under `src/content/`.
+
+### Spike Trap
+
+- Build on dug tiles.
+- Costs Materials.
+- Triggers when a hero steps onto its tile.
+- Deals content-defined damage and spends one use.
+- Resets to its per-wave uses at wave start.
+- Does not currently grant Loot when it defeats a hero; it is a defensive delay/damage tool, not a harvesting tool.
 
 ## Current entities
 
@@ -169,7 +180,7 @@ Rules:
 - `src/main.ts` still owns rendering/input/UI and scene-side sprite bookkeeping, but current combat/movement outcomes are now emitted by `src/simulation/updateSimulation.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are two hero roles, but thief behavior is still intentionally minimal.
-- No traps yet.
+- Traps exist only as Spike Trap v0: no disarmers, reset cost, trap preview, or path-cost steering yet.
 - Thieves target one Treasury tile; there is no target selection UI or escape-path preview yet.
 - No save/load.
 - No sound.
@@ -195,7 +206,7 @@ Covered by Vitest:
 - centralized balance constants
 - JSON-compatible content registry for heroes, creatures, rooms, tiles, and traps
 - initial renderer-free simulation state, commands/events, and entity territory helpers
-- pure hero/rat movement, melee combat, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
+- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 
@@ -215,7 +226,8 @@ While testing manually, note:
 - Do guard-zone radius overlays help or clutter?
 - Do rats return sensibly after responding?
 - Does building Treasury/Lair/Guard Zone feel like a meaningful tradeoff?
-- Does mobile button density still work with seven buttons?
+- Does mobile button density still work with eight buttons?
+- Is the Spike Trap marker readable before/after firing?
 - Are there situations where the hero or rat appears stuck?
 - Is it clear why a placement failed?
 

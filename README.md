@@ -18,15 +18,16 @@ Controls:
 - `D` — dig mode; click/drag rock tiles to carve corridors.
 - `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
 - `G` — Guard mode; build guard-zone markers on dug tiles so rats have territory.
+- `S` — Spike Trap mode; arm a once-per-wave damage trap on dug tiles.
 - `T` — Treasury mode; build loot-storage rooms on dug tiles.
 - `L` — Lair mode; build rat-capacity rooms on dug tiles.
 - `P` — pan mode; drag the map. Mouse wheel or `+`/`-` zooms.
 - `SPACE` — start a rumor-scaled wave.
 - `H` — spawn one hero for quick testing.
 - `C` — reset the prototype.
-- On compact/mobile screens, use the bottom touch buttons: DIG, RAT, GUARD, ROOM, PAN, WAVE, RESET.
+- On compact/mobile screens, use the bottom touch buttons: DIG, RAT, TRAP, GUARD, ROOM, PAN, WAVE, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves, loot/materials/rumor/wave counters, prototype CC0 OpenGameArt sprites for feel-testing, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, Spike Traps, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves, loot/materials/rumor/wave counters, prototype CC0 OpenGameArt sprites for feel-testing, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
 
 ## Design documents
 

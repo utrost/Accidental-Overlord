@@ -16,6 +16,7 @@ import {
   createInitialRooms,
   createInitialRunStats,
   createInitialTiles,
+  createInitialTraps,
   createWavePlan,
   digTile,
   findPath,
@@ -25,6 +26,8 @@ import {
   nextCameraZoomFromWheel,
   placeGuardZone,
   placeRoom,
+  placeTrap,
+  resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
   getTreasuryTargets,
@@ -37,19 +40,22 @@ import {
   type RoomGrid,
   type RoomKind,
   type RunStats,
+  type TrapGrid,
+  type TrapKind,
 } from './gameLogic';
 import { balance } from './content/balance';
 import { creatureDefinitions } from './content/creatures';
 import { heroDefinitions } from './content/heroes';
 import { roomDefinitions } from './content/rooms';
 import { tileDefinitions } from './content/tiles';
+import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
 import './style.css';
 
-type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard';
+type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = CreatureState & { sprite: Phaser.GameObjects.Arc };
 type Hero = HeroState & { path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
@@ -60,6 +66,7 @@ const TILE_H = 30;
 class GameScene extends Phaser.Scene {
   private tiles: Tile[][] = [];
   private rooms: RoomGrid = [];
+  private traps: TrapGrid = [];
   private guardZones: GuardZoneGrid = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
@@ -103,6 +110,7 @@ class GameScene extends Phaser.Scene {
 
     this.tiles = createInitialTiles();
     this.rooms = createInitialRooms();
+    this.traps = createInitialTraps();
     this.guardZones = createInitialGuardZones();
     this.configureCamera();
 
@@ -140,6 +148,7 @@ class GameScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-T', () => this.setMode('treasury'));
     this.input.keyboard?.on('keydown-L', () => this.setMode('lair'));
     this.input.keyboard?.on('keydown-G', () => this.setMode('guard'));
+    this.input.keyboard?.on('keydown-S', () => this.setMode('trap'));
     this.input.keyboard?.on('keydown-H', () => this.spawnHero());
     this.input.keyboard?.on('keydown-PLUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1));
     this.input.keyboard?.on('keydown-MINUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1));
@@ -184,6 +193,8 @@ class GameScene extends Phaser.Scene {
       this.placeRat(tile.row, tile.col);
     } else if (this.mode === 'guard') {
       this.placeGuardZoneAt(tile.row, tile.col);
+    } else if (this.mode === 'trap') {
+      this.placeTrapAt(tile.row, tile.col, 'spike-trap');
     } else {
       this.placeRoomAt(tile.row, tile.col, this.mode as RoomKind);
     }
@@ -223,6 +234,7 @@ class GameScene extends Phaser.Scene {
     const roomRumor = calculateRoomWaveRumor(this.rooms);
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
+    resetTrapsForWave(this.traps);
     this.heroesSpawnedThisWave = 0;
     const treasuryCount = getRoomCounts(this.rooms).treasury;
     const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount);
@@ -319,6 +331,17 @@ class GameScene extends Phaser.Scene {
     }
   }
 
+  private placeTrapAt(row: number, col: number, kind: TrapKind) {
+    if (this.phase === 'game-over') return;
+    const definition = trapDefinitions[kind];
+    if (placeTrap(this.traps, this.tiles, this.resources, row, col, kind)) {
+      this.redrawTiles();
+      this.message = `${definition.label} armed. -${definition.materialCost} materials. Triggers once per wave when a hero steps on it.`;
+    } else {
+      this.message = `${definition.label} needs a dug empty tile, no existing trap, and ${definition.materialCost} materials.`;
+    }
+  }
+
   private placeRoomAt(row: number, col: number, kind: RoomKind) {
     if (this.phase === 'game-over') return;
     const cost = ROOM_MATERIAL_COST[kind];
@@ -335,6 +358,7 @@ class GameScene extends Phaser.Scene {
     return {
       tiles: this.tiles,
       rooms: this.rooms,
+      traps: this.traps,
       guardZones: this.guardZones,
       resources: this.resources,
       stats: this.stats,
@@ -362,7 +386,13 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'hero-defeated') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.destroy();
-        this.message = `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
+        this.message = event.cause === trapDefinitions['spike-trap'].label
+          ? `Hero defeated by ${event.cause}. No loot recovered from the trap.`
+          : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
+      } else if (event.type === 'trap-triggered') {
+        this.showAlert(event.at.row, event.at.col, `-${event.damage}`);
+        this.cameras.main.shake(50, 0.002);
+        this.redrawTiles();
       } else if (event.type === 'loot-stolen') {
         this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
       } else if (event.type === 'hero-escaped') {
@@ -426,6 +456,17 @@ class GameScene extends Phaser.Scene {
           this.tileGraphics.fillStyle(roomColor, 0.5).lineStyle(2, roomOutline, 0.9);
           this.drawDiamond(this.tileGraphics, pos.x, pos.y - 2, TILE_W * 0.62, TILE_H * 0.62);
           this.addTileSprite(roomDefinition.presentation.assetKey ?? '', row, col, -12, 1, 160);
+        }
+
+        const trap = this.traps[row]?.[col];
+        if (trap) {
+          const trapDefinition = trapDefinitions[trap.kind];
+          this.tileGraphics.fillStyle(trapDefinition.presentation.color, trap.usesRemaining > 0 ? 0.76 : 0.28)
+            .lineStyle(2, trapDefinition.presentation.strokeColor ?? 0xffffff, trap.usesRemaining > 0 ? 0.95 : 0.4);
+          this.drawDiamond(this.tileGraphics, pos.x, pos.y - 1, TILE_W * 0.36, TILE_H * 0.36);
+          this.tileGraphics.lineStyle(2, trapDefinition.presentation.strokeColor ?? 0xffffff, trap.usesRemaining > 0 ? 0.95 : 0.35)
+            .lineBetween(pos.x - 8, pos.y + 1, pos.x, pos.y - 8)
+            .lineBetween(pos.x, pos.y - 8, pos.x + 8, pos.y + 1);
         }
       }
     }
@@ -514,8 +555,10 @@ class GameScene extends Phaser.Scene {
     const summary = `Def:${this.stats.heroesDefeated} Rats:${this.stats.ratsLost} Surv:${this.stats.wavesSurvived}`;
     const rooms = getRoomCounts(this.rooms);
     const guardZoneCount = this.guardZones.flat().filter(Boolean).length;
+    const trapCount = this.traps.flat().filter(Boolean).length;
+    const armedTrapCount = this.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
     const ratCapacity = getRatCapacity(this.rooms);
-    const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} Rats:${this.rats.length}/${ratCapacity}`;
+    const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} Spike:${armedTrapCount}/${trapCount} Rats:${this.rats.length}/${ratCapacity}`;
     const compactPhase = this.phase === 'wave-active' ? 'WAVE' : this.phase === 'wave-complete' ? 'DONE' : this.phase === 'game-over' ? 'OVER' : 'PREP';
     const lines = this.isCompact()
       ? [
@@ -526,7 +569,7 @@ class GameScene extends Phaser.Scene {
           'Accidental Overlord — greybox',
           `Phase: ${this.phase}   Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
           `${roomSummary}   ${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
-          'D: dig   R: rat   G: guard   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
+          'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
         ];
     this.hud.setText(lines);
     this.banner.setText(this.message);
@@ -541,7 +584,9 @@ class GameScene extends Phaser.Scene {
         ? `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
         : mode === 'pan'
           ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
-          : mode === 'guard'
+          : mode === 'trap'
+            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials). Triggers once per wave.`
+            : mode === 'guard'
             ? `Guard mode: tap dug tiles to define rat territory (${GUARD_ZONE_MATERIAL_COST} materials).`
             : mode === 'treasury'
               ? `Treasury mode: tap dug tiles to build wealth storage (${roomDefinitions.treasury.materialCost} materials). Adds rumor at wave start.`
@@ -553,6 +598,7 @@ class GameScene extends Phaser.Scene {
     const labels: Array<[string, () => void]> = [
       ['DIG', () => this.setMode('dig')],
       ['RAT', () => this.setMode('rat')],
+      ['TRAP', () => this.setMode('trap')],
       ['GUARD', () => this.setMode('guard')],
       ['ROOM', () => this.setMode(this.mode === 'treasury' ? 'lair' : 'treasury')],
       ['PAN', () => this.setMode('pan')],
@@ -584,6 +630,7 @@ class GameScene extends Phaser.Scene {
     for (const button of this.touchButtons) {
       const active = button.text === this.mode.toUpperCase()
         || (button.text === 'ROOM' && (this.mode === 'treasury' || this.mode === 'lair'))
+        || (button.text === 'TRAP' && this.mode === 'trap')
         || (button.text === 'GUARD' && this.mode === 'guard');
       button.setStyle({ backgroundColor: active ? '#6b4d35ee' : '#352735dd' });
     }
