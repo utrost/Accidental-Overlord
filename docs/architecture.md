@@ -32,7 +32,11 @@ Current source files:
 - `src/simulation/entityRules.ts`
   - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
 - `src/simulation/updateSimulation.ts`
-  - Renderer-free tick loop for current heroes and rats: movement, melee damage, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
+  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers, thief steal/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
+- `src/ui/hudView.ts`
+  - Renderer-free HUD line builder for desktop and compact layouts.
+- `src/phaser/spriteRegistry.ts`
+  - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
@@ -68,8 +72,11 @@ src/
   phaser/
     GameScene.ts            # scene composition only
     DungeonRenderer.ts      # tile/entity/path/overlay drawing
+    spriteRegistry.ts       # renderer objects keyed by entity id
     HudView.ts              # HUD, banner, touch controls
     InputController.ts      # keyboard/touch/pointer to commands
+  ui/
+    hudView.ts              # renderer-free HUD text/view model
   gameLogic.ts              # temporary bridge while extracting modules
 ```
 
@@ -136,7 +143,7 @@ Renderer-specific sprite references should live outside simulation state, keyed 
 type SpriteRegistry = Map<EntityId, Phaser.GameObjects.GameObject>;
 ```
 
-The current Phaser scene still keeps sprite refs on local `Hero`/`Rat` objects and casts those objects through the pure state boundary. This is an acceptable transition step for the greybox, but the next renderer cleanup should move sprites into an explicit id-to-sprite registry so pure entity state can be stored directly.
+The Phaser scene now keeps entity state arrays (`HeroState[]` / `CreatureState[]`) separate from sprite references. `src/phaser/spriteRegistry.ts` is the current lightweight registry; a later split can move the rest of entity drawing/tweening into `DungeonRenderer`.
 
 ## Commands and events
 

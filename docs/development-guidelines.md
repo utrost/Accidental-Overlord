@@ -245,11 +245,12 @@ Completed architecture-slice steps:
 5. `src/simulation/entityRules.ts` extracts first rat/hero territory helpers.
 6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers, thief steal/escape behavior, Turnip Box damage, and wave completion.
 7. Content registries define current heroes, creatures, rooms, tiles, and traps as JSON-compatible data.
+8. `src/phaser/spriteRegistry.ts` keeps renderer sprites outside pure entity state.
+9. `src/ui/hudView.ts` extracts desktop/compact HUD line creation into a tested renderer-free view model.
 
 Remaining extraction before heavier feature growth:
 
-1. Keep Phaser sprites in a renderer-side registry keyed by entity id instead of carrying sprite refs through scene-local entity objects.
-2. Centralize placement validation/failure reasons for rooms, traps, Guard Zones, rats, and future doors.
-3. Extend the command layer so Phaser input paths dispatch typed commands, including `place-trap`.
-4. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
+1. Centralize placement validation/failure reasons for rooms, traps, Guard Zones, rats, and future doors.
+2. Extend the command layer so Phaser input paths dispatch typed commands, including `place-trap`.
+3. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
 

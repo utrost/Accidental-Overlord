@@ -31,7 +31,6 @@ import {
   resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
-  resourceLabels,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
@@ -53,12 +52,14 @@ import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToSc
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
+import { SpriteRegistry } from './phaser/spriteRegistry';
+import { createHudLines, type HudMode } from './ui/hudView';
 import './style.css';
 
-type Mode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
+type Mode = HudMode;
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
-type Rat = CreatureState & { sprite: Phaser.GameObjects.Arc };
-type Hero = HeroState & { path: GridPoint[]; sprite: Phaser.GameObjects.Arc };
+type Rat = CreatureState;
+type Hero = HeroState;
 
 const TILE_W = 58;
 const TILE_H = 30;
@@ -78,6 +79,8 @@ class GameScene extends Phaser.Scene {
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
+  private ratSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
+  private heroSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
   private resources: Resources = createInitialResources();
   private stats: RunStats = createInitialRunStats();
   private phase: GamePhase = 'preparing';
@@ -113,6 +116,10 @@ class GameScene extends Phaser.Scene {
     this.traps = createInitialTraps();
     this.guardZones = createInitialGuardZones();
     this.configureCamera();
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.heroSprites.destroyAll();
+      this.ratSprites.destroyAll();
+    });
 
     const compact = this.isCompact();
     this.hud = this.add.text(10, 10, '', {
@@ -161,8 +168,6 @@ class GameScene extends Phaser.Scene {
   }
 
   update(_: number, deltaMs: number) {
-    const previousHeroes = [...this.heroes];
-    const previousRats = [...this.rats];
     const state = this.toSimulationState();
     const events = updateSimulation(state, deltaMs / 1000);
 
@@ -173,7 +178,7 @@ class GameScene extends Phaser.Scene {
     this.heroes = state.heroes as Hero[];
     this.rats = state.creatures as Rat[];
 
-    this.applySimulationEvents(events, previousHeroes, previousRats);
+    this.applySimulationEvents(events);
     this.updateHud();
   }
   private handlePointer(pointer: Phaser.Input.Pointer) {
@@ -270,7 +275,7 @@ class GameScene extends Phaser.Scene {
     const strokeColor = definition.presentation.strokeColor ?? 0xffffff;
     const sprite = this.add.circle(pos.x, pos.y - 12, 8, spriteColor, 1).setStrokeStyle(2, strokeColor).setDepth(tileDepth(HERO_ENTRY, 2000));
     this.uiCamera.ignore(sprite);
-    this.heroes.push({
+    const hero: Hero = {
       id: `hero-${this.nextHeroId}`,
       kind,
       row: HERO_ENTRY.row,
@@ -278,9 +283,9 @@ class GameScene extends Phaser.Scene {
       hp: definition.hp + this.wave * definition.hpPerWave,
       progress: 0,
       objective,
-      path,
-      sprite,
-    });
+    };
+    this.heroes.push(hero);
+    this.heroSprites.set(hero.id, sprite);
     this.nextHeroId += 1;
     this.redrawTiles();
   }
@@ -313,7 +318,9 @@ class GameScene extends Phaser.Scene {
       .setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
-    this.rats.push({ id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: ratDefinition.hp, cooldown: 0, home, sprite });
+    const rat: Rat = { id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: ratDefinition.hp, cooldown: 0, home };
+    this.rats.push(rat);
+    this.ratSprites.set(rat.id, sprite);
     this.nextRatId += 1;
     this.resources.loot -= ratDefinition.cost.loot ?? 0;
     this.message = home
@@ -372,21 +379,20 @@ class GameScene extends Phaser.Scene {
     };
   }
 
-  private applySimulationEvents(events: SimEvent[], previousHeroes: Hero[], previousRats: Rat[]) {
+  private applySimulationEvents(events: SimEvent[]) {
     for (const event of events) {
       if (event.type === 'creature-moved') {
-        const rat = previousRats.find(item => item.id === event.creatureId);
-        if (rat) {
-          this.tweenEntityToTile(rat.sprite, event.to.row, event.to.col, -10);
+        const sprite = this.ratSprites.get(event.creatureId);
+        if (sprite) {
+          this.tweenEntityToTile(sprite, event.to.row, event.to.col, -10);
           this.showAlert(event.to.row, event.to.col, '!');
         }
       } else if (event.type === 'hero-moved') {
-        const hero = previousHeroes.find(item => item.id === event.heroId);
-        if (hero) this.tweenEntityToTile(hero.sprite, event.to.row, event.to.col, -11);
+        const sprite = this.heroSprites.get(event.heroId);
+        if (sprite) this.tweenEntityToTile(sprite, event.to.row, event.to.col, -11);
         this.drawPathPreview();
       } else if (event.type === 'hero-defeated') {
-        const hero = previousHeroes.find(item => item.id === event.heroId);
-        hero?.sprite.destroy();
+        this.heroSprites.destroy(event.heroId);
         this.message = event.cause === trapDefinitions['spike-trap'].label
           ? `Hero defeated by ${event.cause}. No loot recovered from the trap.`
           : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
@@ -395,8 +401,8 @@ class GameScene extends Phaser.Scene {
         this.cameras.main.shake(50, 0.002);
         this.redrawTiles();
       } else if (event.type === 'loot-stolen') {
-        const hero = previousHeroes.find(item => item.id === event.heroId);
-        hero?.sprite.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
+        const sprite = this.heroSprites.get(event.heroId);
+        sprite?.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
         if (event.amount > 0) this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
         else this.showAlert(event.from.row, event.from.col, '0');
         this.message = event.amount > 0
@@ -404,14 +410,12 @@ class GameScene extends Phaser.Scene {
           : 'Thief found no Loot, but still runs back to spread the story.';
         this.drawPathPreview();
       } else if (event.type === 'hero-escaped') {
-        const hero = previousHeroes.find(item => item.id === event.heroId);
-        hero?.sprite.destroy();
+        this.heroSprites.destroy(event.heroId);
         this.message = event.stolenLoot > 0
           ? `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`
           : 'A thief escaped empty-handed but spread the story. Rumor rises.';
       } else if (event.type === 'creature-lost') {
-        const rat = previousRats.find(item => item.id === event.creatureId);
-        rat?.sprite.destroy();
+        this.ratSprites.destroy(event.creatureId);
         this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
@@ -573,26 +577,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
-    const summary = `Def:${this.stats.heroesDefeated} Rats:${this.stats.ratsLost} Surv:${this.stats.wavesSurvived}`;
-    const rooms = getRoomCounts(this.rooms);
-    const guardZoneCount = this.guardZones.flat().filter(Boolean).length;
-    const trapCount = this.traps.flat().filter(Boolean).length;
-    const armedTrapCount = this.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
-    const ratCapacity = getRatCapacity(this.rooms);
-    const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} Spike:${armedTrapCount}/${trapCount} Rats:${this.rats.length}/${ratCapacity}`;
-    const compactPhase = this.phase === 'wave-active' ? 'WAVE' : this.phase === 'wave-complete' ? 'DONE' : this.phase === 'game-over' ? 'OVER' : 'PREP';
-    const lines = this.isCompact()
-      ? [
-          `AO ${compactPhase} ${this.mode.toUpperCase()}  L:${this.resources.loot} M:${this.resources.materials} R:${this.resources.rumor} Box:${this.heartHp} W:${this.wave}`,
-          `${roomSummary}  ${summary}`,
-        ]
-      : [
-          'Accidental Overlord — greybox',
-          `Phase: ${this.phase}   Mode: ${this.mode.toUpperCase()}   ${resourceLabels.loot}: ${this.resources.loot}   ${resourceLabels.materials}: ${this.resources.materials}   ${resourceLabels.rumor}: ${this.resources.rumor}   ${resourceLabels.turnipBox}: ${this.heartHp}   Wave: ${this.wave}`,
-          `${roomSummary}   ${summary}   Loot gained: ${this.stats.lootGained}   Materials gained: ${this.stats.materialsGained}`,
-          'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
-        ];
-    this.hud.setText(lines);
+    this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact() }));
     this.banner.setText(this.message);
   }
 
@@ -690,19 +675,10 @@ class GameScene extends Phaser.Scene {
     return { tileWidth: TILE_W, tileHeight: TILE_H, originX: this.scale.width / 2, originY: 88 };
   }
 
-  private positionEntity(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
-    const pos = this.tileToScreen(row, col);
-    sprite.setPosition(pos.x, pos.y + yOffset).setDepth(tileDepth({ row, col }, 2500));
-  }
-
   private tweenEntityToTile(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + yOffset, duration: 180, ease: 'Sine.easeOut' });
-  }
-
-  private pulse(sprite: Phaser.GameObjects.Arc, scale: number) {
-    this.tweens.add({ targets: sprite, scale, duration: 90, yoyo: true, ease: 'Quad.easeOut' });
   }
 
   private showAlert(row: number, col: number, text: string) {

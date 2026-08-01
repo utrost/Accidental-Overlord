@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { balance } from '../content/balance';
+import { createInitialGameState } from '../simulation/state';
+import { createHudLines } from './hudView';
+
+describe('hud view model', () => {
+  it('builds desktop HUD lines from renderer-free state', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 7, materials: 5, rumor: 2 };
+    state.heartHp = 13;
+    state.wave = 3;
+    state.rooms[0][1] = 'treasury';
+    state.rooms[0][2] = 'lair';
+    state.guardZones[0][3] = { row: 0, col: 3, radius: 3, capacity: 1 };
+    state.traps[0][4] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[0][5] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.creatures = [{ id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 5, cooldown: 0 }];
+    state.stats.heroesDefeated = 2;
+    state.stats.ratsLost = 1;
+    state.stats.wavesSurvived = 2;
+    state.stats.lootGained = 9;
+    state.stats.materialsGained = 4;
+
+    const lines = createHudLines({ state, mode: 'trap', compact: false });
+
+    expect(lines[0]).toBe('Accidental Overlord — greybox');
+    expect(lines[1]).toContain('Phase: preparing');
+    expect(lines[1]).toContain('Mode: TRAP');
+    expect(lines[1]).toContain('Loot: 7');
+    expect(lines[1]).toContain('Materials: 5');
+    expect(lines[1]).toContain('Rumor: 2');
+    expect(lines[1]).toContain(`${balance.heartHp - 7}`);
+    expect(lines[2]).toContain('T:1 Lair:1 G:1 Spike:1/2 Rats:1/3');
+    expect(lines[2]).toContain('Def:2 Rats:1 Surv:2');
+    expect(lines[2]).toContain('Loot gained: 9');
+    expect(lines[2]).toContain('Materials gained: 4');
+  });
+
+  it('builds compact HUD lines with abbreviated counters', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.resources = { loot: 3, materials: 4, rumor: 5 };
+    state.wave = 2;
+
+    const lines = createHudLines({ state, mode: 'dig', compact: true });
+
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain('AO WAVE DIG');
+    expect(lines[0]).toContain('L:3 M:4 R:5');
+    expect(lines[0]).toContain('W:2');
+  });
+});

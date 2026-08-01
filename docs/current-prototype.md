@@ -181,10 +181,12 @@ Rules:
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
+- HUD text is built by a renderer-free view-model helper so compact/desktop counters can be tested without Phaser.
+- Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
 
-- `src/main.ts` still owns rendering/input/UI and scene-side sprite bookkeeping, but current combat/movement outcomes are now emitted by `src/simulation/updateSimulation.ts`.
+- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are two hero roles, but thief behavior is still intentionally minimal.
 - Traps exist only as Spike Trap v0: no disarmers, manual rearm choice, trap preview, or path-cost steering yet.
@@ -216,6 +218,7 @@ Covered by Vitest:
 - pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost, Turnip Box damage, thief target selection/steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
+- renderer-free HUD line creation and Phaser-side sprite registry behavior
 
 Not yet covered:
 
