@@ -144,8 +144,9 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 ### Thief
 
 - Appears in later waves when at least one Treasury exists.
-- Paths to the first Treasury target instead of the Turnip Box.
+- Paths to the nearest reachable Treasury target instead of the Turnip Box.
 - Steals up to 3 Loot, switches objective to the entry, and tries to escape.
+- While escaping, the thief is highlighted and an orange escape route to the entry is shown.
 - If the thief escapes, Rumor rises by 1 and the stolen Loot is gone.
 
 ## Wave lifecycle
@@ -173,6 +174,7 @@ Rules:
 - Logical grid is 20×20.
 - Isometric rendering is a projection of a 2D grid.
 - Blue line shows current hero path from entry to Turnip Box.
+- Orange line appears while a thief is escaping with stolen Loot.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
@@ -183,7 +185,7 @@ Rules:
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are two hero roles, but thief behavior is still intentionally minimal.
 - Traps exist only as Spike Trap v0: no disarmers, manual rearm choice, trap preview, or path-cost steering yet.
-- Thieves target one Treasury tile; there is no target selection UI or escape-path preview yet.
+- Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
 - No sound.
 - No custom final tiles/sprites yet.
@@ -208,7 +210,7 @@ Covered by Vitest:
 - centralized balance constants
 - JSON-compatible content registry for heroes, creatures, rooms, tiles, and traps
 - initial renderer-free simulation state, commands/events, and entity territory helpers
-- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
+- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost, Turnip Box damage, thief target selection/steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 

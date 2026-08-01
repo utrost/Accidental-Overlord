@@ -110,7 +110,7 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
     hero.objective = HERO_ENTRY;
     hero.progress = 0;
     events.push({ type: 'loot-stolen', heroId: hero.id, amount: stolenLoot, from: { row: hero.row, col: hero.col } });
-    events.push({ type: 'message', text: `A thief grabs ${stolenLoot} loot from the Treasury and runs for the exit.` });
+    events.push({ type: 'message', text: `Thief stole ${stolenLoot} Loot — intercept them before they reach the entry.` });
     return true;
   }
 

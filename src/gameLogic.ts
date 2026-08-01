@@ -207,6 +207,18 @@ export function getTreasuryTargets(rooms: RoomGrid): GridPoint[] {
   return targets;
 }
 
+export function getNearestReachableTreasuryTarget(
+  tiles: Tile[][],
+  rooms: RoomGrid,
+  start: GridPoint = HERO_ENTRY,
+): GridPoint | null {
+  const reachable = getTreasuryTargets(rooms)
+    .map(target => ({ target, path: findPath(tiles, start.row, start.col, target.row, target.col) }))
+    .filter(item => item.path.length > 0)
+    .sort((a, b) => a.path.length - b.path.length || manhattanDistance(start, a.target) - manhattanDistance(start, b.target));
+  return reachable[0]?.target ?? null;
+}
+
 export function getRatCapacity(rooms: RoomGrid): number {
   return BASE_RAT_CAPACITY + getRoomCounts(rooms).lair * (roomDefinitions.lair.effects.ratCapacity ?? 0);
 }

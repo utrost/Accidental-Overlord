@@ -30,6 +30,7 @@ import {
   resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
+  getNearestReachableTreasuryTarget,
   getTreasuryTargets,
   resourceLabels,
 } from './gameLogic';
@@ -352,5 +353,27 @@ describe('thief objectives', () => {
     expect(placeRoom(rooms, tiles, resources, 0, 2, 'treasury')).toBe(true);
 
     expect(getTreasuryTargets(rooms)).toEqual([{ row: 0, col: 2 }]);
+  });
+
+  it('selects the nearest reachable Treasury for thief objectives', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { loot: 20, materials: 8, rumor: 0 };
+    digTile(tiles, resources, 1, 0, true);
+    placeRoom(rooms, tiles, resources, 0, 10, 'treasury');
+    placeRoom(rooms, tiles, resources, 1, 0, 'treasury');
+
+    expect(getNearestReachableTreasuryTarget(tiles, rooms)).toEqual({ row: 1, col: 0 });
+  });
+
+  it('ignores unreachable Treasury tiles when selecting thief objectives', () => {
+    const tiles = createInitialTiles();
+    const rooms = createInitialRooms();
+    const resources = { loot: 20, materials: 8, rumor: 0 };
+    digTile(tiles, resources, 5, 5, true);
+    placeRoom(rooms, tiles, resources, 5, 5, 'treasury');
+    placeRoom(rooms, tiles, resources, 0, 3, 'treasury');
+
+    expect(getNearestReachableTreasuryTarget(tiles, rooms)).toEqual({ row: 0, col: 3 });
   });
 });

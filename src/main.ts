@@ -22,6 +22,7 @@ import {
   findPath,
   getGuardZoneForPoint,
   getNearestGuardZone,
+  getNearestReachableTreasuryTarget,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
   placeGuardZone,
@@ -30,7 +31,6 @@ import {
   resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
-  getTreasuryTargets,
   resourceLabels,
   type GridPoint,
   type GuardZone,
@@ -247,7 +247,7 @@ class GameScene extends Phaser.Scene {
       ? ` Trap reset: ${resetResult.rearmed} rearmed for ${resetResult.spent.materials} materials${resetResult.skipped > 0 ? `, ${resetResult.skipped} still empty` : ''}.`
       : '';
     this.message = (thiefCount > 0
-      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including a thief, heard your Treasury is real.`
+      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. Treasury attracted a thief — stop them before they reach the entry.`
       : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`) + trapResetNote;
   }
 
@@ -286,10 +286,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private getHeroObjective(kind: HeroKind): GridPoint {
-    if (kind === 'thief') {
-      const treasuryTarget = getTreasuryTargets(this.rooms)[0];
-      if (treasuryTarget) return treasuryTarget;
-    }
+    if (kind === 'thief') return getNearestReachableTreasuryTarget(this.tiles, this.rooms) ?? HEART;
     return HEART;
   }
 
@@ -386,6 +383,7 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'hero-moved') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         if (hero) this.tweenEntityToTile(hero.sprite, event.to.row, event.to.col, -11);
+        this.drawPathPreview();
       } else if (event.type === 'hero-defeated') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.destroy();
@@ -397,7 +395,11 @@ class GameScene extends Phaser.Scene {
         this.cameras.main.shake(50, 0.002);
         this.redrawTiles();
       } else if (event.type === 'loot-stolen') {
+        const hero = previousHeroes.find(item => item.id === event.heroId);
+        hero?.sprite.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
         this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
+        this.message = `Thief stole ${event.amount} Loot — intercept them before they escape.`;
+        this.drawPathPreview();
       } else if (event.type === 'hero-escaped') {
         const hero = previousHeroes.find(item => item.id === event.heroId);
         hero?.sprite.destroy();
@@ -496,18 +498,29 @@ class GameScene extends Phaser.Scene {
   private drawPathPreview() {
     this.pathGraphics.clear();
     const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
-    if (path.length < 2) return;
-    this.pathGraphics.lineStyle(2, 0x6db7ff, 0.44);
+    if (path.length >= 2) {
+      this.drawPathLine(path, 0x6db7ff, 0.44, -3);
+    }
+
+    const escapingThieves = this.heroes.filter(hero => hero.kind === 'thief' && (hero.stolenLoot ?? 0) > 0);
+    for (const thief of escapingThieves) {
+      const escapePath = findPath(this.tiles, thief.row, thief.col, HERO_ENTRY.row, HERO_ENTRY.col);
+      if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
+    }
+  }
+
+  private drawPathLine(path: GridPoint[], color: number, alpha: number, yOffset: number, dotRadius = 2.4) {
+    this.pathGraphics.lineStyle(2, color, alpha);
     this.pathGraphics.beginPath();
     path.forEach((point, index) => {
       const pos = this.tileToScreen(point.row, point.col);
-      if (index === 0) this.pathGraphics.moveTo(pos.x, pos.y - 3);
-      else this.pathGraphics.lineTo(pos.x, pos.y - 3);
+      if (index === 0) this.pathGraphics.moveTo(pos.x, pos.y + yOffset);
+      else this.pathGraphics.lineTo(pos.x, pos.y + yOffset);
     });
     this.pathGraphics.strokePath();
     for (const point of path) {
       const pos = this.tileToScreen(point.row, point.col);
-      this.pathGraphics.fillStyle(0x6db7ff, 0.34).fillCircle(pos.x, pos.y - 3, 2.4);
+      this.pathGraphics.fillStyle(color, alpha * 0.78).fillCircle(pos.x, pos.y + yOffset, dotRadius);
     }
   }
 
