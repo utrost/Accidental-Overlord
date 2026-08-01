@@ -2,6 +2,8 @@
 
 This guide describes what is playable right now. It is intentionally factual and implementation-facing so testing feedback can be mapped to code and design documents.
 
+For exact current costs, stats, formulas, rewards, and placement restrictions, see [Current Mechanics Reference](current-mechanics-reference.md).
+
 ## Run locally
 
 ```bash

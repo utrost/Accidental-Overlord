@@ -6,7 +6,9 @@ The dungeon is the tower.
 
 The player should win or lose mostly because of spatial and economic decisions made before combat, not because of twitch control during combat.
 
-See [Economy and Combat Design](economy-and-combat.md) for the detailed resource model, monster/trap costs, real-time phase structure, and lightweight combat rules.
+See [Current Mechanics Reference](current-mechanics-reference.md) for the exact rulebook currently implemented in the greybox prototype.
+
+See [Economy and Combat Design](economy-and-combat.md) for the broader resource model, monster/trap costs, real-time phase structure, and lightweight combat rules.
 
 ## Player verbs
 

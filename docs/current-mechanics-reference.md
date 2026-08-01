@@ -1,0 +1,472 @@
+# Current Mechanics Reference
+
+This is the rulebook for the playable greybox prototype. It documents the mechanics that exist in code today, not the larger design direction.
+
+For design intent and possible future systems, see [Mechanics Direction](mechanics.md) and [Economy and Combat Design](economy-and-combat.md).
+
+## Map and coordinates
+
+- The logical map is a 20×20 grid.
+- Grid coordinates are `row, col`.
+- Heroes enter at `0,0`.
+- The Turnip Box is at `10,10`.
+- The isometric view is only a rendering projection; pathfinding and simulation use the 2D grid.
+- Starter tiles form a known-good dug route from the entry to the Turnip Box.
+
+## Phases
+
+The prototype has four phases:
+
+- `preparing` — player can dig, build, place rats, place traps, and start a wave.
+- `wave-active` — heroes spawn and the autonomous simulation resolves.
+- `wave-complete` — wave has finished; starting the next wave is allowed.
+- `game-over` — the Turnip Box was destroyed; build actions are locked until reset.
+
+## Starting state
+
+- Loot: 18
+- Materials: 0
+- Rumor: 0
+- Turnip Box HP: 20
+- Wave: 0
+- Base rat capacity: 2
+- Rooms: none
+- Guard Zones: none
+- Traps: none
+- Rats: none
+
+## Player controls
+
+Desktop:
+
+- `D` — Dig mode.
+- `R` — Rat placement mode.
+- `S` — Spike Trap placement mode.
+- `G` — Guard Zone mode.
+- `T` — Treasury room mode.
+- `L` — Lair room mode.
+- `P` — Pan mode.
+- Mouse wheel — zoom.
+- `+` / `-` — zoom.
+- `SPACE` — start wave.
+- `H` — spawn one hero for quick testing.
+- `C` — reset.
+
+Mobile/compact:
+
+- `DIG`
+- `RAT`
+- `TRAP`
+- `GUARD`
+- `ROOM` — cycles Treasury/Lair.
+- `PAN`
+- `WAVE`
+- `RESET`
+
+Touch gestures:
+
+- Drag in `PAN` mode to move the map.
+- Pinch to zoom.
+- Two-finger movement pans while pinching.
+
+## Camera and rendering helpers
+
+- Minimum zoom: 0.55.
+- Maximum zoom: 1.8.
+- Compact initial zoom: 0.72.
+- Desktop initial zoom: 0.95.
+- The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
+- Blue path preview shows the current path from entry to Turnip Box when reachable.
+- Orange path preview appears for thieves escaping with stolen Loot.
+
+## Resources
+
+### Loot
+
+Current uses:
+
+- Digging costs Loot.
+- Rats cost Loot.
+
+Current sources:
+
+- Defeating heroes in rat combat grants immediate Loot.
+- Wave aftermath grants Loot.
+
+### Materials
+
+Current uses:
+
+- Treasury tiles cost Materials.
+- Lair tiles cost Materials.
+- Guard Zones cost Materials.
+- Spike Traps cost Materials to build.
+- Fired Spike Traps cost Materials to rearm at wave start.
+
+Current sources:
+
+- Digging rock creates Materials.
+- Wave aftermath grants Materials.
+
+### Rumor
+
+Rumor is pressure, not spendable currency.
+
+Current sources:
+
+- Digging increases Rumor.
+- Treasury tiles add Rumor at wave start.
+- Defeating heroes with rats increases Rumor.
+- Thieves escaping with stolen Loot increase Rumor.
+- Trying to start a wave with no route to the Turnip Box increases Rumor.
+- Trying to spawn a hero or thief with no route to its objective increases Rumor.
+
+Current effect:
+
+- Higher Rumor increases future hero counts.
+
+## Tile rules
+
+### Rock
+
+- Blocks movement.
+- Can be dug.
+
+### Dug earth
+
+- Passable.
+- Can receive rooms, Guard Zones, Spike Traps, and rats.
+
+### Turnip Box tile
+
+- Passable.
+- The main fighter objective.
+- If reduced to 0 HP, the game enters `game-over`.
+
+## Digging
+
+Digging a rock tile:
+
+- costs 1 Loot
+- grants 2 Materials
+- adds 1 Rumor
+- changes that tile from `rock` to `dug`
+
+Digging fails if:
+
+- the target is outside the map
+- the target is not rock
+- the player has no Loot, unless the call is an internal free dig used by tests/setup
+
+## Rooms
+
+Rooms are currently single-tile overlays on dug tiles. There are no room rectangles, contiguity checks, adjacency bonuses, or room HP yet.
+
+Room placement fails if:
+
+- the target is outside the map
+- the target is not dug
+- the tile already has a room
+- Materials are insufficient
+
+### Treasury
+
+- Build cost: 4 Materials.
+- Placement: dug tile only.
+- Wave-start effect: +1 Rumor per Treasury tile.
+- Thief effect: enables one thief in later waves and gives thieves an alternate objective.
+- Thief targeting: thieves choose the nearest reachable Treasury tile by actual path length from the entry.
+- If no reachable Treasury exists for a thief, the thief falls back to the Turnip Box objective.
+
+### Lair
+
+- Build cost: 3 Materials.
+- Placement: dug tile only.
+- Effect: +1 rat capacity per Lair tile.
+- Current rat capacity formula: `2 + Lair tile count`.
+
+## Guard Zones
+
+Guard Zones are single-tile markers that create a territory for rats.
+
+- Build cost: 2 Materials.
+- Radius: 3 Manhattan tiles.
+- Capacity value: 1. The value is stored but not yet enforced as a separate station-assignment limit.
+- Placement: dug tile only.
+
+Guard Zone placement fails if:
+
+- the target is outside the map
+- the target is not dug
+- that tile already has a Guard Zone
+- Materials are insufficient
+
+Rat interaction:
+
+- A rat placed inside a Guard Zone uses that zone as home.
+- If not inside a zone, a rat uses the nearest Guard Zone as home when one exists.
+- A rat with a home Guard Zone responds to heroes inside that zone's radius.
+- When no valid target remains, a rat with a home returns toward the Guard Zone marker.
+- Rats without a Guard Zone still fight adjacent heroes like basic defenders.
+
+## Traps
+
+Traps are single-tile overlays on dug tiles. There is currently one trap type.
+
+Trap placement fails if:
+
+- the target is outside the map
+- the target is not dug
+- the tile already has a trap
+- Materials are insufficient
+
+### Spike Trap
+
+Content values:
+
+- Build cost: 2 Materials.
+- Trigger: hero enters the trap tile.
+- Damage: 2.
+- Uses per wave: 1.
+- Rearm cost: 1 Material.
+- Affects: heroes.
+
+Behavior:
+
+- A newly built Spike Trap starts armed.
+- When a hero steps onto an armed Spike Trap, the trap deals 2 damage and spends its use.
+- A fired trap remains on the tile, dimmed/empty, with 0 uses.
+- At wave start, fired traps try to rearm in grid order.
+- Each rearmed Spike Trap spends 1 Material.
+- If Materials run out, remaining fired traps stay empty until a later wave start.
+- Trap kills increment defeated-hero stats, but do not grant immediate Loot or Rumor.
+
+## Creatures
+
+### Rat
+
+Content values:
+
+- Cost: 2 Loot.
+- HP: 5.
+- Damage: 2.
+- Move cooldown: 0.45 seconds.
+- Attack cooldown: 0.7 seconds.
+- Role: swarm defender.
+
+Placement rules:
+
+- Rats can be placed on dug or Turnip Box tiles, not rock.
+- Rat placement fails if rat capacity is full.
+- Rat placement fails if another rat already occupies the tile.
+- Rat placement fails if Loot is insufficient.
+
+Behavior:
+
+- Rats act autonomously.
+- Rats attack adjacent heroes.
+- Guarded rats can move toward heroes inside their home territory.
+- Rats return toward their home Guard Zone when idle.
+- A rat killed by a hero is removed and increments the rats-lost stat.
+
+## Heroes
+
+Heroes spawn at the entry tile. Wave heroes spawn over time, 650 ms apart.
+
+A hero is removed when:
+
+- defeated by rats
+- defeated by a trap
+- a thief escapes with stolen Loot
+
+### Fighter
+
+Content values:
+
+- Base HP: 6.
+- HP per wave: +1.
+- Spawned HP formula: `6 + current wave`.
+- Damage: 1.
+- Move rate: 1.65 progress units per second.
+- Attack interval: 0.8 seconds.
+- Objective: Turnip Box.
+- Ability: melee attack.
+
+Behavior:
+
+- Paths from the entry to the Turnip Box through passable tiles.
+- If adjacent to a rat, attacks the rat instead of moving.
+- If standing on the Turnip Box tile, damages the Turnip Box.
+- If no route exists, the hero does not spawn and Rumor rises by 1.
+
+### Thief
+
+Content values:
+
+- Base HP: 4.
+- HP per wave: +1.
+- Spawned HP formula: `4 + current wave`.
+- Damage: 1.
+- Move rate: 1.65 progress units per second.
+- Attack interval: 0.8 seconds.
+- Steal amount: up to 3 Loot.
+- Escape Rumor: +1.
+- Objective: Treasury.
+- Abilities: melee attack, steal Loot, escape.
+
+Behavior:
+
+- Thieves appear in later waves only when at least one Treasury exists.
+- A thief chooses the nearest reachable Treasury by path length from the entry.
+- If no reachable Treasury exists, it falls back to the Turnip Box objective.
+- If adjacent to a rat, it attacks the rat instead of moving.
+- On reaching a Treasury tile, it steals up to 3 Loot from current resources.
+- After stealing, it switches objective to the entry.
+- While escaping, it is highlighted and an orange route to the entry is shown.
+- If it reaches the entry with stolen Loot, it leaves the wave and Rumor increases by 1.
+- Stolen Loot is gone if the thief escapes.
+- If a thief is defeated after stealing, the prototype does not currently restore stolen Loot.
+
+## Combat and movement
+
+Simulation update order:
+
+1. Creatures update.
+2. Heroes update.
+3. Wave completion is checked.
+
+Creature update:
+
+- Creature cooldowns tick down by elapsed time.
+- A rat chooses the first hero it should engage.
+- If the target is farther than adjacent and the rat cooldown is ready, the rat moves one path step toward the target.
+- If the target is adjacent and the rat cooldown is ready, the rat deals damage.
+- If no target exists and the rat has a home Guard Zone, it moves one path step back toward home.
+
+Hero update:
+
+- A hero attacks an adjacent rat if one exists.
+- Thief steal/escape checks happen before normal movement.
+- A fighter standing on the Turnip Box damages it.
+- Otherwise, the hero moves one path step toward its current objective when movement progress reaches 1.
+- If a hero cannot find a path to its current objective during movement, a message is shown and the hero remains in place.
+
+Pathfinding:
+
+- Uses grid pathfinding over non-rock tiles.
+- Does not currently weight traps, Guard Zones, congestion, rooms, or danger.
+- Does not reserve tiles for moving entities.
+
+## Rewards and stats
+
+Immediate hero defeat by rat combat:
+
+- +3 Loot.
+- +2 Rumor.
+- `heroesDefeated += 1`.
+- `stats.lootGained += 3`.
+
+Hero defeat by trap:
+
+- +0 Loot.
+- +0 Rumor.
+- `heroesDefeated += 1`.
+
+Rat death:
+
+- `ratsLost += 1`.
+
+Wave aftermath reward:
+
+- Paid when all scheduled heroes have spawned and no heroes remain.
+- Paid once per wave.
+- Uses only newly defeated heroes since the last rewarded wave.
+- Loot reward: `max(1, newlyDefeatedHeroes)`.
+- Materials reward: `max(1, newlyDefeatedHeroes)`.
+- `wavesSurvived` updates to the completed wave.
+
+Important consequence:
+
+- A trap-killed hero does not grant immediate Loot, but still counts as a newly defeated hero for wave aftermath.
+
+## Wave lifecycle
+
+Starting a wave:
+
+1. If already in `wave-active`, no new wave starts.
+2. If no route exists from entry to Turnip Box, no wave starts and Rumor increases by 1.
+3. Wave number increments by 1.
+4. Treasury room Rumor is added: +1 Rumor per Treasury tile.
+5. Fired traps try to rearm, spending Materials.
+6. A wave plan is created from wave number, current Rumor, and Treasury count.
+7. Heroes are scheduled to spawn 650 ms apart.
+8. The banner reports the wave size, thief warning if relevant, and trap-reset result if any traps rearmed or stayed empty.
+
+Wave size formula:
+
+```text
+heroesToSpawn = min(2 + wave + floor(rumor / 5), 10)
+```
+
+Hero composition:
+
+- All planned heroes are fighters by default.
+- If `wave >= 2` and at least one Treasury tile exists, the final planned hero is a thief.
+- Only one thief is currently added by the wave planner.
+
+Wave completion:
+
+- A wave completes when all scheduled heroes have spawned and no heroes remain.
+- Completion grants the aftermath reward.
+- Phase becomes `wave-complete`.
+- The next wave can then be started.
+
+## Turnip Box and game over
+
+- Turnip Box starting HP: 20.
+- Fighters damage the Turnip Box for 1 per attack when standing on the Turnip Box tile.
+- If Turnip Box HP reaches 0, phase becomes `game-over`.
+- Build actions return early in `game-over`.
+- `C` or `RESET` starts a fresh prototype state.
+
+## HUD counters
+
+Desktop HUD shows:
+
+- phase
+- current mode
+- Loot
+- Materials
+- Rumor
+- Turnip Box HP
+- Wave
+- Treasury tile count as `T`
+- Lair tile count as `Lair`
+- Guard Zone count as `G`
+- armed/total Spike Trap count as `Spike:armed/total`
+- rats/current capacity as `Rats:count/capacity`
+- defeated heroes as `Def`
+- rats lost as `Rats` in the run summary
+- waves survived as `Surv`
+- cumulative Loot gained
+- cumulative Materials gained
+
+Compact HUD shows the same core state in abbreviated form.
+
+## Known intentional simplifications
+
+- Rooms are tile overlays, not contiguous shaped rooms.
+- Guard Zone capacity exists in state but is not yet an assignment limit.
+- Rats are the only creature.
+- Fighters and thieves are the only hero roles.
+- Spike Trap is the only trap.
+- No trap disarming.
+- No manual trap rearm choice.
+- No save/load.
+- No sound.
+- No automated browser interaction tests.
+- No path-cost steering around traps or defenders.
+- No morale.
+- No Food or Labor resource in the playable prototype.
+- No creature upkeep.
+- No hero armor, morale, ranged attacks, party support, or inventory.

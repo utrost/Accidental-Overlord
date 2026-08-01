@@ -649,6 +649,8 @@ Possible later jokes/upgrades are fine, but they must not become the spine.
 
 ## MVP implementation order
 
+Historical implementation order proposed early in the prototype:
+
 1. Rename/label the Heart as Turnip Box in UI and docs.
 2. Add starter scenario and path preview.
 3. Split current Gold into early `Loot` naming.
@@ -660,7 +662,11 @@ Possible later jokes/upgrades are fine, but they must not become the spine.
 9. Add one hero role that does not target the Turnip Box: Thief or Scout.
 10. Add morale/flee for heroes.
 
-## Immediate next code candidates
+Several of these items are now implemented in the greybox. For the exact current implementation, use [Current Mechanics Reference](current-mechanics-reference.md). For active future work, use [Roadmap](roadmap.md).
+
+## Historical code candidates
+
+These candidates are preserved as design history. They are no longer the active next-step recommendation.
 
 ### Candidate A: Resource labels only
 
@@ -674,9 +680,11 @@ Add a `materials` counter. Digging costs Loot or Labor later, but immediately gr
 
 Still the best playability improvement. It makes economy/combat decisions easier to evaluate on phone and desktop.
 
-## Current recommendation
+## Historical recommendation
 
-Do Candidate C first, then Candidate A/B:
+This recommendation is preserved as design history. It is no longer active because the starter scenario, resource label pass, and Materials counter are already implemented in the greybox.
+
+Original recommendation: do Candidate C first, then Candidate A/B:
 
 1. Starter scenario + path preview.
 2. Resource label pass: Loot/Rumor/Box.

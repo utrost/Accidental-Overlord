@@ -33,6 +33,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.
+- [Current Mechanics Reference](docs/current-mechanics-reference.md) — exact greybox rulebook: costs, stats, formulas, rewards, placement restrictions, and current simplifications.
 - [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.
 - [Economy and Combat Design](docs/economy-and-combat.md) — resource model, monster/trap costs, real-time phases, lightweight combat rules.
 - [Content Registry](docs/content-registry.md) — JSON-compatible data definitions for heroes, creatures, rooms, traps, and tiles.
