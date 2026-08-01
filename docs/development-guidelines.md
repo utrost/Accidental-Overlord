@@ -13,34 +13,20 @@ If a feature changes what happens in the game, prefer adding or extending pure l
 Before committing any change:
 
 ```bash
-npm test
-npm run build
+npm run check
 ```
 
-For documentation changes, also run the markdown link check used in prior commits:
+This runs the repository quality gate: Markdown link check, Vitest suite, and production build. Use narrower commands while iterating, but finish with `npm run check` before committing.
+
+For local development, narrower commands are still useful:
 
 ```bash
-python3 - <<'PY'
-from pathlib import Path
-import re, sys
-errors=[]
-for md in Path('.').glob('**/*.md'):
-    if any(part in {'.git','node_modules','dist'} for part in md.parts):
-        continue
-    text=md.read_text(encoding='utf-8')
-    for match in re.finditer(r'\[[^\]]+\]\(([^)#][^)]*)\)', text):
-        target=match.group(1)
-        if '://' in target or target.startswith('mailto:'):
-            continue
-        path=(md.parent/target.split('#')[0]).resolve()
-        if target.split('#')[0] and not path.exists():
-            errors.append(f'{md}:{target}')
-if errors:
-    print('\n'.join(errors))
-    sys.exit(1)
-print('Markdown links OK')
-PY
+npm test
+npm run build
+npm run check:docs
 ```
+
+For documentation-only changes, `npm run check:docs` is the focused link-check shortcut.
 
 When deploying to Alice preview:
 
@@ -248,9 +234,12 @@ Completed architecture-slice steps:
 8. `src/phaser/spriteRegistry.ts` keeps renderer sprites outside pure entity state.
 9. `src/ui/hudView.ts` extracts desktop/compact HUD line creation into a tested renderer-free view model.
 10. `src/simulation/placement.ts` centralizes placement validation and player-readable failure reasons for digging, rooms, Guard Zones, traps, and rats.
+11. `src/simulation/commands.ts` applies current placement commands in pure state after validation.
+12. `src/simulation/scenarios.test.ts` captures current-loop regression scenarios across placement, traps, thief escape, and wave rewards.
+13. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
 
 Remaining extraction before heavier feature growth:
 
-1. Extend the command layer so Phaser input paths dispatch typed commands beyond validation-only placement checks.
-2. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
+1. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
+2. Split Phaser rendering/input controllers only when the next touched area needs it.
 

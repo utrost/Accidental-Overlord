@@ -186,7 +186,7 @@ Rules:
 
 ## Known limitations
 
-- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement checks come from `src/simulation/placement.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
+- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement commands are validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are two hero roles, but thief behavior is still intentionally minimal.
 - Traps exist only as Spike Trap v0: no disarmers, manual rearm choice, trap preview, or path-cost steering yet.
@@ -218,7 +218,7 @@ Covered by Vitest:
 - pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost, Turnip Box damage, thief target selection/steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, Phaser-side sprite registry behavior, and renderer-free placement validation/failure reasons
+- renderer-free HUD line creation, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

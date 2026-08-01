@@ -33,6 +33,8 @@ Current source files:
   - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
 - `src/simulation/placement.ts`
   - Renderer-free validation for current placement commands and structured failure reasons.
+- `src/simulation/commands.ts`
+  - Renderer-free command executor for current placement commands; validates first, mutates pure state, and returns messages/events for Phaser to present.
 - `src/simulation/updateSimulation.ts`
   - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers, thief steal/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/ui/hudView.ts`

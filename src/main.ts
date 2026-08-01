@@ -17,16 +17,10 @@ import {
   createInitialTiles,
   createInitialTraps,
   createWavePlan,
-  digTile,
   findPath,
-  getGuardZoneForPoint,
-  getNearestGuardZone,
   getNearestReachableTreasuryTarget,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
-  placeGuardZone,
-  placeRoom,
-  placeTrap,
   resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
@@ -48,7 +42,7 @@ import { roomDefinitions } from './content/rooms';
 import { tileDefinitions } from './content/tiles';
 import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
-import { describePlacementFailure, validatePlacement } from './simulation/placement';
+import { applyGameCommand } from './simulation/commands';
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
@@ -297,85 +291,55 @@ class GameScene extends Phaser.Scene {
 
   private digAt(row: number, col: number, free = false) {
     if (this.phase === 'game-over') return;
-    if (!free) {
-      const validation = validatePlacement(this.toSimulationState(), { type: 'dig', row, col });
-      if (!validation.ok) {
-        this.message = describePlacementFailure(validation.reason);
-        return;
-      }
-    }
-    if (digTile(this.tiles, this.resources, row, col, free)) {
-      this.redrawTiles();
-    }
+    if (free) return;
+    const result = applyGameCommand(this.toSimulationState(), { type: 'dig', row, col });
+    this.message = result.message;
+    if (result.ok) this.redrawTiles();
   }
 
   private placeRat(row: number, col: number) {
     if (this.phase === 'game-over') return;
-    const validation = validatePlacement(this.toSimulationState(), { type: 'place-creature', row, col, creature: 'rat' });
-    if (!validation.ok) {
-      this.message = validation.reason === 'rat-capacity-full'
-        ? `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`
-        : describePlacementFailure(validation.reason);
-      return;
-    }
+    const ratId = `rat-${this.nextRatId}`;
+    const result = applyGameCommand(
+      this.toSimulationState(),
+      { type: 'place-creature', row, col, creature: 'rat' },
+      { entityId: ratId },
+    );
+    this.message = result.ok || result.reason !== 'rat-capacity-full'
+      ? result.message
+      : `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
+    if (!result.ok || !result.placedCreature) return;
+
     const ratDefinition = creatureDefinitions.rat;
-    const home = getGuardZoneForPoint(this.guardZones, { row, col }) ?? getNearestGuardZone(this.guardZones, { row, col }) ?? undefined;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, ratDefinition.presentation.color, 1)
       .setStrokeStyle(2, ratDefinition.presentation.strokeColor ?? 0xffffff)
       .setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
-    const rat: Rat = { id: `rat-${this.nextRatId}`, kind: 'rat', row, col, hp: ratDefinition.hp, cooldown: 0, home };
-    this.rats.push(rat);
-    this.ratSprites.set(rat.id, sprite);
+    this.ratSprites.set(result.placedCreature.id, sprite);
     this.nextRatId += 1;
-    this.resources.loot -= ratDefinition.cost.loot ?? 0;
-    this.message = home
-      ? `Rat stationed for guard zone ${home.row},${home.col}. It will respond inside that territory.`
-      : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
   }
 
   private placeGuardZoneAt(row: number, col: number) {
     if (this.phase === 'game-over') return;
-    const validation = validatePlacement(this.toSimulationState(), { type: 'place-guard-zone', row, col });
-    if (!validation.ok) {
-      this.message = describePlacementFailure(validation.reason);
-      return;
-    }
-    if (placeGuardZone(this.guardZones, this.tiles, this.resources, row, col)) {
-      this.redrawTiles();
-      this.message = `Guard zone built. -${GUARD_ZONE_MATERIAL_COST} materials. Rats stationed nearby will defend its radius.`;
-    }
+    const result = applyGameCommand(this.toSimulationState(), { type: 'place-guard-zone', row, col });
+    this.message = result.message;
+    if (result.ok) this.redrawTiles();
   }
 
   private placeTrapAt(row: number, col: number, kind: TrapKind) {
     if (this.phase === 'game-over') return;
-    const definition = trapDefinitions[kind];
-    const validation = validatePlacement(this.toSimulationState(), { type: 'place-trap', row, col, trap: kind });
-    if (!validation.ok) {
-      this.message = `${definition.label}: ${describePlacementFailure(validation.reason)}`;
-      return;
-    }
-    if (placeTrap(this.traps, this.tiles, this.resources, row, col, kind)) {
-      this.redrawTiles();
-      this.message = `${definition.label} armed. -${definition.materialCost} materials. Triggers once, then costs ${definition.resetCost?.materials ?? 0} materials to rearm at wave start.`;
-    }
+    const result = applyGameCommand(this.toSimulationState(), { type: 'place-trap', row, col, trap: kind });
+    this.message = result.ok ? result.message : `${trapDefinitions[kind].label}: ${result.message}`;
+    if (result.ok) this.redrawTiles();
   }
 
   private placeRoomAt(row: number, col: number, kind: RoomKind) {
     if (this.phase === 'game-over') return;
-    const cost = ROOM_MATERIAL_COST[kind];
-    const label = roomDefinitions[kind].label;
-    const validation = validatePlacement(this.toSimulationState(), { type: 'place-room', row, col, room: kind });
-    if (!validation.ok) {
-      this.message = `${label}: ${describePlacementFailure(validation.reason)}`;
-      return;
-    }
-    if (placeRoom(this.rooms, this.tiles, this.resources, row, col, kind)) {
-      this.redrawTiles();
-      this.message = `${label} tile built. -${cost} materials.`;
-    }
+    const result = applyGameCommand(this.toSimulationState(), { type: 'place-room', row, col, room: kind });
+    this.message = result.ok ? result.message : `${roomDefinitions[kind].label}: ${result.message}`;
+    if (result.ok) this.redrawTiles();
   }
 
   private toSimulationState(): GameState {

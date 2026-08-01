@@ -1,0 +1,88 @@
+import { creatureDefinitions } from '../content/creatures';
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import {
+  GUARD_ZONE_MATERIAL_COST,
+  digTile,
+  getGuardZoneForPoint,
+  getNearestGuardZone,
+  placeGuardZone,
+  placeRoom,
+  placeTrap,
+} from '../gameLogic';
+import type { GameCommand, SimEvent } from './events';
+import type { CreatureState, EntityId, GameState } from './state';
+import { describePlacementFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
+
+export type CommandOptions = {
+  entityId?: EntityId;
+};
+
+export type CommandResult =
+  | { ok: true; message: string; events: SimEvent[]; placedCreature?: CreatureState }
+  | { ok: false; reason: PlacementFailureReason; message: string; events: SimEvent[] };
+
+export function applyGameCommand(state: GameState, command: PlacementCommand, options?: CommandOptions): CommandResult;
+export function applyGameCommand(state: GameState, command: GameCommand, options?: CommandOptions): CommandResult {
+  if (!isPlacementCommand(command)) return failure('out-of-bounds', 'Unsupported command for placement executor.');
+
+  const validation = validatePlacement(state, command);
+  if (!validation.ok) return failure(validation.reason, describePlacementFailure(validation.reason));
+
+  if (command.type === 'dig') {
+    digTile(state.tiles, state.resources, command.row, command.col);
+    return success(`Dug rock into corridor. -1 Loot, +2 Materials, +1 Rumor.`);
+  }
+
+  if (command.type === 'place-room') {
+    placeRoom(state.rooms, state.tiles, state.resources, command.row, command.col, command.room);
+    const definition = roomDefinitions[command.room];
+    return success(`${definition.label} tile built. -${definition.materialCost} materials.`);
+  }
+
+  if (command.type === 'place-guard-zone') {
+    placeGuardZone(state.guardZones, state.tiles, state.resources, command.row, command.col);
+    return success(`Guard zone built. -${GUARD_ZONE_MATERIAL_COST} materials. Rats stationed nearby will defend its radius.`);
+  }
+
+  if (command.type === 'place-trap') {
+    placeTrap(state.traps, state.tiles, state.resources, command.row, command.col, command.trap);
+    const definition = trapDefinitions[command.trap];
+    return success(`${definition.label} armed. -${definition.materialCost} materials. Triggers once, then costs ${definition.resetCost?.materials ?? 0} materials to rearm at wave start.`);
+  }
+
+  const placedCreature = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
+  const message = placedCreature.home
+    ? `Rat stationed for guard zone ${placedCreature.home.row},${placedCreature.home.col}. It will respond inside that territory.`
+    : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
+  return success(message, placedCreature);
+}
+
+function placeCreature(state: GameState, row: number, col: number, id: EntityId): CreatureState {
+  const ratDefinition = creatureDefinitions.rat;
+  const home = getGuardZoneForPoint(state.guardZones, { row, col }) ?? getNearestGuardZone(state.guardZones, { row, col }) ?? undefined;
+  const placedCreature: CreatureState = {
+    id,
+    kind: 'rat',
+    row,
+    col,
+    hp: ratDefinition.hp,
+    cooldown: 0,
+    home,
+  };
+  state.creatures.push(placedCreature);
+  state.resources.loot -= ratDefinition.cost.loot ?? 0;
+  return placedCreature;
+}
+
+function success(message: string, placedCreature?: CreatureState): CommandResult {
+  return { ok: true, message, events: [{ type: 'message', text: message }], placedCreature };
+}
+
+function failure(reason: PlacementFailureReason, message: string): CommandResult {
+  return { ok: false, reason, message, events: [{ type: 'message', text: message }] };
+}
+
+function isPlacementCommand(command: GameCommand): command is PlacementCommand {
+  return ['dig', 'place-room', 'place-guard-zone', 'place-trap', 'place-creature'].includes(command.type);
+}

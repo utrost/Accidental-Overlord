@@ -22,7 +22,7 @@ The repo has a first playable greybox prototype:
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
 - Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, and rearm at wave start only when reset Materials are available.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
-- Renderer cleanup v1: HUD lines are built by a renderer-free view model, Phaser sprites are stored in id-keyed registries instead of on pure entity state, and placement checks return renderer-free structured failure reasons.
+- Renderer cleanup v1: HUD lines are built by a renderer-free view model, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 

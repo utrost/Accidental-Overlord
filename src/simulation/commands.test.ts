@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { creatureDefinitions } from '../content/creatures';
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import { GUARD_ZONE_MATERIAL_COST } from '../gameLogic';
+import { applyGameCommand } from './commands';
+import { createInitialGameState } from './state';
+
+describe('applyGameCommand', () => {
+  it('applies dig commands through validation and returns a player message', () => {
+    const state = createInitialGameState();
+    const before = { ...state.resources };
+
+    const result = applyGameCommand(state, { type: 'dig', row: 1, col: 0 });
+
+    expect(result).toMatchObject({ ok: true });
+    expect(result.message).toContain('Dug');
+    expect(state.tiles[1][0].kind).toBe('dug');
+    expect(state.resources).toEqual({ loot: before.loot - 1, materials: before.materials + 2, rumor: before.rumor + 1 });
+  });
+
+  it('rejects invalid placement commands without mutating resources', () => {
+    const state = createInitialGameState();
+    const before = { ...state.resources };
+
+    const result = applyGameCommand(state, { type: 'place-trap', row: 2, col: 2, trap: 'spike-trap' });
+
+    expect(result).toEqual({ ok: false, reason: 'not-dug', message: 'Needs a dug tile.', events: [{ type: 'message', text: 'Needs a dug tile.' }] });
+    expect(state.traps[2][2]).toBeNull();
+    expect(state.resources).toEqual(before);
+  });
+
+  it('places rooms, guard zones, and traps with existing economy rules', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 12;
+
+    expect(applyGameCommand(state, { type: 'place-room', row: 0, col: 1, room: 'treasury' })).toMatchObject({ ok: true });
+    expect(applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 2 })).toMatchObject({ ok: true });
+    expect(applyGameCommand(state, { type: 'place-trap', row: 0, col: 3, trap: 'spike-trap' })).toMatchObject({ ok: true });
+
+    expect(state.rooms[0][1]).toBe('treasury');
+    expect(state.guardZones[0][2]).toEqual({ row: 0, col: 2, radius: 3, capacity: 1 });
+    expect(state.traps[0][3]).toEqual({ kind: 'spike-trap', usesRemaining: trapDefinitions['spike-trap'].usesPerWave });
+    expect(state.resources.materials).toBe(12 - roomDefinitions.treasury.materialCost - GUARD_ZONE_MATERIAL_COST - trapDefinitions['spike-trap'].materialCost);
+  });
+
+  it('places rats with caller-provided ids and inferred guard-zone home', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 2;
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 1 });
+    const beforeLoot = state.resources.loot;
+
+    const result = applyGameCommand(state, { type: 'place-creature', row: 0, col: 2, creature: 'rat' }, { entityId: 'rat-42' });
+
+    expect(result).toMatchObject({ ok: true, placedCreature: { id: 'rat-42', kind: 'rat', row: 0, col: 2, home: { row: 0, col: 1, radius: 3, capacity: 1 } } });
+    expect(state.creatures).toHaveLength(1);
+    expect(state.creatures[0].hp).toBe(creatureDefinitions.rat.hp);
+    expect(state.resources.loot).toBe(beforeLoot - (creatureDefinitions.rat.cost.loot ?? 0));
+  });
+});

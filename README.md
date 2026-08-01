@@ -27,7 +27,7 @@ Controls:
 - `C` — reset the prototype.
 - On compact/mobile screens, use the bottom touch buttons: DIG, RAT, TRAP, GUARD, ROOM, PAN, WAVE, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, Spike Traps, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves with nearest-reachable Treasury selection and orange escape-route preview, loot/materials/rumor/wave counters built from a tested HUD view model, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries keyed by entity id, centralized renderer-free placement validation/failure reasons, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles, rat defenders, Guard Zones, Treasury/Lair room overlays, Spike Traps, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves with nearest-reachable Treasury selection and orange escape-route preview, loot/materials/rumor/wave counters built from a tested HUD view model, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries keyed by entity id, centralized renderer-free placement validation/command execution/failure reasons, integrated scenario regression tests, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
 
 ## Design documents
 
@@ -46,7 +46,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 ## CI and Alice Tailscale preview
 
-GitHub Actions runs `npm ci`, `npm test`, and `npm run build` on pushes and PRs.
+GitHub Actions runs `npm ci` and `npm run check` on pushes and PRs. The check script runs Markdown link validation, Vitest, and the production build.
 
 To deploy a private preview server on Alice over Tailscale:
 
