@@ -247,10 +247,10 @@ Completed architecture-slice steps:
 7. Content registries define current heroes, creatures, rooms, tiles, and traps as JSON-compatible data.
 8. `src/phaser/spriteRegistry.ts` keeps renderer sprites outside pure entity state.
 9. `src/ui/hudView.ts` extracts desktop/compact HUD line creation into a tested renderer-free view model.
+10. `src/simulation/placement.ts` centralizes placement validation and player-readable failure reasons for digging, rooms, Guard Zones, traps, and rats.
 
 Remaining extraction before heavier feature growth:
 
-1. Centralize placement validation/failure reasons for rooms, traps, Guard Zones, rats, and future doors.
-2. Extend the command layer so Phaser input paths dispatch typed commands, including `place-trap`.
-3. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
+1. Extend the command layer so Phaser input paths dispatch typed commands beyond validation-only placement checks.
+2. Generalize objectives/pathfinding before adding more hero roles or trap-aware routing.
 

@@ -1,0 +1,104 @@
+import { creatureDefinitions } from '../content/creatures';
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import {
+  GUARD_ZONE_MATERIAL_COST,
+  canPlaceRat,
+  inBounds,
+  type RoomKind,
+  type TrapKind,
+} from '../gameLogic';
+import type { GameCommand } from './events';
+import type { CreatureKind, GameState } from './state';
+
+export type PlacementCommand = Extract<
+  GameCommand,
+  | { type: 'dig' }
+  | { type: 'place-room' }
+  | { type: 'place-guard-zone' }
+  | { type: 'place-trap' }
+  | { type: 'place-creature' }
+>;
+
+export type PlacementFailureReason =
+  | 'out-of-bounds'
+  | 'not-rock'
+  | 'not-dug'
+  | 'heart-tile'
+  | 'insufficient-loot'
+  | 'insufficient-materials'
+  | 'rat-capacity-full'
+  | 'creature-already-present'
+  | 'room-already-present'
+  | 'trap-already-present'
+  | 'guard-zone-already-present';
+
+export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
+
+export const placementFailureMessages: Record<PlacementFailureReason, string> = {
+  'out-of-bounds': 'Outside the dungeon grid.',
+  'not-rock': 'Needs an undug rock tile.',
+  'not-dug': 'Needs a dug tile.',
+  'heart-tile': 'Cannot build on the Turnip Box.',
+  'insufficient-loot': 'Not enough Loot.',
+  'insufficient-materials': 'Not enough Materials.',
+  'rat-capacity-full': 'Need more lair space before stationing another rat.',
+  'creature-already-present': 'A creature is already stationed there.',
+  'room-already-present': 'A room already occupies that tile.',
+  'trap-already-present': 'A trap is already armed on that tile.',
+  'guard-zone-already-present': 'A Guard Zone already marks that tile.',
+};
+
+export function describePlacementFailure(reason: PlacementFailureReason): string {
+  return placementFailureMessages[reason];
+}
+
+export function validatePlacement(state: GameState, command: PlacementCommand): PlacementResult {
+  if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
+
+  if (command.type === 'dig') return validateDig(state, command.row, command.col);
+  if (command.type === 'place-creature') return validateCreatureTerrainAndCost(state, command.row, command.col, command.creature);
+  if (state.tiles[command.row][command.col].kind === 'heart') return fail('heart-tile');
+  if (state.tiles[command.row][command.col].kind !== 'dug') return fail('not-dug');
+
+  if (command.type === 'place-room') return validateRoom(state, command.row, command.col, command.room);
+  if (command.type === 'place-guard-zone') return validateGuardZone(state, command.row, command.col);
+  return validateTrap(state, command.row, command.col, command.trap);
+}
+
+function validateDig(state: GameState, row: number, col: number): PlacementResult {
+  if (state.tiles[row][col].kind !== 'rock') return fail('not-rock');
+  if (state.resources.loot <= 0) return fail('insufficient-loot');
+  return { ok: true };
+}
+
+function validateRoom(state: GameState, row: number, col: number, room: RoomKind): PlacementResult {
+  if (state.rooms[row][col] !== null) return fail('room-already-present');
+  if (state.resources.materials < roomDefinitions[room].materialCost) return fail('insufficient-materials');
+  return { ok: true };
+}
+
+function validateGuardZone(state: GameState, row: number, col: number): PlacementResult {
+  if (state.guardZones[row][col] !== null) return fail('guard-zone-already-present');
+  if (state.resources.materials < GUARD_ZONE_MATERIAL_COST) return fail('insufficient-materials');
+  return { ok: true };
+}
+
+function validateTrap(state: GameState, row: number, col: number, trap: TrapKind): PlacementResult {
+  if (state.traps[row][col] !== null) return fail('trap-already-present');
+  if (state.resources.materials < trapDefinitions[trap].materialCost) return fail('insufficient-materials');
+  return { ok: true };
+}
+
+function validateCreatureTerrainAndCost(state: GameState, row: number, col: number, creature: CreatureKind): PlacementResult {
+  if (state.tiles[row][col].kind === 'rock') return fail('not-dug');
+  if (state.creatures.some(item => item.row === row && item.col === col)) return fail('creature-already-present');
+  if (creature === 'rat' && !canPlaceRat(state.creatures.length, state.rooms)) return fail('rat-capacity-full');
+  const definition = creatureDefinitions[creature];
+  if (state.resources.loot < (definition.cost.loot ?? 0)) return fail('insufficient-loot');
+  return { ok: true };
+}
+
+function fail(reason: PlacementFailureReason): PlacementResult {
+  return { ok: false, reason };
+}

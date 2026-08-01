@@ -152,33 +152,26 @@ export const roomDefinitions = {
 };
 ```
 
-### P1 — Placement rules are fragmented
+### P1 — Placement rules were fragmented
 
-Current placement logic is spread across:
+Status update: `src/simulation/placement.ts` now centralizes validation and structured failure reasons for digging, rooms, Guard Zones, traps, and rats. The remaining follow-up is to route more Phaser input paths through typed command execution rather than validation plus scene-local mutation.
+
+Previously, placement logic was spread across:
 
 - `placeRoom()`
 - `placeGuardZone()`
+- `placeTrap()`
 - `placeRat()` in `src/main.ts`
 - rendering overlay order in `redrawTiles()`
 
-Risks:
+Remaining risks:
 
-- unclear room/guard/trap/rats-on-same-tile rules
-- harder future trap placement
-- harder thief target logic
-- duplicated failure messages
+- overlay stacking is documented but still greybox-only
+- future room rectangles/doors/manual trap rearming need validator updates before UI wiring
 
 Recommendation:
 
-Add centralized placement validation with structured reasons.
-
-Example:
-
-```ts
-type PlacementResult =
-  | { ok: true; cost: Resources }
-  | { ok: false; reason: 'out-of-bounds' | 'not-dug' | 'occupied' | 'not-enough-materials' };
-```
+Keep extending centralized placement validation with structured reasons whenever a new buildable or occupancy rule is added.
 
 ## Medium-priority findings
 

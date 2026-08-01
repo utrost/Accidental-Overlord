@@ -9,7 +9,6 @@ import {
   GUARD_ZONE_MATERIAL_COST,
   applyCameraPan,
   calculateRoomWaveRumor,
-  canPlaceRat,
   clampCameraZoom,
   createInitialGuardZones,
   createInitialResources,
@@ -49,6 +48,7 @@ import { roomDefinitions } from './content/rooms';
 import { tileDefinitions } from './content/tiles';
 import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
+import { describePlacementFailure, validatePlacement } from './simulation/placement';
 import { updateSimulation } from './simulation/updateSimulation';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
@@ -297,6 +297,13 @@ class GameScene extends Phaser.Scene {
 
   private digAt(row: number, col: number, free = false) {
     if (this.phase === 'game-over') return;
+    if (!free) {
+      const validation = validatePlacement(this.toSimulationState(), { type: 'dig', row, col });
+      if (!validation.ok) {
+        this.message = describePlacementFailure(validation.reason);
+        return;
+      }
+    }
     if (digTile(this.tiles, this.resources, row, col, free)) {
       this.redrawTiles();
     }
@@ -304,13 +311,14 @@ class GameScene extends Phaser.Scene {
 
   private placeRat(row: number, col: number) {
     if (this.phase === 'game-over') return;
-    if (!canPlaceRat(this.rats.length, this.rooms)) {
-      this.message = `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
+    const validation = validatePlacement(this.toSimulationState(), { type: 'place-creature', row, col, creature: 'rat' });
+    if (!validation.ok) {
+      this.message = validation.reason === 'rat-capacity-full'
+        ? `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`
+        : describePlacementFailure(validation.reason);
       return;
     }
     const ratDefinition = creatureDefinitions.rat;
-    if (!this.inBounds(row, col) || this.tiles[row][col].kind === 'rock' || this.resources.loot < (ratDefinition.cost.loot ?? 0)) return;
-    if (this.rats.some(rat => rat.row === row && rat.col === col)) return;
     const home = getGuardZoneForPoint(this.guardZones, { row, col }) ?? getNearestGuardZone(this.guardZones, { row, col }) ?? undefined;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, ratDefinition.presentation.color, 1)
@@ -330,22 +338,28 @@ class GameScene extends Phaser.Scene {
 
   private placeGuardZoneAt(row: number, col: number) {
     if (this.phase === 'game-over') return;
+    const validation = validatePlacement(this.toSimulationState(), { type: 'place-guard-zone', row, col });
+    if (!validation.ok) {
+      this.message = describePlacementFailure(validation.reason);
+      return;
+    }
     if (placeGuardZone(this.guardZones, this.tiles, this.resources, row, col)) {
       this.redrawTiles();
       this.message = `Guard zone built. -${GUARD_ZONE_MATERIAL_COST} materials. Rats stationed nearby will defend its radius.`;
-    } else {
-      this.message = `Guard zones need a dug empty tile and ${GUARD_ZONE_MATERIAL_COST} materials.`;
     }
   }
 
   private placeTrapAt(row: number, col: number, kind: TrapKind) {
     if (this.phase === 'game-over') return;
     const definition = trapDefinitions[kind];
+    const validation = validatePlacement(this.toSimulationState(), { type: 'place-trap', row, col, trap: kind });
+    if (!validation.ok) {
+      this.message = `${definition.label}: ${describePlacementFailure(validation.reason)}`;
+      return;
+    }
     if (placeTrap(this.traps, this.tiles, this.resources, row, col, kind)) {
       this.redrawTiles();
       this.message = `${definition.label} armed. -${definition.materialCost} materials. Triggers once, then costs ${definition.resetCost?.materials ?? 0} materials to rearm at wave start.`;
-    } else {
-      this.message = `${definition.label} needs a dug empty tile, no existing trap, and ${definition.materialCost} materials.`;
     }
   }
 
@@ -353,11 +367,14 @@ class GameScene extends Phaser.Scene {
     if (this.phase === 'game-over') return;
     const cost = ROOM_MATERIAL_COST[kind];
     const label = roomDefinitions[kind].label;
+    const validation = validatePlacement(this.toSimulationState(), { type: 'place-room', row, col, room: kind });
+    if (!validation.ok) {
+      this.message = `${label}: ${describePlacementFailure(validation.reason)}`;
+      return;
+    }
     if (placeRoom(this.rooms, this.tiles, this.resources, row, col, kind)) {
       this.redrawTiles();
       this.message = `${label} tile built. -${cost} materials.`;
-    } else {
-      this.message = `${label} needs a dug empty tile and ${cost} materials.`;
     }
   }
 

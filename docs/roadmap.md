@@ -22,7 +22,7 @@ The repo has a first playable greybox prototype:
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
 - Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, and rearm at wave start only when reset Materials are available.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
-- Renderer cleanup v1: HUD lines are built by a renderer-free view model, and Phaser sprites are stored in id-keyed registries instead of on pure entity state.
+- Renderer cleanup v1: HUD lines are built by a renderer-free view model, Phaser sprites are stored in id-keyed registries instead of on pure entity state, and placement checks return renderer-free structured failure reasons.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
@@ -129,11 +129,12 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Trap polish** — clearer armed/fired markers, manual re-arming choice, disarmers, and path-cost steering.
-2. **Thief polish** — stolen-loot labels, target selection, and escape route are in place; next add richer thief/scout counterplay or Treasury danger UI.
-3. **Objective/pathfinding generalization** — formalize arbitrary objectives/exits before more hero roles.
-4. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
-5. **Wave composition v1** — more role variation from Rumor thresholds.
-6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
+1. **Manual trap rearming** — now that placement failure messaging is centralized, add an explicit player choice for spending Materials on fired traps.
+2. **Objective/pathfinding generalization** — formalize arbitrary objectives/exits before more hero roles.
+3. **Trap polish / counterplay** — clearer armed/fired markers, disarmers, and path-cost steering.
+4. **Thief/scout polish** — stolen-loot labels, richer thief/scout counterplay, or Treasury danger UI.
+5. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
+6. **Wave composition v1** — more role variation from Rumor thresholds.
+7. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: manual trap rearming choice, scout/disarmer counterplay, or objective/pathfinding generalization. Spike Trap reset cost and thief readability are now in place, so the next useful slice should add either a player choice or a new counter-role.
+Recommended next task: manual Spike Trap rearming. Placement validation now provides the shared failure-reason layer it needs, and manual rearming would add a real player choice without requiring a larger objective/pathfinding rewrite.

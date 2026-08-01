@@ -31,6 +31,8 @@ Current source files:
   - Initial command/event union types for renderer-independent player intent and simulation outcomes.
 - `src/simulation/entityRules.ts`
   - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
+- `src/simulation/placement.ts`
+  - Renderer-free validation for current placement commands and structured failure reasons.
 - `src/simulation/updateSimulation.ts`
   - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers, thief steal/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/ui/hudView.ts`
@@ -184,13 +186,13 @@ Phaser reacts to events with sprites, tweens, sounds, and HUD messages. The simu
 
 ## Map and occupancy direction
 
-The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox, but placement rules should be centralized before adding more structure layers such as doors, room rectangles, manual rearming, disarmers, or path-cost steering.
+The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox. Placement checks for digging, rats, rooms, Guard Zones, and traps now go through `src/simulation/placement.ts`, which returns structured failure reasons for renderer/UI messages.
 
 Near-term rule:
 
 - Do not let UI methods independently invent placement rules.
-- Add pure validation functions such as `canPlaceStructure(...)` or `getPlacementFailure(...)`.
-- Return structured failure reasons instead of bare booleans when possible.
+- Add new buildables to the typed placement validator before wiring input.
+- Keep returning structured failure reasons instead of bare booleans.
 
 Longer-term cell model:
 
