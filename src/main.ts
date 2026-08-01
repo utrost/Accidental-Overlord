@@ -47,6 +47,7 @@ import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
+import { createTrapMarkerView } from './ui/trapView';
 import './style.css';
 
 type Mode = HudMode;
@@ -64,7 +65,7 @@ class GameScene extends Phaser.Scene {
   private guardZones: GuardZoneGrid = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
-  private tileSprites: Phaser.GameObjects.Image[] = [];
+  private tileSprites: Phaser.GameObjects.GameObject[] = [];
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
@@ -453,13 +454,22 @@ class GameScene extends Phaser.Scene {
 
         const trap = this.traps[row]?.[col];
         if (trap) {
-          const trapDefinition = trapDefinitions[trap.kind];
-          this.tileGraphics.fillStyle(trapDefinition.presentation.color, trap.usesRemaining > 0 ? 0.76 : 0.28)
-            .lineStyle(2, trapDefinition.presentation.strokeColor ?? 0xffffff, trap.usesRemaining > 0 ? 0.95 : 0.4);
+          const marker = createTrapMarkerView(trap);
+          this.tileGraphics.fillStyle(marker.fillColor, marker.fillAlpha)
+            .lineStyle(2, marker.strokeColor, marker.strokeAlpha);
           this.drawDiamond(this.tileGraphics, pos.x, pos.y - 1, TILE_W * 0.36, TILE_H * 0.36);
-          this.tileGraphics.lineStyle(2, trapDefinition.presentation.strokeColor ?? 0xffffff, trap.usesRemaining > 0 ? 0.95 : 0.35)
+          this.tileGraphics.lineStyle(2, marker.strokeColor, marker.strokeAlpha)
             .lineBetween(pos.x - 8, pos.y + 1, pos.x, pos.y - 8)
             .lineBetween(pos.x, pos.y - 8, pos.x + 8, pos.y + 1);
+          const label = this.add.text(pos.x, pos.y + 11, marker.label, {
+            fontFamily: 'monospace',
+            fontSize: '9px',
+            color: marker.labelColor,
+            stroke: '#241a20',
+            strokeThickness: 3,
+          }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 175));
+          this.uiCamera.ignore(label);
+          this.tileSprites.push(label);
         }
       }
     }

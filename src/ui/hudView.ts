@@ -15,8 +15,12 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const guardZoneCount = state.guardZones.flat().filter(Boolean).length;
   const trapCount = state.traps.flat().filter(Boolean).length;
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
+  const firedTrapCount = trapCount - armedTrapCount;
   const ratCapacity = getRatCapacity(state.rooms);
-  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} Spike:${armedTrapCount}/${trapCount} Rats:${state.creatures.length}/${ratCapacity}`;
+  const trapSummary = firedTrapCount > 0
+    ? `Spike:${armedTrapCount} armed / ${firedTrapCount} fired`
+    : `Spike:${armedTrapCount}/${trapCount}`;
+  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity}`;
   const phase = compactPhase(state.phase);
 
   return compact

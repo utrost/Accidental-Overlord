@@ -43,6 +43,8 @@ Current source files:
   - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers, thief steal/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
+- `src/ui/trapView.ts`
+  - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
@@ -86,6 +88,7 @@ src/
     InputController.ts      # keyboard/touch/pointer to commands
   ui/
     hudView.ts              # renderer-free HUD text/view model
+    trapView.ts             # renderer-free trap marker text/presentation state
   gameLogic.ts              # temporary bridge while extracting modules
 ```
 

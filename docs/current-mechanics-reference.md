@@ -79,6 +79,7 @@ Touch gestures:
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
+- Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
 
 ## Resources
 
@@ -248,6 +249,7 @@ Behavior:
 - A newly built Spike Trap starts armed.
 - When a hero steps onto an armed Spike Trap, the trap deals 2 damage and spends its use.
 - A fired trap remains on the tile, dimmed/empty, with 0 uses.
+- Trap markers show `ARMED` while uses remain and `FIRED` after the use is spent.
 - Fired traps do not automatically rearm at wave start.
 - In Trap mode, clicking/tapping a fired trap manually rearms it.
 - Manual rearming spends 1 Material and restores the trap to 1 use.
@@ -463,7 +465,7 @@ Desktop HUD shows:
 - Treasury tile count as `T`
 - Lair tile count as `Lair`
 - Guard Zone count as `G`
-- armed/total Spike Trap count as `Spike:armed/total`
+- armed/total Spike Trap count as `Spike:armed/total`; when at least one trap is fired, this expands to `Spike:X armed / Y fired`
 - rats/current capacity as `Rats:count/capacity`
 - defeated heroes as `Def`
 - rats lost as `Rats` in the run summary

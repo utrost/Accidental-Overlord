@@ -18,7 +18,7 @@ Controls:
 - `D` — dig mode; click/drag rock tiles to carve corridors.
 - `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
 - `G` — Guard mode; build guard-zone markers on dug tiles so rats have territory.
-- `S` — Spike Trap mode; arm a damage trap on dug tiles. Fired traps stay empty until you tap them in Trap mode to spend reset Materials and rearm them.
+- `S` — Spike Trap mode; arm a damage trap on dug tiles. Fired traps stay empty until you tap them in Trap mode to spend reset Materials and rearm them; trap markers are labeled `ARMED` or `FIRED`.
 - `T` — Treasury mode; build loot-storage rooms on dug tiles.
 - `L` — Lair mode; build rat-capacity rooms on dug tiles.
 - `P` — pan mode; drag the map. Mouse wheel or `+`/`-` zooms.
@@ -27,7 +27,7 @@ Controls:
 - `C` — reset the prototype.
 - On compact/mobile screens, use the bottom touch buttons: DIG, RAT, TRAP, GUARD, ROOM, PAN, WAVE, RESET.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles via renderer-free grid pathfinding, rat defenders, Guard Zones, Treasury/Lair room overlays, Spike Traps, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves with centralized nearest-reachable Treasury objective resolution and orange escape-route preview, loot/materials/rumor/wave counters built from a tested HUD view model, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries keyed by entity id, centralized renderer-free placement validation/command execution/failure reasons, integrated scenario regression tests, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
+Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, click-digging, hero pathfinding through dug tiles via renderer-free grid pathfinding, rat defenders, Guard Zones, Treasury/Lair room overlays, Spike Traps with labeled armed/fired readability markers, rat capacity, camera pan/zoom, simple melee combat, Treasury-targeting thieves with centralized nearest-reachable Treasury objective resolution and orange escape-route preview, loot/materials/rumor/wave counters built from tested HUD/trap view models, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries keyed by entity id, centralized renderer-free placement validation/command execution/failure reasons, integrated scenario regression tests, tweened/alerted rat movement, renderer-free simulation tests for the combat tick, and win/loss pressure on the turnip box.
 
 ## Design documents
 

@@ -123,6 +123,7 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 - Fired traps remain empty/dim until manually rearmed.
 - In Trap mode, tap/click a fired trap to spend its content-defined reset cost and restore its use.
 - Tapping an already armed trap reports that it is already armed.
+- Trap markers are labeled `ARMED` or `FIRED`, and the HUD expands the Spike counter when any trap is fired.
 - Does not currently grant Loot when it defeats a hero; it is a defensive delay/damage tool, not a harvesting tool.
 
 ## Current entities
@@ -181,7 +182,7 @@ Rules:
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text is built by a renderer-free view-model helper so compact/desktop counters can be tested without Phaser.
+- HUD text and Spike Trap marker state are built by renderer-free view-model helpers so compact/desktop counters and armed/fired trap readability can be tested without Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
