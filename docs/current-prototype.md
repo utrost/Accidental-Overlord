@@ -115,10 +115,11 @@ Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile
 ### Spike Trap
 
 - Build on dug tiles.
-- Costs Materials.
+- Costs Materials to build.
 - Triggers when a hero steps onto its tile.
 - Deals content-defined damage and spends one use.
-- Resets to its per-wave uses at wave start.
+- Rearms at wave start only if enough Materials are available for its content-defined reset cost.
+- If reset Materials run out, some fired traps remain empty/dim until a later wave start.
 - Does not currently grant Loot when it defeats a hero; it is a defensive delay/damage tool, not a harvesting tool.
 
 ## Current entities
@@ -161,10 +162,11 @@ Rules:
 1. Start wave with `SPACE` or `WAVE`.
 2. If no route exists, heroes argue outside and Rumor rises.
 3. Wave number and Rumor determine scheduled hero count.
-4. Heroes spawn over time.
-5. Wave completes when all scheduled heroes have spawned and no heroes remain.
-6. Aftermath reward grants Loot and Materials.
-7. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
+4. Fired traps try to rearm at wave start, spending reset Materials until Materials run out.
+5. Heroes spawn over time.
+6. Wave completes when all scheduled heroes have spawned and no heroes remain.
+7. Aftermath reward grants Loot and Materials.
+8. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
 
 ## Current rendering
 
@@ -180,7 +182,7 @@ Rules:
 - `src/main.ts` still owns rendering/input/UI and scene-side sprite bookkeeping, but current combat/movement outcomes are now emitted by `src/simulation/updateSimulation.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are two hero roles, but thief behavior is still intentionally minimal.
-- Traps exist only as Spike Trap v0: no disarmers, reset cost, trap preview, or path-cost steering yet.
+- Traps exist only as Spike Trap v0: no disarmers, manual rearm choice, trap preview, or path-cost steering yet.
 - Thieves target one Treasury tile; there is no target selection UI or escape-path preview yet.
 - No save/load.
 - No sound.
@@ -206,7 +208,7 @@ Covered by Vitest:
 - centralized balance constants
 - JSON-compatible content registry for heroes, creatures, rooms, tiles, and traps
 - initial renderer-free simulation state, commands/events, and entity territory helpers
-- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
+- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost, Turnip Box damage, thief steal/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 

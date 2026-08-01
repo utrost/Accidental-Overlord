@@ -47,6 +47,7 @@ describe('content registries', () => {
     expect(trapDefinitions['spike-trap']).toMatchObject({
       id: 'spike-trap', label: 'Spike Trap', materialCost: 2,
       trigger: 'hero-enters-tile', damage: 2, usesPerWave: 1,
+      resetCost: { materials: 1 },
     });
   });
 });

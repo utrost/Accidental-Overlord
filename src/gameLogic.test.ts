@@ -221,16 +221,36 @@ describe('traps', () => {
     expect(resources.materials).toBe(2);
   });
 
-  it('resets per-wave trap uses from content definitions', () => {
+  it('reararms fired traps from content reset costs', () => {
     const tiles = createInitialTiles();
     const traps = createInitialTraps();
     const resources = { ...createInitialResources(), materials: 4 };
     placeTrap(traps, tiles, resources, 0, 1, 'spike-trap');
     traps[0][1]!.usesRemaining = 0;
+    resources.materials = 1;
 
-    resetTrapsForWave(traps);
+    const result = resetTrapsForWave(traps, resources);
 
+    expect(result).toEqual({ rearmed: 1, spent: { materials: 1 }, skipped: 0 });
     expect(traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
+    expect(resources.materials).toBe(0);
+  });
+
+  it('leaves fired traps empty when reset materials run out', () => {
+    const tiles = createInitialTiles();
+    const traps = createInitialTraps();
+    const resources = { ...createInitialResources(), materials: 6 };
+    placeTrap(traps, tiles, resources, 0, 1, 'spike-trap');
+    placeTrap(traps, tiles, resources, 0, 2, 'spike-trap');
+    traps[0][1]!.usesRemaining = 0;
+    traps[0][2]!.usesRemaining = 0;
+    resources.materials = 1;
+
+    const result = resetTrapsForWave(traps, resources);
+
+    expect(result).toEqual({ rearmed: 1, spent: { materials: 1 }, skipped: 1 });
+    expect([traps[0][1]!.usesRemaining, traps[0][2]!.usesRemaining].sort()).toEqual([0, 1]);
+    expect(resources.materials).toBe(0);
   });
 });
 

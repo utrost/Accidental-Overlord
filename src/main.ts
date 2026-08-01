@@ -234,7 +234,7 @@ class GameScene extends Phaser.Scene {
     const roomRumor = calculateRoomWaveRumor(this.rooms);
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
-    resetTrapsForWave(this.traps);
+    const resetResult = resetTrapsForWave(this.traps, this.resources);
     this.heroesSpawnedThisWave = 0;
     const treasuryCount = getRoomCounts(this.rooms).treasury;
     const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount);
@@ -243,9 +243,12 @@ class GameScene extends Phaser.Scene {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
     }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
-    this.message = thiefCount > 0
+    const trapResetNote = resetResult.rearmed > 0 || resetResult.skipped > 0
+      ? ` Trap reset: ${resetResult.rearmed} rearmed for ${resetResult.spent.materials} materials${resetResult.skipped > 0 ? `, ${resetResult.skipped} still empty` : ''}.`
+      : '';
+    this.message = (thiefCount > 0
       ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including a thief, heard your Treasury is real.`
-      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
+      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`) + trapResetNote;
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
@@ -336,7 +339,7 @@ class GameScene extends Phaser.Scene {
     const definition = trapDefinitions[kind];
     if (placeTrap(this.traps, this.tiles, this.resources, row, col, kind)) {
       this.redrawTiles();
-      this.message = `${definition.label} armed. -${definition.materialCost} materials. Triggers once per wave when a hero steps on it.`;
+      this.message = `${definition.label} armed. -${definition.materialCost} materials. Triggers once, then costs ${definition.resetCost?.materials ?? 0} materials to rearm at wave start.`;
     } else {
       this.message = `${definition.label} needs a dug empty tile, no existing trap, and ${definition.materialCost} materials.`;
     }
@@ -585,7 +588,7 @@ class GameScene extends Phaser.Scene {
         : mode === 'pan'
           ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
           : mode === 'trap'
-            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials). Triggers once per wave.`
+            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials, ${trapDefinitions['spike-trap'].resetCost?.materials ?? 0} to rearm after firing).`
             : mode === 'guard'
             ? `Guard mode: tap dug tiles to define rat territory (${GUARD_ZONE_MATERIAL_COST} materials).`
             : mode === 'treasury'

@@ -8,6 +8,7 @@ export const trapDefinitions = {
     trigger: 'hero-enters-tile',
     damage: 2,
     usesPerWave: 1,
+    resetCost: { materials: 1 },
     affects: ['hero'],
     presentation: { color: 0x3f3539, strokeColor: 0xe7d3a0 },
   },

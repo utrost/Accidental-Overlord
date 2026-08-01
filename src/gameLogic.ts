@@ -29,6 +29,7 @@ export type RunStats = {
 };
 export type WavePlan = { wave: number; heroesToSpawn: number; heroKinds: HeroKind[] };
 export type WaveCompletion = { completed: boolean; message: string };
+export type TrapResetResult = { rearmed: number; spent: { materials: number }; skipped: number };
 
 export const ROWS = 20;
 export const COLS = 20;
@@ -256,12 +257,25 @@ export function placeTrap(
   return true;
 }
 
-export function resetTrapsForWave(traps: TrapGrid): void {
+export function resetTrapsForWave(traps: TrapGrid, resources: Resources): TrapResetResult {
+  const result: TrapResetResult = { rearmed: 0, spent: { materials: 0 }, skipped: 0 };
   for (const row of traps) {
     for (const trap of row) {
-      if (trap) trap.usesRemaining = trapDefinitions[trap.kind].usesPerWave;
+      if (!trap || trap.usesRemaining >= trapDefinitions[trap.kind].usesPerWave) continue;
+      const definition = trapDefinitions[trap.kind];
+      const materialCost = definition.resetCost?.materials ?? 0;
+      if (resources.materials < materialCost) {
+        result.skipped += 1;
+        continue;
+      }
+
+      resources.materials -= materialCost;
+      result.spent.materials += materialCost;
+      trap.usesRemaining = definition.usesPerWave;
+      result.rearmed += 1;
     }
   }
+  return result;
 }
 
 export function createInitialTiles(): Tile[][] {
