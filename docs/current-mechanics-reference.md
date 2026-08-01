@@ -102,7 +102,7 @@ Current uses:
 - Lair tiles cost Materials.
 - Guard Zones cost Materials.
 - Spike Traps cost Materials to build.
-- Fired Spike Traps cost Materials to rearm at wave start.
+- Fired Spike Traps cost Materials to manually rearm in Trap mode.
 
 Current sources:
 
@@ -248,9 +248,11 @@ Behavior:
 - A newly built Spike Trap starts armed.
 - When a hero steps onto an armed Spike Trap, the trap deals 2 damage and spends its use.
 - A fired trap remains on the tile, dimmed/empty, with 0 uses.
-- At wave start, fired traps try to rearm in grid order.
-- Each rearmed Spike Trap spends 1 Material.
-- If Materials run out, remaining fired traps stay empty until a later wave start.
+- Fired traps do not automatically rearm at wave start.
+- In Trap mode, clicking/tapping a fired trap manually rearms it.
+- Manual rearming spends 1 Material and restores the trap to 1 use.
+- Clicking/tapping an already armed trap reports that it is already armed.
+- If Materials are insufficient, the fired trap stays empty.
 - Trap kills increment defeated-hero stats, but do not grant immediate Loot or Rumor.
 
 ## Creatures
@@ -415,10 +417,10 @@ Starting a wave:
 2. If no route exists from entry to Turnip Box, no wave starts and Rumor increases by 1.
 3. Wave number increments by 1.
 4. Treasury room Rumor is added: +1 Rumor per Treasury tile.
-5. Fired traps try to rearm, spending Materials.
+5. Fired traps stay empty unless the player manually rearms them in Trap mode.
 6. A wave plan is created from wave number, current Rumor, and Treasury count.
 7. Heroes are scheduled to spawn 650 ms apart.
-8. The banner reports the wave size, thief warning if relevant, and trap-reset result if any traps rearmed or stayed empty.
+8. The banner reports the wave size and thief warning if relevant.
 
 Wave size formula:
 
@@ -479,7 +481,6 @@ Compact HUD shows the same core state in abbreviated form.
 - Fighters and thieves are the only hero roles.
 - Spike Trap is the only trap.
 - No trap disarming.
-- No manual trap rearm choice.
 - No save/load.
 - No sound.
 - No automated browser interaction tests.

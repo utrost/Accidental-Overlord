@@ -20,7 +20,6 @@ import {
   findPath,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
-  resetTrapsForWave,
   getRatCapacity,
   getRoomCounts,
   type GridPoint,
@@ -233,7 +232,6 @@ class GameScene extends Phaser.Scene {
     const roomRumor = calculateRoomWaveRumor(this.rooms);
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
-    const resetResult = resetTrapsForWave(this.traps, this.resources);
     this.heroesSpawnedThisWave = 0;
     const treasuryCount = getRoomCounts(this.rooms).treasury;
     const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount);
@@ -242,12 +240,9 @@ class GameScene extends Phaser.Scene {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
     }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
-    const trapResetNote = resetResult.rearmed > 0 || resetResult.skipped > 0
-      ? ` Trap reset: ${resetResult.rearmed} rearmed for ${resetResult.spent.materials} materials${resetResult.skipped > 0 ? `, ${resetResult.skipped} still empty` : ''}.`
-      : '';
-    this.message = (thiefCount > 0
+    this.message = thiefCount > 0
       ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. Treasury attracted a thief — stop them before they reach the entry.`
-      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`) + trapResetNote;
+      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
@@ -329,7 +324,11 @@ class GameScene extends Phaser.Scene {
 
   private placeTrapAt(row: number, col: number, kind: TrapKind) {
     if (this.phase === 'game-over') return;
-    const result = applyGameCommand(this.toSimulationState(), { type: 'place-trap', row, col, trap: kind });
+    const trap = this.traps[row]?.[col];
+    const command = trap
+      ? { type: 'rearm-trap' as const, row, col }
+      : { type: 'place-trap' as const, row, col, trap: kind };
+    const result = applyGameCommand(this.toSimulationState(), command);
     this.message = result.ok ? result.message : `${trapDefinitions[kind].label}: ${result.message}`;
     if (result.ok) this.redrawTiles();
   }
@@ -571,7 +570,7 @@ class GameScene extends Phaser.Scene {
         : mode === 'pan'
           ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
           : mode === 'trap'
-            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials, ${trapDefinitions['spike-trap'].resetCost?.materials ?? 0} to rearm after firing).`
+            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials); tap fired traps to rearm (${trapDefinitions['spike-trap'].resetCost?.materials ?? 0} materials).`
             : mode === 'guard'
             ? `Guard mode: tap dug tiles to define rat territory (${GUARD_ZONE_MATERIAL_COST} materials).`
             : mode === 'treasury'

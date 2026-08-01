@@ -17,6 +17,7 @@ export type PlacementCommand = Extract<
   | { type: 'place-room' }
   | { type: 'place-guard-zone' }
   | { type: 'place-trap' }
+  | { type: 'rearm-trap' }
   | { type: 'place-creature' }
 >;
 
@@ -31,6 +32,8 @@ export type PlacementFailureReason =
   | 'creature-already-present'
   | 'room-already-present'
   | 'trap-already-present'
+  | 'no-trap-present'
+  | 'trap-already-armed'
   | 'guard-zone-already-present';
 
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
@@ -46,6 +49,8 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
   'creature-already-present': 'A creature is already stationed there.',
   'room-already-present': 'A room already occupies that tile.',
   'trap-already-present': 'A trap is already armed on that tile.',
+  'no-trap-present': 'No trap is present on that tile.',
+  'trap-already-armed': 'That trap is already armed.',
   'guard-zone-already-present': 'A Guard Zone already marks that tile.',
 };
 
@@ -57,13 +62,15 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
   if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
 
   if (command.type === 'dig') return validateDig(state, command.row, command.col);
+  if (command.type === 'rearm-trap') return validateTrapRearm(state, command.row, command.col);
   if (command.type === 'place-creature') return validateCreatureTerrainAndCost(state, command.row, command.col, command.creature);
   if (state.tiles[command.row][command.col].kind === 'heart') return fail('heart-tile');
   if (state.tiles[command.row][command.col].kind !== 'dug') return fail('not-dug');
 
   if (command.type === 'place-room') return validateRoom(state, command.row, command.col, command.room);
   if (command.type === 'place-guard-zone') return validateGuardZone(state, command.row, command.col);
-  return validateTrap(state, command.row, command.col, command.trap);
+  if (command.type === 'place-trap') return validateTrap(state, command.row, command.col, command.trap);
+  return fail('out-of-bounds');
 }
 
 function validateDig(state: GameState, row: number, col: number): PlacementResult {
@@ -87,6 +94,16 @@ function validateGuardZone(state: GameState, row: number, col: number): Placemen
 function validateTrap(state: GameState, row: number, col: number, trap: TrapKind): PlacementResult {
   if (state.traps[row][col] !== null) return fail('trap-already-present');
   if (state.resources.materials < trapDefinitions[trap].materialCost) return fail('insufficient-materials');
+  return { ok: true };
+}
+
+function validateTrapRearm(state: GameState, row: number, col: number): PlacementResult {
+  const trap = state.traps[row][col];
+  if (!trap) return fail('no-trap-present');
+  const definition = trapDefinitions[trap.kind];
+  if (trap.usesRemaining >= definition.usesPerWave) return fail('trap-already-armed');
+  const materialCost = definition.resetCost?.materials ?? 0;
+  if (state.resources.materials < materialCost) return fail('insufficient-materials');
   return { ok: true };
 }
 

@@ -18,7 +18,7 @@ Controls:
 - `D` — dig mode; click/drag rock tiles to carve corridors.
 - `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
 - `G` — Guard mode; build guard-zone markers on dug tiles so rats have territory.
-- `S` — Spike Trap mode; arm a damage trap on dug tiles. Fired traps rearm at wave start if you have reset Materials.
+- `S` — Spike Trap mode; arm a damage trap on dug tiles. Fired traps stay empty until you tap them in Trap mode to spend reset Materials and rearm them.
 - `T` — Treasury mode; build loot-storage rooms on dug tiles.
 - `L` — Lair mode; build rat-capacity rooms on dug tiles.
 - `P` — pan mode; drag the map. Mouse wheel or `+`/`-` zooms.

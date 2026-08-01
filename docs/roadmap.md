@@ -20,7 +20,7 @@ The repo has a first playable greybox prototype:
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
-- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, and rearm at wave start only when reset Materials are available.
+- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, and require explicit player rearming after firing.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines are built by a renderer-free view model, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
@@ -129,11 +129,10 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Manual trap rearming** — now that placement failure messaging and path/objective seams are centralized, add an explicit player choice for spending Materials on fired traps.
-2. **Trap polish / counterplay** — clearer armed/fired markers, disarmers, and path-cost steering using the movement-cost pathfinding seam.
-3. **Thief/scout polish** — stolen-loot labels, richer thief/scout counterplay, or Treasury danger UI.
-4. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
-5. **Wave composition v1** — more role variation from Rumor thresholds.
-6. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
+1. **Trap polish / counterplay** — clearer armed/fired markers, disarmers, and path-cost steering using the movement-cost pathfinding seam.
+2. **Thief/scout polish** — stolen-loot labels, richer thief/scout counterplay, or Treasury danger UI.
+3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
+4. **Wave composition v1** — more role variation from Rumor thresholds.
+5. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: manual Spike Trap rearming. The quality/stability seams are now in place, and manual rearming would add a real player choice without requiring a larger routing or hero-role rewrite.
+Recommended next task: trap readability/counterplay polish. Manual rearming is now in place, so the next trap slice should either make armed/fired states clearer or introduce the first counter-role such as a scout/disarmer.

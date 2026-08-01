@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { heroDefinitions } from '../content/heroes';
-import { HEART, HERO_ENTRY, findPath, finishWave, resetTrapsForWave } from '../gameLogic';
+import { HEART, HERO_ENTRY, findPath, finishWave } from '../gameLogic';
 import { applyGameCommand } from './commands';
 import { createInitialGameState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
@@ -53,7 +53,7 @@ describe('current greybox scenario regressions', () => {
     expect(state.traps[1][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
   });
 
-  it('runs trap firing, rearming, and wave reward semantics without Phaser', () => {
+  it('runs trap firing, manual rearming, and wave reward semantics without Phaser', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';
     state.wave = 1;
@@ -81,7 +81,7 @@ describe('current greybox scenario regressions', () => {
     expect(state.resources.loot).toBe(balance.initialResources.loot + 1);
 
     state.resources.materials = 1;
-    expect(resetTrapsForWave(state.traps, state.resources)).toEqual({ rearmed: 1, spent: { materials: 1 }, skipped: 0 });
+    expect(applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 1 })).toMatchObject({ ok: true });
     expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
   });
 
@@ -101,6 +101,19 @@ describe('current greybox scenario regressions', () => {
     expect(state.heroes).toEqual([]);
     expect(state.resources.rumor).toBe(1);
     expect(state.phase).toBe('wave-complete');
+  });
+
+  it('keeps fired traps empty until the player explicitly rearms them', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.resources.materials = 1;
+
+    expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 0 });
+
+    applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 1 });
+
+    expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
+    expect(state.resources.materials).toBe(0);
   });
 
   it('pays manual wave rewards only once for already-rewarded defeated heroes', () => {

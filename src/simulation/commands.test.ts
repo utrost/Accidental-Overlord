@@ -57,4 +57,28 @@ describe('applyGameCommand', () => {
     expect(state.creatures[0].hp).toBe(creatureDefinitions.rat.hp);
     expect(state.resources.loot).toBe(beforeLoot - (creatureDefinitions.rat.cost.loot ?? 0));
   });
+
+  it('manually rearms a fired spike trap by spending reset materials', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.resources.materials = 1;
+
+    const result = applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 1 });
+
+    expect(result).toMatchObject({ ok: true });
+    expect(result.message).toContain('rearmed');
+    expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: trapDefinitions['spike-trap'].usesPerWave });
+    expect(state.resources.materials).toBe(0);
+  });
+
+  it('rejects manual trap rearm when no trap exists, trap is armed, or materials are short', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.resources.materials = 0;
+
+    expect(applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 3 })).toMatchObject({ ok: false, reason: 'no-trap-present' });
+    expect(applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 1 })).toMatchObject({ ok: false, reason: 'trap-already-armed' });
+    expect(applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 2 })).toMatchObject({ ok: false, reason: 'insufficient-materials' });
+  });
 });

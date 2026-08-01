@@ -48,14 +48,27 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   if (command.type === 'place-trap') {
     placeTrap(state.traps, state.tiles, state.resources, command.row, command.col, command.trap);
     const definition = trapDefinitions[command.trap];
-    return success(`${definition.label} armed. -${definition.materialCost} materials. Triggers once, then costs ${definition.resetCost?.materials ?? 0} materials to rearm at wave start.`);
+    return success(`${definition.label} armed. -${definition.materialCost} materials. Triggers once, then can be manually rearmed for ${definition.resetCost?.materials ?? 0} materials after firing.`);
   }
 
-  const placedCreature = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
-  const message = placedCreature.home
-    ? `Rat stationed for guard zone ${placedCreature.home.row},${placedCreature.home.col}. It will respond inside that territory.`
-    : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
-  return success(message, placedCreature);
+  if (command.type === 'rearm-trap') {
+    const trap = state.traps[command.row][command.col]!;
+    const definition = trapDefinitions[trap.kind];
+    const materialCost = definition.resetCost?.materials ?? 0;
+    state.resources.materials -= materialCost;
+    trap.usesRemaining = definition.usesPerWave;
+    return success(`${definition.label} rearmed. -${materialCost} materials.`);
+  }
+
+  if (command.type === 'place-creature') {
+    const placedCreature = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
+    const message = placedCreature.home
+      ? `Rat stationed for guard zone ${placedCreature.home.row},${placedCreature.home.col}. It will respond inside that territory.`
+      : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
+    return success(message, placedCreature);
+  }
+
+  return failure('out-of-bounds', 'Unsupported command for placement executor.');
 }
 
 function placeCreature(state: GameState, row: number, col: number, id: EntityId): CreatureState {
@@ -84,5 +97,5 @@ function failure(reason: PlacementFailureReason, message: string): CommandResult
 }
 
 function isPlacementCommand(command: GameCommand): command is PlacementCommand {
-  return ['dig', 'place-room', 'place-guard-zone', 'place-trap', 'place-creature'].includes(command.type);
+  return ['dig', 'place-room', 'place-guard-zone', 'place-trap', 'rearm-trap', 'place-creature'].includes(command.type);
 }

@@ -164,6 +164,7 @@ type GameCommand =
   | { type: 'place-room'; row: number; col: number; room: RoomKind }
   | { type: 'place-guard-zone'; row: number; col: number }
   | { type: 'place-trap'; row: number; col: number; trap: TrapKind }
+  | { type: 'rearm-trap'; row: number; col: number }
   | { type: 'place-creature'; row: number; col: number; creature: CreatureKind }
   | { type: 'start-wave' }
   | { type: 'reset' };
