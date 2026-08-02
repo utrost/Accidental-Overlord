@@ -41,10 +41,33 @@ describe('hero objective resolution', () => {
     expect(resolveSpawnObjective(state, 'thief')).toEqual(HEART);
   });
 
+  it('resolves scouts to the nearest reachable armed Spike Trap for spawning', () => {
+    const state = createInitialGameState();
+    digTile(state.tiles, state.resources, 1, 0, true);
+    state.traps[0][10] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[1][0] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    expect(resolveSpawnObjective(state, 'scout')).toEqual({ row: 1, col: 0 });
+  });
+
+  it('ignores fired or unreachable Spike Traps for scout spawning and falls back to Turnip Box', () => {
+    const state = createInitialGameState();
+    state.traps[0][8] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.traps[5][5] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    expect(resolveSpawnObjective(state, 'scout')).toEqual(HEART);
+  });
+
   it('resolves escaping thieves to the entry regardless of stored objective', () => {
     const state = createInitialGameState();
 
     expect(resolveActiveHeroObjective(state, hero({ kind: 'thief', escaping: true, objective: { row: 9, col: 9 } }))).toEqual(HERO_ENTRY);
+  });
+
+  it('resolves escaping scouts to the entry regardless of stored objective', () => {
+    const state = createInitialGameState();
+
+    expect(resolveActiveHeroObjective(state, hero({ kind: 'scout', escaping: true, objective: { row: 9, col: 9 } }))).toEqual(HERO_ENTRY);
   });
 
   it('keeps non-escaping active heroes on their assigned objective', () => {

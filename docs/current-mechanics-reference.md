@@ -294,6 +294,7 @@ A hero is removed when:
 - defeated by rats
 - defeated by a trap
 - a thief escapes, even if it stole 0 Loot
+- a scout escapes after disarming a trap
 
 ### Fighter
 
@@ -343,6 +344,32 @@ Behavior:
 - Stolen Loot is gone if the thief escapes.
 - If a thief is defeated after stealing, the prototype does not currently restore stolen Loot.
 
+### Scout
+
+Content values:
+
+- Base HP: 4.
+- HP per wave: +1.
+- Spawned HP formula: `4 + current wave`.
+- Damage: 1.
+- Move rate: 1.8 progress units per second.
+- Attack interval: 0.8 seconds.
+- Escape Rumor: +1.
+- Objective: armed Spike Trap.
+- Abilities: melee attack, disarm trap, escape.
+
+Behavior:
+
+- Scouts appear in later waves only when at least one armed Spike Trap exists.
+- A scout chooses the nearest reachable armed Spike Trap by path length from the entry.
+- Fired traps and unreachable traps are ignored.
+- If no reachable armed trap exists, it falls back to the Turnip Box objective.
+- If adjacent to a rat, it attacks the rat instead of moving.
+- On reaching an armed Spike Trap tile, it disarms the trap: `usesRemaining` becomes `0`; no Materials are refunded.
+- After disarming, it enters an explicit escaping state and switches objective to the entry.
+- While escaping, it has an orange route to the entry.
+- If it reaches the entry while escaping, it leaves the wave and Rumor increases by 1.
+
 ## Combat and movement
 
 Simulation update order:
@@ -368,7 +395,7 @@ Creature update:
 Hero update:
 
 - A hero attacks an adjacent rat if one exists.
-- Thief steal/escape checks happen before normal movement.
+- Thief steal/escape and Scout disarm/escape checks happen before normal movement.
 - A fighter standing on the Turnip Box damages it.
 - Otherwise, the hero moves one path step toward its current objective when movement progress reaches 1.
 - If a hero cannot find a path to its current objective during movement, a message is shown and the hero remains in place.
@@ -420,9 +447,9 @@ Starting a wave:
 3. Wave number increments by 1.
 4. Treasury room Rumor is added: +1 Rumor per Treasury tile.
 5. Fired traps stay empty unless the player manually rearms them in Trap mode.
-6. A wave plan is created from wave number, current Rumor, and Treasury count.
+6. A wave plan is created from wave number, current Rumor, Treasury count, and armed trap count.
 7. Heroes are scheduled to spawn 650 ms apart.
-8. The banner reports the wave size and thief warning if relevant.
+8. The banner reports the wave size and thief/scout warning if relevant.
 
 Wave size formula:
 
@@ -435,6 +462,8 @@ Hero composition:
 - All planned heroes are fighters by default.
 - If `wave >= 2` and at least one Treasury tile exists, the final planned hero is a thief.
 - Only one thief is currently added by the wave planner.
+- If `wave >= 3` and at least one armed trap exists, the second-to-last planned hero is a scout.
+- Only one scout is currently added by the wave planner.
 
 Wave completion:
 
@@ -480,9 +509,9 @@ Compact HUD shows the same core state in abbreviated form.
 - Rooms are tile overlays, not contiguous shaped rooms.
 - Guard Zone capacity exists in state but is not yet an assignment limit.
 - Rats are the only creature.
-- Fighters and thieves are the only hero roles.
+- Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
-- No trap disarming.
+- Trap disarming exists only through Scouts; there is no player-side trap preview or hero path-cost steering yet.
 - No save/load.
 - No sound.
 - No automated browser interaction tests.

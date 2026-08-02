@@ -22,7 +22,7 @@ Current source files:
 - `src/content/balance.ts`
   - Centralized global tuning: initial resources, Turnip Box HP, and wave limits/spawn timing.
 - `src/content/schema.ts`, `src/content/heroes.ts`, `src/content/creatures.ts`, `src/content/rooms.ts`, `src/content/tiles.ts`, `src/content/traps.ts`
-  - JSON-compatible content registry for current fighter/thief/rat/rooms/terrain/traps and future content additions.
+  - JSON-compatible content registry for current fighter/thief/scout/rat/rooms/terrain/traps and future content additions.
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/state.ts`
@@ -34,13 +34,13 @@ Current source files:
 - `src/simulation/pathfinding.ts`
   - Renderer-free grid pathfinding with injected bounds/passability and an optional movement-cost seam for future route steering.
 - `src/simulation/objectives.ts`
-  - Renderer-free hero objective resolution for fighter, thief, Treasury fallback, and escaping thief behavior.
+  - Renderer-free hero objective resolution for fighter, thief, scout, Treasury/trap fallback, and escaping-role behavior.
 - `src/simulation/placement.ts`
   - Renderer-free validation for current placement commands and structured failure reasons.
 - `src/simulation/commands.ts`
   - Renderer-free command executor for current placement commands; validates first, mutates pure state, and returns messages/events for Phaser to present.
 - `src/simulation/updateSimulation.ts`
-  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers, thief steal/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
+  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
 - `src/ui/trapView.ts`
@@ -184,6 +184,7 @@ type SimEvent =
   | { type: 'hero-moved'; heroId: string; to: GridPoint }
   | { type: 'hero-defeated'; heroId: string; cause: string }
   | { type: 'trap-triggered'; heroId: string; trap: TrapKind; at: GridPoint; damage: number }
+  | { type: 'trap-disarmed'; heroId: string; trap: TrapKind; at: GridPoint }
   | { type: 'hero-escaped'; heroId: string; stolenLoot: number }
   | { type: 'loot-stolen'; heroId: string; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: string }
@@ -238,13 +239,13 @@ Hero spawn and active objectives are centralized in `src/simulation/objectives.t
 
 - fighters target the Turnip Box
 - thieves target the nearest reachable Treasury, falling back to the Turnip Box
-- escaping thieves target the entry
+- scouts target the nearest reachable armed Spike Trap, falling back to the Turnip Box
+- escaping thieves and scouts target the entry
 
 This will support:
 
-- thieves targeting Treasury
-- fighters targeting Turnip Box
-- scouts avoiding traps
+- trap-aware route steering
+- richer thief/scout counterplay
 - creatures returning to guard zones
 - multiple entries/objectives
 

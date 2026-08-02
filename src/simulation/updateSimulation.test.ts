@@ -106,6 +106,32 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'loot-stolen', heroId: 'thief-1', amount: 3, from: { row: 0, col: 2 } });
   });
 
+  it('lets a scout disarm an armed Spike Trap and switch to escape objective', () => {
+    const state = createInitialGameState();
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ id: 'scout-1', kind: 'scout', row: 0, col: 2, objective: { row: 0, col: 2 } })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.traps[0][2]).toEqual({ kind: 'spike-trap', usesRemaining: 0 });
+    expect(state.heroes[0]).toMatchObject({ kind: 'scout', objective: HERO_ENTRY, escaping: true });
+    expect(events).toContainEqual({ type: 'trap-disarmed', heroId: 'scout-1', trap: 'spike-trap', at: { row: 0, col: 2 } });
+  });
+
+  it('removes an escaping scout at the entry and raises rumor', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [fighter({ id: 'scout-1', kind: 'scout', row: HERO_ENTRY.row, col: HERO_ENTRY.col, objective: HERO_ENTRY, escaping: true })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'scout-1', stolenLoot: 0 });
+  });
+
   it('turns a thief around even when the Treasury has no loot left to steal', () => {
     const state = createInitialGameState();
     state.rooms[0][2] = 'treasury';

@@ -54,6 +54,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     }
 
     if (processThiefObjective(state, hero, events)) continue;
+    if (processScoutObjective(state, hero, events)) continue;
 
     if (hero.row === HEART.row && hero.col === HEART.col) {
       hero.progress += dt;
@@ -75,7 +76,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
         hero.row = next.row;
         hero.col = next.col;
         events.push({ type: 'hero-moved', heroId: hero.id, to: next });
-        triggerTrapOnHeroTile(state, hero, events);
+        if (!processScoutObjective(state, hero, events)) triggerTrapOnHeroTile(state, hero, events);
       } else {
         events.push({ type: 'message', text: 'A hero is lost; your maze is doing actual work.' });
       }
@@ -120,6 +121,30 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
   }
 
   return false;
+}
+
+function processScoutObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
+  if (hero.kind !== 'scout') return false;
+
+  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+    state.heroes = state.heroes.filter(item => item !== hero);
+    state.resources.rumor += heroDefinitions.scout.escapeRumor ?? 0;
+    events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: 0 });
+    return true;
+  }
+
+  if (hero.escaping) return false;
+
+  const trap = state.traps[hero.row]?.[hero.col];
+  if (!trap || trap.usesRemaining <= 0) return false;
+
+  trap.usesRemaining = 0;
+  hero.escaping = true;
+  hero.objective = HERO_ENTRY;
+  hero.progress = 0;
+  events.push({ type: 'trap-disarmed', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col } });
+  events.push({ type: 'message', text: 'Scout disarmed a Spike Trap and is running back to spread the story.' });
+  return true;
 }
 
 function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]) {

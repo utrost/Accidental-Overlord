@@ -6,8 +6,8 @@ export type ResourceCost = {
   materials?: number;
 };
 
-export type ObjectiveId = 'turnip-box' | 'treasury' | 'escape';
-export type HeroAbilityId = 'melee-attack' | 'steal-loot' | 'escape';
+export type ObjectiveId = 'turnip-box' | 'treasury' | 'trap' | 'escape';
+export type HeroAbilityId = 'melee-attack' | 'steal-loot' | 'disarm-trap' | 'escape';
 export type CreatureRoleId = 'swarm-defender';
 export type TrapTriggerId = 'hero-enters-tile';
 

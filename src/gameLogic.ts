@@ -104,10 +104,11 @@ export function createInitialRunStats(): RunStats {
   };
 }
 
-export function createWavePlan(wave: number, rumor: number, treasuryCount = 0): WavePlan {
+export function createWavePlan(wave: number, rumor: number, treasuryCount = 0, armedTrapCount = 0): WavePlan {
   const heroesToSpawn = Math.min(2 + wave + Math.floor(rumor / 5), balance.wave.maxHeroes);
   const heroKinds: HeroKind[] = Array.from({ length: heroesToSpawn }, () => heroDefinitions.fighter.id);
   if (wave >= 2 && treasuryCount > 0 && heroKinds.length > 0) heroKinds[heroKinds.length - 1] = 'thief';
+  if (wave >= 3 && armedTrapCount > 0 && heroKinds.length > 1) heroKinds[heroKinds.length - 2] = 'scout';
   return { wave, heroesToSpawn, heroKinds };
 }
 

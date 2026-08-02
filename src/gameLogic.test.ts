@@ -261,6 +261,20 @@ describe('wave lifecycle', () => {
     expect(plan.heroKinds.filter(kind => kind === 'thief')).toHaveLength(1);
   });
 
+  it('adds one scout to later waves when armed traps exist', () => {
+    const plan = createWavePlan(3, 5, 0, 1);
+
+    expect(plan.heroesToSpawn).toBe(6);
+    expect(plan.heroKinds).toHaveLength(6);
+    expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
+  });
+
+  it('does not add a scout when traps are only fired', () => {
+    const plan = createWavePlan(3, 5, 0, 0);
+
+    expect(plan.heroKinds).not.toContain('scout');
+  });
+
   it('records run summary counters for defeated heroes and lost rats', () => {
     const stats = createInitialRunStats();
 

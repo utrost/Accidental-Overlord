@@ -18,14 +18,14 @@ describe('content registries', () => {
   });
 
   it('defines the current hero, creature, room, tile, and trap ids in standard registries', () => {
-    expect(contentIds(heroDefinitions)).toEqual(['fighter', 'thief']);
+    expect(contentIds(heroDefinitions)).toEqual(['fighter', 'scout', 'thief']);
     expect(contentIds(creatureDefinitions)).toEqual(['rat']);
     expect(contentIds(roomDefinitions)).toEqual(['lair', 'treasury']);
     expect(contentIds(tileDefinitions)).toEqual(['dug', 'heart', 'rock']);
     expect(contentIds(trapDefinitions)).toEqual(['spike-trap']);
   });
 
-  it('captures current fighter and thief tuning as content data', () => {
+  it('captures current fighter, thief, and scout tuning as content data', () => {
     expect(heroDefinitions.fighter).toMatchObject({
       id: 'fighter', label: 'Fighter', hp: 6, hpPerWave: 1, moveRate: 1.65,
       attackDamage: 1, attackInterval: 0.8, objective: 'turnip-box', abilities: ['melee-attack'],
@@ -34,6 +34,11 @@ describe('content registries', () => {
       id: 'thief', label: 'Thief', hp: 4, hpPerWave: 1, moveRate: 1.65,
       attackDamage: 1, attackInterval: 0.8, objective: 'treasury', abilities: ['melee-attack', 'steal-loot', 'escape'],
       stealLoot: 3, escapeRumor: 1,
+    });
+    expect(heroDefinitions.scout).toMatchObject({
+      id: 'scout', label: 'Scout', hp: 4, hpPerWave: 1, moveRate: 1.8,
+      attackDamage: 1, attackInterval: 0.8, objective: 'trap', abilities: ['melee-attack', 'disarm-trap', 'escape'],
+      escapeRumor: 1,
     });
   });
 

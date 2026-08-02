@@ -235,15 +235,19 @@ class GameScene extends Phaser.Scene {
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const treasuryCount = getRoomCounts(this.rooms).treasury;
-    const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount);
+    const armedTrapCount = this.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
+    const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount, armedTrapCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
     }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
-    this.message = thiefCount > 0
-      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. Treasury attracted a thief — stop them before they reach the entry.`
-      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
+    const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
+    this.message = scoutCount > 0
+      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. A scout is looking for traps — stop them before they report back.`
+      : thiefCount > 0
+        ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. Treasury attracted a thief — stop them before they reach the entry.`
+        : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
@@ -254,7 +258,9 @@ class GameScene extends Phaser.Scene {
       this.resources.rumor += 1;
       this.message = kind === 'thief'
         ? 'No known route to the Treasury. The thief spreads rumors about impossible wealth anyway.'
-        : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
+        : kind === 'scout'
+          ? 'No known route to an armed trap. The scout reports suspicious cellar engineering anyway.'
+          : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
       if (fromWave) this.heroesScheduled = this.heroesSpawnedThisWave;
       return;
     }
@@ -380,6 +386,13 @@ class GameScene extends Phaser.Scene {
         this.showAlert(event.at.row, event.at.col, `-${event.damage}`);
         this.cameras.main.shake(50, 0.002);
         this.redrawTiles();
+      } else if (event.type === 'trap-disarmed') {
+        const sprite = this.heroSprites.get(event.heroId);
+        sprite?.setFillStyle(heroDefinitions.scout.presentation.color, 1).setStrokeStyle(3, 0xffffff);
+        this.showAlert(event.at.row, event.at.col, 'DISARM');
+        this.message = 'Scout disarmed a Spike Trap and is running back to spread the story.';
+        this.redrawTiles();
+        this.drawPathPreview();
       } else if (event.type === 'loot-stolen') {
         const sprite = this.heroSprites.get(event.heroId);
         sprite?.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
@@ -393,7 +406,7 @@ class GameScene extends Phaser.Scene {
         this.heroSprites.destroy(event.heroId);
         this.message = event.stolenLoot > 0
           ? `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`
-          : 'A thief escaped empty-handed but spread the story. Rumor rises.';
+          : 'A scout or thief escaped empty-handed but spread the story. Rumor rises.';
       } else if (event.type === 'creature-lost') {
         this.ratSprites.destroy(event.creatureId);
         this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
@@ -500,9 +513,9 @@ class GameScene extends Phaser.Scene {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);
     }
 
-    const escapingThieves = this.heroes.filter(hero => hero.kind === 'thief' && hero.escaping);
-    for (const thief of escapingThieves) {
-      const escapePath = findPath(this.tiles, thief.row, thief.col, HERO_ENTRY.row, HERO_ENTRY.col);
+    const escapingHeroes = this.heroes.filter(hero => hero.escaping);
+    for (const hero of escapingHeroes) {
+      const escapePath = findPath(this.tiles, hero.row, hero.col, HERO_ENTRY.row, HERO_ENTRY.col);
       if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
     }
   }

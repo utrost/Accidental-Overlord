@@ -20,7 +20,7 @@ The repo has a first playable greybox prototype:
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
-- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, and show labeled armed/fired markers.
+- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, show labeled armed/fired markers, and can be disarmed by Scout heroes.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
@@ -129,10 +129,10 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Trap counterplay v1** — disarmers and path-cost steering using the movement-cost pathfinding seam.
+1. **Trap-aware routing v1** — path-cost steering using the movement-cost pathfinding seam so cautious roles can prefer safer routes.
 2. **Thief/scout polish** — stolen-loot labels, richer thief/scout counterplay, or Treasury danger UI.
 3. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
 4. **Wave composition v1** — more role variation from Rumor thresholds.
 5. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 
-Recommended next task: first trap counter-role. Manual rearming and armed/fired readability are now in place, so the next trap slice should introduce a scout/disarmer or wire trap-aware path-cost steering.
+Recommended next task: trap-aware routing polish. Manual rearming, armed/fired readability, and Scout disarming are now in place, so the next trap slice should wire path-cost steering or improve route previews around trap danger.
