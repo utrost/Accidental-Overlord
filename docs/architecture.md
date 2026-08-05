@@ -30,9 +30,9 @@ Current source files:
 - `src/simulation/events.ts`
   - Initial command/event union types for renderer-independent player intent and simulation outcomes.
 - `src/simulation/entityRules.ts`
-  - First extracted renderer-free entity helpers: rat engagement, path step selection, and home-return checks.
+  - First extracted renderer-free entity helpers: rat engagement, creature path step selection, role-aware hero path step selection, and home-return checks.
 - `src/simulation/pathfinding.ts`
-  - Renderer-free grid pathfinding with injected bounds/passability and an optional movement-cost seam for future route steering.
+  - Renderer-free grid pathfinding with injected bounds/passability and an optional movement-cost seam for route steering.
 - `src/simulation/objectives.ts`
   - Renderer-free hero objective resolution for fighter, thief, scout, Treasury/trap fallback, and escaping-role behavior.
 - `src/simulation/placement.ts`
@@ -220,7 +220,9 @@ type Cell = {
 
 ## Pathfinding direction
 
-Current pathfinding now goes through `src/simulation/pathfinding.ts`. The compatibility helper `findPath(...)` still exists in `src/gameLogic.ts`, but delegates to `findGridPath(...)` with injected bounds/passability. The new helper supports an optional movement-cost seam for future route steering while preserving current unweighted behavior when no cost function is provided.
+Current pathfinding now goes through `src/simulation/pathfinding.ts`. The compatibility helper `findPath(...)` still exists in `src/gameLogic.ts`, but delegates to `findGridPath(...)` with injected bounds/passability. The helper supports an optional movement-cost seam for route steering while preserving unweighted behavior when no cost function is provided.
+
+Hero movement now uses a renderer-free role-aware step helper in `src/simulation/entityRules.ts`. Fighters and thieves keep unweighted shortest-path movement. Scouts use movement cost to prefer routes around non-target armed Spike Traps while still allowing their current trap objective tile to be entered and disarmed.
 
 Current API shape:
 
@@ -244,7 +246,6 @@ Hero spawn and active objectives are centralized in `src/simulation/objectives.t
 
 This will support:
 
-- trap-aware route steering
 - richer thief/scout counterplay
 - creatures returning to guard zones
 - multiple entries/objectives

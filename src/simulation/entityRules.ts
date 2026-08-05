@@ -1,5 +1,6 @@
 import { findPath, manhattanDistance, type GridPoint, type Tile } from '../gameLogic';
-import type { CreatureState, HeroState } from './state';
+import { findGridPath } from './pathfinding';
+import type { CreatureState, GameState, HeroState } from './state';
 
 export function shouldRatEngageHero(rat: CreatureState, hero: HeroState): boolean {
   const adjacent = manhattanDistance(rat, hero) <= 1;
@@ -12,6 +13,25 @@ export function shouldRatEngageHero(rat: CreatureState, hero: HeroState): boolea
 export function getNextStepToward(tiles: Tile[][], start: GridPoint, target: GridPoint): GridPoint | null {
   const path = findPath(tiles, start.row, start.col, target.row, target.col);
   return path.length > 1 ? path[1] : null;
+}
+
+export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps'>, hero: HeroState, target: GridPoint): GridPoint | null {
+  const path = findGridPath({
+    start: hero,
+    goal: target,
+    rows: state.tiles.length,
+    cols: state.tiles[0]?.length ?? 0,
+    isPassable: point => state.tiles[point.row][point.col].kind !== 'rock',
+    movementCost: point => getHeroMovementCost(state, hero, point, target),
+  });
+  return path.length > 1 ? path[1] : null;
+}
+
+function getHeroMovementCost(state: Pick<GameState, 'traps'>, hero: HeroState, point: GridPoint, target: GridPoint): number {
+  if (hero.kind !== 'scout') return 1;
+  if (point.row === target.row && point.col === target.col) return 1;
+  const trap = state.traps[point.row]?.[point.col];
+  return trap && trap.usesRemaining > 0 ? 8 : 1;
 }
 
 export function shouldCreatureReturnHome(creature: CreatureState): boolean {

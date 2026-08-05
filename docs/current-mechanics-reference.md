@@ -362,9 +362,12 @@ Behavior:
 
 - Scouts appear in later waves only when at least one armed Spike Trap exists.
 - A scout chooses the nearest reachable armed Spike Trap by path length from the entry.
-- Fired traps and unreachable traps are ignored.
+- Fired traps and unreachable traps are ignored as objectives.
 - If no reachable armed trap exists, it falls back to the Turnip Box objective.
 - If adjacent to a rat, it attacks the rat instead of moving.
+- When moving toward an objective, Scouts assign extra movement cost to non-target armed Spike Trap tiles, so they prefer safer routes when one exists.
+- Fired traps do not add Scout movement cost.
+- If every route crosses an armed trap, the Scout still takes a valid route and can disarm the trap it reaches.
 - On reaching an armed Spike Trap tile, it disarms the trap: `usesRemaining` becomes `0`; no Materials are refunded.
 - After disarming, it enters an explicit escaping state and switches objective to the entry.
 - While escaping, it has an orange route to the entry.
@@ -403,8 +406,11 @@ Hero update:
 Pathfinding:
 
 - Uses grid pathfinding over non-rock tiles.
-- Does not currently weight traps, Guard Zones, congestion, rooms, or danger.
-- Does not reserve tiles for moving entities.
+- Orthogonal movement only.
+- No diagonal movement.
+- If no path exists, movement or spawn fails depending on context.
+- Fighters and thieves currently use unweighted shortest-path movement.
+- Scouts use the same renderer-free pathfinding seam with role-specific movement cost: non-target armed Spike Traps are expensive, fired traps are normal cost, and the Scout's current target tile remains enterable.
 
 ## Rewards and stats
 
@@ -511,11 +517,11 @@ Compact HUD shows the same core state in abbreviated form.
 - Rats are the only creature.
 - Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
-- Trap disarming exists only through Scouts; there is no player-side trap preview or hero path-cost steering yet.
+- Trap disarming and trap-aware path-cost steering exist only through Scouts; there is no player-side trap preview or broader role/path-cost system yet.
 - No save/load.
 - No sound.
 - No automated browser interaction tests.
-- No path-cost steering around traps or defenders.
+- No path-cost steering around defenders.
 - No morale.
 - No Food or Labor resource in the playable prototype.
 - No creature upkeep.

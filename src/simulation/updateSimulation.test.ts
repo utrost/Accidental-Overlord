@@ -3,7 +3,7 @@ import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
-import { HEART, HERO_ENTRY } from '../gameLogic';
+import { HEART, HERO_ENTRY, digTile } from '../gameLogic';
 import { createInitialGameState, type CreatureState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
 
@@ -116,6 +116,54 @@ describe('updateSimulation', () => {
     expect(state.traps[0][2]).toEqual({ kind: 'spike-trap', usesRemaining: 0 });
     expect(state.heroes[0]).toMatchObject({ kind: 'scout', objective: HERO_ENTRY, escaping: true });
     expect(events).toContainEqual({ type: 'trap-disarmed', heroId: 'scout-1', trap: 'spike-trap', at: { row: 0, col: 2 } });
+  });
+
+  it('routes scouts around non-target armed Spike Traps when a safer path exists', () => {
+    const state = createInitialGameState();
+    for (let col = 0; col <= 4; col += 1) digTile(state.tiles, state.resources, 1, col, true);
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[0][4] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ id: 'scout-1', kind: 'scout', row: 0, col: 0, objective: { row: 0, col: 4 }, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.scout.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 1, col: 0 });
+    expect(events).toContainEqual({ type: 'hero-moved', heroId: 'scout-1', to: { row: 1, col: 0 } });
+    expect(state.traps[0][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
+  });
+
+  it('lets scouts cross fired traps because they are no longer danger terrain', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.traps[0][4] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ id: 'scout-1', kind: 'scout', row: 0, col: 0, objective: { row: 0, col: 4 }, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.scout.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
+    expect(events).toContainEqual({ type: 'hero-moved', heroId: 'scout-1', to: { row: 0, col: 1 } });
+  });
+
+  it('keeps fighter pathing as normal shortest-path movement through armed traps', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ row: 0, col: 0, objective: { row: 0, col: 4 }, hp: 20, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
+    expect(events).toContainEqual({ type: 'trap-triggered', heroId: 'hero-1', trap: 'spike-trap', at: { row: 0, col: 1 }, damage: 2 });
+  });
+
+  it('keeps thief pathing as normal shortest-path movement through armed traps', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: 0, col: 0, objective: { row: 0, col: 4 }, hp: 20, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.thief.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
+    expect(events).toContainEqual({ type: 'trap-triggered', heroId: 'thief-1', trap: 'spike-trap', at: { row: 0, col: 1 }, damage: 2 });
   });
 
   it('removes an escaping scout at the entry and raises rumor', () => {

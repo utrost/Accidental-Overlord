@@ -2,8 +2,8 @@ import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
-import { HEART, HERO_ENTRY, findPath, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
-import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
+import { getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
 import type { CreatureState, GameState, HeroState } from './state';
@@ -70,9 +70,8 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     if (hero.progress >= 1) {
       hero.progress = 0;
       const objective = resolveActiveHeroObjective(state, hero);
-      const path = findPath(state.tiles, hero.row, hero.col, objective.row, objective.col);
-      if (path.length > 1) {
-        const next = path[1];
+      const next = getNextHeroStepToward(state, hero, objective);
+      if (next) {
         hero.row = next.row;
         hero.col = next.col;
         events.push({ type: 'hero-moved', heroId: hero.id, to: next });
