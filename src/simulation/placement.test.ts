@@ -22,6 +22,19 @@ describe('placement validation', () => {
     expect(validatePlacement(state, { type: 'dig', row: 1, col: 0 })).toEqual({ ok: false, reason: 'insufficient-loot' });
   });
 
+  it('only allows digging rock adjacent to existing corridors, rooms, or the Turnip Box', () => {
+    const state = createInitialGameState();
+
+    expect(validatePlacement(state, { type: 'dig', row: 5, col: 5 })).toEqual({ ok: false, reason: 'not-adjacent-to-dungeon' });
+    expect(validatePlacement(state, { type: 'dig', row: 1, col: 0 })).toEqual({ ok: true });
+
+    state.tiles[5][4] = { row: 5, col: 4, kind: 'dug' };
+    state.rooms[5][4] = 'treasury';
+    expect(validatePlacement(state, { type: 'dig', row: 5, col: 5 })).toEqual({ ok: true });
+
+    expect(validatePlacement(state, { type: 'dig', row: 10, col: 11 })).toEqual({ ok: true });
+  });
+
   it('validates room placement with specific failure reasons', () => {
     const state = stateWithMaterials(roomDefinitions.treasury.materialCost);
 
@@ -84,6 +97,7 @@ describe('placement validation', () => {
 
   it('maps failure reasons to readable player messages', () => {
     expect(placementFailureMessages['not-dug']).toBe('Needs a dug tile.');
+    expect(placementFailureMessages['not-adjacent-to-dungeon']).toContain('existing corridor or room');
     expect(placementFailureMessages['rat-capacity-full']).toContain('lair');
   });
 });

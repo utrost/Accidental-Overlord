@@ -136,7 +136,7 @@ Placement checks for digging, rooms, Guard Zones, Spike Traps, and rats are cent
 ### Rock
 
 - Blocks movement.
-- Can be dug.
+- Can be dug only when orthogonally adjacent to existing passable dungeon terrain: a dug corridor, a room tile, or the Turnip Box tile.
 
 ### Dug earth
 
@@ -153,6 +153,7 @@ Placement checks for digging, rooms, Guard Zones, Spike Traps, and rats are cent
 
 Digging a rock tile:
 
+- requires orthogonal adjacency to existing passable dungeon terrain: dug corridor, room tile, or Turnip Box tile
 - costs 1 Loot
 - grants 2 Materials
 - adds 1 Rumor
@@ -162,6 +163,7 @@ Digging fails if:
 
 - the target is outside the map
 - the target is not rock
+- the target is not orthogonally adjacent to an existing corridor, room, or the Turnip Box
 - the player has no Loot, unless the call is an internal free dig used by tests/setup
 
 ## Rooms

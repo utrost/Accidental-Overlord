@@ -6,7 +6,7 @@ The repo has a first playable greybox prototype:
 
 - Phaser 3 + TypeScript + Vite.
 - Isometric grid rendering.
-- Click/drag digging.
+- Click/drag contiguous digging from existing corridors, rooms, or the Turnip Box.
 - Turnip Box Heart tile.
 - Loot, Materials, and Rumor counters.
 - Hero spawning and grid pathfinding through dug tiles.

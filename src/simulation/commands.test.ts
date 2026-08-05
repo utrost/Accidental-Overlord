@@ -30,6 +30,22 @@ describe('applyGameCommand', () => {
     expect(state.resources).toEqual(before);
   });
 
+  it('rejects remote dig commands without mutating resources or terrain', () => {
+    const state = createInitialGameState();
+    const before = { ...state.resources };
+
+    const result = applyGameCommand(state, { type: 'dig', row: 5, col: 5 });
+
+    expect(result).toEqual({
+      ok: false,
+      reason: 'not-adjacent-to-dungeon',
+      message: 'Dig from an existing corridor or room.',
+      events: [{ type: 'message', text: 'Dig from an existing corridor or room.' }],
+    });
+    expect(state.tiles[5][5].kind).toBe('rock');
+    expect(state.resources).toEqual(before);
+  });
+
   it('places rooms, guard zones, and traps with existing economy rules', () => {
     const state = createInitialGameState();
     state.resources.materials = 12;

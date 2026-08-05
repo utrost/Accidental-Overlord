@@ -95,6 +95,18 @@ describe('dig economy', () => {
     expect(result).toBe(false);
     expect(resources).toEqual(before);
   });
+
+  it('rejects non-free digging that is not adjacent to existing passable dungeon tiles', () => {
+    const tiles = createInitialTiles();
+    const resources = createInitialResources();
+    const before = { ...resources };
+
+    const result = digTile(tiles, resources, 5, 5);
+
+    expect(result).toBe(false);
+    expect(tiles[5][5].kind).toBe('rock');
+    expect(resources).toEqual(before);
+  });
 });
 
 describe('rooms', () => {

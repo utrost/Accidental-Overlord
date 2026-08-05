@@ -89,6 +89,8 @@ The loss target. Mechanically it is the dungeon Heart. Narratively it is the far
 
 Passable terrain. Heroes and rats path through dug tiles and the Turnip Box tile. Rock blocks movement.
 
+Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent to an existing corridor, room tile, or the Turnip Box tile. This prevents disconnected island corridors.
+
 ### Treasury
 
 - Build on dug tiles.

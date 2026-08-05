@@ -24,6 +24,7 @@ export type PlacementCommand = Extract<
 export type PlacementFailureReason =
   | 'out-of-bounds'
   | 'not-rock'
+  | 'not-adjacent-to-dungeon'
   | 'not-dug'
   | 'heart-tile'
   | 'insufficient-loot'
@@ -41,6 +42,7 @@ export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailu
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
   'out-of-bounds': 'Outside the dungeon grid.',
   'not-rock': 'Needs an undug rock tile.',
+  'not-adjacent-to-dungeon': 'Dig from an existing corridor or room.',
   'not-dug': 'Needs a dug tile.',
   'heart-tile': 'Cannot build on the Turnip Box.',
   'insufficient-loot': 'Not enough Loot.',
@@ -75,8 +77,23 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
 
 function validateDig(state: GameState, row: number, col: number): PlacementResult {
   if (state.tiles[row][col].kind !== 'rock') return fail('not-rock');
+  if (!isAdjacentToDungeon(state, row, col)) return fail('not-adjacent-to-dungeon');
   if (state.resources.loot <= 0) return fail('insufficient-loot');
   return { ok: true };
+}
+
+function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
+  const neighbors = [
+    { row: row - 1, col },
+    { row: row + 1, col },
+    { row, col: col - 1 },
+    { row, col: col + 1 },
+  ];
+
+  return neighbors.some(point => (
+    inBounds(point.row, point.col)
+    && state.tiles[point.row][point.col].kind !== 'rock'
+  ));
 }
 
 function validateRoom(state: GameState, row: number, col: number, room: RoomKind): PlacementResult {

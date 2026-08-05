@@ -289,6 +289,7 @@ export function digTile(tiles: Tile[][], resources: Resources, row: number, col:
   if (!inBounds(row, col)) return false;
   const tile = tiles[row][col];
   if (tile.kind !== 'rock') return false;
+  if (!free && !isAdjacentToPassableTile(tiles, row, col)) return false;
   if (!free && resources.loot <= 0) return false;
 
   tile.kind = 'dug';
@@ -298,6 +299,20 @@ export function digTile(tiles: Tile[][], resources: Resources, row: number, col:
     resources.rumor += 1;
   }
   return true;
+}
+
+function isAdjacentToPassableTile(tiles: Tile[][], row: number, col: number): boolean {
+  const neighbors = [
+    { row: row - 1, col },
+    { row: row + 1, col },
+    { row, col: col - 1 },
+    { row, col: col + 1 },
+  ];
+
+  return neighbors.some(point => (
+    inBounds(point.row, point.col)
+    && tiles[point.row]?.[point.col]?.kind !== 'rock'
+  ));
 }
 
 export function findPath(tiles: Tile[][], startRow: number, startCol: number, goalRow: number, goalCol: number): GridPoint[] {
