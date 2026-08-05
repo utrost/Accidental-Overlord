@@ -34,7 +34,7 @@ describe('hud view model', () => {
     expect(lines[1]).toContain('Materials: 5');
     expect(lines[1]).toContain('Rumor: 2');
     expect(lines[1]).toContain(`${balance.heartHp - 7}`);
-    expect(lines[2]).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Rats:1/3');
+    expect(lines[2]).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Rats:1/3 Guarded:0 Unguarded:1');
     expect(lines[2]).toContain('Def:2 Rats:1 Surv:2');
     expect(lines[2]).toContain('Loot gained: 9');
     expect(lines[2]).toContain('Materials gained: 4');

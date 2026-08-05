@@ -1,6 +1,7 @@
 import { getRatCapacity, getRoomCounts, resourceLabels } from '../gameLogic';
 import type { GamePhase, GameState } from '../simulation/state';
 import { createThreatSummary } from './heroIntentView';
+import { createGuardZoneSummaryView } from './guardZoneView';
 import { createPrepRiskView } from './prepRiskView';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
@@ -19,10 +20,11 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
   const firedTrapCount = trapCount - armedTrapCount;
   const ratCapacity = getRatCapacity(state.rooms);
+  const guardSummary = createGuardZoneSummaryView(state);
   const trapSummary = firedTrapCount > 0
     ? `Spike:${armedTrapCount} armed / ${firedTrapCount} fired`
     : `Spike:${armedTrapCount}/${trapCount}`;
-  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity}`;
+  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity} ${guardSummary}`;
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';

@@ -48,6 +48,7 @@ import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
+import { createGuardZonePreviewView } from './ui/guardZoneView';
 import { createPrepRiskView } from './ui/prepRiskView';
 import { createTrapMarkerView } from './ui/trapView';
 import { createTileFocusView } from './ui/tileFocusView';
@@ -225,7 +226,16 @@ class GameScene extends Phaser.Scene {
   private focusTile(tile: GridPoint) {
     if (this.focusedTile?.row === tile.row && this.focusedTile.col === tile.col) return;
     this.focusedTile = tile;
-    const focus = createTileFocusView(this.toSimulationState(), tile);
+    const state = this.toSimulationState();
+    if (this.mode === 'guard') {
+      const focus = createGuardZonePreviewView(state, tile);
+      this.message = focus.message;
+      this.drawTileFocus(tile, focus.highlightColor);
+      this.drawGuardZoneCoveragePreview(focus.coveredTiles);
+      this.updateHud();
+      return;
+    }
+    const focus = createTileFocusView(state, tile);
     this.message = focus.message;
     this.drawTileFocus(tile, focus.highlightColor);
     this.updateHud();
@@ -238,6 +248,14 @@ class GameScene extends Phaser.Scene {
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 1.08, TILE_H * 1.08);
     this.focusGraphics.lineStyle(1, 0xffffff, 0.55);
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.82, TILE_H * 0.82);
+  }
+
+  private drawGuardZoneCoveragePreview(coveredTiles: GridPoint[]) {
+    this.focusGraphics.lineStyle(1, 0xb8b1ff, 0.3).fillStyle(0x6d5dff, 0.08);
+    for (const point of coveredTiles) {
+      const pos = this.tileToScreen(point.row, point.col);
+      this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.58, TILE_H * 0.58);
+    }
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
@@ -558,8 +576,14 @@ class GameScene extends Phaser.Scene {
     }
     this.drawPathPreview();
     if (this.focusedTile) {
-      const focus = createTileFocusView(this.toSimulationState(), this.focusedTile);
-      this.drawTileFocus(this.focusedTile, focus.highlightColor);
+      if (this.mode === 'guard') {
+        const focus = createGuardZonePreviewView(this.toSimulationState(), this.focusedTile);
+        this.drawTileFocus(this.focusedTile, focus.highlightColor);
+        this.drawGuardZoneCoveragePreview(focus.coveredTiles);
+      } else {
+        const focus = createTileFocusView(this.toSimulationState(), this.focusedTile);
+        this.drawTileFocus(this.focusedTile, focus.highlightColor);
+      }
     }
   }
 
@@ -678,6 +702,13 @@ class GameScene extends Phaser.Scene {
               ? `Treasury mode: tap dug tiles to build wealth storage (${roomDefinitions.treasury.materialCost} materials). Adds rumor at wave start.`
               : `Lair mode: tap dug tiles to build rat capacity (${roomDefinitions.lair.materialCost} materials).`;
     this.updateTouchButtons();
+    if (this.focusedTile) {
+      const focused = this.focusedTile;
+      this.focusedTile = undefined;
+      this.focusTile(focused);
+    } else {
+      this.updateHud();
+    }
   }
 
   private createTouchControls() {

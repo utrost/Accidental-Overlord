@@ -16,7 +16,7 @@ The repo has a first playable greybox prototype:
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, and Lair-based rat capacity.
-- Guard Zones v0: material-cost guard markers, visible territory radius, and rats that respond within/return to assigned territory.
+- Guard Zones v0: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
@@ -132,10 +132,15 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
+Guard-zone polish v1 has started. The first landed step is Guard-mode placement preview plus guarded/unguarded rat summary feedback. Remaining guard-zone follow-ups should stay narrow:
+
+- When placing or inspecting rats, make the assigned/nearest Guard Zone more legible than the current action message/HUD count.
+- Add clearer capacity/assignment feedback before deciding whether to enforce hard per-zone capacity.
+- Prefer readable assignment/count feedback before enforcing hard per-zone capacity.
+
+After those follow-ups, revisit this order:
+
+1. **Corridor consequences** — congestion, blocking, or engagement limits once corridor readability is good enough to explain those outcomes.
 2. **Wave composition v1** — more role variation from Rumor thresholds.
 3. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
-4. **Corridor consequences** — congestion, blocking, or engagement limits once corridor readability is good enough to explain those outcomes.
-5. **Room/Treasury placement polish** — clearer Treasury role, room adjacency ideas, or room rectangle experiments.
-
-Recommended next task: Guard-zone polish. Risk and trap upkeep are now more visible, so the next slice should make defender territory/stationing clearer before adding more hero roles or economy.
+4. **Room/Treasury placement polish** — clearer Treasury role, room adjacency ideas, or room rectangle experiments.

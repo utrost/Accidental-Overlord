@@ -110,6 +110,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Build on dug tiles.
 - Costs Materials.
 - Shows a territory radius.
+- In Guard mode, pointer focus previews the territory covered by a prospective Guard Zone before placement.
 - Rats placed near/in a Guard Zone get it as home territory.
 - Guarded rats respond to heroes in that territory and return home when idle.
 - Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.
@@ -199,7 +200,7 @@ Rules:
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text, Spike Trap marker state, hero intent labels/threat summaries, tile focus/corridor-danger hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
+- HUD text, Spike Trap marker state, hero intent labels/threat summaries, Guard Zone preview/guarded-rat summaries, tile focus/corridor-danger hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
