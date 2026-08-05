@@ -132,9 +132,8 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-Guard-zone polish v1 has started. The first landed step is Guard-mode placement preview plus guarded/unguarded rat summary feedback. Remaining guard-zone follow-ups should stay narrow:
+Guard-zone polish v1 has started. The first landed steps are Guard-mode placement preview, Rat-mode station-assignment text, and guarded/unguarded rat summary feedback. Remaining guard-zone follow-ups should stay narrow:
 
-- When placing or inspecting rats, make the assigned/nearest Guard Zone more legible than the current action message/HUD count.
 - Add clearer capacity/assignment feedback before deciding whether to enforce hard per-zone capacity.
 - Prefer readable assignment/count feedback before enforcing hard per-zone capacity.
 

@@ -3,15 +3,24 @@ import {
   GUARD_ZONE_MATERIAL_COST,
   GUARD_ZONE_RADIUS,
   ROWS,
+  getGuardZoneForPoint,
+  getNearestGuardZone,
   manhattanDistance,
   type GridPoint,
+  type GuardZone,
 } from '../gameLogic';
 import type { GameState } from '../simulation/state';
+import { describePlacementFailure, validatePlacement } from '../simulation/placement';
 
 export type GuardZonePreviewView = {
   message: string;
   highlightColor: number;
   coveredTiles: GridPoint[];
+};
+
+export type RatStationPreviewView = {
+  message: string;
+  highlightColor: number;
 };
 
 export function createGuardZonePreviewView(state: GameState, point: GridPoint): GuardZonePreviewView {
@@ -40,6 +49,32 @@ export function createGuardZoneSummaryView(state: GameState): string {
   return `Guarded:${guarded} Unguarded:${state.creatures.length - guarded}`;
 }
 
+export function createRatStationPreviewView(state: GameState, point: GridPoint): RatStationPreviewView {
+  const validation = validatePlacement(state, { type: 'place-creature', row: point.row, col: point.col, creature: 'rat' });
+  if (!validation.ok) {
+    return ratView(`Rat preview: ${describePlacementFailure(validation.reason)}`, 0x8f8a96);
+  }
+
+  const coveringZone = getGuardZoneForPoint(state.guardZones, point);
+  if (coveringZone) {
+    const assigned = countAssignedRats(state, coveringZone);
+    return ratView(
+      `Rat preview: would join Guard Zone ${coveringZone.row},${coveringZone.col} (${assigned}/${coveringZone.capacity} assigned; radius ${coveringZone.radius}).`,
+      0xb8b1ff,
+    );
+  }
+
+  const nearestZone = getNearestGuardZone(state.guardZones, point);
+  if (nearestZone) {
+    return ratView(
+      `Rat preview: nearest Guard Zone ${nearestZone.row},${nearestZone.col} is outside its radius; rat will walk home but only respond inside that territory.`,
+      0xffe27a,
+    );
+  }
+
+  return ratView('Rat preview: no Guard Zone yet; this rat will only fight nearby.', 0xc6d1dd);
+}
+
 export function getGuardZoneCoveredTiles(center: GridPoint, radius: number): GridPoint[] {
   const points: GridPoint[] = [];
   for (let row = 0; row < ROWS; row += 1) {
@@ -53,4 +88,12 @@ export function getGuardZoneCoveredTiles(center: GridPoint, radius: number): Gri
 
 function view(message: string, highlightColor: number, coveredTiles: GridPoint[]): GuardZonePreviewView {
   return { message, highlightColor, coveredTiles };
+}
+
+function ratView(message: string, highlightColor: number): RatStationPreviewView {
+  return { message, highlightColor };
+}
+
+function countAssignedRats(state: GameState, zone: GuardZone): number {
+  return state.creatures.filter(creature => creature.home?.row === zone.row && creature.home?.col === zone.col).length;
 }

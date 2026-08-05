@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GUARD_ZONE_MATERIAL_COST, GUARD_ZONE_RADIUS } from '../gameLogic';
 import { createInitialGameState } from '../simulation/state';
-import { createGuardZonePreviewView, createGuardZoneSummaryView } from './guardZoneView';
+import { createGuardZonePreviewView, createGuardZoneSummaryView, createRatStationPreviewView } from './guardZoneView';
 
 describe('guard-zone readability view models', () => {
   it('previews a valid guard-zone placement with radius and covered tile count', () => {
@@ -37,5 +37,43 @@ describe('guard-zone readability view models', () => {
     ];
 
     expect(createGuardZoneSummaryView(state)).toBe('Guarded:1 Unguarded:1');
+  });
+
+  it('uses placement validation before rat assignment text', () => {
+    const state = createInitialGameState();
+    state.guardZones[5][5] = { row: 5, col: 5, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+
+    const view = createRatStationPreviewView(state, { row: 5, col: 5 });
+
+    expect(view.message).toBe('Rat preview: Needs a dug tile.');
+    expect(view.highlightColor).toBe(0x8f8a96);
+  });
+
+  it('previews which guard zone a new rat will be assigned to', () => {
+    const state = createInitialGameState();
+    state.guardZones[0][1] = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+
+    const view = createRatStationPreviewView(state, { row: 0, col: 2 });
+
+    expect(view.message).toBe('Rat preview: would join Guard Zone 0,1 (0/1 assigned; radius 3).');
+    expect(view.highlightColor).toBe(0xb8b1ff);
+  });
+
+  it('previews nearest-zone assignment separately from covered-zone assignment', () => {
+    const state = createInitialGameState();
+    state.guardZones[0][1] = { row: 0, col: 1, radius: 1, capacity: 1 };
+
+    const view = createRatStationPreviewView(state, { row: 0, col: 3 });
+
+    expect(view.message).toBe('Rat preview: nearest Guard Zone 0,1 is outside its radius; rat will walk home but only respond inside that territory.');
+  });
+
+  it('warns when rat station preview has no guard zone', () => {
+    const state = createInitialGameState();
+
+    const view = createRatStationPreviewView(state, { row: 0, col: 2 });
+
+    expect(view.message).toBe('Rat preview: no Guard Zone yet; this rat will only fight nearby.');
+    expect(view.highlightColor).toBe(0xc6d1dd);
   });
 });

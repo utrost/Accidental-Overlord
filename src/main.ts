@@ -48,7 +48,7 @@ import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
-import { createGuardZonePreviewView } from './ui/guardZoneView';
+import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createPrepRiskView } from './ui/prepRiskView';
 import { createTrapMarkerView } from './ui/trapView';
 import { createTileFocusView } from './ui/tileFocusView';
@@ -232,6 +232,13 @@ class GameScene extends Phaser.Scene {
       this.message = focus.message;
       this.drawTileFocus(tile, focus.highlightColor);
       this.drawGuardZoneCoveragePreview(focus.coveredTiles);
+      this.updateHud();
+      return;
+    }
+    if (this.mode === 'rat') {
+      const focus = createRatStationPreviewView(state, tile);
+      this.message = focus.message;
+      this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
@@ -580,6 +587,9 @@ class GameScene extends Phaser.Scene {
         const focus = createGuardZonePreviewView(this.toSimulationState(), this.focusedTile);
         this.drawTileFocus(this.focusedTile, focus.highlightColor);
         this.drawGuardZoneCoveragePreview(focus.coveredTiles);
+      } else if (this.mode === 'rat') {
+        const focus = createRatStationPreviewView(this.toSimulationState(), this.focusedTile);
+        this.drawTileFocus(this.focusedTile, focus.highlightColor);
       } else {
         const focus = createTileFocusView(this.toSimulationState(), this.focusedTile);
         this.drawTileFocus(this.focusedTile, focus.highlightColor);

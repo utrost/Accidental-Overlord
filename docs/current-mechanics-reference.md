@@ -80,7 +80,7 @@ Touch gestures:
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
-- Pointer focus draws a highlighted tile outline and shows banner hints for rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement. Placement clicks may immediately replace the hint with the action result.
+- Pointer focus draws a highlighted tile outline and shows banner hints for rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
 - Prep/wave-complete overlays can label Treasury tiles as `RISK n` and fired traps as `REARM nM`.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
