@@ -49,6 +49,7 @@ import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
 import { createTrapMarkerView } from './ui/trapView';
+import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
 
 type Mode = HudMode;
@@ -66,6 +67,8 @@ class GameScene extends Phaser.Scene {
   private guardZones: GuardZoneGrid = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
+  private focusGraphics!: Phaser.GameObjects.Graphics;
+  private focusedTile?: GridPoint;
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
@@ -104,8 +107,9 @@ class GameScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#151018');
     this.tileGraphics = this.add.graphics();
     this.pathGraphics = this.add.graphics().setDepth(1500);
+    this.focusGraphics = this.add.graphics().setDepth(1900);
     this.uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height).setScroll(0, 0).setZoom(1);
-    this.uiCamera.ignore([this.tileGraphics, this.pathGraphics]);
+    this.uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics]);
 
     this.tiles = createInitialTiles();
     this.rooms = createInitialRooms();
@@ -137,6 +141,7 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
       if (this.handlePinch()) return;
       if (pointer.isDown) this.handlePointer(pointer);
+      else this.updateTileFocus(pointer);
     });
     this.input.on('pointerup', () => {
       this.lastDugKey = '';
@@ -189,6 +194,7 @@ class GameScene extends Phaser.Scene {
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
     const tile = this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
+    this.focusTile(tile);
     if (this.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
       if (key !== this.lastDugKey) { this.digAt(tile.row, tile.col); this.lastDugKey = key; }
@@ -201,6 +207,36 @@ class GameScene extends Phaser.Scene {
     } else {
       this.placeRoomAt(tile.row, tile.col, this.mode as RoomKind);
     }
+  }
+
+  private updateTileFocus(pointer: Phaser.Input.Pointer) {
+    if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
+    const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+    const tile = this.screenToTile(world.x, world.y);
+    if (!this.inBounds(tile.row, tile.col)) {
+      this.focusedTile = undefined;
+      this.focusGraphics.clear();
+      return;
+    }
+    this.focusTile(tile);
+  }
+
+  private focusTile(tile: GridPoint) {
+    if (this.focusedTile?.row === tile.row && this.focusedTile.col === tile.col) return;
+    this.focusedTile = tile;
+    const focus = createTileFocusView(this.toSimulationState(), tile);
+    this.message = focus.message;
+    this.drawTileFocus(tile, focus.highlightColor);
+    this.updateHud();
+  }
+
+  private drawTileFocus(tile: GridPoint, color: number) {
+    this.focusGraphics.clear();
+    const pos = this.tileToScreen(tile.row, tile.col);
+    this.focusGraphics.lineStyle(3, color, 0.95);
+    this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 1.08, TILE_H * 1.08);
+    this.focusGraphics.lineStyle(1, 0xffffff, 0.55);
+    this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.82, TILE_H * 0.82);
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
@@ -504,6 +540,10 @@ class GameScene extends Phaser.Scene {
       }
     }
     this.drawPathPreview();
+    if (this.focusedTile) {
+      const focus = createTileFocusView(this.toSimulationState(), this.focusedTile);
+      this.drawTileFocus(this.focusedTile, focus.highlightColor);
+    }
   }
 
   private clearTileSprites() {

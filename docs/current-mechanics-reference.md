@@ -79,6 +79,7 @@ Touch gestures:
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
+- Pointer focus draws a highlighted tile outline and shows banner hints for rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, and armed/fired Spike Trap danger. Placement clicks may immediately replace the hint with the action result.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
 - Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout.
 

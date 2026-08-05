@@ -22,6 +22,7 @@ The repo has a first playable greybox prototype:
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
 - Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, show labeled armed/fired markers, can be disarmed by Scout heroes, and influence Scout routing via path cost.
 - Hero intent readability v1: hero markers show role labels, HUD summarizes active threats, and key thief/scout/escape events use explicit alerts.
+- Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, and armed/fired Spike Trap state.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
@@ -130,10 +131,10 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-1. **Corridor readability** — clearer tile hover/selection feedback and congestion hints.
-2. **Treasury/trap danger UI** — show what is attractive/risky before waves start.
+1. **Treasury/trap danger UI** — prep-mode overlays for Loot at risk, armed-trap coverage, and Materials needed to rearm.
+2. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
 3. **Wave composition v1** — more role variation from Rumor thresholds.
-4. **Guard-zone polish** — station assignment UI, clearer radius preview, and capacity feedback.
-5. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
+4. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
+5. **Corridor consequences** — congestion, blocking, or engagement limits once corridor readability is good enough to explain those outcomes.
 
-Recommended next task: corridor and danger readability. Role intent is now more visible, so the next slice should make tile selection, Treasury risk, and trap danger easier to understand before adding more monsters or a broader economy.
+Recommended next task: Treasury/trap danger UI. Tile focus now explains individual cells, so the next slice should add prep-mode overview information for what is attractive or risky before a wave starts.
