@@ -64,7 +64,7 @@ Use TypeScript modules containing JSON-shaped objects first. They can later be c
 ```text
 src/content/
   schema.ts      # reusable definition types and JSON compatibility helper
-  heroes.ts      # fighter, thief
+  heroes.ts      # fighter, thief, scout
   creatures.ts   # rat
   rooms.ts       # treasury, lair
   traps.ts       # spike-trap
@@ -100,8 +100,8 @@ type HeroDefinition = {
   moveRate: number;
   attackDamage: number;
   attackInterval: number;
-  objective: 'turnip-box' | 'treasury' | 'escape';
-  abilities: Array<'melee-attack' | 'steal-loot' | 'escape'>;
+  objective: 'turnip-box' | 'treasury' | 'trap' | 'escape';
+  abilities: Array<'melee-attack' | 'steal-loot' | 'disarm-trap' | 'escape'>;
   stealLoot?: number;
   escapeRumor?: number;
   presentation: PresentationDefinition;
@@ -165,7 +165,7 @@ type TileDefinition = {
   label: string;
   passable: boolean;
   diggable: boolean;
-  objective?: 'turnip-box' | 'treasury' | 'escape';
+  objective?: 'turnip-box' | 'treasury' | 'trap' | 'escape';
   presentation: PresentationDefinition;
 };
 ```
@@ -178,17 +178,17 @@ Tests should prove:
 2. Every hero kind used in wave composition has a definition.
 3. Every creature kind used in simulation has a definition.
 4. Every room kind used in placement has a definition.
-5. Current fighter/thief/rat behavior still reads from definitions.
+5. Current fighter/thief/scout/rat behavior still reads from definitions.
 6. Spike Trap v0 is defined as content data and interpreted by simulation trigger code, not scattered inline constants.
 
-## Migration policy
+## Maintenance policy
 
-Move content in small slices:
+The first registry migration is complete for current heroes, creatures, rooms, tiles, traps, and global balance values. Keep the registry boundary stable as content grows:
 
-1. Move existing fighter/thief/rat/room/tile constants into registries.
-2. Keep behavior exactly the same.
-3. Update code to read from registries.
-4. Keep `balance.ts` for globals only: initial resources, Turnip Box HP, wave spawn interval, max heroes.
-5. Add further traps by extending the registry and narrow behavior hooks rather than new inline constants.
+1. Add new heroes, creatures, rooms, tiles, and traps through `src/content/*` definitions first.
+2. Keep registry objects JSON-compatible and free of runtime state or behavior functions.
+3. Keep `balance.ts` for globals only: initial resources, Turnip Box HP, wave spawn interval, and max heroes.
+4. Add narrow simulation behavior hooks for new objectives, abilities, and trap triggers instead of scattering inline constants across `src/main.ts`.
+5. Extend JSON-compatibility and behavior tests whenever a registry gains a new kind or field.
 
 Do not block the prototype on a full schema validator or editor. TypeScript plus JSON-compatibility tests are enough for now.

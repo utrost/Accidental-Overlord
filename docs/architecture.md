@@ -77,7 +77,7 @@ src/
     traps.ts                # trap definitions and presentation hints
     assets.ts               # Phaser asset keys and source paths, if presentation outgrows registries
   simulation/
-    GameState.ts            # renderer-free state model
+    state.ts                # renderer-free state model
     commands.ts             # dig/build/place/start-wave commands
     updateSimulation.ts     # tick: movement, combat, objectives, events
     events.ts               # sim events emitted for renderer/UI

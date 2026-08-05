@@ -35,7 +35,7 @@ http://100.123.149.120:5174/
 
 Desktop:
 
-- `D` — Dig mode
+- `D` — Dig mode (dig connected rock only)
 - `R` — Rat placement mode
 - `S` — Spike Trap placement mode
 - `G` — Guard Zone mode
@@ -207,7 +207,7 @@ Rules:
 - `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement commands are validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are three hero roles, but thief/scout behavior is still intentionally minimal.
-- Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, but there is no trap preview or broader path-cost steering yet.
+- Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming, but there is no player-side predictive path/trap-coverage overlay beyond those risk labels.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
 - No sound.

@@ -69,7 +69,8 @@ Put these in pure modules:
 - hero/creature stats and behavior rules
 - placement validation
 - command result/failure reasons
-- isometric coordinate math once extracted
+- isometric coordinate math
+- renderer-free UI view models such as HUD lines, hero intent labels, tile focus hints, and prep risk summaries
 
 ## What belongs in Phaser code
 
@@ -193,7 +194,7 @@ Recommended docs:
 - `docs/low-poly-aesthetic.md` — visual language
 - `docs/architecture.md` — system boundaries and future structure
 - `docs/development-guidelines.md` — engineering rules
-- `docs/code-quality-review.md` — current critical review and refactor priorities
+- `docs/code-quality-review.md` — historical/current critical review and refactor priorities
 - `docs/roadmap.md` — phases and next tasks
 
 When a core premise changes, update all layers:
@@ -229,7 +230,7 @@ Completed architecture-slice steps:
 3. `src/simulation/state.ts` defines an initial renderer-free `GameState` and entity state types.
 4. `src/simulation/events.ts` defines initial `GameCommand` and `SimEvent` unions.
 5. `src/simulation/entityRules.ts` extracts first rat/hero territory helpers.
-6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers, thief steal/escape behavior, Turnip Box damage, and wave completion.
+6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, and wave completion.
 7. Content registries define current heroes, creatures, rooms, tiles, and traps as JSON-compatible data.
 8. `src/phaser/spriteRegistry.ts` keeps renderer sprites outside pure entity state.
 9. `src/ui/hudView.ts` extracts desktop/compact HUD line creation into a tested renderer-free view model.
@@ -237,11 +238,12 @@ Completed architecture-slice steps:
 11. `src/simulation/commands.ts` applies current placement commands in pure state after validation.
 12. `src/simulation/scenarios.test.ts` captures current-loop regression scenarios across placement, traps, thief escape, and wave rewards.
 13. `src/simulation/pathfinding.ts` generalizes grid pathfinding behind the compatibility `findPath(...)` helper.
-14. `src/simulation/objectives.ts` centralizes fighter/thief spawn objectives and escaping thief active objectives.
+14. `src/simulation/objectives.ts` centralizes fighter/thief/scout spawn objectives and thief/scout escaping active objectives.
 15. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
+16. `src/ui/heroIntentView.ts`, `src/ui/trapView.ts`, `src/ui/tileFocusView.ts`, and `src/ui/prepRiskView.ts` keep current readability/HUD decisions testable without Phaser.
 
 Remaining extraction before heavier feature growth:
 
 1. Split Phaser rendering/input controllers only when the next touched area needs it.
-2. Use the pathfinding movement-cost seam when adding trap-aware routing or scouts/disarmers.
+2. Continue moving any new player-visible summaries or placement rules into renderer-free view models/validators before Phaser wiring.
 

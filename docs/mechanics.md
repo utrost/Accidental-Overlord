@@ -1,5 +1,7 @@
 # Mechanics Direction
 
+This is a design-direction document, not the exact implemented rulebook. Current implemented costs, resources, hero roles, trap rules, and placement restrictions live in [Current Mechanics Reference](current-mechanics-reference.md).
+
 ## Design thesis
 
 The dungeon is the tower.
@@ -16,7 +18,7 @@ See [Economy and Combat Design](economy-and-combat.md) for the broader resource 
 
 - Carve rock into navigable dungeon tiles.
 - Digging increases greed/noise/attention because the dungeon footprint grows.
-- Early prototype: instant click-digging with gold cost.
+- Current greybox: instant connected click-digging with Loot cost and Materials/Rumor output.
 - Later: digging takes labor/time and may require imps/workers.
 
 ### Build
@@ -45,9 +47,9 @@ See [Economy and Combat Design](economy-and-combat.md) for the broader resource 
 
 ## Core resources
 
-### Gold
+### Gold / Loot
 
-Used for rooms, creatures, and later upgrades. Comes from defeated heroes, treasure rooms, and possibly risky hoarding.
+The playable greybox calls this **Loot**. Longer-term design may present it as coins/gold/hero junk. It is used for some actions and should remain dangerous to hoard because visible wealth increases attention.
 
 ### Labor / Mana
 

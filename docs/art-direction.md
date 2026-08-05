@@ -53,7 +53,7 @@ This palette already works in the greybox because factions are obvious.
 
 Use shape language before detailed sprites:
 
-- Heroes: blue circles/diamonds with role icons.
+- Heroes: blue/cyan role markers; the current greybox uses compact `F`/`T`/`S` labels while art is placeholder.
 - Rats: small purple clusters.
 - Bruisers: large blocky silhouettes.
 - Supports: ring/halo markers.

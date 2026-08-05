@@ -514,8 +514,9 @@ Desktop HUD shows:
 - cumulative Loot gained
 - cumulative Materials gained
 - active threat summary as `Threats: F:n T:n S:n Esc:n`, omitting zero-count roles and using `Threats: none` when no heroes are active
+- prep risk summary during `preparing` and `wave-complete`: Treasury Loot at risk, armed/fired trap counts, Materials needed to rearm all fired traps, and Scout risk when the next wave can include Scouts
 
-Compact HUD shows the same core state in abbreviated form and includes the active threat summary on the second line.
+Compact HUD shows the same core state in abbreviated form and includes the active threat summary plus prep risk summary on the second line when applicable.
 
 ## Known intentional simplifications
 
@@ -524,7 +525,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 - Rats are the only creature.
 - Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
-- Trap disarming and trap-aware path-cost steering exist only through Scouts; there is no player-side trap preview or broader role/path-cost system yet.
+- Trap disarming and trap-aware path-cost steering exist only through Scouts. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.
 - No save/load.
 - No sound.
 - No automated browser interaction tests.

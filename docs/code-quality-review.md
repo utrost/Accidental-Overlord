@@ -1,8 +1,6 @@
 # Code Quality Review
 
-This review captures an earlier architecture/code-quality state after the greybox reached rooms, guard zones, mobile controls, camera pan/zoom, and temporary OGA sprites. It is preserved as historical review material; for exact current mechanics use [Current Mechanics Reference](current-mechanics-reference.md), and for the current architecture target use [Architecture](architecture.md).
-
-Later work has added content registries, traps, Thief v1, and more renderer-free simulation coverage, so metrics and sequencing notes below may be stale even when the architectural risks remain useful.
+This review began as an earlier architecture/code-quality snapshot after the greybox reached rooms, guard zones, mobile controls, camera pan/zoom, and temporary OGA sprites. It is now maintained as a current risk register plus historical context. For exact current mechanics use [Current Mechanics Reference](current-mechanics-reference.md), and for the current architecture target use [Architecture](architecture.md).
 
 ## Executive summary
 
@@ -14,29 +12,28 @@ The prototype is in a healthy early state:
 - There are meaningful Vitest tests for the most important pure rules.
 - Documentation is already stronger than typical prototypes.
 
-The main risk is also clear:
+The main remaining risk is also clear:
 
-> `src/main.ts` is becoming the game engine.
+> `src/main.ts` is still the composition-heavy Phaser scene.
 
-That was acceptable while proving the greybox loop, but it should not continue through thieves, traps, hero roles, morale, creature ecology, and possible 3D experiments. The next engineering priority should be extracting a renderer-independent simulation layer.
+That was acceptable while proving the greybox loop. Renderer-free simulation, placement, objective, pathfinding, and UI view-model seams now carry most current rules, but future features should still extract touched renderer/input responsibilities rather than growing `src/main.ts` indefinitely.
 
 ## Current metrics
 
-Measured excluding `.git`, `node_modules`, and `dist`:
+Measured current checked state:
 
-- TypeScript: 21 source/test files after Content Registry v0.
-- Markdown: 12 project documentation files.
+- TypeScript: 42 source/test files.
+- Markdown: 14 project documentation/credit files.
 - CI workflow: 1 YAML file.
-- Tests: 47 Vitest tests.
+- Tests: 118 Vitest tests across 18 files.
 
-Current verification state after Content Registry v0:
+Current verification state:
 
 ```text
-npm test
-✓ 47 tests passed
-
-npm run build
-✓ built
+npm run check
+✓ Markdown links OK
+✓ 118 tests passed
+✓ production build passed
 ```
 
 Known warning:
@@ -49,8 +46,8 @@ Known warning:
 
 Evidence:
 
-- `src/main.ts` still defines scene-side `Rat` and `Hero` objects with Phaser sprite references.
-- `GameScene.update()` now delegates the tick to `updateSimulation()`, which owns rat AI, hero movement, combat, heart damage, and wave completion.
+- `src/main.ts` still owns scene composition and stores entity arrays, while sprite objects live in Phaser-side registries keyed by entity id.
+- `GameScene.update()` delegates the tick to `updateSimulation()`, which owns rat AI, hero movement, combat, traps, thief/scout behavior, heart damage, and wave completion.
 - Phaser reacts to simulation events for tweens, sprite destruction, camera shake, and messages.
 
 Why it matters:
@@ -62,7 +59,7 @@ Why it matters:
 
 Recommendation:
 
-Continue the simulation extraction while implementing Treasury-targeting Thief.
+Status update: the simulation extraction exists and owns current rat AI, hero movement, combat, trap triggers/disarms, thief steal/escape, scout disarm/escape, Turnip Box damage, and wave completion. Keep extending this seam for behavior changes rather than putting new rules directly in Phaser.
 
 Minimum target:
 
@@ -73,28 +70,25 @@ type SimEvent = { ... };
 function updateSimulation(state: GameState, dt: number): SimEvent[];
 ```
 
-This function now exists. The remaining cleanup is to move sprite references into a scene-side registry and keep extending objectives/pathfinding in pure code.
+This function now exists. Sprite references are scene-side registries, and objectives/pathfinding are renderer-free. The remaining cleanup is mostly scene composition: rendering/input/HUD/touch controls still live together in `src/main.ts`.
 
 ### P1 — `src/main.ts` has too many responsibilities
 
-Current responsibilities in one file:
+Current responsibilities still concentrated in one file:
 
 - asset loading
 - scene setup
 - keyboard input
 - touch buttons
-- pointer/tile picking
+- pointer/tile picking and mode dispatch
 - camera/pinch/wheel controls
-- UI/HUD text
-- tile rendering
-- sprite overlays
+- HUD/banner/touch-control object lifecycle, while HUD text content comes from `src/ui/hudView.ts`
+- tile, room, guard-zone, trap, prep-risk, focus, and path overlay drawing
 - path preview
-- entity spawning
-- entity movement
-- combat
-- wave lifecycle
+- entity spawn presentation and scene-side spawn scheduling
+- entity sprite/label tween reactions to simulation events
+- scene-side wave start orchestration and game-over/reset UI behavior
 - game-over handling
-- coordinate math
 
 Why it matters:
 
@@ -102,18 +96,17 @@ The file is already large while the game is still tiny. Every new feature will i
 
 Recommendation:
 
-Split gradually, not with a giant rewrite:
+Split gradually, not with a giant rewrite. The pure/state extraction steps are done; the next useful splits are Phaser-facing modules when touched:
 
-1. `src/iso/coordinates.ts`
-2. `src/content/balance.ts`
-3. `src/simulation/GameState.ts`
-4. `src/simulation/updateSimulation.ts`
-5. `src/phaser/DungeonRenderer.ts`
-6. `src/phaser/HudView.ts`
+1. `src/phaser/tileOverlayRenderer.ts` or `DungeonRenderer.ts` for tile/room/trap/risk/focus/path drawing.
+2. `src/phaser/heroRenderer.ts` for hero marker/label lifecycle.
+3. `src/phaser/inputController.ts` for keyboard/touch/pointer mode dispatch.
 
-### P1 — Hardcoded content will slow extensibility
+### P1 — Content registries must stay maintained
 
-Examples:
+Status update: current heroes, creatures, rooms, tiles, traps, and global balance values now live in typed JSON-compatible registries under `src/content/`. Keep new content in those registries and add behavior hooks narrowly.
+
+Historical examples that were solved or reduced:
 
 - room labels/colors/effects are conditionals
 - mode messages are nested ternaries
@@ -134,13 +127,11 @@ Roadmap content will multiply:
 
 Recommendation:
 
-Move toward typed content registries:
+Keep new content in the existing typed registries:
 
 ```ts
 export const balance = {
   heartHp: 20,
-  rat: { costLoot: 2, hp: 5, damage: 2, moveCooldown: 0.45, attackCooldown: 0.7 },
-  hero: { baseHp: 6, hpPerWave: 1, moveRate: 1.65, attackDamage: 1, attackInterval: 0.8 },
   wave: { spawnIntervalMs: 650, maxHeroes: 10 },
 };
 ```
@@ -177,7 +168,9 @@ Keep extending centralized placement validation with structured reasons whenever
 
 ### P2 — Mutating helpers return too little information
 
-Current functions often mutate state and return `boolean`:
+Status update: current placement commands now go through `src/simulation/commands.ts` and return structured results/messages/events after validation. Some legacy helpers still return booleans for setup/compatibility paths, so prefer command execution for new player actions.
+
+Current functions still sometimes mutate state and return `boolean`:
 
 - `digTile`
 - `placeRoom`
@@ -190,17 +183,21 @@ Recommendation:
 
 Gradually return structured results/events while still allowing internal mutation during the transition.
 
-### P2 — Isometric coordinate math is private and untested
+### P2 — Historical: isometric coordinate extraction
 
-`tileToScreen()` and `screenToTile()` are private scene methods. They are foundational for touch accuracy.
+Status update: fixed. `src/iso/coordinates.ts` owns tile/screen projection and depth helpers with tests.
+
+Historical note:
 
 Recommendation:
 
 Extract to `src/iso/coordinates.ts` and add round-trip tests.
 
-### P2 — Pathfinding should be generalized before thief objectives
+### P2 — Historical: pathfinding generalization before thief objectives
 
-Current `findPath()` assumes:
+Status update: fixed. `src/simulation/pathfinding.ts` exposes renderer-free grid pathfinding with injected passability and optional movement cost. `src/simulation/objectives.ts` centralizes fighter/thief/scout objectives and escape behavior.
+
+Historical note:
 
 - global `ROWS`/`COLS`
 - all non-rock tiles are passable
@@ -227,7 +224,9 @@ Current scripts:
   "dev": "vite --host 0.0.0.0",
   "build": "tsc && vite build",
   "preview": "vite preview --host 0.0.0.0",
-  "test": "vitest run"
+  "test": "vitest run",
+  "check:docs": "python3 scripts/check-markdown-links.py",
+  "check": "npm run check:docs && npm test && npm run build"
 }
 ```
 
@@ -243,77 +242,34 @@ Not urgent enough to block gameplay iteration today, but worth doing before the 
 
 ## Positive findings
 
-- `src/gameLogic.ts` has no Phaser dependency. Preserve this.
+- `src/gameLogic.ts` and `src/simulation/*` have no Phaser dependency. Preserve this.
 - Tests cover behavior, not only snapshots.
 - Resource language has stabilized around Loot / Materials / Rumor.
 - The Turnip Box premise is consistently represented in code/docs.
-- CI runs `npm ci`, `npm test`, and `npm run build`.
+- CI runs the shared `npm run check` gate.
 - Temporary asset licensing is documented under `public/assets/oga/CREDITS.md`.
 
 ## Recommended refactor before the next gameplay feature
 
-Before Treasury-targeting Thief, do a small architecture slice:
+Current recommendation: **Guard-zone polish can proceed as the next gameplay/readability slice**, but keep its core rules and UI summaries renderer-free. If the slice touches station assignment, capacity, or radius semantics, add or extend pure tests in `src/simulation/*` or `src/ui/*` before Phaser wiring.
 
-### Step 1 — Extract balance constants
+Opportunistic extractions when touched:
 
-Create:
+1. `src/phaser/trapRenderer.ts` or `src/phaser/tileOverlayRenderer.ts` for trap/risk/tile labels.
+2. `src/phaser/heroRenderer.ts` for hero marker/label lifecycle.
+3. `src/phaser/inputController.ts` for pointer/keyboard/touch mode handling.
 
-- `src/content/balance.ts`
+The old step-by-step extraction plan below has been completed or superseded by the current renderer-free modules.
 
-Move:
+## Completed historical extraction plan
 
-- initial resources
-- heart HP
-- rat cost/HP/damage/cooldowns
-- hero base HP/speed/damage/cooldowns
-- wave spawn interval/max heroes
-- room/guard costs if not moved to definitions
+Completed:
 
-Add tests only where constants drive behavior.
-
-### Step 2 — Extract isometric coordinate math
-
-Create:
-
-- `src/iso/coordinates.ts`
-- `src/iso/coordinates.test.ts`
-
-Move:
-
-- `tileToScreen`
-- `screenToTile`
-- depth helper if useful
-
-Test:
-
-- round trip for entry, heart, and a few edge points
-- origin/size configuration
-
-### Step 3 — Introduce simulation state/types
-
-Create:
-
-- `src/simulation/GameState.ts`
-- `src/simulation/events.ts`
-- `src/simulation/commands.ts`
-
-Keep it simple. Do not move everything yet.
-
-### Step 4 — Extract entity update rules
-
-Move the core of rat/hero update from `GameScene.update()` into a pure function.
-
-Test:
-
-- hero advances toward objective
-- rat in guard zone moves toward covered hero
-- rat returns home when no target exists
-- hero damages heart
-- heart reaches game-over
-
-### Step 5 — Implement Treasury-targeting Thief on the simulation layer
-
-Only after the above should the thief be added.
+1. `src/content/balance.ts` centralizes global run/wave values.
+2. `src/iso/coordinates.ts` owns isometric projection/picking/depth helpers.
+3. `src/simulation/state.ts`, `src/simulation/events.ts`, and `src/simulation/commands.ts` define state, command, and event seams.
+4. `src/simulation/updateSimulation.ts` owns current rat/hero tick behavior, combat, traps, thief/scout behavior, Turnip Box damage, and wave completion.
+5. Treasury-targeting thieves and trap-targeting scouts were added through simulation/objective seams rather than scene-only logic.
 
 ## Architectural acceptance criteria
 
@@ -328,8 +284,8 @@ A future feature is architecturally healthy if:
 
 ## Current conclusion
 
-The project is still clean enough to steer. The next few commits matter: either we extract simulation boundaries now, or every new feature will make `src/main.ts` harder to untangle.
+The project is still clean enough to steer. Current seams are strong enough for small readability/gameplay slices, as long as new behavior remains renderer-free first.
 
-The first architecture slice is now underway: balance constants, isometric coordinate math, initial renderer-free state/events, and first entity helpers have been extracted. The remaining risk is that `GameScene.update()` still owns most tick orchestration and sprite-coupled entity arrays.
+Remaining risk: `src/main.ts` still owns rendering/input/UI composition and will become hard to review if every visual feature adds more inline drawing/lifecycle code.
 
-Recommendation: **do one more simulation extraction slice before Treasury-targeting Thief**, moving hero/rat tick updates and heart damage into pure simulation events.
+Recommendation: **continue with Guard-zone polish next**, and extract Phaser renderer/input helpers opportunistically when that slice touches territory overlays, rat stationing, or input mode handling.

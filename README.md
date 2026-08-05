@@ -15,7 +15,7 @@ npm run dev
 Open the Vite URL, usually `http://localhost:5173/`.
 
 Controls:
-- `D` — dig mode; click/drag rock tiles to carve corridors.
+- `D` — dig mode; click/drag rock tiles adjacent to existing corridors/rooms to carve connected corridors.
 - `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
 - `G` — Guard mode; build guard-zone markers on dug tiles so rats have territory.
 - `S` — Spike Trap mode; arm a damage trap on dug tiles. Fired traps stay empty until you tap them in Trap mode to spend reset Materials and rearm them; trap markers are labeled `ARMED` or `FIRED`.
