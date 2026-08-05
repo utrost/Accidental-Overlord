@@ -39,19 +39,34 @@ describe('hud view model', () => {
     expect(lines[2]).toContain('Loot gained: 9');
     expect(lines[2]).toContain('Materials gained: 4');
     expect(lines[3]).toBe('Threats: F:1 S:1 Esc:1');
+    expect(lines[4]).toContain('Risk: 7 Loot in 1 Treasury');
+    expect(lines[4]).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
+    expect(lines[4]).toContain('Scout risk');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {
     const state = createInitialGameState();
-    state.phase = 'wave-active';
+    state.phase = 'preparing';
     state.resources = { loot: 3, materials: 4, rumor: 5 };
     state.wave = 2;
 
     const lines = createHudLines({ state, mode: 'dig', compact: true });
 
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toContain('AO WAVE DIG');
+    expect(lines[0]).toContain('AO PREP DIG');
     expect(lines[0]).toContain('L:3 M:4 R:5');
     expect(lines[0]).toContain('W:2');
+    expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
+  });
+
+  it('omits prep risk from active-wave HUD lines', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.rooms[0][1] = 'treasury';
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 0 };
+
+    const lines = createHudLines({ state, mode: 'dig', compact: false });
+
+    expect(lines.some(line => line.includes('Prep:'))).toBe(false);
   });
 });

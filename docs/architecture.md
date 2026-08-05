@@ -49,6 +49,8 @@ Current source files:
   - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
 - `src/ui/tileFocusView.ts`
   - Renderer-free tile focus/corridor-danger hint view model for rock, route, Treasury, Guard Zone, and trap state.
+- `src/ui/prepRiskView.ts`
+  - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
@@ -95,6 +97,7 @@ src/
     heroIntentView.ts       # renderer-free hero labels/threat summaries
     trapView.ts             # renderer-free trap marker text/presentation state
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
+    prepRiskView.ts         # renderer-free prep risk summary and labels
   gameLogic.ts              # temporary bridge while extracting modules
 ```
 

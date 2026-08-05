@@ -48,6 +48,7 @@ import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
+import { createPrepRiskView } from './ui/prepRiskView';
 import { createTrapMarkerView } from './ui/trapView';
 import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
@@ -479,6 +480,9 @@ class GameScene extends Phaser.Scene {
     this.clearTileSprites();
     const previewPath = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
     const previewPathTiles = new Set(previewPath.map(point => `${point.row},${point.col}`));
+    const prepRiskLabels = this.shouldShowPrepRiskLabels()
+      ? new Map(createPrepRiskView(this.toSimulationState()).tileLabels.map(label => [`${label.row},${label.col}`, label]))
+      : new Map<string, { text: string; color: string }>();
     for (let row = 0; row < ROWS; row += 1) {
       for (let col = 0; col < COLS; col += 1) {
         const tile = this.tiles[row][col];
@@ -537,6 +541,19 @@ class GameScene extends Phaser.Scene {
           this.uiCamera.ignore(label);
           this.tileSprites.push(label);
         }
+
+        const prepRiskLabel = prepRiskLabels.get(`${row},${col}`);
+        if (prepRiskLabel) {
+          const label = this.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
+            fontFamily: 'monospace',
+            fontSize: '9px',
+            color: prepRiskLabel.color,
+            stroke: '#241a20',
+            strokeThickness: 3,
+          }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 320));
+          this.uiCamera.ignore(label);
+          this.tileSprites.push(label);
+        }
       }
     }
     this.drawPathPreview();
@@ -549,6 +566,10 @@ class GameScene extends Phaser.Scene {
   private clearTileSprites() {
     for (const sprite of this.tileSprites) sprite.destroy();
     this.tileSprites = [];
+  }
+
+  private shouldShowPrepRiskLabels() {
+    return this.phase === 'preparing' || this.phase === 'wave-complete';
   }
 
   private addTileSprite(key: string, row: number, col: number, yOffset: number, scale: number, depthOffset: number, alpha = 1) {

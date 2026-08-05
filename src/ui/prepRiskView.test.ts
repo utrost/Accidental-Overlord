@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../simulation/state';
+import { createPrepRiskView } from './prepRiskView';
+
+describe('createPrepRiskView', () => {
+  it('summarizes no risk when there is no Treasury or trap maintenance', () => {
+    const state = createInitialGameState();
+
+    expect(createPrepRiskView(state).summary).toBe('Prep: no Treasury risk; no trap maintenance.');
+  });
+
+  it('summarizes Loot at risk from Treasury tiles', () => {
+    const state = createInitialGameState();
+    state.rooms[0][1] = 'treasury';
+    state.resources.loot = 7;
+
+    expect(createPrepRiskView(state).summary).toContain('Risk: 7 Loot in 1 Treasury');
+  });
+
+  it('summarizes armed and fired traps plus Materials needed to rearm', () => {
+    const state = createInitialGameState();
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.traps[0][3] = { kind: 'spike-trap', usesRemaining: 0 };
+
+    expect(createPrepRiskView(state).summary).toContain('Traps: 1 armed / 2 fired — need 2 Materials to fully rearm');
+  });
+
+  it('warns when the next wave can include Scouts because armed traps exist', () => {
+    const state = createInitialGameState();
+    state.wave = 2;
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    expect(createPrepRiskView(state).summary).toContain('Scout risk: armed traps may attract Scouts next wave');
+  });
+
+  it('creates tile labels for Treasury risk and fired trap maintenance', () => {
+    const state = createInitialGameState();
+    state.rooms[0][1] = 'treasury';
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.resources.loot = 5;
+
+    expect(createPrepRiskView(state).tileLabels).toEqual([
+      { row: 0, col: 1, text: 'RISK 5', color: '#ffd86b' },
+      { row: 0, col: 2, text: 'REARM 1M', color: '#b8b1ff' },
+    ]);
+  });
+});

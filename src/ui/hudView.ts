@@ -1,6 +1,7 @@
 import { getRatCapacity, getRoomCounts, resourceLabels } from '../gameLogic';
 import type { GamePhase, GameState } from '../simulation/state';
 import { createThreatSummary } from './heroIntentView';
+import { createPrepRiskView } from './prepRiskView';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
@@ -24,19 +25,25 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity}`;
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
+  const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
-        `${roomSummary}  ${summary}  ${threatSummary}`,
+        [roomSummary, summary, threatSummary, prepRiskSummary].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
         `Phase: ${state.phase}   Mode: ${mode.toUpperCase()}   ${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
         `${roomSummary}   ${summary}   Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
         threatSummary,
+        ...(prepRiskSummary ? [prepRiskSummary] : []),
         'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
       ];
+}
+
+function shouldShowPrepRisk(phase: GamePhase): boolean {
+  return phase === 'preparing' || phase === 'wave-complete';
 }
 
 function compactPhase(phase: GamePhase): string {
