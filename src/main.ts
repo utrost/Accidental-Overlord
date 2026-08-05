@@ -47,6 +47,7 @@ import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
+import { createHeroIntentView } from './ui/heroIntentView';
 import { createTrapMarkerView } from './ui/trapView';
 import './style.css';
 
@@ -75,6 +76,7 @@ class GameScene extends Phaser.Scene {
   private heroes: Hero[] = [];
   private ratSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
   private heroSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
+  private heroLabels = new Map<string, Phaser.GameObjects.Text>();
   private resources: Resources = createInitialResources();
   private stats: RunStats = createInitialRunStats();
   private phase: GamePhase = 'preparing';
@@ -112,6 +114,8 @@ class GameScene extends Phaser.Scene {
     this.configureCamera();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.heroSprites.destroyAll();
+      this.heroLabels.forEach(label => label.destroy());
+      this.heroLabels.clear();
       this.ratSprites.destroyAll();
     });
 
@@ -280,8 +284,18 @@ class GameScene extends Phaser.Scene {
       progress: 0,
       objective,
     };
+    const marker = createHeroIntentView(hero);
+    const label = this.add.text(pos.x, pos.y - 25, marker.label, {
+      fontFamily: 'monospace',
+      fontSize: '11px',
+      color: marker.labelColor,
+      stroke: '#120f16',
+      strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(tileDepth(HERO_ENTRY, 2600));
+    this.uiCamera.ignore(label);
     this.heroes.push(hero);
     this.heroSprites.set(hero.id, sprite);
+    this.heroLabels.set(hero.id, label);
     this.nextHeroId += 1;
     this.redrawTiles();
   }
@@ -376,9 +390,11 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'hero-moved') {
         const sprite = this.heroSprites.get(event.heroId);
         if (sprite) this.tweenEntityToTile(sprite, event.to.row, event.to.col, -11);
+        const label = this.heroLabels.get(event.heroId);
+        if (label) this.tweenHeroLabelToTile(label, event.to.row, event.to.col);
         this.drawPathPreview();
       } else if (event.type === 'hero-defeated') {
-        this.heroSprites.destroy(event.heroId);
+        this.destroyHeroPresentation(event.heroId);
         this.message = event.cause === trapDefinitions['spike-trap'].label
           ? `Hero defeated by ${event.cause}. No loot recovered from the trap.`
           : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
@@ -396,14 +412,15 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'loot-stolen') {
         const sprite = this.heroSprites.get(event.heroId);
         sprite?.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
-        if (event.amount > 0) this.showAlert(event.from.row, event.from.col, `-${event.amount}`);
+        if (event.amount > 0) this.showAlert(event.from.row, event.from.col, 'STEAL');
         else this.showAlert(event.from.row, event.from.col, '0');
         this.message = event.amount > 0
           ? `Thief stole ${event.amount} Loot — intercept them before they escape.`
           : 'Thief found no Loot, but still runs back to spread the story.';
         this.drawPathPreview();
       } else if (event.type === 'hero-escaped') {
-        this.heroSprites.destroy(event.heroId);
+        this.showAlert(HERO_ENTRY.row, HERO_ENTRY.col, 'ESCAPE');
+        this.destroyHeroPresentation(event.heroId);
         this.message = event.stolenLoot > 0
           ? `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`
           : 'A scout or thief escaped empty-handed but spread the story. Rumor rises.';
@@ -681,6 +698,18 @@ class GameScene extends Phaser.Scene {
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + yOffset, duration: 180, ease: 'Sine.easeOut' });
+  }
+
+  private tweenHeroLabelToTile(label: Phaser.GameObjects.Text, row: number, col: number) {
+    const pos = this.tileToScreen(row, col);
+    label.setDepth(tileDepth({ row, col }, 2600));
+    this.tweens.add({ targets: label, x: pos.x, y: pos.y - 25, duration: 180, ease: 'Sine.easeOut' });
+  }
+
+  private destroyHeroPresentation(heroId: string) {
+    this.heroSprites.destroy(heroId);
+    this.heroLabels.get(heroId)?.destroy();
+    this.heroLabels.delete(heroId);
   }
 
   private showAlert(row: number, col: number, text: string) {

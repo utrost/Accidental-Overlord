@@ -14,6 +14,10 @@ describe('hud view model', () => {
     state.guardZones[0][3] = { row: 0, col: 3, radius: 3, capacity: 1 };
     state.traps[0][4] = { kind: 'spike-trap', usesRemaining: 1 };
     state.traps[0][5] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.heroes = [
+      { id: 'hero-1', kind: 'fighter', row: 0, col: 0, hp: 6, progress: 0, objective: { row: 10, col: 10 } },
+      { id: 'hero-2', kind: 'scout', row: 0, col: 1, hp: 4, progress: 0, objective: { row: 0, col: 4 }, escaping: true },
+    ];
     state.creatures = [{ id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 5, cooldown: 0 }];
     state.stats.heroesDefeated = 2;
     state.stats.ratsLost = 1;
@@ -34,6 +38,7 @@ describe('hud view model', () => {
     expect(lines[2]).toContain('Def:2 Rats:1 Surv:2');
     expect(lines[2]).toContain('Loot gained: 9');
     expect(lines[2]).toContain('Materials gained: 4');
+    expect(lines[3]).toBe('Threats: F:1 S:1 Esc:1');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {

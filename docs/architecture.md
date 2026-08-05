@@ -43,6 +43,8 @@ Current source files:
   - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
+- `src/ui/heroIntentView.ts`
+  - Renderer-free hero role labels, intent strings, and active threat summaries.
 - `src/ui/trapView.ts`
   - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
 - `src/phaser/spriteRegistry.ts`
@@ -88,6 +90,7 @@ src/
     InputController.ts      # keyboard/touch/pointer to commands
   ui/
     hudView.ts              # renderer-free HUD text/view model
+    heroIntentView.ts       # renderer-free hero labels/threat summaries
     trapView.ts             # renderer-free trap marker text/presentation state
   gameLogic.ts              # temporary bridge while extracting modules
 ```

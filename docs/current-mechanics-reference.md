@@ -80,6 +80,7 @@ Touch gestures:
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
+- Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout.
 
 ## Resources
 
@@ -507,8 +508,9 @@ Desktop HUD shows:
 - waves survived as `Surv`
 - cumulative Loot gained
 - cumulative Materials gained
+- active threat summary as `Threats: F:n T:n S:n Esc:n`, omitting zero-count roles and using `Threats: none` when no heroes are active
 
-Compact HUD shows the same core state in abbreviated form.
+Compact HUD shows the same core state in abbreviated form and includes the active threat summary on the second line.
 
 ## Known intentional simplifications
 

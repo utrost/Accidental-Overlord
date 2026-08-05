@@ -189,10 +189,13 @@ Rules:
 - Isometric rendering is a projection of a 2D grid.
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
+- Heroes show compact role labels above their markers: `F`, `T`, and `S`.
+- Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
+- Thief, Scout, and escape moments show `STEAL`, `DISARM`, and `ESCAPE` alerts.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text and Spike Trap marker state are built by renderer-free view-model helpers so compact/desktop counters and armed/fired trap readability can be tested without Phaser.
+- HUD text, Spike Trap marker state, and hero intent labels/threat summaries are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
@@ -229,7 +232,7 @@ Covered by Vitest:
 - pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost/disarming, Turnip Box damage, thief target selection/steal/escape behavior, scout trap targeting/trap-aware routing/disarm/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, hero intent/threat summary creation, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 
@@ -252,4 +255,4 @@ While testing manually, note:
 - Are there situations where the hero or rat appears stuck?
 - Is it clear why a placement failed?
 
-These observations should feed Trap v0 and thief readability polish.
+These observations should feed room/guard-zone readability polish.
