@@ -132,12 +132,9 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-Guard-zone polish v1 has started. The first landed steps are Guard-mode placement preview, Rat-mode station-assignment text, and guarded/unguarded rat summary feedback. Remaining guard-zone follow-ups should stay narrow:
+Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and advisory Guard Zone capacity/assignment inspection are now in place. Capacity remains readable but not enforced.
 
-- Add clearer capacity/assignment feedback before deciding whether to enforce hard per-zone capacity.
-- Prefer readable assignment/count feedback before enforcing hard per-zone capacity.
-
-After those follow-ups, revisit this order:
+Recommended next order:
 
 1. **Corridor consequences** — congestion, blocking, or engagement limits once corridor readability is good enough to explain those outcomes.
 2. **Wave composition v1** — more role variation from Rumor thresholds.

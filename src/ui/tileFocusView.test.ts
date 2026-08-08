@@ -45,6 +45,18 @@ describe('createTileFocusView', () => {
       .toBe('Fired Spike Trap: safe until rearmed for 1 Material.');
   });
 
+  it('surfaces guard-zone assignment capacity', () => {
+    const state = createInitialGameState();
+    const zone = { row: 0, col: 1, radius: 3, capacity: 1 };
+    state.guardZones[0][1] = zone;
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0, home: zone },
+    ];
+
+    expect(createTileFocusView(state, { row: 0, col: 1 }).message)
+      .toBe('Guard Zone 0,1: 1/1 assigned (full); radius 3. Capacity is advisory for now.');
+  });
+
   it('returns a highlight color with every message', () => {
     const state = createInitialGameState();
 

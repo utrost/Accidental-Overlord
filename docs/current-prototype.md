@@ -112,6 +112,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Shows a territory radius.
 - In Guard mode, pointer focus previews the territory covered by a prospective Guard Zone before placement.
 - In Rat mode, pointer focus previews whether a prospective rat placement would join a covering Guard Zone, walk home to a nearest outside-radius Guard Zone, or remain unguarded.
+- Inspecting an existing Guard Zone shows assigned/capacity text such as `1/1 assigned (full)` or `2/1 assigned (over capacity; not enforced yet)`.
 - Rats placed near/in a Guard Zone get it as home territory.
 - Guarded rats respond to heroes in that territory and return home when idle.
 - Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.

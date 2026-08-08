@@ -211,7 +211,7 @@ Guard Zones are single-tile markers that create a territory for rats.
 
 - Build cost: 2 Materials.
 - Radius: 3 Manhattan tiles.
-- Capacity value: 1. The value is stored but not yet enforced as a separate station-assignment limit.
+- Capacity value: 1. The value is stored and shown in Guard Zone inspection text, but not yet enforced as a separate station-assignment limit.
 - Placement: dug tile only.
 
 Guard Zone placement fails if:
@@ -223,6 +223,7 @@ Guard Zone placement fails if:
 
 Rat interaction:
 
+- Guard Zone inspection text reports assigned rats vs advisory capacity, including full and over-capacity states.
 - A rat placed inside a Guard Zone uses that zone as home.
 - If not inside a zone, a rat uses the nearest Guard Zone as home when one exists.
 - A rat with a home Guard Zone responds to heroes inside that zone's radius.

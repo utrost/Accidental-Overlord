@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GUARD_ZONE_MATERIAL_COST, GUARD_ZONE_RADIUS } from '../gameLogic';
 import { createInitialGameState } from '../simulation/state';
-import { createGuardZonePreviewView, createGuardZoneSummaryView, createRatStationPreviewView } from './guardZoneView';
+import { createGuardZoneInspectionView, createGuardZonePreviewView, createGuardZoneSummaryView, createRatStationPreviewView } from './guardZoneView';
 
 describe('guard-zone readability view models', () => {
   it('previews a valid guard-zone placement with radius and covered tile count', () => {
@@ -37,6 +37,32 @@ describe('guard-zone readability view models', () => {
     ];
 
     expect(createGuardZoneSummaryView(state)).toBe('Guarded:1 Unguarded:1');
+  });
+
+  it('inspects guard-zone assignment capacity without enforcing it', () => {
+    const state = createInitialGameState();
+    const zone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+    state.guardZones[0][1] = zone;
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0, home: zone },
+    ];
+
+    expect(createGuardZoneInspectionView(state, zone).message).toBe('Guard Zone 0,1: 1/1 assigned (full); radius 3. Capacity is advisory for now.');
+  });
+
+  it('warns when guard-zone assignments exceed advisory capacity', () => {
+    const state = createInitialGameState();
+    const zone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+    state.guardZones[0][1] = zone;
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0, home: zone },
+      { id: 'rat-2', kind: 'rat', row: 0, col: 3, hp: 3, cooldown: 0, home: zone },
+    ];
+
+    const view = createGuardZoneInspectionView(state, zone);
+
+    expect(view.message).toBe('Guard Zone 0,1: 2/1 assigned (over capacity; not enforced yet); radius 3.');
+    expect(view.highlightColor).toBe(0xffe27a);
   });
 
   it('uses placement validation before rat assignment text', () => {

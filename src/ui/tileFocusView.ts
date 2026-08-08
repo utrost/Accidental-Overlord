@@ -3,6 +3,7 @@ import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
+import { createGuardZoneInspectionView } from './guardZoneView';
 
 export type TileFocusView = {
   message: string;
@@ -32,7 +33,10 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
     return view(`${roomDefinitions[room].label}: supports rat capacity.`, 0x9bd78e);
   }
 
-  if (guardZone) return view(`Guard Zone: rats respond within radius ${guardZone.radius}.`, 0xb8b1ff);
+  if (guardZone) {
+    const inspection = createGuardZoneInspectionView(state, guardZone);
+    return view(inspection.message, inspection.highlightColor);
+  }
 
   if (tile.kind === 'rock') return view('Rock: dig to extend the corridor.', 0xffe27a);
   if (tile.kind === 'heart') return view('Turnip Box: protect this heart tile.', 0xff8a3d);

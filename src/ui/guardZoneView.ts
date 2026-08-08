@@ -23,13 +23,20 @@ export type RatStationPreviewView = {
   highlightColor: number;
 };
 
+export type GuardZoneInspectionView = {
+  message: string;
+  highlightColor: number;
+};
+
 export function createGuardZonePreviewView(state: GameState, point: GridPoint): GuardZonePreviewView {
   const tile = state.tiles[point.row]?.[point.col];
   if (!tile || tile.kind !== 'dug') {
     return view('Guard preview: needs dug terrain for a rat territory marker.', 0x8f8a96, []);
   }
-  if (state.guardZones[point.row]?.[point.col]) {
-    return view('Guard preview: this tile already has a Guard Zone.', 0x8f8a96, []);
+  const existingZone = state.guardZones[point.row]?.[point.col];
+  if (existingZone) {
+    const inspection = createGuardZoneInspectionView(state, existingZone);
+    return view(inspection.message, inspection.highlightColor, getGuardZoneCoveredTiles(point, existingZone.radius));
   }
   if (state.resources.materials < GUARD_ZONE_MATERIAL_COST) {
     return view(`Guard preview: needs ${GUARD_ZONE_MATERIAL_COST} Materials to build.`, 0x8f8a96, []);
@@ -47,6 +54,22 @@ export function createGuardZoneSummaryView(state: GameState): string {
   if (state.creatures.length === 0) return 'Guarded:0 Unguarded:0';
   const guarded = state.creatures.filter(creature => creature.home !== undefined).length;
   return `Guarded:${guarded} Unguarded:${state.creatures.length - guarded}`;
+}
+
+export function createGuardZoneInspectionView(state: GameState, zone: GuardZone): GuardZoneInspectionView {
+  const assigned = countAssignedRats(state, zone);
+  const assignmentText = assigned > zone.capacity
+    ? `${assigned}/${zone.capacity} assigned (over capacity; not enforced yet)`
+    : assigned === zone.capacity
+      ? `${assigned}/${zone.capacity} assigned (full)`
+      : `${assigned}/${zone.capacity} assigned (${zone.capacity - assigned} open)`;
+  const suffix = assigned === zone.capacity
+    ? ' Capacity is advisory for now.'
+    : '';
+  return {
+    message: `Guard Zone ${zone.row},${zone.col}: ${assignmentText}; radius ${zone.radius}.${suffix}`,
+    highlightColor: assigned > zone.capacity ? 0xffe27a : 0xb8b1ff,
+  };
 }
 
 export function createRatStationPreviewView(state: GameState, point: GridPoint): RatStationPreviewView {
