@@ -4,6 +4,8 @@ This is the rulebook for the playable greybox prototype. It documents the mechan
 
 For design intent and possible future systems, see [Mechanics Direction](mechanics.md) and [Economy and Combat Design](economy-and-combat.md).
 
+For a player-facing walkthrough, see [Player Guide](player-guide.md).
+
 ## Map and coordinates
 
 - The logical map is a 20×20 grid.

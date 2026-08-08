@@ -4,6 +4,8 @@ This guide describes what is playable right now. It is intentionally factual and
 
 For exact current costs, stats, formulas, rewards, and placement restrictions, see [Current Mechanics Reference](current-mechanics-reference.md).
 
+For a player-facing walkthrough and first-wave recipe, see [Player Guide](player-guide.md).
+
 ## Run locally
 
 ```bash

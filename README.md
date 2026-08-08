@@ -14,6 +14,8 @@ npm run dev
 
 Open the Vite URL, usually `http://localhost:5173/`.
 
+New players should start with the [Player Guide](docs/player-guide.md). It explains the current objective, first-wave recipe, resources, structures, hero roles, and how to diagnose failed waves.
+
 Controls:
 - `D` — dig mode; click/drag rock tiles adjacent to existing corridors/rooms to carve connected corridors.
 - `R` — rat mode; click dug tiles to station autonomous rat defenders for 2 loot.
@@ -32,6 +34,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 ## Design documents
 
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
+- [Player Guide](docs/player-guide.md) — how to play the current greybox, read waves, and improve after failures.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.
 - [Current Mechanics Reference](docs/current-mechanics-reference.md) — exact greybox rulebook: costs, stats, formulas, rewards, placement restrictions, and current simplifications.
 - [Mechanics Direction](docs/mechanics.md) — player verbs, resources, rooms, creatures, heroes, MVP loop.

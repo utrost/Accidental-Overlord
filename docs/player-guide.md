@@ -1,0 +1,244 @@
+# Player Guide
+
+This is the player-facing guide for the current greybox prototype. It explains how to survive a few waves and how to read what the dungeon is telling you. For exact numbers and formulas, see [Current Mechanics Reference](current-mechanics-reference.md). For implementation/testing notes, see [Current Prototype Guide](current-prototype.md).
+
+## Goal
+
+Protect the **Turnip Box** at the center of the cellar.
+
+Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
+
+- **Fighters** go for the Turnip Box.
+- **Thieves** go for Treasury tiles, steal Loot, then try to escape.
+- **Scouts** go for armed Spike Traps, disarm one, then try to escape.
+
+You do not control rats during a wave. Your job is to carve the route, place rooms, station rats, and build traps before pressing wave.
+
+## Start the prototype
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL, usually:
+
+```text
+http://localhost:5173/
+```
+
+Private Alice preview, when deployed:
+
+```text
+http://100.123.149.120:5174/
+```
+
+## Controls
+
+Desktop:
+
+- `D` — Dig mode.
+- `R` — Rat mode.
+- `G` — Guard Zone mode.
+- `S` — Spike Trap mode.
+- `T` — Treasury mode.
+- `L` — Lair mode.
+- `P` — Pan mode.
+- `SPACE` — start the next wave.
+- `H` — spawn one fighter for quick testing.
+- `C` — reset.
+- Mouse wheel or `+` / `-` — zoom.
+
+Compact/mobile buttons:
+
+- `DIG`
+- `RAT`
+- `TRAP`
+- `GUARD`
+- `ROOM` — cycles Treasury/Lair.
+- `PAN`
+- `WAVE`
+- `RESET`
+
+## The three resources
+
+### Loot
+
+Loot is your flexible currency.
+
+Spend it on:
+
+- digging
+- rats
+
+Gain it from:
+
+- rats defeating heroes
+- wave aftermath rewards
+
+### Materials
+
+Materials are your construction resource.
+
+Spend them on:
+
+- Treasury tiles
+- Lair tiles
+- Guard Zones
+- Spike Traps
+- rearming fired Spike Traps
+
+Gain them from:
+
+- digging rock
+- wave aftermath rewards
+
+### Rumor
+
+Rumor is pressure. It is not spendable.
+
+It rises when you dig, defeat heroes, build risky wealth, or let specialists escape. Higher Rumor means more heroes, and later it can add extra thieves or scouts if you have matching Treasury/trap targets.
+
+## First-wave recipe
+
+A simple way to read the loop:
+
+1. Stay in `D` / Dig mode.
+2. Extend the starter corridor a little. Digging costs Loot but produces Materials and Rumor.
+3. Switch to `G` / Guard mode and place a Guard Zone on a dug tile near the expected route.
+4. Switch to `R` / Rat mode and hover dug tiles. The preview explains whether the rat would join a Guard Zone, walk home to one, or remain unguarded.
+5. Place one or two rats.
+6. Press `SPACE` / `WAVE`.
+7. Watch what happens. The prototype is about understanding the result, not perfect play.
+
+If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
+
+## Building a useful dungeon
+
+### Dig corridors intentionally
+
+Dug tiles are the paths heroes and rats can use. Rock blocks movement.
+
+Narrow corridors matter: a narrow choke lets fewer rats attack the same hero at once, while wider junctions allow more rats to pile in. Hover dug tiles to see whether the tile is a narrow choke or wider junction on the current Turnip Box route.
+
+Useful patterns:
+
+- a short approach path from entry
+- one or two defended choke points
+- small side areas for rooms and Guard Zones
+- avoid giant open spaces unless you are testing rat movement
+
+### Use Guard Zones to make rats intentional
+
+A Guard Zone gives rats a home territory.
+
+- In Guard mode, hover a tile to preview the territory before building.
+- In Rat mode, hover before placing a rat to see its expected assignment.
+- Hover an existing Guard Zone to see assigned rats vs. advisory capacity.
+
+Capacity is currently informational, not a hard limit. If a zone says over capacity, the game still allows it, but the text is warning you that the stationing model is getting muddy.
+
+### Use Lairs when you need more rats
+
+Rat capacity starts small. Lair tiles increase total rat capacity.
+
+If rat placement says you need more lair space, build Lair tiles on dug terrain.
+
+### Use Treasury as bait and risk
+
+Treasury tiles increase wave-start Rumor and attract thieves.
+
+When you place Treasury, the message reports:
+
+- connected vault size
+- wave-start Rumor pressure
+- current Loot at risk
+
+A Treasury near a defended route can act as bait. A Treasury far from defenders is an invitation for thieves to steal and escape.
+
+### Use Spike Traps as delay/damage, not income
+
+Spike Traps damage heroes but do not grant immediate Loot when they kill.
+
+- Armed traps show `ARMED`.
+- Fired traps show `FIRED`.
+- In Trap mode, tap a fired trap to spend Materials and rearm it.
+- Scouts can target and disarm armed traps.
+
+Traps are good for softening or redirecting pressure, but they are not a replacement for rat economy.
+
+## Reading waves
+
+The banner and HUD are deliberately blunt.
+
+Watch for:
+
+- `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
+- `RISK n` on Treasury — Loot is exposed there.
+- `REARM nM` on fired traps — Materials needed to fully rearm.
+- Orange path — a thief or scout is escaping to the entry.
+- `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
+
+Wave composition is based on wave number, Rumor, Treasury count, and armed trap count. If you build more valuable or suspicious rooms, expect more specialist trouble later.
+
+## What each hero wants
+
+### Fighter
+
+Fighters are direct. They path to the Turnip Box, fight adjacent rats, and damage the Turnip Box when they reach it.
+
+Counterplay:
+
+- defended chokepoints
+- enough rats near the route
+- wider junctions if you want more rats to engage at once
+
+### Thief
+
+Thieves can appear from wave 2 onward when Treasury exists. They path to reachable Treasury, steal up to 3 Loot, then escape to the entry.
+
+They prefer safer routes around armed Spike Traps when a route exists.
+
+Counterplay:
+
+- place Treasury near defended corridors
+- put Guard Zones where thieves must pass
+- watch orange escape paths and intercept before the thief reaches entry
+
+### Scout
+
+Scouts can appear from wave 3 onward when armed Spike Traps exist. They path to a reachable armed trap, disarm it, then escape to the entry.
+
+They strongly prefer safer routes around non-target armed traps.
+
+Counterplay:
+
+- do not rely on a single exposed trap
+- guard trap approaches
+- rearm fired traps between waves if Materials allow
+
+## How to improve after a failed wave
+
+Ask what actually failed:
+
+- **Heroes reached the Turnip Box:** add rats or improve the defended route.
+- **Rats arrived too late:** move Guard Zones closer to the route or station rats inside coverage.
+- **Rats died quickly:** avoid spreading them too thin; use chokepoints and aftermath rewards to rebuild.
+- **A thief escaped:** move Treasury closer to defenders or guard the escape route.
+- **A scout disarmed traps:** protect trap approaches or use traps as bait instead of the only defense.
+- **No resources left:** dig more carefully; digging gives Materials but also raises Rumor.
+
+## Current greybox limits
+
+This is still a prototype.
+
+- Rooms are single-tile overlays, not shaped room rectangles yet.
+- Guard Zone capacity is advisory, not enforced.
+- Rats are the only defender creature.
+- Fighter, Thief, and Scout are the only hero roles.
+- Spike Trap is the only trap.
+- There is no save/load.
+- There is no sound.
+- Art is temporary/prototype-readable, not final.
+
+Treat every wave as a layout experiment: change the dungeon shape, run the wave, and use the HUD/banner to understand why it worked or failed.
