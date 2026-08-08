@@ -29,6 +29,7 @@ export type PlacementFailureReason =
   | 'heart-tile'
   | 'insufficient-loot'
   | 'insufficient-materials'
+  | 'unsupported-creature'
   | 'rat-capacity-full'
   | 'creature-already-present'
   | 'room-already-present'
@@ -47,6 +48,7 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
   'heart-tile': 'Cannot build on the Turnip Box.',
   'insufficient-loot': 'Not enough Loot.',
   'insufficient-materials': 'Not enough Materials.',
+  'unsupported-creature': 'That creature cannot be directly stationed yet.',
   'rat-capacity-full': 'Need more lair space before stationing another rat.',
   'creature-already-present': 'A creature is already stationed there.',
   'room-already-present': 'A room already occupies that tile.',
@@ -125,6 +127,7 @@ function validateTrapRearm(state: GameState, row: number, col: number): Placemen
 }
 
 function validateCreatureTerrainAndCost(state: GameState, row: number, col: number, creature: CreatureKind): PlacementResult {
+  if (creature !== 'rat') return fail('unsupported-creature');
   if (state.tiles[row][col].kind === 'rock') return fail('not-dug');
   if (state.creatures.some(item => item.row === row && item.col === col)) return fail('creature-already-present');
   if (creature === 'rat' && !canPlaceRat(state.creatures.length, state.rooms)) return fail('rat-capacity-full');

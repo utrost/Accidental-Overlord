@@ -25,27 +25,32 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
   for (const creature of [...state.creatures]) {
     if (!state.creatures.includes(creature)) continue;
 
+    const definition = creatureDefinitions[creature.kind];
     creature.cooldown = Math.max(0, creature.cooldown - dt);
     const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
 
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
       moveCreatureToward(state, creature, target, events);
-      creature.cooldown = creatureDefinitions.rat.moveCooldown;
+      creature.cooldown = definition.moveCooldown;
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
-      damageHero(state, target, creatureDefinitions.rat.damage, 'rat swarm', events);
+      damageHero(state, target, definition.damage, creatureAttackCause(creature), events);
       ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
-      creature.cooldown = creatureDefinitions.rat.attackCooldown;
+      creature.cooldown = definition.attackCooldown;
     } else if (target && creature.cooldown === 0) {
-      creature.cooldown = creatureDefinitions.rat.attackCooldown;
+      creature.cooldown = definition.attackCooldown;
     } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
       moveCreatureToward(state, creature, creature.home!, events);
-      creature.cooldown = creatureDefinitions.rat.moveCooldown;
+      creature.cooldown = definition.moveCooldown;
     }
   }
 }
 
 function canRatEngageHeroAtTile(state: GameState, hero: HeroState, engagementsByHero: Map<string, number>): boolean {
   return (engagementsByHero.get(hero.id) ?? 0) < getRatEngagementLimitAt(state, hero);
+}
+
+function creatureAttackCause(creature: CreatureState): string {
+  return creature.kind === 'rat' ? 'rat swarm' : `${creatureDefinitions[creature.kind].label} stab`;
 }
 
 function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
@@ -182,7 +187,7 @@ function damageCreature(state: GameState, creature: CreatureState, amount: numbe
   if (creature.hp > 0) return;
 
   state.creatures = state.creatures.filter(item => item !== creature);
-  markRatLost(state.stats);
+  if (creature.kind === 'rat') markRatLost(state.stats);
   events.push({ type: 'creature-lost', creatureId: creature.id });
 }
 

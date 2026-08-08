@@ -65,7 +65,7 @@ Use TypeScript modules containing JSON-shaped objects first. They can later be c
 src/content/
   schema.ts      # reusable definition types and JSON compatibility helper
   heroes.ts      # fighter, thief, scout
-  creatures.ts   # rat
+  creatures.ts   # rat, goblin
   rooms.ts       # treasury, lair
   traps.ts       # spike-trap
   tiles.ts       # rock, dug, heart
@@ -119,7 +119,7 @@ type CreatureDefinition = {
   damage: number;
   moveCooldown: number;
   attackCooldown: number;
-  role: 'swarm-defender';
+  role: 'swarm-defender' | 'guard-skirmisher';
   presentation: PresentationDefinition;
 };
 ```

@@ -89,6 +89,17 @@ describe('applyGameCommand', () => {
     expect(state.resources.loot).toBe(beforeLoot - (creatureDefinitions.rat.cost.loot ?? 0));
   });
 
+  it('rejects direct goblin placement instead of silently creating a rat', () => {
+    const state = createInitialGameState();
+    const beforeLoot = state.resources.loot;
+
+    const result = applyGameCommand(state, { type: 'place-creature', row: 0, col: 1, creature: 'goblin' });
+
+    expect(result).toEqual({ ok: false, reason: 'unsupported-creature', message: 'That creature cannot be directly stationed yet.', events: [{ type: 'message', text: 'That creature cannot be directly stationed yet.' }] });
+    expect(state.creatures).toHaveLength(0);
+    expect(state.resources.loot).toBe(beforeLoot);
+  });
+
   it('manually rearms a fired spike trap by spending reset materials', () => {
     const state = createInitialGameState();
     state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 0 };

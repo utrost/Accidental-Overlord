@@ -44,7 +44,7 @@ import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
-import type { CreatureState, GameState, HeroState } from './simulation/state';
+import type { CreatureKind, CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
@@ -388,17 +388,18 @@ class GameScene extends Phaser.Scene {
       : `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
     if (!result.ok || !result.placedCreature) return;
 
-    this.createRatPresentation(result.placedCreature.id, row, col);
+    this.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, row, col);
     this.nextRatId += 1;
   }
 
-  private createRatPresentation(creatureId: string, row: number, col: number) {
-    const ratDefinition = creatureDefinitions.rat;
+  private createCreaturePresentation(creatureId: string, kind: CreatureKind, row: number, col: number) {
+    const definition = creatureDefinitions[kind];
     const pos = this.tileToScreen(row, col);
-    const sprite = this.add.circle(pos.x, pos.y - 10, 9, ratDefinition.presentation.color, 1)
-      .setStrokeStyle(2, ratDefinition.presentation.strokeColor ?? 0xffffff)
+    const radius = kind === 'goblin' ? 8 : 9;
+    const sprite = this.add.circle(pos.x, pos.y - 10, radius, definition.presentation.color, 1)
+      .setStrokeStyle(2, definition.presentation.strokeColor ?? 0xffffff)
       .setDepth(tileDepth({ row, col }, 2500));
-    this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.tweens.add({ targets: sprite, scale: kind === 'goblin' ? 1.08 : 1.12, duration: kind === 'goblin' ? 520 : 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
   }
@@ -493,11 +494,13 @@ class GameScene extends Phaser.Scene {
           : 'A scout or thief escaped empty-handed but spread the story. Rumor rises.';
       } else if (event.type === 'creature-lost') {
         this.ratSprites.destroy(event.creatureId);
-        this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
+        this.message = 'A defender died heroically, which is probably not a sentence the farmer expected.';
       } else if (event.type === 'creature-attracted') {
-        this.createRatPresentation(event.creatureId, event.at.row, event.at.col);
-        this.showAlert(event.at.row, event.at.col, '+RAT');
-        this.message = 'The dungeon smells promising. A rat moved in for free.';
+        this.createCreaturePresentation(event.creatureId, event.creature, event.at.row, event.at.col);
+        this.showAlert(event.at.row, event.at.col, `+${creatureDefinitions[event.creature].label.split(' ')[0].toUpperCase()}`);
+        this.message = event.creature === 'goblin'
+          ? 'The dungeon looks organized enough to hire trouble. A goblin moved in for free.'
+          : 'The dungeon smells promising. A rat moved in for free.';
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'game-over') {

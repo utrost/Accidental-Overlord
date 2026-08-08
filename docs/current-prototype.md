@@ -108,16 +108,19 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Adds rat capacity.
 - Connected Lair footprints of two or more tiles add a small extra capacity bonus.
 - Current capacity formula: base capacity plus Lair tile count plus one bonus for each connected Lair footprint of at least two tiles.
-- Adds monster attraction for passive rat arrivals after waves.
+- Adds monster attraction for passive rat/goblin arrivals after waves.
 
 ### Monster attraction
 
 - Calculated from `Lair tiles × 2 + connected Lair bonus + Treasury tiles + Guard Zones`.
-- Shown in prep/wave-complete HUD text with a factor breakdown.
+- Shown in prep/wave-complete HUD text with a factor breakdown and arrival candidates.
 - Checked only when a wave completes.
-- Each full 4 attraction can bring one free rat, capped at 2 passive rats per wave.
-- Passive rats require open rat capacity and an unoccupied Lair tile.
-- Attracted rats cost no Loot and use the same rat/Guard Zone behavior as manually stationed rats.
+- Each full 4 general attraction can bring one free rat.
+- From wave 2 onward, guarded Lair space plus Treasury/Guard appeal can attract one Goblin Stabber.
+- Passive attraction is capped at 2 creatures per wave.
+- Passive arrivals require open Lair-derived creature capacity and an unoccupied Lair tile.
+- Goblins prefer guarded Lair beds; rats use remaining free Lair beds.
+- Attracted creatures cost no Loot and use the same autonomous creature/Guard Zone behavior as manually stationed rats.
 
 ### Guard Zone
 
@@ -155,6 +158,13 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Fights heroes autonomously.
 - If assigned to a Guard Zone, responds within that territory.
 - Can die; lost rats are tracked in run summary.
+
+### Goblin Stabber
+
+- Arrives passively from monster attraction; there is no direct Goblin placement mode yet.
+- Wants guarded Lair space and enough Treasury/Guard appeal, so it is a first test of creature preference rather than pure population growth.
+- Has its own content-defined HP, movement cooldown, attack cooldown, damage, role, and presentation color.
+- Uses the same current autonomous creature loop as rats: respond to Guard Zone territory, move toward heroes, fight adjacent heroes, and return home when idle.
 
 ### Hero / Fighter
 

@@ -12,6 +12,17 @@ export const creatureDefinitions = {
     role: 'swarm-defender',
     presentation: { color: 0xc76dff, strokeColor: 0xf3d4ff },
   },
+  goblin: {
+    id: 'goblin',
+    label: 'Goblin Stabber',
+    hp: 4,
+    cost: { loot: 4 },
+    damage: 3,
+    moveCooldown: 0.35,
+    attackCooldown: 0.8,
+    role: 'guard-skirmisher',
+    presentation: { color: 0x78d66b, strokeColor: 0xe1ffd9 },
+  },
 } as const satisfies ContentRegistry<CreatureDefinition>;
 
 export type CreatureContentId = keyof typeof creatureDefinitions;

@@ -95,9 +95,16 @@ describe('placement validation', () => {
     expect(validatePlacement(state, { type: 'place-creature', row: 0, col: 3, creature: 'rat' })).toEqual({ ok: false, reason: 'insufficient-loot' });
   });
 
+  it('rejects direct goblin placement because goblins are passive-attraction only for now', () => {
+    const state = createInitialGameState();
+
+    expect(validatePlacement(state, { type: 'place-creature', row: 0, col: 1, creature: 'goblin' })).toEqual({ ok: false, reason: 'unsupported-creature' });
+  });
+
   it('maps failure reasons to readable player messages', () => {
     expect(placementFailureMessages['not-dug']).toBe('Needs a dug tile.');
     expect(placementFailureMessages['not-adjacent-to-dungeon']).toContain('existing corridor or room');
     expect(placementFailureMessages['rat-capacity-full']).toContain('lair');
+    expect(placementFailureMessages['unsupported-creature']).toContain('directly stationed');
   });
 });

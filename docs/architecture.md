@@ -22,7 +22,7 @@ Current source files:
 - `src/content/balance.ts`
   - Centralized global tuning: initial resources, Turnip Box HP, and wave limits/spawn timing.
 - `src/content/schema.ts`, `src/content/heroes.ts`, `src/content/creatures.ts`, `src/content/rooms.ts`, `src/content/tiles.ts`, `src/content/traps.ts`
-  - JSON-compatible content registry for current fighter/thief/scout/rat/rooms/terrain/traps and future content additions.
+  - JSON-compatible content registry for current fighter/thief/scout/rat/goblin/rooms/terrain/traps and future content additions.
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/state.ts`

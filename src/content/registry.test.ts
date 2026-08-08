@@ -19,7 +19,7 @@ describe('content registries', () => {
 
   it('defines the current hero, creature, room, tile, and trap ids in standard registries', () => {
     expect(contentIds(heroDefinitions)).toEqual(['fighter', 'scout', 'thief']);
-    expect(contentIds(creatureDefinitions)).toEqual(['rat']);
+    expect(contentIds(creatureDefinitions)).toEqual(['goblin', 'rat']);
     expect(contentIds(roomDefinitions)).toEqual(['lair', 'treasury']);
     expect(contentIds(tileDefinitions)).toEqual(['dug', 'heart', 'rock']);
     expect(contentIds(trapDefinitions)).toEqual(['spike-trap']);
@@ -42,10 +42,14 @@ describe('content registries', () => {
     });
   });
 
-  it('captures current rat and room tuning as content data', () => {
+  it('captures current creature and room tuning as content data', () => {
     expect(creatureDefinitions.rat).toMatchObject({
       id: 'rat', label: 'Rat', hp: 5, damage: 2, moveCooldown: 0.45, attackCooldown: 0.7,
       cost: { loot: 2 }, role: 'swarm-defender',
+    });
+    expect(creatureDefinitions.goblin).toMatchObject({
+      id: 'goblin', label: 'Goblin Stabber', hp: 4, damage: 3, moveCooldown: 0.35, attackCooldown: 0.8,
+      cost: { loot: 4 }, role: 'guard-skirmisher',
     });
     expect(roomDefinitions.treasury).toMatchObject({ id: 'treasury', label: 'Treasury', materialCost: 4, effects: { waveRumor: 1 } });
     expect(roomDefinitions.lair).toMatchObject({ id: 'lair', label: 'Lair', materialCost: 3, effects: { ratCapacity: 1 } });

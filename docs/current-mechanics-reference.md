@@ -216,9 +216,9 @@ Room placement fails if:
 
 ## Monster attraction
 
-Monster attraction is the first passive creature-growth mechanic. It exists so the player can build a dungeon that draws defenders over time instead of only buying rats directly.
+Monster attraction is the first passive creature-growth mechanic. It exists so the player can build a dungeon that draws defenders over time instead of only buying rats directly. Monster roster v1 keeps the visible total attraction score, but arrivals are chosen from a small deterministic profile instead of always becoming rats.
 
-Current attraction score:
+Current visible attraction score:
 
 ```text
 attraction = Lair tiles × 2 + connected Lair footprint bonus + Treasury tiles + Guard Zones
@@ -227,13 +227,15 @@ attraction = Lair tiles × 2 + connected Lair footprint bonus + Treasury tiles +
 Wave-completion arrival rules:
 
 - Checked only when a wave completes.
-- Each full 4 attraction can bring one rat.
-- At most 2 rats can arrive from attraction after one wave.
-- Attraction cannot exceed open rat capacity.
-- Rats arrive only on unoccupied Lair tiles.
-- If there is no open capacity or no free Lair tile, no rat arrives.
-- Attracted rats cost no Loot; they are the passive counterpart to direct Rat-mode placement.
-- Attracted rats still use normal rat state and guard-zone home assignment.
+- Each full 4 general attraction can bring one rat.
+- From wave 2 onward, goblin interest can bring one Goblin Stabber when the dungeon has a guarded Lair bed and enough Treasury/Guard appeal.
+- At most 2 creatures can arrive from attraction after one wave.
+- Passive arrivals cannot exceed open Lair-derived creature capacity.
+- Passive arrivals require unoccupied Lair tiles.
+- Goblins prefer a guarded Lair tile; rats use remaining free Lair tiles.
+- If there is no open capacity or no free Lair tile, no creature arrives.
+- Attracted creatures cost no Loot; rats remain the direct Rat-mode placement creature.
+- Attracted creatures use normal creature state and guard-zone home assignment.
 
 ## Guard Zones
 
@@ -528,7 +530,7 @@ Wave completion:
 - Occurs when all scheduled wave heroes have spawned and no heroes remain.
 - Phase changes to `wave-complete`.
 - Wave aftermath reward is paid once.
-- Monster attraction is checked once and can add passive free rats before the next prep phase continues.
+- Monster attraction is checked once and can add passive free rats and Goblin Stabbers before the next prep phase continues.
 - Starting another wave is allowed.
 
 ## Turnip Box and game over

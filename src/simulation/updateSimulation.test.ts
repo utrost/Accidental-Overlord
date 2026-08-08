@@ -32,6 +32,18 @@ function rat(overrides: Partial<CreatureState> = {}): CreatureState {
   };
 }
 
+function goblin(overrides: Partial<CreatureState> = {}): CreatureState {
+  return {
+    id: 'goblin-1',
+    kind: 'goblin',
+    row: 0,
+    col: 1,
+    hp: creatureDefinitions.goblin.hp,
+    cooldown: 0,
+    ...overrides,
+  };
+}
+
 describe('updateSimulation', () => {
   it('moves a guarded rat toward a hero inside its territory and emits a creature-moved event', () => {
     const state = createInitialGameState();
@@ -56,6 +68,29 @@ describe('updateSimulation', () => {
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 2);
     expect(state.stats.heroesDefeated).toBe(1);
     expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'rat swarm' });
+  });
+
+  it('uses goblin content stats when a goblin attacks a hero', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1 })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.goblin.damage);
+    expect(state.creatures[0].cooldown).toBe(creatureDefinitions.goblin.attackCooldown);
+  });
+
+  it('removes defeated goblins without counting them as lost rats', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1, hp: heroDefinitions.fighter.attackDamage })];
+    state.heroes = [fighter({ row: 0, col: 2, progress: heroDefinitions.fighter.attackInterval })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.creatures).toEqual([]);
+    expect(state.stats.ratsLost).toBe(0);
+    expect(events).toContainEqual({ type: 'creature-lost', creatureId: 'goblin-1' });
   });
 
   it('lets only one rat attack a hero in a narrow single-tile corridor', () => {
@@ -310,10 +345,11 @@ describe('updateSimulation', () => {
     const events = updateSimulation(state, 0);
 
     expect(state.phase).toBe('wave-complete');
-    expect(state.creatures).toHaveLength(1);
-    const attractionEvent = events.find(event => event.type === 'creature-attracted');
-    expect(attractionEvent).toMatchObject({ type: 'creature-attracted', creatureId: 'attracted-rat-2-1', creature: 'rat' });
-    expect(state.creatures[0]).toMatchObject({ id: 'attracted-rat-2-1', kind: 'rat', row: attractionEvent?.at.row, col: attractionEvent?.at.col });
+    expect(state.creatures).toHaveLength(2);
+    expect(events).toContainEqual({ type: 'creature-attracted', creatureId: 'attracted-goblin-2-1', creature: 'goblin', at: { row: 0, col: 1 } });
+    expect(events).toContainEqual({ type: 'creature-attracted', creatureId: 'attracted-rat-2-2', creature: 'rat', at: { row: 0, col: 2 } });
+    expect(state.creatures[0]).toMatchObject({ id: 'attracted-goblin-2-1', kind: 'goblin', row: 0, col: 1 });
+    expect(state.creatures[1]).toMatchObject({ id: 'attracted-rat-2-2', kind: 'rat', row: 0, col: 2 });
 
     const secondEvents = updateSimulation(state, 0);
     expect(secondEvents.some(event => event.type === 'creature-attracted')).toBe(false);

@@ -16,7 +16,7 @@ The repo has a first playable greybox prototype:
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
-- Monster attraction v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats after completed waves when capacity and Lair beds are open.
+- Monster attraction v2 / Monster roster v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats or Goblin Stabbers after completed waves when capacity and Lair beds are open. Goblins require wave 2+, guarded Lair space, and enough Treasury/Guard appeal.
 - Guard Zones v0: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
@@ -146,9 +146,11 @@ Recently landed follow-ups:
 - **Specialist readability pass v1** — prep/wave-complete HUD previews next wave composition and explains the Rumor/Treasury/trap reasons before the player commits.
 - **Room footprint/path/specialist tuning v1** — connected Lair footprints grant a small capacity bonus, armed traps get prep `PATH +` route-cost labels, and specialist planning counts only reachable Treasury/trap targets.
 - **Monster attraction v1** — rooms/guards now create a readable attraction score and completed waves can passively bring rats into open Lair capacity.
+- **Monster roster v1** — passive attraction can now choose Goblin Stabbers as a second creature type when guarded Lair space plus Treasury/Guard appeal make the dungeon look organized enough.
 
 Recommended next order:
 
-1. **Mechanics discussion checkpoint** — decide whether attraction should stay rat-only, gain monster types, or become a broader ecology score.
-2. **Monster roster v1** — add one non-rat attracted creature only after attraction pacing feels right.
-3. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
+1. **Creature ability seam v1** — add content-defined passive ability ids without turning them into one-off conditionals.
+2. **Rat swarm bite** — first passive ability: rat groups become better than isolated rats in chokepoints.
+3. **Goblin ambush / first strike** — second passive ability: guarded goblins punish heroes entering their territory.
+4. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.

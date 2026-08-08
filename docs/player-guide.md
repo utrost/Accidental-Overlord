@@ -144,7 +144,7 @@ Rat capacity starts small. Lair tiles increase total rat capacity, and connected
 
 If rat placement says you need more lair space, build Lair tiles on dug terrain.
 
-Lairs also create monster attraction. After a wave, enough attraction can bring rats for free if capacity and unoccupied Lair tiles are open.
+Lairs also create monster attraction. After a wave, enough attraction can bring creatures for free if capacity and unoccupied Lair tiles are open.
 
 Current attraction score:
 
@@ -152,7 +152,7 @@ Current attraction score:
 Lair tiles × 2 + connected Lair bonus + Treasury tiles + Guard Zones
 ```
 
-Every full 4 attraction can attract one rat after a wave, capped at 2 passive rats per wave. This makes Lairs the habitat, Treasury the bait, and Guard Zones the promise of safety.
+Every full 4 general attraction can attract a rat after a wave. From wave 2 onward, a guarded Lair plus Treasury/Guard appeal can attract a Goblin Stabber. Passive attraction is capped at 2 creatures per wave. This makes Lairs the habitat, Treasury the bait, and Guard Zones the promise of safety.
 
 ### Use Treasury as bait and risk
 
@@ -189,7 +189,7 @@ Watch for:
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
-- `Attraction: ...` — whether your rooms can passively draw free rats after the next completed wave.
+- `Attraction: ...` — whether your rooms can passively draw free rats or goblins after the next completed wave.
 - Orange path — a thief or scout is escaping to the entry.
 - `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
 
