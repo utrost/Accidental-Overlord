@@ -142,9 +142,10 @@ Recently landed follow-ups:
 - **Wave composition v1** — more role variation from Rumor thresholds.
 - **Broader path-cost tuning** — thieves now prefer safer routes around armed traps when another route exists; fighters remain direct and scouts keep trap-target semantics.
 - **Room/Treasury placement polish v1** — Treasury placement explains connected vault size, wave-start Rumor pressure, and Loot risk.
+- **Specialist readability pass v1** — prep/wave-complete HUD previews next wave composition and explains the Rumor/Treasury/trap reasons before the player commits.
 
 Recommended next order:
 
-1. **Specialist readability pass** — preview or HUD text that explains why the next wave includes extra thieves/scouts before pressing wave.
-2. **Room shape/footprint experiment** — start tiny with Treasury/Lair rectangles or adjacency bonuses, still without a full room editor.
-3. **Trap/path readability overlay** — show how armed traps affect Scout/Thief routing before the wave starts.
+1. **Room shape/footprint experiment** — start tiny with Treasury/Lair rectangles or adjacency bonuses, still without a full room editor.
+2. **Trap/path readability overlay** — show how armed traps affect Scout/Thief routing before the wave starts.
+3. **Specialist counterplay tuning** — only after preview/path readability show whether thieves/scouts are too punishing or too easy.

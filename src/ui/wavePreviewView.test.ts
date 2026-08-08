@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../simulation/state';
+import { createWavePreviewView } from './wavePreviewView';
+
+describe('wave preview view model', () => {
+  it('summarizes the next basic fighter wave during prep', () => {
+    const state = createInitialGameState();
+
+    const preview = createWavePreviewView(state);
+
+    expect(preview.summary).toBe('Next wave: 3 heroes — 3 fighters.');
+    expect(preview.reason).toBe('Why: Wave 1, Rumor 0, no Treasury, no armed traps.');
+  });
+
+  it('previews one thief when the next wave can target Treasury', () => {
+    const state = createInitialGameState();
+    state.wave = 1;
+    state.resources.rumor = 4;
+    state.rooms[0][1] = 'treasury';
+
+    const preview = createWavePreviewView(state);
+
+    expect(preview.summary).toBe('Next wave: 5 heroes — 4 fighters, 1 thief.');
+    expect(preview.reason).toBe('Why: Wave 2, effective Rumor 5 after Treasury pressure, 1 Treasury, no armed traps.');
+  });
+
+  it('previews extra specialists at higher Rumor when matching targets exist', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.resources.rumor = 13;
+    state.rooms[0][1] = 'treasury';
+    state.rooms[0][2] = 'treasury';
+    state.traps[0][3] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.traps[0][4] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    const preview = createWavePreviewView(state);
+
+    expect(preview.summary).toBe('Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 15 after Treasury pressure, 2 Treasuries, 2 armed traps.');
+  });
+
+  it('hides during active waves and game over', () => {
+    const active = createInitialGameState();
+    active.phase = 'wave-active';
+    const gameOver = createInitialGameState();
+    gameOver.phase = 'game-over';
+
+    expect(createWavePreviewView(active).summary).toBe('');
+    expect(createWavePreviewView(gameOver).summary).toBe('');
+  });
+});

@@ -3,6 +3,7 @@ import type { GamePhase, GameState } from '../simulation/state';
 import { createThreatSummary } from './heroIntentView';
 import { createGuardZoneSummaryView } from './guardZoneView';
 import { createPrepRiskView } from './prepRiskView';
+import { createWavePreviewView } from './wavePreviewView';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
@@ -28,11 +29,12 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';
+  const wavePreview = shouldShowPrepRisk(state.phase) ? createWavePreviewView(state) : { summary: '', reason: '' };
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
-        [roomSummary, summary, threatSummary, prepRiskSummary].filter(Boolean).join('  '),
+        [roomSummary, summary, threatSummary, prepRiskSummary, wavePreview.summary].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
@@ -40,6 +42,7 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
         `${roomSummary}   ${summary}   Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
         threatSummary,
         ...(prepRiskSummary ? [prepRiskSummary] : []),
+        ...(wavePreview.summary ? [wavePreview.summary, wavePreview.reason] : []),
         'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
       ];
 }

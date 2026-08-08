@@ -694,6 +694,7 @@ class GameScene extends Phaser.Scene {
 
   private updateHud() {
     this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact() }));
+    this.banner.setY(this.hud.y + this.hud.height + (this.isCompact() ? 8 : 12));
     this.banner.setText(this.message);
   }
 

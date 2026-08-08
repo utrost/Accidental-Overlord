@@ -70,7 +70,7 @@ Put these in pure modules:
 - placement validation
 - command result/failure reasons
 - isometric coordinate math
-- renderer-free UI view models such as HUD lines, hero intent labels, tile focus hints, and prep risk summaries
+- renderer-free UI view models such as HUD lines, next-wave previews, hero intent labels, tile focus hints, and prep risk summaries
 
 ## What belongs in Phaser code
 
@@ -240,7 +240,7 @@ Completed architecture-slice steps:
 13. `src/simulation/pathfinding.ts` generalizes grid pathfinding behind the compatibility `findPath(...)` helper.
 14. `src/simulation/objectives.ts` centralizes fighter/thief/scout spawn objectives and thief/scout escaping active objectives.
 15. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
-16. `src/ui/heroIntentView.ts`, `src/ui/trapView.ts`, `src/ui/tileFocusView.ts`, and `src/ui/prepRiskView.ts` keep current readability/HUD decisions testable without Phaser.
+16. `src/ui/heroIntentView.ts`, `src/ui/trapView.ts`, `src/ui/tileFocusView.ts`, `src/ui/prepRiskView.ts`, and `src/ui/wavePreviewView.ts` keep current readability/HUD decisions testable without Phaser.
 
 Remaining extraction before heavier feature growth:
 

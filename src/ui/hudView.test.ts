@@ -42,6 +42,8 @@ describe('hud view model', () => {
     expect(lines[4]).toContain('Risk: 7 Loot in 1 Treasury');
     expect(lines[4]).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
     expect(lines[4]).toContain('Scout risk');
+    expect(lines[5]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
+    expect(lines[6]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap.');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {
@@ -57,6 +59,7 @@ describe('hud view model', () => {
     expect(lines[0]).toContain('L:3 M:4 R:5');
     expect(lines[0]).toContain('W:2');
     expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
+    expect(lines[1]).toContain('Next wave: 6 heroes — 6 fighters.');
   });
 
   it('omits prep risk from active-wave HUD lines', () => {
@@ -68,5 +71,6 @@ describe('hud view model', () => {
     const lines = createHudLines({ state, mode: 'dig', compact: false });
 
     expect(lines.some(line => line.includes('Prep:'))).toBe(false);
+    expect(lines.some(line => line.includes('Next wave:'))).toBe(false);
   });
 });

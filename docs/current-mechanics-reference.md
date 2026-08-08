@@ -80,6 +80,8 @@ Touch gestures:
 - Desktop initial zoom: 0.95.
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
+- During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
+- The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, Treasury count, and armed trap count.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
@@ -472,6 +474,14 @@ Starting a wave:
 7. Heroes are scheduled to spawn 650 ms apart.
 8. The banner reports the wave size and specialist counts if relevant.
 
+Next-wave preview:
+
+- Shown only during `preparing` and `wave-complete`.
+- Uses `nextWave = current wave + 1`.
+- Uses `effectiveRumor = current Rumor + Treasury tile count`, matching the wave-start Treasury Rumor pressure before the wave plan is created.
+- Uses current Treasury count and current armed trap count.
+- Hidden during `wave-active` and `game-over`.
+
 Wave size formula:
 
 ```text
@@ -525,8 +535,9 @@ Desktop HUD shows:
 - cumulative Materials gained
 - active threat summary as `Threats: F:n T:n S:n Esc:n`, omitting zero-count roles and using `Threats: none` when no heroes are active
 - prep risk summary during `preparing` and `wave-complete`: Treasury Loot at risk, armed/fired trap counts, Materials needed to rearm all fired traps, and Scout risk when the next wave can include Scouts
+- next-wave preview during `preparing` and `wave-complete`: `Next wave: ...` plus a desktop `Why: ...` line explaining wave number, effective Rumor, Treasury count, and armed trap count; compact HUD includes the `Next wave:` summary on its second line
 
-Compact HUD shows the same core state in abbreviated form and includes the active threat summary plus prep risk summary on the second line when applicable.
+Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, and next-wave summary on the second line when applicable.
 
 ## Known intentional simplifications
 

@@ -173,13 +173,15 @@ The banner and HUD are deliberately blunt.
 
 Watch for:
 
+- `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
+- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, Treasury count, and armed trap count driving that preview.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
 - Orange path — a thief or scout is escaping to the entry.
 - `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
 
-Wave composition is based on wave number, Rumor, Treasury count, and armed trap count. If you build more valuable or suspicious rooms, expect more specialist trouble later.
+Wave composition is based on wave number, Rumor, Treasury count, and armed trap count. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing.
 
 ## What each hero wants
 

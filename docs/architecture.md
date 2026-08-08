@@ -51,6 +51,8 @@ Current source files:
   - Renderer-free tile focus/corridor-danger hint view model for rock, route, Treasury, Guard Zone, and trap state.
 - `src/ui/prepRiskView.ts`
   - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
+- `src/ui/wavePreviewView.ts`
+  - Renderer-free next-wave summary/reason view model for prep and wave-complete HUD readability.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
@@ -98,6 +100,7 @@ src/
     trapView.ts             # renderer-free trap marker text/presentation state
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
+    wavePreviewView.ts      # renderer-free next-wave composition preview
   gameLogic.ts              # temporary bridge while extracting modules
 ```
 
