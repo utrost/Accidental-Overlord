@@ -190,6 +190,8 @@ Watch for:
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
 - `Attraction: ...` — whether your rooms can passively draw free rats or goblins after the next completed wave.
+- Rat groups bite harder when more than one rat surrounds the same hero.
+- Guarded goblins hit harder when they ambush heroes inside their home Guard Zone.
 - Orange path — a thief or scout is escaping to the entry.
 - `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
 

@@ -10,6 +10,7 @@ export const creatureDefinitions = {
     moveCooldown: 0.45,
     attackCooldown: 0.7,
     role: 'swarm-defender',
+    abilities: ['swarm-bite'],
     presentation: { color: 0xc76dff, strokeColor: 0xf3d4ff },
   },
   goblin: {
@@ -21,6 +22,7 @@ export const creatureDefinitions = {
     moveCooldown: 0.35,
     attackCooldown: 0.8,
     role: 'guard-skirmisher',
+    abilities: ['guard-ambush'],
     presentation: { color: 0x78d66b, strokeColor: 0xe1ffd9 },
   },
 } as const satisfies ContentRegistry<CreatureDefinition>;

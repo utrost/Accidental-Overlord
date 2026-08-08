@@ -120,6 +120,7 @@ type CreatureDefinition = {
   moveCooldown: number;
   attackCooldown: number;
   role: 'swarm-defender' | 'guard-skirmisher';
+  abilities: Array<'swarm-bite' | 'guard-ambush'>;
   presentation: PresentationDefinition;
 };
 ```
@@ -178,7 +179,7 @@ Tests should prove:
 2. Every hero kind used in wave composition has a definition.
 3. Every creature kind used in simulation has a definition.
 4. Every room kind used in placement has a definition.
-5. Current fighter/thief/scout/rat behavior still reads from definitions.
+5. Current fighter/thief/scout/rat/goblin behavior still reads from definitions.
 6. Spike Trap v0 is defined as content data and interpreted by simulation trigger code, not scattered inline constants.
 
 ## Maintenance policy

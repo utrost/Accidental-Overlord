@@ -147,10 +147,10 @@ Recently landed follow-ups:
 - **Room footprint/path/specialist tuning v1** — connected Lair footprints grant a small capacity bonus, armed traps get prep `PATH +` route-cost labels, and specialist planning counts only reachable Treasury/trap targets.
 - **Monster attraction v1** — rooms/guards now create a readable attraction score and completed waves can passively bring rats into open Lair capacity.
 - **Monster roster v1** — passive attraction can now choose Goblin Stabbers as a second creature type when guarded Lair space plus Treasury/Guard appeal make the dungeon look organized enough.
+- **Creature abilities v1** — content-defined passive abilities now make rat groups bite harder and guarded goblins ambush harder inside their home territory.
 
 Recommended next order:
 
-1. **Creature ability seam v1** — add content-defined passive ability ids without turning them into one-off conditionals.
-2. **Rat swarm bite** — first passive ability: rat groups become better than isolated rats in chokepoints.
-3. **Goblin ambush / first strike** — second passive ability: guarded goblins punish heroes entering their territory.
-4. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
+1. **Creature ability readability v1** — add combat-event text/alerts that surface swarm and ambush moments without clutter.
+2. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
+3. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.

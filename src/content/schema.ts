@@ -9,6 +9,7 @@ export type ResourceCost = {
 export type ObjectiveId = 'turnip-box' | 'treasury' | 'trap' | 'escape';
 export type HeroAbilityId = 'melee-attack' | 'steal-loot' | 'disarm-trap' | 'escape';
 export type CreatureRoleId = 'swarm-defender' | 'guard-skirmisher';
+export type CreatureAbilityId = 'swarm-bite' | 'guard-ambush';
 export type TrapTriggerId = 'hero-enters-tile';
 
 export type PresentationDefinition = {
@@ -41,6 +42,7 @@ export type CreatureDefinition = {
   moveCooldown: number;
   attackCooldown: number;
   role: CreatureRoleId;
+  abilities: CreatureAbilityId[];
   presentation: PresentationDefinition;
 };
 

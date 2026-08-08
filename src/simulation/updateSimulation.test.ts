@@ -103,7 +103,58 @@ describe('updateSimulation', () => {
 
     updateSimulation(state, 1);
 
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage - 1);
+  });
+
+  it('does not apply swarm bite when a rat attacks alone', () => {
+    const state = createInitialGameState();
+    state.creatures = [rat({ row: 0, col: 1 })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
     expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage);
+  });
+
+  it('lets guarded goblins ambush heroes inside their home territory', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1, home: { row: 0, col: 1, radius: 3, capacity: 1 } })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.goblin.damage - 2);
+  });
+
+  it('reports goblin ambush as the defeat cause when guarded bonus damage kills a hero', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1, home: { row: 0, col: 1, radius: 3, capacity: 1 } })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: creatureDefinitions.goblin.damage + 2 })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(state.heroes).toEqual([]);
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Goblin Stabber ambush' });
+  });
+
+  it('does not apply goblin ambush outside the goblin home territory', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1, home: { row: 5, col: 5, radius: 1, capacity: 1 } })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.goblin.damage);
+  });
+
+  it('does not apply goblin ambush without a guard-zone home', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1 })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.goblin.damage);
   });
 
   it('keeps the narrow-corridor engagement limit across multiple simulation frames', () => {
@@ -117,7 +168,7 @@ describe('updateSimulation', () => {
     updateSimulation(state, 1);
     updateSimulation(state, 0.1);
 
-    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage);
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage - 1);
   });
 
   it('lets two rats attack a hero on a wider junction tile', () => {
@@ -128,11 +179,11 @@ describe('updateSimulation', () => {
       rat({ id: 'rat-2', row: 0, col: 3 }),
       rat({ id: 'rat-3', row: 1, col: 2 }),
     ];
-    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: 10 })];
 
     updateSimulation(state, 1);
 
-    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage * 2);
+    expect(state.heroes[0].hp).toBe(10 - (creatureDefinitions.rat.damage + 1) * 2);
   });
 
   it('moves heroes toward their objective on the dug path and emits a hero-moved event', () => {

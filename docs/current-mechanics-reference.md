@@ -237,6 +237,15 @@ Wave-completion arrival rules:
 - Attracted creatures cost no Loot; rats remain the direct Rat-mode placement creature.
 - Attracted creatures use normal creature state and guard-zone home assignment.
 
+## Creature abilities
+
+Creature abilities v1 are passive, content-defined combat hooks. They are intentionally small and automatic so the player still designs the dungeon before combat instead of micromanaging units during a wave.
+
+Current passive abilities:
+
+- `swarm-bite` on Rats: when a rat attacks a hero that has at least one other adjacent rat, the attack deals +1 damage. This makes rat groups more valuable than isolated rats without adding buttons.
+- `guard-ambush` on Goblin Stabbers: when a goblin with a Guard Zone home attacks a hero inside that territory, the attack deals +2 damage and reports an ambush cause if that attack defeats the hero. This makes guarded goblins feel like skirmishers rather than green rats.
+
 ## Guard Zones
 
 Guard Zones are single-tile markers that create a territory for rats.

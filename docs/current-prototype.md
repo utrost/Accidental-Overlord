@@ -165,6 +165,13 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Wants guarded Lair space and enough Treasury/Guard appeal, so it is a first test of creature preference rather than pure population growth.
 - Has its own content-defined HP, movement cooldown, attack cooldown, damage, role, and presentation color.
 - Uses the same current autonomous creature loop as rats: respond to Guard Zone territory, move toward heroes, fight adjacent heroes, and return home when idle.
+- Has passive `guard-ambush`: a guarded goblin deals bonus damage when stabbing a hero inside its home territory.
+
+### Creature abilities
+
+- Rats have passive `swarm-bite`: rat attacks deal +1 damage when another rat is also adjacent to the same hero.
+- Goblin Stabbers have passive `guard-ambush`: guarded goblins deal bonus damage against heroes inside their Guard Zone territory.
+- Abilities are automatic. There are no combat buttons or mid-wave orders.
 
 ### Hero / Fighter
 

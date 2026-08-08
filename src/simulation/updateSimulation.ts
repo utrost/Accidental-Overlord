@@ -1,5 +1,6 @@
 import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
+import type { CreatureAbilityId, CreatureDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
@@ -33,7 +34,8 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
       moveCreatureToward(state, creature, target, events);
       creature.cooldown = definition.moveCooldown;
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
-      damageHero(state, target, definition.damage, creatureAttackCause(creature), events);
+      const attack = resolveCreatureAttack(state, creature, target);
+      damageHero(state, target, attack.damage, attack.cause, events);
       ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
       creature.cooldown = definition.attackCooldown;
     } else if (target && creature.cooldown === 0) {
@@ -51,6 +53,36 @@ function canRatEngageHeroAtTile(state: GameState, hero: HeroState, engagementsBy
 
 function creatureAttackCause(creature: CreatureState): string {
   return creature.kind === 'rat' ? 'rat swarm' : `${creatureDefinitions[creature.kind].label} stab`;
+}
+
+function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): { damage: number; cause: string } {
+  const definition = creatureDefinitions[creature.kind];
+  let damage = definition.damage;
+  let cause = creatureAttackCause(creature);
+
+  if (hasCreatureAbility(definition, 'swarm-bite') && hasAdjacentRatAlly(state, creature, hero)) {
+    damage += 1;
+  }
+
+  if (hasCreatureAbility(definition, 'guard-ambush') && isHeroInsideCreatureHome(creature, hero)) {
+    damage += 2;
+    cause = `${definition.label} ambush`;
+  }
+
+  return { damage, cause };
+}
+
+function hasAdjacentRatAlly(state: GameState, creature: CreatureState, hero: HeroState): boolean {
+  return state.creatures.some(other => other !== creature && other.kind === 'rat' && manhattanDistance(other, hero) <= 1);
+}
+
+function hasCreatureAbility(definition: CreatureDefinition, ability: CreatureAbilityId): boolean {
+  return definition.abilities.includes(ability);
+}
+
+function isHeroInsideCreatureHome(creature: CreatureState, hero: HeroState): boolean {
+  if (!creature.home) return false;
+  return manhattanDistance(creature.home, hero) <= creature.home.radius;
 }
 
 function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
