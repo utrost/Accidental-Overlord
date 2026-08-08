@@ -16,6 +16,7 @@ The repo has a first playable greybox prototype:
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
+- Monster attraction v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats after completed waves when capacity and Lair beds are open.
 - Guard Zones v0: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
@@ -144,9 +145,10 @@ Recently landed follow-ups:
 - **Room/Treasury placement polish v1** — Treasury placement explains connected vault size, wave-start Rumor pressure, and Loot risk.
 - **Specialist readability pass v1** — prep/wave-complete HUD previews next wave composition and explains the Rumor/Treasury/trap reasons before the player commits.
 - **Room footprint/path/specialist tuning v1** — connected Lair footprints grant a small capacity bonus, armed traps get prep `PATH +` route-cost labels, and specialist planning counts only reachable Treasury/trap targets.
+- **Monster attraction v1** — rooms/guards now create a readable attraction score and completed waves can passively bring rats into open Lair capacity.
 
 Recommended next order:
 
-1. **Mechanics discussion checkpoint** — decide whether Lair footprint bonuses, reachable-target specialist lures, and trap path-cost labels feel like the right direction before adding more systems.
-2. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
-3. **Trap/path overlay v2** — if `PATH +` is useful, graduate it into visible role-specific route previews or trap influence zones.
+1. **Mechanics discussion checkpoint** — decide whether attraction should stay rat-only, gain monster types, or become a broader ecology score.
+2. **Monster roster v1** — add one non-rat attracted creature only after attraction pacing feels right.
+3. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.

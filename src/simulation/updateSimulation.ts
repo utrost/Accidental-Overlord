@@ -5,6 +5,7 @@ import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { getRatEngagementLimitAt } from './corridorRules';
+import { attractMonstersAfterWave } from './monsterAttraction';
 import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
 import type { CreatureState, GameState, HeroState } from './state';
@@ -203,6 +204,9 @@ function completeWaveIfReady(state: GameState, events: SimEvent[]) {
   if (!result.completed) return;
 
   state.phase = 'wave-complete';
+  const attraction = attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
-  events.push({ type: 'message', text: `${result.message} Press SPACE for the next wave.` });
+  events.push(...attraction.events);
+  const attractionText = attraction.attracted > 0 ? ` ${attraction.message}` : '';
+  events.push({ type: 'message', text: `${result.message}${attractionText} Press SPACE for the next wave.` });
 }

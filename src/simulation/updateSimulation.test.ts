@@ -294,4 +294,28 @@ describe('updateSimulation', () => {
     expect(firstEvents).toContainEqual({ type: 'wave-complete', wave: 1 });
     expect(secondEvents).not.toContainEqual({ type: 'wave-complete', wave: 1 });
   });
+
+  it('attracts rats once when a wave completes and the dungeon has enough attraction', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 2;
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [];
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.rooms[0][3] = 'treasury';
+    state.guardZones[0][2] = { row: 0, col: 2, radius: 3, capacity: 1 };
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.phase).toBe('wave-complete');
+    expect(state.creatures).toHaveLength(1);
+    const attractionEvent = events.find(event => event.type === 'creature-attracted');
+    expect(attractionEvent).toMatchObject({ type: 'creature-attracted', creatureId: 'attracted-rat-2-1', creature: 'rat' });
+    expect(state.creatures[0]).toMatchObject({ id: 'attracted-rat-2-1', kind: 'rat', row: attractionEvent?.at.row, col: attractionEvent?.at.col });
+
+    const secondEvents = updateSimulation(state, 0);
+    expect(secondEvents.some(event => event.type === 'creature-attracted')).toBe(false);
+  });
 });

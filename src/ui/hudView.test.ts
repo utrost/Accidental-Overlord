@@ -42,8 +42,10 @@ describe('hud view model', () => {
     expect(lines[4]).toContain('Risk: 7 Loot in 1 Treasury');
     expect(lines[4]).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
     expect(lines[4]).toContain('Scout risk');
-    expect(lines[5]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
-    expect(lines[6]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap.');
+    expect(lines[5]).toContain('Attraction: 4 — can attract 1 rat after a wave if capacity and Lair space are open.');
+    expect(lines[6]).toBe('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1.');
+    expect(lines[7]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
+    expect(lines[8]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap.');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {

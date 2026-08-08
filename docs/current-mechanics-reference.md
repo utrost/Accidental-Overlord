@@ -82,6 +82,7 @@ Touch gestures:
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
+- During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
@@ -211,6 +212,28 @@ Room placement fails if:
 - Effect: +1 rat capacity per Lair tile.
 - Connected footprint effect: each orthogonally connected Lair footprint of at least two tiles adds +1 rat capacity.
 - Current rat capacity formula: `2 + Lair tile count + connected Lair footprint bonus`.
+- Monster-attraction effect: Lairs are habitat. At wave completion, attraction can passively bring rats to Lair tiles if capacity is open.
+
+## Monster attraction
+
+Monster attraction is the first passive creature-growth mechanic. It exists so the player can build a dungeon that draws defenders over time instead of only buying rats directly.
+
+Current attraction score:
+
+```text
+attraction = Lair tiles × 2 + connected Lair footprint bonus + Treasury tiles + Guard Zones
+```
+
+Wave-completion arrival rules:
+
+- Checked only when a wave completes.
+- Each full 4 attraction can bring one rat.
+- At most 2 rats can arrive from attraction after one wave.
+- Attraction cannot exceed open rat capacity.
+- Rats arrive only on unoccupied Lair tiles.
+- If there is no open capacity or no free Lair tile, no rat arrives.
+- Attracted rats cost no Loot; they are the passive counterpart to direct Rat-mode placement.
+- Attracted rats still use normal rat state and guard-zone home assignment.
 
 ## Guard Zones
 
@@ -502,10 +525,11 @@ Hero composition:
 
 Wave completion:
 
-- A wave completes when all scheduled heroes have spawned and no heroes remain.
-- Completion grants the aftermath reward.
-- Phase becomes `wave-complete`.
-- The next wave can then be started.
+- Occurs when all scheduled wave heroes have spawned and no heroes remain.
+- Phase changes to `wave-complete`.
+- Wave aftermath reward is paid once.
+- Monster attraction is checked once and can add passive free rats before the next prep phase continues.
+- Starting another wave is allowed.
 
 ## Turnip Box and game over
 
@@ -539,8 +563,9 @@ Desktop HUD shows:
 - active threat summary as `Threats: F:n T:n S:n Esc:n`, omitting zero-count roles and using `Threats: none` when no heroes are active
 - prep risk summary during `preparing` and `wave-complete`: Treasury Loot at risk, armed/fired trap counts, Materials needed to rearm all fired traps, and Scout risk when the next wave can include Scouts
 - next-wave preview during `preparing` and `wave-complete`: `Next wave: ...` plus a desktop `Why: ...` line explaining wave number, effective Rumor, reachable Treasury count, and reachable armed trap count; compact HUD includes the `Next wave:` summary on its second line
+- monster-attraction summary during `preparing` and `wave-complete`: `Attraction: ...` plus a desktop factor breakdown for Lair habitat, connected Lair bonus, Treasury bait, and Guard safety
 
-Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, and next-wave summary on the second line when applicable.
+Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, monster-attraction summary, and next-wave summary on the second line when applicable.
 
 ## Known intentional simplifications
 

@@ -40,7 +40,9 @@ Current source files:
 - `src/simulation/commands.ts`
   - Renderer-free command executor for current placement commands; validates first, mutates pure state, and returns messages/events for Phaser to present.
 - `src/simulation/updateSimulation.ts`
-  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, and emitted events.
+  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, monster-attraction arrivals, and emitted events.
+- `src/simulation/monsterAttraction.ts`
+  - Renderer-free monster-attraction scoring, arrival caps, free Lair-bed selection, and attracted-rat event generation.
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
 - `src/ui/heroIntentView.ts`
@@ -53,6 +55,8 @@ Current source files:
   - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
 - `src/ui/wavePreviewView.ts`
   - Renderer-free next-wave summary/reason view model for prep and wave-complete HUD readability.
+- `src/simulation/monsterAttraction.ts`
+  - Also exposes the renderer-free attraction summary/detail used by HUD lines.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
@@ -82,6 +86,7 @@ src/
     state.ts                # renderer-free state model
     commands.ts             # dig/build/place/start-wave commands
     updateSimulation.ts     # tick: movement, combat, objectives, events
+    monsterAttraction.ts    # passive creature attraction scoring/arrival
     events.ts               # sim events emitted for renderer/UI
     placement.ts            # centralized placement/occupancy validation
     pathfinding.ts          # pathing independent of map globals

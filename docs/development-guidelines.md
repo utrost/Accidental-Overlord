@@ -70,7 +70,7 @@ Put these in pure modules:
 - placement validation
 - command result/failure reasons
 - isometric coordinate math
-- renderer-free UI view models such as HUD lines, next-wave previews, hero intent labels, tile focus hints, and prep risk summaries
+- renderer-free UI view models such as HUD lines, next-wave previews, monster-attraction summaries, hero intent labels, tile focus hints, and prep risk summaries
 
 ## What belongs in Phaser code
 
@@ -230,7 +230,7 @@ Completed architecture-slice steps:
 3. `src/simulation/state.ts` defines an initial renderer-free `GameState` and entity state types.
 4. `src/simulation/events.ts` defines initial `GameCommand` and `SimEvent` unions.
 5. `src/simulation/entityRules.ts` extracts first rat/hero territory helpers.
-6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, and wave completion.
+6. `src/simulation/updateSimulation.ts` owns current rat AI, hero movement, melee combat, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, wave completion, and passive monster-attraction arrivals.
 7. Content registries define current heroes, creatures, rooms, tiles, and traps as JSON-compatible data.
 8. `src/phaser/spriteRegistry.ts` keeps renderer sprites outside pure entity state.
 9. `src/ui/hudView.ts` extracts desktop/compact HUD line creation into a tested renderer-free view model.

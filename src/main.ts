@@ -388,6 +388,11 @@ class GameScene extends Phaser.Scene {
       : `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
     if (!result.ok || !result.placedCreature) return;
 
+    this.createRatPresentation(result.placedCreature.id, row, col);
+    this.nextRatId += 1;
+  }
+
+  private createRatPresentation(creatureId: string, row: number, col: number) {
     const ratDefinition = creatureDefinitions.rat;
     const pos = this.tileToScreen(row, col);
     const sprite = this.add.circle(pos.x, pos.y - 10, 9, ratDefinition.presentation.color, 1)
@@ -395,8 +400,7 @@ class GameScene extends Phaser.Scene {
       .setDepth(tileDepth({ row, col }, 2500));
     this.tweens.add({ targets: sprite, scale: 1.12, duration: 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
-    this.ratSprites.set(result.placedCreature.id, sprite);
-    this.nextRatId += 1;
+    this.ratSprites.set(creatureId, sprite);
   }
 
   private placeGuardZoneAt(row: number, col: number) {
@@ -490,6 +494,10 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'creature-lost') {
         this.ratSprites.destroy(event.creatureId);
         this.message = 'A rat died heroically, which is probably not a sentence the farmer expected.';
+      } else if (event.type === 'creature-attracted') {
+        this.createRatPresentation(event.creatureId, event.at.row, event.at.col);
+        this.showAlert(event.at.row, event.at.col, '+RAT');
+        this.message = 'The dungeon smells promising. A rat moved in for free.';
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'game-over') {

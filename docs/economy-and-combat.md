@@ -1,6 +1,6 @@
 # Economy and Combat Design
 
-This is a broader design-direction document, not the exact current implementation. For the live greybox rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The current prototype only implements Loot, Materials, Rumor, rat capacity, Treasury/Lair rooms, Guard Zones, Spike Traps, rats, fighters, thieves, and scouts.
+This is a broader design-direction document, not the exact current implementation. For the live greybox rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The current prototype only implements Loot, Materials, Rumor, rat capacity, Treasury/Lair rooms, Guard Zones, Spike Traps, passive rat attraction, rats, fighters, thieves, and scouts.
 
 ## Design intent
 

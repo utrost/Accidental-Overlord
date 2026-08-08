@@ -21,6 +21,7 @@ export type SimEvent =
   | { type: 'hero-escaped'; heroId: EntityId; stolenLoot: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: EntityId }
+  | { type: 'creature-attracted'; creatureId: EntityId; creature: CreatureKind; at: GridPoint }
   | { type: 'creature-moved'; creatureId: EntityId; to: GridPoint }
   | { type: 'heart-damaged'; amount: number }
   | { type: 'wave-complete'; wave: number }

@@ -47,7 +47,7 @@ Known warning:
 Evidence:
 
 - `src/main.ts` still owns scene composition and stores entity arrays, while sprite objects live in Phaser-side registries keyed by entity id.
-- `GameScene.update()` delegates the tick to `updateSimulation()`, which owns rat AI, hero movement, combat, traps, thief/scout behavior, heart damage, and wave completion.
+- `GameScene.update()` delegates the tick to `updateSimulation()`, which owns rat AI, hero movement, combat, traps, thief/scout behavior, heart damage, wave completion, and passive monster-attraction arrivals.
 - Phaser reacts to simulation events for tweens, sprite destruction, camera shake, and messages.
 
 Why it matters:
@@ -59,7 +59,7 @@ Why it matters:
 
 Recommendation:
 
-Status update: the simulation extraction exists and owns current rat AI, hero movement, combat, trap triggers/disarms, thief steal/escape, scout disarm/escape, Turnip Box damage, and wave completion. Keep extending this seam for behavior changes rather than putting new rules directly in Phaser.
+Status update: the simulation extraction exists and owns current rat AI, hero movement, combat, trap triggers/disarms, thief steal/escape, scout disarm/escape, Turnip Box damage, wave completion, and passive monster-attraction arrivals. Keep extending this seam for behavior changes rather than putting new rules directly in Phaser.
 
 Minimum target:
 
@@ -268,7 +268,7 @@ Completed:
 1. `src/content/balance.ts` centralizes global run/wave values.
 2. `src/iso/coordinates.ts` owns isometric projection/picking/depth helpers.
 3. `src/simulation/state.ts`, `src/simulation/events.ts`, and `src/simulation/commands.ts` define state, command, and event seams.
-4. `src/simulation/updateSimulation.ts` owns current rat/hero tick behavior, combat, traps, thief/scout behavior, Turnip Box damage, and wave completion.
+4. `src/simulation/updateSimulation.ts` owns current rat/hero tick behavior, combat, traps, thief/scout behavior, Turnip Box damage, wave completion, and passive monster-attraction arrivals.
 5. Treasury-targeting thieves and trap-targeting scouts were added through simulation/objective seams rather than scene-only logic.
 
 ## Architectural acceptance criteria
