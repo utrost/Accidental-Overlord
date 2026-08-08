@@ -142,9 +142,25 @@ describe('rooms', () => {
     expect(placeRoom(rooms, tiles, resources, 0, 3, 'lair')).toBe(true);
 
     expect(getRoomCounts(rooms)).toEqual({ treasury: 0, lair: 2 });
-    expect(getRatCapacity(rooms)).toBe(4);
-    expect(canPlaceRat(3, rooms)).toBe(true);
-    expect(canPlaceRat(4, rooms)).toBe(false);
+    expect(getRatCapacity(rooms)).toBe(5);
+    expect(canPlaceRat(4, rooms)).toBe(true);
+    expect(canPlaceRat(5, rooms)).toBe(false);
+  });
+
+  it('grants a small rat-capacity bonus for connected Lair footprints', () => {
+    const tiles = createInitialTiles();
+    const connectedRooms = createInitialRooms();
+    const separatedRooms = createInitialRooms();
+    const connectedResources = { ...createInitialResources(), materials: 6 };
+    const separatedResources = { ...createInitialResources(), materials: 6 };
+
+    expect(placeRoom(connectedRooms, tiles, connectedResources, 0, 2, 'lair')).toBe(true);
+    expect(placeRoom(connectedRooms, tiles, connectedResources, 0, 3, 'lair')).toBe(true);
+    expect(placeRoom(separatedRooms, tiles, separatedResources, 0, 2, 'lair')).toBe(true);
+    expect(placeRoom(separatedRooms, tiles, separatedResources, 0, 8, 'lair')).toBe(true);
+
+    expect(getRatCapacity(connectedRooms)).toBe(5);
+    expect(getRatCapacity(separatedRooms)).toBe(4);
   });
 
   it('adds rumor pressure from treasury tiles at wave start', () => {

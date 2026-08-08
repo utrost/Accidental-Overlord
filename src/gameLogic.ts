@@ -230,7 +230,51 @@ export function getNearestReachableTreasuryTarget(
 }
 
 export function getRatCapacity(rooms: RoomGrid): number {
-  return BASE_RAT_CAPACITY + getRoomCounts(rooms).lair * (roomDefinitions.lair.effects.ratCapacity ?? 0);
+  return BASE_RAT_CAPACITY
+    + getRoomCounts(rooms).lair * (roomDefinitions.lair.effects.ratCapacity ?? 0)
+    + getConnectedRoomFootprintBonus(rooms, 'lair');
+}
+
+function getConnectedRoomFootprintBonus(rooms: RoomGrid, room: RoomKind): number {
+  return getConnectedRoomFootprints(rooms, room).filter(size => size >= 2).length;
+}
+
+function getConnectedRoomFootprints(rooms: RoomGrid, room: RoomKind): number[] {
+  const visited = new Set<string>();
+  const footprints: number[] = [];
+
+  for (let row = 0; row < rooms.length; row += 1) {
+    for (let col = 0; col < rooms[row].length; col += 1) {
+      if (rooms[row][col] !== room) continue;
+      const startKey = `${row},${col}`;
+      if (visited.has(startKey)) continue;
+      footprints.push(floodRoomFootprint(rooms, room, row, col, visited));
+    }
+  }
+
+  return footprints;
+}
+
+function floodRoomFootprint(rooms: RoomGrid, room: RoomKind, row: number, col: number, visited: Set<string>): number {
+  const pending = [{ row, col }];
+  let size = 0;
+
+  while (pending.length > 0) {
+    const current = pending.pop()!;
+    const key = `${current.row},${current.col}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
+    if (rooms[current.row]?.[current.col] !== room) continue;
+    size += 1;
+    pending.push(
+      { row: current.row - 1, col: current.col },
+      { row: current.row + 1, col: current.col },
+      { row: current.row, col: current.col - 1 },
+      { row: current.row, col: current.col + 1 },
+    );
+  }
+
+  return size;
 }
 
 export function canPlaceRat(currentRatCount: number, rooms: RoomGrid): boolean {

@@ -6,6 +6,7 @@ import {
   digTile,
   getGuardZoneForPoint,
   getNearestGuardZone,
+  getRatCapacity,
   placeGuardZone,
   placeRoom,
   placeTrap,
@@ -90,6 +91,11 @@ function placeCreature(state: GameState, row: number, col: number, id: EntityId)
 
 function createRoomBuiltMessage(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions, materialCost: number): string {
   const definition = roomDefinitions[room];
+  if (room === 'lair') {
+    const clusterSize = getConnectedRoomSize(state, row, col, room);
+    const clusterText = clusterSize >= 2 ? ` Connected Lair footprint: ${clusterSize} tiles; +1 capacity bonus.` : ' Connect Lairs for a +1 footprint capacity bonus.';
+    return `${definition.label} tile built. -${materialCost} materials. Rat capacity now ${getRatCapacity(state.rooms)}.${clusterText}`;
+  }
   if (room !== 'treasury') return `${definition.label} tile built. -${materialCost} materials.`;
 
   const clusterSize = getConnectedRoomSize(state, row, col, room);

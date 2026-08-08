@@ -45,4 +45,34 @@ describe('createPrepRiskView', () => {
       { row: 0, col: 2, text: 'REARM 1M', color: '#b8b1ff' },
     ]);
   });
+
+  it('labels armed traps as route-cost tiles when specialists can path around them next wave', () => {
+    const state = createInitialGameState();
+    state.wave = 2;
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    expect(createPrepRiskView(state).tileLabels).toContainEqual({
+      row: 0,
+      col: 1,
+      text: 'PATH +',
+      color: '#ff8f70',
+    });
+  });
+
+  it('does not warn or label unreachable armed traps as specialist pressure', () => {
+    const state = createInitialGameState();
+    state.wave = 2;
+    state.tiles[6][6].kind = 'dug';
+    state.traps[6][6] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    const view = createPrepRiskView(state);
+
+    expect(view.summary).not.toContain('Scout risk');
+    expect(view.tileLabels).not.toContainEqual({
+      row: 6,
+      col: 6,
+      text: 'PATH +',
+      color: '#ff8f70',
+    });
+  });
 });

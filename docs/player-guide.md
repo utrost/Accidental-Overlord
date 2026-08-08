@@ -97,7 +97,7 @@ Gain them from:
 
 Rumor is pressure. It is not spendable.
 
-It rises when you dig, defeat heroes, build risky wealth, or let specialists escape. Higher Rumor means more heroes, and later it can add extra thieves or scouts if you have matching Treasury/trap targets.
+It rises when you dig, defeat heroes, build risky wealth, or let specialists escape. Higher Rumor means more heroes, and later it can add extra thieves or scouts if you have matching reachable Treasury/trap targets.
 
 ## First-wave recipe
 
@@ -140,13 +140,13 @@ Capacity is currently informational, not a hard limit. If a zone says over capac
 
 ### Use Lairs when you need more rats
 
-Rat capacity starts small. Lair tiles increase total rat capacity.
+Rat capacity starts small. Lair tiles increase total rat capacity, and connected Lair footprints get a small extra capacity bonus.
 
 If rat placement says you need more lair space, build Lair tiles on dug terrain.
 
 ### Use Treasury as bait and risk
 
-Treasury tiles increase wave-start Rumor and attract thieves.
+Treasury tiles increase wave-start Rumor. Reachable Treasury tiles attract thieves.
 
 When you place Treasury, the message reports:
 
@@ -161,6 +161,7 @@ A Treasury near a defended route can act as bait. A Treasury far from defenders 
 Spike Traps damage heroes but do not grant immediate Loot when they kill.
 
 - Armed traps show `ARMED`.
+- Armed traps can show `PATH +` during prep when Scouts/Thieves may treat them as route-cost tiles.
 - Fired traps show `FIRED`.
 - In Trap mode, tap a fired trap to spend Materials and rearm it.
 - Scouts can target and disarm armed traps.
@@ -174,14 +175,14 @@ The banner and HUD are deliberately blunt.
 Watch for:
 
 - `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
-- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, Treasury count, and armed trap count driving that preview.
+- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count driving that preview.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
 - Orange path — a thief or scout is escaping to the entry.
 - `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
 
-Wave composition is based on wave number, Rumor, Treasury count, and armed trap count. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing.
+Wave composition is based on wave number, Rumor, reachable Treasury targets, and reachable armed trap targets. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing. Disconnected Treasury/trap bait can still create Rumor/risk, but it will not attract a thief/scout specialist unless the target is reachable from the entry.
 
 ## What each hero wants
 
@@ -197,7 +198,7 @@ Counterplay:
 
 ### Thief
 
-Thieves can appear from wave 2 onward when Treasury exists. They path to reachable Treasury, steal up to 3 Loot, then escape to the entry.
+Thieves can appear from wave 2 onward when reachable Treasury exists. They path to reachable Treasury, steal up to 3 Loot, then escape to the entry.
 
 They prefer safer routes around armed Spike Traps when a route exists.
 

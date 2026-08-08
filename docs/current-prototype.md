@@ -79,7 +79,7 @@ Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zo
 
 ### Rumor
 
-Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching Treasury/trap targets exist.
+Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching reachable Treasury/trap targets exist.
 
 ### Turnip Box
 
@@ -106,7 +106,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Build on dug tiles.
 - Costs Materials.
 - Adds rat capacity.
-- Current capacity formula: base capacity plus Lair tile count.
+- Connected Lair footprints of two or more tiles add a small extra capacity bonus.
+- Current capacity formula: base capacity plus Lair tile count plus one bonus for each connected Lair footprint of at least two tiles.
 
 ### Guard Zone
 
@@ -132,6 +133,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - In Trap mode, tap/click a fired trap to spend its content-defined reset cost and restore its use.
 - Tapping an already armed trap reports that it is already armed.
 - Trap markers are labeled `ARMED` or `FIRED`, and the HUD expands the Spike counter when any trap is fired.
+- Prep overlays can mark armed traps as `PATH +` when incoming specialists may treat them as route-cost tiles.
 - Does not currently grant Loot when it defeats a hero; it is a defensive delay/damage tool, not a harvesting tool.
 
 ## Current entities
@@ -155,8 +157,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 
 ### Thief
 
-- Appears in later waves when at least one Treasury exists.
-- High Rumor can add a second thief when there are multiple Treasury tiles.
+- Appears in later waves when at least one reachable Treasury exists.
+- High Rumor can add a second thief when there are multiple reachable Treasury tiles.
 - Paths to the nearest reachable Treasury target instead of the Turnip Box.
 - Prefers safer routes around armed Spike Traps when another route exists.
 - Steals up to 3 Loot, switches objective to the entry, and tries to escape.
@@ -166,8 +168,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 
 ### Scout
 
-- Appears in later waves when at least one armed Spike Trap exists.
-- High Rumor can add a second scout when multiple armed Spike Traps exist.
+- Appears in later waves when at least one reachable armed Spike Trap exists.
+- High Rumor can add a second scout when multiple reachable armed Spike Traps exist.
 - Paths to the nearest reachable armed Spike Trap instead of the Turnip Box.
 - Ignores fired and unreachable traps as objectives.
 - Prefers safer routes around non-target armed traps when another route exists.
@@ -189,7 +191,7 @@ Rules:
 1. Start wave with `SPACE` or `WAVE`.
 2. If no route exists, heroes argue outside and Rumor rises.
 3. Wave number and Rumor determine scheduled hero count.
-4. Treasury and armed-trap targets determine specialist composition; higher Rumor can add extra thieves/scouts.
+4. Reachable Treasury and reachable armed-trap targets determine specialist composition; higher Rumor can add extra thieves/scouts.
 5. Heroes spawn over time.
 6. Wave completes when all scheduled heroes have spawned and no heroes remain.
 7. Aftermath reward grants Loot and Materials.
@@ -202,8 +204,8 @@ Rules:
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
 - Pointer focus draws a bright tile outline and updates the banner with tile-specific hints: rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
-- Prep risk cues summarize Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n` and fired traps can show `REARM nM`.
-- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.` plus a `Why:` line with wave number, effective Rumor after Treasury pressure, Treasury count, and armed trap count.
+- Prep risk cues summarize Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
+- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.` plus a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
 - Thief, Scout, and escape moments show `STEAL`, `DISARM`, and `ESCAPE` alerts.
@@ -217,13 +219,13 @@ Rules:
 
 - `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement commands are validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
-- There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching targets.
-- Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming, but there is no player-side predictive path/trap-coverage overlay beyond those risk labels.
+- There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching reachable targets.
+- Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
 - No sound.
 - No custom final tiles/sprites yet.
-- No true room rectangles/contiguity rules yet; rooms are currently tile overlays.
+- No true room rectangles yet; rooms are still tile overlays. Connected Lair footprints now have one small capacity bonus, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from nearest/covering Guard Zone.
 
 ## Current test coverage
@@ -236,7 +238,7 @@ Covered by Vitest:
 - resource labels
 - dig economy
 - room placement/costs/counts
-- rat capacity from Lair
+- rat capacity from Lair, including connected-footprint bonus
 - Treasury wave Rumor
 - guard-zone grid/placement/radius/nearest lookup
 - camera zoom/pan helpers
@@ -247,7 +249,7 @@ Covered by Vitest:
 - pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost/disarming, Turnip Box damage, thief target selection/steal/escape behavior, scout trap targeting/trap-aware routing/disarm/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, next-wave preview creation, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, next-wave preview creation with reachable-target pressure, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

@@ -39,6 +39,21 @@ describe('wave preview view model', () => {
     expect(preview.reason).toBe('Why: Wave 4, effective Rumor 15 after Treasury pressure, 2 Treasuries, 2 armed traps.');
   });
 
+  it('counts only reachable specialist targets so disconnected bait does not attract specialists', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.resources.rumor = 13;
+    state.tiles[5][5].kind = 'dug';
+    state.tiles[6][6].kind = 'dug';
+    state.rooms[5][5] = 'treasury';
+    state.traps[6][6] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    const preview = createWavePreviewView(state);
+
+    expect(preview.summary).toBe('Next wave: 8 heroes — 8 fighters.');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 14 after Treasury pressure, no reachable Treasury (1 total), no reachable armed traps (1 total).');
+  });
+
   it('hides during active waves and game over', () => {
     const active = createInitialGameState();
     active.phase = 'wave-active';

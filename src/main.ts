@@ -21,7 +21,6 @@ import {
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
   getRatCapacity,
-  getRoomCounts,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
@@ -43,6 +42,7 @@ import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToSc
 import { applyGameCommand } from './simulation/commands';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
+import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
 import type { CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
@@ -300,9 +300,8 @@ class GameScene extends Phaser.Scene {
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
-    const treasuryCount = getRoomCounts(this.rooms).treasury;
-    const armedTrapCount = this.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
-    const plan = createWavePlan(this.wave, this.resources.rumor, treasuryCount, armedTrapCount);
+    const pressure = createWaveTargetPressure(this.toSimulationState());
+    const plan = createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));

@@ -1,6 +1,7 @@
-import { getRoomCounts } from '../gameLogic';
+import { HERO_ENTRY, findPath, getRoomCounts, type GridPoint } from '../gameLogic';
 import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
+import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 
 export type PrepRiskTileLabel = {
   row: number;
@@ -16,6 +17,7 @@ export type PrepRiskView = {
 
 export function createPrepRiskView(state: GameState): PrepRiskView {
   const rooms = getRoomCounts(state.rooms);
+  const pressure = createWaveTargetPressure(state);
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
   const firedTraps = state.traps.flat().filter(trap => trap && trap.usesRemaining <= 0);
   const firedTrapCount = firedTraps.length;
@@ -34,7 +36,7 @@ export function createPrepRiskView(state: GameState): PrepRiskView {
     parts.push('no trap maintenance');
   }
 
-  if (state.wave + 1 >= 3 && armedTrapCount > 0) {
+  if (state.wave + 1 >= 3 && pressure.reachableArmedTrapCount > 0) {
     parts.push('Scout risk: armed traps may attract Scouts next wave');
   }
 
@@ -55,10 +57,24 @@ function createTileLabels(state: GameState): PrepRiskTileLabel[] {
       if (trap && trap.usesRemaining <= 0) {
         const resetCost = trapDefinitions[trap.kind].resetCost?.materials ?? 0;
         labels.push({ row, col, text: `REARM ${resetCost}M`, color: '#b8b1ff' });
+      } else if (trap && trap.usesRemaining > 0 && shouldShowRouteCostLabel(state, { row, col })) {
+        labels.push({ row, col, text: 'PATH +', color: '#ff8f70' });
       }
     }
   }
   return labels;
+}
+
+function shouldShowRouteCostLabel(state: GameState, point: GridPoint): boolean {
+  const nextWave = state.wave + 1;
+  const pressure = createWaveTargetPressure(state);
+  const hasThiefPressure = nextWave >= 2 && pressure.reachableTreasuryCount > 0;
+  const hasScoutPressure = nextWave >= 3 && pressure.reachableArmedTrapCount > 0;
+  return (hasThiefPressure || hasScoutPressure) && isReachable(state, point);
+}
+
+function isReachable(state: GameState, point: GridPoint): boolean {
+  return findPath(state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, point.row, point.col).length > 0;
 }
 
 function pluralize(word: string, count: number): string {

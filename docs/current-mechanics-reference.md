@@ -81,12 +81,12 @@ Touch gestures:
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
-- The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, Treasury count, and armed trap count.
+- The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
-- Prep/wave-complete overlays can label Treasury tiles as `RISK n` and fired traps as `REARM nM`.
+- Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
 - Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout.
 
@@ -135,7 +135,7 @@ Current sources:
 Current effect:
 
 - Higher Rumor increases future hero counts.
-- Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching Treasury/trap targets.
+- Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets.
 
 ## Tile rules
 
@@ -176,7 +176,7 @@ Digging fails if:
 
 ## Rooms
 
-Rooms are currently single-tile overlays on dug tiles. There are no room rectangles, contiguity checks, adjacency bonuses, or room HP yet.
+Rooms are currently single-tile overlays on dug tiles. There are no room rectangles or room HP yet. Connected Lair overlays do have a tiny footprint bonus so adjacency now matters in one narrow v1 case.
 
 Current overlay stacking rule:
 
@@ -209,7 +209,8 @@ Room placement fails if:
 - Build cost: 3 Materials.
 - Placement: dug tile only.
 - Effect: +1 rat capacity per Lair tile.
-- Current rat capacity formula: `2 + Lair tile count`.
+- Connected footprint effect: each orthogonally connected Lair footprint of at least two tiles adds +1 rat capacity.
+- Current rat capacity formula: `2 + Lair tile count + connected Lair footprint bonus`.
 
 ## Guard Zones
 
@@ -264,6 +265,7 @@ Behavior:
 - When a hero steps onto an armed Spike Trap, the trap deals 2 damage and spends its use.
 - A fired trap remains on the tile, dimmed/empty, with 0 uses.
 - Trap markers show `ARMED` while uses remain and `FIRED` after the use is spent.
+- Prep overlays can show `PATH +` on armed traps when the next wave can include specialists that treat armed traps as route-cost tiles.
 - Fired traps do not automatically rearm at wave start.
 - In Trap mode, clicking/tapping a fired trap manually rearms it.
 - Manual rearming spends 1 Material and restores the trap to 1 use.
@@ -347,7 +349,7 @@ Content values:
 
 Behavior:
 
-- Thieves appear in later waves only when at least one Treasury exists.
+- Thieves appear in later waves only when at least one reachable Treasury exists.
 - A thief chooses the nearest reachable Treasury by path length from the entry.
 - If no reachable Treasury exists, it falls back to the Turnip Box objective.
 - When moving toward a Treasury or the entry, thieves assign extra movement cost to armed Spike Trap tiles, so they prefer safer routes when one exists.
@@ -375,7 +377,7 @@ Content values:
 
 Behavior:
 
-- Scouts appear in later waves only when at least one armed Spike Trap exists.
+- Scouts appear in later waves only when at least one reachable armed Spike Trap exists.
 - A scout chooses the nearest reachable armed Spike Trap by path length from the entry.
 - Fired traps and unreachable traps are ignored as objectives.
 - If no reachable armed trap exists, it falls back to the Turnip Box objective.
@@ -470,7 +472,7 @@ Starting a wave:
 3. Wave number increments by 1.
 4. Treasury room Rumor is added: +1 Rumor per Treasury tile.
 5. Fired traps stay empty unless the player manually rearms them in Trap mode.
-6. A wave plan is created from wave number, current Rumor, Treasury count, and armed trap count.
+6. A wave plan is created from wave number, current Rumor, reachable Treasury count, and reachable armed trap count.
 7. Heroes are scheduled to spawn 650 ms apart.
 8. The banner reports the wave size and specialist counts if relevant.
 
@@ -479,7 +481,8 @@ Next-wave preview:
 - Shown only during `preparing` and `wave-complete`.
 - Uses `nextWave = current wave + 1`.
 - Uses `effectiveRumor = current Rumor + Treasury tile count`, matching the wave-start Treasury Rumor pressure before the wave plan is created.
-- Uses current Treasury count and current armed trap count.
+- Uses current reachable Treasury count and current reachable armed trap count.
+- If Treasury/trap targets exist but are unreachable, the reason line reports them as total-but-not-reachable and they do not attract specialists.
 - Hidden during `wave-active` and `game-over`.
 
 Wave size formula:
@@ -491,10 +494,10 @@ heroesToSpawn = min(2 + wave + floor(rumor / 5), 10)
 Hero composition:
 
 - All planned heroes are fighters by default.
-- If `wave >= 2` and at least one Treasury tile exists, the wave can include thieves.
-- Thief count is `min(treasuryCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 10 and 2 at Rumor 10+.
-- If `wave >= 3` and at least one armed trap exists, the wave can include scouts.
-- Scout count is `min(armedTrapCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 15 and 2 at Rumor 15+.
+- If `wave >= 2` and at least one reachable Treasury tile exists, the wave can include thieves.
+- Thief count is `min(reachableTreasuryCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 10 and 2 at Rumor 10+.
+- If `wave >= 3` and at least one reachable armed trap exists, the wave can include scouts.
+- Scout count is `min(reachableArmedTrapCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 15 and 2 at Rumor 15+.
 - Remaining planned heroes are fighters.
 
 Wave completion:
@@ -535,7 +538,7 @@ Desktop HUD shows:
 - cumulative Materials gained
 - active threat summary as `Threats: F:n T:n S:n Esc:n`, omitting zero-count roles and using `Threats: none` when no heroes are active
 - prep risk summary during `preparing` and `wave-complete`: Treasury Loot at risk, armed/fired trap counts, Materials needed to rearm all fired traps, and Scout risk when the next wave can include Scouts
-- next-wave preview during `preparing` and `wave-complete`: `Next wave: ...` plus a desktop `Why: ...` line explaining wave number, effective Rumor, Treasury count, and armed trap count; compact HUD includes the `Next wave:` summary on its second line
+- next-wave preview during `preparing` and `wave-complete`: `Next wave: ...` plus a desktop `Why: ...` line explaining wave number, effective Rumor, reachable Treasury count, and reachable armed trap count; compact HUD includes the `Next wave:` summary on its second line
 
 Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, and next-wave summary on the second line when applicable.
 
