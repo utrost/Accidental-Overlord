@@ -28,10 +28,12 @@ export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps'>,
 }
 
 function getHeroMovementCost(state: Pick<GameState, 'traps'>, hero: HeroState, point: GridPoint, target: GridPoint): number {
-  if (hero.kind !== 'scout') return 1;
   if (point.row === target.row && point.col === target.col) return 1;
   const trap = state.traps[point.row]?.[point.col];
-  return trap && trap.usesRemaining > 0 ? 8 : 1;
+  if (!trap || trap.usesRemaining <= 0) return 1;
+  if (hero.kind === 'scout') return 8;
+  if (hero.kind === 'thief') return 6;
+  return 1;
 }
 
 export function shouldCreatureReturnHome(creature: CreatureState): boolean {

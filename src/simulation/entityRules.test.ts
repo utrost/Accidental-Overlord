@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { HEART, createInitialGuardZones, createInitialResources, createInitialRooms, createInitialTiles } from '../gameLogic';
+import { HEART, createInitialGuardZones, createInitialResources, createInitialRooms, createInitialTiles, digTile } from '../gameLogic';
 import { createInitialGameState, type CreatureState, type HeroState } from './state';
-import { getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import { getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+
+function hero(overrides: Partial<HeroState> = {}): HeroState {
+  return {
+    id: 'hero-1',
+    kind: 'fighter',
+    row: 0,
+    col: 0,
+    hp: 6,
+    progress: 0,
+    objective: HEART,
+    ...overrides,
+  };
+}
 
 describe('simulation state', () => {
   it('creates renderer-free game state without Phaser sprite references', () => {
@@ -42,6 +55,19 @@ describe('renderer-free entity rules', () => {
 
     expect(getNextStepToward(tiles, { row: 0, col: 1 }, { row: 0, col: 3 })).toEqual({ row: 0, col: 2 });
     expect(getNextStepToward(tiles, { row: 2, col: 2 }, { row: 0, col: 0 })).toBeNull();
+  });
+
+  it('lets thieves prefer a longer safe path around armed traps while fighters stay direct', () => {
+    const state = createInitialGameState();
+    digTile(state.tiles, state.resources, 1, 0, true);
+    digTile(state.tiles, state.resources, 1, 1, true);
+    digTile(state.tiles, state.resources, 1, 2, true);
+    digTile(state.tiles, state.resources, 1, 3, true);
+    state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
+    const target = { row: 0, col: 3 };
+
+    expect(getNextHeroStepToward(state, hero({ kind: 'thief' }), target)).toEqual({ row: 1, col: 0 });
+    expect(getNextHeroStepToward(state, hero({ kind: 'fighter' }), target)).toEqual({ row: 0, col: 1 });
   });
 
   it('detects when a guarded creature should return home', () => {

@@ -131,6 +131,7 @@ Current sources:
 Current effect:
 
 - Higher Rumor increases future hero counts.
+- Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching Treasury/trap targets.
 
 ## Tile rules
 
@@ -194,7 +195,8 @@ Room placement fails if:
 - Build cost: 4 Materials.
 - Placement: dug tile only.
 - Wave-start effect: +1 Rumor per Treasury tile.
-- Thief effect: enables one thief in later waves and gives thieves an alternate objective.
+- Placement success message: reports connected Treasury vault cluster size, matching wave-start Rumor pressure, and current Loot at risk.
+- Thief effect: enables thieves in later waves and gives thieves an alternate objective.
 - Thief targeting: thieves choose the nearest reachable Treasury tile by actual path length from the entry.
 - If no reachable Treasury exists for a thief, the thief falls back to the Turnip Box objective.
 
@@ -344,6 +346,7 @@ Behavior:
 - Thieves appear in later waves only when at least one Treasury exists.
 - A thief chooses the nearest reachable Treasury by path length from the entry.
 - If no reachable Treasury exists, it falls back to the Turnip Box objective.
+- When moving toward a Treasury or the entry, thieves assign extra movement cost to armed Spike Trap tiles, so they prefer safer routes when one exists.
 - If adjacent to a rat, it attacks the rat instead of moving.
 - On reaching a Treasury tile, it steals up to 3 Loot from current resources. If no Loot is available, it steals 0.
 - After reaching Treasury, it enters an explicit escaping state and switches objective to the entry, even when it stole 0 Loot.
@@ -418,8 +421,9 @@ Pathfinding:
 - Orthogonal movement only.
 - No diagonal movement.
 - If no path exists, movement or spawn fails depending on context.
-- Fighters and thieves currently use unweighted shortest-path movement.
-- Scouts use the same renderer-free pathfinding seam with role-specific movement cost: non-target armed Spike Traps are expensive, fired traps are normal cost, and the Scout's current target tile remains enterable.
+- Fighters currently use unweighted shortest-path movement.
+- Thieves use the same renderer-free pathfinding seam with a lighter role-specific movement cost for armed Spike Traps, preferring safer routes when one exists.
+- Scouts use role-specific movement cost: non-target armed Spike Traps are expensive, fired traps are normal cost, and the Scout's current target tile remains enterable.
 
 ## Rewards and stats
 
@@ -464,7 +468,7 @@ Starting a wave:
 5. Fired traps stay empty unless the player manually rearms them in Trap mode.
 6. A wave plan is created from wave number, current Rumor, Treasury count, and armed trap count.
 7. Heroes are scheduled to spawn 650 ms apart.
-8. The banner reports the wave size and thief/scout warning if relevant.
+8. The banner reports the wave size and specialist counts if relevant.
 
 Wave size formula:
 
@@ -475,10 +479,11 @@ heroesToSpawn = min(2 + wave + floor(rumor / 5), 10)
 Hero composition:
 
 - All planned heroes are fighters by default.
-- If `wave >= 2` and at least one Treasury tile exists, the final planned hero is a thief.
-- Only one thief is currently added by the wave planner.
-- If `wave >= 3` and at least one armed trap exists, the second-to-last planned hero is a scout.
-- Only one scout is currently added by the wave planner.
+- If `wave >= 2` and at least one Treasury tile exists, the wave can include thieves.
+- Thief count is `min(treasuryCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 10 and 2 at Rumor 10+.
+- If `wave >= 3` and at least one armed trap exists, the wave can include scouts.
+- Scout count is `min(armedTrapCount, thresholdLimit, remaining slots)`, where `thresholdLimit` is 1 below Rumor 15 and 2 at Rumor 15+.
+- Remaining planned heroes are fighters.
 
 Wave completion:
 
@@ -528,7 +533,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 - Rats are the only creature.
 - Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
-- Trap disarming and trap-aware path-cost steering exist only through Scouts. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.
+- Trap disarming exists only through Scouts. Trap-aware path-cost steering exists for Scouts and Thieves. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.
 - No save/load.
 - No sound.
 - No automated browser interaction tests.

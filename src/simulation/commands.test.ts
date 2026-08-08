@@ -60,6 +60,21 @@ describe('applyGameCommand', () => {
     expect(state.resources.materials).toBe(12 - roomDefinitions.treasury.materialCost - GUARD_ZONE_MATERIAL_COST - trapDefinitions['spike-trap'].materialCost);
   });
 
+  it('describes connected Treasury clusters and their wave pressure when expanding a vault', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 8;
+
+    const first = applyGameCommand(state, { type: 'place-room', row: 0, col: 1, room: 'treasury' });
+    const second = applyGameCommand(state, { type: 'place-room', row: 0, col: 2, room: 'treasury' });
+
+    expect(first).toMatchObject({ ok: true });
+    expect(first.message).toContain('Vault cluster: 1 tile');
+    expect(first.message).toContain('+1 Rumor pressure at wave start');
+    expect(second).toMatchObject({ ok: true });
+    expect(second.message).toContain('Vault cluster: 2 connected tiles');
+    expect(second.message).toContain('+2 Rumor pressure at wave start');
+  });
+
   it('places rats with caller-provided ids and inferred guard-zone home', () => {
     const state = createInitialGameState();
     state.resources.materials = 2;

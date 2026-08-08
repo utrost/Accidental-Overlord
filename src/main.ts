@@ -309,11 +309,13 @@ class GameScene extends Phaser.Scene {
     }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
     const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
-    this.message = scoutCount > 0
-      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. A scout is looking for traps — stop them before they report back.`
-      : thiefCount > 0
-        ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes. Treasury attracted a thief — stop them before they reach the entry.`
-        : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
+    const specialistSummary = [
+      thiefCount > 0 ? `${thiefCount} ${thiefCount === 1 ? 'thief' : 'thieves'}` : '',
+      scoutCount > 0 ? `${scoutCount} ${scoutCount === 1 ? 'scout' : 'scouts'}` : '',
+    ].filter(Boolean).join(' and ');
+    this.message = specialistSummary
+      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including ${specialistSummary}. Rumor is drawing specialists.`
+      : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {

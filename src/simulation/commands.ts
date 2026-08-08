@@ -37,7 +37,7 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   if (command.type === 'place-room') {
     placeRoom(state.rooms, state.tiles, state.resources, command.row, command.col, command.room);
     const definition = roomDefinitions[command.room];
-    return success(`${definition.label} tile built. -${definition.materialCost} materials.`);
+    return success(createRoomBuiltMessage(state, command.row, command.col, command.room, definition.materialCost));
   }
 
   if (command.type === 'place-guard-zone') {
@@ -86,6 +86,38 @@ function placeCreature(state: GameState, row: number, col: number, id: EntityId)
   state.creatures.push(placedCreature);
   state.resources.loot -= ratDefinition.cost.loot ?? 0;
   return placedCreature;
+}
+
+function createRoomBuiltMessage(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions, materialCost: number): string {
+  const definition = roomDefinitions[room];
+  if (room !== 'treasury') return `${definition.label} tile built. -${materialCost} materials.`;
+
+  const clusterSize = getConnectedRoomSize(state, row, col, room);
+  const clusterLabel = clusterSize === 1 ? '1 tile' : `${clusterSize} connected tiles`;
+  return `${definition.label} tile built. -${materialCost} materials. Vault cluster: ${clusterLabel}; +${clusterSize} Rumor pressure at wave start and ${state.resources.loot} Loot at risk.`;
+}
+
+function getConnectedRoomSize(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions): number {
+  const visited = new Set<string>();
+  const pending = [{ row, col }];
+  let count = 0;
+
+  while (pending.length > 0) {
+    const current = pending.pop()!;
+    const key = `${current.row},${current.col}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
+    if (state.rooms[current.row]?.[current.col] !== room) continue;
+    count += 1;
+    pending.push(
+      { row: current.row - 1, col: current.col },
+      { row: current.row + 1, col: current.col },
+      { row: current.row, col: current.col - 1 },
+      { row: current.row, col: current.col + 1 },
+    );
+  }
+
+  return count;
 }
 
 function success(message: string, placedCreature?: CreatureState): CommandResult {

@@ -231,7 +231,7 @@ type Cell = {
 
 Current pathfinding now goes through `src/simulation/pathfinding.ts`. The compatibility helper `findPath(...)` still exists in `src/gameLogic.ts`, but delegates to `findGridPath(...)` with injected bounds/passability. The helper supports an optional movement-cost seam for route steering while preserving unweighted behavior when no cost function is provided.
 
-Hero movement now uses a renderer-free role-aware step helper in `src/simulation/entityRules.ts`. Fighters and thieves keep unweighted shortest-path movement. Scouts use movement cost to prefer routes around non-target armed Spike Traps while still allowing their current trap objective tile to be entered and disarmed.
+Hero movement now uses a renderer-free role-aware step helper in `src/simulation/entityRules.ts`. Fighters keep unweighted shortest-path movement. Thieves assign a moderate movement cost to armed Spike Traps so they prefer safer routes when one exists. Scouts assign a stronger cost to non-target armed Spike Traps while still allowing their current trap objective tile to be entered and disarmed.
 
 Current API shape:
 

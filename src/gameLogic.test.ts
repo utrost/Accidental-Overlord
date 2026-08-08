@@ -281,6 +281,15 @@ describe('wave lifecycle', () => {
     expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
   });
 
+  it('adds more specialist pressure at high Rumor when matching dungeon targets exist', () => {
+    const plan = createWavePlan(4, 15, 2, 2);
+
+    expect(plan.heroesToSpawn).toBe(9);
+    expect(plan.heroKinds.filter(kind => kind === 'thief')).toHaveLength(2);
+    expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(2);
+    expect(plan.heroKinds.filter(kind => kind === 'fighter')).toHaveLength(5);
+  });
+
   it('does not add a scout when traps are only fired', () => {
     const plan = createWavePlan(3, 5, 0, 0);
 

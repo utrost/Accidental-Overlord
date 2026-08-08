@@ -19,12 +19,14 @@ The repo has a first playable greybox prototype:
 - Guard Zones v0: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
-- Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
-- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, show labeled armed/fired markers, can be disarmed by Scout heroes, and influence Scout routing via path cost.
+- Treasury-targeting Thief v1: later waves can include thieves when Treasury exists; high Rumor can add more thief pressure; thieves choose the nearest reachable Treasury, prefer safer routes around armed traps when possible, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
+- Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, show labeled armed/fired markers, can be disarmed by Scout heroes, and influence Scout/Thief routing via path cost.
 - Hero intent readability v1: hero markers show role labels, HUD summarizes active threats, and key thief/scout/escape events use explicit alerts.
 - Corridor consequences v1: narrow corridor/dead-end hero tiles allow only one rat engager per tick, while wider junction/room-like tiles allow two; tile focus explains the engagement limit.
 - Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap state.
 - Treasury/trap danger UI v1: prep risk summary and overlays show Treasury Loot at risk, fired-trap rearm Materials, and Scout risk from armed traps.
+- Wave composition v1: Rumor still scales hero count, and matching Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds.
+- Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
@@ -135,8 +137,14 @@ Exit criteria:
 
 Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and advisory Guard Zone capacity/assignment inspection are now in place. Capacity remains readable but not enforced.
 
+Recently landed follow-ups:
+
+- **Wave composition v1** — more role variation from Rumor thresholds.
+- **Broader path-cost tuning** — thieves now prefer safer routes around armed traps when another route exists; fighters remain direct and scouts keep trap-target semantics.
+- **Room/Treasury placement polish v1** — Treasury placement explains connected vault size, wave-start Rumor pressure, and Loot risk.
+
 Recommended next order:
 
-1. **Wave composition v1** — more role variation from Rumor thresholds.
-2. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
-3. **Room/Treasury placement polish** — clearer Treasury role, room adjacency ideas, or room rectangle experiments.
+1. **Specialist readability pass** — preview or HUD text that explains why the next wave includes extra thieves/scouts before pressing wave.
+2. **Room shape/footprint experiment** — start tiny with Treasury/Lair rectangles or adjacency bonuses, still without a full room editor.
+3. **Trap/path readability overlay** — show how armed traps affect Scout/Thief routing before the wave starts.

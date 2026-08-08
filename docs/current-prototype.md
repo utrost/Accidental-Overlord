@@ -77,7 +77,7 @@ Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zo
 
 ### Rumor
 
-Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts.
+Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching Treasury/trap targets exist.
 
 ### Turnip Box
 
@@ -97,6 +97,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Costs Materials.
 - Adds one Rumor at wave start per Treasury tile.
 - Acts as an alternate thief objective and lure/liability.
+- Placement messages report the connected Treasury vault cluster size, its wave-start Rumor pressure, and current Loot at risk.
 
 ### Lair
 
@@ -153,7 +154,9 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 ### Thief
 
 - Appears in later waves when at least one Treasury exists.
+- High Rumor can add a second thief when there are multiple Treasury tiles.
 - Paths to the nearest reachable Treasury target instead of the Turnip Box.
+- Prefers safer routes around armed Spike Traps when another route exists.
 - Steals up to 3 Loot, switches objective to the entry, and tries to escape.
 - If the Treasury has no Loot, still enters the escaping state and runs back to spread the story.
 - While escaping, the thief is highlighted and an orange escape route to the entry is shown.
@@ -162,6 +165,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 ### Scout
 
 - Appears in later waves when at least one armed Spike Trap exists.
+- High Rumor can add a second scout when multiple armed Spike Traps exist.
 - Paths to the nearest reachable armed Spike Trap instead of the Turnip Box.
 - Ignores fired and unreachable traps as objectives.
 - Prefers safer routes around non-target armed traps when another route exists.
@@ -183,10 +187,11 @@ Rules:
 1. Start wave with `SPACE` or `WAVE`.
 2. If no route exists, heroes argue outside and Rumor rises.
 3. Wave number and Rumor determine scheduled hero count.
-4. Heroes spawn over time.
-5. Wave completes when all scheduled heroes have spawned and no heroes remain.
-6. Aftermath reward grants Loot and Materials.
-7. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
+4. Treasury and armed-trap targets determine specialist composition; higher Rumor can add extra thieves/scouts.
+5. Heroes spawn over time.
+6. Wave completes when all scheduled heroes have spawned and no heroes remain.
+7. Aftermath reward grants Loot and Materials.
+8. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
 
 ## Current rendering
 
@@ -209,7 +214,7 @@ Rules:
 
 - `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement commands are validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
-- There are three hero roles, but thief/scout behavior is still intentionally minimal.
+- There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching targets.
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming, but there is no player-side predictive path/trap-coverage overlay beyond those risk labels.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
