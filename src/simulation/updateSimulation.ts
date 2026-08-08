@@ -35,6 +35,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
       creature.cooldown = definition.moveCooldown;
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       const attack = resolveCreatureAttack(state, creature, target);
+      if (attack.abilityFeedback) events.push(attack.abilityFeedback);
       damageHero(state, target, attack.damage, attack.cause, events);
       ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
       creature.cooldown = definition.attackCooldown;
@@ -55,21 +56,46 @@ function creatureAttackCause(creature: CreatureState): string {
   return creature.kind === 'rat' ? 'rat swarm' : `${creatureDefinitions[creature.kind].label} stab`;
 }
 
-function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): { damage: number; cause: string } {
+type CreatureAttack = {
+  damage: number;
+  cause: string;
+  abilityFeedback?: Extract<SimEvent, { type: 'creature-ability-triggered' }>;
+};
+
+function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): CreatureAttack {
   const definition = creatureDefinitions[creature.kind];
   let damage = definition.damage;
   let cause = creatureAttackCause(creature);
+  let abilityFeedback: CreatureAttack['abilityFeedback'];
 
   if (hasCreatureAbility(definition, 'swarm-bite') && hasAdjacentRatAlly(state, creature, hero)) {
     damage += 1;
+    abilityFeedback = {
+      type: 'creature-ability-triggered',
+      creatureId: creature.id,
+      heroId: hero.id,
+      ability: 'swarm-bite',
+      label: 'SWARM',
+      at: { row: hero.row, col: hero.col },
+      damageBonus: 1,
+    };
   }
 
   if (hasCreatureAbility(definition, 'guard-ambush') && isHeroInsideCreatureHome(creature, hero)) {
     damage += 2;
     cause = `${definition.label} ambush`;
+    abilityFeedback = {
+      type: 'creature-ability-triggered',
+      creatureId: creature.id,
+      heroId: hero.id,
+      ability: 'guard-ambush',
+      label: 'AMBUSH',
+      at: { row: hero.row, col: hero.col },
+      damageBonus: 2,
+    };
   }
 
-  return { damage, cause };
+  return { damage, cause, abilityFeedback };
 }
 
 function hasAdjacentRatAlly(state: GameState, creature: CreatureState, hero: HeroState): boolean {

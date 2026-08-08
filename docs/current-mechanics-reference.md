@@ -243,8 +243,10 @@ Creature abilities v1 are passive, content-defined combat hooks. They are intent
 
 Current passive abilities:
 
-- `swarm-bite` on Rats: when a rat attacks a hero that has at least one other adjacent rat, the attack deals +1 damage. This makes rat groups more valuable than isolated rats without adding buttons.
-- `guard-ambush` on Goblin Stabbers: when a goblin with a Guard Zone home attacks a hero inside that territory, the attack deals +2 damage and reports an ambush cause if that attack defeats the hero. This makes guarded goblins feel like skirmishers rather than green rats.
+- `swarm-bite` on Rats: when a rat attacks a hero that has at least one other adjacent rat, the attack deals +1 damage. This makes rat groups more valuable than isolated rats without adding buttons. When the bonus fires, the simulation emits a `creature-ability-triggered` event and the renderer shows a `SWARM` alert at the hero tile.
+- `guard-ambush` on Goblin Stabbers: when a goblin with a Guard Zone home attacks a hero inside that territory, the attack deals +2 damage and reports an ambush cause if that attack defeats the hero. This makes guarded goblins feel like skirmishers rather than green rats. When the bonus fires, the simulation emits a `creature-ability-triggered` event and the renderer shows an `AMBUSH` alert at the hero tile.
+
+Ability feedback is renderer-readable plain event data: ability id, creature id, hero id, label, tile, and damage bonus. The Phaser scene only displays those events; it does not recalculate combat ability conditions.
 
 ## Guard Zones
 

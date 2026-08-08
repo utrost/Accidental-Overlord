@@ -1,3 +1,4 @@
+import type { CreatureAbilityId } from '../content/schema';
 import type { GridPoint, RoomKind, TrapKind } from '../gameLogic';
 import type { CreatureKind, EntityId } from './state';
 
@@ -23,6 +24,15 @@ export type SimEvent =
   | { type: 'creature-lost'; creatureId: EntityId }
   | { type: 'creature-attracted'; creatureId: EntityId; creature: CreatureKind; at: GridPoint }
   | { type: 'creature-moved'; creatureId: EntityId; to: GridPoint }
+  | {
+    type: 'creature-ability-triggered';
+    creatureId: EntityId;
+    heroId: EntityId;
+    ability: CreatureAbilityId;
+    label: string;
+    at: GridPoint;
+    damageBonus: number;
+  }
   | { type: 'heart-damaged'; amount: number }
   | { type: 'wave-complete'; wave: number }
   | { type: 'game-over' };

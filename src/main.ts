@@ -501,6 +501,11 @@ class GameScene extends Phaser.Scene {
         this.message = event.creature === 'goblin'
           ? 'The dungeon looks organized enough to hire trouble. A goblin moved in for free.'
           : 'The dungeon smells promising. A rat moved in for free.';
+      } else if (event.type === 'creature-ability-triggered') {
+        this.showAlert(event.at.row, event.at.col, event.label);
+        this.message = event.ability === 'guard-ambush'
+          ? `AMBUSH: guarded goblin hit for +${event.damageBonus} damage inside its zone.`
+          : `SWARM: rats surrounded a hero for +${event.damageBonus} bite damage.`;
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'game-over') {

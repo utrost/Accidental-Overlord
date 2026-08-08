@@ -148,9 +148,9 @@ Recently landed follow-ups:
 - **Monster attraction v1** — rooms/guards now create a readable attraction score and completed waves can passively bring rats into open Lair capacity.
 - **Monster roster v1** — passive attraction can now choose Goblin Stabbers as a second creature type when guarded Lair space plus Treasury/Guard appeal make the dungeon look organized enough.
 - **Creature abilities v1** — content-defined passive abilities now make rat groups bite harder and guarded goblins ambush harder inside their home territory.
+- **Creature ability readability v1** — swarm and ambush bonuses now emit plain simulation events and show `SWARM`/`AMBUSH` combat alerts at the affected hero tile.
 
 Recommended next order:
 
-1. **Creature ability readability v1** — add combat-event text/alerts that surface swarm and ambush moments without clutter.
-2. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
-3. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
+1. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
+2. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.

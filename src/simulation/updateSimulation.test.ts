@@ -106,6 +106,27 @@ describe('updateSimulation', () => {
     expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage - 1);
   });
 
+  it('emits a swarm-bite feedback event at the hero tile when the rat bonus applies', () => {
+    const state = createInitialGameState();
+    state.creatures = [
+      rat({ id: 'rat-1', row: 0, col: 1 }),
+      rat({ id: 'rat-2', row: 0, col: 3 }),
+    ];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(events).toContainEqual({
+      type: 'creature-ability-triggered',
+      creatureId: 'rat-1',
+      heroId: 'hero-1',
+      ability: 'swarm-bite',
+      label: 'SWARM',
+      at: { row: 0, col: 2 },
+      damageBonus: 1,
+    });
+  });
+
   it('does not apply swarm bite when a rat attacks alone', () => {
     const state = createInitialGameState();
     state.creatures = [rat({ row: 0, col: 1 })];
@@ -135,6 +156,24 @@ describe('updateSimulation', () => {
 
     expect(state.heroes).toEqual([]);
     expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Goblin Stabber ambush' });
+  });
+
+  it('emits a guard-ambush feedback event at the hero tile when the goblin bonus applies', () => {
+    const state = createInitialGameState();
+    state.creatures = [goblin({ row: 0, col: 1, home: { row: 0, col: 1, radius: 3, capacity: 1 } })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(events).toContainEqual({
+      type: 'creature-ability-triggered',
+      creatureId: 'goblin-1',
+      heroId: 'hero-1',
+      ability: 'guard-ambush',
+      label: 'AMBUSH',
+      at: { row: 0, col: 2 },
+      damageBonus: 2,
+    });
   });
 
   it('does not apply goblin ambush outside the goblin home territory', () => {

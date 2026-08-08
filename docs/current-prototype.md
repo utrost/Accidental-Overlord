@@ -171,6 +171,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 
 - Rats have passive `swarm-bite`: rat attacks deal +1 damage when another rat is also adjacent to the same hero.
 - Goblin Stabbers have passive `guard-ambush`: guarded goblins deal bonus damage against heroes inside their Guard Zone territory.
+- Ability moments show short combat alerts at the affected hero tile: `SWARM` for rat pack bites and `AMBUSH` for guarded goblin strikes.
 - Abilities are automatic. There are no combat buttons or mid-wave orders.
 
 ### Hero / Fighter
@@ -235,7 +236,7 @@ Rules:
 - Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.` plus a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
-- Thief, Scout, and escape moments show `STEAL`, `DISARM`, and `ESCAPE` alerts.
+- Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
@@ -273,7 +274,7 @@ Covered by Vitest:
 - centralized balance constants
 - JSON-compatible content registry for heroes, creatures, rooms, tiles, and traps
 - initial renderer-free simulation state, commands/events, and entity territory helpers
-- pure hero/rat movement, melee combat, Spike Trap trigger/damage/use spending/rearm cost/disarming, Turnip Box damage, thief target selection/steal/escape behavior, scout trap targeting/trap-aware routing/disarm/escape behavior, and wave-completion simulation updates
+- pure hero/rat movement, melee combat, passive creature ability damage and `SWARM`/`AMBUSH` feedback events, Spike Trap trigger/damage/use spending/rearm cost/disarming, Turnip Box damage, thief target selection/steal/escape behavior, scout trap targeting/trap-aware routing/disarm/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
 - renderer-free HUD line creation, next-wave preview creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions

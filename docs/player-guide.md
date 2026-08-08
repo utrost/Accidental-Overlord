@@ -190,10 +190,10 @@ Watch for:
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
 - `Attraction: ...` — whether your rooms can passively draw free rats or goblins after the next completed wave.
-- Rat groups bite harder when more than one rat surrounds the same hero.
-- Guarded goblins hit harder when they ambush heroes inside their home Guard Zone.
+- Rat groups bite harder when more than one rat surrounds the same hero; watch for the `SWARM` alert when the bonus bite fires.
+- Guarded goblins hit harder when they ambush heroes inside their home Guard Zone; watch for the `AMBUSH` alert.
 - Orange path — a thief or scout is escaping to the entry.
-- `STEAL`, `DISARM`, `ESCAPE` alerts — major specialist events.
+- `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH` alerts — major specialist and creature-ability events.
 
 Wave composition is based on wave number, Rumor, reachable Treasury targets, and reachable armed trap targets. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing. Disconnected Treasury/trap bait can still create Rumor/risk, but it will not attract a thief/scout specialist unless the target is reachable from the entry.
 

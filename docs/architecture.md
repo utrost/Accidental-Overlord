@@ -40,7 +40,7 @@ Current source files:
 - `src/simulation/commands.ts`
   - Renderer-free command executor for current placement commands; validates first, mutates pure state, and returns messages/events for Phaser to present.
 - `src/simulation/updateSimulation.ts`
-  - Renderer-free tick loop for current heroes and rats: movement, melee damage, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, monster-attraction arrivals, and emitted events.
+  - Renderer-free tick loop for current heroes and rats: movement, melee damage, passive ability feedback events, trap triggers/disarms, thief steal/escape behavior, scout disarm/escape behavior, Turnip Box damage, creature/hero deaths, wave completion, monster-attraction arrivals, and emitted events.
 - `src/simulation/monsterAttraction.ts`
   - Renderer-free monster-attraction scoring, arrival caps, free Lair-bed selection, and attracted-rat event generation.
 - `src/ui/hudView.ts`
