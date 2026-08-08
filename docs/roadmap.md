@@ -22,7 +22,8 @@ The repo has a first playable greybox prototype:
 - Treasury-targeting Thief v1: later waves can include a thief when Treasury exists; thieves choose the nearest reachable Treasury, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
 - Trap v0: Spike Traps cost Materials, arm on dug tiles, trigger when heroes step on them, require explicit player rearming after firing, show labeled armed/fired markers, can be disarmed by Scout heroes, and influence Scout routing via path cost.
 - Hero intent readability v1: hero markers show role labels, HUD summarizes active threats, and key thief/scout/escape events use explicit alerts.
-- Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, and armed/fired Spike Trap state.
+- Corridor consequences v1: narrow corridor/dead-end hero tiles allow only one rat engager per tick, while wider junction/room-like tiles allow two; tile focus explains the engagement limit.
+- Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap state.
 - Treasury/trap danger UI v1: prep risk summary and overlays show Treasury Loot at risk, fired-trap rearm Materials, and Scout risk from armed traps.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
@@ -136,7 +137,6 @@ Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-
 
 Recommended next order:
 
-1. **Corridor consequences** — congestion, blocking, or engagement limits once corridor readability is good enough to explain those outcomes.
-2. **Wave composition v1** — more role variation from Rumor thresholds.
-3. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
-4. **Room/Treasury placement polish** — clearer Treasury role, room adjacency ideas, or room rectangle experiments.
+1. **Wave composition v1** — more role variation from Rumor thresholds.
+2. **Broader path-cost tuning** — extend route costs beyond Scouts if/when other cautious roles need it.
+3. **Room/Treasury placement polish** — clearer Treasury role, room adjacency ideas, or room rectangle experiments.

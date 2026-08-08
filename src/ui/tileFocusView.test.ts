@@ -10,11 +10,19 @@ describe('createTileFocusView', () => {
       .toBe('Rock: dig to extend the corridor.');
   });
 
-  it('marks the current Turnip Box route as the main path', () => {
+  it('marks the current Turnip Box route as a narrow choke', () => {
     const state = createInitialGameState();
 
     expect(createTileFocusView(state, { row: 0, col: 5 }).message)
-      .toBe('Dug corridor: on the current hero route to the Turnip Box.');
+      .toBe('Dug corridor: narrow choke on the current Turnip Box route; 1 rat can engage here.');
+  });
+
+  it('marks wider junctions as better engagement tiles', () => {
+    const state = createInitialGameState();
+    state.tiles[1][5] = { row: 1, col: 5, kind: 'dug' };
+
+    expect(createTileFocusView(state, { row: 0, col: 5 }).message)
+      .toBe('Dug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.');
   });
 
   it('surfaces treasury loot risk before waves start', () => {

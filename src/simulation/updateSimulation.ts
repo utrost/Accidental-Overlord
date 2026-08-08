@@ -4,6 +4,7 @@ import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import { getRatEngagementLimitAt } from './corridorRules';
 import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
 import type { CreatureState, GameState, HeroState } from './state';
@@ -19,6 +20,7 @@ export function updateSimulation(state: GameState, dt: number): SimEvent[] {
 }
 
 function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
+  const ratEngagementsByHero = new Map<string, number>();
   for (const creature of [...state.creatures]) {
     if (!state.creatures.includes(creature)) continue;
 
@@ -28,14 +30,21 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
       moveCreatureToward(state, creature, target, events);
       creature.cooldown = creatureDefinitions.rat.moveCooldown;
-    } else if (target && creature.cooldown === 0) {
+    } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       damageHero(state, target, creatureDefinitions.rat.damage, 'rat swarm', events);
+      ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
+      creature.cooldown = creatureDefinitions.rat.attackCooldown;
+    } else if (target && creature.cooldown === 0) {
       creature.cooldown = creatureDefinitions.rat.attackCooldown;
     } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
       moveCreatureToward(state, creature, creature.home!, events);
       creature.cooldown = creatureDefinitions.rat.moveCooldown;
     }
   }
+}
+
+function canRatEngageHeroAtTile(state: GameState, hero: HeroState, engagementsByHero: Map<string, number>): boolean {
+  return (engagementsByHero.get(hero.id) ?? 0) < getRatEngagementLimitAt(state, hero);
 }
 
 function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {

@@ -58,6 +58,48 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'rat swarm' });
   });
 
+  it('lets only one rat attack a hero in a narrow single-tile corridor', () => {
+    const state = createInitialGameState();
+    state.creatures = [
+      rat({ id: 'rat-1', row: 0, col: 1 }),
+      rat({ id: 'rat-2', row: 0, col: 3 }),
+    ];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage);
+  });
+
+  it('keeps the narrow-corridor engagement limit across multiple simulation frames', () => {
+    const state = createInitialGameState();
+    state.creatures = [
+      rat({ id: 'rat-1', row: 0, col: 1 }),
+      rat({ id: 'rat-2', row: 0, col: 3 }),
+    ];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+    updateSimulation(state, 0.1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage);
+  });
+
+  it('lets two rats attack a hero on a wider junction tile', () => {
+    const state = createInitialGameState();
+    digTile(state.tiles, state.resources, 1, 2, true);
+    state.creatures = [
+      rat({ id: 'rat-1', row: 0, col: 1 }),
+      rat({ id: 'rat-2', row: 0, col: 3 }),
+      rat({ id: 'rat-3', row: 1, col: 2 }),
+    ];
+    state.heroes = [fighter({ row: 0, col: 2, hp: heroDefinitions.fighter.hp })];
+
+    updateSimulation(state, 1);
+
+    expect(state.heroes[0].hp).toBe(heroDefinitions.fighter.hp - creatureDefinitions.rat.damage * 2);
+  });
+
   it('moves heroes toward their objective on the dug path and emits a hero-moved event', () => {
     const state = createInitialGameState();
     state.heroes = [fighter({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, progress: 0 })];

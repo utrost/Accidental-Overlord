@@ -4,6 +4,7 @@ import { findGridPath } from '../simulation/pathfinding';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { createGuardZoneInspectionView } from './guardZoneView';
+import { getRatEngagementLimitAt } from '../simulation/corridorRules';
 
 export type TileFocusView = {
   message: string;
@@ -41,9 +42,12 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   if (tile.kind === 'rock') return view('Rock: dig to extend the corridor.', 0xffe27a);
   if (tile.kind === 'heart') return view('Turnip Box: protect this heart tile.', 0xff8a3d);
 
-  return isOnHeroRoute(state, point)
-    ? view('Dug corridor: on the current hero route to the Turnip Box.', 0x6db7ff)
-    : view('Dug corridor: passable, but not on the current Turnip Box route.', 0xc6d1dd);
+  const onHeroRoute = isOnHeroRoute(state, point);
+  const engagementLimit = getRatEngagementLimitAt(state, point);
+  const corridorShape = engagementLimit <= 1 ? 'narrow choke' : 'wider junction';
+  const routeText = onHeroRoute ? 'on the current Turnip Box route' : 'off the current Turnip Box route';
+  const engagementText = engagementLimit <= 1 ? '1 rat can engage here' : `up to ${engagementLimit} rats can engage here`;
+  return view(`Dug corridor: ${corridorShape} ${routeText}; ${engagementText}.`, onHeroRoute ? 0x6db7ff : 0xc6d1dd);
 }
 
 function view(message: string, highlightColor: number): TileFocusView {

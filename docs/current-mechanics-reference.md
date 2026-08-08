@@ -80,7 +80,7 @@ Touch gestures:
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
-- Pointer focus draws a highlighted tile outline and shows banner hints for rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
+- Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Guard mode, pointer focus previews the prospective Guard Zone coverage before placement; in Rat mode, it previews whether the rat would be guarded, walk home to a nearest zone, or remain unguarded. Placement clicks may immediately replace the hint with the action result.
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
 - Prep/wave-complete overlays can label Treasury tiles as `RISK n` and fired traps as `REARM nM`.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
@@ -400,7 +400,8 @@ Creature update:
 - Creature cooldowns tick down by elapsed time.
 - A rat chooses the first hero it should engage.
 - If the target is farther than adjacent and the rat cooldown is ready, the rat moves one path step toward the target.
-- If the target is adjacent and the rat cooldown is ready, the rat deals damage.
+- If the target is adjacent and the rat cooldown is ready, the rat deals damage only if the hero tile still has engagement room that tick.
+- Current rat engagement limit by hero tile shape: narrow corridor/dead-end tiles with at most two passable orthogonal neighbors allow 1 rat engager per tick; wider junction/room-like tiles allow 2 rat engagers per tick.
 - If no target exists and the rat has a home Guard Zone, it moves one path step back toward home.
 
 Hero update:
