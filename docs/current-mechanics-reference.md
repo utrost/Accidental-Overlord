@@ -201,7 +201,7 @@ Room placement fails if:
 - Build cost: 4 Materials.
 - Placement: dug tile only.
 - Wave-start effect: +1 Rumor per Treasury tile.
-- Placement success message: reports connected Treasury vault cluster size, matching wave-start Rumor pressure, and current Loot at risk.
+- Placement success message and pointer focus: report the connected Treasury footprint size, matching wave-start Rumor pressure, and current Loot at risk.
 - Thief effect: enables thieves in later waves and gives thieves an alternate objective.
 - Thief targeting: thieves choose the nearest reachable Treasury tile by actual path length from the entry.
 - If no reachable Treasury exists for a thief, the thief falls back to the Turnip Box objective.
@@ -212,6 +212,7 @@ Room placement fails if:
 - Placement: dug tile only.
 - Effect: +1 rat capacity per Lair tile.
 - Connected footprint effect: each orthogonally connected Lair footprint of at least two tiles adds +1 rat capacity.
+- Pointer focus: reports the inspected Lair footprint size, local rat-capacity contribution, connected-footprint bonus, current total rat capacity, and a future bed-assignment hint.
 - Current rat capacity formula: `2 + Lair tile count + connected Lair footprint bonus`.
 - Monster-attraction effect: Lairs are habitat. At wave completion, attraction can passively bring rats to Lair tiles if capacity is open.
 

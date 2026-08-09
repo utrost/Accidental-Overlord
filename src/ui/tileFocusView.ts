@@ -1,10 +1,11 @@
-import { HEART, HERO_ENTRY, ROWS, COLS, type GridPoint } from '../gameLogic';
+import { HEART, HERO_ENTRY, ROWS, COLS, getRatCapacity, type GridPoint } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { createGuardZoneInspectionView } from './guardZoneView';
 import { getRatEngagementLimitAt } from '../simulation/corridorRules';
+import { getConnectedRoomGroup } from '../simulation/roomGroups';
 
 export type TileFocusView = {
   message: string;
@@ -28,10 +29,13 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   }
 
   if (room) {
+    const group = getConnectedRoomGroup(state.rooms, point)!;
     if (room === 'treasury') {
-      return view(`${roomDefinitions.treasury.label}: ${state.resources.loot} Loot at risk; attracts thieves.`, 0xffd86b);
+      return view(`${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${group.size} Rumor at wave start; ${state.resources.loot} Loot at risk. Future: room shape will matter later.`, 0xffd86b);
     }
-    return view(`${roomDefinitions[room].label}: supports rat capacity.`, 0x9bd78e);
+    const lairCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
+    const connectedBonus = group.size >= 2 ? 1 : 0;
+    return view(`${roomDefinitions.lair.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${lairCapacity} rat capacity, +${connectedBonus} connected-footprint bonus; rat capacity now ${getRatCapacity(state.rooms)}. Future: bed assignment will matter later.`, 0x9bd78e);
   }
 
   if (guardZone) {
@@ -52,6 +56,10 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
 
 function view(message: string, highlightColor: number): TileFocusView {
   return { message, highlightColor };
+}
+
+function pluralize(word: string, count: number): string {
+  return count === 1 ? word : `${word}s`;
 }
 
 function isOnHeroRoute(state: GameState, point: GridPoint): boolean {

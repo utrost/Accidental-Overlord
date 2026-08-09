@@ -156,9 +156,10 @@ Recently landed follow-ups:
 - **First-wave recipe validation** — the player-guide starter recipe now has a renderer-free scenario regression proving it survives wave 1 with the Turnip Box undamaged.
 - **Browser interaction smoke checklist** — `docs/browser-smoke-checklist.md` now defines the shared local/Alice manual smoke gate for desktop keyboard, pointer hover, click/drag dig, mode changes, compact controls, and console inspection.
 - **Placement command cleanup** — player placement modes now map through one renderer-free command bridge before `applyGameCommand`, with an architectural check preventing `src/main.ts` from regrowing per-mode placement executors.
+- **Room-group inspection v1** — pointer focus now explains connected Treasury/Lair footprints with group size, current effect, and future shape/bed-assignment hints.
 
 Recommended next order:
 
-1. **Room-group inspection v1** — make connected Lair/Treasury groups readable before room-footprint rules.
-2. **Lair bed assignment readability** — explain where passive arrivals can sleep before enforcing richer capacity rules.
-3. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
+1. **Lair bed assignment readability** — explain where passive arrivals can sleep before enforcing richer capacity rules.
+2. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
+3. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.

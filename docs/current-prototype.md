@@ -101,7 +101,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Costs Materials.
 - Adds one Rumor at wave start per Treasury tile.
 - Acts as an alternate thief objective and lure/liability.
-- Placement messages report the connected Treasury vault cluster size, its wave-start Rumor pressure, and current Loot at risk.
+- Placement messages and pointer focus report the connected Treasury footprint size, its wave-start Rumor pressure, and current Loot at risk.
+- Future room-shape hints are inspection-only; rectangles and shape rules are not implemented yet.
 
 ### Lair
 
@@ -110,6 +111,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Adds rat capacity.
 - Connected Lair footprints of two or more tiles add a small extra capacity bonus.
 - Current capacity formula: base capacity plus Lair tile count plus one bonus for each connected Lair footprint of at least two tiles.
+- Pointer focus reports the inspected Lair footprint size, its local capacity contribution/bonus, current total rat capacity, and a future bed-assignment hint.
 - Adds monster attraction for passive rat/goblin arrivals after waves.
 
 ### Monster attraction
@@ -234,7 +236,7 @@ Rules:
 - Isometric rendering is a projection of a 2D grid.
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
-- Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
+- Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, connected Treasury/Lair footprint inspection, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
 - Prep risk cues summarize Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
 - Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.` plus a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.

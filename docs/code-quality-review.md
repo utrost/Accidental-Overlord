@@ -22,10 +22,10 @@ That was acceptable while proving the greybox loop. Renderer-free simulation, pl
 
 Measured current checked state:
 
-- TypeScript: 59 source/test files.
+- TypeScript: 61 source/test files.
 - Markdown: 17 project documentation/credit files.
 - CI workflow: 1 YAML file.
-- Tests: 182 Vitest tests across 26 files.
+- Tests: 185 Vitest tests across 27 files.
 
 Current verification state:
 
@@ -34,7 +34,7 @@ npm run check
 ✓ Markdown links OK
 ✓ Browser smoke checklist OK
 ✓ Placement command seam OK
-✓ 182 tests passed
+✓ 185 tests passed
 ✓ production build passed
 ```
 

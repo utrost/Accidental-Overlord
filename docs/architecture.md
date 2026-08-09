@@ -91,6 +91,7 @@ src/
     monsterAttraction.ts    # passive creature attraction scoring/arrival
     events.ts               # sim events emitted for renderer/UI
     placement.ts            # centralized placement/occupancy validation
+    roomGroups.ts            # connected room footprint inspection helpers
     pathfinding.ts          # pathing independent of map globals
     objectives.ts           # hero spawn/active objective resolution
   iso/

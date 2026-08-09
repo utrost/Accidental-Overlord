@@ -28,11 +28,24 @@ describe('createTileFocusView', () => {
   it('surfaces treasury loot risk before waves start', () => {
     const state = createInitialGameState();
     state.tiles[1][0] = { row: 1, col: 0, kind: 'dug' };
+    state.tiles[1][1] = { row: 1, col: 1, kind: 'dug' };
     state.rooms[1][0] = 'treasury';
+    state.rooms[1][1] = 'treasury';
     state.resources.loot = 7;
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Treasury: 7 Loot at risk; attracts thieves.');
+      .toBe('Treasury footprint: 2 connected tiles; +2 Rumor at wave start; 7 Loot at risk. Future: room shape will matter later.');
+  });
+
+  it('surfaces lair footprint capacity and connected-room bonus', () => {
+    const state = createInitialGameState();
+    state.tiles[1][0] = { row: 1, col: 0, kind: 'dug' };
+    state.tiles[1][1] = { row: 1, col: 1, kind: 'dug' };
+    state.rooms[1][0] = 'lair';
+    state.rooms[1][1] = 'lair';
+
+    expect(createTileFocusView(state, { row: 1, col: 0 }).message)
+      .toBe('Lair footprint: 2 connected tiles; +2 rat capacity, +1 connected-footprint bonus; rat capacity now 5. Future: bed assignment will matter later.');
   });
 
   it('surfaces armed spike trap danger and scout counterplay', () => {
