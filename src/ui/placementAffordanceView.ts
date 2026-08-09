@@ -1,0 +1,71 @@
+import { creatureDefinitions } from '../content/creatures';
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
+import { describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
+import type { GameState } from '../simulation/state';
+
+export type PlacementAffordanceView = {
+  message: string;
+  highlightColor: number;
+};
+
+export function createPlacementAffordanceView(state: GameState, command: PlacementCommand): PlacementAffordanceView {
+  const validation = validatePlacement(state, command);
+  const prefix = createActionPrefix(state, command);
+  if (!validation.ok) {
+    return view(`${prefix}: ${describePlacementCommandFailure(state, command, validation.reason)}`, 0x8f8a96);
+  }
+
+  if (command.type === 'dig') {
+    return view('Dig preview: tap to carve rock. -1 Loot, +2 Materials, +1 Rumor.', 0x7fd17f);
+  }
+  if (command.type === 'place-room') {
+    const definition = roomDefinitions[command.room];
+    return view(`${definition.label} preview: tap to build for ${definition.materialCost} ${materialWord(definition.materialCost)}.`, 0x7fd17f);
+  }
+  if (command.type === 'place-guard-zone') {
+    return view(`Guard preview: tap to build for ${GUARD_ZONE_MATERIAL_COST} ${materialWord(GUARD_ZONE_MATERIAL_COST)}.`, 0x7fd17f);
+  }
+  if (command.type === 'place-trap') {
+    const definition = trapDefinitions[command.trap];
+    return view(`${definition.label} preview: tap to arm for ${definition.materialCost} ${materialWord(definition.materialCost)}.`, 0x7fd17f);
+  }
+  if (command.type === 'rearm-trap') {
+    const trap = state.traps[command.row][command.col];
+    const definition = trap ? trapDefinitions[trap.kind] : trapDefinitions['spike-trap'];
+    const cost = definition.resetCost?.materials ?? 0;
+    return view(`${definition.label} preview: tap to rearm for ${cost} ${materialWord(cost)}.`, 0x7fd17f);
+  }
+  if (command.type === 'place-creature') {
+    const definition = creatureDefinitions[command.creature];
+    const cost = definition.cost.loot ?? 0;
+    return view(`${definition.label} preview: tap to station for ${cost} Loot.`, 0x7fd17f);
+  }
+  return view(`${prefix}: Unsupported action.`, 0x8f8a96);
+}
+
+function createActionPrefix(state: GameState, command: PlacementCommand): string {
+  if (command.type === 'dig') return 'Dig preview';
+  if (command.type === 'place-room') return `${roomLabel(command.room)} preview`;
+  if (command.type === 'place-guard-zone') return 'Guard preview';
+  if (command.type === 'place-trap') return `${trapDefinitions[command.trap].label} preview`;
+  if (command.type === 'rearm-trap') {
+    const trap = state.traps[command.row]?.[command.col];
+    return `${trap ? trapDefinitions[trap.kind].label : 'Trap'} preview`;
+  }
+  if (command.type === 'place-creature') return `${creatureDefinitions[command.creature].label} preview`;
+  return 'Action preview';
+}
+
+function roomLabel(room: RoomKind): string {
+  return roomDefinitions[room].label;
+}
+
+function materialWord(amount: number): string {
+  return amount === 1 ? 'Material' : 'Materials';
+}
+
+function view(message: string, highlightColor: number): PlacementAffordanceView {
+  return { message, highlightColor };
+}

@@ -10,7 +10,7 @@ import {
   type GuardZone,
 } from '../gameLogic';
 import type { GameState } from '../simulation/state';
-import { describePlacementFailure, validatePlacement } from '../simulation/placement';
+import { describePlacementCommandFailure, validatePlacement } from '../simulation/placement';
 
 export type GuardZonePreviewView = {
   message: string;
@@ -73,9 +73,10 @@ export function createGuardZoneInspectionView(state: GameState, zone: GuardZone)
 }
 
 export function createRatStationPreviewView(state: GameState, point: GridPoint): RatStationPreviewView {
-  const validation = validatePlacement(state, { type: 'place-creature', row: point.row, col: point.col, creature: 'rat' });
+  const command = { type: 'place-creature' as const, row: point.row, col: point.col, creature: 'rat' as const };
+  const validation = validatePlacement(state, command);
   if (!validation.ok) {
-    return ratView(`Rat preview: ${describePlacementFailure(validation.reason)}`, 0x8f8a96);
+    return ratView(`Rat preview: ${describePlacementCommandFailure(state, command, validation.reason)}`, 0x8f8a96);
   }
 
   const coveringZone = getGuardZoneForPoint(state.guardZones, point);

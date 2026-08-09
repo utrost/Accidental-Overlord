@@ -71,7 +71,7 @@ describe('guard-zone readability view models', () => {
 
     const view = createRatStationPreviewView(state, { row: 5, col: 5 });
 
-    expect(view.message).toBe('Rat preview: Needs a dug tile.');
+    expect(view.message).toBe('Rat preview: Need dug earth for a Rat.');
     expect(view.highlightColor).toBe(0x8f8a96);
   });
 

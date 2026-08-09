@@ -62,6 +62,17 @@ export function describePlacementFailure(reason: PlacementFailureReason): string
   return placementFailureMessages[reason];
 }
 
+export function describePlacementCommandFailure(
+  state: GameState,
+  command: PlacementCommand,
+  reason: PlacementFailureReason,
+): string {
+  if (reason === 'insufficient-materials') return describeMaterialShortage(state, command);
+  if (reason === 'insufficient-loot') return describeLootShortage(command);
+  if (reason === 'not-dug') return describeDugTerrainRequirement(command);
+  return describePlacementFailure(reason);
+}
+
 export function validatePlacement(state: GameState, command: PlacementCommand): PlacementResult {
   if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
 
@@ -134,6 +145,39 @@ function validateCreatureTerrainAndCost(state: GameState, row: number, col: numb
   const definition = creatureDefinitions[creature];
   if (state.resources.loot < (definition.cost.loot ?? 0)) return fail('insufficient-loot');
   return { ok: true };
+}
+
+function describeMaterialShortage(state: GameState, command: PlacementCommand): string {
+  const required = requiredMaterials(state, command);
+  return required === undefined ? 'Not enough Materials.' : `Not enough Materials: need ${required}.`;
+}
+
+function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
+  if (command.type === 'place-room') return roomDefinitions[command.room].materialCost;
+  if (command.type === 'place-guard-zone') return GUARD_ZONE_MATERIAL_COST;
+  if (command.type === 'place-trap') return trapDefinitions[command.trap].materialCost;
+  if (command.type === 'rearm-trap') {
+    const trap = state.traps[command.row][command.col];
+    return trap ? trapDefinitions[trap.kind].resetCost?.materials ?? 0 : undefined;
+  }
+  return undefined;
+}
+
+function describeLootShortage(command: PlacementCommand): string {
+  if (command.type === 'dig') return 'Not enough Loot: need 1.';
+  if (command.type === 'place-creature') {
+    const required = creatureDefinitions[command.creature].cost.loot ?? 0;
+    return `Not enough Loot: need ${required}.`;
+  }
+  return 'Not enough Loot.';
+}
+
+function describeDugTerrainRequirement(command: PlacementCommand): string {
+  if (command.type === 'place-room') return `Need dug earth for a ${roomDefinitions[command.room].label}.`;
+  if (command.type === 'place-guard-zone') return 'Need dug earth for a Guard Zone.';
+  if (command.type === 'place-trap') return `Need dug earth for a ${trapDefinitions[command.trap].label}.`;
+  if (command.type === 'place-creature') return `Need dug earth for a ${creatureDefinitions[command.creature].label}.`;
+  return describePlacementFailure('not-dug');
 }
 
 function fail(reason: PlacementFailureReason): PlacementResult {

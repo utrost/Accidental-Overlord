@@ -13,7 +13,7 @@ import {
 } from '../gameLogic';
 import type { GameCommand, SimEvent } from './events';
 import type { CreatureState, EntityId, GameState } from './state';
-import { describePlacementFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
+import { describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -28,7 +28,7 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   if (!isPlacementCommand(command)) return failure('out-of-bounds', 'Unsupported command for placement executor.');
 
   const validation = validatePlacement(state, command);
-  if (!validation.ok) return failure(validation.reason, describePlacementFailure(validation.reason));
+  if (!validation.ok) return failure(validation.reason, describePlacementCommandFailure(state, command, validation.reason));
 
   if (command.type === 'dig') {
     digTile(state.tiles, state.resources, command.row, command.col);

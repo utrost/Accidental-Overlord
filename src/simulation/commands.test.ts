@@ -25,7 +25,7 @@ describe('applyGameCommand', () => {
 
     const result = applyGameCommand(state, { type: 'place-trap', row: 2, col: 2, trap: 'spike-trap' });
 
-    expect(result).toEqual({ ok: false, reason: 'not-dug', message: 'Needs a dug tile.', events: [{ type: 'message', text: 'Needs a dug tile.' }] });
+    expect(result).toEqual({ ok: false, reason: 'not-dug', message: 'Need dug earth for a Spike Trap.', events: [{ type: 'message', text: 'Need dug earth for a Spike Trap.' }] });
     expect(state.traps[2][2]).toBeNull();
     expect(state.resources).toEqual(before);
   });

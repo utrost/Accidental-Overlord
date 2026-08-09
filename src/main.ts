@@ -50,6 +50,7 @@ import { createHudLines, type HudMode } from './ui/hudView';
 import { createHeroIntentView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createPrepRiskView } from './ui/prepRiskView';
+import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createTrapMarkerView } from './ui/trapView';
 import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
@@ -237,6 +238,30 @@ class GameScene extends Phaser.Scene {
     }
     if (this.mode === 'rat') {
       const focus = createRatStationPreviewView(state, tile);
+      this.message = focus.message;
+      this.drawTileFocus(tile, focus.highlightColor);
+      this.updateHud();
+      return;
+    }
+    if (this.mode === 'dig') {
+      const focus = createPlacementAffordanceView(state, { type: 'dig', row: tile.row, col: tile.col });
+      this.message = focus.message;
+      this.drawTileFocus(tile, focus.highlightColor);
+      this.updateHud();
+      return;
+    }
+    if (this.mode === 'trap') {
+      const command = state.traps[tile.row]?.[tile.col]
+        ? { type: 'rearm-trap' as const, row: tile.row, col: tile.col }
+        : { type: 'place-trap' as const, row: tile.row, col: tile.col, trap: 'spike-trap' as const };
+      const focus = createPlacementAffordanceView(state, command);
+      this.message = focus.message;
+      this.drawTileFocus(tile, focus.highlightColor);
+      this.updateHud();
+      return;
+    }
+    if (this.mode === 'treasury' || this.mode === 'lair') {
+      const focus = createPlacementAffordanceView(state, { type: 'place-room', row: tile.row, col: tile.col, room: this.mode });
       this.message = focus.message;
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
