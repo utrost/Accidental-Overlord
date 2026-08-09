@@ -1,0 +1,99 @@
+# Browser Smoke Checklist
+
+Use this manual checklist after `npm run check` for UI/readability slices. The goal is not exhaustive QA; it is the shared browser gate that catches broken clicking, focus text, compact controls, HUD overlap, and console errors before a slice is called done.
+
+## Scope
+
+Run this when a change touches Phaser rendering, HUD text, input handling, controls, placement previews, camera/zoom behavior, or player-facing documentation that claims something can be verified in the browser.
+
+Do not add Playwright automation yet. If this checklist repeatedly catches the same regression, promote that specific finding into a deterministic test or a future automation slice.
+
+## Before you start
+
+- [ ] Run `npm run check` and keep the output for the slice note.
+- [ ] Know whether you are checking local preview, Alice preview, or both.
+- [ ] Open browser developer tools before the first interaction so console errors are not missed.
+- [ ] Start from a clean page load and use `C` or `RESET` if a prior run left state behind.
+
+## Local preview
+
+- [ ] Start the local dev server with `npm run dev`.
+- [ ] Open `http://localhost:5173/`.
+- [ ] Confirm the canvas, HUD, resource panel, mode text, and wave controls are visible without obvious overlap.
+- [ ] Keep the browser console open for the whole smoke pass.
+
+## Alice preview
+
+- [ ] Deploy when the slice affects playability/UI: `./scripts/deploy-alice-tailscale.sh`.
+- [ ] Check the service responds: `curl -I --max-time 10 http://100.123.149.120:5174/`.
+- [ ] Open `http://100.123.149.120:5174/`.
+- [ ] Repeat the same interaction pass used locally and note any difference from local behavior.
+
+## Desktop keyboard
+
+- [ ] Press `D` and verify Dig mode is selected.
+- [ ] Press `R` and verify Rat mode is selected.
+- [ ] Press `S` and verify Spike Trap mode is selected.
+- [ ] Press `G` and verify Guard Zone mode is selected.
+- [ ] Press `T` and verify Treasury mode is selected.
+- [ ] Press `L` and verify Lair mode is selected.
+- [ ] Press `P` and verify Pan mode is selected.
+- [ ] Press `SPACE` and verify a wave starts only from the expected phase.
+- [ ] Press `H` only for quick testing when needed and verify a single hero appears.
+- [ ] Press `C` and verify the run resets to a playable starter state.
+- [ ] Use `+`, `-`, and the mouse wheel and verify zoom does not hide essential HUD text.
+
+## Pointer hover and focus
+
+- [ ] Hover the Turnip Box, open dug corridor, rock, a room tile, a Guard Zone, a rat, and a trap when present.
+- [ ] Confirm focus text names the tile/object and gives useful current-state detail.
+- [ ] Confirm selected-action preview text changes with the current mode before clicking.
+- [ ] Confirm route/danger/territory overlays remain readable and do not cover the core HUD.
+
+## Click and drag digging
+
+- [ ] Select `D` / `DIG`.
+- [ ] Click a connected rock tile next to the starter corridor and verify it digs, spends Loot, and grants Materials.
+- [ ] Drag across adjacent connected rock tiles and verify repeated digging works without needing separate mode changes.
+- [ ] Attempt an invalid disconnected dig and verify the failure message is understandable.
+- [ ] Verify pan dragging still works in `P` / `PAN` mode and does not accidentally dig.
+
+## Mode changes
+
+- [ ] Build or attempt each current placement mode at least once: rat, Spike Trap, Guard Zone, Treasury, and Lair.
+- [ ] Verify successful placements update resources and HUD counters.
+- [ ] Verify an invalid placement shows a specific reason, not a silent failure.
+- [ ] Start a wave and confirm placement controls no longer mutate the map in ways they should not during active combat.
+- [ ] Use reset and confirm the previous mode/state does not leave stale overlays behind.
+
+## Compact controls and touch
+
+Use mobile emulation or a narrow browser viewport if no physical phone is available.
+
+- [ ] Confirm compact controls are visible and tappable: `DIG`, `RAT`, `TRAP`, `GUARD`, `ROOM`, `PAN`, `WAVE`, and `RESET`.
+- [ ] Tap `ROOM` repeatedly and verify it cycles Treasury/Lair selection clearly.
+- [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
+- [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
+- [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
+
+## Console inspection
+
+- [ ] Confirm there are no uncaught exceptions.
+- [ ] Confirm there are no repeated warnings or failed asset requests during normal play.
+- [ ] If the browser reports a Phaser/Vite warning, decide whether it is known harmless or needs a regression issue/test.
+- [ ] Copy any real error text into the slice note or follow-up issue.
+
+## Record the result
+
+In the final slice note, include:
+
+- [ ] Which target was checked: local, Alice preview, or both.
+- [ ] Browser/viewport used.
+- [ ] Any console output that matters.
+- [ ] Any visible regression promoted into a test or follow-up slice.
+
+Short format:
+
+```text
+Browser smoke: local Chrome, desktop + compact viewport, no console errors. Alice preview unchanged/not redeployed because docs-only.
+```

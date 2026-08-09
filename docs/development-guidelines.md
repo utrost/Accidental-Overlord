@@ -16,7 +16,7 @@ Before committing any change:
 npm run check
 ```
 
-This runs the repository quality gate: Markdown link check, Vitest suite, and production build. Use narrower commands while iterating, but finish with `npm run check` before committing.
+This runs the repository quality gate: Markdown link check, smoke-checklist contract, Vitest suite, and production build. Use narrower commands while iterating, but finish with `npm run check` before committing.
 
 For local development, narrower commands are still useful:
 
@@ -26,7 +26,9 @@ npm run build
 npm run check:docs
 ```
 
-For documentation-only changes, `npm run check:docs` is the focused link-check shortcut.
+For documentation-only changes, `npm run check:docs` is the focused link/checklist shortcut.
+
+For browser-facing changes, follow the manual [Browser Smoke Checklist](browser-smoke-checklist.md) after the automated gate. Record whether local preview, Alice preview, or both were checked.
 
 When deploying to Alice preview:
 

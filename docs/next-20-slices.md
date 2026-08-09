@@ -65,6 +65,8 @@ Status: landed. The player-guide starter recipe now has a renderer-free scenario
 
 ### Slice 03 — Browser interaction smoke checklist
 
+Status: landed. `docs/browser-smoke-checklist.md` now defines the shared local/Alice manual smoke gate and `npm run check:docs` verifies that the checklist remains present and linked from contributor-facing docs.
+
 **Question:** Which manual browser checks must every UI/readability slice pass?
 
 **Player outcome:** Less chance that a green test suite hides broken clicking, focus, or HUD overlap.
@@ -469,26 +471,23 @@ Status: landed. The player-guide starter recipe now has a renderer-free scenario
 
 ## Suggested implementation order
 
-1. Slice 01 — Ability tuning playground
-2. Slice 02 — First-wave recipe validation
-3. Slice 03 — Browser interaction smoke checklist
-4. Slice 04 — Placement command cleanup
-5. Slice 05 — Room-group inspection v1
-6. Slice 06 — Lair bed assignment readability
-7. Slice 07 — Guard Zone capacity enforcement decision
-8. Slice 08 — Room footprint v2 prototype
-9. Slice 09 — Wave intro barks v1
-10. Slice 10 — Escaped hero aftermath text
-11. Slice 13 — Extract tile overlay renderer
-12. Slice 14 — Extract input mode controller
-13. Slice 15 — Extract hero/creature presentation lifecycle
-14. Slice 11 — Morale/fleeing spike
-15. Slice 12 — Inspector/Bureaucrat design-only spike
-16. Slice 16 — Five-wave scenario contract
-17. Slice 17 — Run ending text v1
-18. Slice 18 — Title/start overlay v1
-19. Slice 19 — Sound effects feasibility spike
-20. Slice 20 — Low-poly art direction spike v1
+1. Slice 04 — Placement command cleanup
+2. Slice 05 — Room-group inspection v1
+3. Slice 06 — Lair bed assignment readability
+4. Slice 07 — Guard Zone capacity enforcement decision
+5. Slice 08 — Room footprint v2 prototype
+6. Slice 09 — Wave intro barks v1
+7. Slice 10 — Escaped hero aftermath text
+8. Slice 13 — Extract tile overlay renderer
+9. Slice 14 — Extract input mode controller
+10. Slice 15 — Extract hero/creature presentation lifecycle
+11. Slice 11 — Morale/fleeing spike
+12. Slice 12 — Inspector/Bureaucrat design-only spike
+13. Slice 16 — Five-wave scenario contract
+14. Slice 17 — Run ending text v1
+15. Slice 18 — Title/start overlay v1
+16. Slice 19 — Sound effects feasibility spike
+17. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

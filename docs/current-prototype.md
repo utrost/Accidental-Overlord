@@ -8,6 +8,8 @@ For a player-facing walkthrough and first-wave recipe, see [Player Guide](player
 
 ## Run locally
 
+For UI/readability slices, use the manual [Browser Smoke Checklist](browser-smoke-checklist.md) after the automated gate so local and Alice preview checks stay consistent.
+
 ```bash
 npm install
 npm run dev
