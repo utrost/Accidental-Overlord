@@ -43,6 +43,16 @@ export type CreatureDefinition = {
   attackCooldown: number;
   role: CreatureRoleId;
   abilities: CreatureAbilityId[];
+  abilityTuning?: {
+    swarmBite?: {
+      damageBonus: number;
+      label: string;
+    };
+    guardAmbush?: {
+      damageBonus: number;
+      label: string;
+    };
+  };
   presentation: PresentationDefinition;
 };
 

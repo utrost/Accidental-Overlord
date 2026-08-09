@@ -63,35 +63,37 @@ type CreatureAttack = {
 };
 
 function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): CreatureAttack {
-  const definition = creatureDefinitions[creature.kind];
+  const definition: CreatureDefinition = creatureDefinitions[creature.kind];
   let damage = definition.damage;
   let cause = creatureAttackCause(creature);
   let abilityFeedback: CreatureAttack['abilityFeedback'];
 
   if (hasCreatureAbility(definition, 'swarm-bite') && hasAdjacentRatAlly(state, creature, hero)) {
-    damage += 1;
+    const tuning = definition.abilityTuning?.swarmBite ?? { damageBonus: 1, label: 'SWARM' };
+    damage += tuning.damageBonus;
     abilityFeedback = {
       type: 'creature-ability-triggered',
       creatureId: creature.id,
       heroId: hero.id,
       ability: 'swarm-bite',
-      label: 'SWARM',
+      label: tuning.label,
       at: { row: hero.row, col: hero.col },
-      damageBonus: 1,
+      damageBonus: tuning.damageBonus,
     };
   }
 
   if (hasCreatureAbility(definition, 'guard-ambush') && isHeroInsideCreatureHome(creature, hero)) {
-    damage += 2;
+    const tuning = definition.abilityTuning?.guardAmbush ?? { damageBonus: 2, label: 'AMBUSH' };
+    damage += tuning.damageBonus;
     cause = `${definition.label} ambush`;
     abilityFeedback = {
       type: 'creature-ability-triggered',
       creatureId: creature.id,
       heroId: hero.id,
       ability: 'guard-ambush',
-      label: 'AMBUSH',
+      label: tuning.label,
       at: { row: hero.row, col: hero.col },
-      damageBonus: 2,
+      damageBonus: tuning.damageBonus,
     };
   }
 

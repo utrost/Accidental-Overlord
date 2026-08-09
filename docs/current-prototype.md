@@ -169,10 +169,11 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 
 ### Creature abilities
 
-- Rats have passive `swarm-bite`: rat attacks deal +1 damage when another rat is also adjacent to the same hero.
-- Goblin Stabbers have passive `guard-ambush`: guarded goblins deal bonus damage against heroes inside their Guard Zone territory.
+- Rats have passive `swarm-bite`: rat attacks deal content-tuned +1 damage when another rat is also adjacent to the same hero.
+- Goblin Stabbers have passive `guard-ambush`: guarded goblins deal content-tuned +2 damage against heroes inside their Guard Zone territory.
 - Ability moments show short combat alerts at the affected hero tile: `SWARM` for rat pack bites and `AMBUSH` for guarded goblin strikes.
 - Abilities are automatic. There are no combat buttons or mid-wave orders.
+- Ability tuning now has scenario coverage comparing isolated/grouped rats and unguarded/guarded goblins, so future balance changes should move through content data and tests instead of hardcoded simulation constants.
 
 ### Hero / Fighter
 

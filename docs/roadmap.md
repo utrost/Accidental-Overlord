@@ -152,9 +152,10 @@ Recently landed follow-ups:
 - **Creature abilities v1** — content-defined passive abilities now make rat groups bite harder and guarded goblins ambush harder inside their home territory.
 - **Creature ability readability v1** — swarm and ambush bonuses now emit plain simulation events and show `SWARM`/`AMBUSH` combat alerts at the affected hero tile.
 - **First-run tutorial v1** — wave-0 HUD prompts explain the farmer self-defense premise, starting Loot, rat placement, digging for Materials, and the first Guard/Trap option.
+- **Ability tuning playground** — rat swarm and guarded-goblin ambush values now live with creature content and have scenario coverage comparing isolated vs. supported defenders.
 
 Recommended next order:
 
-1. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
-2. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
-3. **Firefox/desktop onboarding smoke pass** — use the now-centralized placement affordance messages to catch any browser-specific click/focus awkwardness.
+1. **First-wave recipe validation** — prove the documented beginner recipe survives deterministically or tune the first-wave economy.
+2. **Browser interaction smoke checklist** — capture the manual desktop/compact checks that should gate readability slices.
+3. **Placement command cleanup** — route remaining player actions through the shared command seam before room-shape work.

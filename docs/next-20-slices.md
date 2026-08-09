@@ -17,6 +17,8 @@ This document turns the broad roadmap into roughly twenty small implementation s
 
 ### Slice 01 — Ability tuning playground
 
+Status: landed. Rat `swarm-bite` and goblin `guard-ambush` tuning now live in `src/content/creatures.ts` and are covered by renderer-free scenario tests comparing isolated/supporting layouts.
+
 **Question:** Do `SWARM` and `AMBUSH` bonuses change layout decisions enough to keep?
 
 **Player outcome:** The player can see whether grouped rats and guarded goblins are meaningfully better than isolated defenders.
