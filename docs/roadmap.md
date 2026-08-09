@@ -138,6 +138,8 @@ Exit criteria:
 
 Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and advisory Guard Zone capacity/assignment inspection are now in place. Capacity remains readable but not enforced.
 
+For a bite-sized implementation sequence beyond the three immediate candidates, see [Next 20 Slices Roadmap](next-20-slices.md).
+
 Recently landed follow-ups:
 
 - **Wave composition v1** — more role variation from Rumor thresholds.

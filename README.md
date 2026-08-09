@@ -46,6 +46,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.
+- [Next 20 Slices Roadmap](docs/next-20-slices.md) — bite-sized implementation sequence from current greybox toward a 5-wave vertical slice.
 
 ## CI and Alice Tailscale preview
 
