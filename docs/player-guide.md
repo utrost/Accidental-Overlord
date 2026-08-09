@@ -101,7 +101,7 @@ It rises when you dig, defeat heroes, build risky wealth, or let specialists esc
 
 ## First-wave recipe
 
-A simple way to read the loop. The HUD now also shows a short `Tutorial:` line during wave 0 for these first economy steps:
+A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` line about the farmer defending his root cellar in self-defense and protecting the turnips at all costs, then shows `Tutorial:` prompts for these first economy steps:
 
 1. Stay in `R` / Rat mode first if you want an immediate defender. You start with 18 Loot, and rats cost 2 Loot.
 2. Click an already dug starter-corridor tile to place a rat.

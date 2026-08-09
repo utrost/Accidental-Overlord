@@ -67,6 +67,7 @@ This makes **greed** the central narrative/statistical pressure meter.
 
 Keep it lightweight:
 
+- A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
 - One-line wave intro messages.
 - Short defeat/survival barks.
 - A greed title that changes with thresholds.

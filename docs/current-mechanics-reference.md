@@ -80,7 +80,7 @@ Touch gestures:
 - Desktop initial zoom: 0.95.
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
-- During `preparing` and wave 0, the HUD can show contextual tutorial prompts for the first economy steps: starting Loot can buy rats directly, digging converts Loot into Materials, and early Materials can build a Guard Zone or Spike Trap before `SPACE` starts the wave.
+- During `preparing` and wave 0, the HUD can show a short story intro and contextual tutorial prompts for the first economy steps: the first hero broke into the root cellar, the farmer defended himself, more heroes are coming, starting Loot can buy rats directly, digging converts Loot into Materials, and early Materials can build a Guard Zone or Spike Trap before `SPACE` starts the wave.
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.

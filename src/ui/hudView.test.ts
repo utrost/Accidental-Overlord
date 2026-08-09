@@ -65,19 +65,21 @@ describe('hud view model', () => {
     expect(lines[1]).toContain('Next wave: 6 heroes — 6 fighters.');
   });
 
-  it('shows a desktop tutorial line for the initial rat placement', () => {
+  it('shows desktop intro and tutorial lines for the initial rat placement', () => {
     const state = createInitialGameState();
 
     const lines = createHudLines({ state, mode: 'dig', compact: false });
 
+    expect(lines).toContain('Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.');
     expect(lines).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
   });
 
-  it('includes the tutorial in compact HUD summary text', () => {
+  it('includes the intro and tutorial in compact HUD summary text', () => {
     const state = createInitialGameState();
 
     const lines = createHudLines({ state, mode: 'dig', compact: true });
 
+    expect(lines[1]).toContain('Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.');
     expect(lines[1]).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
   });
 

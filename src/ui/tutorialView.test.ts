@@ -9,6 +9,7 @@ describe('tutorial view model', () => {
     const view = createTutorialView(state, 'dig');
 
     expect(view).toEqual({
+      intro: 'Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.',
       line: 'Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.',
     });
   });
@@ -20,6 +21,7 @@ describe('tutorial view model', () => {
 
     const view = createTutorialView(state, 'rat');
 
+    expect(view.intro).toBe('');
     expect(view.line).toBe('Tutorial: Need Materials for Guard/Trap/Rooms? Press D and click adjacent rock: -1 Loot, +2 Materials, +1 Rumor.');
   });
 
@@ -39,6 +41,6 @@ describe('tutorial view model', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';
 
-    expect(createTutorialView(state, 'dig').line).toBe('');
+    expect(createTutorialView(state, 'dig')).toEqual({ intro: '', line: '' });
   });
 });

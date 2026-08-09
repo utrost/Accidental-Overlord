@@ -33,19 +33,20 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';
   const wavePreview = shouldShowPrepRisk(state.phase) ? createWavePreviewView(state) : { summary: '', reason: '' };
   const attraction = shouldShowPrepRisk(state.phase) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
-  const tutorial = createTutorialView(state, mode).line;
+  const tutorial = createTutorialView(state, mode);
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
-        [roomSummary, summary, threatSummary, tutorial, prepRiskSummary, attraction.summary, wavePreview.summary].filter(Boolean).join('  '),
+        [roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
         `Phase: ${state.phase}   Mode: ${mode.toUpperCase()}   ${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
         `${roomSummary}   ${summary}   Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
         threatSummary,
-        ...(tutorial ? [tutorial] : []),
+        ...(tutorial.intro ? [tutorial.intro] : []),
+        ...(tutorial.line ? [tutorial.line] : []),
         ...(prepRiskSummary ? [prepRiskSummary] : []),
         ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
         ...(wavePreview.summary ? [wavePreview.summary, wavePreview.reason] : []),

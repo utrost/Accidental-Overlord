@@ -46,7 +46,7 @@ Current source files:
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
 - `src/ui/tutorialView.ts`
-  - Renderer-free first-run onboarding prompts for the initial Loot → rat → dig Materials → early structure flow.
+  - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
   - Renderer-free hero role labels, intent strings, and active threat summaries.
 - `src/ui/trapView.ts`
@@ -103,7 +103,7 @@ src/
     InputController.ts      # keyboard/touch/pointer to commands
   ui/
     hudView.ts              # renderer-free HUD text/view model
-    tutorialView.ts         # renderer-free first-run onboarding prompts
+    tutorialView.ts         # renderer-free first-run story intro/onboarding prompts
     heroIntentView.ts       # renderer-free hero labels/threat summaries
     trapView.ts             # renderer-free trap marker text/presentation state
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
