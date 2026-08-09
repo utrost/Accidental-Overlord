@@ -41,6 +41,8 @@ Status: landed. Rat `swarm-bite` and goblin `guard-ambush` tuning now live in `s
 
 ### Slice 02 — First-wave recipe validation
 
+Status: landed. The player-guide starter recipe now has a renderer-free scenario regression that applies the recipe, runs wave 1 with scheduled spawn timing, defeats all planned fighters, and leaves the Turnip Box undamaged.
+
 **Question:** Can a new player follow one obvious first-wave recipe and survive?
 
 **Player outcome:** The first few clicks become a reliable learning path instead of a guessing exercise.

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
-import { heroDefinitions } from '../content/heroes';
-import { HEART, HERO_ENTRY, findPath, finishWave } from '../gameLogic';
+import { heroDefinitions, type HeroContentId } from '../content/heroes';
+import { HEART, HERO_ENTRY, createWavePlan, findPath, finishWave } from '../gameLogic';
 import { applyGameCommand } from './commands';
+import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { createInitialGameState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
 
@@ -23,6 +24,34 @@ function thief(overrides: Partial<HeroState> = {}): HeroState {
     objective: { row: 0, col: 2 },
     ...overrides,
   };
+}
+
+function waveHero(kind: HeroContentId, id: string): HeroState {
+  return {
+    id,
+    kind,
+    row: HERO_ENTRY.row,
+    col: HERO_ENTRY.col,
+    hp: heroDefinitions[kind].hp,
+    progress: 0,
+    objective: HEART,
+  };
+}
+
+function spawnPlannedWaveHero(state: ReturnType<typeof createInitialGameState>, kind: HeroContentId): void {
+  state.heroesSpawnedThisWave += 1;
+  state.heroes.push(waveHero(kind, `hero-${state.heroesSpawnedThisWave}`));
+}
+
+function runScheduledWave(state: ReturnType<typeof createInitialGameState>, heroKinds: HeroContentId[], maxTicks = 120): void {
+  let nextSpawnIndex = 0;
+  for (let tick = 0; tick < maxTicks && state.phase !== 'wave-complete' && state.phase !== 'game-over'; tick += 1) {
+    if (nextSpawnIndex < heroKinds.length && tick % 2 === 0) {
+      spawnPlannedWaveHero(state, heroKinds[nextSpawnIndex]);
+      nextSpawnIndex += 1;
+    }
+    updateSimulation(state, 0.35);
+  }
 }
 
 describe('current greybox scenario regressions', () => {
@@ -51,6 +80,27 @@ describe('current greybox scenario regressions', () => {
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 3);
     expect(state.rooms[1][0]).toBe('treasury');
     expect(state.traps[1][1]).toEqual({ kind: 'spike-trap', usesRemaining: 1 });
+  });
+
+  it('lets the documented first-wave recipe survive wave 1 without Phaser timing', () => {
+    const state = createInitialGameState();
+
+    const recipe = applyDocumentedFirstWaveRecipe(state);
+    expect(recipe.ok).toBe(true);
+    expect(recipe.steps.map(step => step.ok)).toEqual([true, true, true, true, true]);
+
+    state.wave = 1;
+    state.phase = 'wave-active';
+    const plan = createWavePlan(state.wave, state.resources.rumor);
+    state.heroesScheduled = plan.heroesToSpawn;
+
+    runScheduledWave(state, plan.heroKinds);
+
+    expect(plan.heroKinds).toEqual(['fighter', 'fighter', 'fighter']);
+    expect(state.phase).toBe('wave-complete');
+    expect(state.heartHp).toBe(balance.heartHp);
+    expect(state.stats.heroesDefeated).toBe(plan.heroesToSpawn);
+    expect(state.resources.loot).toBeGreaterThanOrEqual(1);
   });
 
   it('runs trap firing, manual rearming, and wave reward semantics without Phaser', () => {

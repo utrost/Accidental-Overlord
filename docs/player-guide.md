@@ -103,14 +103,14 @@ It rises when you dig, defeat heroes, build risky wealth, or let specialists esc
 
 A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` line about the farmer defending his root cellar in self-defense and protecting the turnips at all costs, then shows `Tutorial:` prompts for these first economy steps:
 
-1. Stay in `R` / Rat mode first if you want an immediate defender. You start with 18 Loot, and rats cost 2 Loot.
-2. Click an already dug starter-corridor tile to place a rat.
-3. Switch to `D` / Dig mode and extend the starter corridor a little. Digging costs Loot but produces Materials and Rumor.
-4. Switch to `G` / Guard mode and place a Guard Zone on a dug tile near the expected route.
-5. Switch to `R` / Rat mode and hover dug tiles. The preview explains whether the rat would join a Guard Zone, walk home to one, or remain unguarded.
-6. Place one or two rats.
+1. Stay in `R` / Rat mode first. You start with 18 Loot, and rats cost 2 Loot.
+2. Place one rat on the already dug starter corridor, a few tiles away from the entry.
+3. Switch to `D` / Dig mode and dig two connected side tiles near that rat. Digging costs Loot but produces Materials and Rumor.
+4. Switch to `G` / Guard mode and place a Guard Zone on the first side tile.
+5. Switch back to `R` / Rat mode. Hover the second side tile; the preview should explain that the rat will be covered by the nearby Guard Zone.
+6. Place a second rat on that guarded side tile.
 7. Press `SPACE` / `WAVE`.
-8. Watch what happens. The prototype is about understanding the result, not perfect play.
+8. Watch what happens. This starter recipe is now covered by a deterministic renderer-free scenario test: it should survive wave 1 with the Turnip Box undamaged.
 
 If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
 

@@ -153,9 +153,10 @@ Recently landed follow-ups:
 - **Creature ability readability v1** — swarm and ambush bonuses now emit plain simulation events and show `SWARM`/`AMBUSH` combat alerts at the affected hero tile.
 - **First-run tutorial v1** — wave-0 HUD prompts explain the farmer self-defense premise, starting Loot, rat placement, digging for Materials, and the first Guard/Trap option.
 - **Ability tuning playground** — rat swarm and guarded-goblin ambush values now live with creature content and have scenario coverage comparing isolated vs. supported defenders.
+- **First-wave recipe validation** — the player-guide starter recipe now has a renderer-free scenario regression proving it survives wave 1 with the Turnip Box undamaged.
 
 Recommended next order:
 
-1. **First-wave recipe validation** — prove the documented beginner recipe survives deterministically or tune the first-wave economy.
-2. **Browser interaction smoke checklist** — capture the manual desktop/compact checks that should gate readability slices.
-3. **Placement command cleanup** — route remaining player actions through the shared command seam before room-shape work.
+1. **Browser interaction smoke checklist** — capture the manual desktop/compact checks that should gate readability slices.
+2. **Placement command cleanup** — route remaining player actions through the shared command seam before room-shape work.
+3. **Room-group inspection v1** — make connected Lair/Treasury groups readable before room-footprint rules.
