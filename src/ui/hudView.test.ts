@@ -28,6 +28,7 @@ describe('hud view model', () => {
     const lines = createHudLines({ state, mode: 'trap', compact: false });
 
     expect(lines[0]).toBe('Accidental Overlord — greybox');
+    expect(lines.some(line => line.startsWith('Tutorial:'))).toBe(false);
     expect(lines[1]).toContain('Phase: preparing');
     expect(lines[1]).toContain('Mode: TRAP');
     expect(lines[1]).toContain('Loot: 7');
@@ -62,6 +63,22 @@ describe('hud view model', () => {
     expect(lines[0]).toContain('W:2');
     expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
     expect(lines[1]).toContain('Next wave: 6 heroes — 6 fighters.');
+  });
+
+  it('shows a desktop tutorial line for the initial rat placement', () => {
+    const state = createInitialGameState();
+
+    const lines = createHudLines({ state, mode: 'dig', compact: false });
+
+    expect(lines).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
+  });
+
+  it('includes the tutorial in compact HUD summary text', () => {
+    const state = createInitialGameState();
+
+    const lines = createHudLines({ state, mode: 'dig', compact: true });
+
+    expect(lines[1]).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
   });
 
   it('omits prep risk from active-wave HUD lines', () => {

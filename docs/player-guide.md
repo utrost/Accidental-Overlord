@@ -101,15 +101,16 @@ It rises when you dig, defeat heroes, build risky wealth, or let specialists esc
 
 ## First-wave recipe
 
-A simple way to read the loop:
+A simple way to read the loop. The HUD now also shows a short `Tutorial:` line during wave 0 for these first economy steps:
 
-1. Stay in `D` / Dig mode.
-2. Extend the starter corridor a little. Digging costs Loot but produces Materials and Rumor.
-3. Switch to `G` / Guard mode and place a Guard Zone on a dug tile near the expected route.
-4. Switch to `R` / Rat mode and hover dug tiles. The preview explains whether the rat would join a Guard Zone, walk home to one, or remain unguarded.
-5. Place one or two rats.
-6. Press `SPACE` / `WAVE`.
-7. Watch what happens. The prototype is about understanding the result, not perfect play.
+1. Stay in `R` / Rat mode first if you want an immediate defender. You start with 18 Loot, and rats cost 2 Loot.
+2. Click an already dug starter-corridor tile to place a rat.
+3. Switch to `D` / Dig mode and extend the starter corridor a little. Digging costs Loot but produces Materials and Rumor.
+4. Switch to `G` / Guard mode and place a Guard Zone on a dug tile near the expected route.
+5. Switch to `R` / Rat mode and hover dug tiles. The preview explains whether the rat would join a Guard Zone, walk home to one, or remain unguarded.
+6. Place one or two rats.
+7. Press `SPACE` / `WAVE`.
+8. Watch what happens. The prototype is about understanding the result, not perfect play.
 
 If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
 

@@ -240,7 +240,7 @@ Rules:
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text, next-wave previews, monster-attraction summaries, Spike Trap marker state, hero intent labels/threat summaries, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
+- HUD text, tutorial prompts, next-wave previews, monster-attraction summaries, Spike Trap marker state, hero intent labels/threat summaries, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
@@ -277,7 +277,7 @@ Covered by Vitest:
 - pure hero/rat movement, melee combat, passive creature ability damage and `SWARM`/`AMBUSH` feedback events, Spike Trap trigger/damage/use spending/rearm cost/disarming, Turnip Box damage, thief target selection/steal/escape behavior, scout trap targeting/trap-aware routing/disarm/escape behavior, and wave-completion simulation updates
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, next-wave preview creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, first-run tutorial prompt selection, next-wave preview creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

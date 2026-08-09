@@ -29,7 +29,7 @@ The repo has a first playable greybox prototype:
 - Wave composition v1: Rumor still scales hero count, and matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
-- Renderer cleanup v1: HUD lines and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
+- Renderer cleanup v1: HUD lines, first-run tutorial prompts, and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
@@ -149,8 +149,10 @@ Recently landed follow-ups:
 - **Monster roster v1** — passive attraction can now choose Goblin Stabbers as a second creature type when guarded Lair space plus Treasury/Guard appeal make the dungeon look organized enough.
 - **Creature abilities v1** — content-defined passive abilities now make rat groups bite harder and guarded goblins ambush harder inside their home territory.
 - **Creature ability readability v1** — swarm and ambush bonuses now emit plain simulation events and show `SWARM`/`AMBUSH` combat alerts at the affected hero tile.
+- **First-run tutorial v1** — wave-0 HUD prompts explain starting Loot, rat placement, digging for Materials, and the first Guard/Trap option.
 
 Recommended next order:
 
-1. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
-2. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
+1. **Click/placement affordance pass** — add clearer selected-tile/action feedback for invalid clicks and Firefox desktop onboarding.
+2. **Ability tuning pass** — playtest whether +1 rat swarm and +2 goblin ambush change layout decisions enough.
+3. **Room shape v2** — if approved, expand from single-tile Lair adjacency into explicit room footprints/rectangles or room-group inspection.
