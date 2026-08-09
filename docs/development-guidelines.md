@@ -241,8 +241,9 @@ Completed architecture-slice steps:
 12. `src/simulation/scenarios.test.ts` captures current-loop regression scenarios across placement, traps, thief escape, and wave rewards.
 13. `src/simulation/pathfinding.ts` generalizes grid pathfinding behind the compatibility `findPath(...)` helper.
 14. `src/simulation/objectives.ts` centralizes fighter/thief/scout spawn objectives and thief/scout escaping active objectives.
-15. `npm run check` is the shared local/CI quality gate for Markdown links, tests, and production build.
+15. `npm run check` is the shared local/CI quality gate for Markdown links, architectural docs contracts, tests, and production build.
 16. `src/ui/heroIntentView.ts`, `src/ui/trapView.ts`, `src/ui/tileFocusView.ts`, `src/ui/prepRiskView.ts`, and `src/ui/wavePreviewView.ts` keep current readability/HUD decisions testable without Phaser.
+17. `src/ui/playerPlacementCommand.ts` maps player placement modes to the shared command seam, while `src/main.ts` uses one placement execution wrapper for dig/rat/guard/trap/room actions.
 
 Remaining extraction before heavier feature growth:
 

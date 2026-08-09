@@ -141,7 +141,7 @@ Current effect:
 
 ## Tile rules
 
-Placement checks for digging, rooms, Guard Zones, Spike Traps, and rats are centralized in `src/simulation/placement.ts`. Current placement mutations go through `src/simulation/commands.ts`, which validates first and returns structured messages/events for the Phaser scene.
+Placement checks for digging, rooms, Guard Zones, Spike Traps, trap rearming, and rats are centralized in `src/simulation/placement.ts`. Current placement mutations go through `src/simulation/commands.ts`, and player modes are mapped to those commands by `src/ui/playerPlacementCommand.ts` so preview/click messages share the same command vocabulary.
 
 ### Rock
 

@@ -27,10 +27,8 @@ import {
   type HeroKind,
   type Resources,
   type RoomGrid,
-  type RoomKind,
   type RunStats,
   type TrapGrid,
-  type TrapKind,
 } from './gameLogic';
 import { balance } from './content/balance';
 import { creatureDefinitions } from './content/creatures';
@@ -52,6 +50,7 @@ import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/gu
 import { createPrepRiskView } from './ui/prepRiskView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createTrapMarkerView } from './ui/trapView';
+import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
 import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
 
@@ -200,16 +199,10 @@ class GameScene extends Phaser.Scene {
     this.focusTile(tile);
     if (this.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
-      if (key !== this.lastDugKey) { this.digAt(tile.row, tile.col); this.lastDugKey = key; }
-    } else if (this.mode === 'rat') {
-      this.placeRat(tile.row, tile.col);
-    } else if (this.mode === 'guard') {
-      this.placeGuardZoneAt(tile.row, tile.col);
-    } else if (this.mode === 'trap') {
-      this.placeTrapAt(tile.row, tile.col, 'spike-trap');
-    } else {
-      this.placeRoomAt(tile.row, tile.col, this.mode as RoomKind);
+      if (key === this.lastDugKey) return;
+      this.lastDugKey = key;
     }
+    this.executePlayerPlacementCommand(this.mode as PlayerPlacementMode, tile);
   }
 
   private updateTileFocus(pointer: Phaser.Input.Pointer) {
@@ -251,10 +244,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
     if (this.mode === 'trap') {
-      const command = state.traps[tile.row]?.[tile.col]
-        ? { type: 'rearm-trap' as const, row: tile.row, col: tile.col }
-        : { type: 'place-trap' as const, row: tile.row, col: tile.col, trap: 'spike-trap' as const };
-      const focus = createPlacementAffordanceView(state, command);
+      const focus = createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', tile));
       this.message = focus.message;
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
@@ -392,30 +382,25 @@ class GameScene extends Phaser.Scene {
     return resolveSpawnObjective(this.toSimulationState(), kind);
   }
 
-  private digAt(row: number, col: number, free = false) {
+  private executePlayerPlacementCommand(mode: PlayerPlacementMode, tile: GridPoint) {
     if (this.phase === 'game-over') return;
-    if (free) return;
-    const result = applyGameCommand(this.toSimulationState(), { type: 'dig', row, col });
-    this.message = result.message;
-    if (result.ok) this.redrawTiles();
+    const state = this.toSimulationState();
+    const command = createPlayerPlacementCommand(state, mode, tile);
+    const options = command.type === 'place-creature'
+      ? { entityId: `rat-${this.nextRatId}` }
+      : undefined;
+    const result = applyGameCommand(state, command, options);
+    this.message = describePlayerPlacementResult(state, command, result);
+
+    if (!result.ok) return;
+    if (result.placedCreature) {
+      this.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
+      this.nextRatId += 1;
+      return;
+    }
+    this.redrawTiles();
   }
 
-  private placeRat(row: number, col: number) {
-    if (this.phase === 'game-over') return;
-    const ratId = `rat-${this.nextRatId}`;
-    const result = applyGameCommand(
-      this.toSimulationState(),
-      { type: 'place-creature', row, col, creature: 'rat' },
-      { entityId: ratId },
-    );
-    this.message = result.ok || result.reason !== 'rat-capacity-full'
-      ? result.message
-      : `Need more lair space. Rats: ${this.rats.length}/${getRatCapacity(this.rooms)}.`;
-    if (!result.ok || !result.placedCreature) return;
-
-    this.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, row, col);
-    this.nextRatId += 1;
-  }
 
   private createCreaturePresentation(creatureId: string, kind: CreatureKind, row: number, col: number) {
     const definition = creatureDefinitions[kind];
@@ -427,31 +412,6 @@ class GameScene extends Phaser.Scene {
     this.tweens.add({ targets: sprite, scale: kind === 'goblin' ? 1.08 : 1.12, duration: kind === 'goblin' ? 520 : 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
-  }
-
-  private placeGuardZoneAt(row: number, col: number) {
-    if (this.phase === 'game-over') return;
-    const result = applyGameCommand(this.toSimulationState(), { type: 'place-guard-zone', row, col });
-    this.message = result.message;
-    if (result.ok) this.redrawTiles();
-  }
-
-  private placeTrapAt(row: number, col: number, kind: TrapKind) {
-    if (this.phase === 'game-over') return;
-    const trap = this.traps[row]?.[col];
-    const command = trap
-      ? { type: 'rearm-trap' as const, row, col }
-      : { type: 'place-trap' as const, row, col, trap: kind };
-    const result = applyGameCommand(this.toSimulationState(), command);
-    this.message = result.ok ? result.message : `${trapDefinitions[kind].label}: ${result.message}`;
-    if (result.ok) this.redrawTiles();
-  }
-
-  private placeRoomAt(row: number, col: number, kind: RoomKind) {
-    if (this.phase === 'game-over') return;
-    const result = applyGameCommand(this.toSimulationState(), { type: 'place-room', row, col, room: kind });
-    this.message = result.ok ? result.message : `${roomDefinitions[kind].label}: ${result.message}`;
-    if (result.ok) this.redrawTiles();
   }
 
   private toSimulationState(): GameState {

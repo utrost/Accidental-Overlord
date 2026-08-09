@@ -1,0 +1,38 @@
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import { getRatCapacity, type GridPoint, type RoomKind } from '../gameLogic';
+import type { CommandResult } from '../simulation/commands';
+import type { PlacementCommand } from '../simulation/placement';
+import type { GameState } from '../simulation/state';
+
+export type PlayerPlacementMode = 'dig' | 'rat' | 'guard' | 'trap' | RoomKind;
+
+export function createPlayerPlacementCommand(
+  state: GameState,
+  mode: PlayerPlacementMode,
+  tile: GridPoint,
+): PlacementCommand {
+  if (mode === 'dig') return { type: 'dig', row: tile.row, col: tile.col };
+  if (mode === 'rat') return { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' };
+  if (mode === 'guard') return { type: 'place-guard-zone', row: tile.row, col: tile.col };
+  if (mode === 'trap') {
+    return state.traps[tile.row]?.[tile.col]
+      ? { type: 'rearm-trap', row: tile.row, col: tile.col }
+      : { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' };
+  }
+  return { type: 'place-room', row: tile.row, col: tile.col, room: mode };
+}
+
+export function describePlayerPlacementResult(
+  state: GameState,
+  command: PlacementCommand,
+  result: CommandResult,
+): string {
+  if (result.ok) return result.message;
+  if (command.type === 'place-creature' && result.reason === 'rat-capacity-full') {
+    return `Need more lair space. Rats: ${state.creatures.length}/${getRatCapacity(state.rooms)}.`;
+  }
+  if (command.type === 'place-room') return `${roomDefinitions[command.room].label}: ${result.message}`;
+  if (command.type === 'place-trap') return `${trapDefinitions[command.trap].label}: ${result.message}`;
+  return result.message;
+}

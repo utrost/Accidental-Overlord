@@ -87,6 +87,8 @@ Status: landed. `docs/browser-smoke-checklist.md` now defines the shared local/A
 
 ### Slice 04 — Placement command cleanup
 
+Status: landed. Player placement modes now map through `src/ui/playerPlacementCommand.ts` and `src/main.ts` has one `executePlayerPlacementCommand(...)` wrapper around `applyGameCommand(...)`; `npm run check:docs` guards the seam with `scripts/check-placement-command-seam.py`.
+
 **Question:** Can all player build/dig/place actions go through the same command seam?
 
 **Player outcome:** Placement results stay consistent between preview text, click results, and future undo/replay.
@@ -471,23 +473,22 @@ Status: landed. `docs/browser-smoke-checklist.md` now defines the shared local/A
 
 ## Suggested implementation order
 
-1. Slice 04 — Placement command cleanup
-2. Slice 05 — Room-group inspection v1
-3. Slice 06 — Lair bed assignment readability
-4. Slice 07 — Guard Zone capacity enforcement decision
-5. Slice 08 — Room footprint v2 prototype
-6. Slice 09 — Wave intro barks v1
-7. Slice 10 — Escaped hero aftermath text
-8. Slice 13 — Extract tile overlay renderer
-9. Slice 14 — Extract input mode controller
-10. Slice 15 — Extract hero/creature presentation lifecycle
-11. Slice 11 — Morale/fleeing spike
-12. Slice 12 — Inspector/Bureaucrat design-only spike
-13. Slice 16 — Five-wave scenario contract
-14. Slice 17 — Run ending text v1
-15. Slice 18 — Title/start overlay v1
-16. Slice 19 — Sound effects feasibility spike
-17. Slice 20 — Low-poly art direction spike v1
+1. Slice 05 — Room-group inspection v1
+2. Slice 06 — Lair bed assignment readability
+3. Slice 07 — Guard Zone capacity enforcement decision
+4. Slice 08 — Room footprint v2 prototype
+5. Slice 09 — Wave intro barks v1
+6. Slice 10 — Escaped hero aftermath text
+7. Slice 13 — Extract tile overlay renderer
+8. Slice 14 — Extract input mode controller
+9. Slice 15 — Extract hero/creature presentation lifecycle
+10. Slice 11 — Morale/fleeing spike
+11. Slice 12 — Inspector/Bureaucrat design-only spike
+12. Slice 16 — Five-wave scenario contract
+13. Slice 17 — Run ending text v1
+14. Slice 18 — Title/start overlay v1
+15. Slice 19 — Sound effects feasibility spike
+16. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

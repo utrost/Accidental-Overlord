@@ -109,6 +109,7 @@ src/
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview
+    playerPlacementCommand.ts # maps player placement modes to command objects/messages
   gameLogic.ts              # temporary bridge while extracting modules
 ```
 
@@ -193,7 +194,7 @@ type GameCommand =
   | { type: 'reset' };
 ```
 
-The current command union in `src/simulation/events.ts` is an early seam and does not yet drive every Phaser input path. Keep it aligned whenever a placement mechanic becomes command-driven.
+The current command union in `src/simulation/events.ts` is the placement seam for player build/dig/place actions. `src/ui/playerPlacementCommand.ts` maps Phaser modes to these typed placement commands and `src/main.ts` calls `applyGameCommand(...)` through one wrapper before updating scene-side sprites/HUD. Start-wave/reset are still scene orchestrations until a later lifecycle slice needs them.
 
 Simulation should return events:
 
@@ -218,7 +219,7 @@ Phaser reacts to events with sprites, tweens, sounds, and HUD messages. The simu
 
 ## Map and occupancy direction
 
-The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox. Placement checks for digging, rats, rooms, Guard Zones, and traps now go through `src/simulation/placement.ts`, which returns structured failure reasons for renderer/UI messages.
+The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox. Placement checks for digging, rats, rooms, Guard Zones, traps, and trap rearming now go through `src/simulation/placement.ts`, which returns structured failure reasons for renderer/UI messages; placement mutation goes through `src/simulation/commands.ts`.
 
 Near-term rule:
 

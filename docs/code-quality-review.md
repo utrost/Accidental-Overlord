@@ -22,17 +22,19 @@ That was acceptable while proving the greybox loop. Renderer-free simulation, pl
 
 Measured current checked state:
 
-- TypeScript: 42 source/test files.
-- Markdown: 14 project documentation/credit files.
+- TypeScript: 59 source/test files.
+- Markdown: 17 project documentation/credit files.
 - CI workflow: 1 YAML file.
-- Tests: 118 Vitest tests across 18 files.
+- Tests: 182 Vitest tests across 26 files.
 
 Current verification state:
 
 ```text
 npm run check
 ✓ Markdown links OK
-✓ 118 tests passed
+✓ Browser smoke checklist OK
+✓ Placement command seam OK
+✓ 182 tests passed
 ✓ production build passed
 ```
 
@@ -143,9 +145,9 @@ export const roomDefinitions = {
 };
 ```
 
-### P1 — Placement rules were fragmented
+### P1 — Placement player actions now route through one command seam
 
-Status update: `src/simulation/placement.ts` now centralizes validation and structured failure reasons for digging, rooms, Guard Zones, traps, and rats. The remaining follow-up is to route more Phaser input paths through typed command execution rather than validation plus scene-local mutation.
+Status update: `src/simulation/placement.ts` centralizes validation and structured failure reasons for digging, rooms, Guard Zones, traps, trap rearming, and rats. `src/simulation/commands.ts` applies those commands and returns structured result messages/events. `src/ui/playerPlacementCommand.ts` is the renderer-free bridge from player modes (`dig`, `rat`, `guard`, `trap`, `treasury`, `lair`) to command objects and keeps UI-specific message adornment out of the executor. `src/main.ts` has one placement execution wrapper instead of separate scene-local placement methods.
 
 Previously, placement logic was spread across:
 
@@ -158,7 +160,7 @@ Previously, placement logic was spread across:
 Remaining risks:
 
 - overlay stacking is documented but still greybox-only
-- future room rectangles/doors/manual trap rearming need validator updates before UI wiring
+- future room rectangles/doors/new buildables need validator and command-result updates before UI wiring
 
 Recommendation:
 

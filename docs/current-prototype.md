@@ -248,7 +248,7 @@ Rules:
 
 ## Known limitations
 
-- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, placement commands are validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
+- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, player placement modes are mapped by `src/ui/playerPlacementCommand.ts` and validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching reachable targets.
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.

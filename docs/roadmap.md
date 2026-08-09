@@ -155,9 +155,10 @@ Recently landed follow-ups:
 - **Ability tuning playground** — rat swarm and guarded-goblin ambush values now live with creature content and have scenario coverage comparing isolated vs. supported defenders.
 - **First-wave recipe validation** — the player-guide starter recipe now has a renderer-free scenario regression proving it survives wave 1 with the Turnip Box undamaged.
 - **Browser interaction smoke checklist** — `docs/browser-smoke-checklist.md` now defines the shared local/Alice manual smoke gate for desktop keyboard, pointer hover, click/drag dig, mode changes, compact controls, and console inspection.
+- **Placement command cleanup** — player placement modes now map through one renderer-free command bridge before `applyGameCommand`, with an architectural check preventing `src/main.ts` from regrowing per-mode placement executors.
 
 Recommended next order:
 
-1. **Placement command cleanup** — route remaining player actions through the shared command seam before room-shape work.
-2. **Room-group inspection v1** — make connected Lair/Treasury groups readable before room-footprint rules.
-3. **Lair bed assignment readability** — explain where passive arrivals can sleep before enforcing richer capacity rules.
+1. **Room-group inspection v1** — make connected Lair/Treasury groups readable before room-footprint rules.
+2. **Lair bed assignment readability** — explain where passive arrivals can sleep before enforcing richer capacity rules.
+3. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
