@@ -61,11 +61,13 @@ Current source files:
   - Also exposes the renderer-free attraction summary/detail used by HUD lines.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
+- `src/phaser/tileOverlayRenderer.ts`
+  - Thin Phaser-facing tile overlay render-plan seam that collects path, prep-risk label, and focused-tile highlight inputs for the scene without moving simulation logic into the renderer.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
   - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
-  - It still has many UI/rendering responsibilities, but current combat and movement outcomes have moved out of the scene update loop.
+  - It still has many UI/rendering responsibilities, but current combat/movement outcomes and part of tile overlay planning have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 
@@ -100,6 +102,7 @@ src/
   phaser/
     GameScene.ts            # scene composition only
     DungeonRenderer.ts      # tile/entity/path/overlay drawing
+    tileOverlayRenderer.ts  # current render-plan seam for tile/path/risk/focus overlays
     spriteRegistry.ts       # renderer objects keyed by entity id
     HudView.ts              # HUD, banner, touch controls
     InputController.ts      # keyboard/touch/pointer to commands

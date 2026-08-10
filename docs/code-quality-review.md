@@ -22,10 +22,10 @@ That was acceptable while proving the greybox loop. Renderer-free simulation, pl
 
 Measured current checked state:
 
-- TypeScript: 63 source/test files.
+- TypeScript: 65 source/test files.
 - Markdown: 17 project documentation/credit files.
 - CI workflow: 1 YAML file.
-- Tests: 191 Vitest tests across 28 files.
+- Tests: 203 Vitest tests across 29 files.
 
 Current verification state:
 
@@ -34,7 +34,7 @@ npm run check
 ✓ Markdown links OK
 ✓ Browser smoke checklist OK
 ✓ Placement command seam OK
-✓ 191 tests passed
+✓ 203 tests passed
 ✓ production build passed
 ```
 
@@ -85,7 +85,7 @@ Current responsibilities still concentrated in one file:
 - pointer/tile picking and mode dispatch
 - camera/pinch/wheel controls
 - HUD/banner/touch-control object lifecycle, while HUD text content comes from `src/ui/hudView.ts`
-- tile, room, guard-zone, trap, prep-risk, focus, and path overlay drawing
+- tile, room, guard-zone, trap, prep-risk, focus, and path overlay drawing, with path/risk/focus planning now collected by `src/phaser/tileOverlayRenderer.ts`
 - path preview
 - entity spawn presentation and scene-side spawn scheduling
 - entity sprite/label tween reactions to simulation events
@@ -100,9 +100,13 @@ Recommendation:
 
 Split gradually, not with a giant rewrite. The pure/state extraction steps are done; the next useful splits are Phaser-facing modules when touched:
 
-1. `src/phaser/tileOverlayRenderer.ts` or `DungeonRenderer.ts` for tile/room/trap/risk/focus/path drawing.
+Status update: `src/phaser/tileOverlayRenderer.ts` now exists as the first thin render-plan seam for path preview keys, prep-risk labels, and focused-tile highlights/coverage. `src/main.ts` still performs the actual Phaser drawing and sprite/text allocation, so a later `DungeonRenderer.ts` extraction can keep moving visual work without changing behavior.
+
+Next useful splits:
+
+1. `src/phaser/inputController.ts` for keyboard/touch/pointer mode dispatch.
 2. `src/phaser/heroRenderer.ts` for hero marker/label lifecycle.
-3. `src/phaser/inputController.ts` for keyboard/touch/pointer mode dispatch.
+3. A fuller `DungeonRenderer.ts` once tile/room/trap drawing needs another visual pass.
 
 ### P1 — Content registries must stay maintained
 

@@ -162,9 +162,10 @@ Recently landed follow-ups:
 - **Room footprint v2 prototype** — connected Treasury footprints now unlock a +1 vault pressure bonus, Lair/Treasury placement previews explain whether a tile is isolated or completing a footprint, and room adjacency has a second tested consequence without adding rectangles.
 - **Wave intro barks v1** — next-wave previews now include a short `Bark:` line driven by fighter/thief/scout composition and reachable Treasury/trap pressure.
 - **Escaped hero aftermath text** — thief/scout escape events now carry role, stolen Loot, and Rumor delta, and the banner explains whether greed spread from stolen treasure or scouts mapped the trap floor.
+- **Tile overlay renderer seam** — path preview keys, prep-risk labels, and focused-tile highlight/coverage planning now come from `src/phaser/tileOverlayRenderer.ts`, leaving `src/main.ts` to do the actual Phaser drawing.
 
 Recommended next order:
 
-1. **Extract tile overlay renderer** — reduce `src/main.ts` pressure before more overlay-heavy readability slices.
-2. **Extract input mode controller** — keep mode/key/touch state from sprawling as the prototype grows.
-3. **Extract hero/creature presentation lifecycle** — separate entity sprite/label cleanup before adding more roles.
+1. **Extract input mode controller** — keep mode/key/touch state from sprawling as the prototype grows.
+2. **Extract hero/creature presentation lifecycle** — separate entity sprite/label cleanup before adding more roles.
+3. **Morale/fleeing spike** — decide whether wounded heroes should flee before the five-wave arc.

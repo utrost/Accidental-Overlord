@@ -306,6 +306,8 @@ Status: landed. `hero-escaped` events now carry hero kind, stolen Loot, and Rumo
 
 ### Slice 13 — Extract tile overlay renderer
 
+Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render plan for path preview keys, prep-risk tile labels, focused-tile highlights, and Guard Zone coverage while `src/main.ts` remains responsible for actual Phaser drawing.
+
 **Question:** Can tile/room/trap/risk/focus drawing move out of `src/main.ts` without changing behavior?
 
 **Player outcome:** No visible change; future visual slices become safer.
@@ -485,16 +487,15 @@ Status: landed. `hero-escaped` events now carry hero kind, stolen Loot, and Rumo
 
 ## Suggested implementation order
 
-1. Slice 13 — Extract tile overlay renderer
-2. Slice 14 — Extract input mode controller
-3. Slice 15 — Extract hero/creature presentation lifecycle
-4. Slice 11 — Morale/fleeing spike
-5. Slice 12 — Inspector/Bureaucrat design-only spike
-6. Slice 16 — Five-wave scenario contract
-7. Slice 17 — Run ending text v1
-8. Slice 18 — Title/start overlay v1
-9. Slice 19 — Sound effects feasibility spike
-10. Slice 20 — Low-poly art direction spike v1
+1. Slice 14 — Extract input mode controller
+2. Slice 15 — Extract hero/creature presentation lifecycle
+3. Slice 11 — Morale/fleeing spike
+4. Slice 12 — Inspector/Bureaucrat design-only spike
+5. Slice 16 — Five-wave scenario contract
+6. Slice 17 — Run ending text v1
+7. Slice 18 — Title/start overlay v1
+8. Slice 19 — Sound effects feasibility spike
+9. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

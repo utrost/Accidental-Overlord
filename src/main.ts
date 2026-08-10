@@ -47,8 +47,8 @@ import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView, createHeroIntentView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
-import { createPrepRiskView } from './ui/prepRiskView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
+import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
 import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
 import { createTileFocusView } from './ui/tileFocusView';
@@ -503,11 +503,12 @@ class GameScene extends Phaser.Scene {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
     this.clearTileSprites();
-    const previewPath = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
-    const previewPathTiles = new Set(previewPath.map(point => `${point.row},${point.col}`));
-    const prepRiskLabels = this.shouldShowPrepRiskLabels()
-      ? new Map(createPrepRiskView(this.toSimulationState()).tileLabels.map(label => [`${label.row},${label.col}`, label]))
-      : new Map<string, { text: string; color: string }>();
+    const overlayPlan = createTileOverlayRenderPlan({
+      state: this.toSimulationState(),
+      mode: this.mode,
+      focusedTile: this.focusedTile,
+      showPrepRiskLabels: this.shouldShowPrepRiskLabels(),
+    });
     for (let row = 0; row < ROWS; row += 1) {
       for (let col = 0; col < COLS; col += 1) {
         const tile = this.tiles[row][col];
@@ -515,7 +516,7 @@ class GameScene extends Phaser.Scene {
         const tilePresentation = tileDefinitions[tile.kind].presentation;
         const color = tilePresentation.color;
         const outline = tilePresentation.strokeColor ?? 0xffffff;
-        const isPreviewPath = previewPathTiles.has(`${row},${col}`);
+        const isPreviewPath = overlayPlan.previewPathKeys.has(`${row},${col}`);
         this.tileGraphics.fillStyle(color, 1).lineStyle(1, outline, 0.75);
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
 
@@ -567,7 +568,7 @@ class GameScene extends Phaser.Scene {
           this.tileSprites.push(label);
         }
 
-        const prepRiskLabel = prepRiskLabels.get(`${row},${col}`);
+        const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);
         if (prepRiskLabel) {
           const label = this.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
             fontFamily: 'monospace',
@@ -582,17 +583,10 @@ class GameScene extends Phaser.Scene {
       }
     }
     this.drawPathPreview();
-    if (this.focusedTile) {
-      if (this.mode === 'guard') {
-        const focus = createGuardZonePreviewView(this.toSimulationState(), this.focusedTile);
-        this.drawTileFocus(this.focusedTile, focus.highlightColor);
-        this.drawGuardZoneCoveragePreview(focus.coveredTiles);
-      } else if (this.mode === 'rat') {
-        const focus = createRatStationPreviewView(this.toSimulationState(), this.focusedTile);
-        this.drawTileFocus(this.focusedTile, focus.highlightColor);
-      } else {
-        const focus = createTileFocusView(this.toSimulationState(), this.focusedTile);
-        this.drawTileFocus(this.focusedTile, focus.highlightColor);
+    if (this.focusedTile && overlayPlan.focus) {
+      this.drawTileFocus(this.focusedTile, overlayPlan.focus.highlightColor);
+      if (overlayPlan.focus.coveredTiles.length > 0) {
+        this.drawGuardZoneCoveragePreview(overlayPlan.focus.coveredTiles);
       }
     }
   }
