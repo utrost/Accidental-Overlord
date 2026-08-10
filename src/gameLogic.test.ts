@@ -164,14 +164,27 @@ describe('rooms', () => {
   });
 
   it('adds rumor pressure from treasury tiles at wave start', () => {
-    const tiles = createInitialTiles();
     const rooms = createInitialRooms();
-    const resources = { ...createInitialResources(), materials: 8 };
+    const tiles = createInitialTiles();
+    const resources = createInitialResources();
+    resources.materials = 8;
+
+    placeRoom(rooms, tiles, resources, 0, 1, 'treasury');
+    placeRoom(rooms, tiles, resources, 0, 3, 'treasury');
+
+    expect(calculateRoomWaveRumor(rooms)).toBe(2);
+  });
+
+  it('unlocks an extra treasury pressure bonus for connected vault footprints', () => {
+    const rooms = createInitialRooms();
+    const tiles = createInitialTiles();
+    const resources = createInitialResources();
+    resources.materials = 8;
 
     placeRoom(rooms, tiles, resources, 0, 1, 'treasury');
     placeRoom(rooms, tiles, resources, 0, 2, 'treasury');
 
-    expect(calculateRoomWaveRumor(rooms)).toBe(2);
+    expect(calculateRoomWaveRumor(rooms)).toBe(3);
   });
 });
 

@@ -96,7 +96,7 @@ Primary loss target and emotional center of the dungeon. Mechanically it behaves
 
 ### Treasury
 
-Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one Rumor at wave start. It now attracts thieves, making room position a lure/liability.
+Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one base Rumor at wave start, while connected Treasury footprints of at least two tiles add a small extra vault pressure bonus. It now attracts thieves, making room position a lure/liability.
 
 ### Lair
 

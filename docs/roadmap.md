@@ -15,7 +15,7 @@ The repo has a first playable greybox prototype:
 - Rumor-scaled waves.
 - Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
-- Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
+- Rooms v0/v2 footprint prototype: Treasury and Lair overlays, material build costs, Treasury base rumor pressure plus a connected-vault pressure bonus, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
 - Monster attraction v2 / Monster roster v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats or Goblin Stabbers after completed waves when capacity and Lair beds are open. Goblins require wave 2+, guarded Lair space, and enough Treasury/Guard appeal.
 - Guard Zones v1: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, enforced station-assignment capacity for new rats, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
@@ -159,9 +159,10 @@ Recently landed follow-ups:
 - **Room-group inspection v1** — pointer focus now explains connected Treasury/Lair footprints with group size, current effect, and future shape/bed-assignment hints.
 - **Lair bed assignment readability** — tile focus and prep labels now explain occupied/open Lair beds, guarded vs. unguarded open beds, and goblin preference for guarded beds.
 - **Guard Zone capacity enforcement decision** — Guard Zone capacity now limits new rat assignments; full covering zones reroute to the nearest open zone or leave the rat unguarded if every zone is full.
+- **Room footprint v2 prototype** — connected Treasury footprints now unlock a +1 vault pressure bonus, Lair/Treasury placement previews explain whether a tile is isolated or completing a footprint, and room adjacency has a second tested consequence without adding rectangles.
 
 Recommended next order:
 
-1. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.
-2. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.
-3. **Hero morale/flee spike** — test whether one non-lethal enemy outcome improves wave stories after wave barks exist.
+1. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.
+2. **Hero morale/flee spike** — test whether one non-lethal enemy outcome improves wave stories after wave barks exist.
+3. **Escaped hero aftermath text** — make theft/scout escape consequences clearer after wave intro context exists.

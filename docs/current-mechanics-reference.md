@@ -128,7 +128,7 @@ Rumor is pressure, not spendable currency.
 Current sources:
 
 - Digging increases Rumor.
-- Treasury tiles add Rumor at wave start.
+- Treasury tiles add base Rumor at wave start; connected Treasury footprints add a small extra vault pressure bonus.
 - Defeating heroes with rats increases Rumor.
 - Thieves escaping from the entry after visiting Treasury increase Rumor, even if they found no Loot.
 - Trying to start a wave with no route to the Turnip Box increases Rumor.
@@ -178,7 +178,7 @@ Digging fails if:
 
 ## Rooms
 
-Rooms are currently single-tile overlays on dug tiles. There are no room rectangles or room HP yet. Connected Lair overlays do have a tiny footprint bonus so adjacency now matters in one narrow v1 case.
+Rooms are currently single-tile overlays on dug tiles. There are no room rectangles or room HP yet. Orthogonally connected room footprints now matter in two narrow prototype cases: connected Treasury footprints add a small wave-start pressure bonus, and connected Lair footprints add a small capacity bonus.
 
 Current overlay stacking rule:
 
@@ -200,8 +200,9 @@ Room placement fails if:
 
 - Build cost: 4 Materials.
 - Placement: dug tile only.
-- Wave-start effect: +1 Rumor per Treasury tile.
-- Placement success message and pointer focus: report the connected Treasury footprint size, matching wave-start Rumor pressure, and current Loot at risk.
+- Wave-start effect: +1 base Rumor per Treasury tile.
+- Connected footprint effect: each orthogonally connected Treasury footprint of at least two tiles adds +1 additional vault pressure at wave start.
+- Placement success message, placement affordance text, and pointer focus: report the connected Treasury footprint size, base Rumor, connected-vault bonus when unlocked, and current Loot at risk.
 - Thief effect: enables thieves in later waves and gives thieves an alternate objective.
 - Thief targeting: thieves choose the nearest reachable Treasury tile by actual path length from the entry.
 - If no reachable Treasury exists for a thief, the thief falls back to the Turnip Box objective.
@@ -513,7 +514,7 @@ Starting a wave:
 1. If already in `wave-active`, no new wave starts.
 2. If no route exists from entry to Turnip Box, no wave starts and Rumor increases by 1.
 3. Wave number increments by 1.
-4. Treasury room Rumor is added: +1 Rumor per Treasury tile.
+4. Treasury room Rumor is added: +1 base Rumor per Treasury tile plus +1 for each connected Treasury footprint of at least two tiles.
 5. Fired traps stay empty unless the player manually rearms them in Trap mode.
 6. A wave plan is created from wave number, current Rumor, reachable Treasury count, and reachable armed trap count.
 7. Heroes are scheduled to spawn 650 ms apart.
@@ -523,7 +524,7 @@ Next-wave preview:
 
 - Shown only during `preparing` and `wave-complete`.
 - Uses `nextWave = current wave + 1`.
-- Uses `effectiveRumor = current Rumor + Treasury tile count`, matching the wave-start Treasury Rumor pressure before the wave plan is created.
+- Uses `effectiveRumor = current Rumor + Treasury wave-start pressure`, matching base Treasury tile Rumor plus the connected-vault footprint bonus before the wave plan is created.
 - Uses current reachable Treasury count and current reachable armed trap count.
 - If Treasury/trap targets exist but are unreachable, the reason line reports them as total-but-not-reachable and they do not attract specialists.
 - Hidden during `wave-active` and `game-over`.
@@ -590,7 +591,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 ## Known intentional simplifications
 
 - Rooms are tile overlays, not contiguous shaped rooms.
-- Room shapes are still single-tile overlays with a connected-footprint bonus, not rectangles.
+- Room shapes are still single-tile overlays with connected-footprint bonuses, not rectangles.
 - Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
 - Trap disarming exists only through Scouts. Trap-aware path-cost steering exists for Scouts and Thieves. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.

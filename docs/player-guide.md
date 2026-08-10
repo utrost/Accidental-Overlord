@@ -157,12 +157,12 @@ Every full 4 general attraction can attract a rat after a wave. From wave 2 onwa
 
 ### Use Treasury as bait and risk
 
-Treasury tiles increase wave-start Rumor. Reachable Treasury tiles attract thieves.
+Treasury tiles increase wave-start Rumor. Connected Treasury footprints of at least two tiles add a small extra vault pressure bonus, so grouped vaults are more suspicious than scattered one-tile caches. Reachable Treasury tiles attract thieves.
 
 When you place Treasury, the message reports:
 
 - connected vault size
-- wave-start Rumor pressure
+- base wave-start Rumor pressure and any connected-vault bonus
 - current Loot at risk
 
 A Treasury near a defended route can act as bait. A Treasury far from defenders is an invitation for thieves to steal and escape.

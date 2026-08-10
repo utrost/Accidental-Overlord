@@ -253,7 +253,7 @@ Not urgent enough to block gameplay iteration today, but worth doing before the 
 
 ## Recommended refactor before the next gameplay feature
 
-Current recommendation: **Room footprint v2 can proceed as the next gameplay/readability slice**, because Guard Zone capacity is now an enforced renderer-free assignment seam. Keep any room-shape or footprint rule in `src/simulation/*`/`src/ui/*` first, then let Phaser render the result.
+Current recommendation: **Wave intro barks v1 can proceed as the next gameplay/readability slice**, because room footprint consequences are now renderer-free and documented. Keep bark generation in a pure UI/simulation helper derived from the wave plan and pressure reasons before Phaser renders it.
 
 Opportunistic extractions when touched:
 

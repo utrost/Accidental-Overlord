@@ -36,7 +36,7 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.');
-    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 15 after Treasury pressure, 2 Treasuries, 2 armed traps.');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps.');
   });
 
   it('counts only reachable specialist targets so disconnected bait does not attract specialists', () => {

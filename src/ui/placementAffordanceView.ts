@@ -3,6 +3,7 @@ import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
 import { describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
+import { getProspectiveRoomGroupSize } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
 
 export type PlacementAffordanceView = {
@@ -22,7 +23,7 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
   }
   if (command.type === 'place-room') {
     const definition = roomDefinitions[command.room];
-    return view(`${definition.label} preview: tap to build for ${definition.materialCost} ${materialWord(definition.materialCost)}.`, 0x7fd17f);
+    return view(createRoomPlacementPreview(state, command.row, command.col, command.room, definition.materialCost), 0x7fd17f);
   }
   if (command.type === 'place-guard-zone') {
     return view(`Guard preview: tap to build for ${GUARD_ZONE_MATERIAL_COST} ${materialWord(GUARD_ZONE_MATERIAL_COST)}.`, 0x7fd17f);
@@ -64,6 +65,24 @@ function roomLabel(room: RoomKind): string {
 
 function materialWord(amount: number): string {
   return amount === 1 ? 'Material' : 'Materials';
+}
+
+function createRoomPlacementPreview(state: GameState, row: number, col: number, room: RoomKind, materialCost: number): string {
+  const definition = roomDefinitions[room];
+  const prospectiveSize = getProspectiveRoomGroupSize(state.rooms, { row, col }, room);
+  const buildText = `Build for ${materialCost} ${materialWord(materialCost)}.`;
+  if (room === 'lair') {
+    return prospectiveSize >= 2
+      ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} and unlocks +1 capacity bonus. ${buildText}`
+      : `${definition.label} preview: single tile adds +1 rat capacity; connect another Lair to unlock a +1 footprint bonus. ${buildText}`;
+  }
+  return prospectiveSize >= 2
+    ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} and unlocks +1 vault pressure bonus. ${buildText}`
+    : `${definition.label} preview: single tile adds +1 Rumor pressure; connect another Treasury to unlock a +1 vault pressure bonus. ${buildText}`;
+}
+
+function pluralize(word: string, count: number): string {
+  return count === 1 ? word : `${word}s`;
 }
 
 function view(message: string, highlightColor: number): PlacementAffordanceView {

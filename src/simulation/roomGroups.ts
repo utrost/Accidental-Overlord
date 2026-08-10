@@ -52,6 +52,32 @@ export function countConnectedRoomGroups(rooms: RoomGrid, room: RoomKind, minimu
   return count;
 }
 
+export function getProspectiveRoomGroupSize(rooms: RoomGrid, point: GridPoint, room: RoomKind): number {
+  if (!inBounds(point.row, point.col)) return 0;
+  if (rooms[point.row]?.[point.col] !== null) return 0;
+
+  const groupKeys = new Set<string>();
+  let size = 1;
+  for (const neighbor of orthogonalNeighbors(point)) {
+    const group = getConnectedRoomGroup(rooms, neighbor);
+    if (!group || group.room !== room) continue;
+    const key = group.tiles.map(tile => `${tile.row},${tile.col}`).join('|');
+    if (groupKeys.has(key)) continue;
+    groupKeys.add(key);
+    size += group.size;
+  }
+  return size;
+}
+
+function orthogonalNeighbors(point: GridPoint): GridPoint[] {
+  return [
+    { row: point.row - 1, col: point.col },
+    { row: point.row + 1, col: point.col },
+    { row: point.row, col: point.col - 1 },
+    { row: point.row, col: point.col + 1 },
+  ];
+}
+
 function floodRoomGroup(rooms: RoomGrid, room: RoomKind, start: GridPoint, visited: Set<string>): ConnectedRoomGroup {
   const pending = [start];
   const tiles: GridPoint[] = [];

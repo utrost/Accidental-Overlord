@@ -110,7 +110,10 @@ function createRoomBuiltMessage(state: GameState, row: number, col: number, room
 
   const clusterSize = getConnectedRoomSize(state, row, col, room);
   const clusterLabel = clusterSize === 1 ? '1 tile' : `${clusterSize} connected tiles`;
-  return `${definition.label} tile built. -${materialCost} materials. Vault cluster: ${clusterLabel}; +${clusterSize} Rumor pressure at wave start and ${state.resources.loot} Loot at risk.`;
+  const baseRumor = clusterSize * (roomDefinitions.treasury.effects.waveRumor ?? 0);
+  const vaultBonus = clusterSize >= 2 ? 1 : 0;
+  const bonusText = vaultBonus > 0 ? ` (+${vaultBonus} vault pressure bonus)` : '';
+  return `${definition.label} tile built. -${materialCost} materials. Vault cluster: ${clusterLabel}; +${baseRumor + vaultBonus} Rumor pressure at wave start${bonusText} and ${state.resources.loot} Loot at risk.`;
 }
 
 function getConnectedRoomSize(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions): number {

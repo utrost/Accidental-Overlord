@@ -32,7 +32,12 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   if (room) {
     const group = getConnectedRoomGroup(state.rooms, point)!;
     if (room === 'treasury') {
-      return view(`${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${group.size} Rumor at wave start; ${state.resources.loot} Loot at risk. Future: room shape will matter later.`, 0xffd86b);
+      const baseRumor = group.size * (roomDefinitions.treasury.effects.waveRumor ?? 0);
+      const vaultBonus = group.size >= 2 ? 1 : 0;
+      const message = vaultBonus > 0
+        ? `${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${baseRumor} base Rumor, +${vaultBonus} vault pressure bonus at wave start; ${state.resources.loot} Loot at risk.`
+        : `${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${baseRumor} Rumor at wave start; ${state.resources.loot} Loot at risk. Connect 2+ Treasury tiles for a +1 vault pressure bonus.`;
+      return view(message, 0xffd86b);
     }
     const lairCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
     const connectedBonus = group.size >= 2 ? 1 : 0;

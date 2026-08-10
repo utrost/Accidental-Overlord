@@ -185,6 +185,8 @@ Status: landed. Guard Zone capacity is now enforced for new rat assignments: cov
 
 ### Slice 08 — Room footprint v2 prototype
 
+Status: landed. Connected Treasury footprints of at least two tiles now unlock +1 vault pressure at wave start, and Lair/Treasury placement previews explain isolated vs. connected footprint consequences before building.
+
 **Question:** Does requiring small room footprints improve layout decisions?
 
 **Player outcome:** Building a Lair/Treasury is a spatial commitment, not painting any single tile.
@@ -479,19 +481,18 @@ Status: landed. Guard Zone capacity is now enforced for new rat assignments: cov
 
 ## Suggested implementation order
 
-1. Slice 08 — Room footprint v2 prototype
-2. Slice 09 — Wave intro barks v1
-3. Slice 10 — Escaped hero aftermath text
-4. Slice 13 — Extract tile overlay renderer
-5. Slice 14 — Extract input mode controller
-6. Slice 15 — Extract hero/creature presentation lifecycle
-7. Slice 11 — Morale/fleeing spike
-8. Slice 12 — Inspector/Bureaucrat design-only spike
-9. Slice 16 — Five-wave scenario contract
-10. Slice 17 — Run ending text v1
-11. Slice 18 — Title/start overlay v1
-12. Slice 19 — Sound effects feasibility spike
-13. Slice 20 — Low-poly art direction spike v1
+1. Slice 09 — Wave intro barks v1
+2. Slice 10 — Escaped hero aftermath text
+3. Slice 13 — Extract tile overlay renderer
+4. Slice 14 — Extract input mode controller
+5. Slice 15 — Extract hero/creature presentation lifecycle
+6. Slice 11 — Morale/fleeing spike
+7. Slice 12 — Inspector/Bureaucrat design-only spike
+8. Slice 16 — Five-wave scenario contract
+9. Slice 17 — Run ending text v1
+10. Slice 18 — Title/start overlay v1
+11. Slice 19 — Sound effects feasibility spike
+12. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

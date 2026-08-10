@@ -282,7 +282,8 @@ export function canPlaceRat(currentRatCount: number, rooms: RoomGrid): boolean {
 }
 
 export function calculateRoomWaveRumor(rooms: RoomGrid): number {
-  return getRoomCounts(rooms).treasury * (roomDefinitions.treasury.effects.waveRumor ?? 0);
+  return getRoomCounts(rooms).treasury * (roomDefinitions.treasury.effects.waveRumor ?? 0)
+    + getConnectedRoomFootprintBonus(rooms, 'treasury');
 }
 
 export function placeRoom(

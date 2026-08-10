@@ -34,7 +34,17 @@ describe('createTileFocusView', () => {
     state.resources.loot = 7;
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Treasury footprint: 2 connected tiles; +2 Rumor at wave start; 7 Loot at risk. Future: room shape will matter later.');
+      .toBe('Treasury footprint: 2 connected tiles; +2 base Rumor, +1 vault pressure bonus at wave start; 7 Loot at risk.');
+  });
+
+  it('explains that isolated Treasury tiles have no footprint bonus yet', () => {
+    const state = createInitialGameState();
+    state.tiles[1][0] = { row: 1, col: 0, kind: 'dug' };
+    state.rooms[1][0] = 'treasury';
+    state.resources.loot = 7;
+
+    expect(createTileFocusView(state, { row: 1, col: 0 }).message)
+      .toBe('Treasury footprint: 1 connected tile; +1 Rumor at wave start; 7 Loot at risk. Connect 2+ Treasury tiles for a +1 vault pressure bonus.');
   });
 
   it('surfaces lair footprint capacity and connected-room bonus', () => {

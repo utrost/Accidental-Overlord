@@ -72,7 +72,8 @@ describe('applyGameCommand', () => {
     expect(first.message).toContain('+1 Rumor pressure at wave start');
     expect(second).toMatchObject({ ok: true });
     expect(second.message).toContain('Vault cluster: 2 connected tiles');
-    expect(second.message).toContain('+2 Rumor pressure at wave start');
+    expect(second.message).toContain('+3 Rumor pressure at wave start');
+    expect(second.message).toContain('+1 vault pressure bonus');
   });
 
   it('places rats with caller-provided ids and inferred guard-zone home', () => {

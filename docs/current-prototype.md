@@ -81,7 +81,7 @@ Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zo
 
 ### Rumor
 
-Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add Rumor at wave start. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching reachable Treasury/trap targets exist.
+Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add base Rumor at wave start, and connected Treasury footprints add a small extra vault pressure bonus. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching reachable Treasury/trap targets exist.
 
 ### Turnip Box
 
@@ -99,10 +99,11 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 
 - Build on dug tiles.
 - Costs Materials.
-- Adds one Rumor at wave start per Treasury tile.
+- Adds one base Rumor at wave start per Treasury tile.
+- Connected Treasury footprints of two or more tiles add a small +1 vault pressure bonus at wave start.
 - Acts as an alternate thief objective and lure/liability.
-- Placement messages and pointer focus report the connected Treasury footprint size, its wave-start Rumor pressure, and current Loot at risk.
-- Future room-shape hints are inspection-only; rectangles and shape rules are not implemented yet.
+- Placement affordance text, placement messages, and pointer focus report the connected Treasury footprint size, its base Rumor/bonus pressure, and current Loot at risk.
+- Rectangular room shapes and room HP are not implemented yet; the current footprint rule is only orthogonal connectivity.
 
 ### Lair
 
@@ -259,7 +260,7 @@ Rules:
 - No save/load.
 - No sound.
 - No custom final tiles/sprites yet.
-- No true room rectangles yet; rooms are still tile overlays. Connected Lair footprints now have one small capacity bonus, but there is no full room editor/shape system.
+- No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have small prototype bonuses, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
 
 ## Current test coverage
@@ -273,7 +274,7 @@ Covered by Vitest:
 - dig economy
 - room placement/costs/counts
 - rat capacity from Lair, including connected-footprint bonus
-- Treasury wave Rumor
+- Treasury wave Rumor, including connected-vault pressure bonus
 - guard-zone grid/placement/radius/nearest lookup and enforced new-rat assignment/rerouting capacity
 - camera zoom/pan helpers
 - extracted isometric coordinate projection/picking/depth helpers
