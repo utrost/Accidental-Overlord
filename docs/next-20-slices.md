@@ -433,6 +433,8 @@ Status: landed. Completing wave 5 now switches the simulation to `run-won`, emit
 
 ### Slice 18 — Title/start overlay v1
 
+Status: landed. `src/ui/titleView.ts` provides tested start/restart card copy, Phaser renders an initial title card that blocks map clicks until dismissed, and terminal `run-won`/`game-over` states show a restart card.
+
 **Question:** Can someone open the URL and understand what kind of game this is before clicking?
 
 **Player outcome:** The first impression has a title, premise, and one-button start/restart flow.
@@ -454,6 +456,8 @@ Status: landed. Completing wave 5 now switches the simulation to `run-won`, emit
 **Exit criteria:** Browser smoke shows a readable title/start state and clean transition into play.
 
 ### Slice 19 — Sound effects feasibility spike
+
+Status: landed. Decision is **go-generated-cues**: `src/phaser/audioPresenter.ts` maps tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings. Cues are muted until the title card is dismissed; no audio assets or licenses are added.
 
 **Question:** Can tiny audio cues improve readability without asset churn?
 
@@ -477,6 +481,8 @@ Status: landed. Completing wave 5 now switches the simulation to `run-won`, emit
 
 ### Slice 20 — Low-poly art direction spike v1
 
+Status: landed as a minimal tile-family spike. `src/phaser/tileFacetRenderer.ts` defines tested rock/dug/Heart facet plans, and Phaser draws broad low-poly-inspired tile planes while preserving path overlay priority. Entity silhouettes and final sprites remain future art work.
+
 **Question:** What is the cheapest visual upgrade that preserves readability?
 
 **Player outcome:** The dungeon starts to look like Accidental Overlord, not generic greybox, without hiding mechanics.
@@ -499,9 +505,9 @@ Status: landed. Completing wave 5 now switches the simulation to `run-won`, emit
 
 ## Suggested implementation order
 
-1. Slice 18 — Title/start overlay v1
-2. Slice 19 — Sound effects feasibility spike
-3. Slice 20 — Low-poly art direction spike v1
+1. Playtest the completed five-wave vertical slice on desktop and compact/mobile.
+2. Triage playtest notes into bug fixes, balance changes, and readability/art follow-ups.
+3. After playtest, choose between final-hold balance, low-poly entity silhouettes, or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

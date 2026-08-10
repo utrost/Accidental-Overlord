@@ -53,6 +53,7 @@ Desktop:
 - Mouse wheel — zoom.
 - `+` / `-` — zoom.
 - `SPACE` — start wave.
+- `SPACE` while title/start card is visible — dismisses the card and does not also start a wave.
 - `H` — spawn one hero for quick testing.
 - `C` — reset.
 
@@ -67,6 +68,8 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
+The title/start card appears before play and blocks map clicks until dismissed. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card.
+
 Touch gestures:
 
 - Drag in `PAN` mode to move the map.
@@ -80,12 +83,14 @@ Touch gestures:
 - Compact initial zoom: 0.72.
 - Desktop initial zoom: 0.95.
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
+- The low-poly tile-art spike is renderer-plan based: `src/phaser/tileFacetRenderer.ts` adds broad shaded facets for rock, dug, and Turnip Box tiles while preserving procedural diamond fallbacks and path-overlay priority.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - During `preparing` and wave 0, the HUD can show a short story intro and contextual tutorial prompts for the first economy steps: the first hero broke into the root cellar, the farmer defended himself, more heroes are coming, starting Loot can buy rats directly, digging converts Loot into Materials, and early Materials can build a Guard Zone or Spike Trap before `SPACE` starts the wave.
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep.
+- During the title/start and terminal restart cards, `src/ui/titleView.ts` supplies tested overlay text while Phaser owns the actual card rendering.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, or fired-trap rearm needs. Placement clicks may immediately replace the hint with the action result.
@@ -605,6 +610,13 @@ Desktop HUD shows:
 
 Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, monster-attraction summary, next-wave summary, or ending summary on the second line when applicable.
 
+## Audio cues
+
+- `src/phaser/audioPresenter.ts` documents the current audio decision: generated WebAudio oscillator cues, no external audio assets, and no audio license burden.
+- Browser audio remains muted until the player dismisses the title/start card, which provides the required user gesture.
+- Current cue ids: `dig`, `wave-start`, `trap`, `steal`, and `ending`.
+- There is no ambient loop, music, volume UI, or imported sound pack yet.
+
 ## Known intentional simplifications
 
 - Rooms are tile overlays, not contiguous shaped rooms.
@@ -613,7 +625,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 - Spike Trap is the only trap.
 - Trap disarming exists only through Scouts. Trap-aware path-cost steering exists for Scouts and Thieves. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.
 - No save/load.
-- No sound.
+- No ambient soundtrack, music, volume UI, or imported sound assets; only generated optional cues exist.
 - No automated browser interaction tests.
 - No path-cost steering around defenders.
 - No full morale system; only the fighter low-HP fleeing spike exists.

@@ -8,6 +8,8 @@ The project should not chase polished art before the mechanics work. The right e
 
 See [Low-Poly Aesthetic Design](low-poly-aesthetic.md) for the detailed visual language, palette, shape rules, and first visual spike.
 
+Current implemented visual spike: generated low-poly-inspired tile facets for rock, dug earth, and the Turnip Box. This is deliberately not a final asset replacement; it proves broad shaded planes can add toybox depth while keeping route/path overlays readable.
+
 ## Style pillars
 
 ### Legible chaos
@@ -68,7 +70,11 @@ The UI can carry a lot of character without art burden:
 - Tooltips written in farmer logic.
 - End-run summary as official complaint or tavern rumor.
 
-## Audio direction, later
+## Audio direction
+
+Current implemented audio spike: `src/phaser/audioPresenter.ts` maps tiny generated WebAudio oscillator cues to dig, wave start, trap/disarm, steal, and ending moments. The decision is **go for generated cues** rather than asset churn: no downloaded sound pack, no license burden, and no ambient loop yet. Audio stays muted until the title card is dismissed so browser autoplay rules are respected.
+
+Later audio direction:
 
 - Muted cellar ambience.
 - Digging as earthy thumps.
@@ -76,4 +82,4 @@ The UI can carry a lot of character without art burden:
 - Heroes as muffled overconfident barks.
 - Greed threshold as distant rumor/town-bell sounds.
 
-No audio needed until the loop is playable.
+No broader sound design is needed until the loop survives playtesting.

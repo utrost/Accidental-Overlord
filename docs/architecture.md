@@ -45,6 +45,8 @@ Current source files:
   - Renderer-free monster-attraction scoring, arrival caps, free Lair-bed selection, and attracted-rat event generation.
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
+- `src/ui/titleView.ts`
+  - Renderer-free title/start and terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
 - `src/ui/tutorialView.ts`
   - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
@@ -63,6 +65,10 @@ Current source files:
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/phaser/tileOverlayRenderer.ts`
   - Thin Phaser-facing tile overlay render-plan seam that collects path, prep-risk label, and focused-tile highlight inputs for the scene without moving simulation logic into the renderer.
+- `src/phaser/tileFacetRenderer.ts`
+  - Tested low-poly tile facet render-plan seam for rock, dug, and Turnip Box tiles; `src/main.ts` still performs the Phaser drawing.
+- `src/phaser/audioPresenter.ts`
+  - Tested generated-audio cue mapping and feasibility decision for tiny WebAudio feedback cues without imported assets.
 - `src/ui/modeView.ts`
   - Renderer-free mode messages, ROOM cycling, touch-control active states, and mode-to-placement-command mapping.
 - `src/phaser/inputController.ts`
@@ -72,8 +78,8 @@ Current source files:
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
-  - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
-  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation specs, and part of tile overlay planning have moved out of the scene update loop.
+  - Phaser scene, asset loading, input handling, title/restart overlay rendering, generated WebAudio playback, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
+  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation specs, tile facets, generated-audio cue selection, and part of tile overlay planning have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 
@@ -109,6 +115,8 @@ src/
     GameScene.ts            # scene composition only
     DungeonRenderer.ts      # tile/entity/path/overlay drawing
     tileOverlayRenderer.ts  # current render-plan seam for tile/path/risk/focus overlays
+    tileFacetRenderer.ts    # current low-poly tile facet render-plan seam
+    audioPresenter.ts       # current generated-audio cue mapping/decision seam
     inputController.ts      # keyboard action mapping and later pointer dispatch helpers
     entityPresentation.ts   # current hero/creature presentation specs
     spriteRegistry.ts       # renderer objects keyed by entity id
@@ -116,6 +124,7 @@ src/
     InputController.ts      # keyboard/touch/pointer to commands
   ui/
     hudView.ts              # renderer-free HUD text/view model
+    titleView.ts            # renderer-free title/start and terminal restart copy/action model
     tutorialView.ts         # renderer-free first-run story intro/onboarding prompts
     heroIntentView.ts       # renderer-free hero labels/threat summaries
     trapView.ts             # renderer-free trap marker text/presentation state

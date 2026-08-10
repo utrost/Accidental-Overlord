@@ -191,7 +191,7 @@ The immediate vertical-slice target is a five-wave short run: setup, first thief
 
 ## MVP mechanics target
 
-The next implementation phase should prove this loop:
+The current playtest phase should prove this loop:
 
 1. Player digs a route from entry to the Turnip Box Heart.
 2. Player spends Loot and Materials on rats, rooms, and guard zones.
@@ -199,6 +199,6 @@ The next implementation phase should prove this loop:
 4. Rats fight autonomously within/around their stationed territory.
 5. Hero death grants Loot and raises Rumor.
 6. Rumor makes next wave worse.
-7. If the turnip box falls, the run ends.
+7. If the Turnip Box falls, the run ends in `game-over`; if wave 5 is survived, the run ends in `run-won`.
 
 Everything else is optional until that loop creates interesting choices.

@@ -19,7 +19,8 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 
 - [ ] Start the local dev server with `npm run dev`.
 - [ ] Open `http://localhost:5173/`.
-- [ ] Confirm the canvas, HUD, resource panel, mode text, and wave controls are visible without obvious overlap.
+- [ ] Confirm the title/start card is visible and readable before play.
+- [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, HUD, resource panel, mode text, and wave controls are visible without obvious overlap.
 - [ ] Keep the browser console open for the whole smoke pass.
 
 ## Alice preview
@@ -38,7 +39,8 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Press `T` and verify Treasury mode is selected.
 - [ ] Press `L` and verify Lair mode is selected.
 - [ ] Press `P` and verify Pan mode is selected.
-- [ ] Press `SPACE` and verify a wave starts only from the expected phase.
+- [ ] On a fresh page, press `SPACE` once and verify it dismisses the title card without immediately starting wave 1.
+- [ ] Press `SPACE` again from prep and verify a wave starts only from the expected phase.
 - [ ] Press `H` only for quick testing when needed and verify a single hero appears.
 - [ ] Press `C` and verify the run resets to a playable starter state.
 - [ ] Use `+`, `-`, and the mouse wheel and verify zoom does not hide essential HUD text.
@@ -49,6 +51,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Confirm focus text names the tile/object and gives useful current-state detail.
 - [ ] Confirm selected-action preview text changes with the current mode before clicking.
 - [ ] Confirm route/danger/territory overlays remain readable and do not cover the core HUD.
+- [ ] Confirm the new shaded tile facets do not make rock/dug/Turnip Box/path dots ambiguous.
 
 ## Click and drag digging
 
@@ -64,6 +67,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Verify successful placements update resources and HUD counters.
 - [ ] Verify an invalid placement shows a specific reason, not a silent failure.
 - [ ] Start a wave and confirm placement controls no longer mutate the map in ways they should not during active combat.
+- [ ] If the run reaches `run-won` or `game-over`, confirm the terminal restart card appears and map clicks no longer change the cellar.
 - [ ] Use reset and confirm the previous mode/state does not leave stale overlays behind.
 
 ## Compact controls and touch
@@ -75,6 +79,14 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
+- [ ] Confirm the title card and terminal restart card remain readable in the compact viewport.
+
+## Audio cues
+
+- [ ] After dismissing the title card, dig a tile and listen for a short subtle cue.
+- [ ] Start a wave and listen for a different wave cue.
+- [ ] Trigger or disarm a trap / steal event if convenient and confirm the cue is not distracting.
+- [ ] If audio is silent, confirm the game still plays normally and note browser/audio-output conditions.
 
 ## Console inspection
 

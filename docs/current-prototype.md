@@ -49,6 +49,7 @@ Desktop:
 - mouse wheel — zoom
 - `+` / `-` — zoom
 - `SPACE` — start wave
+- `SPACE` while the title card is visible — dismiss/start without also starting a wave
 - `H` — spawn one hero for quick testing
 - `C` — reset
 
@@ -62,6 +63,8 @@ Mobile/compact:
 - `PAN`
 - `WAVE`
 - `RESET`
+
+The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action.
 
 Touch gestures:
 
@@ -251,6 +254,7 @@ Rules:
 
 - Logical grid is 20×20.
 - Isometric rendering is a projection of a 2D grid.
+- The first low-poly visual spike is generated tile facets for rock, dug earth, and the Turnip Box. These draw broad shaded planes over the existing procedural diamonds and back off under path-preview dots so route readability stays dominant.
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
 - Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, connected Treasury/Lair footprint inspection, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
@@ -261,6 +265,8 @@ Rules:
 - Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
 - When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
 - When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
+- `src/ui/titleView.ts` supplies the title/start card and terminal restart card copy; Phaser renders the card and blocks map clicks until dismissed.
+- `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
@@ -275,8 +281,8 @@ Rules:
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
-- No sound.
-- No custom final tiles/sprites yet.
+- No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed.
+- No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading, not final art.
 - No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have small prototype bonuses, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
 
@@ -302,7 +308,7 @@ Covered by Vitest:
 - documented first-wave recipe setup and wave-1 survival without Phaser timing
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision, low-poly tile facet render-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

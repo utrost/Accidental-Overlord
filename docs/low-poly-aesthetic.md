@@ -282,24 +282,26 @@ The decision should be based on readability, asset workflow, mobile performance,
 
 ## First visual spike
 
+Status: partially implemented for playtest. The current code adds a tested renderer-free facet plan in `src/phaser/tileFacetRenderer.ts` and Phaser draws broad top/left/right facet planes over rock, dug earth, and Turnip Box tiles. This proves the cheapest tile-family direction without replacing entities or room props yet.
+
 Create a single-screen style test, not a full art pass.
 
 ### Goal
 
-Replace the current flat diamonds/circles with low-poly-inspired vector shapes while preserving all gameplay.
+Replace the current flat diamonds/circles with low-poly-inspired vector shapes while preserving all gameplay. Current scope is tile-family facets only; entity silhouettes remain a later pass.
 
 ### Tasks
 
-1. Add a `drawLowPolyDiamond()` helper with top/left/right facet colors.
-2. Draw rock tiles raised and dug tiles lower.
-3. Draw the Heart as the original faceted turnip crate/root-cellar core.
-4. Draw rats as tiny purple triangular clusters.
-5. Draw heroes as bright blue low-poly pawn shapes.
-6. Verify on desktop and phone via the Tailscale preview URL.
+1. Landed: add a tested tile facet render plan with top/left/right facet colors.
+2. Landed: draw broad rock/dug/Heart facets over the existing diamonds, with path-overlay-safe alpha.
+3. Pending: draw the Heart as the original faceted turnip crate/root-cellar core rather than an imported placeholder crate.
+4. Pending: draw rats as tiny purple triangular clusters.
+5. Pending: draw heroes as bright blue low-poly pawn shapes.
+6. Verify on desktop and phone via the Tailscale preview URL during playtest.
 
 ### Success criteria
 
-- Screenshot immediately reads as low-poly/isometric rather than flat grid.
+- Screenshot should read as more low-poly/isometric than the previous flat grid, while remaining recognizably greybox.
 - Player can still distinguish rock, dug path, Turnip Box Heart, rats, heroes.
 - Mobile HUD remains usable.
 - `npm run build` passes.

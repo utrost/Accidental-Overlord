@@ -41,8 +41,10 @@ import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
 import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec } from './phaser/entityPresentation';
+import { resolveAudioCue, type AudioCue } from './phaser/audioPresenter';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
+import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
@@ -52,6 +54,7 @@ import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
 import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
 import { createTileFocusView } from './ui/tileFocusView';
+import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
 import './style.css';
 
 type Rat = CreatureState;
@@ -72,6 +75,9 @@ class GameScene extends Phaser.Scene {
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
+  private titleOverlay: Phaser.GameObjects.GameObject[] = [];
+  private titleOverlayAction: TitleOverlayAction = 'start';
+  private titleOverlayVisible = false;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
   private mode: Mode = 'dig';
@@ -91,6 +97,8 @@ class GameScene extends Phaser.Scene {
   private nextHeroId = 1;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
+  private audioContext?: AudioContext;
+  private audioEnabled = false;
   private panPointer?: { x: number; y: number };
   private previousPinchDistance = 0;
   private previousPinchCenter?: { x: number; y: number };
@@ -121,6 +129,7 @@ class GameScene extends Phaser.Scene {
       this.heroLabels.forEach(label => label.destroy());
       this.heroLabels.clear();
       this.ratSprites.destroyAll();
+      this.clearTitleOverlay();
     });
 
     const compact = this.isCompact();
@@ -139,6 +148,7 @@ class GameScene extends Phaser.Scene {
     this.input.addPointer(2);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
     this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
+      if (this.titleOverlayVisible) return;
       if (this.handlePinch()) return;
       if (pointer.isDown) this.handlePointer(pointer);
       else this.updateTileFocus(pointer);
@@ -150,6 +160,7 @@ class GameScene extends Phaser.Scene {
       this.previousPinchCenter = undefined;
     });
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
+      if (this.titleOverlayVisible) return;
       this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy));
     });
     for (const eventName of keyboardActionEvents) {
@@ -159,6 +170,7 @@ class GameScene extends Phaser.Scene {
 
     this.redrawTiles();
     this.updateHud();
+    this.showTitleOverlay('start');
   }
 
   update(_: number, deltaMs: number) {
@@ -176,6 +188,7 @@ class GameScene extends Phaser.Scene {
     this.updateHud();
   }
   private handlePointer(pointer: Phaser.Input.Pointer) {
+    if (this.titleOverlayVisible) return;
     if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
     if (this.mode === 'pan') {
       this.panCamera(pointer);
@@ -197,6 +210,12 @@ class GameScene extends Phaser.Scene {
 
   private applyKeyboardAction(eventName: string) {
     const action = getKeyboardAction(eventName);
+    if (this.titleOverlayVisible) {
+      if (action.type === 'start-wave' || (action.type === 'reset-scene' && this.titleOverlayAction === 'reset')) {
+        this.activateTitleOverlayAction();
+      }
+      return;
+    }
     if (action.type === 'set-mode') this.setMode(action.mode);
     else if (action.type === 'spawn-hero') this.spawnHero();
     else if (action.type === 'zoom-in') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1);
@@ -316,6 +335,7 @@ class GameScene extends Phaser.Scene {
     }
 
     this.wave += 1;
+    this.playAudioCue(resolveAudioCue({ type: 'action', action: 'wave-start' }));
     const roomRumor = calculateRoomWaveRumor(this.rooms);
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
@@ -402,6 +422,7 @@ class GameScene extends Phaser.Scene {
     this.message = describePlayerPlacementResult(state, command, result);
 
     if (!result.ok) return;
+    if (command.type === 'dig') this.playAudioCue(resolveAudioCue({ type: 'action', action: 'dig' }));
     if (result.placedCreature) {
       this.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
       this.nextRatId += 1;
@@ -442,6 +463,7 @@ class GameScene extends Phaser.Scene {
 
   private applySimulationEvents(events: SimEvent[]) {
     for (const event of events) {
+      this.playAudioCue(resolveAudioCue({ type: 'event', event }));
       if (event.type === 'creature-moved') {
         const sprite = this.ratSprites.get(event.creatureId);
         if (sprite) {
@@ -506,8 +528,10 @@ class GameScene extends Phaser.Scene {
         this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'run-won') {
         this.message = 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
+        this.showTitleOverlay('reset');
       } else if (event.type === 'game-over') {
         this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';
+        this.showTitleOverlay('reset');
       } else if (event.type === 'message') {
         this.message = event.text;
       }
@@ -534,6 +558,7 @@ class GameScene extends Phaser.Scene {
         const isPreviewPath = overlayPlan.previewPathKeys.has(`${row},${col}`);
         this.tileGraphics.fillStyle(color, 1).lineStyle(1, outline, 0.75);
         this.drawDiamond(this.tileGraphics, pos.x, pos.y, TILE_W, TILE_H);
+        this.drawTileFacets(pos.x, pos.y, createTileFacetPlan(tile.kind, isPreviewPath));
 
         if (tile.kind === 'rock' && (row * 7 + col * 11) % 5 === 0) {
           this.addTileSprite(tileDefinitions.rock.presentation.assetKey ?? 'oga-rocks', row, col, -4, 0.72, 80, 0.78);
@@ -746,6 +771,86 @@ class GameScene extends Phaser.Scene {
     this.updateTouchButtons();
   }
 
+  private showTitleOverlay(action: TitleOverlayAction) {
+    this.clearTitleOverlay();
+    const compact = this.isCompact();
+    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact });
+    this.titleOverlayAction = view.action;
+    this.titleOverlayVisible = true;
+
+    const width = compact ? this.uiWidth() - 28 : Math.min(560, this.uiWidth() - 80);
+    const x = this.scale.width / 2;
+    const y = compact ? 84 : 120;
+    const cardHeight = compact ? 300 : 330;
+    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, 0.68)
+      .setScrollFactor(0).setDepth(20_000).setInteractive();
+    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.94)
+      .setStrokeStyle(2, 0xffd08a, 0.86).setScrollFactor(0).setDepth(20_001);
+    const title = this.add.text(x, y + 22, view.title, {
+      fontFamily: 'monospace', fontSize: compact ? '24px' : '34px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const subtitle = this.add.text(x, y + (compact ? 62 : 78), view.subtitle, {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 42,
+      wordWrap: { width: width - 42 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const body = this.add.text(x, y + (compact ? 120 : 145), view.body.join('\n'), {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 54,
+      wordWrap: { width: width - 54 },
+      lineSpacing: compact ? 5 : 8,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const button = this.add.text(x, y + cardHeight - 70, view.buttonLabel, {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
+      align: 'center', fixedWidth: width - 70,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
+    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      pointer.event.stopPropagation();
+      this.activateTitleOverlayAction();
+    });
+    this.titleOverlay = [backdrop, card, title, subtitle, body, button];
+    this.cameras.main.ignore(this.titleOverlay);
+  }
+
+  private activateTitleOverlayAction() {
+    this.ensureAudioUnlocked();
+    if (this.titleOverlayAction === 'reset') {
+      this.scene.restart();
+      return;
+    }
+    this.clearTitleOverlay();
+    this.message = 'Dig, place rats, then press SPACE or WAVE when ready.';
+    this.updateHud();
+  }
+
+  private clearTitleOverlay() {
+    this.titleOverlay.forEach(object => object.destroy());
+    this.titleOverlay = [];
+    this.titleOverlayVisible = false;
+  }
+
+  private ensureAudioUnlocked() {
+    this.audioEnabled = true;
+    if (this.audioContext) return;
+    const AudioContextCtor = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (AudioContextCtor) this.audioContext = new AudioContextCtor();
+  }
+
+  private playAudioCue(cue: AudioCue | null) {
+    if (!cue || !this.audioEnabled) return;
+    this.ensureAudioUnlocked();
+    const context = this.audioContext;
+    if (!context) return;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = cue.waveType;
+    oscillator.frequency.value = cue.frequencyHz;
+    gain.gain.setValueAtTime(0.0001, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(cue.gain, context.currentTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + cue.durationMs / 1000);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + cue.durationMs / 1000 + 0.02);
+  }
+
   private updateTouchButtons() {
     const controls = createTouchControlView(this.mode);
     this.touchButtons.forEach((button, index) => {
@@ -771,6 +876,24 @@ class GameScene extends Phaser.Scene {
     g.closePath();
     g.fillPath();
     g.strokePath();
+  }
+
+  private drawTileFacets(x: number, y: number, plan: ReturnType<typeof createTileFacetPlan>) {
+    for (const facet of plan.facets) {
+      this.tileGraphics.fillStyle(facet.color, facet.alpha).lineStyle(0, facet.color, 0);
+      this.fillFacet(x, y, facet.side);
+    }
+  }
+
+  private fillFacet(x: number, y: number, side: TileFacetSide) {
+    const halfW = TILE_W / 2;
+    const halfH = TILE_H / 2;
+    const points: Phaser.Math.Vector2[] = side === 'left'
+      ? [new Phaser.Math.Vector2(x, y), new Phaser.Math.Vector2(x - halfW, y), new Phaser.Math.Vector2(x, y + halfH)]
+      : side === 'right'
+        ? [new Phaser.Math.Vector2(x, y), new Phaser.Math.Vector2(x + halfW, y), new Phaser.Math.Vector2(x, y + halfH)]
+        : [new Phaser.Math.Vector2(x, y), new Phaser.Math.Vector2(x - halfW, y), new Phaser.Math.Vector2(x, y - halfH), new Phaser.Math.Vector2(x + halfW, y)];
+    this.tileGraphics.fillPoints(points, true);
   }
 
   private tileToScreen(row: number, col: number) {

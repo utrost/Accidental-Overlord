@@ -169,9 +169,12 @@ Recently landed follow-ups:
 - **Inspector/Bureaucrat design spike** — Inspectors are documented as a planned comic specialist with objective/spawn/consequence/counterplay, with a recommendation to defer implementation until after the five-wave slice.
 - **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until the contract is playable.
 - **Run-ending states v1** — wave 5 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
+- **Title/start overlay v1** — the prototype opens with a tested premise/start card and terminal win/loss states show one-button restart cards.
+- **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added.
+- **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 
 Recommended next order:
 
-1. **Title/start overlay v1** — add a small entry/restart overlay now that the run can conclude.
-2. **Five-wave preview/readability pass** — expose where the current wave sits in the five-step contract.
-3. **Final-hold balance smoke** — tune wave 5 pressure against the new `run-won` endpoint.
+1. **Manual playtest pass** — run the completed five-wave slice on desktop and compact/mobile, noting confusion, balance, audio annoyance, and visual readability.
+2. **Playtest triage** — split notes into bugs, tuning, readability, and art polish; fix bugs before adding new mechanics.
+3. **Post-playtest candidate** — choose the highest-value next small slice: final-hold balance, low-poly entity silhouettes, or broader sound/settings.
