@@ -7,6 +7,10 @@
 
 ## Play the current greybox prototype
 
+The current hosted build is at [simiono.com/overlord](https://simiono.com/overlord/).
+
+For local development:
+
 ```bash
 npm install
 npm run dev
