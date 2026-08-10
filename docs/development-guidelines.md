@@ -245,6 +245,7 @@ Completed architecture-slice steps:
 16. `src/ui/heroIntentView.ts`, `src/ui/trapView.ts`, `src/ui/tileFocusView.ts`, `src/ui/prepRiskView.ts`, and `src/ui/wavePreviewView.ts` keep current readability/HUD decisions testable without Phaser.
 17. `src/ui/playerPlacementCommand.ts` maps player placement modes to the shared command seam, while `src/main.ts` uses one placement execution wrapper for dig/rat/guard/trap/room actions.
 18. `src/simulation/roomGroups.ts` provides connected Treasury/Lair footprint helpers for renderer-free tile inspection.
+19. `src/ui/lairBedView.ts` explains open/occupied Lair beds and guarded goblin-preferred beds for tile focus and prep labels.
 
 Remaining extraction before heavier feature growth:
 

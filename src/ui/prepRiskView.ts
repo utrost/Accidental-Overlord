@@ -2,6 +2,7 @@ import { HERO_ENTRY, findPath, getRoomCounts, type GridPoint } from '../gameLogi
 import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
+import { createLairBedAssignmentView } from './lairBedView';
 
 export type PrepRiskTileLabel = {
   row: number;
@@ -40,6 +41,9 @@ export function createPrepRiskView(state: GameState): PrepRiskView {
     parts.push('Scout risk: armed traps may attract Scouts next wave');
   }
 
+  const lairBeds = rooms.lair > 0 ? createLairBedAssignmentView(state) : null;
+  if (lairBeds) parts.push(lairBeds.summary);
+
   return {
     summary: `Prep: ${parts.join('; ')}.`,
     tileLabels: createTileLabels(state),
@@ -48,6 +52,9 @@ export function createPrepRiskView(state: GameState): PrepRiskView {
 
 function createTileLabels(state: GameState): PrepRiskTileLabel[] {
   const labels: PrepRiskTileLabel[] = [];
+  if (state.rooms.flat().some(room => room === 'lair')) {
+    labels.push(...createLairBedAssignmentView(state).labels);
+  }
   for (let row = 0; row < state.tiles.length; row += 1) {
     for (let col = 0; col < (state.tiles[row]?.length ?? 0); col += 1) {
       if (state.rooms[row]?.[col] === 'treasury') {

@@ -212,7 +212,8 @@ Room placement fails if:
 - Placement: dug tile only.
 - Effect: +1 rat capacity per Lair tile.
 - Connected footprint effect: each orthogonally connected Lair footprint of at least two tiles adds +1 rat capacity.
-- Pointer focus: reports the inspected Lair footprint size, local rat-capacity contribution, connected-footprint bonus, current total rat capacity, and a future bed-assignment hint.
+- Pointer focus: reports the inspected Lair footprint size, local rat-capacity contribution, connected-footprint bonus, current total rat capacity, and bed status (`occupied`, `open guarded`, or `open unguarded`).
+- Prep labels: occupied Lair beds show the occupant kind (`RAT BED`/`GOB BED`), open guarded beds show `GOB BED`, and open unguarded beds show `BED`.
 - Current rat capacity formula: `2 + Lair tile count + connected Lair footprint bonus`.
 - Monster-attraction effect: Lairs are habitat. At wave completion, attraction can passively bring rats to Lair tiles if capacity is open.
 
@@ -233,8 +234,8 @@ Wave-completion arrival rules:
 - From wave 2 onward, goblin interest can bring one Goblin Stabber when the dungeon has a guarded Lair bed and enough Treasury/Guard appeal.
 - At most 2 creatures can arrive from attraction after one wave.
 - Passive arrivals cannot exceed open Lair-derived creature capacity.
-- Passive arrivals require unoccupied Lair tiles.
-- Goblins prefer a guarded Lair tile; rats use remaining free Lair tiles.
+- Passive arrivals require unoccupied Lair tiles; these are shown as open Lair beds in prep labels/focus text.
+- Goblins prefer a guarded Lair tile; open guarded beds are marked `GOB BED` while unguarded beds are marked `BED`. Rats use remaining free Lair tiles.
 - If there is no open capacity or no free Lair tile, no creature arrives.
 - Attracted creatures cost no Loot; rats remain the direct Rat-mode placement creature.
 - Attracted creatures use normal creature state and guard-zone home assignment.

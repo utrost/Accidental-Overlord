@@ -137,6 +137,8 @@ Status: landed. `src/simulation/roomGroups.ts` now provides orthogonal connected
 
 ### Slice 06 — Lair bed assignment readability
 
+Status: landed. `src/ui/lairBedView.ts` now reports open/occupied Lair beds, guarded vs. unguarded open beds, and goblin-vs-rat preference; tile focus and prep labels use it.
+
 **Question:** Can the player tell which Lair tiles support which creatures?
 
 **Player outcome:** Passive arrivals and capacity feel less magical.
@@ -475,21 +477,20 @@ Status: landed. `src/simulation/roomGroups.ts` now provides orthogonal connected
 
 ## Suggested implementation order
 
-1. Slice 06 — Lair bed assignment readability
-2. Slice 07 — Guard Zone capacity enforcement decision
-3. Slice 08 — Room footprint v2 prototype
-4. Slice 09 — Wave intro barks v1
-5. Slice 10 — Escaped hero aftermath text
-6. Slice 13 — Extract tile overlay renderer
-7. Slice 14 — Extract input mode controller
-8. Slice 15 — Extract hero/creature presentation lifecycle
-9. Slice 11 — Morale/fleeing spike
-10. Slice 12 — Inspector/Bureaucrat design-only spike
-11. Slice 16 — Five-wave scenario contract
-12. Slice 17 — Run ending text v1
-13. Slice 18 — Title/start overlay v1
-14. Slice 19 — Sound effects feasibility spike
-15. Slice 20 — Low-poly art direction spike v1
+1. Slice 07 — Guard Zone capacity enforcement decision
+2. Slice 08 — Room footprint v2 prototype
+3. Slice 09 — Wave intro barks v1
+4. Slice 10 — Escaped hero aftermath text
+5. Slice 13 — Extract tile overlay renderer
+6. Slice 14 — Extract input mode controller
+7. Slice 15 — Extract hero/creature presentation lifecycle
+8. Slice 11 — Morale/fleeing spike
+9. Slice 12 — Inspector/Bureaucrat design-only spike
+10. Slice 16 — Five-wave scenario contract
+11. Slice 17 — Run ending text v1
+12. Slice 18 — Title/start overlay v1
+13. Slice 19 — Sound effects feasibility spike
+14. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

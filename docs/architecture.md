@@ -110,6 +110,7 @@ src/
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview
+    lairBedView.ts          # renderer-free open/occupied Lair bed labels and focus text
     playerPlacementCommand.ts # maps player placement modes to command objects/messages
   gameLogic.ts              # temporary bridge while extracting modules
 ```

@@ -6,6 +6,7 @@ import { trapDefinitions } from '../content/traps';
 import { createGuardZoneInspectionView } from './guardZoneView';
 import { getRatEngagementLimitAt } from '../simulation/corridorRules';
 import { getConnectedRoomGroup } from '../simulation/roomGroups';
+import { createLairBedFocusView } from './lairBedView';
 
 export type TileFocusView = {
   message: string;
@@ -35,7 +36,8 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
     }
     const lairCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
     const connectedBonus = group.size >= 2 ? 1 : 0;
-    return view(`${roomDefinitions.lair.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${lairCapacity} rat capacity, +${connectedBonus} connected-footprint bonus; rat capacity now ${getRatCapacity(state.rooms)}. Future: bed assignment will matter later.`, 0x9bd78e);
+    const bed = createLairBedFocusView(state, point);
+    return view(`${roomDefinitions.lair.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${lairCapacity} rat capacity, +${connectedBonus} connected-footprint bonus; rat capacity now ${getRatCapacity(state.rooms)}. ${bed.message}`, 0x9bd78e);
   }
 
   if (guardZone) {

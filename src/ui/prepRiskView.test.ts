@@ -34,6 +34,31 @@ describe('createPrepRiskView', () => {
     expect(createPrepRiskView(state).summary).toContain('Scout risk: armed traps may attract Scouts next wave');
   });
 
+  it('summarizes open and occupied Lair beds when Lairs exist', () => {
+    const state = createInitialGameState();
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.guardZones[0][2] = { row: 0, col: 2, radius: 3, capacity: 1 };
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0 },
+    ];
+
+    expect(createPrepRiskView(state).summary).toContain('Lair beds: 1 occupied / 1 open — 1 guarded, 0 unguarded');
+  });
+
+  it('creates tile labels for Lair bed availability and occupation', () => {
+    const state = createInitialGameState();
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.guardZones[0][2] = { row: 0, col: 2, radius: 3, capacity: 1 };
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0 },
+    ];
+
+    expect(createPrepRiskView(state).tileLabels).toContainEqual({ row: 0, col: 1, text: 'RAT BED', color: '#d7c1a3' });
+    expect(createPrepRiskView(state).tileLabels).toContainEqual({ row: 0, col: 2, text: 'GOB BED', color: '#9bd78e' });
+  });
+
   it('creates tile labels for Treasury risk and fired trap maintenance', () => {
     const state = createInitialGameState();
     state.rooms[0][1] = 'treasury';

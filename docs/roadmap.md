@@ -157,9 +157,10 @@ Recently landed follow-ups:
 - **Browser interaction smoke checklist** — `docs/browser-smoke-checklist.md` now defines the shared local/Alice manual smoke gate for desktop keyboard, pointer hover, click/drag dig, mode changes, compact controls, and console inspection.
 - **Placement command cleanup** — player placement modes now map through one renderer-free command bridge before `applyGameCommand`, with an architectural check preventing `src/main.ts` from regrowing per-mode placement executors.
 - **Room-group inspection v1** — pointer focus now explains connected Treasury/Lair footprints with group size, current effect, and future shape/bed-assignment hints.
+- **Lair bed assignment readability** — tile focus and prep labels now explain occupied/open Lair beds, guarded vs. unguarded open beds, and goblin preference for guarded beds.
 
 Recommended next order:
 
-1. **Lair bed assignment readability** — explain where passive arrivals can sleep before enforcing richer capacity rules.
-2. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
-3. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.
+1. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
+2. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.
+3. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.

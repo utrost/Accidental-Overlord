@@ -45,7 +45,7 @@ describe('createTileFocusView', () => {
     state.rooms[1][1] = 'lair';
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Lair footprint: 2 connected tiles; +2 rat capacity, +1 connected-footprint bonus; rat capacity now 5. Future: bed assignment will matter later.');
+      .toBe('Lair footprint: 2 connected tiles; +2 rat capacity, +1 connected-footprint bonus; rat capacity now 5. Bed: open and unguarded — rats can arrive here; goblins prefer guarded Lair beds.');
   });
 
   it('surfaces armed spike trap danger and scout counterplay', () => {
