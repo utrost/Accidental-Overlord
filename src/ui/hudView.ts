@@ -31,14 +31,14 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';
-  const wavePreview = shouldShowPrepRisk(state.phase) ? createWavePreviewView(state) : { summary: '', reason: '' };
+  const wavePreview = shouldShowPrepRisk(state.phase) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
   const attraction = shouldShowPrepRisk(state.phase) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode);
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
-        [roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary].filter(Boolean).join('  '),
+        [roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
@@ -49,7 +49,7 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
         ...(tutorial.line ? [tutorial.line] : []),
         ...(prepRiskSummary ? [prepRiskSummary] : []),
         ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
-        ...(wavePreview.summary ? [wavePreview.summary, wavePreview.reason] : []),
+        ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
         'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
       ];
 }

@@ -68,7 +68,7 @@ This makes **greed** the central narrative/statistical pressure meter.
 Keep it lightweight:
 
 - A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
-- One-line wave intro messages.
+- One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout composition and reachable Treasury/trap pressure.
 - Short defeat/survival barks.
 - A greed title that changes with thresholds.
 - End-of-run summary as rumor text.
@@ -76,6 +76,16 @@ Keep it lightweight:
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
 
 ## Example wave barks
+
+Currently implemented greybox examples:
+
+- "Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box."
+- "Someone bragged about the shiny boxes. Thieves are coming for Treasury Loot."
+- "Someone noticed the pointy floor. Scouts are coming to poke the traps first."
+- "The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first."
+- "Rumor is loud, but the bait is hidden. Fighters are marching at the turnips."
+
+Broader future examples:
 
 - "A bard has composed something libelous. Three heroes arrive to verify the rhyme."
 - "The village calls it a crypt now. The farmer calls it downstairs."

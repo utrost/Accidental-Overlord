@@ -212,6 +212,8 @@ Status: landed. Connected Treasury footprints of at least two tiles now unlock +
 
 ### Slice 09 — Wave intro barks v1
 
+Status: landed. `createWavePreviewView(...)` now produces a tested `Bark:` line from the same next-wave plan/reachable target pressure used by the numeric preview, and desktop/compact HUD lines show it before the detailed `Why:` line.
+
 **Question:** Can the next wave tell the player why these heroes are coming?
 
 **Player outcome:** Wave composition feels diegetic: thieves come for wealth, scouts come for traps, fighters come for the Turnip.
@@ -481,18 +483,17 @@ Status: landed. Connected Treasury footprints of at least two tiles now unlock +
 
 ## Suggested implementation order
 
-1. Slice 09 — Wave intro barks v1
-2. Slice 10 — Escaped hero aftermath text
-3. Slice 13 — Extract tile overlay renderer
-4. Slice 14 — Extract input mode controller
-5. Slice 15 — Extract hero/creature presentation lifecycle
-6. Slice 11 — Morale/fleeing spike
-7. Slice 12 — Inspector/Bureaucrat design-only spike
-8. Slice 16 — Five-wave scenario contract
-9. Slice 17 — Run ending text v1
-10. Slice 18 — Title/start overlay v1
-11. Slice 19 — Sound effects feasibility spike
-12. Slice 20 — Low-poly art direction spike v1
+1. Slice 10 — Escaped hero aftermath text
+2. Slice 13 — Extract tile overlay renderer
+3. Slice 14 — Extract input mode controller
+4. Slice 15 — Extract hero/creature presentation lifecycle
+5. Slice 11 — Morale/fleeing spike
+6. Slice 12 — Inspector/Bureaucrat design-only spike
+7. Slice 16 — Five-wave scenario contract
+8. Slice 17 — Run ending text v1
+9. Slice 18 — Title/start overlay v1
+10. Slice 19 — Sound effects feasibility spike
+11. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

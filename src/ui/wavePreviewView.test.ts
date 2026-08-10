@@ -9,6 +9,7 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 3 heroes — 3 fighters.');
+    expect(preview.bark).toBe('Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.');
     expect(preview.reason).toBe('Why: Wave 1, Rumor 0, no Treasury, no armed traps.');
   });
 
@@ -21,6 +22,7 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 5 heroes — 4 fighters, 1 thief.');
+    expect(preview.bark).toBe('Bark: Someone bragged about the shiny boxes. Thieves are coming for Treasury Loot.');
     expect(preview.reason).toBe('Why: Wave 2, effective Rumor 5 after Treasury pressure, 1 Treasury, no armed traps.');
   });
 
@@ -36,6 +38,7 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.');
+    expect(preview.bark).toBe('Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.');
     expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps.');
   });
 
@@ -51,6 +54,7 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 8 heroes — 8 fighters.');
+    expect(preview.bark).toBe('Bark: Rumor is loud, but the bait is hidden. Fighters are marching at the turnips.');
     expect(preview.reason).toBe('Why: Wave 4, effective Rumor 14 after Treasury pressure, no reachable Treasury (1 total), no reachable armed traps (1 total).');
   });
 
@@ -61,6 +65,8 @@ describe('wave preview view model', () => {
     gameOver.phase = 'game-over';
 
     expect(createWavePreviewView(active).summary).toBe('');
+    expect(createWavePreviewView(active).bark).toBe('');
     expect(createWavePreviewView(gameOver).summary).toBe('');
+    expect(createWavePreviewView(gameOver).bark).toBe('');
   });
 });

@@ -4,11 +4,12 @@ import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 
 export type WavePreviewView = {
   summary: string;
+  bark: string;
   reason: string;
 };
 
 export function createWavePreviewView(state: GameState): WavePreviewView {
-  if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return { summary: '', reason: '' };
+  if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return { summary: '', bark: '', reason: '' };
 
   const pressure = createWaveTargetPressure(state);
   const nextWave = state.wave + 1;
@@ -29,8 +30,43 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
 
   return {
     summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.`,
+    bark: createWaveBark({
+      fighterCount,
+      thiefCount,
+      scoutCount,
+      effectiveRumor,
+      reachableTreasuryCount: pressure.reachableTreasuryCount,
+      reachableArmedTrapCount: pressure.reachableArmedTrapCount,
+    }),
     reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}.`,
   };
+}
+
+type WaveBarkInput = {
+  fighterCount: number;
+  thiefCount: number;
+  scoutCount: number;
+  effectiveRumor: number;
+  reachableTreasuryCount: number;
+  reachableArmedTrapCount: number;
+};
+
+function createWaveBark({
+  thiefCount,
+  scoutCount,
+  effectiveRumor,
+  reachableTreasuryCount,
+  reachableArmedTrapCount,
+}: WaveBarkInput): string {
+  if (thiefCount > 0 && scoutCount > 0) {
+    return 'Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.';
+  }
+  if (thiefCount > 0) return 'Bark: Someone bragged about the shiny boxes. Thieves are coming for Treasury Loot.';
+  if (scoutCount > 0) return 'Bark: Someone noticed the pointy floor. Scouts are coming to poke the traps first.';
+  if (effectiveRumor >= 6 && reachableTreasuryCount <= 0 && reachableArmedTrapCount <= 0) {
+    return 'Bark: Rumor is loud, but the bait is hidden. Fighters are marching at the turnips.';
+  }
+  return 'Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.';
 }
 
 function formatCount(count: number, singular: string, plural: string): string {

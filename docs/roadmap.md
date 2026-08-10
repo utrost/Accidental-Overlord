@@ -26,7 +26,7 @@ The repo has a first playable greybox prototype:
 - Corridor consequences v1: narrow corridor/dead-end hero tiles allow only one rat engager per tick, while wider junction/room-like tiles allow two; tile focus explains the engagement limit.
 - Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap state.
 - Treasury/trap danger UI v1: prep risk summary and overlays show Treasury Loot at risk, fired-trap rearm Materials, and Scout risk from armed traps.
-- Wave composition v1: Rumor still scales hero count, and matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds.
+- Wave composition v1: Rumor still scales hero count, matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds, and next-wave HUD barks now explain the party premise in one comedic line before the detailed `Why:` pressure text.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines, first-run story/tutorial prompts, placement affordance previews, and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
@@ -160,9 +160,10 @@ Recently landed follow-ups:
 - **Lair bed assignment readability** — tile focus and prep labels now explain occupied/open Lair beds, guarded vs. unguarded open beds, and goblin preference for guarded beds.
 - **Guard Zone capacity enforcement decision** — Guard Zone capacity now limits new rat assignments; full covering zones reroute to the nearest open zone or leave the rat unguarded if every zone is full.
 - **Room footprint v2 prototype** — connected Treasury footprints now unlock a +1 vault pressure bonus, Lair/Treasury placement previews explain whether a tile is isolated or completing a footprint, and room adjacency has a second tested consequence without adding rectangles.
+- **Wave intro barks v1** — next-wave previews now include a short `Bark:` line driven by fighter/thief/scout composition and reachable Treasury/trap pressure.
 
 Recommended next order:
 
-1. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.
-2. **Hero morale/flee spike** — test whether one non-lethal enemy outcome improves wave stories after wave barks exist.
-3. **Escaped hero aftermath text** — make theft/scout escape consequences clearer after wave intro context exists.
+1. **Escaped hero aftermath text** — make theft/scout escape consequences clearer now that wave intro context exists.
+2. **Extract tile overlay renderer** — reduce `src/main.ts` pressure before more overlay-heavy readability slices.
+3. **Extract input mode controller** — keep mode/key/touch state from sprawling as the prototype grows.
