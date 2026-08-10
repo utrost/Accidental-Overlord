@@ -1,0 +1,31 @@
+import type { Mode } from '../ui/modeView';
+
+export type KeyboardAction =
+  | { type: 'set-mode'; mode: Mode }
+  | { type: 'spawn-hero' }
+  | { type: 'zoom-in' }
+  | { type: 'zoom-out' }
+  | { type: 'start-wave' }
+  | { type: 'reset-scene' }
+  | { type: 'none' };
+
+const keyboardActions: Record<string, KeyboardAction> = {
+  'keydown-D': { type: 'set-mode', mode: 'dig' },
+  'keydown-R': { type: 'set-mode', mode: 'rat' },
+  'keydown-P': { type: 'set-mode', mode: 'pan' },
+  'keydown-T': { type: 'set-mode', mode: 'treasury' },
+  'keydown-L': { type: 'set-mode', mode: 'lair' },
+  'keydown-G': { type: 'set-mode', mode: 'guard' },
+  'keydown-S': { type: 'set-mode', mode: 'trap' },
+  'keydown-H': { type: 'spawn-hero' },
+  'keydown-PLUS': { type: 'zoom-in' },
+  'keydown-MINUS': { type: 'zoom-out' },
+  'keydown-SPACE': { type: 'start-wave' },
+  'keydown-C': { type: 'reset-scene' },
+};
+
+export function getKeyboardAction(eventName: string): KeyboardAction {
+  return keyboardActions[eventName] ?? { type: 'none' };
+}
+
+export const keyboardActionEvents = Object.keys(keyboardActions);

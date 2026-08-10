@@ -5,8 +5,6 @@ import {
   HERO_ENTRY,
   ROWS,
   Tile,
-  ROOM_MATERIAL_COST,
-  GUARD_ZONE_MATERIAL_COST,
   applyCameraPan,
   calculateRoomWaveRumor,
   clampCameraZoom,
@@ -20,7 +18,6 @@ import {
   findPath,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
-  getRatCapacity,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
@@ -43,10 +40,13 @@ import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GameState, HeroState } from './simulation/state';
+import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec } from './phaser/entityPresentation';
+import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
-import { createEscapeAftermathView, createHeroIntentView } from './ui/heroIntentView';
+import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
+import { createModeMessage, createModeMessageContext, createTouchControlView, toPlacementMode, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
@@ -54,7 +54,6 @@ import { createPlayerPlacementCommand, describePlayerPlacementResult, type Playe
 import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
 
-type Mode = HudMode;
 type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = CreatureState;
 type Hero = HeroState;
@@ -154,18 +153,9 @@ class GameScene extends Phaser.Scene {
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
       this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy));
     });
-    this.input.keyboard?.on('keydown-D', () => this.setMode('dig'));
-    this.input.keyboard?.on('keydown-R', () => this.setMode('rat'));
-    this.input.keyboard?.on('keydown-P', () => this.setMode('pan'));
-    this.input.keyboard?.on('keydown-T', () => this.setMode('treasury'));
-    this.input.keyboard?.on('keydown-L', () => this.setMode('lair'));
-    this.input.keyboard?.on('keydown-G', () => this.setMode('guard'));
-    this.input.keyboard?.on('keydown-S', () => this.setMode('trap'));
-    this.input.keyboard?.on('keydown-H', () => this.spawnHero());
-    this.input.keyboard?.on('keydown-PLUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1));
-    this.input.keyboard?.on('keydown-MINUS', () => this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1));
-    this.input.keyboard?.on('keydown-SPACE', () => this.startWave());
-    this.input.keyboard?.on('keydown-C', () => this.scene.restart());
+    for (const eventName of keyboardActionEvents) {
+      this.input.keyboard?.on(eventName, () => this.applyKeyboardAction(eventName));
+    }
     if (compact) this.createTouchControls();
 
     this.redrawTiles();
@@ -202,7 +192,18 @@ class GameScene extends Phaser.Scene {
       if (key === this.lastDugKey) return;
       this.lastDugKey = key;
     }
-    this.executePlayerPlacementCommand(this.mode as PlayerPlacementMode, tile);
+    const placementMode = toPlacementMode(this.mode);
+    if (placementMode) this.executePlayerPlacementCommand(placementMode, tile);
+  }
+
+  private applyKeyboardAction(eventName: string) {
+    const action = getKeyboardAction(eventName);
+    if (action.type === 'set-mode') this.setMode(action.mode);
+    else if (action.type === 'spawn-hero') this.spawnHero();
+    else if (action.type === 'zoom-in') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1);
+    else if (action.type === 'zoom-out') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1);
+    else if (action.type === 'start-wave') this.startWave();
+    else if (action.type === 'reset-scene') this.scene.restart();
   }
 
   private updateTileFocus(pointer: Phaser.Input.Pointer) {
@@ -347,12 +348,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
     if (fromWave) this.heroesSpawnedThisWave += 1;
-    const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
     const definition = heroDefinitions[kind];
-    const spriteColor = definition.presentation.color;
-    const strokeColor = definition.presentation.strokeColor ?? 0xffffff;
-    const sprite = this.add.circle(pos.x, pos.y - 12, 8, spriteColor, 1).setStrokeStyle(2, strokeColor).setDepth(tileDepth(HERO_ENTRY, 2000));
-    this.uiCamera.ignore(sprite);
     const hero: Hero = {
       id: `hero-${this.nextHeroId}`,
       kind,
@@ -362,14 +358,23 @@ class GameScene extends Phaser.Scene {
       progress: 0,
       objective,
     };
-    const marker = createHeroIntentView(hero);
-    const label = this.add.text(pos.x, pos.y - 25, marker.label, {
+    const presentation = createHeroPresentationSpec(hero);
+    const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
+    const sprite = this.add.circle(
+      pos.x,
+      pos.y + presentation.sprite.yOffset,
+      presentation.sprite.radius,
+      presentation.sprite.fillColor,
+      1,
+    ).setStrokeStyle(2, presentation.sprite.strokeColor).setDepth(tileDepth(HERO_ENTRY, presentation.sprite.depthOffset));
+    this.uiCamera.ignore(sprite);
+    const label = this.add.text(pos.x, pos.y + presentation.label.yOffset, presentation.label.text, {
       fontFamily: 'monospace',
       fontSize: '11px',
-      color: marker.labelColor,
+      color: presentation.label.color,
       stroke: '#120f16',
       strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(tileDepth(HERO_ENTRY, 2600));
+    }).setOrigin(0.5).setDepth(tileDepth(HERO_ENTRY, presentation.label.depthOffset));
     this.uiCamera.ignore(label);
     this.heroes.push(hero);
     this.heroSprites.set(hero.id, sprite);
@@ -403,13 +408,12 @@ class GameScene extends Phaser.Scene {
 
 
   private createCreaturePresentation(creatureId: string, kind: CreatureKind, row: number, col: number) {
-    const definition = creatureDefinitions[kind];
+    const presentation = createCreaturePresentationSpec(kind);
     const pos = this.tileToScreen(row, col);
-    const radius = kind === 'goblin' ? 8 : 9;
-    const sprite = this.add.circle(pos.x, pos.y - 10, radius, definition.presentation.color, 1)
-      .setStrokeStyle(2, definition.presentation.strokeColor ?? 0xffffff)
-      .setDepth(tileDepth({ row, col }, 2500));
-    this.tweens.add({ targets: sprite, scale: kind === 'goblin' ? 1.08 : 1.12, duration: kind === 'goblin' ? 520 : 720, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const sprite = this.add.circle(pos.x, pos.y + presentation.yOffset, presentation.radius, presentation.fillColor, 1)
+      .setStrokeStyle(2, presentation.strokeColor)
+      .setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.tweens.add({ targets: sprite, scale: presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
   }
@@ -693,19 +697,7 @@ class GameScene extends Phaser.Scene {
   private setMode(mode: Mode) {
     this.mode = mode;
     this.panPointer = undefined;
-    this.message = mode === 'dig'
-      ? 'Dig mode: tap/drag rock to carve corridors.'
-      : mode === 'rat'
-        ? `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${this.rats.length}/${getRatCapacity(this.rooms)}.`
-        : mode === 'pan'
-          ? 'Pan mode: drag the map. Pinch or mouse wheel to zoom.'
-          : mode === 'trap'
-            ? `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials); tap fired traps to rearm (${trapDefinitions['spike-trap'].resetCost?.materials ?? 0} materials).`
-            : mode === 'guard'
-            ? `Guard mode: tap dug tiles to define rat territory (${GUARD_ZONE_MATERIAL_COST} materials).`
-            : mode === 'treasury'
-              ? `Treasury mode: tap dug tiles to build wealth storage (${roomDefinitions.treasury.materialCost} materials). Adds rumor at wave start.`
-              : `Lair mode: tap dug tiles to build rat capacity (${roomDefinitions.lair.materialCost} materials).`;
+    this.message = createModeMessage(mode, createModeMessageContext(this.rooms, this.rats.length));
     this.updateTouchButtons();
     if (this.focusedTile) {
       const focused = this.focusedTile;
@@ -717,31 +709,24 @@ class GameScene extends Phaser.Scene {
   }
 
   private createTouchControls() {
-    const labels: Array<[string, () => void]> = [
-      ['DIG', () => this.setMode('dig')],
-      ['RAT', () => this.setMode('rat')],
-      ['TRAP', () => this.setMode('trap')],
-      ['GUARD', () => this.setMode('guard')],
-      ['ROOM', () => this.setMode(this.mode === 'treasury' ? 'lair' : 'treasury')],
-      ['PAN', () => this.setMode('pan')],
-      ['WAVE', () => this.startWave()],
-      ['RESET', () => this.scene.restart()],
-    ];
-    const buttonWidth = Math.floor((this.uiWidth() - 20) / labels.length);
-    labels.forEach(([label, action], index) => {
-      const button = this.add.text(10 + index * buttonWidth, this.scale.height - 58, label, {
+    const controls = createTouchControlView(this.mode);
+    const buttonWidth = Math.floor((this.uiWidth() - 20) / controls.length);
+    controls.forEach((control, index) => {
+      const button = this.add.text(10 + index * buttonWidth, this.scale.height - 58, control.label, {
         fontFamily: 'monospace',
-        fontSize: labels.length > 6 ? '10px' : '12px',
+        fontSize: controls.length > 6 ? '10px' : '12px',
         color: '#f5e6c8',
         backgroundColor: '#352735dd',
-        padding: { x: labels.length > 6 ? 4 : 8, y: 10 },
+        padding: { x: controls.length > 6 ? 4 : 8, y: 10 },
         align: 'center',
         fixedWidth: buttonWidth - 4,
       }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
       this.cameras.main.ignore(button);
       button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         pointer.event.stopPropagation();
-        action();
+        if (control.nextMode) this.setMode(control.nextMode);
+        else if (control.id === 'wave') this.startWave();
+        else if (control.id === 'reset') this.scene.restart();
       });
       this.touchButtons.push(button);
     });
@@ -749,13 +734,10 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateTouchButtons() {
-    for (const button of this.touchButtons) {
-      const active = button.text === this.mode.toUpperCase()
-        || (button.text === 'ROOM' && (this.mode === 'treasury' || this.mode === 'lair'))
-        || (button.text === 'TRAP' && this.mode === 'trap')
-        || (button.text === 'GUARD' && this.mode === 'guard');
-      button.setStyle({ backgroundColor: active ? '#6b4d35ee' : '#352735dd' });
-    }
+    const controls = createTouchControlView(this.mode);
+    this.touchButtons.forEach((button, index) => {
+      button.setStyle({ backgroundColor: controls[index]?.active ? '#6b4d35ee' : '#352735dd' });
+    });
   }
 
   private uiWidth() {
@@ -792,15 +774,17 @@ class GameScene extends Phaser.Scene {
   }
 
   private tweenEntityToTile(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
+    const presentation = createMovePresentationSpec(yOffset === -11 ? 'hero' : 'creature');
     const pos = this.tileToScreen(row, col);
-    sprite.setDepth(tileDepth({ row, col }, 2500));
-    this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + yOffset, duration: 180, ease: 'Sine.easeOut' });
+    sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + presentation.yOffset, duration: presentation.durationMs, ease: 'Sine.easeOut' });
   }
 
   private tweenHeroLabelToTile(label: Phaser.GameObjects.Text, row: number, col: number) {
+    const presentation = createMovePresentationSpec('hero-label');
     const pos = this.tileToScreen(row, col);
-    label.setDepth(tileDepth({ row, col }, 2600));
-    this.tweens.add({ targets: label, x: pos.x, y: pos.y - 25, duration: 180, ease: 'Sine.easeOut' });
+    label.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.tweens.add({ targets: label, x: pos.x, y: pos.y + presentation.yOffset, duration: presentation.durationMs, ease: 'Sine.easeOut' });
   }
 
   private destroyHeroPresentation(heroId: string) {

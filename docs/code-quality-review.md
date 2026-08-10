@@ -22,10 +22,10 @@ That was acceptable while proving the greybox loop. Renderer-free simulation, pl
 
 Measured current checked state:
 
-- TypeScript: 65 source/test files.
+- TypeScript: 71 source/test files.
 - Markdown: 17 project documentation/credit files.
 - CI workflow: 1 YAML file.
-- Tests: 203 Vitest tests across 29 files.
+- Tests: 212 Vitest tests across 32 files.
 
 Current verification state:
 
@@ -34,7 +34,7 @@ npm run check
 ✓ Markdown links OK
 ✓ Browser smoke checklist OK
 ✓ Placement command seam OK
-✓ 203 tests passed
+✓ 212 tests passed
 ✓ production build passed
 ```
 
@@ -80,14 +80,14 @@ Current responsibilities still concentrated in one file:
 
 - asset loading
 - scene setup
-- keyboard input
-- touch buttons
-- pointer/tile picking and mode dispatch
+- keyboard input, with key-to-action mapping now covered by `src/phaser/inputController.ts`
+- touch buttons, with button labels/active states/ROOM cycling now described by `src/ui/modeView.ts`
+- pointer/tile picking, while mode-to-placement-command mapping now lives in `src/ui/modeView.ts`
 - camera/pinch/wheel controls
 - HUD/banner/touch-control object lifecycle, while HUD text content comes from `src/ui/hudView.ts`
 - tile, room, guard-zone, trap, prep-risk, focus, and path overlay drawing, with path/risk/focus planning now collected by `src/phaser/tileOverlayRenderer.ts`
 - path preview
-- entity spawn presentation and scene-side spawn scheduling
+- entity spawn presentation specs and movement offsets now come from `src/phaser/entityPresentation.ts`; actual sprite creation/tweens still happen in `src/main.ts`
 - entity sprite/label tween reactions to simulation events
 - scene-side wave start orchestration and game-over/reset UI behavior
 - game-over handling
@@ -100,13 +100,13 @@ Recommendation:
 
 Split gradually, not with a giant rewrite. The pure/state extraction steps are done; the next useful splits are Phaser-facing modules when touched:
 
-Status update: `src/phaser/tileOverlayRenderer.ts` now exists as the first thin render-plan seam for path preview keys, prep-risk labels, and focused-tile highlights/coverage. `src/main.ts` still performs the actual Phaser drawing and sprite/text allocation, so a later `DungeonRenderer.ts` extraction can keep moving visual work without changing behavior.
+Status update: `src/phaser/tileOverlayRenderer.ts`, `src/phaser/inputController.ts`, `src/ui/modeView.ts`, and `src/phaser/entityPresentation.ts` now exist as first thin seams for overlay plans, keyboard actions, mode/touch state, and hero/creature presentation specs. `src/main.ts` still performs actual Phaser object allocation, pointer coordinate conversion, scene timers, and tween calls, so later renderer/controller extraction can keep moving visual work without changing behavior.
 
 Next useful splits:
 
-1. `src/phaser/inputController.ts` for keyboard/touch/pointer mode dispatch.
-2. `src/phaser/heroRenderer.ts` for hero marker/label lifecycle.
-3. A fuller `DungeonRenderer.ts` once tile/room/trap drawing needs another visual pass.
+1. A fuller `DungeonRenderer.ts` once tile/room/trap drawing needs another visual pass.
+2. A fuller entity renderer/lifecycle wrapper if sprite creation/destruction starts spreading again.
+3. Pointer/touch controller extraction if mobile controls need gesture-specific changes.
 
 ### P1 — Content registries must stay maintained
 

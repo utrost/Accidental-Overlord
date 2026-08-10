@@ -330,6 +330,8 @@ Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render 
 
 ### Slice 14 — Extract input mode controller
 
+Status: landed. Mode messages, ROOM cycling, touch-control active state, and mode-to-placement-command mapping now live in `src/ui/modeView.ts`; keyboard shortcut names map to tested actions in `src/phaser/inputController.ts`.
+
 **Question:** Can keyboard/touch/pointer mode dispatch become testable without Phaser scene sprawl?
 
 **Player outcome:** Fewer mode inconsistencies across desktop and compact controls.
@@ -351,6 +353,8 @@ Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render 
 **Exit criteria:** Mode text and command selection are no longer nested conditionals inside `src/main.ts`.
 
 ### Slice 15 — Extract hero/creature presentation lifecycle
+
+Status: landed. `src/phaser/entityPresentation.ts` now defines tested hero/creature sprite, label, pulse, movement offset, and depth specs while `SpriteRegistry` keeps Phaser objects keyed by entity id.
 
 **Question:** Can entity sprite creation/destruction/tween reaction be isolated?
 
@@ -487,15 +491,13 @@ Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render 
 
 ## Suggested implementation order
 
-1. Slice 14 — Extract input mode controller
-2. Slice 15 — Extract hero/creature presentation lifecycle
-3. Slice 11 — Morale/fleeing spike
-4. Slice 12 — Inspector/Bureaucrat design-only spike
-5. Slice 16 — Five-wave scenario contract
-6. Slice 17 — Run ending text v1
-7. Slice 18 — Title/start overlay v1
-8. Slice 19 — Sound effects feasibility spike
-9. Slice 20 — Low-poly art direction spike v1
+1. Slice 11 — Morale/fleeing spike
+2. Slice 12 — Inspector/Bureaucrat design-only spike
+3. Slice 16 — Five-wave scenario contract
+4. Slice 17 — Run ending text v1
+5. Slice 18 — Title/start overlay v1
+6. Slice 19 — Sound effects feasibility spike
+7. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

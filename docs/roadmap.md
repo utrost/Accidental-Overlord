@@ -163,9 +163,11 @@ Recently landed follow-ups:
 - **Wave intro barks v1** — next-wave previews now include a short `Bark:` line driven by fighter/thief/scout composition and reachable Treasury/trap pressure.
 - **Escaped hero aftermath text** — thief/scout escape events now carry role, stolen Loot, and Rumor delta, and the banner explains whether greed spread from stolen treasure or scouts mapped the trap floor.
 - **Tile overlay renderer seam** — path preview keys, prep-risk labels, and focused-tile highlight/coverage planning now come from `src/phaser/tileOverlayRenderer.ts`, leaving `src/main.ts` to do the actual Phaser drawing.
+- **Input mode controller seam** — mode messages, ROOM cycling, touch active states, mode-to-command mapping, and keyboard shortcut actions are tested outside `src/main.ts`.
+- **Entity presentation seam** — hero/creature sprite, label, pulse, movement offset, and depth specs are tested in `src/phaser/entityPresentation.ts` while Phaser object lifecycles stay keyed through `SpriteRegistry`.
 
 Recommended next order:
 
-1. **Extract input mode controller** — keep mode/key/touch state from sprawling as the prototype grows.
-2. **Extract hero/creature presentation lifecycle** — separate entity sprite/label cleanup before adding more roles.
-3. **Morale/fleeing spike** — decide whether wounded heroes should flee before the five-wave arc.
+1. **Morale/fleeing spike** — decide whether wounded heroes should flee before the five-wave arc.
+2. **Inspector/Bureaucrat design-only spike** — decide whether inspectors belong before a complete five-wave run.
+3. **Five-wave scenario contract** — define the short-run arc before win/loss polish.

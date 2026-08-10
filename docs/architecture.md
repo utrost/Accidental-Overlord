@@ -63,11 +63,17 @@ Current source files:
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/phaser/tileOverlayRenderer.ts`
   - Thin Phaser-facing tile overlay render-plan seam that collects path, prep-risk label, and focused-tile highlight inputs for the scene without moving simulation logic into the renderer.
+- `src/ui/modeView.ts`
+  - Renderer-free mode messages, ROOM cycling, touch-control active states, and mode-to-placement-command mapping.
+- `src/phaser/inputController.ts`
+  - Thin keyboard-action mapping for Phaser input events so shortcut dispatch is testable outside `GameScene`.
+- `src/phaser/entityPresentation.ts`
+  - Phaser-facing presentation specs for hero/creature sprite colors, labels, idle pulse tuning, and movement offsets/depths.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
   - Phaser scene, asset loading, input handling, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
-  - It still has many UI/rendering responsibilities, but current combat/movement outcomes and part of tile overlay planning have moved out of the scene update loop.
+  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation specs, and part of tile overlay planning have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 
@@ -103,6 +109,8 @@ src/
     GameScene.ts            # scene composition only
     DungeonRenderer.ts      # tile/entity/path/overlay drawing
     tileOverlayRenderer.ts  # current render-plan seam for tile/path/risk/focus overlays
+    inputController.ts      # keyboard action mapping and later pointer dispatch helpers
+    entityPresentation.ts   # current hero/creature presentation specs
     spriteRegistry.ts       # renderer objects keyed by entity id
     HudView.ts              # HUD, banner, touch controls
     InputController.ts      # keyboard/touch/pointer to commands
@@ -115,6 +123,7 @@ src/
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview and bark
     lairBedView.ts          # renderer-free open/occupied Lair bed labels and focus text
+    modeView.ts             # renderer-free mode messages/touch-control state
     playerPlacementCommand.ts # maps player placement modes to command objects/messages
   gameLogic.ts              # temporary bridge while extracting modules
 ```
