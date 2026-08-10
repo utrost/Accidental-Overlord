@@ -135,9 +135,9 @@ A Guard Zone gives rats a home territory.
 
 - In Guard mode, hover a tile to preview the territory before building.
 - In Rat mode, hover before placing a rat to see its expected assignment.
-- Hover an existing Guard Zone to see assigned rats vs. advisory capacity.
+- Hover an existing Guard Zone to see assigned rats vs. enforced capacity.
 
-Capacity is currently informational, not a hard limit. If a zone says over capacity, the game still allows it, but the text is warning you that the stationing model is getting muddy.
+Capacity is a hard assignment limit for new rats. If the covering zone is full, a new rat will choose the nearest open Guard Zone instead; if every zone is full, it remains unguarded and only fights nearby.
 
 ### Use Lairs when you need more rats
 
@@ -250,8 +250,8 @@ Ask what actually failed:
 This is still a prototype.
 
 - Rooms are single-tile overlays, not shaped room rectangles yet.
-- Guard Zone capacity is advisory, not enforced.
-- Rats are the only defender creature.
+- Guard Zone capacity is enforced for new assignments.
+- Rats and passive Goblin Stabbers are the current defender creatures.
 - Fighter, Thief, and Scout are the only hero roles.
 - Spike Trap is the only trap.
 - There is no save/load.

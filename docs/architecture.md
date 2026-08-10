@@ -89,6 +89,7 @@ src/
     commands.ts             # dig/build/place/start-wave commands
     updateSimulation.ts     # tick: movement, combat, objectives, events
     monsterAttraction.ts    # passive creature attraction scoring/arrival
+    guardZoneAssignment.ts  # enforced guard-zone station assignment selection
     events.ts               # sim events emitted for renderer/UI
     placement.ts            # centralized placement/occupancy validation
     roomGroups.ts            # connected room footprint inspection helpers
@@ -221,7 +222,7 @@ Phaser reacts to events with sprites, tweens, sounds, and HUD messages. The simu
 
 ## Map and occupancy direction
 
-The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox. Placement checks for digging, rats, rooms, Guard Zones, traps, and trap rearming now go through `src/simulation/placement.ts`, which returns structured failure reasons for renderer/UI messages; placement mutation goes through `src/simulation/commands.ts`.
+The current terrain/room/guard/trap data is split across parallel grids. That is acceptable for the greybox. Placement checks for digging, rats, rooms, Guard Zones, traps, and trap rearming now go through `src/simulation/placement.ts`, which returns structured failure reasons for renderer/UI messages; placement mutation goes through `src/simulation/commands.ts`. New rat Guard Zone homes are selected by `src/simulation/guardZoneAssignment.ts`, which enforces zone capacity before the renderer builds preview/click messages.
 
 Near-term rule:
 

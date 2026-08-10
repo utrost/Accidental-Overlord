@@ -259,7 +259,7 @@ Guard Zones are single-tile markers that create a territory for rats.
 
 - Build cost: 2 Materials.
 - Radius: 3 Manhattan tiles.
-- Capacity value: 1. The value is stored and shown in Guard Zone inspection text, but not yet enforced as a separate station-assignment limit.
+- Capacity value: 1. The value is stored, shown in Guard Zone inspection text, and enforced for new station assignments.
 - Placement: dug tile only.
 
 Guard Zone placement fails if:
@@ -271,9 +271,11 @@ Guard Zone placement fails if:
 
 Rat interaction:
 
-- Guard Zone inspection text reports assigned rats vs advisory capacity, including full and over-capacity states.
-- A rat placed inside a Guard Zone uses that zone as home.
-- If not inside a zone, a rat uses the nearest Guard Zone as home when one exists.
+- Guard Zone inspection text reports assigned rats vs enforced capacity, including full and legacy over-capacity states.
+- A rat placed inside a Guard Zone uses that zone as home only when the zone has open capacity.
+- If the covering zone is full, the rat is rerouted to the nearest open Guard Zone.
+- If not inside a zone, a rat uses the nearest open Guard Zone as home when one exists.
+- If every Guard Zone is full, the rat remains unguarded.
 - A rat with a home Guard Zone responds to heroes inside that zone's radius.
 - When no valid target remains, a rat with a home returns toward the Guard Zone marker.
 - Rats without a Guard Zone still fight adjacent heroes like basic defenders.
@@ -588,8 +590,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 ## Known intentional simplifications
 
 - Rooms are tile overlays, not contiguous shaped rooms.
-- Guard Zone capacity exists in state but is not yet an assignment limit.
-- Rats are the only creature.
+- Room shapes are still single-tile overlays with a connected-footprint bonus, not rectangles.
 - Fighters, thieves, and scouts are the current hero roles.
 - Spike Trap is the only trap.
 - Trap disarming exists only through Scouts. Trap-aware path-cost steering exists for Scouts and Thieves. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.

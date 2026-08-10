@@ -4,8 +4,6 @@ import { trapDefinitions } from '../content/traps';
 import {
   GUARD_ZONE_MATERIAL_COST,
   digTile,
-  getGuardZoneForPoint,
-  getNearestGuardZone,
   getRatCapacity,
   placeGuardZone,
   placeRoom,
@@ -13,6 +11,7 @@ import {
 } from '../gameLogic';
 import type { GameCommand, SimEvent } from './events';
 import type { CreatureState, EntityId, GameState } from './state';
+import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import { describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
 
 export type CommandOptions = {
@@ -62,19 +61,17 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   }
 
   if (command.type === 'place-creature') {
-    const placedCreature = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
-    const message = placedCreature.home
-      ? `Rat stationed for guard zone ${placedCreature.home.row},${placedCreature.home.col}. It will respond inside that territory.`
-      : 'Rat stationed. It will fight autonomously if heroes pass nearby.';
-    return success(message, placedCreature);
+    const placement = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
+    const message = createCreaturePlacedMessage(placement.placedCreature, placement.assignmentReason);
+    return success(message, placement.placedCreature);
   }
 
   return failure('out-of-bounds', 'Unsupported command for placement executor.');
 }
 
-function placeCreature(state: GameState, row: number, col: number, id: EntityId): CreatureState {
+function placeCreature(state: GameState, row: number, col: number, id: EntityId): { placedCreature: CreatureState; assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none' } {
   const ratDefinition = creatureDefinitions.rat;
-  const home = getGuardZoneForPoint(state.guardZones, { row, col }) ?? getNearestGuardZone(state.guardZones, { row, col }) ?? undefined;
+  const assignment = chooseAssignableGuardZone(state, { row, col });
   const placedCreature: CreatureState = {
     id,
     kind: 'rat',
@@ -82,11 +79,24 @@ function placeCreature(state: GameState, row: number, col: number, id: EntityId)
     col,
     hp: ratDefinition.hp,
     cooldown: 0,
-    home,
+    home: assignment.zone ?? undefined,
   };
   state.creatures.push(placedCreature);
   state.resources.loot -= ratDefinition.cost.loot ?? 0;
-  return placedCreature;
+  return { placedCreature, assignmentReason: assignment.reason };
+}
+
+function createCreaturePlacedMessage(creature: CreatureState, assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none'): string {
+  if (creature.home && assignmentReason === 'rerouted-open') {
+    return `Rat stationed for guard zone ${creature.home.row},${creature.home.col} because closer zones are full. It will walk home and respond inside that territory.`;
+  }
+  if (creature.home) {
+    return `Rat stationed for guard zone ${creature.home.row},${creature.home.col}. It will respond inside that territory.`;
+  }
+  if (assignmentReason === 'all-full') {
+    return 'Rat stationed without a guard zone because all zones are full. It will fight autonomously if heroes pass nearby.';
+  }
+  return 'Rat stationed. It will fight autonomously if heroes pass nearby.';
 }
 
 function createRoomBuiltMessage(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions, materialCost: number): string {

@@ -17,7 +17,7 @@ The repo has a first playable greybox prototype:
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0: Treasury and Lair overlays, material build costs, Treasury rumor pressure, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
 - Monster attraction v2 / Monster roster v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats or Goblin Stabbers after completed waves when capacity and Lair beds are open. Goblins require wave 2+, guarded Lair space, and enough Treasury/Guard appeal.
-- Guard Zones v0: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, and rats that respond within/return to assigned territory.
+- Guard Zones v1: material-cost guard markers, visible territory radius, Guard-mode placement preview showing covered territory before build, enforced station-assignment capacity for new rats, and rats that respond within/return to assigned territory.
 - Simulation extraction v1: centralized balance constants, tested isometric coordinate helpers, renderer-free `GameState`/command/event types, pure rat/hero tick updates, combat, Turnip Box damage, and wave-completion events.
 - Creature readability v0: rat movement is tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small alert marker.
 - Treasury-targeting Thief v1: later waves can include thieves when reachable Treasury exists; high Rumor can add more thief pressure from multiple reachable targets; thieves choose the nearest reachable Treasury, prefer safer routes around armed traps when possible, steal Loot, visibly carry it along an orange escape route, then try to escape back to the entry and raise Rumor if successful.
@@ -136,7 +136,7 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and advisory Guard Zone capacity/assignment inspection are now in place. Capacity remains readable but not enforced.
+Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and enforced Guard Zone capacity/assignment inspection are now in place. New rats choose covering/open Guard Zones, reroute when the covering zone is full, or remain unguarded when every zone is full.
 
 For a bite-sized implementation sequence beyond the three immediate candidates, see [Next 20 Slices Roadmap](next-20-slices.md).
 
@@ -158,9 +158,10 @@ Recently landed follow-ups:
 - **Placement command cleanup** — player placement modes now map through one renderer-free command bridge before `applyGameCommand`, with an architectural check preventing `src/main.ts` from regrowing per-mode placement executors.
 - **Room-group inspection v1** — pointer focus now explains connected Treasury/Lair footprints with group size, current effect, and future shape/bed-assignment hints.
 - **Lair bed assignment readability** — tile focus and prep labels now explain occupied/open Lair beds, guarded vs. unguarded open beds, and goblin preference for guarded beds.
+- **Guard Zone capacity enforcement decision** — Guard Zone capacity now limits new rat assignments; full covering zones reroute to the nearest open zone or leave the rat unguarded if every zone is full.
 
 Recommended next order:
 
-1. **Guard Zone capacity enforcement decision** — decide whether over-capacity is allowed, capped, or rerouted before bigger rooms.
-2. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.
-3. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.
+1. **Room footprint v2 prototype** — test provisional room-shape rules after the current grouped-room hints are readable.
+2. **Wave intro barks v1** — add short readable context when waves start after the room/bed affordances are clear.
+3. **Hero morale/flee spike** — test whether one non-lethal enemy outcome improves wave stories after wave barks exist.

@@ -39,7 +39,7 @@ describe('guard-zone readability view models', () => {
     expect(createGuardZoneSummaryView(state)).toBe('Guarded:1 Unguarded:1');
   });
 
-  it('inspects guard-zone assignment capacity without enforcing it', () => {
+  it('inspects guard-zone assignment capacity as enforced for new stations', () => {
     const state = createInitialGameState();
     const zone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
     state.guardZones[0][1] = zone;
@@ -47,10 +47,10 @@ describe('guard-zone readability view models', () => {
       { id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0, home: zone },
     ];
 
-    expect(createGuardZoneInspectionView(state, zone).message).toBe('Guard Zone 0,1: 1/1 assigned (full); radius 3. Capacity is advisory for now.');
+    expect(createGuardZoneInspectionView(state, zone).message).toBe('Guard Zone 0,1: 1/1 assigned (full; new rats choose another zone or stay unguarded); radius 3.');
   });
 
-  it('warns when guard-zone assignments exceed advisory capacity', () => {
+  it('warns when legacy guard-zone assignments exceed enforced capacity', () => {
     const state = createInitialGameState();
     const zone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
     state.guardZones[0][1] = zone;
@@ -61,7 +61,7 @@ describe('guard-zone readability view models', () => {
 
     const view = createGuardZoneInspectionView(state, zone);
 
-    expect(view.message).toBe('Guard Zone 0,1: 2/1 assigned (over capacity; not enforced yet); radius 3.');
+    expect(view.message).toBe('Guard Zone 0,1: 2/1 assigned (legacy over capacity; new rats cannot join); radius 3.');
     expect(view.highlightColor).toBe(0xffe27a);
   });
 
@@ -83,6 +83,32 @@ describe('guard-zone readability view models', () => {
 
     expect(view.message).toBe('Rat preview: would join Guard Zone 0,1 (0/1 assigned; radius 3).');
     expect(view.highlightColor).toBe(0xb8b1ff);
+  });
+
+  it('previews rerouting when the covering guard zone is full but another zone is open', () => {
+    const state = createInitialGameState();
+    const fullZone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+    const openZone = { row: 0, col: 8, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+    state.guardZones[0][1] = fullZone;
+    state.guardZones[0][8] = openZone;
+    state.creatures = [{ id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0, home: fullZone }];
+
+    const view = createRatStationPreviewView(state, { row: 0, col: 2 });
+
+    expect(view.message).toBe('Rat preview: covering Guard Zone 0,1 is full; would join open Guard Zone 0,8 instead.');
+    expect(view.highlightColor).toBe(0xffe27a);
+  });
+
+  it('previews unguarded placement when all guard zones are full', () => {
+    const state = createInitialGameState();
+    const fullZone = { row: 0, col: 1, radius: GUARD_ZONE_RADIUS, capacity: 1 };
+    state.guardZones[0][1] = fullZone;
+    state.creatures = [{ id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0, home: fullZone }];
+
+    const view = createRatStationPreviewView(state, { row: 0, col: 2 });
+
+    expect(view.message).toBe('Rat preview: all Guard Zones are full; this rat will stay unguarded and only fight nearby.');
+    expect(view.highlightColor).toBe(0xc6d1dd);
   });
 
   it('previews nearest-zone assignment separately from covered-zone assignment', () => {

@@ -75,7 +75,7 @@ describe('createTileFocusView', () => {
     ];
 
     expect(createTileFocusView(state, { row: 0, col: 1 }).message)
-      .toBe('Guard Zone 0,1: 1/1 assigned (full); radius 3. Capacity is advisory for now.');
+      .toBe('Guard Zone 0,1: 1/1 assigned (full; new rats choose another zone or stay unguarded); radius 3.');
   });
 
   it('returns a highlight color with every message', () => {

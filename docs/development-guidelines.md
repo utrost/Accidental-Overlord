@@ -246,6 +246,7 @@ Completed architecture-slice steps:
 17. `src/ui/playerPlacementCommand.ts` maps player placement modes to the shared command seam, while `src/main.ts` uses one placement execution wrapper for dig/rat/guard/trap/room actions.
 18. `src/simulation/roomGroups.ts` provides connected Treasury/Lair footprint helpers for renderer-free tile inspection.
 19. `src/ui/lairBedView.ts` explains open/occupied Lair beds and guarded goblin-preferred beds for tile focus and prep labels.
+20. `src/simulation/guardZoneAssignment.ts` enforces Guard Zone capacity when choosing new rat home territories; UI previews should use the same helper instead of recoding assignment rules.
 
 Remaining extraction before heavier feature growth:
 

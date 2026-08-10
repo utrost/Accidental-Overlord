@@ -133,9 +133,9 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Costs Materials.
 - Shows a territory radius.
 - In Guard mode, pointer focus previews the territory covered by a prospective Guard Zone before placement.
-- In Rat mode, pointer focus previews whether a prospective rat placement would join a covering Guard Zone, walk home to a nearest outside-radius Guard Zone, or remain unguarded.
-- Inspecting an existing Guard Zone shows assigned/capacity text such as `1/1 assigned (full)` or `2/1 assigned (over capacity; not enforced yet)`.
-- Rats placed near/in a Guard Zone get it as home territory.
+- In Rat mode, pointer focus previews whether a prospective rat placement would join a covering Guard Zone, reroute to another open Guard Zone because the covering one is full, walk home to a nearest outside-radius Guard Zone, or remain unguarded.
+- Inspecting an existing Guard Zone shows enforced assigned/capacity text such as `1/1 assigned (full; new rats choose another zone or stay unguarded)` or a legacy warning if old state exceeds capacity.
+- Rats placed near/in a Guard Zone get it as home territory only when that Guard Zone has open capacity; otherwise they choose the nearest open Guard Zone or remain unguarded when every zone is full.
 - Guarded rats respond to heroes in that territory and return home when idle.
 - Rat movement is visually tweened instead of snapping, stationed rats subtly wobble, and guard-zone response shows a small `!` marker.
 - Rats without a Guard Zone still behave like old adjacent defenders.
@@ -251,7 +251,7 @@ Rules:
 
 ## Known limitations
 
-- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, player placement modes are mapped by `src/ui/playerPlacementCommand.ts` and validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
+- `src/main.ts` still owns rendering/input/UI wiring and scene-side sprite lifecycle reactions, but current combat/movement outcomes are emitted by `src/simulation/updateSimulation.ts`, player placement modes are mapped by `src/ui/playerPlacementCommand.ts` and validated/applied through `src/simulation/placement.ts` and `src/simulation/commands.ts`, Guard Zone home assignment is selected by `src/simulation/guardZoneAssignment.ts`, hero objectives come from `src/simulation/objectives.ts`, pathfinding goes through `src/simulation/pathfinding.ts`, HUD lines come from `src/ui/hudView.ts`, and sprite references live in `src/phaser/spriteRegistry.ts`.
 - Rats/hero behavior is simple, but the current tick loop has renderer-free tests.
 - There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching reachable targets.
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.
@@ -260,7 +260,7 @@ Rules:
 - No sound.
 - No custom final tiles/sprites yet.
 - No true room rectangles yet; rooms are still tile overlays. Connected Lair footprints now have one small capacity bonus, but there is no full room editor/shape system.
-- No explicit station assignment UI; rat home is inferred from nearest/covering Guard Zone.
+- No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
 
 ## Current test coverage
 
@@ -274,7 +274,7 @@ Covered by Vitest:
 - room placement/costs/counts
 - rat capacity from Lair, including connected-footprint bonus
 - Treasury wave Rumor
-- guard-zone grid/placement/radius/nearest lookup
+- guard-zone grid/placement/radius/nearest lookup and enforced new-rat assignment/rerouting capacity
 - camera zoom/pan helpers
 - extracted isometric coordinate projection/picking/depth helpers
 - centralized balance constants

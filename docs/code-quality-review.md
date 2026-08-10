@@ -147,7 +147,7 @@ export const roomDefinitions = {
 
 ### P1 — Placement player actions now route through one command seam
 
-Status update: `src/simulation/placement.ts` centralizes validation and structured failure reasons for digging, rooms, Guard Zones, traps, trap rearming, and rats. `src/simulation/commands.ts` applies those commands and returns structured result messages/events. `src/ui/playerPlacementCommand.ts` is the renderer-free bridge from player modes (`dig`, `rat`, `guard`, `trap`, `treasury`, `lair`) to command objects and keeps UI-specific message adornment out of the executor. `src/main.ts` has one placement execution wrapper instead of separate scene-local placement methods.
+Status update: `src/simulation/placement.ts` centralizes validation and structured failure reasons for digging, rooms, Guard Zones, traps, trap rearming, and rats. `src/simulation/commands.ts` applies those commands and returns structured result messages/events, while `src/simulation/guardZoneAssignment.ts` owns enforced Guard Zone home selection. `src/ui/playerPlacementCommand.ts` is the renderer-free bridge from player modes (`dig`, `rat`, `guard`, `trap`, `treasury`, `lair`) to command objects and keeps UI-specific message adornment out of the executor. `src/main.ts` has one placement execution wrapper instead of separate scene-local placement methods.
 
 Previously, placement logic was spread across:
 
@@ -253,7 +253,7 @@ Not urgent enough to block gameplay iteration today, but worth doing before the 
 
 ## Recommended refactor before the next gameplay feature
 
-Current recommendation: **Guard-zone polish can proceed as the next gameplay/readability slice**, but keep its core rules and UI summaries renderer-free. If the slice touches station assignment, capacity, or radius semantics, add or extend pure tests in `src/simulation/*` or `src/ui/*` before Phaser wiring.
+Current recommendation: **Room footprint v2 can proceed as the next gameplay/readability slice**, because Guard Zone capacity is now an enforced renderer-free assignment seam. Keep any room-shape or footprint rule in `src/simulation/*`/`src/ui/*` first, then let Phaser render the result.
 
 Opportunistic extractions when touched:
 

@@ -11,6 +11,7 @@ import {
 } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { describePlacementCommandFailure, validatePlacement } from '../simulation/placement';
+import { chooseAssignableGuardZone, countGuardZoneAssignments } from '../simulation/guardZoneAssignment';
 
 export type GuardZonePreviewView = {
   message: string;
@@ -59,15 +60,12 @@ export function createGuardZoneSummaryView(state: GameState): string {
 export function createGuardZoneInspectionView(state: GameState, zone: GuardZone): GuardZoneInspectionView {
   const assigned = countAssignedRats(state, zone);
   const assignmentText = assigned > zone.capacity
-    ? `${assigned}/${zone.capacity} assigned (over capacity; not enforced yet)`
+    ? `${assigned}/${zone.capacity} assigned (legacy over capacity; new rats cannot join)`
     : assigned === zone.capacity
-      ? `${assigned}/${zone.capacity} assigned (full)`
+      ? `${assigned}/${zone.capacity} assigned (full; new rats choose another zone or stay unguarded)`
       : `${assigned}/${zone.capacity} assigned (${zone.capacity - assigned} open)`;
-  const suffix = assigned === zone.capacity
-    ? ' Capacity is advisory for now.'
-    : '';
   return {
-    message: `Guard Zone ${zone.row},${zone.col}: ${assignmentText}; radius ${zone.radius}.${suffix}`,
+    message: `Guard Zone ${zone.row},${zone.col}: ${assignmentText}; radius ${zone.radius}.`,
     highlightColor: assigned > zone.capacity ? 0xffe27a : 0xb8b1ff,
   };
 }
@@ -80,12 +78,25 @@ export function createRatStationPreviewView(state: GameState, point: GridPoint):
   }
 
   const coveringZone = getGuardZoneForPoint(state.guardZones, point);
-  if (coveringZone) {
-    const assigned = countAssignedRats(state, coveringZone);
+  const assignment = chooseAssignableGuardZone(state, point);
+  if (assignment.zone && assignment.reason === 'covered-open') {
+    const assigned = countAssignedRats(state, assignment.zone);
     return ratView(
-      `Rat preview: would join Guard Zone ${coveringZone.row},${coveringZone.col} (${assigned}/${coveringZone.capacity} assigned; radius ${coveringZone.radius}).`,
+      `Rat preview: would join Guard Zone ${assignment.zone.row},${assignment.zone.col} (${assigned}/${assignment.zone.capacity} assigned; radius ${assignment.zone.radius}).`,
       0xb8b1ff,
     );
+  }
+
+  if (assignment.zone && assignment.reason === 'rerouted-open') {
+    const blocked = coveringZone ? `covering Guard Zone ${coveringZone.row},${coveringZone.col}` : 'nearer Guard Zone';
+    return ratView(
+      `Rat preview: ${blocked} is full; would join open Guard Zone ${assignment.zone.row},${assignment.zone.col} instead.`,
+      0xffe27a,
+    );
+  }
+
+  if (assignment.reason === 'all-full') {
+    return ratView('Rat preview: all Guard Zones are full; this rat will stay unguarded and only fight nearby.', 0xc6d1dd);
   }
 
   const nearestZone = getNearestGuardZone(state.guardZones, point);
@@ -119,5 +130,5 @@ function ratView(message: string, highlightColor: number): RatStationPreviewView
 }
 
 function countAssignedRats(state: GameState, zone: GuardZone): number {
-  return state.creatures.filter(creature => creature.home?.row === zone.row && creature.home?.col === zone.col).length;
+  return countGuardZoneAssignments(state.creatures, zone);
 }

@@ -89,6 +89,32 @@ describe('applyGameCommand', () => {
     expect(state.resources.loot).toBe(beforeLoot - (creatureDefinitions.rat.cost.loot ?? 0));
   });
 
+  it('reroutes new rats away from a full covering guard zone to the nearest open zone', () => {
+    const state = createInitialGameState();
+    const fullZone = { row: 0, col: 1, radius: 3, capacity: 1 };
+    const openZone = { row: 0, col: 8, radius: 3, capacity: 1 };
+    state.guardZones[0][1] = fullZone;
+    state.guardZones[0][8] = openZone;
+    state.creatures = [{ id: 'rat-old', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0, home: fullZone }];
+
+    const result = applyGameCommand(state, { type: 'place-creature', row: 0, col: 2, creature: 'rat' }, { entityId: 'rat-new' });
+
+    expect(result).toMatchObject({ ok: true, placedCreature: { id: 'rat-new', home: openZone } });
+    expect(result.message).toBe('Rat stationed for guard zone 0,8 because closer zones are full. It will walk home and respond inside that territory.');
+  });
+
+  it('leaves new rats unguarded when every guard zone is at capacity', () => {
+    const state = createInitialGameState();
+    const fullZone = { row: 0, col: 1, radius: 3, capacity: 1 };
+    state.guardZones[0][1] = fullZone;
+    state.creatures = [{ id: 'rat-old', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0, home: fullZone }];
+
+    const result = applyGameCommand(state, { type: 'place-creature', row: 0, col: 2, creature: 'rat' }, { entityId: 'rat-new' });
+
+    expect(result).toMatchObject({ ok: true, placedCreature: { id: 'rat-new', home: undefined } });
+    expect(result.message).toBe('Rat stationed without a guard zone because all zones are full. It will fight autonomously if heroes pass nearby.');
+  });
+
   it('rejects direct goblin placement instead of silently creating a rat', () => {
     const state = createInitialGameState();
     const beforeLoot = state.resources.loot;
