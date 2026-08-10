@@ -236,6 +236,8 @@ Status: landed. `createWavePreviewView(...)` now produces a tested `Bark:` line 
 
 ### Slice 10 — Escaped hero aftermath text
 
+Status: landed. `hero-escaped` events now carry hero kind, stolen Loot, and Rumor delta; `createEscapeAftermathView(...)` turns those pure events into tested thief/scout consequence messages that Phaser only displays.
+
 **Question:** Do escapes feel like interesting failures instead of bugs?
 
 **Player outcome:** When a thief/scout escapes, the player understands what future pressure changed.
@@ -483,17 +485,16 @@ Status: landed. `createWavePreviewView(...)` now produces a tested `Bark:` line 
 
 ## Suggested implementation order
 
-1. Slice 10 — Escaped hero aftermath text
-2. Slice 13 — Extract tile overlay renderer
-3. Slice 14 — Extract input mode controller
-4. Slice 15 — Extract hero/creature presentation lifecycle
-5. Slice 11 — Morale/fleeing spike
-6. Slice 12 — Inspector/Bureaucrat design-only spike
-7. Slice 16 — Five-wave scenario contract
-8. Slice 17 — Run ending text v1
-9. Slice 18 — Title/start overlay v1
-10. Slice 19 — Sound effects feasibility spike
-11. Slice 20 — Low-poly art direction spike v1
+1. Slice 13 — Extract tile overlay renderer
+2. Slice 14 — Extract input mode controller
+3. Slice 15 — Extract hero/creature presentation lifecycle
+4. Slice 11 — Morale/fleeing spike
+5. Slice 12 — Inspector/Bureaucrat design-only spike
+6. Slice 16 — Five-wave scenario contract
+7. Slice 17 — Run ending text v1
+8. Slice 18 — Title/start overlay v1
+9. Slice 19 — Sound effects feasibility spike
+10. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

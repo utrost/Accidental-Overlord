@@ -48,7 +48,7 @@ Current source files:
 - `src/ui/tutorialView.ts`
   - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
-  - Renderer-free hero role labels, intent strings, and active threat summaries.
+  - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout escapes.
 - `src/ui/trapView.ts`
   - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
 - `src/ui/tileFocusView.ts`
@@ -209,7 +209,7 @@ type SimEvent =
   | { type: 'hero-defeated'; heroId: string; cause: string }
   | { type: 'trap-triggered'; heroId: string; trap: TrapKind; at: GridPoint; damage: number }
   | { type: 'trap-disarmed'; heroId: string; trap: TrapKind; at: GridPoint }
-  | { type: 'hero-escaped'; heroId: string; stolenLoot: number }
+  | { type: 'hero-escaped'; heroId: string; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
   | { type: 'loot-stolen'; heroId: string; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: string }
   | { type: 'creature-moved'; creatureId: string; to: GridPoint }

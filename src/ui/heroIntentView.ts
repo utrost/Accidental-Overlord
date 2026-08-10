@@ -1,10 +1,15 @@
 import type { HeroKind } from '../gameLogic';
+import type { SimEvent } from '../simulation/events';
 import type { HeroState } from '../simulation/state';
 
 export type HeroIntentView = {
   label: 'F' | 'T' | 'S';
   intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Escape';
   labelColor: string;
+};
+
+export type EscapeAftermathView = {
+  message: string;
 };
 
 const labels: Record<HeroKind, HeroIntentView['label']> = {
@@ -45,6 +50,17 @@ export function createThreatSummary(heroes: HeroState[]): string {
   ].filter(Boolean);
 
   return `Threats: ${parts.join(' ')}`;
+}
+
+export function createEscapeAftermathView(event: Extract<SimEvent, { type: 'hero-escaped' }>): EscapeAftermathView {
+  const rumorText = `Rumor +${event.rumorDelta}`;
+  if (event.heroKind === 'scout') {
+    return { message: `Scout escaped after mapping the traps. ${rumorText}: the village learns which floor spikes are real.` };
+  }
+  if (event.stolenLoot > 0) {
+    return { message: `Thief escaped with ${event.stolenLoot} Loot. ${rumorText}: greed spreads, and future parties expect treasure.` };
+  }
+  return { message: `Thief escaped empty-handed. ${rumorText}: even a failed robbery becomes a tavern story.` };
 }
 
 function getIntent(hero: HeroState): HeroIntentView['intent'] {

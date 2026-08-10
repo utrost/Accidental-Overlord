@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { HEART, HERO_ENTRY } from '../gameLogic';
+import type { SimEvent } from '../simulation/events';
 import type { HeroState } from '../simulation/state';
-import { createHeroIntentView, createThreatSummary } from './heroIntentView';
+import { createEscapeAftermathView, createHeroIntentView, createThreatSummary } from './heroIntentView';
 
 function hero(overrides: Partial<HeroState> = {}): HeroState {
   return {
@@ -43,5 +44,29 @@ describe('hero intent view model', () => {
 
   it('returns a quiet threat summary when no heroes are active', () => {
     expect(createThreatSummary([])).toBe('Threats: none');
+  });
+
+  it('formats thief escape aftermath with stolen Loot and Rumor delta', () => {
+    const event: Extract<SimEvent, { type: 'hero-escaped' }> = {
+      type: 'hero-escaped',
+      heroId: 'thief-1',
+      heroKind: 'thief',
+      stolenLoot: 3,
+      rumorDelta: 1,
+    };
+
+    expect(createEscapeAftermathView(event).message).toBe('Thief escaped with 3 Loot. Rumor +1: greed spreads, and future parties expect treasure.');
+  });
+
+  it('formats scout escape aftermath with the trap reason and Rumor delta', () => {
+    const event: Extract<SimEvent, { type: 'hero-escaped' }> = {
+      type: 'hero-escaped',
+      heroId: 'scout-1',
+      heroKind: 'scout',
+      stolenLoot: 0,
+      rumorDelta: 1,
+    };
+
+    expect(createEscapeAftermathView(event).message).toBe('Scout escaped after mapping the traps. Rumor +1: the village learns which floor spikes are real.');
   });
 });

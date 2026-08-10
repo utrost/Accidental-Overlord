@@ -344,7 +344,7 @@ describe('updateSimulation', () => {
 
     expect(state.heroes).toEqual([]);
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
-    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'scout-1', stolenLoot: 0 });
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'scout-1', heroKind: 'scout', stolenLoot: 0, rumorDelta: 1 });
   });
 
   it('turns a thief around even when the Treasury has no loot left to steal', () => {
@@ -371,7 +371,7 @@ describe('updateSimulation', () => {
 
     expect(state.heroes).toEqual([]);
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
-    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', stolenLoot: 3 });
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', heroKind: 'thief', stolenLoot: 3, rumorDelta: 1 });
   });
 
   it('removes an empty-handed escaping thief at the entry and still raises rumor', () => {
@@ -385,7 +385,7 @@ describe('updateSimulation', () => {
 
     expect(state.heroes).toEqual([]);
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
-    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', stolenLoot: 0 });
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'thief-1', heroKind: 'thief', stolenLoot: 0, rumorDelta: 1 });
   });
 
   it('damages the Turnip Box and switches to game-over when heart HP reaches zero', () => {

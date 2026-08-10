@@ -9,8 +9,8 @@ Protect the **Turnip Box** at the center of the cellar.
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
 - **Fighters** go for the Turnip Box.
-- **Thieves** go for Treasury tiles, steal Loot, then try to escape.
-- **Scouts** go for armed Spike Traps, disarm one, then try to escape.
+- **Thieves** go for Treasury tiles, steal Loot, then try to escape. If one escapes, the banner reports stolen Loot and the Rumor increase.
+- **Scouts** go for armed Spike Traps, disarm one, then try to escape. If one escapes, the banner reports that trap knowledge spread and shows the Rumor increase.
 
 You do not control rats during a wave. Your job is to carve the route, place rooms, station rats, and build traps before pressing wave.
 

@@ -244,10 +244,11 @@ Rules:
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
 - Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
+- When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text, first-run story/tutorial prompts, next-wave previews and barks, monster-attraction summaries, Lair bed assignment summaries/labels, placement affordance messages, Spike Trap marker state, hero intent labels/threat summaries, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
+- HUD text, first-run story/tutorial prompts, next-wave previews and barks, monster-attraction summaries, Lair bed assignment summaries/labels, placement affordance messages, Spike Trap marker state, hero intent labels/threat summaries/escape aftermath messages, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
@@ -285,7 +286,7 @@ Covered by Vitest:
 - documented first-wave recipe setup and wave-1 survival without Phaser timing
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

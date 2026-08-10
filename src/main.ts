@@ -45,7 +45,7 @@ import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GameState, HeroState } from './simulation/state';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createHudLines, type HudMode } from './ui/hudView';
-import { createHeroIntentView } from './ui/heroIntentView';
+import { createEscapeAftermathView, createHeroIntentView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createPrepRiskView } from './ui/prepRiskView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
@@ -474,9 +474,7 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'hero-escaped') {
         this.showAlert(HERO_ENTRY.row, HERO_ENTRY.col, 'ESCAPE');
         this.destroyHeroPresentation(event.heroId);
-        this.message = event.stolenLoot > 0
-          ? `A thief escaped with ${event.stolenLoot} loot. Rumor rises.`
-          : 'A scout or thief escaped empty-handed but spread the story. Rumor rises.';
+        this.message = createEscapeAftermathView(event).message;
       } else if (event.type === 'creature-lost') {
         this.ratSprites.destroy(event.creatureId);
         this.message = 'A defender died heroically, which is probably not a sentence the farmer expected.';

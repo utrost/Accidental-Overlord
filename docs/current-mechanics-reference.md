@@ -85,7 +85,7 @@ Touch gestures:
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
-- Orange path preview appears for thieves in escaping state, including thieves that found no Loot.
+- Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, or fired-trap rearm needs. Placement clicks may immediately replace the hint with the action result.
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
 - Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
@@ -130,7 +130,8 @@ Current sources:
 - Digging increases Rumor.
 - Treasury tiles add base Rumor at wave start; connected Treasury footprints add a small extra vault pressure bonus.
 - Defeating heroes with rats increases Rumor.
-- Thieves escaping from the entry after visiting Treasury increase Rumor, even if they found no Loot.
+- Thieves escaping from the entry after visiting Treasury increase Rumor by their content-defined escape Rumor value, even if they found no Loot.
+- Scouts escaping from the entry after disarming a Spike Trap increase Rumor by their content-defined escape Rumor value.
 - Trying to start a wave with no route to the Turnip Box increases Rumor.
 - Trying to spawn a hero or thief with no route to its objective increases Rumor.
 
@@ -401,8 +402,7 @@ Behavior:
 - On reaching a Treasury tile, it steals up to 3 Loot from current resources. If no Loot is available, it steals 0.
 - After reaching Treasury, it enters an explicit escaping state and switches objective to the entry, even when it stole 0 Loot.
 - While escaping, it is highlighted and an orange route to the entry is shown.
-- If it reaches the entry while escaping, it leaves the wave and Rumor increases by 1.
-- Stolen Loot is gone if the thief escapes.
+- If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot, and Rumor delta. The banner message states the consequence: `Thief escaped with 3 Loot. Rumor +1: greed spreads, and future parties expect treasure.` Empty-handed thieves still raise Rumor with a failed-robbery story.
 - If a thief is defeated after stealing, the prototype does not currently restore stolen Loot.
 
 ### Scout
@@ -432,7 +432,7 @@ Behavior:
 - On reaching an armed Spike Trap tile, it disarms the trap: `usesRemaining` becomes `0`; no Materials are refunded.
 - After disarming, it enters an explicit escaping state and switches objective to the entry.
 - While escaping, it has an orange route to the entry.
-- If it reaches the entry while escaping, it leaves the wave and Rumor increases by 1.
+- If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states the consequence: `Scout escaped after mapping the traps. Rumor +1: the village learns which floor spikes are real.`
 
 ## Combat and movement
 

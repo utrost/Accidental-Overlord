@@ -175,8 +175,9 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
 
   if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
     state.heroes = state.heroes.filter(item => item !== hero);
-    state.resources.rumor += heroDefinitions.thief.escapeRumor ?? 0;
-    events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: hero.stolenLoot ?? 0 });
+    const rumorDelta = heroDefinitions.thief.escapeRumor ?? 0;
+    state.resources.rumor += rumorDelta;
+    events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: 'thief', stolenLoot: hero.stolenLoot ?? 0, rumorDelta });
     return true;
   }
 
@@ -202,8 +203,9 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
 
   if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
     state.heroes = state.heroes.filter(item => item !== hero);
-    state.resources.rumor += heroDefinitions.scout.escapeRumor ?? 0;
-    events.push({ type: 'hero-escaped', heroId: hero.id, stolenLoot: 0 });
+    const rumorDelta = heroDefinitions.scout.escapeRumor ?? 0;
+    state.resources.rumor += rumorDelta;
+    events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: 'scout', stolenLoot: 0, rumorDelta });
     return true;
   }
 
