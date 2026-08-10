@@ -69,4 +69,16 @@ describe('hero intent view model', () => {
 
     expect(createEscapeAftermathView(event).message).toBe('Scout escaped after mapping the traps. Rumor +1: the village learns which floor spikes are real.');
   });
+
+  it('formats fighter morale escape aftermath with the panic reason and Rumor delta', () => {
+    const event: Extract<SimEvent, { type: 'hero-escaped' }> = {
+      type: 'hero-escaped',
+      heroId: 'fighter-1',
+      heroKind: 'fighter',
+      stolenLoot: 0,
+      rumorDelta: 1,
+    };
+
+    expect(createEscapeAftermathView(event).message).toBe('Fighter fled at low morale. Rumor +1: surviving heroes now know the cellar fights back.');
+  });
 });

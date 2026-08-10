@@ -144,7 +144,7 @@ Digs/builds/repairs instead of fighting well. Example: imp or farmhand who asks 
 
 ### Fighter
 
-Default melee intruder.
+Default melee intruder. Current greybox adds one tiny morale rule: a wounded fighter that survives at very low HP can break and flee toward the entry, raising Rumor if they escape.
 
 ### Torchbearer / Scout
 
@@ -164,7 +164,7 @@ Armored tank; slow but hard to kill.
 
 ### Bureaucrat / Inspector
 
-Not a combat threat first. If they escape, greed/attention spikes.
+Not a combat threat first. If they escape, greed/attention spikes. Current recommendation is to keep this role planned, not implemented, until after the five-wave contract is playable; see [Inspector/Bureaucrat Design Spike](inspector-bureaucrat-spike.md).
 
 ## Combat model
 
@@ -177,13 +177,17 @@ Keep combat deterministic-ish and legible:
 
 ## Morale
 
-Morale is a high-potential mechanic, but not MVP-critical.
+Morale is a high-potential mechanic, but not MVP-critical. The greybox now has exactly one scoped morale spike: badly hurt fighters flee rather than fighting to the last hit point. Do not expand this into meters, corpse fear, or monster morale until the five-wave run is playable.
 
 Possible later rules:
 
 - Heroes flee when isolated, injured, or seeing too many corpses.
 - Fleeing heroes increase rumor severity if they escape.
 - Monsters flee when unpaid, hungry, or unsupported.
+
+## Five-wave contract
+
+The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md) and backed by renderer-free tests. Bosses, elites, and Inspectors should stay deferred until this short run can be completed and ended cleanly.
 
 ## MVP mechanics target
 

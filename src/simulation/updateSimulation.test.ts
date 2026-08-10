@@ -81,6 +81,34 @@ describe('updateSimulation', () => {
     expect(state.creatures[0].cooldown).toBe(creatureDefinitions.goblin.attackCooldown);
   });
 
+  it('makes badly hurt fighters flee toward the entry instead of continuing the brawl', () => {
+    const state = createInitialGameState();
+    state.creatures = [rat({ row: 0, col: 1 })];
+    state.heroes = [fighter({ row: 0, col: 2, hp: creatureDefinitions.rat.damage + 1 })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(state.heroes[0]).toMatchObject({ escaping: true, objective: HERO_ENTRY, hp: 1 });
+    expect(events).toContainEqual({
+      type: 'hero-fleeing',
+      heroId: 'hero-1',
+      heroKind: 'fighter',
+      at: { row: 0, col: 2 },
+      hp: 1,
+    });
+  });
+
+  it('lets fleeing fighters escape and raise rumor instead of damaging the Turnip Box', () => {
+    const state = createInitialGameState();
+    state.heroes = [fighter({ row: HERO_ENTRY.row, col: HERO_ENTRY.col, hp: 1, escaping: true, objective: HERO_ENTRY })];
+
+    const events = updateSimulation(state, 1);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'hero-1', heroKind: 'fighter', stolenLoot: 0, rumorDelta: 1 });
+  });
+
   it('removes defeated goblins without counting them as lost rats', () => {
     const state = createInitialGameState();
     state.creatures = [goblin({ row: 0, col: 1, hp: heroDefinitions.fighter.attackDamage })];

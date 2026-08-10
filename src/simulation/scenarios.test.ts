@@ -3,6 +3,7 @@ import { balance } from '../content/balance';
 import { heroDefinitions, type HeroContentId } from '../content/heroes';
 import { HEART, HERO_ENTRY, createWavePlan, findPath, finishWave } from '../gameLogic';
 import { applyGameCommand } from './commands';
+import type { SimEvent } from './events';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { createInitialGameState, type HeroState } from './state';
 import { updateSimulation } from './updateSimulation';
@@ -43,15 +44,17 @@ function spawnPlannedWaveHero(state: ReturnType<typeof createInitialGameState>, 
   state.heroes.push(waveHero(kind, `hero-${state.heroesSpawnedThisWave}`));
 }
 
-function runScheduledWave(state: ReturnType<typeof createInitialGameState>, heroKinds: HeroContentId[], maxTicks = 120): void {
+function runScheduledWave(state: ReturnType<typeof createInitialGameState>, heroKinds: HeroContentId[], maxTicks = 120): SimEvent[] {
+  const events: SimEvent[] = [];
   let nextSpawnIndex = 0;
   for (let tick = 0; tick < maxTicks && state.phase !== 'wave-complete' && state.phase !== 'game-over'; tick += 1) {
     if (nextSpawnIndex < heroKinds.length && tick % 2 === 0) {
       spawnPlannedWaveHero(state, heroKinds[nextSpawnIndex]);
       nextSpawnIndex += 1;
     }
-    updateSimulation(state, 0.35);
+    events.push(...updateSimulation(state, 0.35));
   }
+  return events;
 }
 
 describe('current greybox scenario regressions', () => {
@@ -94,12 +97,14 @@ describe('current greybox scenario regressions', () => {
     const plan = createWavePlan(state.wave, state.resources.rumor);
     state.heroesScheduled = plan.heroesToSpawn;
 
-    runScheduledWave(state, plan.heroKinds);
+    const events = runScheduledWave(state, plan.heroKinds);
+    const escapedCount = events.filter(event => event.type === 'hero-escaped').length;
 
     expect(plan.heroKinds).toEqual(['fighter', 'fighter', 'fighter']);
     expect(state.phase).toBe('wave-complete');
     expect(state.heartHp).toBe(balance.heartHp);
-    expect(state.stats.heroesDefeated).toBe(plan.heroesToSpawn);
+    expect(state.heroes).toEqual([]);
+    expect(state.stats.heroesDefeated + escapedCount).toBe(plan.heroesToSpawn);
     expect(state.resources.loot).toBeGreaterThanOrEqual(1);
   });
 

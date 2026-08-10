@@ -189,6 +189,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Attacks adjacent rats.
 - Damages the Turnip Box when reaching it.
 - Drops Loot and increases Rumor when defeated.
+- Morale spike: if a fighter survives damage at 2 HP or lower, morale breaks; the fighter switches to escaping, shows flee/escape feedback, and tries to reach the entry.
+- If a fleeing fighter escapes, Rumor rises by 1 because the village learns the cellar fights back.
 
 ### Thief
 
@@ -231,6 +233,16 @@ Rules:
 6. Wave completes when all scheduled heroes have spawned and no heroes remain.
 7. Aftermath reward grants Loot and Materials.
 8. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
+
+### Five-wave contract
+
+- The planned short-run arc is now tested in `src/simulation/fiveWaveContract.ts`.
+- Wave 1 is setup pressure with fighters only.
+- Wave 2 introduces thief pressure when a reachable Treasury exists.
+- Wave 3 combines thief and scout pressure.
+- Wave 4 is the current specialist climax.
+- Wave 5 is the final hold at the current 10-hero cap.
+- Boss/elite and Inspector/Bureaucrat roles are explicitly deferred until this five-wave contract is playable end-to-end.
 
 ## Current rendering
 

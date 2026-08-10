@@ -161,13 +161,16 @@ Recently landed follow-ups:
 - **Guard Zone capacity enforcement decision** — Guard Zone capacity now limits new rat assignments; full covering zones reroute to the nearest open zone or leave the rat unguarded if every zone is full.
 - **Room footprint v2 prototype** — connected Treasury footprints now unlock a +1 vault pressure bonus, Lair/Treasury placement previews explain whether a tile is isolated or completing a footprint, and room adjacency has a second tested consequence without adding rectangles.
 - **Wave intro barks v1** — next-wave previews now include a short `Bark:` line driven by fighter/thief/scout composition and reachable Treasury/trap pressure.
-- **Escaped hero aftermath text** — thief/scout escape events now carry role, stolen Loot, and Rumor delta, and the banner explains whether greed spread from stolen treasure or scouts mapped the trap floor.
+- **Escaped hero aftermath text** — thief/scout/fighter escape events now carry role, stolen Loot, and Rumor delta, and the banner explains whether greed spread from stolen treasure, scouts mapped the trap floor, or a low-morale fighter warned that the cellar fights back.
 - **Tile overlay renderer seam** — path preview keys, prep-risk labels, and focused-tile highlight/coverage planning now come from `src/phaser/tileOverlayRenderer.ts`, leaving `src/main.ts` to do the actual Phaser drawing.
 - **Input mode controller seam** — mode messages, ROOM cycling, touch active states, mode-to-command mapping, and keyboard shortcut actions are tested outside `src/main.ts`.
 - **Entity presentation seam** — hero/creature sprite, label, pulse, movement offset, and depth specs are tested in `src/phaser/entityPresentation.ts` while Phaser object lifecycles stay keyed through `SpriteRegistry`.
+- **Morale/fleeing spike** — badly hurt fighters now have one scoped morale rule: they can flee toward the entry and raise Rumor if they escape.
+- **Inspector/Bureaucrat design spike** — Inspectors are documented as a planned comic specialist with objective/spawn/consequence/counterplay, with a recommendation to defer implementation until after the five-wave slice.
+- **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until the contract is playable.
 
 Recommended next order:
 
-1. **Morale/fleeing spike** — decide whether wounded heroes should flee before the five-wave arc.
-2. **Inspector/Bureaucrat design-only spike** — decide whether inspectors belong before a complete five-wave run.
-3. **Five-wave scenario contract** — define the short-run arc before win/loss polish.
+1. **Run-ending states v1** — distinguish five-wave survival from Turnip Box loss with tested summary text.
+2. **Five-wave preview/readability pass** — expose where the current wave sits in the five-step contract.
+3. **Final-hold balance smoke** — tune wave 5 pressure only after the ending state exists.

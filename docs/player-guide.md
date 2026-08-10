@@ -97,7 +97,7 @@ Gain them from:
 
 Rumor is pressure. It is not spendable.
 
-It rises when you dig, defeat heroes, build risky wealth, or let specialists escape. Higher Rumor means more heroes, and later it can add extra thieves or scouts if you have matching reachable Treasury/trap targets.
+It rises when you dig, defeat heroes, build risky wealth, or let heroes/specialists escape. Higher Rumor means more heroes, and later it can add extra thieves or scouts if you have matching reachable Treasury/trap targets.
 
 ## First-wave recipe
 
@@ -110,7 +110,7 @@ A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` li
 5. Switch back to `R` / Rat mode. Hover the second side tile; the preview should explain that the rat will be covered by the nearby Guard Zone.
 6. Place a second rat on that guarded side tile.
 7. Press `SPACE` / `WAVE`.
-8. Watch what happens. This starter recipe is now covered by a deterministic renderer-free scenario test: it should survive wave 1 with the Turnip Box undamaged.
+8. Watch what happens. This starter recipe is now covered by a deterministic renderer-free scenario test: it should resolve wave 1 with the Turnip Box undamaged. With the morale spike, some badly hurt fighters may flee instead of dying, which is safe for the Turnip Box but still raises Rumor if they escape.
 
 If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
 

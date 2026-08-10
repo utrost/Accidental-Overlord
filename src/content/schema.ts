@@ -30,6 +30,7 @@ export type HeroDefinition = {
   abilities: HeroAbilityId[];
   stealLoot?: number;
   escapeRumor?: number;
+  moraleFleeHp?: number;
   presentation: PresentationDefinition;
 };
 

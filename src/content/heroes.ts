@@ -11,6 +11,8 @@ export const heroDefinitions = {
     attackInterval: 0.8,
     objective: 'turnip-box',
     abilities: ['melee-attack'],
+    escapeRumor: 1,
+    moraleFleeHp: 2,
     presentation: { color: 0x6db7ff, strokeColor: 0xd7f0ff },
   },
   thief: {

@@ -57,6 +57,9 @@ export function createEscapeAftermathView(event: Extract<SimEvent, { type: 'hero
   if (event.heroKind === 'scout') {
     return { message: `Scout escaped after mapping the traps. ${rumorText}: the village learns which floor spikes are real.` };
   }
+  if (event.heroKind === 'fighter') {
+    return { message: `Fighter fled at low morale. ${rumorText}: surviving heroes now know the cellar fights back.` };
+  }
   if (event.stolenLoot > 0) {
     return { message: `Thief escaped with ${event.stolenLoot} Loot. ${rumorText}: greed spreads, and future parties expect treasure.` };
   }

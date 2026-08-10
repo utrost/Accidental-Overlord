@@ -348,12 +348,20 @@ Behavior:
 
 ## Heroes
 
+### Shared escape/morale rules
+
+- Escaping heroes head back toward the entry and are removed when they reach it.
+- Escaped heroes raise the Rumor delta defined by their content role.
+- Fighter morale spike: fighters have `moraleFleeHp: 2`. If a fighter survives damage at 2 HP or lower, they stop brawling, switch objective to the entry, emit a `hero-fleeing` event, show `FLEE`, and can escape for Rumor +1.
+- Thieves and Scouts still use their existing objective-completion escape rules; the fighter rule is the only general morale rule currently implemented.
+
 Heroes spawn at the entry tile. Wave heroes spawn over time, 650 ms apart.
 
 A hero is removed when:
 
 - defeated by rats
 - defeated by a trap
+- a fleeing fighter escapes at the entry
 - a thief escapes, even if it stole 0 Loot
 - a scout escapes after disarming a trap
 
@@ -369,11 +377,15 @@ Content values:
 - Attack interval: 0.8 seconds.
 - Objective: Turnip Box.
 - Ability: melee attack.
+- Escape Rumor: +1 when morale breaks and the fighter escapes.
+- Morale flee threshold: 2 HP.
 
 Behavior:
 
 - Paths from the entry to the Turnip Box through passable tiles.
 - If adjacent to a rat, attacks the rat instead of moving.
+- If damaged but still alive at 2 HP or lower, morale breaks. The fighter switches objective to the entry, stops brawling with adjacent rats while fleeing, emits `hero-fleeing`, and shows a `FLEE` alert.
+- If a fleeing fighter reaches the entry, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states: `Fighter fled at low morale. Rumor +1: surviving heroes now know the cellar fights back.`
 - If standing on the Turnip Box tile, damages the Turnip Box.
 - If no route exists, the hero does not spawn and Rumor rises by 1.
 

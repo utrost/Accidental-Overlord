@@ -1,6 +1,6 @@
 import { balance } from '../content/balance';
 import { creatureDefinitions } from '../content/creatures';
-import type { CreatureAbilityId, CreatureDefinition } from '../content/schema';
+import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
@@ -117,7 +117,9 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
   for (const hero of [...state.heroes]) {
     if (!state.heroes.includes(hero)) continue;
 
-    const nearbyCreature = state.creatures.find(creature => manhattanDistance(creature, hero) <= 1);
+    if (processHeroEscape(state, hero, events)) continue;
+
+    const nearbyCreature = hero.escaping ? undefined : state.creatures.find(creature => manhattanDistance(creature, hero) <= 1);
     if (nearbyCreature) {
       hero.progress += dt;
       const definition = heroDefinitions[hero.kind];
@@ -156,6 +158,17 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       }
     }
   }
+}
+
+function processHeroEscape(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
+  if (!hero.escaping || hero.row !== HERO_ENTRY.row || hero.col !== HERO_ENTRY.col) return false;
+
+  state.heroes = state.heroes.filter(item => item !== hero);
+  const definition = heroDefinitions[hero.kind];
+  const rumorDelta = definition.escapeRumor ?? 0;
+  state.resources.rumor += rumorDelta;
+  events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: hero.kind, stolenLoot: hero.stolenLoot ?? 0, rumorDelta });
+  return true;
 }
 
 function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEvent[]): void {
@@ -235,13 +248,28 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
 
 function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2) {
   hero.hp -= amount;
-  if (hero.hp > 0) return;
+  if (hero.hp > 0) {
+    triggerMoraleFleeIfNeeded(hero, events);
+    return;
+  }
 
   state.heroes = state.heroes.filter(item => item !== hero);
   markHeroDefeated(state.stats, lootReward);
   state.resources.loot += lootReward;
   state.resources.rumor += rumorReward;
   events.push({ type: 'hero-defeated', heroId: hero.id, cause });
+}
+
+function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
+  const definition: HeroDefinition = heroDefinitions[hero.kind];
+  const fleeHp = definition.moraleFleeHp;
+  if (!fleeHp || hero.escaping || hero.hp > fleeHp) return;
+
+  hero.escaping = true;
+  hero.objective = HERO_ENTRY;
+  hero.progress = 0;
+  events.push({ type: 'hero-fleeing', heroId: hero.id, heroKind: hero.kind, at: { row: hero.row, col: hero.col }, hp: hero.hp });
+  events.push({ type: 'message', text: `${heroDefinitions[hero.kind].label} morale broke — they are fleeing toward the entry.` });
 }
 
 function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[]) {

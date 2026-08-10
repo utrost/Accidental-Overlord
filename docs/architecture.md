@@ -48,7 +48,7 @@ Current source files:
 - `src/ui/tutorialView.ts`
   - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
-  - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout escapes.
+  - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout/fighter morale escapes.
 - `src/ui/trapView.ts`
   - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
 - `src/ui/tileFocusView.ts`

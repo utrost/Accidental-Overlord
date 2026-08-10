@@ -455,6 +455,11 @@ class GameScene extends Phaser.Scene {
         this.message = event.cause === trapDefinitions['spike-trap'].label
           ? `Hero defeated by ${event.cause}. No loot recovered from the trap.`
           : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
+      } else if (event.type === 'hero-fleeing') {
+        const sprite = this.heroSprites.get(event.heroId);
+        sprite?.setFillStyle(0xff8f66, 1).setStrokeStyle(3, 0xffffff);
+        this.showAlert(event.at.row, event.at.col, 'FLEE');
+        this.message = 'A badly hurt fighter is fleeing. Stop them before panic becomes rumor.';
       } else if (event.type === 'trap-triggered') {
         this.showAlert(event.at.row, event.at.col, `-${event.damage}`);
         this.cameras.main.shake(50, 0.002);

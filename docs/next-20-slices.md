@@ -260,6 +260,8 @@ Status: landed. `hero-escaped` events now carry hero kind, stolen Loot, and Rumo
 
 ### Slice 11 — Morale/fleeing spike
 
+Status: landed. Fighters now have one deterministic morale rule: if they survive damage at 2 HP or lower, they switch to escaping, show `FLEE`, and raise Rumor +1 if they make it back to the entry. No full morale meter was added.
+
 **Question:** Does one simple morale rule add drama without simulation sprawl?
 
 **Player outcome:** Some heroes flee, creating a different kind of danger if they escape.
@@ -282,6 +284,8 @@ Status: landed. `hero-escaped` events now carry hero kind, stolen Loot, and Rumo
 **Exit criteria:** One tested flee condition creates a readable escape threat.
 
 ### Slice 12 — Inspector/Bureaucrat design-only spike
+
+Status: landed. `docs/inspector-bureaucrat-spike.md` defines objective, spawn condition, consequence, counterplay, and recommends deferring Inspector implementation until after the five-wave vertical slice is playable.
 
 **Question:** Is the comic inspector role worth building soon?
 
@@ -379,6 +383,8 @@ Status: landed. `src/phaser/entityPresentation.ts` now defines tested hero/creat
 ## Phase E — Toward a five-wave vertical slice
 
 ### Slice 16 — Five-wave scenario contract
+
+Status: landed. `src/simulation/fiveWaveContract.ts` and `docs/five-wave-scenario-contract.md` define the tested setup → first thief pressure → combined specialist pressure → climax pressure → final hold curve, with boss/elite deferred.
 
 **Question:** What exactly is a complete short run?
 
@@ -491,13 +497,10 @@ Status: landed. `src/phaser/entityPresentation.ts` now defines tested hero/creat
 
 ## Suggested implementation order
 
-1. Slice 11 — Morale/fleeing spike
-2. Slice 12 — Inspector/Bureaucrat design-only spike
-3. Slice 16 — Five-wave scenario contract
-4. Slice 17 — Run ending text v1
-5. Slice 18 — Title/start overlay v1
-6. Slice 19 — Sound effects feasibility spike
-7. Slice 20 — Low-poly art direction spike v1
+1. Slice 17 — Run ending text v1
+2. Slice 18 — Title/start overlay v1
+3. Slice 19 — Sound effects feasibility spike
+4. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

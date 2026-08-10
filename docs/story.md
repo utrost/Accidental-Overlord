@@ -70,6 +70,7 @@ Keep it lightweight:
 - A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
 - One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout composition and reachable Treasury/trap pressure.
 - Short defeat/survival barks.
+- Role-specific escape aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
 - End-of-run summary as rumor text.
 
@@ -91,6 +92,7 @@ Broader future examples:
 - "The village calls it a crypt now. The farmer calls it downstairs."
 - "A knight demands lawful inspection of the turnip cellar."
 - "A survivor reports organized rats. The Crown is concerned."
+- "A fighter runs home wheezing about tactical turnips. Nobody believes the turnips are tactical."
 - "The treasury is now visible from the road. This may have been a mistake."
 - "A rumor says the cellar contains the First Turnip. The farmer insists it is just a box."
 - "The heroes shout, 'Relinquish the relic!' The farmer checks whether they mean the turnips."
