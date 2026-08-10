@@ -6,6 +6,7 @@ import { createPrepRiskView } from './prepRiskView';
 import { createWavePreviewView } from './wavePreviewView';
 import { createMonsterAttractionView } from '../simulation/monsterAttraction';
 import { createTutorialView } from './tutorialView';
+import { createRunEndingView } from './runEndingView';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
@@ -16,6 +17,7 @@ export type HudViewInput = {
 };
 
 export function createHudLines({ state, mode, compact }: HudViewInput): string[] {
+  const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state) : null;
   const summary = `Def:${state.stats.heroesDefeated} Rats:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
   const rooms = getRoomCounts(state.rooms);
   const guardZoneCount = state.guardZones.flat().filter(Boolean).length;
@@ -38,11 +40,12 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
-        [roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
+        [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
         `Phase: ${state.phase}   Mode: ${mode.toUpperCase()}   ${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
+        ...(ending ? [ending.title, ending.summary, ending.prompt] : []),
         `${roomSummary}   ${summary}   Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
         threatSummary,
         ...(tutorial.intro ? [tutorial.intro] : []),
@@ -61,6 +64,7 @@ function shouldShowPrepRisk(phase: GamePhase): boolean {
 function compactPhase(phase: GamePhase): string {
   if (phase === 'wave-active') return 'WAVE';
   if (phase === 'wave-complete') return 'DONE';
+  if (phase === 'run-won') return 'WON';
   if (phase === 'game-over') return 'OVER';
   return 'PREP';
 }

@@ -448,6 +448,25 @@ describe('updateSimulation', () => {
     expect(secondEvents).not.toContainEqual({ type: 'wave-complete', wave: 1 });
   });
 
+  it('switches to run-won after the fifth scheduled wave resolves', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 5;
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [];
+
+    const firstEvents = updateSimulation(state, 0);
+    const secondEvents = updateSimulation(state, 0);
+
+    expect(state.phase).toBe('run-won');
+    expect(state.stats.wavesSurvived).toBe(5);
+    expect(firstEvents).toContainEqual({ type: 'wave-complete', wave: 5 });
+    expect(firstEvents).toContainEqual({ type: 'run-won', wave: 5 });
+    expect(firstEvents).toContainEqual({ type: 'message', text: 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.' });
+    expect(secondEvents).toEqual([]);
+  });
+
   it('attracts rats once when a wave completes and the dungeon has enough attraction', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';

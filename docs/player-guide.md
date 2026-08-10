@@ -6,6 +6,8 @@ This is the player-facing guide for the current greybox prototype. It explains h
 
 Protect the **Turnip Box** at the center of the cellar.
 
+The current short-run goal is to survive **five waves**. If wave 5 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
+
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
 - **Fighters** go for the Turnip Box.

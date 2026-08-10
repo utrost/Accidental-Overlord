@@ -227,6 +227,7 @@ type SimEvent =
   | { type: 'creature-moved'; creatureId: string; to: GridPoint }
   | { type: 'heart-damaged'; amount: number }
   | { type: 'wave-complete'; wave: number }
+  | { type: 'run-won'; wave: number }
   | { type: 'game-over' };
 ```
 

@@ -72,7 +72,7 @@ Keep it lightweight:
 - Short defeat/survival barks.
 - Role-specific escape aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
-- End-of-run summary as rumor text.
+- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 5 with the Turnip Box intact and losing because the Turnip Box was smashed.
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
 

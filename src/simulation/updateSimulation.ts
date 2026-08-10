@@ -12,7 +12,7 @@ import type { SimEvent } from './events';
 import type { CreatureState, GameState, HeroState } from './state';
 
 export function updateSimulation(state: GameState, dt: number): SimEvent[] {
-  if (state.phase === 'game-over') return [];
+  if (state.phase === 'game-over' || state.phase === 'run-won') return [];
 
   const events: SimEvent[] = [];
   updateCreatures(state, dt, events);
@@ -298,9 +298,14 @@ function completeWaveIfReady(state: GameState, events: SimEvent[]) {
   const result = finishWave(state.resources, state.stats, state.wave);
   if (!result.completed) return;
 
-  state.phase = 'wave-complete';
-  const attraction = attractMonstersAfterWave(state);
+  state.phase = state.wave >= 5 ? 'run-won' : 'wave-complete';
+  const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
+  if (state.phase === 'run-won') {
+    events.push({ type: 'run-won', wave: state.wave });
+    events.push({ type: 'message', text: 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.' });
+    return;
+  }
   events.push(...attraction.events);
   const attractionText = attraction.attracted > 0 ? ` ${attraction.message}` : '';
   events.push({ type: 'message', text: `${result.message}${attractionText} Press SPACE for the next wave.` });

@@ -22,6 +22,7 @@ export type PlacementCommand = Extract<
 >;
 
 export type PlacementFailureReason =
+  | 'terminal-phase'
   | 'out-of-bounds'
   | 'not-rock'
   | 'not-adjacent-to-dungeon'
@@ -41,6 +42,7 @@ export type PlacementFailureReason =
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
 
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
+  'terminal-phase': 'The run is over. Press C or RESET before changing the cellar.',
   'out-of-bounds': 'Outside the dungeon grid.',
   'not-rock': 'Needs an undug rock tile.',
   'not-adjacent-to-dungeon': 'Dig from an existing corridor or room.',
@@ -74,6 +76,7 @@ export function describePlacementCommandFailure(
 }
 
 export function validatePlacement(state: GameState, command: PlacementCommand): PlacementResult {
+  if (state.phase === 'run-won' || state.phase === 'game-over') return fail('terminal-phase');
   if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
 
   if (command.type === 'dig') return validateDig(state, command.row, command.col);

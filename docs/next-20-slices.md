@@ -408,6 +408,8 @@ Status: landed. `src/simulation/fiveWaveContract.ts` and `docs/five-wave-scenari
 
 ### Slice 17 — Run ending text v1
 
+Status: landed. Completing wave 5 now switches the simulation to `run-won`, emits a tested `run-won` event, shows renderer-free win text in desktop/compact HUDs, and keeps the existing Turnip Box `game-over` loss text separate.
+
 **Question:** Can the game conclude a short run with the right tone?
 
 **Player outcome:** Surviving the target wave produces a satisfying farmer/overlord punchline.
@@ -497,10 +499,9 @@ Status: landed. `src/simulation/fiveWaveContract.ts` and `docs/five-wave-scenari
 
 ## Suggested implementation order
 
-1. Slice 17 — Run ending text v1
-2. Slice 18 — Title/start overlay v1
-3. Slice 19 — Sound effects feasibility spike
-4. Slice 20 — Low-poly art direction spike v1
+1. Slice 18 — Title/start overlay v1
+2. Slice 19 — Sound effects feasibility spike
+3. Slice 20 — Low-poly art direction spike v1
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

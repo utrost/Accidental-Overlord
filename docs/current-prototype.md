@@ -221,6 +221,7 @@ Current phases:
 - `preparing`
 - `wave-active`
 - `wave-complete`
+- `run-won`
 - `game-over`
 
 Rules:
@@ -232,7 +233,8 @@ Rules:
 5. Heroes spawn over time.
 6. Wave completes when all scheduled heroes have spawned and no heroes remain.
 7. Aftermath reward grants Loot and Materials.
-8. If the Turnip Box reaches zero HP, game over locks further build actions until reset.
+8. If wave 5 completes, the phase becomes `run-won`; the HUD shows a tested survival summary and build/wave actions stay locked until reset.
+9. If the Turnip Box reaches zero HP, game over locks further build actions until reset and shows separate loss text.
 
 ### Five-wave contract
 
@@ -242,7 +244,8 @@ Rules:
 - Wave 3 combines thief and scout pressure.
 - Wave 4 is the current specialist climax.
 - Wave 5 is the final hold at the current 10-hero cap.
-- Boss/elite and Inspector/Bureaucrat roles are explicitly deferred until this five-wave contract is playable end-to-end.
+- Surviving wave 5 now ends the short run in `run-won` rather than preparing wave 6.
+- Boss/elite and Inspector/Bureaucrat roles are explicitly deferred until the five-wave run ending is proven useful enough to need another climax.
 
 ## Current rendering
 
@@ -257,6 +260,7 @@ Rules:
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
 - Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
 - When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
+- When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.

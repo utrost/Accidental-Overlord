@@ -89,8 +89,8 @@ Current responsibilities still concentrated in one file:
 - path preview
 - entity spawn presentation specs and movement offsets now come from `src/phaser/entityPresentation.ts`; actual sprite creation/tweens still happen in `src/main.ts`
 - entity sprite/label tween reactions to simulation events
-- scene-side wave start orchestration and game-over/reset UI behavior
-- game-over handling
+- scene-side wave start orchestration and run-won/game-over/reset UI behavior
+- run-won/game-over handling
 
 Why it matters:
 

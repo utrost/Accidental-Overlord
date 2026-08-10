@@ -39,7 +39,7 @@ import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
-import type { CreatureKind, CreatureState, GameState, HeroState } from './simulation/state';
+import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
 import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec } from './phaser/entityPresentation';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
@@ -54,7 +54,6 @@ import { createPlayerPlacementCommand, describePlayerPlacementResult, type Playe
 import { createTileFocusView } from './ui/tileFocusView';
 import './style.css';
 
-type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
 type Rat = CreatureState;
 type Hero = HeroState;
 
@@ -222,6 +221,11 @@ class GameScene extends Phaser.Scene {
     if (this.focusedTile?.row === tile.row && this.focusedTile.col === tile.col) return;
     this.focusedTile = tile;
     const state = this.toSimulationState();
+    if (state.phase === 'run-won' || state.phase === 'game-over') {
+      this.drawTileFocus(tile, 0xffd86b);
+      this.updateHud();
+      return;
+    }
     if (this.mode === 'guard') {
       const focus = createGuardZonePreviewView(state, tile);
       this.message = focus.message;
@@ -298,7 +302,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private startWave() {
-    if (this.phase === 'game-over') return;
+    if (this.phase === 'game-over' || this.phase === 'run-won') return;
     if (this.phase === 'wave-active') {
       this.message = 'A wave is already in the cellar. Let the system resolve first.';
       return;
@@ -334,7 +338,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
-    if (this.phase === 'game-over') return;
+    if (this.phase === 'game-over' || this.phase === 'run-won') return;
     const objective = this.getHeroObjective(kind);
     const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, objective.row, objective.col);
     if (path.length === 0) {
@@ -388,7 +392,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private executePlayerPlacementCommand(mode: PlayerPlacementMode, tile: GridPoint) {
-    if (this.phase === 'game-over') return;
+    if (this.phase === 'game-over' || this.phase === 'run-won') return;
     const state = this.toSimulationState();
     const command = createPlayerPlacementCommand(state, mode, tile);
     const options = command.type === 'place-creature'
@@ -500,6 +504,8 @@ class GameScene extends Phaser.Scene {
           : `SWARM: rats surrounded a hero for +${event.damageBonus} bite damage.`;
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
+      } else if (event.type === 'run-won') {
+        this.message = 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
       } else if (event.type === 'game-over') {
         this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';
       } else if (event.type === 'message') {
@@ -702,7 +708,9 @@ class GameScene extends Phaser.Scene {
   private setMode(mode: Mode) {
     this.mode = mode;
     this.panPointer = undefined;
-    this.message = createModeMessage(mode, createModeMessageContext(this.rooms, this.rats.length));
+    if (this.phase !== 'run-won' && this.phase !== 'game-over') {
+      this.message = createModeMessage(mode, createModeMessageContext(this.rooms, this.rats.length));
+    }
     this.updateTouchButtons();
     if (this.focusedTile) {
       const focused = this.focusedTile;

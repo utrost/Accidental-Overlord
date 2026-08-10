@@ -116,6 +116,23 @@ describe('applyGameCommand', () => {
     expect(result.message).toBe('Rat stationed without a guard zone because all zones are full. It will fight autonomously if heroes pass nearby.');
   });
 
+  it('rejects placement commands in terminal run phases without mutating state', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    const before = { ...state.resources };
+
+    const result = applyGameCommand(state, { type: 'dig', row: 1, col: 0 });
+
+    expect(result).toEqual({
+      ok: false,
+      reason: 'terminal-phase',
+      message: 'The run is over. Press C or RESET before changing the cellar.',
+      events: [{ type: 'message', text: 'The run is over. Press C or RESET before changing the cellar.' }],
+    });
+    expect(state.tiles[1][0].kind).toBe('rock');
+    expect(state.resources).toEqual(before);
+  });
+
   it('rejects direct goblin placement instead of silently creating a rat', () => {
     const state = createInitialGameState();
     const beforeLoot = state.resources.loot;

@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../simulation/state';
+import { createRunEndingView } from './runEndingView';
+
+describe('run ending view model', () => {
+  it('summarizes a survived five-wave run with farmer-overlord tone and concrete stats', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    state.wave = 5;
+    state.stats.wavesSurvived = 5;
+    state.stats.heroesDefeated = 14;
+    state.stats.ratsLost = 3;
+    state.resources.rumor = 22;
+    state.heartHp = 9;
+
+    expect(createRunEndingView(state)).toEqual({
+      title: 'Run survived: five waves held',
+      summary: 'The Turnip Box survived wave 5 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.',
+      prompt: 'The farmer calls this a normal cellar incident. Everyone else is updating the maps. Press C or RESET to start over.',
+    });
+  });
+
+  it('summarizes Turnip Box loss separately from a survived run', () => {
+    const state = createInitialGameState();
+    state.phase = 'game-over';
+    state.wave = 3;
+    state.stats.wavesSurvived = 2;
+    state.heartHp = 0;
+
+    expect(createRunEndingView(state)).toEqual({
+      title: 'Run lost: Turnip Box smashed',
+      summary: 'The cellar held for 2 waves before the heroes reached the turnips.',
+      prompt: 'The heroes are confused but victorious. Press C or RESET to try a better floor plan.',
+    });
+  });
+});

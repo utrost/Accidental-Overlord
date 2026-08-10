@@ -18,11 +18,12 @@ For a player-facing walkthrough, see [Player Guide](player-guide.md).
 
 ## Phases
 
-The prototype has four phases:
+The prototype has five phases:
 
 - `preparing` — player can dig, build, place rats, place traps, and start a wave.
 - `wave-active` — heroes spawn and the autonomous simulation resolves.
 - `wave-complete` — wave has finished; starting the next wave is allowed.
+- `run-won` — wave 5 has been survived; build/wave actions are locked until reset.
 - `game-over` — the Turnip Box was destroyed; build actions are locked until reset.
 
 ## Starting state
@@ -84,6 +85,7 @@ Touch gestures:
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
+- During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, or fired-trap rearm needs. Placement clicks may immediately replace the hint with the action result.
@@ -539,7 +541,7 @@ Next-wave preview:
 - Uses `effectiveRumor = current Rumor + Treasury wave-start pressure`, matching base Treasury tile Rumor plus the connected-vault footprint bonus before the wave plan is created.
 - Uses current reachable Treasury count and current reachable armed trap count.
 - If Treasury/trap targets exist but are unreachable, the reason line reports them as total-but-not-reachable and they do not attract specialists.
-- Hidden during `wave-active` and `game-over`.
+- Hidden during `wave-active`, `run-won`, and `game-over`.
 
 Wave size formula:
 
@@ -559,17 +561,19 @@ Hero composition:
 Wave completion:
 
 - Occurs when all scheduled wave heroes have spawned and no heroes remain.
-- Phase changes to `wave-complete`.
+- Phase changes to `wave-complete` for waves 1–4.
 - Wave aftermath reward is paid once.
 - Monster attraction is checked once and can add passive free rats and Goblin Stabbers before the next prep phase continues.
-- Starting another wave is allowed.
+- Completing wave 5 changes phase to `run-won`, emits a `run-won` event, skips passive monster attraction, and locks build/wave actions until reset.
+- The `run-won` HUD states that the Turnip Box survived wave 5, reports remaining Box HP, defeated heroes, lost defenders, and current Rumor, then prompts `C` or `RESET`.
+- Starting another wave is allowed after waves 1–4.
 
 ## Turnip Box and game over
 
 - Turnip Box starting HP: 20.
 - Fighters damage the Turnip Box for 1 per attack when standing on the Turnip Box tile.
 - If Turnip Box HP reaches 0, phase becomes `game-over`.
-- Build actions return early in `game-over`.
+- Build actions return early in `game-over` and `run-won`.
 - `C` or `RESET` starts a fresh prototype state.
 
 ## HUD counters
@@ -597,8 +601,9 @@ Desktop HUD shows:
 - prep risk summary during `preparing` and `wave-complete`: Treasury Loot at risk, armed/fired trap counts, Materials needed to rearm all fired traps, and Scout risk when the next wave can include Scouts
 - next-wave preview during `preparing` and `wave-complete`: `Next wave: ...` plus a desktop `Why: ...` line explaining wave number, effective Rumor, reachable Treasury count, and reachable armed trap count; compact HUD includes the `Next wave:` summary on its second line
 - monster-attraction summary during `preparing` and `wave-complete`: `Attraction: ...` plus a desktop factor breakdown for Lair habitat, connected Lair bonus, Treasury bait, and Guard safety
+- ending summary during `run-won` and `game-over`: title, outcome-specific summary, and reset prompt from `src/ui/runEndingView.ts`
 
-Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, monster-attraction summary, and next-wave summary on the second line when applicable.
+Compact HUD shows the same core state in abbreviated form and includes the active threat summary, prep risk summary, monster-attraction summary, next-wave summary, or ending summary on the second line when applicable.
 
 ## Known intentional simplifications
 
@@ -611,7 +616,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 - No sound.
 - No automated browser interaction tests.
 - No path-cost steering around defenders.
-- No morale.
+- No full morale system; only the fighter low-HP fleeing spike exists.
 - No Food or Labor resource in the playable prototype.
 - No creature upkeep.
 - No hero armor, morale, ranged attacks, party support, or inventory.

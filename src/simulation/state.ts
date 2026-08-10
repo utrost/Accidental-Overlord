@@ -18,7 +18,7 @@ import {
   type TrapGrid,
 } from '../gameLogic';
 
-export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'game-over';
+export type GamePhase = 'preparing' | 'wave-active' | 'wave-complete' | 'run-won' | 'game-over';
 export type CreatureKind = CreatureContentId;
 export type EntityId = string;
 

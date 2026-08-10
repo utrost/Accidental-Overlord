@@ -168,9 +168,10 @@ Recently landed follow-ups:
 - **Morale/fleeing spike** — badly hurt fighters now have one scoped morale rule: they can flee toward the entry and raise Rumor if they escape.
 - **Inspector/Bureaucrat design spike** — Inspectors are documented as a planned comic specialist with objective/spawn/consequence/counterplay, with a recommendation to defer implementation until after the five-wave slice.
 - **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until the contract is playable.
+- **Run-ending states v1** — wave 5 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
 
 Recommended next order:
 
-1. **Run-ending states v1** — distinguish five-wave survival from Turnip Box loss with tested summary text.
+1. **Title/start overlay v1** — add a small entry/restart overlay now that the run can conclude.
 2. **Five-wave preview/readability pass** — expose where the current wave sits in the five-step contract.
-3. **Final-hold balance smoke** — tune wave 5 pressure only after the ending state exists.
+3. **Final-hold balance smoke** — tune wave 5 pressure against the new `run-won` endpoint.

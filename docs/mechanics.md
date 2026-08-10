@@ -187,7 +187,7 @@ Possible later rules:
 
 ## Five-wave contract
 
-The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md) and backed by renderer-free tests. Bosses, elites, and Inspectors should stay deferred until this short run can be completed and ended cleanly.
+The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md), backed by renderer-free tests, and now ends in `run-won` when wave 5 is survived. Bosses, elites, and Inspectors should stay deferred until the ended short run proves it needs another climax.
 
 ## MVP mechanics target
 

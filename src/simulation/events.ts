@@ -36,6 +36,7 @@ export type SimEvent =
   }
   | { type: 'heart-damaged'; amount: number }
   | { type: 'wave-complete'; wave: number }
+  | { type: 'run-won'; wave: number }
   | { type: 'game-over' };
 
 export function makeMessageEvent(text: string): SimEvent {
