@@ -1,0 +1,132 @@
+import type { HeroContentId } from '../content/heroes';
+import type { CommandResult } from './commands';
+import { runPlaytestWave, type PlaytestWaveSummary } from './playtestHarness';
+import { playtestRecipes, type PlaytestRecipe } from './playtestRecipes';
+import { createInitialGameState, type GameState } from './state';
+
+export type PlaytestRecipeRun = {
+  recipe: PlaytestRecipe;
+  setupResults: CommandResult[];
+  afterWaveResults: Record<number, CommandResult[]>;
+  summaries: PlaytestWaveSummary[];
+  finalPhase: GameState['phase'];
+};
+
+export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = 5): PlaytestRecipeRun {
+  const state = createInitialGameState();
+  const setupResults = recipe.setup(state);
+  const afterWaveResults: Record<number, CommandResult[]> = {};
+  const summaries: PlaytestWaveSummary[] = [];
+
+  for (let index = 0; index < maxWaves && state.phase !== 'game-over' && state.phase !== 'run-won'; index += 1) {
+    const summary = runPlaytestWave(state);
+    summaries.push(summary);
+    if (isTerminalPhase(summary.phase)) break;
+    const results = recipe.afterWave?.(state, summary.wave) ?? [];
+    if (results.length > 0) afterWaveResults[summary.wave] = results;
+  }
+
+  return { recipe, setupResults, afterWaveResults, summaries, finalPhase: state.phase };
+}
+
+export function runDefaultPlaytestRecipes(maxWaves = 5): PlaytestRecipeRun[] {
+  return playtestRecipes.map(recipe => runPlaytestRecipe(recipe, maxWaves));
+}
+
+export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes()): string {
+  const generated = new Date().toISOString().slice(0, 10);
+  const lines = [
+    '# Playtest Balance Report',
+    '',
+    `Generated: ${generated}`,
+    '',
+    'This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.',
+    '',
+    '## Recipe purposes',
+    '',
+    ...runs.flatMap(run => [`- **${run.recipe.label}** (` + '`' + `${run.recipe.id}` + '`' + `): ${run.recipe.purpose}`, setupFailureLine(run), ...afterWaveFailureLines(run)].filter(Boolean) as string[]),
+    '',
+    '## Wave summaries',
+    '',
+    '| Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |',
+    '|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
+  ];
+
+  for (const run of runs) {
+    for (const summary of run.summaries) {
+      lines.push([
+        escapeCell(run.recipe.label),
+        String(summary.wave),
+        escapeCell(formatHeroMix(summary.heroKinds)),
+        escapeCell(summary.phase),
+        String(summary.heartHp),
+        String(summary.loot),
+        String(summary.materials),
+        String(summary.rumor),
+        String(summary.defeated),
+        String(summary.escaped),
+        String(summary.ratsLost),
+        escapeCell(formatNotableEvents(summary.eventTypes)),
+      ].join(' | ').replace(/^/, '| ').replace(/$/, ' |'));
+    }
+    if (run.summaries.length === 0) {
+      lines.push(`| ${escapeCell(run.recipe.label)} | - | - | ${run.finalPhase} | - | - | - | - | - | - | - | no wave run |`);
+    }
+  }
+
+  lines.push(
+    '',
+    '## Reading the table',
+    '',
+    '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
+    '- **First-wave recipe only** proves onboarding, not the whole run. Later failure is acceptable unless wave 1 regresses.',
+    '- **Staged defense** is the current solo-tuning baseline for deciding whether wave 5 needs balance changes.',
+    '',
+  );
+
+  return `${lines.join('\n')}\n`;
+}
+
+function isTerminalPhase(phase: GameState['phase']): boolean {
+  return phase === 'game-over' || phase === 'run-won';
+}
+
+function setupFailureLine(run: PlaytestRecipeRun): string | null {
+  const failures = run.setupResults.filter(result => !result.ok);
+  if (failures.length === 0) return null;
+  return `  - Setup failures: ${failures.map(failure => failure.message).join('; ')}`;
+}
+
+function afterWaveFailureLines(run: PlaytestRecipeRun): string[] {
+  return Object.entries(run.afterWaveResults).flatMap(([wave, results]) => {
+    const failures = results.filter(result => !result.ok);
+    return failures.length > 0
+      ? [`  - After wave ${wave} failures: ${failures.map(failure => failure.message).join('; ')}`]
+      : [];
+  });
+}
+
+function formatHeroMix(kinds: HeroContentId[]): string {
+  if (kinds.length === 0) return 'none';
+  const counts = kinds.reduce<Record<HeroContentId, number>>((acc, kind) => {
+    acc[kind] += 1;
+    return acc;
+  }, { fighter: 0, thief: 0, scout: 0 });
+  return [
+    counts.fighter > 0 ? `F${counts.fighter}` : '',
+    counts.thief > 0 ? `T${counts.thief}` : '',
+    counts.scout > 0 ? `S${counts.scout}` : '',
+  ].filter(Boolean).join(' ');
+}
+
+function formatNotableEvents(eventTypes: PlaytestWaveSummary['eventTypes']): string {
+  const interesting = ['heart-damaged', 'hero-escaped', 'trap-triggered', 'trap-disarmed', 'run-won'] as const;
+  const counts = interesting
+    .map(type => [type, eventTypes.filter(event => event === type).length] as const)
+    .filter(([, count]) => count > 0);
+  return counts.length > 0 ? counts.map(([type, count]) => `${type}×${count}`).join(', ') : 'none';
+}
+
+function escapeCell(value: string): string {
+  return value.replace(/\|/g, '\\|');
+}

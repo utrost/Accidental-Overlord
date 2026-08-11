@@ -1,23 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
-import { applyGameCommand } from './commands';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { runPlaytestWave, runPlaytestWaves } from './playtestHarness';
-import { createInitialGameState, type GameState } from './state';
-
-function applyPostWaveDefenseUpgrade(state: GameState): void {
-  const commands = [
-    applyGameCommand(state, { type: 'dig', row: 1, col: 6 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 6 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 7 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 8 }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 7, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
-  ];
-
-  expect(commands.map(command => command.ok)).toEqual([true, true, true, true, true, true, true]);
-}
+import { applyPostWaveDefenseUpgrade } from './playtestRecipes';
+import { createInitialGameState } from './state';
 
 describe('playtest harness balance probes', () => {
   it('records an undefended live-run baseline as a bad-layout loss', () => {
@@ -56,7 +42,8 @@ describe('playtest harness balance probes', () => {
     const waveOne = runPlaytestWave(state);
     expect(waveOne).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
 
-    applyPostWaveDefenseUpgrade(state);
+    const upgrade = applyPostWaveDefenseUpgrade(state);
+    expect(upgrade.map(command => command.ok)).toEqual([true, true, true, true, true, true, true]);
     const laterSummaries = runPlaytestWaves(state, 4);
     const summaries = [waveOne, ...laterSummaries];
 

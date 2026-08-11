@@ -174,9 +174,10 @@ Recently landed follow-ups:
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
+- **Playtest harness summary output** — `npm run playtest:report -- docs/playtest-notes/<file>.md` now generates a deterministic Markdown wave table for named recipes; the first report shows both first-wave-only and staged-defense baselines currently collapse on wave 2.
 
 Recommended next order:
 
-1. **Expand playtest harness output** — add Markdown/JSON wave summary output for a few named recipes so balance can be compared without external testers.
-2. **Final-hold balance pass** — use the harness output and live smoke to tune whether wave 5 feels like a climax instead of a cliff.
-3. **Post-playtest polish candidate** — choose between low-poly entity silhouettes or broader sound/settings.
+1. **Wave-2 survivability/balance pass** — make the staged-defense baseline reach at least wave 3 before worrying about final hold.
+2. **Expand named recipes** — add trap-heavy and treasury-heavy report scenarios once wave 2 is not an immediate cliff.
+3. **Post-balance polish candidate** — choose between low-poly entity silhouettes or broader sound/settings.

@@ -558,10 +558,36 @@ Status: landed. Title/restart cards now hide the background HUD and compact cont
 
 **Exit criteria:** Title/restart cards no longer show competing HUD text behind them, and initial prep HUD keeps only core counters/tutorial lines before wave 1.
 
+### Slice 23 — Playtest harness summary output
+
+Status: landed. `src/simulation/playtestReport.ts` runs named recipes through the deterministic harness and formats a Markdown wave-summary table. `npm run playtest:report -- docs/playtest-notes/<file>.md` writes the report; the first checked-in output is [2026-08-11 Balance Report](playtest-notes/2026-08-11-balance-report.md).
+
+**Question:** Can we compare balance envelopes before more human playtest notes exist?
+
+**Player outcome:** Tuning decisions can target the first actual cliff instead of guessing about wave 5.
+
+**Implementation notes:**
+
+- Keep named recipes explicit and deterministic.
+- Report wave, hero mix, result phase, Turnip Box HP, resources, defeated/escaped counts, rats lost, and notable events.
+- Check one generated report into `docs/playtest-notes/` whenever the balance envelope changes intentionally.
+- Treat generated output as evidence, not a pass/fail oracle.
+
+**Files likely touched:**
+
+- `src/simulation/playtestReport.ts`
+- `src/simulation/playtestReport.test.ts`
+- `src/simulation/playtestRecipes.ts`
+- `scripts/generate-playtest-report.mjs`
+- `package.json`
+- `docs/playtest-notes/*.md`
+
+**Exit criteria:** A command produces a Markdown report for named recipes, tests assert key report content, and the latest report is linked from the README.
+
 ## Suggested implementation order
 
-1. Expand playtest harness output into a tiny Markdown/JSON balance table for several named recipes.
-2. Use the harness output for a final-hold balance pass.
+1. Wave-2 survivability/balance pass: the current generated report shows staged defense still loses on wave 2, so make that baseline reach at least wave 3 before final-hold tuning.
+2. Add trap-heavy and treasury-heavy named recipes once wave 2 is not an immediate cliff.
 3. After more notes exist, choose between low-poly entity silhouettes or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
