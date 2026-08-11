@@ -55,6 +55,8 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Code Quality Review](docs/code-quality-review.md) — current architecture risks and prioritized refactor plan.
 - [Inspector/Bureaucrat Design Spike](docs/inspector-bureaucrat-spike.md) — planned specialist role, counterplay, and recommendation to defer until after the 5-wave slice.
 - [Five-Wave Scenario Contract](docs/five-wave-scenario-contract.md) — tested short-run pressure curve through final hold and `run-won` ending.
+- [Playtest Report Template](docs/playtest-report-template.md) — short form for solo dogfooding, hallway tests, and remote notes.
+- [Live Dogfood Notes](docs/playtest-notes/2026-08-10-live-dogfood.md) — first solo QA pass on the simiono.com build.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

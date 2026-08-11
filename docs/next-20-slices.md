@@ -503,11 +503,39 @@ Status: landed as a minimal tile-family spike. `src/phaser/tileFacetRenderer.ts`
 
 **Exit criteria:** One small asset set proves the style direction and remains readable with HUD/path overlays.
 
+## Phase F — Solo dogfood and post-playtest triage
+
+### Slice 21 — Solo dogfood + playtest harness
+
+Status: landed. The repo now has a reusable [Playtest Report Template](playtest-report-template.md), first [Live Dogfood Notes](playtest-notes/2026-08-10-live-dogfood.md), and `src/simulation/playtestHarness.ts` with deterministic wave-summary probes for undefended, documented first-wave recipe, and staged-layout baselines.
+
+**Question:** What can we learn before external playtesters are available?
+
+**Player outcome:** The next improvements are driven by visible live-build issues and repeatable balance probes instead of new-feature guesses.
+
+**Implementation notes:**
+
+- Dogfood the live simiono.com build on desktop and compact/mobile.
+- Record console, layout, first-action clarity, and obvious balance/readability issues.
+- Add a short report template so later playtests are easy to collect.
+- Add deterministic wave-summary helpers for comparing candidate recipes.
+- Fix only blocking findings; otherwise leave nits as triage input.
+
+**Files likely touched:**
+
+- `docs/playtest-report-template.md`
+- `docs/playtest-notes/*.md`
+- `src/simulation/playtestHarness.ts`
+- `src/simulation/playtestHarness.test.ts`
+- `docs/roadmap.md`
+
+**Exit criteria:** A live dogfood note exists, console/layout findings are captured, and `npm run check` covers the new balance probes.
+
 ## Suggested implementation order
 
-1. Playtest the completed five-wave vertical slice on desktop and compact/mobile.
-2. Triage playtest notes into bug fixes, balance changes, and readability/art follow-ups.
-3. After playtest, choose between final-hold balance, low-poly entity silhouettes, or broader sound/settings.
+1. Fix the low-risk first-run readability nits from Slice 21 if they still feel worthwhile: hide/dim background HUD under the title card and consider decluttering wave-0 HUD lines.
+2. Expand playtest harness output into a tiny Markdown/JSON balance table for several named recipes.
+3. After more notes exist, choose between final-hold balance, low-poly entity silhouettes, or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

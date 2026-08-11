@@ -172,9 +172,10 @@ Recently landed follow-ups:
 - **Title/start overlay v1** — the prototype opens with a tested premise/start card and terminal win/loss states show one-button restart cards.
 - **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added.
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
+- **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 
 Recommended next order:
 
-1. **Manual playtest pass** — run the completed five-wave slice on desktop and compact/mobile, noting confusion, balance, audio annoyance, and visual readability.
-2. **Playtest triage** — split notes into bugs, tuning, readability, and art polish; fix bugs before adding new mechanics.
+1. **Fix first-run HUD/modal readability nits** — consider hiding advanced HUD lines under the title card and reducing wave-0 HUD density.
+2. **Expand playtest harness output** — add Markdown/JSON wave summary output for a few named recipes so balance can be compared without external testers.
 3. **Post-playtest candidate** — choose the highest-value next small slice: final-hold balance, low-poly entity silhouettes, or broader sound/settings.
