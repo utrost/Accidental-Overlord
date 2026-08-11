@@ -22,14 +22,12 @@ Scope: solo dogfood substitute for unavailable external playtesters. Checked liv
 
 ## Findings
 
-### Low — HUD behind title card visually competes with the modal
+### Resolved — HUD behind title card visually competed with the modal
 
 - Category: UX / visual
 - Where: title/start card, desktop and mobile.
-- Expected: title card is the only strong first-read element.
-- Actual: the underlying top-left HUD remains visible through the dim overlay. It is not interactive, but it creates visual noise behind the first-run explanation.
-- Evidence: desktop and mobile screenshots both show HUD text behind the card.
-- Suggested fix: increase overlay opacity or hide/dim the HUD layer more strongly while the title card is open.
+- Original finding: the underlying top-left HUD remained visible through the dim overlay. It was not interactive, but it created visual noise behind the first-run explanation.
+- Fix: title/restart cards now hide the background HUD and compact touch controls while shown, and the modal backdrop is stronger.
 
 ### Low — Compact title card fits, but with little side margin
 

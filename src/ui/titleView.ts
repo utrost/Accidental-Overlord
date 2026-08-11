@@ -8,6 +8,8 @@ export type TitleOverlayView = {
   body: string[];
   buttonLabel: string;
   action: TitleOverlayAction;
+  backdropAlpha: number;
+  suppressBackgroundHud: boolean;
 };
 
 export type TitleOverlayInput = {
@@ -27,6 +29,8 @@ export function createTitleOverlayView({ phase }: TitleOverlayInput): TitleOverl
       ],
       buttonLabel: 'RESET AND TRY A STRANGER CELLAR',
       action: 'reset',
+      backdropAlpha: 0.82,
+      suppressBackgroundHud: true,
     };
   }
 
@@ -40,6 +44,8 @@ export function createTitleOverlayView({ phase }: TitleOverlayInput): TitleOverl
       ],
       buttonLabel: 'RESET AND TRY AGAIN',
       action: 'reset',
+      backdropAlpha: 0.82,
+      suppressBackgroundHud: true,
     };
   }
 
@@ -53,5 +59,7 @@ export function createTitleOverlayView({ phase }: TitleOverlayInput): TitleOverl
     ],
     buttonLabel: 'START CELLAR DEFENSE',
     action: 'start',
+    backdropAlpha: 0.82,
+    suppressBackgroundHud: true,
   };
 }

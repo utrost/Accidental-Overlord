@@ -64,7 +64,7 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
-The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action.
+The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action.
 
 Touch gestures:
 
@@ -259,7 +259,7 @@ Rules:
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
 - Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, connected Treasury/Lair footprint inspection, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
 - Prep risk cues summarize Treasury Loot at risk, Lair bed occupancy/open guarded/open unguarded counts, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, occupied Lair beds can show `RAT BED`/`GOB BED`, open guarded Lair beds can show `GOB BED`, open unguarded Lair beds can show `BED`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
-- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
+- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. The first wave-0 prep screen keeps these advanced lines hidden until the player has started learning the basic dig/rat loop. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
 - Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.

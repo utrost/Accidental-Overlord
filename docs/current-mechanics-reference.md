@@ -68,7 +68,7 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
-The title/start card appears before play and blocks map clicks until dismissed. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card.
+The title/start card appears before play and blocks map clicks until dismissed. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the premise. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card.
 
 Touch gestures:
 

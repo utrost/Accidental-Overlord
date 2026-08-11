@@ -13,6 +13,8 @@ describe('title overlay view model', () => {
       ],
       buttonLabel: 'START CELLAR DEFENSE',
       action: 'start',
+      backdropAlpha: 0.82,
+      suppressBackgroundHud: true,
     });
   });
 
@@ -21,6 +23,7 @@ describe('title overlay view model', () => {
       title: 'Run survived',
       buttonLabel: 'RESET AND TRY A STRANGER CELLAR',
       action: 'reset',
+      suppressBackgroundHud: true,
     });
     expect(createTitleOverlayView({ phase: 'game-over', started: true, compact: false })).toMatchObject({
       title: 'Turnip Box smashed',

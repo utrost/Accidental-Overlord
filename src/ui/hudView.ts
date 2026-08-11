@@ -32,9 +32,9 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity} ${guardSummary}`;
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
-  const prepRiskSummary = shouldShowPrepRisk(state.phase) ? createPrepRiskView(state).summary : '';
-  const wavePreview = shouldShowPrepRisk(state.phase) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
-  const attraction = shouldShowPrepRisk(state.phase) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
+  const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state).summary : '';
+  const wavePreview = shouldShowAdvancedPrep(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
+  const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode);
 
   return compact
@@ -57,8 +57,9 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
       ];
 }
 
-function shouldShowPrepRisk(phase: GamePhase): boolean {
-  return phase === 'preparing' || phase === 'wave-complete';
+function shouldShowAdvancedPrep(state: GameState): boolean {
+  if (state.phase === 'preparing' && state.wave === 0) return false;
+  return state.phase === 'preparing' || state.phase === 'wave-complete';
 }
 
 function compactPhase(phase: GamePhase): string {

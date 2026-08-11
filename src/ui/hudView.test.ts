@@ -74,6 +74,9 @@ describe('hud view model', () => {
 
     expect(lines).toContain('Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.');
     expect(lines).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
+    expect(lines.some(line => line.includes('Next wave:'))).toBe(false);
+    expect(lines.some(line => line.includes('Attraction:'))).toBe(false);
+    expect(lines.some(line => line.includes('Prep:'))).toBe(false);
   });
 
   it('includes the intro and tutorial in compact HUD summary text', () => {
@@ -83,6 +86,8 @@ describe('hud view model', () => {
 
     expect(lines[1]).toContain('Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.');
     expect(lines[1]).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
+    expect(lines[1]).not.toContain('Next wave:');
+    expect(lines[1]).not.toContain('Attraction:');
   });
 
   it('omits prep risk from active-wave HUD lines', () => {

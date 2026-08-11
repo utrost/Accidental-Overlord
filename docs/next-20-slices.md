@@ -531,11 +531,38 @@ Status: landed. The repo now has a reusable [Playtest Report Template](playtest-
 
 **Exit criteria:** A live dogfood note exists, console/layout findings are captured, and `npm run check` covers the new balance probes.
 
+### Slice 22 — First-run HUD/modal declutter
+
+Status: landed. Title/restart cards now hide the background HUD and compact controls behind a stronger modal backdrop, and the initial wave-0 prep HUD omits advanced prep-risk, attraction, and next-wave preview lines until after the player has entered the basic loop.
+
+**Question:** Can first-run presentation stay readable without removing useful expert HUD lines later?
+
+**Player outcome:** The first screen reads as premise and tutorial instead of a stack of counters, while later prep/wave-complete states still show planning pressure.
+
+**Implementation notes:**
+
+- Keep title-card modal treatment in `src/ui/titleView.ts` so copy/action/treatment remain tested.
+- Hide background HUD/touch controls while title/restart cards are visible.
+- Suppress only wave-0 advanced HUD lines; keep them after the first wave and during wave-complete planning.
+- Browser-smoke title, first dismiss, and second `SPACE` wave start.
+
+**Files likely touched:**
+
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `src/ui/hudView.ts`
+- `src/ui/hudView.test.ts`
+- `src/main.ts`
+- `docs/current-prototype.md`
+- `docs/current-mechanics-reference.md`
+
+**Exit criteria:** Title/restart cards no longer show competing HUD text behind them, and initial prep HUD keeps only core counters/tutorial lines before wave 1.
+
 ## Suggested implementation order
 
-1. Fix the low-risk first-run readability nits from Slice 21 if they still feel worthwhile: hide/dim background HUD under the title card and consider decluttering wave-0 HUD lines.
-2. Expand playtest harness output into a tiny Markdown/JSON balance table for several named recipes.
-3. After more notes exist, choose between final-hold balance, low-poly entity silhouettes, or broader sound/settings.
+1. Expand playtest harness output into a tiny Markdown/JSON balance table for several named recipes.
+2. Use the harness output for a final-hold balance pass.
+3. After more notes exist, choose between low-poly entity silhouettes or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

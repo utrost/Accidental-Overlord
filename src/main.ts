@@ -777,12 +777,13 @@ class GameScene extends Phaser.Scene {
     const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact });
     this.titleOverlayAction = view.action;
     this.titleOverlayVisible = true;
+    this.setBackgroundHudVisible(!view.suppressBackgroundHud);
 
     const width = compact ? this.uiWidth() - 28 : Math.min(560, this.uiWidth() - 80);
     const x = this.scale.width / 2;
     const y = compact ? 84 : 120;
     const cardHeight = compact ? 300 : 330;
-    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, 0.68)
+    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
       .setScrollFactor(0).setDepth(20_000).setInteractive();
     const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.94)
       .setStrokeStyle(2, 0xffd08a, 0.86).setScrollFactor(0).setDepth(20_001);
@@ -825,6 +826,13 @@ class GameScene extends Phaser.Scene {
     this.titleOverlay.forEach(object => object.destroy());
     this.titleOverlay = [];
     this.titleOverlayVisible = false;
+    this.setBackgroundHudVisible(true);
+  }
+
+  private setBackgroundHudVisible(visible: boolean) {
+    this.hud?.setVisible(visible);
+    this.banner?.setVisible(visible);
+    this.touchButtons.forEach(button => button.setVisible(visible));
   }
 
   private ensureAudioUnlocked() {

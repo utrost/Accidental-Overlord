@@ -173,9 +173,10 @@ Recently landed follow-ups:
 - **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added.
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
+- **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
 
 Recommended next order:
 
-1. **Fix first-run HUD/modal readability nits** — consider hiding advanced HUD lines under the title card and reducing wave-0 HUD density.
-2. **Expand playtest harness output** — add Markdown/JSON wave summary output for a few named recipes so balance can be compared without external testers.
-3. **Post-playtest candidate** — choose the highest-value next small slice: final-hold balance, low-poly entity silhouettes, or broader sound/settings.
+1. **Expand playtest harness output** — add Markdown/JSON wave summary output for a few named recipes so balance can be compared without external testers.
+2. **Final-hold balance pass** — use the harness output and live smoke to tune whether wave 5 feels like a climax instead of a cliff.
+3. **Post-playtest polish candidate** — choose between low-poly entity silhouettes or broader sound/settings.
