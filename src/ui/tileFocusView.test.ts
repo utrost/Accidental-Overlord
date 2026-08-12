@@ -34,7 +34,7 @@ describe('createTileFocusView', () => {
     state.resources.loot = 7;
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Treasury footprint: 2 connected tiles; +2 base Rumor, +1 vault pressure bonus at wave start; 7 Loot at risk.');
+      .toBe('Treasury vault: 2 connected tiles, 2 entrances; +2 base Rumor +1 connected-vault pressure at wave start; 7 Loot at risk. This reads as one room, not isolated floor paint.');
   });
 
   it('explains that isolated Treasury tiles have no footprint bonus yet', () => {
@@ -44,7 +44,7 @@ describe('createTileFocusView', () => {
     state.resources.loot = 7;
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Treasury footprint: 1 connected tile; +1 Rumor at wave start; 7 Loot at risk. Connect 2+ Treasury tiles for a +1 vault pressure bonus.');
+      .toBe('Treasury vault: 1 connected tile, 1 entrance; +1 Rumor at wave start; 7 Loot at risk. This reads as one room, not isolated floor paint.');
   });
 
   it('surfaces lair footprint capacity and connected-room bonus', () => {
@@ -55,7 +55,7 @@ describe('createTileFocusView', () => {
     state.rooms[1][1] = 'lair';
 
     expect(createTileFocusView(state, { row: 1, col: 0 }).message)
-      .toBe('Lair footprint: 2 connected tiles; +2 rat capacity, +1 connected-footprint bonus; rat capacity now 5. Bed: open and unguarded — rats can arrive here; goblins prefer guarded Lair beds.');
+      .toBe('Lair burrow: 2 connected tiles, 2 entrances; beds 0 occupied / 2 open; +2 base rat capacity +1 connected-burrow bonus; total rat capacity 5. Rats and goblins treat this footprint as one habitat.');
   });
 
   it('surfaces armed spike trap danger and scout counterplay', () => {

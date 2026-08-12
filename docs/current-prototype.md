@@ -105,7 +105,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Adds one base Rumor at wave start per Treasury tile.
 - Connected Treasury footprints of two or more tiles add a small +1 vault pressure bonus at wave start.
 - Acts as an alternate thief objective and lure/liability.
-- Placement affordance text, placement messages, and pointer focus report the connected Treasury footprint size, its base Rumor/bonus pressure, and current Loot at risk.
+- Placement affordance text, placement messages, and pointer focus report the connected Treasury vault identity, entrance count, base Rumor/bonus pressure, and current Loot at risk.
 - Rectangular room shapes and room HP are not implemented yet; the current footprint rule is only orthogonal connectivity.
 
 ### Lair
@@ -115,7 +115,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Adds rat capacity.
 - Connected Lair footprints of two or more tiles add a small extra capacity bonus.
 - Current capacity formula: base capacity plus Lair tile count plus one bonus for each connected Lair footprint of at least two tiles.
-- Pointer focus reports the inspected Lair footprint size, its local capacity contribution/bonus, current total rat capacity, and the tile's bed status: occupied creature, open guarded bed, or open unguarded bed.
+- Pointer focus reports the inspected Lair burrow identity, entrance count, bed occupancy, local capacity contribution/bonus, and current total rat capacity.
 - Prep labels mark Lair beds as `RAT BED`/`GOB BED`/`BED` so passive-arrival space is visible before wave completion.
 - Adds monster attraction for passive rat/goblin arrivals after waves.
 
@@ -258,7 +258,7 @@ Rules:
 - The first low-poly visual spike is generated tile facets for rock, dug earth, and the Turnip Box. These draw broad shaded planes over the existing procedural diamonds and back off under path-preview dots so route readability stays dominant.
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
-- Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, connected Treasury/Lair footprint inspection, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
+- Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, Treasury vault identity with connected tiles/entrances/wave pressure/Loot risk, Lair burrow identity with connected tiles/entrances/bed occupancy/capacity, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
 - Prep risk cues summarize Treasury Loot at risk, Lair bed occupancy/open guarded/open unguarded counts, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, occupied Lair beds can show `RAT BED`/`GOB BED`, open guarded Lair beds can show `GOB BED`, open unguarded Lair beds can show `BED`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
 - Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. The first wave-0 prep screen keeps these advanced lines hidden until the player has started learning the basic dig/rat loop. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
 - Heroes show compact role labels above their markers: `F`, `T`, and `S`.
@@ -285,7 +285,7 @@ Rules:
 - No save/load.
 - No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed.
 - No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading, not final art.
-- No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have small prototype bonuses, but there is no full room editor/shape system.
+- No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have prototype bonuses and room-identity focus text, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
 
 ## Current test coverage
@@ -299,6 +299,7 @@ Covered by Vitest:
 - dig economy
 - room placement/costs/counts
 - rat capacity from Lair, including connected-footprint bonus
+- Treasury/Lair room identity focus text with connected tiles, entrances, pressure/capacity, and bed occupancy
 - Treasury wave Rumor, including connected-vault pressure bonus
 - guard-zone grid/placement/radius/nearest lookup and enforced new-rat assignment/rerouting capacity
 - camera zoom/pan helpers

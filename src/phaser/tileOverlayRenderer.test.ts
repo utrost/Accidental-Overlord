@@ -18,7 +18,7 @@ describe('tile overlay renderer plan', () => {
     expect(plan.previewPathKeys.has('0,0')).toBe(true);
     expect(plan.prepRiskLabels.get('0,1')?.text).toBe('RISK 18');
     expect(plan.prepRiskLabels.get('0,2')?.text).toBe('REARM 1M');
-    expect(plan.focus?.message).toContain('Treasury footprint');
+    expect(plan.focus?.message).toContain('Treasury vault');
   });
 
   it('returns selected-action focus and can suppress prep-risk labels', () => {

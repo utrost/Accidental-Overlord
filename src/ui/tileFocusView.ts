@@ -1,12 +1,10 @@
-import { HEART, HERO_ENTRY, ROWS, COLS, getRatCapacity, type GridPoint } from '../gameLogic';
+import { HEART, HERO_ENTRY, ROWS, COLS, type GridPoint } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
-import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { createGuardZoneInspectionView } from './guardZoneView';
 import { getRatEngagementLimitAt } from '../simulation/corridorRules';
-import { getConnectedRoomGroup } from '../simulation/roomGroups';
-import { createLairBedFocusView } from './lairBedView';
+import { createRoomIdentityFocusView } from './roomIdentityView';
 
 export type TileFocusView = {
   message: string;
@@ -30,19 +28,7 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   }
 
   if (room) {
-    const group = getConnectedRoomGroup(state.rooms, point)!;
-    if (room === 'treasury') {
-      const baseRumor = group.size * (roomDefinitions.treasury.effects.waveRumor ?? 0);
-      const vaultBonus = group.size >= 2 ? 1 : 0;
-      const message = vaultBonus > 0
-        ? `${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${baseRumor} base Rumor, +${vaultBonus} vault pressure bonus at wave start; ${state.resources.loot} Loot at risk.`
-        : `${roomDefinitions.treasury.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${baseRumor} Rumor at wave start; ${state.resources.loot} Loot at risk. Connect 2+ Treasury tiles for a +1 vault pressure bonus.`;
-      return view(message, 0xffd86b);
-    }
-    const lairCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
-    const connectedBonus = group.size >= 2 ? 1 : 0;
-    const bed = createLairBedFocusView(state, point);
-    return view(`${roomDefinitions.lair.label} footprint: ${group.size} connected ${pluralize('tile', group.size)}; +${lairCapacity} rat capacity, +${connectedBonus} connected-footprint bonus; rat capacity now ${getRatCapacity(state.rooms)}. ${bed.message}`, 0x9bd78e);
+    return createRoomIdentityFocusView(state, point)!;
   }
 
   if (guardZone) {
@@ -63,10 +49,6 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
 
 function view(message: string, highlightColor: number): TileFocusView {
   return { message, highlightColor };
-}
-
-function pluralize(word: string, count: number): string {
-  return count === 1 ? word : `${word}s`;
 }
 
 function isOnHeroRoute(state: GameState, point: GridPoint): boolean {

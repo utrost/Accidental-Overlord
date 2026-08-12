@@ -53,8 +53,10 @@ Current source files:
   - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout/fighter morale escapes.
 - `src/ui/trapView.ts`
   - Renderer-free Spike Trap marker view model for armed/fired labels and presentation state.
+- `src/ui/roomIdentityView.ts`
+  - Renderer-free room identity focus view for Treasury vaults and Lair burrows: connected tiles, entrances, pressure/capacity, and Lair bed occupancy.
 - `src/ui/tileFocusView.ts`
-  - Renderer-free tile focus/corridor-danger hint view model for rock, route, Treasury, Guard Zone, and trap state.
+  - Renderer-free tile focus/corridor-danger hint view model for rock, route, room identity, Guard Zone, and trap state.
 - `src/ui/prepRiskView.ts`
   - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
 - `src/ui/wavePreviewView.ts`
@@ -128,6 +130,7 @@ src/
     tutorialView.ts         # renderer-free first-run story intro/onboarding prompts
     heroIntentView.ts       # renderer-free hero labels/threat summaries
     trapView.ts             # renderer-free trap marker text/presentation state
+    roomIdentityView.ts     # renderer-free Treasury vault / Lair burrow identity focus text
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview and bark

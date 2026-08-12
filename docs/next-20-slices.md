@@ -113,7 +113,7 @@ Status: landed. Player placement modes now map through `src/ui/playerPlacementCo
 
 ### Slice 05 — Room-group inspection v1
 
-Status: landed. `src/simulation/roomGroups.ts` now provides orthogonal connected-room groups, and tile focus explains Treasury/Lair footprints with connected size, current effect, and a future room-shape/bed-assignment hint.
+Status: landed, then deepened. `src/simulation/roomGroups.ts` provides orthogonal connected-room groups; `src/ui/roomIdentityView.ts` now makes tile focus describe Treasury vaults and Lair burrows as one room with connected size, entrances, pressure/capacity, and bed occupancy rather than isolated floor paint.
 
 **Question:** Can the player inspect connected Treasury/Lair groups as groups, not isolated tiles?
 

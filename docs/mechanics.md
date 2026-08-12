@@ -96,11 +96,11 @@ Primary loss target and emotional center of the dungeon. Mechanically it behaves
 
 ### Treasury
 
-Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one base Rumor at wave start, while connected Treasury footprints of at least two tiles add a small extra vault pressure bonus. It now attracts thieves, making room position a lure/liability.
+Stores loot and increases Rumor. In the greybox, Treasury is a buildable room overlay on dug tiles: each tile costs Materials and adds one base Rumor at wave start, while connected Treasury footprints of at least two tiles add a small extra vault pressure bonus. Tile focus now names the connected footprint as a single Treasury vault, counts its entrances, reports wave pressure, and shows current Loot at risk. It attracts thieves, making room position a lure/liability.
 
 ### Lair
 
-Provides creature capacity and rest. In the greybox, each Lair tile costs Materials and increases rat capacity by one, making defender population depend on dungeon support space.
+Provides creature capacity and rest. In the greybox, each Lair tile costs Materials and increases rat capacity by one, and connected Lair footprints of at least two tiles add a small connected-burrow capacity bonus. Tile focus now names the footprint as a single Lair burrow, counts entrances, reports occupied/open beds, and explains total rat capacity. This is still a tile-overlay habitat, not a full room-rectangle editor.
 
 ### Guard Post / Guard Zone
 

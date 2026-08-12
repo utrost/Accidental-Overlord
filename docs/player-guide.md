@@ -187,7 +187,7 @@ Capacity is a hard assignment limit for new rats. If the covering zone is full, 
 
 ### Use Lairs when you need more rats
 
-Rat capacity starts small. Lair tiles increase total rat capacity, and connected Lair footprints get a small extra capacity bonus.
+Rat capacity starts small. Lair tiles increase total rat capacity, and connected Lair footprints get a small extra capacity bonus. Hover a Lair to read it as a single burrow: connected tile count, entrances, occupied/open beds, local capacity, and total rat capacity.
 
 If rat placement says you need more lair space, build Lair tiles on dug terrain.
 
@@ -203,7 +203,7 @@ Every full 4 general attraction can attract a rat after a wave. From wave 2 onwa
 
 ### Use Treasury as bait and risk
 
-Treasury tiles increase wave-start Rumor. Connected Treasury footprints of at least two tiles add a small extra vault pressure bonus, so grouped vaults are more suspicious than scattered one-tile caches. Reachable Treasury tiles attract thieves.
+Treasury tiles increase wave-start Rumor. Connected Treasury footprints of at least two tiles add a small extra vault pressure bonus, so grouped vaults are more suspicious than scattered one-tile caches. Reachable Treasury tiles attract thieves. Hover a Treasury to read the connected footprint as one vault, including connected tile count, entrances, wave pressure, and current Loot at risk.
 
 When you place Treasury, the message reports:
 
