@@ -179,6 +179,6 @@ Recently landed follow-ups:
 
 Recommended next order:
 
-1. **Player-guide / wave-3 defense-depth slice** — the wave-3 triage report shows one-Scout pressure and slower Rumor scaling still leave the staged baseline losing after a Scout disarms one trap.
-2. **Wave-3 counter decision** — decide whether the staged second Lair/rat reinforcement becomes explicit beginner guidance or whether Guard Zone/trap behavior needs a clearer counter.
-3. **Post-balance polish candidate** — after wave 3 survives in evidence, choose between fuller entity silhouettes or broader sound/settings.
+1. **Player-guide / wave-4 defense-depth slice** — the wave-3 defense-depth report shows the staged baseline now survives wave 3, but wave 4 is the new cliff.
+2. **Wave-4 counter decision** — decide whether the staged second Lair/trap/rat reinforcement becomes explicit beginner guidance with a third upgrade, or whether Guard Zone/trap behavior needs a clearer wave-4 counter.
+3. **Post-balance polish candidate** — after wave 4 survives in evidence, choose between fuller entity silhouettes or broader sound/settings.

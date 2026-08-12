@@ -118,6 +118,28 @@ A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` li
 
 If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
 
+## Wave-3 defense-depth recipe
+
+The first-wave recipe proves the opening. To carry that same dungeon through the current wave-3 Scout pressure, add depth between waves instead of only buying isolated rats.
+
+After wave 1 completes:
+
+1. In `D` / Dig mode, dig a small spur from the early route: tiles `(1,6)`, `(2,6)`, `(2,7)`, and `(2,8)`.
+2. Place a Lair at `(2,6)` so the dungeon can support another rat.
+3. Place Spike Traps at `(2,7)` and `(1,6)`.
+4. Place a rat at `(2,6)`.
+5. Place another Lair at `(2,8)`. Connected Lairs add a small capacity bonus.
+6. Press `SPACE` / `WAVE` for wave 2.
+
+After wave 2 completes:
+
+1. Dig `(3,8)`.
+2. Place a Lair at `(3,8)`.
+3. Place rats at `(2,7)` and `(1,6)` if the preview says capacity and Loot allow it.
+4. Press `SPACE` / `WAVE` for wave 3.
+
+This staged recipe is covered by the deterministic playtest report. With current tuning it survives wave 3 with the Turnip Box undamaged after one Scout disarms a trap; wave 4 is now the next cliff to solve.
+
 ## Building a useful dungeon
 
 ### Dig corridors intentionally

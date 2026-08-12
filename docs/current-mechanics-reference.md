@@ -144,7 +144,7 @@ Current sources:
 
 Current effect:
 
-- Higher Rumor increases future hero counts at one extra hero per 12 Rumor, capped by the global wave maximum.
+- Higher Rumor increases future hero counts at one extra hero per 15 Rumor, capped by the global wave maximum.
 - Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets.
 - Scout pressure is deliberately capped to one Scout through wave 3; double-Scout pressure can start from wave 4 at 15+ Rumor.
 
@@ -261,7 +261,7 @@ Current passive abilities:
 
 Ability feedback is renderer-readable plain event data: ability id, creature id, hero id, label, tile, and damage bonus. The Phaser scene only displays those events; it does not recalculate combat ability conditions.
 
-Ability tuning is defined with the creature content in `src/content/creatures.ts` and covered by scenario tests that compare isolated vs. grouped rats and unguarded vs. guarded goblins. Rat base HP/damage is currently tuned high enough that the documented first-wave recipe and the staged-defense report baseline can reach wave 3; the +1/+2 ability bonuses remain intentionally small while room shapes and first-wave pacing are still greybox.
+Ability tuning is defined with the creature content in `src/content/creatures.ts` and covered by scenario tests that compare isolated vs. grouped rats and unguarded vs. guarded goblins. Rat base HP/damage is currently tuned high enough that the documented first-wave recipe survives wave 1 and the staged-defense report baseline survives through wave 3 after the current Rumor pacing adjustment; the +1/+2 ability bonuses remain intentionally small while room shapes and first-wave pacing are still greybox.
 
 ## Guard Zones
 

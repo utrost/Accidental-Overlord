@@ -53,7 +53,7 @@ describe('wave preview view model', () => {
 
     const preview = createWavePreviewView(state);
 
-    expect(preview.summary).toBe('Next wave: 7 heroes — 7 fighters.');
+    expect(preview.summary).toBe('Next wave: 6 heroes — 6 fighters.');
     expect(preview.bark).toBe('Bark: Rumor is loud, but the bait is hidden. Fighters are marching at the turnips.');
     expect(preview.reason).toBe('Why: Wave 4, effective Rumor 14 after Treasury pressure, no reachable Treasury (1 total), no reachable armed traps (1 total).');
   });

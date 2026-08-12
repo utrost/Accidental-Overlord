@@ -80,8 +80,8 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '',
     '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
     '- **First-wave recipe only** proves onboarding, not the whole run. Later failure is acceptable unless wave 1 regresses.',
-    '- **Staged defense** is the current solo-tuning baseline. It now includes a second post-wave reinforcement check so wave 3 shows whether Scout/trap pressure is still the earliest cliff.',
-    '- The current wave-3 triage delays double Scouts until wave 4 and slows Rumor-driven extra hero count, but the staged baseline still fails on wave 3 after one Scout disarms a trap. That points to a player-guide/defense-depth slice before late-game tuning.',
+    '- **Staged defense** is the current solo-tuning baseline. With the softened Rumor-per-hero threshold it now survives wave 3 after one Scout disarms a trap; wave 4 is the new earliest staged cliff.',
+    '- The current wave-3 defense-depth slice keeps double Scouts delayed until wave 4 and raises the Rumor threshold for extra hero count. This makes the staged second Lair/trap/rat reinforcement a viable beginner-defense baseline through wave 3, while trap-heavy and greedy layouts still expose useful failure modes.',
     '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
     '',
   );

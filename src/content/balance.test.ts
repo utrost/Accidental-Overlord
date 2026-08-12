@@ -11,7 +11,7 @@ describe('balance constants', () => {
     expect(balance.wave).toMatchObject({
       spawnIntervalMs: 650,
       maxHeroes: 10,
-      rumorPerHero: 12,
+      rumorPerHero: 15,
       doubleSpecialistMinWave: 4,
       doubleSpecialistRumor: 15,
     });

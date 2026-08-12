@@ -57,7 +57,7 @@ describe('playtest harness balance probes', () => {
     expect(['wave-complete', 'game-over', 'run-won']).toContain(summaries.at(-1)?.phase);
   });
 
-  it('exposes the wave-3 scout cliff even after a second staged upgrade', () => {
+  it('moves the staged defense-depth recipe through wave 3 with the Turnip Box intact', () => {
     const state = createInitialGameState();
     const recipe = applyDocumentedFirstWaveRecipe(state);
     expect(recipe.ok).toBe(true);
@@ -75,9 +75,9 @@ describe('playtest harness balance probes', () => {
     expect(secondUpgrade.every(result => result.ok)).toBe(true);
     const [waveThree] = runPlaytestWaves(state, 1);
 
-    expect(waveThree).toMatchObject({ wave: 3, phase: 'game-over' });
-    expect(waveThree.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
+    expect(waveThree).toMatchObject({ wave: 3, phase: 'wave-complete', heartHp: balance.heartHp });
+    expect(waveThree.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'scout']);
     expect(waveThree.eventTypes).toContain('trap-disarmed');
-    expect(waveThree.defeated).toBeGreaterThanOrEqual(3);
+    expect(waveThree.defeated + waveThree.escaped).toBe(5);
   });
 });
