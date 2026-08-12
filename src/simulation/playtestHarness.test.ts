@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { runPlaytestWave, runPlaytestWaves } from './playtestHarness';
-import { applyPostWaveDefenseUpgrade, applySecondPostWaveDefenseUpgrade, applyThirdPostWaveDefenseUpgrade } from './playtestRecipes';
+import {
+  applyFourthPostWaveDefenseUpgrade,
+  applyPostWaveDefenseUpgrade,
+  applySecondPostWaveDefenseUpgrade,
+  applyThirdPostWaveDefenseUpgrade,
+} from './playtestRecipes';
 import { createInitialGameState } from './state';
 
 describe('playtest harness balance probes', () => {
@@ -103,5 +108,44 @@ describe('playtest harness balance probes', () => {
     expect(waveFour.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout']);
     expect(waveFour.defeated + waveFour.escaped).toBe(7);
     expect(waveFour.ratsLost).toBeGreaterThan(waveThree.ratsLost);
+  });
+
+  it('moves the staged fourth-upgrade recipe through wave 5 and wins the run', () => {
+    const state = createInitialGameState();
+    expect(applyDocumentedFirstWaveRecipe(state).ok).toBe(true);
+
+    const waveOne = runPlaytestWave(state);
+    expect(waveOne.phase).toBe('wave-complete');
+    expect(applyPostWaveDefenseUpgrade(state).every(result => result.ok)).toBe(true);
+
+    const waveTwo = runPlaytestWave(state);
+    expect(waveTwo.phase).toBe('wave-complete');
+    expect(applySecondPostWaveDefenseUpgrade(state).every(result => result.ok)).toBe(true);
+
+    const waveThree = runPlaytestWave(state);
+    expect(waveThree.phase).toBe('wave-complete');
+    expect(applyThirdPostWaveDefenseUpgrade(state).every(result => result.ok)).toBe(true);
+
+    const waveFour = runPlaytestWave(state);
+    expect(waveFour).toMatchObject({ wave: 4, phase: 'wave-complete', heartHp: balance.heartHp });
+    const fourthUpgrade = applyFourthPostWaveDefenseUpgrade(state);
+    expect(fourthUpgrade.every(result => result.ok)).toBe(true);
+    const waveFive = runPlaytestWave(state);
+
+    expect(waveFive).toMatchObject({ wave: 5, phase: 'run-won', heartHp: balance.heartHp });
+    expect(waveFive.heroKinds).toEqual([
+      'fighter',
+      'fighter',
+      'fighter',
+      'fighter',
+      'fighter',
+      'fighter',
+      'fighter',
+      'scout',
+      'scout',
+    ]);
+    expect(waveFive.defeated + waveFive.escaped).toBe(9);
+    expect(waveFive.eventTypes).toContain('run-won');
+    expect(waveFive.eventTypes).toContain('trap-triggered');
   });
 });

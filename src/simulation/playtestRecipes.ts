@@ -28,12 +28,13 @@ export const playtestRecipes: PlaytestRecipe[] = [
   {
     id: 'staged-defense',
     label: 'Staged defense',
-    purpose: 'Solo-tuning baseline: player-guide wave 1, then staged Lair, trap, rat, and route-depth reinforcement upgrades.',
+    purpose: 'Solo-tuning baseline: player-guide wave 1, then staged Lair, trap, rat, route-depth, and final-hold reinforcement upgrades.',
     setup: state => applyDocumentedFirstWaveRecipe(state).steps,
     afterWave: (state, wave) => {
       if (wave === 1) return applyPostWaveDefenseUpgrade(state);
       if (wave === 2) return applySecondPostWaveDefenseUpgrade(state);
       if (wave === 3) return applyThirdPostWaveDefenseUpgrade(state);
+      if (wave === 4) return applyFourthPostWaveDefenseUpgrade(state);
       return [];
     },
   },
@@ -89,6 +90,24 @@ export function applyThirdPostWaveDefenseUpgrade(state: GameState): CommandResul
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-6' }),
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'recipe-rat-7' }),
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 8, creature: 'rat' }, { entityId: 'recipe-rat-8' }),
+  ];
+}
+
+export function applyFourthPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'dig', row: 4, col: 7 }),
+    applyGameCommand(state, { type: 'dig', row: 4, col: 8 }),
+    applyGameCommand(state, { type: 'dig', row: 4, col: 9 }),
+    applyGameCommand(state, { type: 'dig', row: 3, col: 9 }),
+    applyGameCommand(state, { type: 'place-room', row: 4, col: 7, room: 'lair' }),
+    applyGameCommand(state, { type: 'place-room', row: 4, col: 8, room: 'lair' }),
+    applyGameCommand(state, { type: 'rearm-trap', row: 1, col: 6 }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 9, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 10, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 1, col: 10, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-creature', row: 1, col: 10, creature: 'rat' }, { entityId: 'recipe-rat-9' }),
+    applyGameCommand(state, { type: 'place-creature', row: 2, col: 10, creature: 'rat' }, { entityId: 'recipe-rat-10' }),
+    applyGameCommand(state, { type: 'place-creature', row: 3, col: 9, creature: 'rat' }, { entityId: 'recipe-rat-11' }),
   ];
 }
 

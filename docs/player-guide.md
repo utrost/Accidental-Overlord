@@ -147,7 +147,18 @@ After wave 3 completes:
 3. Place rats directly on the main approach at `(0,6)`, `(0,7)`, and `(0,8)`.
 4. Press `SPACE` / `WAVE` for wave 4.
 
-This third upgrade is also covered by the deterministic report. It survives wave 4 with the Turnip Box undamaged by turning the main route into a sacrificial rat screen; wave 5 is now the next cliff to solve.
+This third upgrade is also covered by the deterministic report. It survives wave 4 with the Turnip Box undamaged by turning the main route into a sacrificial rat screen.
+
+After wave 4 completes, spend the final build window on depth and rearmed teeth:
+
+1. Dig `(4,7)`, `(4,8)`, `(4,9)`, and `(3,9)` to mine enough Materials while opening a late side pocket.
+2. Place Lairs at `(4,7)` and `(4,8)` to extend connected rat capacity.
+3. Rearm the fired Spike Trap at `(1,6)`.
+4. Place Spike Traps at `(0,9)`, `(0,10)`, and `(1,10)`.
+5. Place rats at `(1,10)`, `(2,10)`, and `(3,9)`.
+6. Press `SPACE` / `WAVE` for wave 5.
+
+This final-hold upgrade is covered by the deterministic report. It survives wave 5 with the Turnip Box intact and reaches `run-won`; the comparison recipes still fail before the ending, so this is a prepared-route recipe rather than a broad difficulty nerf.
 
 ## Building a useful dungeon
 

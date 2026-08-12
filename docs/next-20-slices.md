@@ -586,9 +586,9 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ## Suggested implementation order
 
-1. Player-guide / wave-5 final-hold slice: the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
-2. Decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
-3. After the staged baseline survives wave 5 in evidence, choose between fuller low-poly entity silhouettes or broader sound/settings.
+1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
+2. Choose the next visible slice: fuller low-poly entity silhouettes, broader sound/settings, or a first-pass human dogfood/checklist run against the complete five-wave recipe.
+3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

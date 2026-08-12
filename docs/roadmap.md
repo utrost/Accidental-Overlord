@@ -13,7 +13,7 @@ The repo has a first playable greybox prototype:
 - Autonomous rat defenders.
 - Simple melee combat.
 - Rumor-scaled waves.
-- Wave lifecycle states, wave-complete reward, game-over lock, and run summary counters.
+- Wave lifecycle states, wave-complete reward, game-over lock, tested wave-5 `run-won` ending, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0/v2 footprint prototype: Treasury and Lair overlays, material build costs, Treasury base rumor pressure plus a connected-vault pressure bonus, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
 - Monster attraction v2 / Monster roster v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats or Goblin Stabbers after completed waves when capacity and Lair beds are open. Goblins require wave 2+, guarded Lair space, and enough Treasury/Guard appeal.

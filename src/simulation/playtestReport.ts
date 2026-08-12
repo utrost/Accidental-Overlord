@@ -80,8 +80,8 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '',
     '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
     '- **First-wave recipe only** proves onboarding, not the whole run. Later failure is acceptable unless wave 1 regresses.',
-    '- **Staged defense** is the current solo-tuning baseline. With the third route-depth upgrade it now survives wave 4 intact; wave 5 is the new earliest staged cliff.',
-    '- The current wave-4 defense-depth slice teaches an explicit route kill-zone extension rather than another global tuning change: connect one more Lair tile, then station three rats directly on the main approach. This catches enough fighters through morale breaks/escapes to preserve the Turnip Box, while trap-heavy and greedy layouts still fail earlier.',
+    '- **Staged defense** is the current solo-tuning baseline. With the final-hold upgrade it now survives wave 5 and reaches `run-won` with the Turnip Box intact.',
+    '- The current final-hold slice teaches explicit preparation instead of a global tuning change: mine side rock for materials, extend the connected Lair, rearm one spent trap, add three route traps, and station three final-screen rats. Bad, starter-only, trap-heavy, and greedy comparison layouts still fail earlier.',
     '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
     '',
   );

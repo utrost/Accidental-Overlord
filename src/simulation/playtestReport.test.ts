@@ -16,6 +16,8 @@ describe('playtest balance report', () => {
     expect(runs[0].summaries[0]).toMatchObject({ wave: 1, phase: 'game-over', spawned: 3 });
     expect(runs[1].summaries[0]).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
     expect(runs[2].afterWaveResults[1].map(result => result.ok)).toEqual([true, true, true, true, true, true, true, true, true]);
+    expect(runs[2].afterWaveResults[4].every(result => result.ok)).toBe(true);
+    expect(runs[2].summaries.at(-1)).toMatchObject({ wave: 5, phase: 'run-won', heartHp: balance.heartHp });
     expect(runs.find(run => run.recipe.id === 'trap-heavy')?.afterWaveResults[1].every(result => result.ok)).toBe(true);
     expect(runs.find(run => run.recipe.id === 'treasury-heavy')?.summaries[1]?.heroKinds).toContain('thief');
   });
@@ -29,6 +31,8 @@ describe('playtest balance report', () => {
     expect(report).toContain(`| First-wave recipe only | 1 | F3 | wave-complete | ${balance.heartHp} |`);
     expect(report).toContain('heart-damaged×');
     expect(report).toContain('Staged defense');
+    expect(report).toContain('| Staged defense | 5 | F7 S2 | run-won |');
+    expect(report).toContain('final-hold upgrade');
     expect(report).toContain('Trap-heavy baseline');
     expect(report).toContain('Treasury-heavy baseline');
   });

@@ -60,6 +60,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Wave-3 Triage Report](docs/playtest-notes/2026-08-12-wave-3-triage.md) — generated deterministic wave-summary table showing that slower Rumor scaling and one-Scout wave 3 pressure softened but did not yet solve the next cliff.
 - [Wave-3 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-3-defense-depth.md) — follow-up deterministic report showing the staged recipe now survives wave 3 and moves the cliff to wave 4.
 - [Wave-4 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-4-defense-depth.md) — follow-up deterministic report showing a route-depth third upgrade moves the staged cliff to wave 5.
+- [Wave-5 Final-Hold Report](docs/playtest-notes/2026-08-12-wave-5-final-hold.md) — follow-up deterministic report showing the staged final-hold recipe reaches `run-won` without broad tuning nerfs.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

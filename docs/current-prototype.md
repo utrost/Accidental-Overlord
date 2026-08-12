@@ -310,6 +310,7 @@ Covered by Vitest:
 - documented first-wave recipe setup and wave-1 survival without Phaser timing
 - staged wave-3 defense-depth recipe survival with one Scout disarm and the Turnip Box undamaged
 - staged wave-4 route-depth recipe survival with the Turnip Box undamaged
+- staged wave-5 final-hold recipe survival and `run-won` ending with the Turnip Box undamaged
 - wave scaling and wave completion rewards
 - run summary counters
 - renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision, low-poly tile facet render-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
