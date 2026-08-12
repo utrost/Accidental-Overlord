@@ -4,9 +4,9 @@ export const creatureDefinitions = {
   rat: {
     id: 'rat',
     label: 'Rat',
-    hp: 5,
+    hp: 8,
     cost: { loot: 2 },
-    damage: 2,
+    damage: 3,
     moveCooldown: 0.45,
     attackCooldown: 0.7,
     role: 'swarm-defender',

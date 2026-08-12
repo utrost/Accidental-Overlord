@@ -586,9 +586,9 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ## Suggested implementation order
 
-1. Wave-2 survivability/balance pass: the current generated report shows staged defense still loses on wave 2, so make that baseline reach at least wave 3 before final-hold tuning.
-2. Add trap-heavy and treasury-heavy named recipes once wave 2 is not an immediate cliff.
-3. After more notes exist, choose between low-poly entity silhouettes or broader sound/settings.
+1. Wave-3 survivability/balance pass: the expanded generated report now gets staged/trap/treasury baselines past wave 2, then exposes wave 3 as the next failure point.
+2. Player-guide post-wave recipe polish: decide whether the staged Lair/trap/rat reinforcement should become explicit beginner guidance.
+3. After more notes exist, choose between fuller low-poly entity silhouettes or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

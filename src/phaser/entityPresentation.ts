@@ -3,12 +3,15 @@ import { heroDefinitions } from '../content/heroes';
 import { createHeroIntentView } from '../ui/heroIntentView';
 import type { CreatureKind, HeroState } from '../simulation/state';
 
+export type EntitySilhouette = 'circle' | 'hooded-diamond' | 'shield-kite' | 'scout-triangle' | 'low-slung-rat' | 'pointed-goblin';
+
 export type EntitySpriteSpec = {
   fillColor: number;
   strokeColor: number;
   radius: number;
   yOffset: number;
   depthOffset: number;
+  silhouette: EntitySilhouette;
 };
 
 export type HeroLabelSpec = {
@@ -36,6 +39,17 @@ export type MovePresentationSpec = {
   durationMs: number;
 };
 
+const heroSilhouettes: Record<HeroState['kind'], EntitySilhouette> = {
+  fighter: 'shield-kite',
+  thief: 'hooded-diamond',
+  scout: 'scout-triangle',
+};
+
+const creatureSilhouettes: Record<CreatureKind, EntitySilhouette> = {
+  rat: 'low-slung-rat',
+  goblin: 'pointed-goblin',
+};
+
 export function createHeroPresentationSpec(hero: HeroState): HeroPresentationSpec {
   const definition = heroDefinitions[hero.kind];
   const marker = createHeroIntentView(hero);
@@ -46,6 +60,7 @@ export function createHeroPresentationSpec(hero: HeroState): HeroPresentationSpe
       radius: 8,
       yOffset: -12,
       depthOffset: 2000,
+      silhouette: heroSilhouettes[hero.kind],
     },
     label: {
       text: marker.label,
@@ -64,6 +79,7 @@ export function createCreaturePresentationSpec(kind: CreatureKind): CreaturePres
     radius: kind === 'goblin' ? 8 : 9,
     yOffset: -10,
     depthOffset: 2500,
+    silhouette: creatureSilhouettes[kind],
     pulseScale: kind === 'goblin' ? 1.08 : 1.12,
     pulseDurationMs: kind === 'goblin' ? 520 : 720,
   };

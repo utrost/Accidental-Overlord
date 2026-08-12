@@ -80,7 +80,8 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '',
     '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
     '- **First-wave recipe only** proves onboarding, not the whole run. Later failure is acceptable unless wave 1 regresses.',
-    '- **Staged defense** is the current solo-tuning baseline for deciding whether wave 5 needs balance changes.',
+    '- **Staged defense** is the current solo-tuning baseline for checking whether a reinforced post-wave plan reaches the next pressure step.',
+    '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
     '',
   );
 

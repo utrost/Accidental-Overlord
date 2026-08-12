@@ -174,10 +174,11 @@ Recently landed follow-ups:
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
-- **Playtest harness summary output** — `npm run playtest:report -- docs/playtest-notes/<file>.md` now generates a deterministic Markdown wave table for named recipes; the first report shows both first-wave-only and staged-defense baselines currently collapse on wave 2.
+- **Playtest harness summary output** — `npm run playtest:report -- docs/playtest-notes/<file>.md` now generates a deterministic Markdown wave table for named recipes.
+- **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
 
 Recommended next order:
 
-1. **Wave-2 survivability/balance pass** — make the staged-defense baseline reach at least wave 3 before worrying about final hold.
-2. **Expand named recipes** — add trap-heavy and treasury-heavy report scenarios once wave 2 is not an immediate cliff.
-3. **Post-balance polish candidate** — choose between low-poly entity silhouettes or broader sound/settings.
+1. **Wave-3 survivability/balance pass** — use the expanded report to decide whether Scouts, Rumor growth, or staged upgrade guidance create the next cliff.
+2. **Player-guide post-wave recipe polish** — turn the staged-defense baseline into clear “after wave 1” advice if it remains the intended route.
+3. **Post-balance polish candidate** — choose between fuller entity silhouettes or broader sound/settings.

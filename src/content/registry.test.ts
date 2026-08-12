@@ -44,7 +44,7 @@ describe('content registries', () => {
 
   it('captures current creature and room tuning as content data', () => {
     expect(creatureDefinitions.rat).toMatchObject({
-      id: 'rat', label: 'Rat', hp: 5, damage: 2, moveCooldown: 0.45, attackCooldown: 0.7,
+      id: 'rat', label: 'Rat', hp: 8, damage: 3, moveCooldown: 0.45, attackCooldown: 0.7,
       cost: { loot: 2 }, role: 'swarm-defender', abilities: ['swarm-bite'],
       abilityTuning: { swarmBite: { damageBonus: 1, label: 'SWARM' } },
     });

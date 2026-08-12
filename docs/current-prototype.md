@@ -163,7 +163,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 ### Rat
 
 - Costs Loot.
-- Has HP, attack cooldown, and simple movement cooldown.
+- Has content-defined HP 8, damage 3, attack cooldown, and simple movement cooldown.
 - Fights heroes autonomously.
 - If assigned to a Guard Zone, responds within that territory.
 - Can die; lost rats are tracked in run summary.
@@ -183,6 +183,7 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Ability moments show short combat alerts at the affected hero tile: `SWARM` for rat pack bites and `AMBUSH` for guarded goblin strikes.
 - Abilities are automatic. There are no combat buttons or mid-wave orders.
 - Ability tuning now has scenario coverage comparing isolated/grouped rats and unguarded/guarded goblins, so future balance changes should move through content data and tests instead of hardcoded simulation constants.
+- Current rat base tuning is deliberately sturdy enough for deterministic solo reports to get beyond the previous wave-2 cliff before later-wave tuning starts.
 
 ### Hero / Fighter
 
@@ -266,7 +267,8 @@ Rules:
 - When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
 - When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
 - `src/ui/titleView.ts` supplies the title/start card and terminal restart card copy; Phaser renders the card and blocks map clicks until dismissed.
-- `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets.
+- `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
+- `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets. The cue resolver accepts an enabled/volume setting so future settings UI can mute or scale the same tested cues without changing the Phaser oscillator code.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.

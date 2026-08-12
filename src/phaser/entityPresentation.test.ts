@@ -14,13 +14,13 @@ describe('entity presentation specs', () => {
       objective: { row: 0, col: 1 },
     });
 
-    expect(spec.sprite).toMatchObject({ radius: 8, yOffset: -12, fillColor: 0xffd166, strokeColor: 0xfff0b3 });
+    expect(spec.sprite).toMatchObject({ radius: 8, yOffset: -12, fillColor: 0xffd166, strokeColor: 0xfff0b3, silhouette: 'hooded-diamond' });
     expect(spec.label).toMatchObject({ text: 'T', color: '#fff0b3', yOffset: -25 });
   });
 
   it('describes creature sprite presentation and idle pulse tuning by kind', () => {
-    expect(createCreaturePresentationSpec('rat')).toMatchObject({ radius: 9, yOffset: -10, pulseScale: 1.12, pulseDurationMs: 720 });
-    expect(createCreaturePresentationSpec('goblin')).toMatchObject({ radius: 8, yOffset: -10, pulseScale: 1.08, pulseDurationMs: 520 });
+    expect(createCreaturePresentationSpec('rat')).toMatchObject({ radius: 9, yOffset: -10, pulseScale: 1.12, pulseDurationMs: 720, silhouette: 'low-slung-rat' });
+    expect(createCreaturePresentationSpec('goblin')).toMatchObject({ radius: 8, yOffset: -10, pulseScale: 1.08, pulseDurationMs: 520, silhouette: 'pointed-goblin' });
   });
 
   it('describes move offsets and depth offsets for hero and creature sprites', () => {

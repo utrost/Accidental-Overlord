@@ -43,15 +43,34 @@ describe('playtest harness balance probes', () => {
     expect(waveOne).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
 
     const upgrade = applyPostWaveDefenseUpgrade(state);
-    expect(upgrade.map(command => command.ok)).toEqual([true, true, true, true, true, true, true]);
+    expect(upgrade.map(command => command.ok)).toEqual([true, true, true, true, true, true, true, true, true]);
     const laterSummaries = runPlaytestWaves(state, 4);
     const summaries = [waveOne, ...laterSummaries];
 
     expect(summaries.length).toBeGreaterThanOrEqual(2);
+    expect(summaries[1]).toMatchObject({ wave: 2, phase: 'wave-complete' });
+    expect(summaries[1].heartHp).toBeGreaterThan(0);
     expect(summaries.map(summary => summary.spawned)).toEqual(
       summaries.map(summary => summary.heroKinds.length),
     );
     expect(summaries.every(summary => summary.heartHp <= balance.heartHp)).toBe(true);
     expect(['wave-complete', 'game-over', 'run-won']).toContain(summaries.at(-1)?.phase);
+  });
+
+  it('keeps the staged defense baseline alive through the wave-2 cliff', () => {
+    const state = createInitialGameState();
+    const recipe = applyDocumentedFirstWaveRecipe(state);
+    expect(recipe.ok).toBe(true);
+
+    const waveOne = runPlaytestWave(state);
+    expect(waveOne.phase).toBe('wave-complete');
+    const upgrade = applyPostWaveDefenseUpgrade(state);
+    expect(upgrade.every(result => result.ok)).toBe(true);
+
+    const [waveTwo, waveThree] = runPlaytestWaves(state, 2);
+
+    expect(waveTwo).toMatchObject({ wave: 2, phase: 'wave-complete' });
+    expect(waveTwo.heartHp).toBeGreaterThan(0);
+    expect(waveThree?.wave).toBe(3);
   });
 });

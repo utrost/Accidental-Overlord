@@ -38,8 +38,8 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 ## Playtest-ready additions
 
 - Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
-- Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; there are no imported audio assets or audio licenses.
-- The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable.
+- Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; cue resolution has an optional enabled/volume setting and there are no imported audio assets or audio licenses.
+- The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
 ## Design documents
 
@@ -57,7 +57,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Five-Wave Scenario Contract](docs/five-wave-scenario-contract.md) — tested short-run pressure curve through final hold and `run-won` ending.
 - [Playtest Report Template](docs/playtest-report-template.md) — short form for solo dogfooding, hallway tests, and remote notes.
 - [Live Dogfood Notes](docs/playtest-notes/2026-08-10-live-dogfood.md) — first solo QA pass on the simiono.com build.
-- [Playtest Balance Report](docs/playtest-notes/2026-08-11-balance-report.md) — generated deterministic wave-summary table for named solo-tuning recipes.
+- [Playtest Balance Report](docs/playtest-notes/2026-08-12-balance-slices-1-4.md) — generated deterministic wave-summary table for named solo-tuning recipes, including staged, trap-heavy, and treasury-heavy wave-2 balance probes.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

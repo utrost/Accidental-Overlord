@@ -2,7 +2,7 @@ import { applyGameCommand, type CommandResult } from './commands';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import type { GameState } from './state';
 
-export type PlaytestRecipeId = 'undefended' | 'first-wave-recipe' | 'staged-defense';
+export type PlaytestRecipeId = 'undefended' | 'first-wave-recipe' | 'staged-defense' | 'trap-heavy' | 'treasury-heavy';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -28,20 +28,59 @@ export const playtestRecipes: PlaytestRecipe[] = [
   {
     id: 'staged-defense',
     label: 'Staged defense',
-    purpose: 'Solo-tuning baseline: player-guide wave 1, then one small post-wave Lair/Treasury/trap upgrade.',
+    purpose: 'Solo-tuning baseline: player-guide wave 1, then a small post-wave Lair, trap, and reinforcement upgrade.',
     setup: state => applyDocumentedFirstWaveRecipe(state).steps,
     afterWave: (state, wave) => (wave === 1 ? applyPostWaveDefenseUpgrade(state) : []),
+  },
+  {
+    id: 'trap-heavy',
+    label: 'Trap-heavy baseline',
+    purpose: 'Alternative tuning recipe: invests the first upgrade into redundant Spike Traps before adding treasure bait.',
+    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
+    afterWave: (state, wave) => (wave === 1 ? applyTrapHeavyUpgrade(state) : []),
+  },
+  {
+    id: 'treasury-heavy',
+    label: 'Treasury-heavy baseline',
+    purpose: 'Greedy tuning recipe: adds reachable Treasury pressure early so thief targeting remains visible in reports.',
+    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
+    afterWave: (state, wave) => (wave === 1 ? applyTreasuryHeavyUpgrade(state) : []),
   },
 ];
 
 export function applyPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
   return [
+    ...digPostWaveSpur(state),
+    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'lair' }),
+    applyGameCommand(state, { type: 'place-trap', row: 2, col: 7, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-creature', row: 2, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-3' }),
+    applyGameCommand(state, { type: 'place-room', row: 2, col: 8, room: 'lair' }),
+  ];
+}
+
+export function applyTrapHeavyUpgrade(state: GameState): CommandResult[] {
+  return [
+    ...digPostWaveSpur(state),
+    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 2, col: 6, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 2, col: 7, trap: 'spike-trap' }),
+  ];
+}
+
+export function applyTreasuryHeavyUpgrade(state: GameState): CommandResult[] {
+  return [
+    ...digPostWaveSpur(state),
+    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'treasury' }),
+    applyGameCommand(state, { type: 'place-room', row: 2, col: 7, room: 'treasury' }),
+  ];
+}
+
+function digPostWaveSpur(state: GameState): CommandResult[] {
+  return [
     applyGameCommand(state, { type: 'dig', row: 1, col: 6 }),
     applyGameCommand(state, { type: 'dig', row: 2, col: 6 }),
     applyGameCommand(state, { type: 'dig', row: 2, col: 7 }),
     applyGameCommand(state, { type: 'dig', row: 2, col: 8 }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 7, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
   ];
 }
