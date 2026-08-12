@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { runPlaytestWave, runPlaytestWaves } from './playtestHarness';
-import { applyPostWaveDefenseUpgrade, applySecondPostWaveDefenseUpgrade } from './playtestRecipes';
+import { applyPostWaveDefenseUpgrade, applySecondPostWaveDefenseUpgrade, applyThirdPostWaveDefenseUpgrade } from './playtestRecipes';
 import { createInitialGameState } from './state';
 
 describe('playtest harness balance probes', () => {
@@ -79,5 +79,29 @@ describe('playtest harness balance probes', () => {
     expect(waveThree.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'scout']);
     expect(waveThree.eventTypes).toContain('trap-disarmed');
     expect(waveThree.defeated + waveThree.escaped).toBe(5);
+  });
+
+  it('moves the staged third-upgrade recipe through wave 4 with route-depth rats', () => {
+    const state = createInitialGameState();
+    expect(applyDocumentedFirstWaveRecipe(state).ok).toBe(true);
+
+    const waveOne = runPlaytestWave(state);
+    expect(waveOne.phase).toBe('wave-complete');
+    expect(applyPostWaveDefenseUpgrade(state).every(result => result.ok)).toBe(true);
+
+    const waveTwo = runPlaytestWave(state);
+    expect(waveTwo.phase).toBe('wave-complete');
+    expect(applySecondPostWaveDefenseUpgrade(state).every(result => result.ok)).toBe(true);
+
+    const waveThree = runPlaytestWave(state);
+    expect(waveThree).toMatchObject({ wave: 3, phase: 'wave-complete', heartHp: balance.heartHp });
+    const thirdUpgrade = applyThirdPostWaveDefenseUpgrade(state);
+    expect(thirdUpgrade.every(result => result.ok)).toBe(true);
+    const waveFour = runPlaytestWave(state);
+
+    expect(waveFour).toMatchObject({ wave: 4, phase: 'wave-complete', heartHp: balance.heartHp });
+    expect(waveFour.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout']);
+    expect(waveFour.defeated + waveFour.escaped).toBe(7);
+    expect(waveFour.ratsLost).toBeGreaterThan(waveThree.ratsLost);
   });
 });

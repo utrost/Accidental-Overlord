@@ -179,6 +179,6 @@ Recently landed follow-ups:
 
 Recommended next order:
 
-1. **Player-guide / wave-4 defense-depth slice** — the wave-3 defense-depth report shows the staged baseline now survives wave 3, but wave 4 is the new cliff.
-2. **Wave-4 counter decision** — decide whether the staged second Lair/trap/rat reinforcement becomes explicit beginner guidance with a third upgrade, or whether Guard Zone/trap behavior needs a clearer wave-4 counter.
-3. **Post-balance polish candidate** — after wave 4 survives in evidence, choose between fuller entity silhouettes or broader sound/settings.
+1. **Player-guide / wave-5 final-hold slice** — the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
+2. **Final-hold counter decision** — decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
+3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between fuller entity silhouettes or broader sound/settings.

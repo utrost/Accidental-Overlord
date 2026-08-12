@@ -138,7 +138,16 @@ After wave 2 completes:
 3. Place rats at `(2,7)` and `(1,6)` if the preview says capacity and Loot allow it.
 4. Press `SPACE` / `WAVE` for wave 3.
 
-This staged recipe is covered by the deterministic playtest report. With current tuning it survives wave 3 with the Turnip Box undamaged after one Scout disarms a trap; wave 4 is now the next cliff to solve.
+This staged recipe is covered by the deterministic playtest report. With current tuning it survives wave 3 with the Turnip Box undamaged after one Scout disarms a trap.
+
+After wave 3 completes:
+
+1. Dig `(3,7)`.
+2. Place a Lair at `(3,7)`. This connects the lower Lair footprint and opens enough capacity for a deeper route screen.
+3. Place rats directly on the main approach at `(0,6)`, `(0,7)`, and `(0,8)`.
+4. Press `SPACE` / `WAVE` for wave 4.
+
+This third upgrade is also covered by the deterministic report. It survives wave 4 with the Turnip Box undamaged by turning the main route into a sacrificial rat screen; wave 5 is now the next cliff to solve.
 
 ## Building a useful dungeon
 
