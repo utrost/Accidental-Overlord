@@ -105,6 +105,18 @@ describe('hud view model', () => {
     expect(lines.some(line => line.includes('Next wave:'))).toBe(false);
   });
 
+  it('shows staged-defense guidance after completed waves in desktop and compact HUDs', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 2;
+
+    const desktop = createHudLines({ state, mode: 'dig', compact: false });
+    const compact = createHudLines({ state, mode: 'dig', compact: true });
+
+    expect(desktop).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
+    expect(compact[1]).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
+  });
+
   it('shows run ending text in desktop and compact HUDs', () => {
     const state = createInitialGameState();
     state.phase = 'run-won';

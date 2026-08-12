@@ -27,6 +27,7 @@ The repo has a first playable greybox prototype:
 - Corridor and danger readability v1: pointer tile focus highlights the selected tile and explains rock, current Turnip Box route corridors, Treasury vault identity/entrances/pressure/Loot risk, Lair burrow identity/entrances/bed occupancy/capacity, Guard Zone radius/capacity, and armed/fired Spike Trap state.
 - Treasury/trap danger UI v1: prep risk summary and overlays show Treasury Loot at risk, fired-trap rearm Materials, and Scout risk from armed traps.
 - Wave composition v1: Rumor still scales hero count, matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds, and next-wave HUD barks now explain the party premise in one comedic line before the detailed `Why:` pressure text.
+- Post-wave defense guidance v1: after completed waves 1-4, the HUD shows one staged-recipe `Hint:` line for depth, Scout counterplay, route screens, and final-hold rearming so the complete-loop strategy is visible in-game.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines, first-run story/tutorial prompts, placement affordance previews, and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
@@ -178,9 +179,10 @@ Recently landed follow-ups:
 - **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
 - **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.
 - **Complete-loop dogfood note** — a docs-gated 2026-08-12 note combines live smoke of the polished build with deterministic five-wave staged-defense evidence and names recipe discoverability as the next UX risk.
+- **Post-wave defense guidance v1** — completed-wave HUD text now turns that staged dogfood route into short in-game hints for wave-2 depth, Scout counterplay, wave-4 route screens, and the final hold.
 
 Recommended next order:
 
-1. **Player-guide / wave-5 final-hold slice** — the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
-2. **Final-hold counter decision** — decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
-3. **Post-dogfood guidance slice** — turn the staged final-hold recipe into clearer player-facing guidance or live-game hints so the complete-loop strategy is discoverable without reading the report.
+1. **Live dogfood the new guidance** — verify whether the post-wave hints are enough for a tester to infer the staged route without reading the report.
+2. **Guidance polish or first micro-tutorial step** — if the hints are still too subtle, turn the most confusing step into a stronger contextual prompt or affordance preview.
+3. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.

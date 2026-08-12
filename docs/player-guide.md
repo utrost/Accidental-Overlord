@@ -233,6 +233,7 @@ The banner and HUD are deliberately blunt.
 Watch for:
 
 - `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
+- `Hint: ...` after a completed wave — a short nudge from the staged five-wave dogfood recipe, pointing toward depth, Scout counterplay, route screens, or final-hold rearming without requiring the report.
 - `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count driving that preview.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.

@@ -64,7 +64,7 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
-The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value.
+The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, the HUD also shows one short `Hint:` line based on the staged five-wave dogfood recipe so the next defensive pattern is visible in-game.
 
 Touch gestures:
 

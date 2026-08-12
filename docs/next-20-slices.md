@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. Choose the next visible slice: turn staged final-hold evidence into player-facing guidance/live hints, add a fuller settings panel only if the mute toggle proves insufficient, or defer custom art until generated silhouettes have more tester feedback.
+2. New post-wave HUD guidance turns the staged route into live hints; dogfood whether those hints are enough before adding stronger tutorial machinery.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
