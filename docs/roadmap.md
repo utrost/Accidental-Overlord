@@ -176,9 +176,10 @@ Recently landed follow-ups:
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
 - **Playtest harness summary output** — `npm run playtest:report -- docs/playtest-notes/<file>.md` now generates a deterministic Markdown wave table for named recipes.
 - **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
+- **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.
 
 Recommended next order:
 
 1. **Player-guide / wave-5 final-hold slice** — the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
 2. **Final-hold counter decision** — decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
-3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between fuller entity silhouettes or broader sound/settings.
+3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between broader sound/settings, a first-pass human dogfood/checklist run, or later custom art if generated silhouettes prove readable.

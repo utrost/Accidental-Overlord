@@ -40,7 +40,7 @@ import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
-import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec } from './phaser/entityPresentation';
+import { createCreaturePresentationSpec, createEntitySilhouettePlan, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './phaser/entityPresentation';
 import { resolveAudioCue, type AudioCue } from './phaser/audioPresenter';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
@@ -83,8 +83,8 @@ class GameScene extends Phaser.Scene {
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
-  private ratSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
-  private heroSprites = new SpriteRegistry<Phaser.GameObjects.Arc>();
+  private ratSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
+  private heroSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
   private heroLabels = new Map<string, Phaser.GameObjects.Text>();
   private resources: Resources = createInitialResources();
   private stats: RunStats = createInitialRunStats();
@@ -384,13 +384,8 @@ class GameScene extends Phaser.Scene {
     };
     const presentation = createHeroPresentationSpec(hero);
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
-    const sprite = this.add.circle(
-      pos.x,
-      pos.y + presentation.sprite.yOffset,
-      presentation.sprite.radius,
-      presentation.sprite.fillColor,
-      1,
-    ).setStrokeStyle(2, presentation.sprite.strokeColor).setDepth(tileDepth(HERO_ENTRY, presentation.sprite.depthOffset));
+    const sprite = this.createEntitySprite(pos.x, pos.y + presentation.sprite.yOffset, presentation.sprite);
+    sprite.setDepth(tileDepth(HERO_ENTRY, presentation.sprite.depthOffset));
     this.uiCamera.ignore(sprite);
     const label = this.add.text(pos.x, pos.y + presentation.label.yOffset, presentation.label.text, {
       fontFamily: 'monospace',
@@ -435,9 +430,8 @@ class GameScene extends Phaser.Scene {
   private createCreaturePresentation(creatureId: string, kind: CreatureKind, row: number, col: number) {
     const presentation = createCreaturePresentationSpec(kind);
     const pos = this.tileToScreen(row, col);
-    const sprite = this.add.circle(pos.x, pos.y + presentation.yOffset, presentation.radius, presentation.fillColor, 1)
-      .setStrokeStyle(2, presentation.strokeColor)
-      .setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    const sprite = this.createEntitySprite(pos.x, pos.y + presentation.yOffset, presentation);
+    sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
     this.tweens.add({ targets: sprite, scale: presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
@@ -467,12 +461,12 @@ class GameScene extends Phaser.Scene {
       if (event.type === 'creature-moved') {
         const sprite = this.ratSprites.get(event.creatureId);
         if (sprite) {
-          this.tweenEntityToTile(sprite, event.to.row, event.to.col, -10);
+          this.tweenEntityToTile(sprite, event.to.row, event.to.col, 'creature');
           this.showAlert(event.to.row, event.to.col, '!');
         }
       } else if (event.type === 'hero-moved') {
         const sprite = this.heroSprites.get(event.heroId);
-        if (sprite) this.tweenEntityToTile(sprite, event.to.row, event.to.col, -11);
+        if (sprite) this.tweenEntityToTile(sprite, event.to.row, event.to.col, 'hero');
         const label = this.heroLabels.get(event.heroId);
         if (label) this.tweenHeroLabelToTile(label, event.to.row, event.to.col);
         this.drawPathPreview();
@@ -483,7 +477,7 @@ class GameScene extends Phaser.Scene {
           : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
       } else if (event.type === 'hero-fleeing') {
         const sprite = this.heroSprites.get(event.heroId);
-        sprite?.setFillStyle(0xff8f66, 1).setStrokeStyle(3, 0xffffff);
+        if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: 0xff8f66, strokeColor: 0xffffff });
         this.showAlert(event.at.row, event.at.col, 'FLEE');
         this.message = 'A badly hurt fighter is fleeing. Stop them before panic becomes rumor.';
       } else if (event.type === 'trap-triggered') {
@@ -492,14 +486,14 @@ class GameScene extends Phaser.Scene {
         this.redrawTiles();
       } else if (event.type === 'trap-disarmed') {
         const sprite = this.heroSprites.get(event.heroId);
-        sprite?.setFillStyle(heroDefinitions.scout.presentation.color, 1).setStrokeStyle(3, 0xffffff);
+        if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: heroDefinitions.scout.presentation.color, strokeColor: 0xffffff });
         this.showAlert(event.at.row, event.at.col, 'DISARM');
         this.message = 'Scout disarmed a Spike Trap and is running back to spread the story.';
         this.redrawTiles();
         this.drawPathPreview();
       } else if (event.type === 'loot-stolen') {
         const sprite = this.heroSprites.get(event.heroId);
-        sprite?.setFillStyle(0xffd86b, 1).setStrokeStyle(3, 0xffffff);
+        if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: 0xffd86b, strokeColor: 0xffffff });
         if (event.amount > 0) this.showAlert(event.from.row, event.from.col, 'STEAL');
         else this.showAlert(event.from.row, event.from.col, '0');
         this.message = event.amount > 0
@@ -875,6 +869,43 @@ class GameScene extends Phaser.Scene {
     return this.scale.width < 700 || this.scale.height < 720;
   }
 
+  private createEntitySprite(x: number, y: number, spec: EntitySpriteSpec) {
+    const sprite = this.add.graphics({ x, y });
+    this.drawEntitySprite(sprite, spec);
+    return sprite;
+  }
+
+  private repaintHeroSprite(heroId: string, overrides: Partial<Pick<EntitySpriteSpec, 'fillColor' | 'strokeColor'>>) {
+    const sprite = this.heroSprites.get(heroId);
+    const hero = this.heroes.find(candidate => candidate.id === heroId);
+    if (!sprite || !hero) return;
+    const spec = createHeroPresentationSpec(hero).sprite;
+    this.drawEntitySprite(sprite, { ...spec, ...overrides });
+  }
+
+  private drawEntitySprite(sprite: Phaser.GameObjects.Graphics, spec: EntitySpriteSpec) {
+    const plan = createEntitySilhouettePlan(spec.silhouette, spec.radius);
+    const points = plan.body.map(({ x, y }) => new Phaser.Math.Vector2(x, y));
+    sprite.clear();
+    sprite.lineStyle(2, spec.strokeColor, 0.95).fillStyle(spec.fillColor, 1);
+    sprite.fillPoints(points, true);
+    sprite.strokePoints(points, true);
+    if (plan.accent?.kind === 'line' || plan.accent?.kind === 'tail') {
+      sprite.lineStyle(plan.accent.kind === 'tail' ? 2 : 1, plan.accent.kind === 'tail' ? spec.fillColor : spec.strokeColor, 0.9);
+      sprite.beginPath();
+      sprite.moveTo(plan.accent.from.x, plan.accent.from.y);
+      sprite.lineTo(plan.accent.to.x, plan.accent.to.y);
+      sprite.strokePath();
+    } else if (plan.accent?.kind === 'dot') {
+      sprite.fillStyle(spec.strokeColor, 0.95).fillCircle(plan.accent.at.x, plan.accent.at.y, plan.accent.radius);
+    }
+    sprite.lineStyle(1, 0xffffff, 0.22);
+    sprite.beginPath();
+    sprite.moveTo(plan.body[0].x, plan.body[0].y);
+    sprite.lineTo(plan.body[1].x, plan.body[1].y);
+    sprite.strokePath();
+  }
+
   private drawDiamond(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) {
     g.beginPath();
     g.moveTo(x, y - h / 2);
@@ -917,8 +948,8 @@ class GameScene extends Phaser.Scene {
     return { tileWidth: TILE_W, tileHeight: TILE_H, originX: this.scale.width / 2, originY: 88 };
   }
 
-  private tweenEntityToTile(sprite: Phaser.GameObjects.Arc, row: number, col: number, yOffset: number) {
-    const presentation = createMovePresentationSpec(yOffset === -11 ? 'hero' : 'creature');
+  private tweenEntityToTile(sprite: Phaser.GameObjects.Graphics, row: number, col: number, target: MovePresentationTarget) {
+    const presentation = createMovePresentationSpec(target);
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
     this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + presentation.yOffset, duration: presentation.durationMs, ease: 'Sine.easeOut' });

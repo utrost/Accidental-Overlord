@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec } from './entityPresentation';
+import { createCreaturePresentationSpec, createEntitySilhouettePlan, createHeroPresentationSpec, createMovePresentationSpec } from './entityPresentation';
 import { HERO_ENTRY } from '../gameLogic';
 
 describe('entity presentation specs', () => {
@@ -27,5 +27,50 @@ describe('entity presentation specs', () => {
     expect(createMovePresentationSpec('hero')).toMatchObject({ yOffset: -11, depthOffset: 2500, durationMs: 180 });
     expect(createMovePresentationSpec('hero-label')).toMatchObject({ yOffset: -25, depthOffset: 2600, durationMs: 180 });
     expect(createMovePresentationSpec('creature')).toMatchObject({ yOffset: -10, depthOffset: 2500, durationMs: 180 });
+  });
+
+  it('creates low-poly silhouette drawing plans for distinct hero roles', () => {
+    expect(createEntitySilhouettePlan('shield-kite', 8)).toEqual({
+      body: [
+        { x: 0, y: -8 },
+        { x: 7, y: -3 },
+        { x: 4, y: 7 },
+        { x: 0, y: 10 },
+        { x: -4, y: 7 },
+        { x: -7, y: -3 },
+      ],
+      accent: { kind: 'line', from: { x: 0, y: -6 }, to: { x: 0, y: 7 } },
+    });
+    expect(createEntitySilhouettePlan('hooded-diamond', 8).body).toEqual([
+      { x: 0, y: -10 },
+      { x: 7, y: -1 },
+      { x: 0, y: 10 },
+      { x: -7, y: -1 },
+    ]);
+    expect(createEntitySilhouettePlan('scout-triangle', 8).accent).toMatchObject({ kind: 'dot', at: { x: 0, y: -1 }, radius: 2 });
+  });
+
+  it('creates squat creature silhouettes with kind-specific stance', () => {
+    expect(createEntitySilhouettePlan('low-slung-rat', 9)).toMatchObject({
+      body: [
+        { x: -10, y: 2 },
+        { x: -3, y: -6 },
+        { x: 8, y: -4 },
+        { x: 11, y: 3 },
+        { x: 2, y: 8 },
+        { x: -8, y: 7 },
+      ],
+      accent: { kind: 'tail', from: { x: -9, y: 4 }, to: { x: -15, y: 7 } },
+    });
+    expect(createEntitySilhouettePlan('pointed-goblin', 8)).toMatchObject({
+      body: [
+        { x: 0, y: -12 },
+        { x: 8, y: -2 },
+        { x: 5, y: 8 },
+        { x: -5, y: 8 },
+        { x: -8, y: -2 },
+      ],
+      accent: { kind: 'line', from: { x: -4, y: -1 }, to: { x: 4, y: -1 } },
+    });
   });
 });

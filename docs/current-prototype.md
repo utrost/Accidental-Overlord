@@ -255,19 +255,19 @@ Rules:
 
 - Logical grid is 20×20.
 - Isometric rendering is a projection of a 2D grid.
-- The first low-poly visual spike is generated tile facets for rock, dug earth, and the Turnip Box. These draw broad shaded planes over the existing procedural diamonds and back off under path-preview dots so route readability stays dominant.
+- The first low-poly visual spike is generated tile facets for rock, dug earth, and the Turnip Box plus generated low-poly entity silhouettes for fighters, thieves, scouts, rats, and goblins. These draw broad shaded planes/role shapes over the existing procedural readability layer and back off under path-preview dots so route readability stays dominant.
 - Blue line shows current hero path from entry to Turnip Box.
 - Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
 - Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, Treasury vault identity with connected tiles/entrances/wave pressure/Loot risk, Lair burrow identity with connected tiles/entrances/bed occupancy/capacity, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Placement clicks may immediately replace the hint with the action result.
 - Prep risk cues summarize Treasury Loot at risk, Lair bed occupancy/open guarded/open unguarded counts, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, occupied Lair beds can show `RAT BED`/`GOB BED`, open guarded Lair beds can show `GOB BED`, open unguarded Lair beds can show `BED`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
 - Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. The first wave-0 prep screen keeps these advanced lines hidden until the player has started learning the basic dig/rat loop. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
-- Heroes show compact role labels above their markers: `F`, `T`, and `S`.
+- Heroes now use distinct low-poly role shapes plus compact role labels above their markers: kite-shield fighters (`F`), hooded-diamond thieves (`T`), and scout-triangle scouts (`S`). Rats are low-slung shapes; goblins use a pointed shape.
 - Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
 - Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
 - When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
 - When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
 - `src/ui/titleView.ts` supplies the title/start card and terminal restart card copy; Phaser renders the card and blocks map clicks until dismissed.
-- `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
+- `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs and point plans for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
 - `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets. The cue resolver accepts an enabled/volume setting so future settings UI can mute or scale the same tested cues without changing the Phaser oscillator code.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
@@ -284,7 +284,7 @@ Rules:
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
 - No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed.
-- No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading, not final art.
+- No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading plus generated entity silhouettes, not final art.
 - No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have prototype bonuses and room-identity focus text, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
 
@@ -314,7 +314,7 @@ Covered by Vitest:
 - staged wave-5 final-hold recipe survival and `run-won` ending with the Turnip Box undamaged
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision, low-poly tile facet render-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision, low-poly tile facet render-plan creation, low-poly entity silhouette point-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

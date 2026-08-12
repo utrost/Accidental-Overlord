@@ -76,12 +76,12 @@ Current source files:
 - `src/phaser/inputController.ts`
   - Thin keyboard-action mapping for Phaser input events so shortcut dispatch is testable outside `GameScene`.
 - `src/phaser/entityPresentation.ts`
-  - Phaser-facing presentation specs for hero/creature sprite colors, labels, idle pulse tuning, and movement offsets/depths.
+  - Phaser-facing presentation specs for hero/creature sprite colors, labels, idle pulse tuning, low-poly silhouette point plans, and movement offsets/depths.
 - `src/gameLogic.test.ts`, `src/content/*.test.ts`, `src/iso/*.test.ts`, `src/simulation/*.test.ts`
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
   - Phaser scene, asset loading, input handling, title/restart overlay rendering, generated WebAudio playback, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
-  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation specs, tile facets, generated-audio cue selection, and part of tile overlay planning have moved out of the scene update loop.
+  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation/silhouette specs, tile facets, generated-audio cue selection, and part of tile overlay planning have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 

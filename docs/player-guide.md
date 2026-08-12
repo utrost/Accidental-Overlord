@@ -302,6 +302,6 @@ This is still a prototype.
 - Spike Trap is the only trap.
 - There is no save/load.
 - There is no music, ambient loop, volume UI, or imported sound pack; only small generated cues for readability.
-- Art is temporary/prototype-readable, not final. The current low-poly pass is generated tile facet shading over the old greybox diamonds.
+- Art is temporary/prototype-readable, not final. The current low-poly pass is generated tile facet shading over the old greybox diamonds plus generated role silhouettes for heroes and defenders.
 
 Treat every wave as a layout experiment: change the dungeon shape, run the wave, and use the HUD/banner to understand why it worked or failed.

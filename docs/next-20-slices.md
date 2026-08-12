@@ -481,7 +481,7 @@ Status: landed. Decision is **go-generated-cues**: `src/phaser/audioPresenter.ts
 
 ### Slice 20 — Low-poly art direction spike v1
 
-Status: landed as a minimal tile-family spike. `src/phaser/tileFacetRenderer.ts` defines tested rock/dug/Heart facet plans, and Phaser draws broad low-poly-inspired tile planes while preserving path overlay priority. Entity silhouettes and final sprites remain future art work.
+Status: landed, then extended. `src/phaser/tileFacetRenderer.ts` defines tested rock/dug/Heart facet plans, and `src/phaser/entityPresentation.ts` now defines tested low-poly point plans for fighter, thief, scout, rat, and goblin silhouettes. Phaser draws broad low-poly-inspired tile planes and role shapes while preserving path/label readability. Final hand-authored sprites remain future art work.
 
 **Question:** What is the cheapest visual upgrade that preserves readability?
 
@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. Choose the next visible slice: fuller low-poly entity silhouettes, broader sound/settings, or a first-pass human dogfood/checklist run against the complete five-wave recipe.
+2. Choose the next visible slice: broader sound/settings, a first-pass human dogfood/checklist run against the complete five-wave recipe, or a later custom-art pass if the generated silhouettes prove readable.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
