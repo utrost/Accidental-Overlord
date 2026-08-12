@@ -457,7 +457,7 @@ Status: landed. `src/ui/titleView.ts` provides tested start/restart card copy, P
 
 ### Slice 19 — Sound effects feasibility spike
 
-Status: landed. Decision is **go-generated-cues**: `src/phaser/audioPresenter.ts` maps tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings. Cues are muted until the title card is dismissed; no audio assets or licenses are added.
+Status: landed, then given a minimal settings pass. Decision is **go-generated-cues**: `src/phaser/audioPresenter.ts` maps tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings. Cues are muted until the title card is dismissed; no audio assets or licenses are added. The `M` key now toggles generated cues and the HUD reports `Audio: ON/OFF` through a tested renderer-free settings view.
 
 **Question:** Can tiny audio cues improve readability without asset churn?
 
@@ -466,7 +466,7 @@ Status: landed. Decision is **go-generated-cues**: `src/phaser/audioPresenter.ts
 **Implementation notes:**
 
 - Prefer generated/simple oscillator or very small CC0 effects.
-- Add mute-by-default decision if browser autoplay makes this annoying.
+- Keep the title-card user gesture for browser autoplay rules; use `M` for player mute/unmute rather than adding menus yet.
 - Keep licensing documented.
 
 **Files likely touched:**
@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. Choose the next visible slice: broader sound/settings, a first-pass human dogfood/checklist run against the complete five-wave recipe, or a later custom-art pass if the generated silhouettes prove readable.
+2. Choose the next visible slice: a first-pass human dogfood/checklist run against the complete five-wave recipe, a fuller settings panel only if the mute toggle proves insufficient, or a later custom-art pass if the generated silhouettes prove readable.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.

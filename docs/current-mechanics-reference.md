@@ -68,7 +68,7 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
-The title/start card appears before play and blocks map clicks until dismissed. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the premise. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card.
+The title/start card appears before play and blocks map clicks until dismissed. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the premise. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card. After start, `M` toggles generated cues and the HUD reports `Audio: ON/OFF`.
 
 Touch gestures:
 
@@ -614,9 +614,9 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 ## Audio cues
 
 - `src/phaser/audioPresenter.ts` documents the current audio decision: generated WebAudio oscillator cues, no external audio assets, and no audio license burden.
-- Browser audio remains muted until the player dismisses the title/start card, which provides the required user gesture.
+- Browser audio remains muted until the player dismisses the title/start card, which provides the required user gesture. The `M` key toggles cue playback after start.
 - Current cue ids: `dig`, `wave-start`, `trap`, `steal`, and `ending`.
-- There is no ambient loop, music, volume UI, or imported sound pack yet.
+- There is no ambient loop, music, volume slider, or imported sound pack yet.
 
 ## Known intentional simplifications
 
@@ -626,7 +626,7 @@ Compact HUD shows the same core state in abbreviated form and includes the activ
 - Spike Trap is the only trap.
 - Trap disarming exists only through Scouts. Trap-aware path-cost steering exists for Scouts and Thieves. Player-side trap information is limited to armed/fired labels, prep rearm-risk labels, and HUD summaries; there is no predictive trap-coverage or route-impact overlay yet.
 - No save/load.
-- No ambient soundtrack, music, volume UI, or imported sound assets; only generated optional cues exist.
+- No ambient soundtrack, music, volume slider, or imported sound assets; only generated optional cues exist.
 - No automated browser interaction tests.
 - No path-cost steering around defenders.
 - No full morale system; only the fighter low-HP fleeing spike exists.

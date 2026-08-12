@@ -41,7 +41,7 @@ import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
 import { createCreaturePresentationSpec, createEntitySilhouettePlan, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './phaser/entityPresentation';
-import { resolveAudioCue, type AudioCue } from './phaser/audioPresenter';
+import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/audioPresenter';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
@@ -55,6 +55,7 @@ import { createTrapMarkerView } from './ui/trapView';
 import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
 import { createTileFocusView } from './ui/tileFocusView';
 import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
+import { toggleAudioSettings } from './ui/audioSettingsView';
 import './style.css';
 
 type Rat = CreatureState;
@@ -99,6 +100,7 @@ class GameScene extends Phaser.Scene {
   private message = 'Dig a path, place rats, then press SPACE.';
   private audioContext?: AudioContext;
   private audioEnabled = false;
+  private audioSettings: AudioSettings = { enabled: true, volume: 1 };
   private panPointer?: { x: number; y: number };
   private previousPinchDistance = 0;
   private previousPinchCenter?: { x: number; y: number };
@@ -218,6 +220,7 @@ class GameScene extends Phaser.Scene {
     }
     if (action.type === 'set-mode') this.setMode(action.mode);
     else if (action.type === 'spawn-hero') this.spawnHero();
+    else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1);
     else if (action.type === 'start-wave') this.startWave();
@@ -335,7 +338,7 @@ class GameScene extends Phaser.Scene {
     }
 
     this.wave += 1;
-    this.playAudioCue(resolveAudioCue({ type: 'action', action: 'wave-start' }));
+    this.playAudioCue(resolveAudioCue({ type: 'action', action: 'wave-start' }, this.audioSettings));
     const roomRumor = calculateRoomWaveRumor(this.rooms);
     if (roomRumor > 0) this.resources.rumor += roomRumor;
     this.phase = 'wave-active';
@@ -417,7 +420,7 @@ class GameScene extends Phaser.Scene {
     this.message = describePlayerPlacementResult(state, command, result);
 
     if (!result.ok) return;
-    if (command.type === 'dig') this.playAudioCue(resolveAudioCue({ type: 'action', action: 'dig' }));
+    if (command.type === 'dig') this.playAudioCue(resolveAudioCue({ type: 'action', action: 'dig' }, this.audioSettings));
     if (result.placedCreature) {
       this.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
       this.nextRatId += 1;
@@ -457,7 +460,7 @@ class GameScene extends Phaser.Scene {
 
   private applySimulationEvents(events: SimEvent[]) {
     for (const event of events) {
-      this.playAudioCue(resolveAudioCue({ type: 'event', event }));
+      this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
       if (event.type === 'creature-moved') {
         const sprite = this.ratSprites.get(event.creatureId);
         if (sprite) {
@@ -719,9 +722,17 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
-    this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact() }));
+    this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact(), audioSettings: this.audioSettings }));
     this.banner.setY(this.hud.y + this.hud.height + (this.isCompact() ? 8 : 12));
     this.banner.setText(this.message);
+  }
+
+  private toggleAudio() {
+    this.audioSettings = toggleAudioSettings(this.audioSettings);
+    this.message = this.audioSettings.enabled
+      ? 'Generated audio cues enabled. Press M to mute.'
+      : 'Generated audio cues muted. Press M to unmute.';
+    this.updateHud();
   }
 
   private setMode(mode: Mode) {

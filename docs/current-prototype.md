@@ -64,7 +64,7 @@ Mobile/compact:
 - `WAVE`
 - `RESET`
 
-The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action.
+The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value.
 
 Touch gestures:
 
@@ -268,7 +268,7 @@ Rules:
 - When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
 - `src/ui/titleView.ts` supplies the title/start card and terminal restart card copy; Phaser renders the card and blocks map clicks until dismissed.
 - `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs and point plans for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
-- `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets. The cue resolver accepts an enabled/volume setting so future settings UI can mute or scale the same tested cues without changing the Phaser oscillator code.
+- `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets. The cue resolver accepts an enabled/volume setting; `src/ui/audioSettingsView.ts` now provides tested ON/OFF HUD copy and a toggle helper used by the `M` key.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
@@ -283,7 +283,7 @@ Rules:
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
 - No save/load.
-- No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed.
+- No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed, with an `M` mute/unmute toggle.
 - No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading plus generated entity silhouettes, not final art.
 - No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have prototype bonuses and room-identity focus text, but there is no full room editor/shape system.
 - No explicit station assignment UI; rat home is inferred from covering/open Guard Zones with enforced capacity.
@@ -314,7 +314,7 @@ Covered by Vitest:
 - staged wave-5 final-hold recipe survival and `run-won` ending with the Turnip Box undamaged
 - wave scaling and wave completion rewards
 - run summary counters
-- renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision, low-poly tile facet render-plan creation, low-poly entity silhouette point-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
+- renderer-free HUD line creation, title/start and terminal restart card copy, generated audio cue mapping/decision/settings copy, low-poly tile facet render-plan creation, low-poly entity silhouette point-plan creation, first-run story intro/tutorial prompt selection, next-wave preview/bark creation with reachable-target pressure, monster-attraction scoring/arrival behavior, hero intent/threat summary/escape aftermath creation, tile focus/corridor-danger hint creation, prep-risk summary/label creation with trap route-cost labels, Phaser-side sprite registry behavior, renderer-free placement validation/failure reasons, pure placement command execution, renderer-free grid pathfinding/objective resolution, and integrated current-loop scenario regressions
 
 Not yet covered:
 

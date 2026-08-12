@@ -170,7 +170,7 @@ Recently landed follow-ups:
 - **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until the contract is playable.
 - **Run-ending states v1** — wave 5 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
 - **Title/start overlay v1** — the prototype opens with a tested premise/start card and terminal win/loss states show one-button restart cards.
-- **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added.
+- **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added. A minimal `M` mute/unmute setting now appears in HUD copy.
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
@@ -182,4 +182,4 @@ Recommended next order:
 
 1. **Player-guide / wave-5 final-hold slice** — the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
 2. **Final-hold counter decision** — decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
-3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between broader sound/settings, a first-pass human dogfood/checklist run, or later custom art if generated silhouettes prove readable.
+3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between a first-pass human dogfood/checklist run, fuller settings only if the mute toggle proves insufficient, or later custom art if generated silhouettes prove readable.

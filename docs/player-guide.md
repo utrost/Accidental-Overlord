@@ -35,7 +35,7 @@ Private Alice preview, when deployed:
 http://100.123.149.120:5174/
 ```
 
-You now land on a title card. Read the premise, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent.
+You now land on a title card. Read the premise, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent. After play starts, press `M` to mute/unmute the generated cues; the HUD shows `Audio: ON` or `Audio: OFF`.
 
 ## Controls
 
@@ -50,6 +50,7 @@ Desktop:
 - `P` — Pan mode.
 - `SPACE` — dismiss the title card if visible; otherwise start the next wave.
 - `H` — spawn one fighter for quick testing.
+- `M` — mute/unmute generated audio cues.
 - `C` — reset.
 - Mouse wheel or `+` / `-` — zoom.
 
@@ -301,7 +302,7 @@ This is still a prototype.
 - Fighter, Thief, and Scout are the only hero roles.
 - Spike Trap is the only trap.
 - There is no save/load.
-- There is no music, ambient loop, volume UI, or imported sound pack; only small generated cues for readability.
+- There is no music, ambient loop, volume slider, or imported sound pack; only small generated cues for readability, with `M` as a mute/unmute toggle.
 - Art is temporary/prototype-readable, not final. The current low-poly pass is generated tile facet shading over the old greybox diamonds plus generated role silhouettes for heroes and defenders.
 
 Treat every wave as a layout experiment: change the dungeon shape, run the wave, and use the HUD/banner to understand why it worked or failed.

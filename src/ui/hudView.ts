@@ -7,6 +7,8 @@ import { createWavePreviewView } from './wavePreviewView';
 import { createMonsterAttractionView } from '../simulation/monsterAttraction';
 import { createTutorialView } from './tutorialView';
 import { createRunEndingView } from './runEndingView';
+import { createAudioSettingsView } from './audioSettingsView';
+import type { AudioSettings } from '../phaser/audioPresenter';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
@@ -14,9 +16,10 @@ export type HudViewInput = {
   state: GameState;
   mode: HudMode;
   compact: boolean;
+  audioSettings?: AudioSettings;
 };
 
-export function createHudLines({ state, mode, compact }: HudViewInput): string[] {
+export function createHudLines({ state, mode, compact, audioSettings = { enabled: true, volume: 1 } }: HudViewInput): string[] {
   const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state) : null;
   const summary = `Def:${state.stats.heroesDefeated} Rats:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
   const rooms = getRoomCounts(state.rooms);
@@ -36,10 +39,11 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
   const wavePreview = shouldShowAdvancedPrep(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode);
+  const audio = createAudioSettingsView(audioSettings);
 
   return compact
     ? [
-        `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave}`,
+        `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave} ${audio.label.replace(' ', '')}`,
         [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
       ]
     : [
@@ -53,7 +57,7 @@ export function createHudLines({ state, mode, compact }: HudViewInput): string[]
         ...(prepRiskSummary ? [prepRiskSummary] : []),
         ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
         ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
-        'D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   C: reset',
+        `D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   ${audio.hint}   ${audio.label}   C: reset`,
       ];
 }
 

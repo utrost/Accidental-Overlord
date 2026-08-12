@@ -72,7 +72,7 @@ The UI can carry a lot of character without art burden:
 
 ## Audio direction
 
-Current implemented audio spike: `src/phaser/audioPresenter.ts` maps tiny generated WebAudio oscillator cues to dig, wave start, trap/disarm, steal, and ending moments. The decision is **go for generated cues** rather than asset churn: no downloaded sound pack, no license burden, and no ambient loop yet. Audio stays muted until the title card is dismissed so browser autoplay rules are respected.
+Current implemented audio spike: `src/phaser/audioPresenter.ts` maps tiny generated WebAudio oscillator cues to dig, wave start, trap/disarm, steal, and ending moments. The decision is **go for generated cues** rather than asset churn: no downloaded sound pack, no license burden, and no ambient loop yet. Audio stays muted until the title card is dismissed so browser autoplay rules are respected, and `M` toggles generated cues after start with HUD `Audio: ON/OFF` feedback.
 
 Later audio direction:
 

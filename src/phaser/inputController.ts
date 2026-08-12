@@ -3,6 +3,7 @@ import type { Mode } from '../ui/modeView';
 export type KeyboardAction =
   | { type: 'set-mode'; mode: Mode }
   | { type: 'spawn-hero' }
+  | { type: 'toggle-audio' }
   | { type: 'zoom-in' }
   | { type: 'zoom-out' }
   | { type: 'start-wave' }
@@ -18,6 +19,7 @@ const keyboardActions: Record<string, KeyboardAction> = {
   'keydown-G': { type: 'set-mode', mode: 'guard' },
   'keydown-S': { type: 'set-mode', mode: 'trap' },
   'keydown-H': { type: 'spawn-hero' },
+  'keydown-M': { type: 'toggle-audio' },
   'keydown-PLUS': { type: 'zoom-in' },
   'keydown-MINUS': { type: 'zoom-out' },
   'keydown-SPACE': { type: 'start-wave' },

@@ -25,7 +25,7 @@ describe('hud view model', () => {
     state.stats.lootGained = 9;
     state.stats.materialsGained = 4;
 
-    const lines = createHudLines({ state, mode: 'trap', compact: false });
+    const lines = createHudLines({ state, mode: 'trap', compact: false, audioSettings: { enabled: false, volume: 0.6 } });
 
     expect(lines[0]).toBe('Accidental Overlord — greybox');
     expect(lines.some(line => line.startsWith('Tutorial:'))).toBe(false);
@@ -48,6 +48,8 @@ describe('hud view model', () => {
     expect(lines[7]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
     expect(lines[8]).toBe('Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.');
     expect(lines[9]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap.');
+    expect(lines[10]).toContain('M: unmute generated cues');
+    expect(lines[10]).toContain('Audio: OFF');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {
@@ -56,12 +58,13 @@ describe('hud view model', () => {
     state.resources = { loot: 3, materials: 4, rumor: 5 };
     state.wave = 2;
 
-    const lines = createHudLines({ state, mode: 'dig', compact: true });
+    const lines = createHudLines({ state, mode: 'dig', compact: true, audioSettings: { enabled: false, volume: 1 } });
 
     expect(lines).toHaveLength(2);
     expect(lines[0]).toContain('AO PREP DIG');
     expect(lines[0]).toContain('L:3 M:4 R:5');
     expect(lines[0]).toContain('W:2');
+    expect(lines[0]).toContain('Audio:OFF');
     expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
     expect(lines[1]).toContain('Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.');
     expect(lines[1]).toContain('Next wave: 5 heroes — 5 fighters.');

@@ -71,6 +71,8 @@ Current source files:
   - Tested low-poly tile facet render-plan seam for rock, dug, and Turnip Box tiles; `src/main.ts` still performs the Phaser drawing.
 - `src/phaser/audioPresenter.ts`
   - Tested generated-audio cue mapping and feasibility decision for tiny WebAudio feedback cues without imported assets.
+- `src/ui/audioSettingsView.ts`
+  - Renderer-free ON/OFF audio settings copy and toggle helper for the `M` mute/unmute control.
 - `src/ui/modeView.ts`
   - Renderer-free mode messages, ROOM cycling, touch-control active states, and mode-to-placement-command mapping.
 - `src/phaser/inputController.ts`
@@ -81,7 +83,7 @@ Current source files:
   - Vitest coverage for current pure rules and architecture seams.
 - `src/main.ts`
   - Phaser scene, asset loading, input handling, title/restart overlay rendering, generated WebAudio playback, UI, rendering, entity sprites, wave spawning timers, camera controls, and reactions to simulation events.
-  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation/silhouette specs, tile facets, generated-audio cue selection, and part of tile overlay planning have moved out of the scene update loop.
+  - It still has many UI/rendering responsibilities, but current combat/movement outcomes, mode dispatch data, entity presentation/silhouette specs, tile facets, generated-audio cue/settings selection, and part of tile overlay planning have moved out of the scene update loop.
 - `public/assets/oga/`
   - Temporary CC0 prototype sprites and credits.
 
