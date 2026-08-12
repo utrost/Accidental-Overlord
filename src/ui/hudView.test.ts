@@ -64,7 +64,7 @@ describe('hud view model', () => {
     expect(lines[0]).toContain('W:2');
     expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
     expect(lines[1]).toContain('Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.');
-    expect(lines[1]).toContain('Next wave: 6 heroes — 6 fighters.');
+    expect(lines[1]).toContain('Next wave: 5 heroes — 5 fighters.');
   });
 
   it('shows desktop intro and tutorial lines for the initial rat placement', () => {

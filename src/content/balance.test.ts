@@ -8,7 +8,13 @@ describe('balance constants', () => {
   });
 
   it('captures global run and wave tuning without entity stats', () => {
-    expect(balance.wave).toMatchObject({ spawnIntervalMs: 650, maxHeroes: 10 });
+    expect(balance.wave).toMatchObject({
+      spawnIntervalMs: 650,
+      maxHeroes: 10,
+      rumorPerHero: 12,
+      doubleSpecialistMinWave: 4,
+      doubleSpecialistRumor: 15,
+    });
     expect(Object.keys(balance).sort()).toEqual(['heartHp', 'initialResources', 'wave']);
   });
 });

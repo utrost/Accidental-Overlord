@@ -179,6 +179,6 @@ Recently landed follow-ups:
 
 Recommended next order:
 
-1. **Wave-3 survivability/balance pass** — use the expanded report to decide whether Scouts, Rumor growth, or staged upgrade guidance create the next cliff.
-2. **Player-guide post-wave recipe polish** — turn the staged-defense baseline into clear “after wave 1” advice if it remains the intended route.
-3. **Post-balance polish candidate** — choose between fuller entity silhouettes or broader sound/settings.
+1. **Player-guide / wave-3 defense-depth slice** — the wave-3 triage report shows one-Scout pressure and slower Rumor scaling still leave the staged baseline losing after a Scout disarms one trap.
+2. **Wave-3 counter decision** — decide whether the staged second Lair/rat reinforcement becomes explicit beginner guidance or whether Guard Zone/trap behavior needs a clearer counter.
+3. **Post-balance polish candidate** — after wave 3 survives in evidence, choose between fuller entity silhouettes or broader sound/settings.

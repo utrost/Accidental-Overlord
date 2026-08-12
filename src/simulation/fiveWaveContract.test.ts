@@ -16,10 +16,10 @@ describe('five-wave scenario contract', () => {
     expect(contract.steps.map(step => step.wave)).toEqual([1, 2, 3, 4, 5]);
     expect(contract.steps.map(step => step.plan.heroKinds)).toEqual([
       ['fighter', 'fighter', 'fighter'],
-      ['fighter', 'fighter', 'fighter', 'fighter', 'thief'],
-      ['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout', 'thief'],
-      ['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout', 'thief', 'thief'],
-      ['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout', 'scout', 'thief', 'thief'],
+      ['fighter', 'fighter', 'fighter', 'thief'],
+      ['fighter', 'fighter', 'fighter', 'scout', 'thief'],
+      ['fighter', 'fighter', 'fighter', 'fighter', 'scout', 'thief', 'thief'],
+      ['fighter', 'fighter', 'fighter', 'fighter', 'scout', 'scout', 'thief', 'thief'],
     ]);
     expect(contract.eliteDecision).toBe('defer-boss-until-five-wave-contract-is-playable');
   });
@@ -27,7 +27,7 @@ describe('five-wave scenario contract', () => {
   it('keeps wave pressure monotonically escalating through the final hold', () => {
     const contract = createFiveWaveScenarioContract();
 
-    expect(contract.steps.map(step => step.plan.heroesToSpawn)).toEqual([3, 5, 7, 9, 10]);
+    expect(contract.steps.map(step => step.plan.heroesToSpawn)).toEqual([3, 4, 5, 7, 8]);
     expect(contract.steps.map(step => step.pressure)).toEqual([
       { rumor: 0, reachableTreasuryCount: 0, reachableArmedTrapCount: 0 },
       { rumor: 5, reachableTreasuryCount: 1, reachableArmedTrapCount: 0 },

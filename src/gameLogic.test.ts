@@ -290,33 +290,40 @@ describe('camera controls', () => {
 describe('wave lifecycle', () => {
   it('scales the next hero count from wave number and rumor', () => {
     expect(createWavePlan(1, 0).heroesToSpawn).toBe(3);
-    expect(createWavePlan(2, 11).heroesToSpawn).toBe(6);
+    expect(createWavePlan(2, 11).heroesToSpawn).toBe(4);
     expect(createWavePlan(20, 100).heroesToSpawn).toBe(10);
   });
 
   it('adds one thief to later waves when there is Treasury loot to steal', () => {
     const plan = createWavePlan(2, 5, 1);
 
-    expect(plan.heroesToSpawn).toBe(5);
-    expect(plan.heroKinds).toHaveLength(5);
+    expect(plan.heroesToSpawn).toBe(4);
+    expect(plan.heroKinds).toHaveLength(4);
     expect(plan.heroKinds.filter(kind => kind === 'thief')).toHaveLength(1);
   });
 
   it('adds one scout to later waves when armed traps exist', () => {
     const plan = createWavePlan(3, 5, 0, 1);
 
+    expect(plan.heroesToSpawn).toBe(5);
+    expect(plan.heroKinds).toHaveLength(5);
+    expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
+  });
+
+  it('keeps early wave-three scout pressure to one scout even at high Rumor', () => {
+    const plan = createWavePlan(3, 18, 0, 2);
+
     expect(plan.heroesToSpawn).toBe(6);
-    expect(plan.heroKinds).toHaveLength(6);
     expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
   });
 
   it('adds more specialist pressure at high Rumor when matching dungeon targets exist', () => {
     const plan = createWavePlan(4, 15, 2, 2);
 
-    expect(plan.heroesToSpawn).toBe(9);
+    expect(plan.heroesToSpawn).toBe(7);
     expect(plan.heroKinds.filter(kind => kind === 'thief')).toHaveLength(2);
     expect(plan.heroKinds.filter(kind => kind === 'scout')).toHaveLength(2);
-    expect(plan.heroKinds.filter(kind => kind === 'fighter')).toHaveLength(5);
+    expect(plan.heroKinds.filter(kind => kind === 'fighter')).toHaveLength(3);
   });
 
   it('does not add a scout when traps are only fired', () => {

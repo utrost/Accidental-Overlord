@@ -28,9 +28,13 @@ export const playtestRecipes: PlaytestRecipe[] = [
   {
     id: 'staged-defense',
     label: 'Staged defense',
-    purpose: 'Solo-tuning baseline: player-guide wave 1, then a small post-wave Lair, trap, and reinforcement upgrade.',
+    purpose: 'Solo-tuning baseline: player-guide wave 1, then staged Lair, trap, and rat reinforcement upgrades.',
     setup: state => applyDocumentedFirstWaveRecipe(state).steps,
-    afterWave: (state, wave) => (wave === 1 ? applyPostWaveDefenseUpgrade(state) : []),
+    afterWave: (state, wave) => {
+      if (wave === 1) return applyPostWaveDefenseUpgrade(state);
+      if (wave === 2) return applySecondPostWaveDefenseUpgrade(state);
+      return [];
+    },
   },
   {
     id: 'trap-heavy',
@@ -65,6 +69,15 @@ export function applyTrapHeavyUpgrade(state: GameState): CommandResult[] {
     applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
     applyGameCommand(state, { type: 'place-trap', row: 2, col: 6, trap: 'spike-trap' }),
     applyGameCommand(state, { type: 'place-trap', row: 2, col: 7, trap: 'spike-trap' }),
+  ];
+}
+
+export function applySecondPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'dig', row: 3, col: 8 }),
+    applyGameCommand(state, { type: 'place-room', row: 3, col: 8, room: 'lair' }),
+    applyGameCommand(state, { type: 'place-creature', row: 2, col: 7, creature: 'rat' }, { entityId: 'recipe-rat-4' }),
+    applyGameCommand(state, { type: 'place-creature', row: 1, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-5' }),
   ];
 }
 

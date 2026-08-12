@@ -144,8 +144,9 @@ Current sources:
 
 Current effect:
 
-- Higher Rumor increases future hero counts.
+- Higher Rumor increases future hero counts at one extra hero per 12 Rumor, capped by the global wave maximum.
 - Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets.
+- Scout pressure is deliberately capped to one Scout through wave 3; double-Scout pressure can start from wave 4 at 15+ Rumor.
 
 ## Tile rules
 

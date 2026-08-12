@@ -57,7 +57,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Five-Wave Scenario Contract](docs/five-wave-scenario-contract.md) — tested short-run pressure curve through final hold and `run-won` ending.
 - [Playtest Report Template](docs/playtest-report-template.md) — short form for solo dogfooding, hallway tests, and remote notes.
 - [Live Dogfood Notes](docs/playtest-notes/2026-08-10-live-dogfood.md) — first solo QA pass on the simiono.com build.
-- [Playtest Balance Report](docs/playtest-notes/2026-08-12-balance-slices-1-4.md) — generated deterministic wave-summary table for named solo-tuning recipes, including staged, trap-heavy, and treasury-heavy wave-2 balance probes.
+- [Wave-3 Triage Report](docs/playtest-notes/2026-08-12-wave-3-triage.md) — generated deterministic wave-summary table showing that slower Rumor scaling and one-Scout wave 3 pressure soften but do not yet solve the next cliff.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

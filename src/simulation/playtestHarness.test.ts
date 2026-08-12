@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import { runPlaytestWave, runPlaytestWaves } from './playtestHarness';
-import { applyPostWaveDefenseUpgrade } from './playtestRecipes';
+import { applyPostWaveDefenseUpgrade, applySecondPostWaveDefenseUpgrade } from './playtestRecipes';
 import { createInitialGameState } from './state';
 
 describe('playtest harness balance probes', () => {
@@ -57,7 +57,7 @@ describe('playtest harness balance probes', () => {
     expect(['wave-complete', 'game-over', 'run-won']).toContain(summaries.at(-1)?.phase);
   });
 
-  it('keeps the staged defense baseline alive through the wave-2 cliff', () => {
+  it('exposes the wave-3 scout cliff even after a second staged upgrade', () => {
     const state = createInitialGameState();
     const recipe = applyDocumentedFirstWaveRecipe(state);
     expect(recipe.ok).toBe(true);
@@ -67,10 +67,17 @@ describe('playtest harness balance probes', () => {
     const upgrade = applyPostWaveDefenseUpgrade(state);
     expect(upgrade.every(result => result.ok)).toBe(true);
 
-    const [waveTwo, waveThree] = runPlaytestWaves(state, 2);
+    const [waveTwo] = runPlaytestWaves(state, 1);
 
     expect(waveTwo).toMatchObject({ wave: 2, phase: 'wave-complete' });
     expect(waveTwo.heartHp).toBeGreaterThan(0);
-    expect(waveThree?.wave).toBe(3);
+    const secondUpgrade = applySecondPostWaveDefenseUpgrade(state);
+    expect(secondUpgrade.every(result => result.ok)).toBe(true);
+    const [waveThree] = runPlaytestWaves(state, 1);
+
+    expect(waveThree).toMatchObject({ wave: 3, phase: 'game-over' });
+    expect(waveThree.heroKinds.filter(kind => kind === 'scout')).toHaveLength(1);
+    expect(waveThree.eventTypes).toContain('trap-disarmed');
+    expect(waveThree.defeated).toBeGreaterThanOrEqual(3);
   });
 });

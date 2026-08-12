@@ -586,9 +586,9 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ## Suggested implementation order
 
-1. Wave-3 survivability/balance pass: the expanded generated report now gets staged/trap/treasury baselines past wave 2, then exposes wave 3 as the next failure point.
-2. Player-guide post-wave recipe polish: decide whether the staged Lair/trap/rat reinforcement should become explicit beginner guidance.
-3. After more notes exist, choose between fuller low-poly entity silhouettes or broader sound/settings.
+1. Player-guide / wave-3 defense-depth slice: the wave-3 triage report shows that one-Scout pressure and slower Rumor scaling still leave the staged baseline losing after a Scout disarms one trap.
+2. Decide whether the staged second Lair/rat reinforcement becomes explicit beginner guidance or whether Guard Zone/trap behavior needs a clearer wave-3 counter.
+3. After wave 3 survives in evidence, choose between fuller low-poly entity silhouettes or broader sound/settings.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.
 

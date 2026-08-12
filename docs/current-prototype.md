@@ -245,7 +245,7 @@ Rules:
 - The planned short-run arc is now tested in `src/simulation/fiveWaveContract.ts`.
 - Wave 1 is setup pressure with fighters only.
 - Wave 2 introduces thief pressure when a reachable Treasury exists.
-- Wave 3 combines thief and scout pressure.
+- Wave 3 combines the first Scout pressure with fighter pressure; double-Scout pressure is held until wave 4 so the first Scout cliff stays readable.
 - Wave 4 is the current specialist climax.
 - Wave 5 is the final hold at the current 10-hero cap.
 - Surviving wave 5 now ends the short run in `run-won` rather than preparing wave 6.
