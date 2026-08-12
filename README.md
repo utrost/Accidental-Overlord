@@ -38,7 +38,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 ## Playtest-ready additions
 
 - Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
-- Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; cue resolution has an optional enabled/volume setting and there are no imported audio assets or audio licenses.
+- Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
 - The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
 ## Design documents
@@ -61,6 +61,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Wave-3 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-3-defense-depth.md) — follow-up deterministic report showing the staged recipe now survives wave 3 and moves the cliff to wave 4.
 - [Wave-4 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-4-defense-depth.md) — follow-up deterministic report showing a route-depth third upgrade moves the staged cliff to wave 5.
 - [Wave-5 Final-Hold Report](docs/playtest-notes/2026-08-12-wave-5-final-hold.md) — follow-up deterministic report showing the staged final-hold recipe reaches `run-won` without broad tuning nerfs.
+- [Complete Loop Dogfood Notes](docs/playtest-notes/2026-08-12-complete-loop-dogfood.md) — live smoke plus deterministic complete-loop evidence after title/audio/visual polish.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

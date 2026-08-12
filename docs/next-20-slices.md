@@ -507,7 +507,7 @@ Status: landed, then extended. `src/phaser/tileFacetRenderer.ts` defines tested 
 
 ### Slice 21 — Solo dogfood + playtest harness
 
-Status: landed. The repo now has a reusable [Playtest Report Template](playtest-report-template.md), first [Live Dogfood Notes](playtest-notes/2026-08-10-live-dogfood.md), and `src/simulation/playtestHarness.ts` with deterministic wave-summary probes for undefended, documented first-wave recipe, and staged-layout baselines.
+Status: landed, then refreshed for the complete loop. The repo now has a reusable [Playtest Report Template](playtest-report-template.md), first [Live Dogfood Notes](playtest-notes/2026-08-10-live-dogfood.md), [Complete Loop Dogfood Notes](playtest-notes/2026-08-12-complete-loop-dogfood.md), and `src/simulation/playtestHarness.ts` with deterministic wave-summary probes for undefended, documented first-wave recipe, and staged-layout baselines.
 
 **Question:** What can we learn before external playtesters are available?
 
@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. Choose the next visible slice: a first-pass human dogfood/checklist run against the complete five-wave recipe, a fuller settings panel only if the mute toggle proves insufficient, or a later custom-art pass if the generated silhouettes prove readable.
+2. Choose the next visible slice: turn staged final-hold evidence into player-facing guidance/live hints, add a fuller settings panel only if the mute toggle proves insufficient, or defer custom art until generated silhouettes have more tester feedback.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.

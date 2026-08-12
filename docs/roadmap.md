@@ -177,9 +177,10 @@ Recently landed follow-ups:
 - **Playtest harness summary output** — `npm run playtest:report -- docs/playtest-notes/<file>.md` now generates a deterministic Markdown wave table for named recipes.
 - **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
 - **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.
+- **Complete-loop dogfood note** — a docs-gated 2026-08-12 note combines live smoke of the polished build with deterministic five-wave staged-defense evidence and names recipe discoverability as the next UX risk.
 
 Recommended next order:
 
 1. **Player-guide / wave-5 final-hold slice** — the wave-4 defense-depth report shows the staged baseline now survives wave 4, but wave 5 is the new final cliff.
 2. **Final-hold counter decision** — decide whether the staged route-depth rat screen grows into an explicit final-wave recipe, whether the final hold needs a new room/Guard/trap counter, or whether the five-wave contract needs gentler final pressure.
-3. **Post-balance polish candidate** — after the staged baseline survives wave 5 in evidence, choose between a first-pass human dogfood/checklist run, fuller settings only if the mute toggle proves insufficient, or later custom art if generated silhouettes prove readable.
+3. **Post-dogfood guidance slice** — turn the staged final-hold recipe into clearer player-facing guidance or live-game hints so the complete-loop strategy is discoverable without reading the report.

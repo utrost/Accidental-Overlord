@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "check:docs": "python3 scripts/check-markdown-links.py && python3 scripts/check-smoke-checklist.py && python3 scripts/check-placement-command-seam.py && python3 scripts/check-inspector-design-spike.py",
+    "check:docs": "python3 scripts/check-markdown-links.py && python3 scripts/check-smoke-checklist.py && python3 scripts/check-placement-command-seam.py && python3 scripts/check-inspector-design-spike.py && python3 scripts/check-complete-loop-dogfood.py",
     "playtest:report": "node scripts/generate-playtest-report.mjs",
     "check": "npm run check:docs && npm test && npm run build"
   },
