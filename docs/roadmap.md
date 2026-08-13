@@ -184,7 +184,7 @@ Recently landed follow-ups:
 
 Recommended next order:
 
-1. **Fix the live OGA asset path 404s** — micro-tutorial dogfood found the prompts actionable through wave 3, but the deployed `/overlord/` build still requests prototype images from root-relative `/assets/oga/...` paths. Fix preload URLs through the Vite base path before judging the OGA visual spike.
+1. **Deploy and verify the live OGA asset-path fix** — `src/phaser/assetPaths.ts` now routes prototype preload URLs through the Vite base path so `/overlord/` builds request `/overlord/assets/oga/...`. After deployment, live-smoke that the OGA 404s disappear before judging the visual spike.
 2. **Manual compact/touch dogfood for post-wave prompts** — compact title and initial prep fit, but coordinate-driven compact automation was not reliable enough to validate after-wave wrapping. Recheck wave-1/wave-2 guidance on a real touch-sized viewport after the asset-path fix.
 3. **Trim or strengthen the most confusing prompt only if compact dogfood still feels crowded** — desktop prompts are dense but actionable; defer copy churn unless the compact pass shows a blocker.
 4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.

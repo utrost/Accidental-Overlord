@@ -42,6 +42,7 @@ import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
 import { createCreaturePresentationSpec, createEntitySilhouettePlan, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './phaser/entityPresentation';
 import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/audioPresenter';
+import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
@@ -106,11 +107,11 @@ class GameScene extends Phaser.Scene {
   private previousPinchCenter?: { x: number; y: number };
 
   preload() {
-    this.load.image('oga-rocks', '/assets/oga/iso-parts/rocks01.png');
-    this.load.image('oga-dug-hole', '/assets/oga/cave-extras/hole01.png');
-    this.load.image('oga-turnip-box', '/assets/oga/iso-parts/boxes01.png');
-    this.load.image('oga-treasury', '/assets/oga/iso-parts/chest01.png');
-    this.load.image('oga-lair', '/assets/oga/iso-parts/mushroom01.png');
+    this.load.image('oga-rocks', resolvePublicAssetPath('assets/oga/iso-parts/rocks01.png'));
+    this.load.image('oga-dug-hole', resolvePublicAssetPath('assets/oga/cave-extras/hole01.png'));
+    this.load.image('oga-turnip-box', resolvePublicAssetPath('assets/oga/iso-parts/boxes01.png'));
+    this.load.image('oga-treasury', resolvePublicAssetPath('assets/oga/iso-parts/chest01.png'));
+    this.load.image('oga-lair', resolvePublicAssetPath('assets/oga/iso-parts/mushroom01.png'));
   }
 
   create() {
