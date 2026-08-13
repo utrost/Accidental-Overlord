@@ -121,6 +121,22 @@ describe('hud view model', () => {
     expect(compact[1]).toContain('2. Press G near the trap approach so rats answer Scouts before they disarm everything.');
   });
 
+  it('keeps compact wave-complete guidance focused on actions over diagnostics', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 2;
+    state.traps[0][3] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.rooms[1][4] = 'lair';
+
+    const compact = createHudLines({ state, mode: 'trap', compact: true });
+
+    expect(compact[1]).toContain('Next prep: prepare for Scouts');
+    expect(compact[1]).toContain('Next wave:');
+    expect(compact[1]).toContain('Prep:');
+    expect(compact[1]).not.toContain('Attraction:');
+    expect(compact[1]).not.toContain('Bark:');
+  });
+
   it('shows run ending text in desktop and compact HUDs', () => {
     const state = createInitialGameState();
     state.phase = 'run-won';

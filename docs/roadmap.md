@@ -181,10 +181,11 @@ Recently landed follow-ups:
 - **Complete-loop dogfood note** — a docs-gated 2026-08-12 note combines live smoke of the polished build with deterministic five-wave staged-defense evidence and names recipe discoverability as the next UX risk.
 - **Post-wave defense guidance v1** — completed-wave HUD text now turns that staged dogfood route into short in-game hints for wave-2 depth, Scout counterplay, wave-4 route screens, and the final hold.
 - **Post-wave micro-tutorial prompts v1** — the wave-complete HUD now follows each hint with concrete next actions (`Press D/L/S/G/R`, costs, and final-hold chores) so the staged route is less dependent on reading the dogfood report.
+- **Compact wave-complete HUD density pass** — compact wave-complete keeps actionable `Hint:`/`Next prep:`, `Prep:`, and `Next wave:` lines while suppressing lower-priority `Attraction:` and `Bark:` diagnostics so phone-sized planning moments do not become a wall of text.
 
 Recommended next order:
 
-1. **Deploy and verify the live OGA asset-path fix** — `src/phaser/assetPaths.ts` now routes prototype preload URLs through the Vite base path so `/overlord/` builds request `/overlord/assets/oga/...`. After deployment, live-smoke that the OGA 404s disappear before judging the visual spike.
-2. **Manual compact/touch dogfood for post-wave prompts** — compact title and initial prep fit, but coordinate-driven compact automation was not reliable enough to validate after-wave wrapping. Recheck wave-1/wave-2 guidance on a real touch-sized viewport after the asset-path fix.
-3. **Trim or strengthen the most confusing prompt only if compact dogfood still feels crowded** — desktop prompts are dense but actionable; defer copy churn unless the compact pass shows a blocker.
+1. **Deploy and live-smoke the compact HUD density pass** — verify cache-busted `/overlord/` after deployment, then run one short compact wave-2 pass to confirm the phone-sized wave-complete HUD no longer shows lower-priority `Attraction:`/`Bark:` diagnostics.
+2. **Manual real-device compact/touch dogfood** — CDP coordinate automation now reaches wave 2, but a real touch device should still verify finger targeting and whether the wave-2 prep-risk sentence feels too long.
+3. **Trim only the longest remaining compact prep-risk sentence if real-device dogfood still feels crowded** — desktop prompts are dense but actionable; defer copy churn unless the compact pass shows a blocker.
 4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.
