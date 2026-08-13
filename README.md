@@ -62,7 +62,8 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Wave-3 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-3-defense-depth.md) — follow-up deterministic report showing the staged recipe now survives wave 3 and moves the cliff to wave 4.
 - [Wave-4 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-4-defense-depth.md) — follow-up deterministic report showing a route-depth third upgrade moves the staged cliff to wave 5.
 - [Wave-5 Final-Hold Report](docs/playtest-notes/2026-08-12-wave-5-final-hold.md) — follow-up deterministic report showing the staged final-hold recipe reaches `run-won` without broad tuning nerfs.
-- [Complete Loop Dogfood Notes](docs/playtest-notes/2026-08-12-complete-loop-dogfood.md) — live smoke plus deterministic complete-loop evidence after title/audio/visual polish.
+- [Complete Loop Dogfood Notes](docs/playtest-notes/2026-08-12-complete-loop-dogfood.md) — live smoke plus deterministic five-wave staged-defense evidence after title/audio/visual polish.
+- [Micro-Tutorial Dogfood Notes](docs/playtest-notes/2026-08-13-micro-tutorial-dogfood.md) — live desktop wave-3 prompt pass, compact first-run smoke, and live OGA asset-path 404 finding.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.
