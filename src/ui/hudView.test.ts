@@ -88,7 +88,7 @@ describe('hud view model', () => {
     const lines = createHudLines({ state, mode: 'dig', compact: true });
 
     expect(lines[1]).toContain('Intro: Last night a hero broke into your root cellar. You defended yourself. Now more are coming. Protect the turnips at all costs.');
-    expect(lines[1]).toContain('Tutorial: You start with 18 Loot. Press R, then click a dug corridor tile to place a rat for 2 Loot. SPACE starts the wave.');
+    expect(lines[1]).toContain('Tutorial: You start with 18 Loot. Tap RAT, then tap a dug corridor tile to place a rat for 2 Loot. Tap WAVE when ready.');
     expect(lines[1]).not.toContain('Next wave:');
     expect(lines[1]).not.toContain('Attraction:');
   });
@@ -118,7 +118,7 @@ describe('hud view model', () => {
     expect(desktop).toContain('1. Press S on fired Spike Traps to rearm them before starting wave 3.');
     expect(compact[1]).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
     expect(compact[1]).toContain('Next prep: prepare for Scouts');
-    expect(compact[1]).toContain('2. Press G near the trap approach so rats answer Scouts before they disarm everything.');
+    expect(compact[1]).toContain('2. Tap GUARD near the trap approach so rats answer Scouts before they disarm everything.');
   });
 
   it('keeps compact wave-complete guidance focused on actions over diagnostics', () => {

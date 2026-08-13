@@ -334,7 +334,7 @@ Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render 
 
 ### Slice 14 — Extract input mode controller
 
-Status: landed. Mode messages, ROOM cycling, touch-control active state, and mode-to-placement-command mapping now live in `src/ui/modeView.ts`; keyboard shortcut names map to tested actions in `src/phaser/inputController.ts`.
+Status: landed. Mode messages, direct room touch controls, touch-control active state, and mode-to-placement-command mapping now live in `src/ui/modeView.ts`; keyboard shortcut names map to tested actions in `src/phaser/inputController.ts`.
 
 **Question:** Can keyboard/touch/pointer mode dispatch become testable without Phaser scene sprawl?
 
@@ -344,7 +344,7 @@ Status: landed. Mode messages, ROOM cycling, touch-control active state, and mod
 
 - Extract mode labels, mode cycling, and selected command creation into renderer-free or thin Phaser-facing helpers.
 - Keep actual pointer coordinate conversion in the scene unless a clean seam already exists.
-- Add tests for ROOM cycling and trap rearm/place command selection.
+- Add tests for direct Treasury/Lair touch controls and trap rearm/place command selection.
 
 **Files likely touched:**
 

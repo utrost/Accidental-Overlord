@@ -81,7 +81,7 @@ Current responsibilities still concentrated in one file:
 - asset loading
 - scene setup
 - keyboard input, with key-to-action mapping now covered by `src/phaser/inputController.ts`
-- touch buttons, with button labels/active states/ROOM cycling now described by `src/ui/modeView.ts`
+- touch buttons, with button labels/active states/direct room actions now described by `src/ui/modeView.ts`
 - pointer/tile picking, while mode-to-placement-command mapping now lives in `src/ui/modeView.ts`
 - camera/pinch/wheel controls
 - HUD/banner/touch-control object lifecycle, while HUD text content comes from `src/ui/hudView.ts`

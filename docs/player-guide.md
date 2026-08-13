@@ -60,7 +60,8 @@ Compact/mobile buttons:
 - `RAT`
 - `TRAP`
 - `GUARD`
-- `ROOM` — cycles Treasury/Lair.
+- `TRES`
+- `LAIR`
 - `PAN`
 - `WAVE`
 - `RESET`

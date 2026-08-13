@@ -14,6 +14,14 @@ describe('tutorial view model', () => {
     });
   });
 
+  it('uses touch button labels for compact first-run prompts', () => {
+    const state = createInitialGameState();
+
+    const view = createTutorialView(state, 'dig', { compact: true });
+
+    expect(view.line).toBe('Tutorial: You start with 18 Loot. Tap RAT, then tap a dug corridor tile to place a rat for 2 Loot. Tap WAVE when ready.');
+  });
+
   it('tells the player how to make Materials after placing a first rat', () => {
     const state = createInitialGameState();
     state.creatures = [{ id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 5, cooldown: 0 }];

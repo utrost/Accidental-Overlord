@@ -27,6 +27,22 @@ describe('micro tutorial view', () => {
     });
   });
 
+  it('uses compact touch button labels instead of keyboard-only keys', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 1;
+    state.resources = { loot: 12, materials: 7, rumor: 5 };
+
+    expect(createMicroTutorialView(state, { compact: true })).toEqual({
+      title: 'Next prep: build wave-2 depth',
+      steps: [
+        '1. Tap DIG and carve one side spur off the Turnip route for +2 Materials.',
+        '2. Tap LAIR, then spend 3 Materials on a connected Lair tile.',
+        '3. Tap TRAP and spend 2 Materials on a Spike Trap before buying every rat you can afford.',
+      ],
+    });
+  });
+
   it('warns when the player cannot afford the recommended wave-1 Lair and trap yet', () => {
     const state = createInitialGameState();
     state.phase = 'wave-complete';

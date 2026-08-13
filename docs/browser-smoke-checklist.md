@@ -74,8 +74,8 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 
 Use mobile emulation or a narrow browser viewport if no physical phone is available.
 
-- [ ] Confirm compact controls are visible and tappable: `DIG`, `RAT`, `TRAP`, `GUARD`, `ROOM`, `PAN`, `WAVE`, and `RESET`.
-- [ ] Tap `ROOM` repeatedly and verify it cycles Treasury/Lair selection clearly.
+- [ ] Confirm compact controls are visible and tappable: `DIG`, `RAT`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `PAN`, `WAVE`, and `RESET`.
+- [ ] Tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.

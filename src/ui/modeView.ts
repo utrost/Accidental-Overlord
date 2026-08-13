@@ -12,7 +12,12 @@ export type ModeMessageContext = {
   creatureCapacity: number;
 };
 
-export type TouchControlId = 'dig' | 'rat' | 'trap' | 'guard' | 'room' | 'pan' | 'wave' | 'reset';
+export type TouchControlId = 'dig' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
+
+export type TouchControlAction =
+  | { type: 'mode'; mode: Mode }
+  | { type: 'wave' }
+  | { type: 'reset' };
 
 export type TouchControlView = {
   id: TouchControlId;
@@ -55,9 +60,16 @@ export function createTouchControlView(mode: Mode): TouchControlView[] {
     { id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' },
     { id: 'trap', label: 'TRAP', active: mode === 'trap', nextMode: 'trap' },
     { id: 'guard', label: 'GUARD', active: mode === 'guard', nextMode: 'guard' },
-    { id: 'room', label: 'ROOM', active: mode === 'treasury' || mode === 'lair', nextMode: nextRoomMode(mode) },
+    { id: 'treasury', label: 'TRES', active: mode === 'treasury', nextMode: 'treasury' },
+    { id: 'lair', label: 'LAIR', active: mode === 'lair', nextMode: 'lair' },
     { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' },
     { id: 'wave', label: 'WAVE', active: false },
     { id: 'reset', label: 'RESET', active: false },
   ];
+}
+
+export function resolveTouchControlAction(controlId: TouchControlId): TouchControlAction {
+  if (controlId === 'wave') return { type: 'wave' };
+  if (controlId === 'reset') return { type: 'reset' };
+  return { type: 'mode', mode: controlId === 'treasury' ? 'treasury' : controlId };
 }

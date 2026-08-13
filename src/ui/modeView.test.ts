@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createModeMessage, createTouchControlView, nextRoomMode, toPlacementMode } from './modeView';
+import { createModeMessage, createTouchControlView, nextRoomMode, resolveTouchControlAction, toPlacementMode } from './modeView';
 
 describe('mode view/controller helpers', () => {
   it('cycles the shared ROOM touch control between Treasury and Lair', () => {
@@ -20,13 +20,22 @@ describe('mode view/controller helpers', () => {
     expect(toPlacementMode('pan')).toBeUndefined();
   });
 
-  it('marks compact touch controls active with ROOM shared by Treasury and Lair', () => {
-    const treasury = createTouchControlView('treasury').find(button => button.id === 'room');
+  it('marks compact Treasury and Lair touch controls independently', () => {
+    const treasury = createTouchControlView('treasury').find(button => button.id === 'treasury');
+    const lair = createTouchControlView('lair').find(button => button.id === 'lair');
     const pan = createTouchControlView('treasury').find(button => button.id === 'pan');
     const trap = createTouchControlView('trap').find(button => button.id === 'trap');
 
-    expect(treasury).toMatchObject({ label: 'ROOM', active: true, nextMode: 'lair' });
+    expect(treasury).toMatchObject({ label: 'TRES', active: true, nextMode: 'treasury' });
+    expect(lair).toMatchObject({ label: 'LAIR', active: true, nextMode: 'lair' });
     expect(pan).toMatchObject({ active: false });
     expect(trap).toMatchObject({ active: true });
+  });
+
+  it('turns compact room guidance into a direct Lair touch-control action', () => {
+    expect(resolveTouchControlAction('lair')).toEqual({ type: 'mode', mode: 'lair' });
+    expect(resolveTouchControlAction('treasury')).toEqual({ type: 'mode', mode: 'treasury' });
+    expect(resolveTouchControlAction('wave')).toEqual({ type: 'wave' });
+    expect(resolveTouchControlAction('reset')).toEqual({ type: 'reset' });
   });
 });

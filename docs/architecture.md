@@ -74,7 +74,7 @@ Current source files:
 - `src/ui/audioSettingsView.ts`
   - Renderer-free ON/OFF audio settings copy and toggle helper for the `M` mute/unmute control.
 - `src/ui/modeView.ts`
-  - Renderer-free mode messages, ROOM cycling, touch-control active states, and mode-to-placement-command mapping.
+  - Renderer-free mode messages, direct Treasury/Lair touch controls, touch-control active states, and mode-to-placement-command mapping.
 - `src/phaser/inputController.ts`
   - Thin keyboard-action mapping for Phaser input events so shortcut dispatch is testable outside `GameScene`.
 - `src/phaser/entityPresentation.ts`

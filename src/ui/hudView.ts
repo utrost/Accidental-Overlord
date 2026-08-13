@@ -40,9 +40,9 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
   const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state).summary : '';
   const wavePreview = shouldShowAdvancedPrep(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
-  const tutorial = createTutorialView(state, mode);
+  const tutorial = createTutorialView(state, mode, { compact });
   const guidance = createDefenseGuidanceView(state);
-  const microTutorial = createMicroTutorialView(state);
+  const microTutorial = createMicroTutorialView(state, { compact });
   const audio = createAudioSettingsView(audioSettings);
 
   const compactDiagnostics = compact && state.phase === 'wave-complete'

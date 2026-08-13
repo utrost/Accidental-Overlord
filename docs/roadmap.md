@@ -28,6 +28,7 @@ The repo has a first playable greybox prototype:
 - Treasury/trap danger UI v1: prep risk summary and overlays show Treasury Loot at risk, fired-trap rearm Materials, and Scout risk from armed traps.
 - Wave composition v1: Rumor still scales hero count, matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds, and next-wave HUD barks now explain the party premise in one comedic line before the detailed `Why:` pressure text.
 - Post-wave defense guidance v1: after completed waves 1-4, the HUD shows one staged-recipe `Hint:` line for depth, Scout counterplay, route screens, and final-hold rearming so the complete-loop strategy is visible in-game.
+- Compact touch guidance v1: compact first-run and post-wave prompts use visible `Tap` control labels, `TRES` and `LAIR` are separate direct touch controls, and compact banners say `Tap WAVE` instead of keyboard-only `SPACE` prompts.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines, first-run story/tutorial prompts, placement affordance previews, and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
@@ -164,7 +165,7 @@ Recently landed follow-ups:
 - **Wave intro barks v1** — next-wave previews now include a short `Bark:` line driven by fighter/thief/scout composition and reachable Treasury/trap pressure.
 - **Escaped hero aftermath text** — thief/scout/fighter escape events now carry role, stolen Loot, and Rumor delta, and the banner explains whether greed spread from stolen treasure, scouts mapped the trap floor, or a low-morale fighter warned that the cellar fights back.
 - **Tile overlay renderer seam** — path preview keys, prep-risk labels, and focused-tile highlight/coverage planning now come from `src/phaser/tileOverlayRenderer.ts`, leaving `src/main.ts` to do the actual Phaser drawing.
-- **Input mode controller seam** — mode messages, ROOM cycling, touch active states, mode-to-command mapping, and keyboard shortcut actions are tested outside `src/main.ts`.
+- **Input mode controller seam** — mode messages, touch active states, direct Treasury/Lair touch actions, mode-to-command mapping, and keyboard shortcut actions are tested outside `src/main.ts`.
 - **Entity presentation seam** — hero/creature sprite, label, pulse, movement offset, and depth specs are tested in `src/phaser/entityPresentation.ts` while Phaser object lifecycles stay keyed through `SpriteRegistry`.
 - **Morale/fleeing spike** — badly hurt fighters now have one scoped morale rule: they can flee toward the entry and raise Rumor if they escape.
 - **Inspector/Bureaucrat design spike** — Inspectors are documented as a planned comic specialist with objective/spawn/consequence/counterplay, with a recommendation to defer implementation until after the five-wave slice.
@@ -182,10 +183,11 @@ Recently landed follow-ups:
 - **Post-wave defense guidance v1** — completed-wave HUD text now turns that staged dogfood route into short in-game hints for wave-2 depth, Scout counterplay, wave-4 route screens, and the final hold.
 - **Post-wave micro-tutorial prompts v1** — the wave-complete HUD now follows each hint with concrete next actions (`Press D/L/S/G/R`, costs, and final-hold chores) so the staged route is less dependent on reading the dogfood report.
 - **Compact wave-complete HUD density pass** — compact wave-complete keeps actionable `Hint:`/`Next prep:`, `Prep:`, and `Next wave:` lines while suppressing lower-priority `Attraction:` and `Bark:` diagnostics so phone-sized planning moments do not become a wall of text.
+- **Compact touch guidance pass** — compact tutorials now use `Tap` prompts, `TRES` and `LAIR` are direct bottom controls, compact wave banners say `Tap WAVE`, and a synthetic touch-control route reaches wave 2.
 
 Recommended next order:
 
-1. **Deploy and live-smoke the compact HUD density pass** — verify cache-busted `/overlord/` after deployment, then run one short compact wave-2 pass to confirm the phone-sized wave-complete HUD no longer shows lower-priority `Attraction:`/`Bark:` diagnostics.
-2. **Manual real-device compact/touch dogfood** — CDP coordinate automation now reaches wave 2, but a real touch device should still verify finger targeting and whether the wave-2 prep-risk sentence feels too long.
-3. **Trim only the longest remaining compact prep-risk sentence if real-device dogfood still feels crowded** — desktop prompts are dense but actionable; defer copy churn unless the compact pass shows a blocker.
+1. **Deploy and live-smoke the compact touch guidance pass** — verify cache-busted `/overlord/` after deployment, then repeat the touch-control wave-2 route to confirm the live build shows `Tap RAT`/`Tap LAIR`/`Tap WAVE` copy and direct `TRES`/`LAIR` controls.
+2. **Real-device finger-targeting check** — CDP touch emulation now reaches wave 2 with visible controls, but a real phone should still verify tap target comfort and thumb reach.
+3. **Trim only the longest remaining compact prep-risk sentence if real-device dogfood still feels crowded** — the compact prompt/control language is touch-aligned now; defer further copy churn unless the phone pass shows a blocker.
 4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.

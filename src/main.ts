@@ -49,7 +49,7 @@ import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRende
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
-import { createModeMessage, createModeMessageContext, createTouchControlView, toPlacementMode, type Mode } from './ui/modeView';
+import { createModeMessage, createModeMessageContext, createTouchControlView, resolveTouchControlAction, toPlacementMode, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
@@ -57,6 +57,7 @@ import { createPlayerPlacementCommand, describePlayerPlacementResult, type Playe
 import { createTileFocusView } from './ui/tileFocusView';
 import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
 import { toggleAudioSettings } from './ui/audioSettingsView';
+import { createBannerMessageView } from './ui/bannerView';
 import './style.css';
 
 type Rat = CreatureState;
@@ -725,7 +726,7 @@ class GameScene extends Phaser.Scene {
   private updateHud() {
     this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact(), audioSettings: this.audioSettings }));
     this.banner.setY(this.hud.y + this.hud.height + (this.isCompact() ? 8 : 12));
-    this.banner.setText(this.message);
+    this.banner.setText(createBannerMessageView(this.message, { compact: this.isCompact() }));
   }
 
   private toggleAudio() {
@@ -768,9 +769,10 @@ class GameScene extends Phaser.Scene {
       this.cameras.main.ignore(button);
       button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         pointer.event.stopPropagation();
-        if (control.nextMode) this.setMode(control.nextMode);
-        else if (control.id === 'wave') this.startWave();
-        else if (control.id === 'reset') this.scene.restart();
+        const action = resolveTouchControlAction(control.id);
+        if (action.type === 'mode') this.setMode(action.mode);
+        else if (action.type === 'wave') this.startWave();
+        else if (action.type === 'reset') this.scene.restart();
       });
       this.touchButtons.push(button);
     });
