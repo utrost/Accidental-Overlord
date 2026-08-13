@@ -114,7 +114,11 @@ describe('hud view model', () => {
     const compact = createHudLines({ state, mode: 'dig', compact: true });
 
     expect(desktop).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
+    expect(desktop).toContain('Next prep: prepare for Scouts');
+    expect(desktop).toContain('1. Press S on fired Spike Traps to rearm them before starting wave 3.');
     expect(compact[1]).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
+    expect(compact[1]).toContain('Next prep: prepare for Scouts');
+    expect(compact[1]).toContain('2. Press G near the trap approach so rats answer Scouts before they disarm everything.');
   });
 
   it('shows run ending text in desktop and compact HUDs', () => {

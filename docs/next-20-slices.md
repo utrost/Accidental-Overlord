@@ -584,10 +584,35 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 **Exit criteria:** A command produces a Markdown report for named recipes, tests assert key report content, and the latest report is linked from the README.
 
+### Slice 24 — Post-wave micro-tutorial prompts
+
+Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete HUD steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores.
+
+**Question:** Are the post-wave hints concrete enough to guide a tester without the dogfood report?
+
+**Player outcome:** A player sees the next two or three build actions while still in the wave-complete planning moment.
+
+**Implementation notes:**
+
+- Keep the copy renderer-free and short enough for compact HUD smoke.
+- Pull live costs from content/game definitions instead of hardcoding tutorial numbers.
+- Treat this as guidance polish, not a full tutorial system.
+
+**Files touched:**
+
+- `src/ui/microTutorialView.ts`
+- `src/ui/microTutorialView.test.ts`
+- `src/ui/hudView.ts`
+- `src/ui/hudView.test.ts`
+- `docs/current-prototype.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** Completed-wave HUD lines include a tested title plus actionable steps for waves 1-4.
+
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. New post-wave HUD guidance turns the staged route into live hints; dogfood whether those hints are enough before adding stronger tutorial machinery.
+2. Post-wave micro-tutorial prompts now turn the staged route into concrete HUD steps; dogfood whether those steps are visible, understandable, and not too noisy on desktop/compact before adding broader tutorial machinery.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.

@@ -180,9 +180,10 @@ Recently landed follow-ups:
 - **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.
 - **Complete-loop dogfood note** — a docs-gated 2026-08-12 note combines live smoke of the polished build with deterministic five-wave staged-defense evidence and names recipe discoverability as the next UX risk.
 - **Post-wave defense guidance v1** — completed-wave HUD text now turns that staged dogfood route into short in-game hints for wave-2 depth, Scout counterplay, wave-4 route screens, and the final hold.
+- **Post-wave micro-tutorial prompts v1** — the wave-complete HUD now follows each hint with concrete next actions (`Press D/L/S/G/R`, costs, and final-hold chores) so the staged route is less dependent on reading the dogfood report.
 
 Recommended next order:
 
-1. **Live dogfood the new guidance** — verify whether the post-wave hints are enough for a tester to infer the staged route without reading the report.
-2. **Guidance polish or first micro-tutorial step** — if the hints are still too subtle, turn the most confusing step into a stronger contextual prompt or affordance preview.
+1. **Live dogfood the micro-tutorial prompts** — verify whether the concrete wave-complete steps are visible, understandable, and not too noisy on desktop and compact HUDs.
+2. **Trim or strengthen the most confusing prompt** — if the HUD feels crowded or still vague, adjust one prompt through the tested `microTutorialView` seam before adding broader tutorial machinery.
 3. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.

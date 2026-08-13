@@ -39,7 +39,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 - Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
 - Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
-- Post-wave HUD hints now expose the staged five-wave dogfood route in-game: after waves 1-4 the player gets one short nudge toward depth, Scout counterplay, route screens, or final-hold rearming.
+- Post-wave HUD hints now expose the staged five-wave dogfood route in-game: after waves 1-4 the player gets one short nudge toward depth, Scout counterplay, route screens, or final-hold rearming, followed by concrete `Next prep:` steps with the relevant mode keys and live build costs.
 - The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
 ## Design documents

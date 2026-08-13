@@ -9,6 +9,7 @@ import { createTutorialView } from './tutorialView';
 import { createRunEndingView } from './runEndingView';
 import { createAudioSettingsView } from './audioSettingsView';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
+import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
 
 export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
@@ -41,12 +42,13 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode);
   const guidance = createDefenseGuidanceView(state);
+  const microTutorial = createMicroTutorialView(state);
   const audio = createAudioSettingsView(audioSettings);
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave} ${audio.label.replace(' ', '')}`,
-        [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, guidance, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
+        [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, guidance, microTutorial.title, ...microTutorial.steps, prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',
@@ -57,6 +59,7 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
         ...(tutorial.intro ? [tutorial.intro] : []),
         ...(tutorial.line ? [tutorial.line] : []),
         ...(guidance ? [guidance] : []),
+        ...(microTutorial.title ? [microTutorial.title, ...microTutorial.steps] : []),
         ...(prepRiskSummary ? [prepRiskSummary] : []),
         ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
         ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
