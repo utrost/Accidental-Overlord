@@ -46,6 +46,21 @@ describe('createPrepRiskView', () => {
     expect(createPrepRiskView(state).summary).toContain('Lair beds: 1 occupied / 1 open — 1 guarded, 0 unguarded');
   });
 
+  it('uses a short Lair bed summary in compact prep risk text', () => {
+    const state = createInitialGameState();
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.creatures = [
+      { id: 'rat-1', kind: 'rat', row: 0, col: 1, hp: 3, cooldown: 0 },
+    ];
+
+    const summary = createPrepRiskView(state, { compact: true }).summary;
+
+    expect(summary).toContain('Lair: 1/2 beds used; 1 open, unguarded');
+    expect(summary).not.toContain('Goblins prefer guarded open beds');
+    expect(summary).not.toContain('rats use any open Lair');
+  });
+
   it('creates tile labels for Lair bed availability and occupation', () => {
     const state = createInitialGameState();
     state.rooms[0][1] = 'lair';

@@ -66,6 +66,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Micro-Tutorial Dogfood Notes](docs/playtest-notes/2026-08-13-micro-tutorial-dogfood.md) — live desktop wave-3 prompt pass, compact first-run smoke, and live OGA asset-path 404 finding.
 - [Compact Guidance Dogfood Notes](docs/playtest-notes/2026-08-13-compact-guidance-dogfood.md) — compact wave-2 guidance pass and renderer-free HUD density fix.
 - [Compact Touch Dogfood Notes](docs/playtest-notes/2026-08-13-compact-touch-dogfood.md) — touch-control compact pass through wave 2 and touch-specific prompt/control fixes.
+- [Compact Prep-Risk Dogfood Notes](docs/playtest-notes/2026-08-13-compact-prep-risk-dogfood.md) — compact wave-2 prep-risk pass and Lair-bed summary trim.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

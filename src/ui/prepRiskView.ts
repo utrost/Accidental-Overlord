@@ -1,4 +1,4 @@
-import { HERO_ENTRY, findPath, getRoomCounts, type GridPoint } from '../gameLogic';
+import { HERO_ENTRY, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
 import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
@@ -16,7 +16,11 @@ export type PrepRiskView = {
   tileLabels: PrepRiskTileLabel[];
 };
 
-export function createPrepRiskView(state: GameState): PrepRiskView {
+export type PrepRiskViewOptions = {
+  compact?: boolean;
+};
+
+export function createPrepRiskView(state: GameState, options: PrepRiskViewOptions = {}): PrepRiskView {
   const rooms = getRoomCounts(state.rooms);
   const pressure = createWaveTargetPressure(state);
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
@@ -42,12 +46,44 @@ export function createPrepRiskView(state: GameState): PrepRiskView {
   }
 
   const lairBeds = rooms.lair > 0 ? createLairBedAssignmentView(state) : null;
-  if (lairBeds) parts.push(lairBeds.summary);
+  if (lairBeds) parts.push(options.compact ? createCompactLairBedSummary(state) : lairBeds.summary);
 
   return {
     summary: `Prep: ${parts.join('; ')}.`,
     tileLabels: createTileLabels(state),
   };
+}
+
+function createCompactLairBedSummary(state: GameState): string {
+  let total = 0;
+  let occupied = 0;
+  let openGuarded = 0;
+  let openUnguarded = 0;
+
+  for (let row = 0; row < state.rooms.length; row += 1) {
+    for (let col = 0; col < (state.rooms[row]?.length ?? 0); col += 1) {
+      if (state.rooms[row][col] !== 'lair') continue;
+      total += 1;
+      const hasCreature = state.creatures.some(creature => creature.row === row && creature.col === col);
+      if (hasCreature) {
+        occupied += 1;
+      } else if (getGuardZoneForPoint(state.guardZones, { row, col })) {
+        openGuarded += 1;
+      } else {
+        openUnguarded += 1;
+      }
+    }
+  }
+
+  const open = openGuarded + openUnguarded;
+  const openType = open === 0
+    ? 'none open'
+    : openGuarded > 0 && openUnguarded > 0
+      ? `${open} open, mixed guard`
+      : openGuarded > 0
+        ? `${open} open, guarded`
+        : `${open} open, unguarded`;
+  return `Lair: ${occupied}/${total} beds used; ${openType}`;
 }
 
 function createTileLabels(state: GameState): PrepRiskTileLabel[] {
