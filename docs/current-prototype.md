@@ -67,6 +67,12 @@ Mobile/compact:
 
 The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, the HUD also shows one short `Hint:` line based on the staged five-wave dogfood recipe plus a concrete `Next prep:` micro-tutorial with two or three actions such as `D`/`DIG` side-spur digging, `L`/`LAIR` Lair building, `S`/`TRAP` trap/rearm, `G`/`GUARD` support, or final-hold rat placement.
 
+## Save/load state
+
+There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or using `C`/`RESET` starts a new disposable run.
+
+This is intentional for the current greybox: the implemented loop is a short five-wave run with restart, not a long-lived dungeon campaign. Saved dungeons and resume-after-reload should be treated as future work after the core loop is worth preserving.
+
 Touch gestures:
 
 - drag in `PAN` mode to move the map
@@ -283,7 +289,7 @@ Rules:
 - There are three hero roles. Thief/scout behavior is still intentionally minimal, but wave composition now scales specialist count at Rumor thresholds when the dungeon has matching reachable targets.
 - Traps exist only as Spike Trap v0: scouts can disarm them and route around non-target armed traps, prep labels show fired traps that need rearming and armed traps that influence specialist path cost, but there is no full predictive path/trap-coverage overlay yet.
 - Thieves choose one reachable Treasury tile; there is no player-controlled target selection UI yet.
-- No save/load.
+- No save/load: reloads, tab closes, redeploys, and reset all discard the current run.
 - No ambient soundtrack or imported sound assets; only tiny generated optional cues exist after the title card is dismissed, with an `M` mute/unmute toggle.
 - No custom final tiles/sprites yet; the current low-poly pass is generated tile facet shading plus generated entity silhouettes, not final art.
 - No true room rectangles yet; rooms are still tile overlays. Connected Treasury/Lair footprints now have prototype bonuses and room-identity focus text, but there is no full room editor/shape system.

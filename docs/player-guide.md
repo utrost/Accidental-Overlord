@@ -8,6 +8,8 @@ Protect the **Turnip Box** at the center of the cellar.
 
 The current short-run goal is to survive **five waves**. If wave 5 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
 
+There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or pressing `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign.
+
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
 - **Fighters** go for the Turnip Box.
@@ -303,7 +305,7 @@ This is still a prototype.
 - Rats and passive Goblin Stabbers are the current defender creatures.
 - Fighter, Thief, and Scout are the only hero roles.
 - Spike Trap is the only trap.
-- There is no save/load.
+- There is no save/load; browser reloads and resets discard the current dungeon/run state.
 - There is no music, ambient loop, volume slider, or imported sound pack; only small generated cues for readability, with `M` as a mute/unmute toggle.
 - Art is temporary/prototype-readable, not final. The current low-poly pass is generated tile facet shading over the old greybox diamonds plus generated role silhouettes for heroes and defenders.
 

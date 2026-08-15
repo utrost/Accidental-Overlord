@@ -9,6 +9,8 @@
 
 The current hosted build is at [simiono.com/overlord](https://simiono.com/overlord/).
 
+The current greybox is a **save-free short-run prototype**. It does not write runs to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. Treat each attempt as a disposable five-wave layout experiment until explicit save/load support is added.
+
 For local development:
 
 ```bash
@@ -132,7 +134,7 @@ This section is the original/target architecture for a larger version of the pro
 - **Phaser 3** — mature 2D engine with solid input, camera, tilemap, and scene management. No native isometric support, but that math is straightforward to own directly and identical in effort across any 2D engine.
 - **TypeScript** — type safety for the amount of state (tile grid, entity data, AI state machines) this genre accumulates.
 - **Vite** — fast dev server and build, minimal config, pairs cleanly with Phaser + TS templates.
-- **No backend for MVP.** Single-player, client-only. State persists via `localStorage`. A backend (leaderboards, saved dungeons) is a post-MVP stretch goal.
+- **No backend for MVP.** Single-player, client-only. The original target assumed client-side persistence via `localStorage`, but the current greybox deliberately has no save/load yet; saved dungeons remain a later feature after the short-run loop is proven. A backend (leaderboards, cloud saves, shared dungeons) is a post-MVP stretch goal.
 
 ### 3.2 Project structure
 ```
