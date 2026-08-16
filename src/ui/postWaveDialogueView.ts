@@ -6,10 +6,12 @@ import { createWavePreviewView } from './wavePreviewView';
 
 export type PostWaveDialogueOptions = {
   compact: boolean;
+  collapsed?: boolean;
 };
 
-export function createPostWaveDialogueLines(state: GameState, { compact }: PostWaveDialogueOptions): string[] {
+export function createPostWaveDialogueLines(state: GameState, { compact, collapsed = false }: PostWaveDialogueOptions): string[] {
   if (!compact || state.phase !== 'wave-complete') return [];
+  if (collapsed) return ['Planning hidden — tap to show'];
 
   const guidance = createDefenseGuidanceView(state);
   const microTutorial = createMicroTutorialView(state, { compact: true });
@@ -17,7 +19,7 @@ export function createPostWaveDialogueLines(state: GameState, { compact }: PostW
   const nextWave = createWavePreviewView(state).summary;
 
   const lines = [
-    'Planning window',
+    'Planning window  [tap to hide]',
     guidance,
     microTutorial.title,
     ...microTutorial.steps,

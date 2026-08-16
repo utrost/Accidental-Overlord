@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ### Slice 24 — Post-wave micro-tutorial prompts
 
-Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete planning steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores. Desktop shows these in the HUD; compact/mobile routes them through `src/ui/postWaveDialogueView.ts` so the top status HUD does not become a wall of text.
+Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete planning steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores. Desktop shows these in the HUD; compact/mobile routes them through `src/ui/postWaveDialogueView.ts` so the top status HUD does not become a wall of text. The compact planning dialogue is tappable and collapses to a one-line show handle when it blocks the play field.
 
 **Question:** Are the post-wave hints concrete enough to guide a tester without the dogfood report?
 

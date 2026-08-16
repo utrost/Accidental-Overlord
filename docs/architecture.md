@@ -62,7 +62,7 @@ Current source files:
 - `src/ui/wavePreviewView.ts`
   - Renderer-free next-wave summary/bark/reason view model for prep and wave-complete readability.
 - `src/ui/postWaveDialogueView.ts`
-  - Renderer-free compact planning-dialogue builder that moves wave-complete `Hint:`, `Next prep:`, `Prep:`, and `Next wave:` text out of the top mobile HUD.
+  - Renderer-free compact planning-dialogue builder that moves wave-complete `Hint:`, `Next prep:`, `Prep:`, and `Next wave:` text out of the top mobile HUD, with expanded/collapsed copy for the tappable hide/show handle.
 - `src/simulation/monsterAttraction.ts`
   - Also exposes the renderer-free attraction summary/detail used by HUD lines.
 - `src/phaser/spriteRegistry.ts`

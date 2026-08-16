@@ -67,7 +67,7 @@ The first tap chooses the action family; the second tap chooses the exact action
 
 Starting a wave is deliberately two-step. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt, then press/tap the same control again to confirm. This prevents accidental wave starts while you are still building.
 
-After a wave, mobile keeps the top HUD short. The aftermath stays in its own banner, and the longer `Hint:`, `Next prep:`, numbered action recipe, `Prep:`, and `Next wave:` planning text appears in a separate `Planning window` dialogue instead of being mashed into the status HUD.
+After a wave, mobile keeps the top HUD short. The aftermath stays in its own banner, and the longer `Hint:`, `Next prep:`, numbered action recipe, `Prep:`, and `Next wave:` planning text appears in a separate `Planning window` dialogue instead of being mashed into the status HUD. Tap the planning dialogue to collapse it into a one-line `Planning hidden — tap to show` handle when you need to see the play field; tap the handle to bring the plan back.
 
 ## The three resources
 

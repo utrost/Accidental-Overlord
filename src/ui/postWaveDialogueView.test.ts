@@ -13,7 +13,7 @@ describe('post-wave dialogue view model', () => {
 
     const lines = createPostWaveDialogueLines(state, { compact: true });
 
-    expect(lines[0]).toBe('Planning window');
+    expect(lines[0]).toBe('Planning window  [tap to hide]');
     expect(lines).toContain('Hint: Wave 2 needs depth — dig a small side spur, add a Lair bed, then place traps before spending all Loot on rats.');
     expect(lines).toContain('Next prep: build wave-2 depth');
     expect(lines).toContain('1. Tap DIG and carve one side spur off the Turnip route for +2 Materials.');
@@ -27,5 +27,15 @@ describe('post-wave dialogue view model', () => {
     expect(createPostWaveDialogueLines(state, { compact: true })).toEqual([]);
     state.phase = 'wave-complete';
     expect(createPostWaveDialogueLines(state, { compact: false })).toEqual([]);
+  });
+
+  it('can collapse to a one-line handle so the play field is visible', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 1;
+
+    expect(createPostWaveDialogueLines(state, { compact: true, collapsed: true })).toEqual([
+      'Planning hidden — tap to show',
+    ]);
   });
 });

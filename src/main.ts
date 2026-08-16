@@ -81,6 +81,8 @@ class GameScene extends Phaser.Scene {
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
+  private postWaveDialogueCollapsed = false;
+  private postWaveDialogueKey = '';
   private titleOverlay: Phaser.GameObjects.GameObject[] = [];
   private titleOverlayAction: TitleOverlayAction = 'start';
   private titleOverlayVisible = false;
@@ -158,7 +160,13 @@ class GameScene extends Phaser.Scene {
       backgroundColor: '#2d1f2dcc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
       wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
       lineSpacing: compact ? 4 : 6,
-    }).setScrollFactor(0).setDepth(10_000);
+    }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
+    this.dialogue.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      pointer.event.stopPropagation();
+      if (this.phase !== 'wave-complete' || !this.isCompact()) return;
+      this.postWaveDialogueCollapsed = !this.postWaveDialogueCollapsed;
+      this.updateHud();
+    });
     this.cameras.main.ignore([this.hud, this.banner, this.dialogue]);
 
     this.input.addPointer(2);
@@ -757,7 +765,12 @@ class GameScene extends Phaser.Scene {
     this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings }));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     this.banner.setText(createBannerMessageView(this.message, { compact }));
-    const dialogueLines = createPostWaveDialogueLines(state, { compact });
+    const dialogueKey = `${state.phase}:${state.wave}`;
+    if (dialogueKey !== this.postWaveDialogueKey) {
+      this.postWaveDialogueKey = dialogueKey;
+      this.postWaveDialogueCollapsed = false;
+    }
+    const dialogueLines = createPostWaveDialogueLines(state, { compact, collapsed: this.postWaveDialogueCollapsed });
     this.dialogue.setY(this.banner.y + (this.banner.text ? this.banner.height + (compact ? 8 : 12) : 0));
     this.dialogue.setText(dialogueLines.join('\n'));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.titleOverlayVisible);
