@@ -61,6 +61,10 @@ Current source files:
   - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
 - `src/ui/wavePreviewView.ts`
   - Renderer-free next-wave summary/bark/reason view model for prep and wave-complete readability.
+- `src/ui/waveConfirmationView.ts`
+  - Renderer-free wave-start confirmation prompt/phase guard that keeps first `SPACE`/`WAVE` activation side-effect free.
+- `src/ui/resetConfirmationView.ts`
+  - Renderer-free reset confirmation prompt/phase guard that keeps first `C`/`RESET` activation side-effect free during in-progress no-save runs.
 - `src/ui/postWaveDialogueView.ts`
   - Renderer-free compact planning-dialogue builder that moves wave-complete `Hint:`, `Next prep:`, `Prep:`, and `Next wave:` text out of the top mobile HUD, with expanded/collapsed copy for the tappable hide/show handle.
 - `src/simulation/monsterAttraction.ts`
@@ -138,6 +142,8 @@ src/
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview and bark
+    waveConfirmationView.ts # renderer-free wave-start confirmation copy/phase guard
+    resetConfirmationView.ts # renderer-free reset confirmation copy/phase guard
     postWaveDialogueView.ts  # renderer-free compact wave-complete planning dialogue
     lairBedView.ts          # renderer-free open/occupied Lair bed labels and focus text
     modeView.ts             # renderer-free mode messages/touch-control state

@@ -1,0 +1,27 @@
+# UI Guidelines
+
+These rules are the standing UI contract for Accidental Overlord. Apply them before adding new mechanics or controls.
+
+## Core priorities
+
+1. **The playfield is sacred.** Persistent UI must not cover the dungeon without a hide, minimize, or modal-dismiss affordance. On compact screens, verify that the player can inspect the map after any guidance appears.
+2. **Phone-first, desktop-preserved.** Improve touch/compact UX without breaking existing keyboard controls.
+3. **No button sprawl.** Do not add a permanent bottom button for each new mechanic. Use shallow groups such as `BUILD`, `MON`, `INFO`, with direct `WAVE`/`RESET` only for major lifecycle actions.
+4. **Common actions stay 1-2 taps away.** Avoid deep paths such as `Build -> Rooms -> Economy -> Treasury`.
+5. **Keep `DIG` prominent.** Digging is the primary dungeon-building verb and should remain easy to discover.
+6. **Confirm costly commitments.** Actions that advance waves, discard a no-save run, or otherwise commit/destruct state require a second tap/press. The first activation explains; the second activation acts; the first activation has no side effects.
+7. **Separate UI jobs.** HUD shows status, banner shows aftermath, dialogue/window shows guidance, and command tray shows actions. Do not mash tutorial, status, aftermath, and controls into the same cramped block.
+8. **Guidance surfaces are collapsible or dismissible.** Title cards can be modal. In-game planning/tutorial/dialogue surfaces must collapse, minimize, or close and leave a clear way back.
+9. **Guidance names visible controls.** Compact copy should say `tap MON`, `tap RAT`, `tap WAVE twice`, or `tap RESET again`; desktop copy should say `press R`, `press SPACE twice`, or `press C again`.
+10. **Prefer contextual help over clutter.** Tile focus, selected-action previews, and invalid-action reasons should explain the next likely action without adding permanent UI.
+11. **Keep greybox copy honest.** If a feature is not implemented, say so. Save/load is absent until a specific save/load slice lands.
+12. **Test UI behavior renderer-free.** Command grouping, confirmations, HUD/dialogue copy, minimization, and previews should live in pure view-model seams with tests before Phaser wiring.
+13. **Verify with the browser.** UI changes need the normal check suite plus at least a local browser smoke and console inspection. Public runtime changes need live cache-busted verification after deploy.
+
+## Current applied decisions
+
+- Compact controls use a grouped command tray instead of a flat action row.
+- `WAVE`/`SPACE` needs a second activation before spawning heroes.
+- `RESET`/`C` needs a second activation during in-progress runs before discarding the no-save dungeon.
+- The first-run task briefing lives on the title card, not in the HUD.
+- Compact post-wave planning text lives in a collapsible `Planning window`, separate from the HUD and aftermath banner.

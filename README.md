@@ -30,10 +30,10 @@ Controls:
 - `T` — Treasury mode; build loot-storage rooms on dug tiles.
 - `L` — Lair mode; build rat-capacity rooms on dug tiles.
 - `P` — pan mode; drag the map. Mouse wheel or `+`/`-` zooms.
-- `SPACE` — start a rumor-scaled wave.
+- `SPACE` — start a rumor-scaled wave; press again to confirm during prep states.
 - `H` — spawn one hero for quick testing.
-- `C` — reset the prototype.
-- On compact/mobile screens, use the bottom touch buttons: DIG, RAT, TRAP, GUARD, ROOM, PAN, WAVE, RESET.
+- `C` — reset the prototype; press again to confirm while a run is in progress.
+- On compact/mobile screens, use the grouped bottom command tray: `BUILD`, `MON`, `INFO`, `WAVE`, and `RESET`, with direct chips such as `DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, and `PAN` under the relevant tabs.
 
 Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, pointer tile focus hints for corridor engagement/readability and danger readability, Guard/Rat mode territory text for placement, station-assignment, and advisory capacity readability, prep-risk HUD/overlay cues for Treasury Loot risk, trap rearm needs, and armed-trap route cost, monster-attraction HUD text explaining passive rat/goblin arrivals from Lair/Treasury/Guard appeal, next-wave HUD preview/bark explaining upcoming fighter/thief/scout composition before wave start, contiguous click-digging from existing corridors/rooms, hero pathfinding through dug tiles via renderer-free grid pathfinding with role-specific trap costs for Scouts and Thieves, rat defenders with narrow-corridor engagement limits, Guard Zones, Treasury/Lair room overlays with Treasury cluster/risk placement text and a connected-Lair footprint capacity bonus, passive free rat/goblin attraction after waves when attraction, capacity, and Lair beds are open, content-defined passive creature abilities for rat swarm bite and guarded-goblin ambush with `SWARM`/`AMBUSH` feedback alerts, one tested morale rule where badly hurt fighters flee and can raise Rumor if they escape, Spike Traps with labeled armed/fired/readability markers and Scout counterplay, rat capacity, camera pan/zoom, simple melee combat, Rumor-threshold wave compositions with extra thief/scout pressure when matching reachable dungeon targets exist, a tested five-wave scenario contract for the short-run pressure curve, a tested `run-won` ending after surviving wave 5 plus separate Turnip Box loss text, Treasury-targeting thieves and trap-targeting scouts with centralized nearest-reachable objective resolution, orange escape-route preview, and tested role-specific escape aftermath text, hero role labels/threat summary, loot/materials/rumor/wave counters plus contextual farmer-story intro, tutorial hints, and selected-action placement affordances built from tested HUD/trap/hero-intent/tile-focus/placement/prep-risk/wave-preview/monster-attraction/onboarding/run-ending view models, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries and tested input/entity presentation seams, and an Inspector/Bureaucrat role documented as planned/deferred rather than current behavior.
 
@@ -55,6 +55,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Content Registry](docs/content-registry.md) — JSON-compatible data definitions for heroes, creatures, rooms, traps, and tiles.
 - [Architecture](docs/architecture.md) — module boundaries, renderer-independence rules, future simulation shape.
 - [Development Guidelines](docs/development-guidelines.md) — TDD, quality gates, coding conventions, documentation rules.
+- [UI Guidelines](docs/ui-guidelines.md) — standing Accidental Overlord UI contract for playfield visibility, touch controls, confirmations, and guidance surfaces.
 - [Code Quality Review](docs/code-quality-review.md) — current architecture risks and prioritized refactor plan.
 - [Inspector/Bureaucrat Design Spike](docs/inspector-bureaucrat-spike.md) — planned specialist role, counterplay, and recommendation to defer until after the 5-wave slice.
 - [Five-Wave Scenario Contract](docs/five-wave-scenario-contract.md) — tested short-run pressure curve through final hold and `run-won` ending.

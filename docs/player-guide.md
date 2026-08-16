@@ -8,7 +8,7 @@ Protect the **Turnip Box** at the center of the cellar.
 
 The current short-run goal is to survive **five waves**. If wave 5 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
 
-There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or pressing `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign.
+There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or confirming `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign.
 
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
@@ -53,7 +53,7 @@ Desktop:
 - `SPACE` — dismiss the title card if visible; otherwise ask to start the next wave; press again to confirm.
 - `H` — spawn one fighter for quick testing.
 - `M` — mute/unmute generated audio cues.
-- `C` — reset.
+- `C` — ask to discard the current run; press again to confirm while a run is in progress.
 - Mouse wheel or `+` / `-` — zoom.
 
 Compact/mobile uses a command tray:
@@ -66,6 +66,8 @@ Compact/mobile uses a command tray:
 The first tap chooses the action family; the second tap chooses the exact action chip. After that, tap the map as usual.
 
 Starting a wave is deliberately two-step. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt, then press/tap the same control again to confirm. This prevents accidental wave starts while you are still building.
+
+Resetting an in-progress run is also deliberately two-step. Press `C` or tap `RESET` once to get a `Discard this run?` prompt, then press/tap the same control again to confirm. Changing mode/category or building cancels the pending confirmation.
 
 After a wave, mobile keeps the top HUD short. The aftermath stays in its own banner, and the longer `Hint:`, `Next prep:`, numbered action recipe, `Prep:`, and `Next wave:` planning text appears in a separate `Planning window` dialogue instead of being mashed into the status HUD. Tap the planning dialogue to collapse it into a one-line `Planning hidden — tap to show` handle when you need to see the play field; tap the handle to bring the plan back.
 

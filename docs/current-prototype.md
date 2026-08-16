@@ -51,7 +51,7 @@ Desktop:
 - `SPACE` — ask to start the next wave; press `SPACE` again to confirm
 - `SPACE` while the title card is visible — dismiss/start without also starting a wave
 - `H` — spawn one hero for quick testing
-- `C` — reset
+- `C` — ask to discard the current no-save run; press `C` again to confirm while a run is in progress
 
 Mobile/compact uses a two-row command tray instead of exposing every action as a permanent bottom button:
 
@@ -60,13 +60,14 @@ Mobile/compact uses a two-row command tray instead of exposing every action as a
 - `MON` opens the monster chip: `RAT`.
 - `INFO` opens map navigation/inspection support: `PAN`.
 - `WAVE` is guarded by a confirmation tap in prep/wave-complete phases: first tap asks `Start the next wave?`, second tap starts it.
+- `RESET` is guarded by a confirmation tap during in-progress runs: first tap asks `Discard this run?`, second tap restarts the no-save prototype.
 - The tray includes a short helper line for the active category so new rooms/creatures can be added under an existing group instead of growing the bottom bar forever.
 
 The initial title card explains the premise, the five-wave task, and the first rat-placement move before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the task, not the counters. After start, the first prep HUD no longer repeats the `Intro:`/first-rat tutorial paragraphs; it stays to compact status, current-mode guidance, tile focus, and the command tray. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, desktop HUD lines still show one short `Hint:` line plus a concrete `Next prep:` micro-tutorial. In compact/mobile wave-complete states, those planning lines move out of the top HUD into a separate `Planning window` dialogue below the aftermath banner, along with compact `Prep:` maintenance/risk and `Next wave:` summary text. Tap the planning dialogue to collapse it to `Planning hidden — tap to show`; tap the handle again to restore the full plan.
 
 ## Save/load state
 
-There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or using `C`/`RESET` starts a new disposable run.
+There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or confirming `C`/`RESET` starts a new disposable run.
 
 This is intentional for the current greybox: the implemented loop is a short five-wave run with restart, not a long-lived dungeon campaign. Saved dungeons and resume-after-reload should be treated as future work after the core loop is worth preserving.
 

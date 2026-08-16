@@ -55,7 +55,7 @@ Desktop:
 - `SPACE` — ask to start the next wave; press `SPACE` again to confirm before the wave actually starts.
 - `SPACE` while title/start card is visible — dismisses the card and does not also start a wave.
 - `H` — spawn one hero for quick testing.
-- `C` — reset.
+- `C` — ask to discard the current no-save run; press `C` again to confirm while a run is in progress.
 
 Mobile/compact uses a command tray:
 
@@ -64,6 +64,7 @@ Mobile/compact uses a command tray:
 - `MON` opens the monster chip: `RAT`.
 - `INFO` opens map navigation/inspection support: `PAN`.
 - In prep and wave-complete phases, `WAVE` requires a second tap to confirm before starting the next wave.
+- During in-progress runs, `RESET` requires a second tap to confirm before discarding the current no-save run.
 
 The title/start card appears before play and blocks map clicks until dismissed. It includes the five-wave task and the first rat-placement move, with touch labels in compact layouts and keyboard labels on desktop. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the task briefing. After dismissal, the initial prep HUD does not repeat the opening `Intro:`/first-rat tutorial paragraphs. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card. After start, `M` toggles generated cues and the HUD reports `Audio: ON/OFF`. On compact/mobile wave-complete screens, the staged defense `Hint:`, `Next prep:` steps, `Prep:` risk/maintenance summary, and `Next wave:` summary render in a separate `Planning window` dialogue instead of the top status HUD. The planning dialogue is tappable: expanded copy shows `[tap to hide]`, and collapsed copy shows `Planning hidden — tap to show`.
 
@@ -577,7 +578,7 @@ Wave completion:
 - Fighters damage the Turnip Box for 1 per attack when standing on the Turnip Box tile.
 - If Turnip Box HP reaches 0, phase becomes `game-over`.
 - Build actions return early in `game-over` and `run-won`.
-- `C` or `RESET` starts a fresh prototype state.
+- Confirmed `C` or `RESET` starts a fresh prototype state; terminal title-card reset actions restart directly because the run is already over.
 
 ## HUD counters
 

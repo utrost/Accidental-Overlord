@@ -13,7 +13,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Run `npm run check` and keep the output for the slice note.
 - [ ] Know whether you are checking local preview, Alice preview, or both.
 - [ ] Open browser developer tools before the first interaction so console errors are not missed.
-- [ ] Start from a clean page load and use `C` or `RESET` if a prior run left state behind.
+- [ ] Start from a clean page load and use confirmed `C` or `RESET` if a prior run left state behind.
 
 ## Local preview
 
@@ -43,7 +43,9 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Press `SPACE` again from prep and verify it shows the `Start the next wave? Press SPACE again to confirm.` prompt without spawning heroes.
 - [ ] Press `SPACE` a third time and verify the wave starts only from the expected phase.
 - [ ] Press `H` only for quick testing when needed and verify a single hero appears.
-- [ ] Press `C` and verify the run resets to a playable starter state.
+- [ ] Press `C` once and verify it shows the `Discard this run? Press C again to confirm.` prompt without restarting.
+- [ ] Change mode, then press `C` again and verify the prompt appears again instead of restarting from the cancelled confirmation.
+- [ ] Press `C` twice in a row and verify the run resets to a playable starter state.
 - [ ] Use `+`, `-`, and the mouse wheel and verify zoom does not hide essential HUD text.
 
 ## Pointer hover and focus
@@ -81,6 +83,8 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
 - [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
 - [ ] Tap `WAVE` again and verify the wave starts.
+- [ ] Tap `RESET` once and verify it asks `Discard this run? Tap RESET again to confirm.` without restarting; tap a different category and verify the pending reset confirmation is cancelled.
+- [ ] Tap `RESET` twice in a row and verify the run restarts.
 - [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
 - [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field; tap the handle and verify the full plan returns.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
