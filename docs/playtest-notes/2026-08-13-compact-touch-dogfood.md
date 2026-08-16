@@ -59,7 +59,7 @@ The local and live compact touch routes reached wave 2 completion using only vis
 OCR/visual checks confirmed:
 
 - Initial prompt: `Tap RAT ... Tap WAVE when ready.`
-- Bottom controls visible: `DIG`, `RAT`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `PAN`, `WAVE`, `RESET`.
+- Pre-command-tray bottom controls visible at the time of this pass: `DIG`, `RAT`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `PAN`, `WAVE`, `RESET`. Current builds group those actions under the mobile command tray; see [Mobile Command Tray Dogfood](2026-08-16-mobile-command-tray.md).
 - After wave 1: `Tap DIG`, `Tap LAIR`, `Tap TRAP`; banner says `Tap WAVE for the next wave.`
 - After wave 2: `Tap TRAP`, `Tap GUARD`, `Tap LAIR`; banner says `Tap WAVE for the next wave.`
 - The route survived wave 2; no game console errors were emitted.

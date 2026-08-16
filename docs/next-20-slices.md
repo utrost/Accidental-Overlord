@@ -334,7 +334,7 @@ Status: landed. `src/phaser/tileOverlayRenderer.ts` now creates a tested render 
 
 ### Slice 14 — Extract input mode controller
 
-Status: landed. Mode messages, direct room touch controls, touch-control active state, and mode-to-placement-command mapping now live in `src/ui/modeView.ts`; keyboard shortcut names map to tested actions in `src/phaser/inputController.ts`.
+Status: landed. Mode messages, the category-based mobile command tray, direct room action chips, touch-control active state, and mode-to-placement-command mapping now live in `src/ui/modeView.ts`; keyboard shortcut names map to tested actions in `src/phaser/inputController.ts`.
 
 **Question:** Can keyboard/touch/pointer mode dispatch become testable without Phaser scene sprawl?
 

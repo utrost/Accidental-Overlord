@@ -29,6 +29,7 @@ The repo has a first playable greybox prototype:
 - Wave composition v1: Rumor still scales hero count, matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds, and next-wave HUD barks now explain the party premise in one comedic line before the detailed `Why:` pressure text.
 - Post-wave defense guidance v1: after completed waves 1-4, the HUD shows one staged-recipe `Hint:` line for depth, Scout counterplay, route screens, and final-hold rearming so the complete-loop strategy is visible in-game.
 - Compact touch guidance v1: compact first-run and post-wave prompts use visible `Tap` control labels, `TRES` and `LAIR` are separate direct touch controls, compact banners say `Tap WAVE` instead of keyboard-only `SPACE` prompts, and compact Lair-bed prep risk uses a short summary.
+- Mobile command tray v1: compact controls are grouped under `BUILD`, `MON`, and `INFO` tabs. Build actions remain direct chips (`DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`), monsters currently expose `RAT`, and `PAN` lives under `INFO`, so future mechanics can grow inside categories instead of adding permanent bottom buttons.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
 - Content Registry v0: JSON-compatible TypeScript registries describe current heroes, creatures, rooms, tiles, and traps; `balance.ts` now holds only global run/wave constants.
 - Renderer cleanup v1: HUD lines, first-run story/tutorial prompts, placement affordance previews, and Spike Trap marker presentation are built by renderer-free view models, Phaser sprites are stored in id-keyed registries instead of on pure entity state, placement checks/commands return renderer-free structured results, pathfinding/objective resolution are renderer-free seams, and current-loop scenario regressions are covered.
@@ -183,13 +184,13 @@ Recently landed follow-ups:
 - **Post-wave defense guidance v1** — completed-wave HUD text now turns that staged dogfood route into short in-game hints for wave-2 depth, Scout counterplay, wave-4 route screens, and the final hold.
 - **Post-wave micro-tutorial prompts v1** — the wave-complete HUD now follows each hint with concrete next actions (`Press D/L/S/G/R`, costs, and final-hold chores) so the staged route is less dependent on reading the dogfood report.
 - **Compact wave-complete HUD density pass** — compact wave-complete keeps actionable `Hint:`/`Next prep:`, `Prep:`, and `Next wave:` lines while suppressing lower-priority `Attraction:` and `Bark:` diagnostics so phone-sized planning moments do not become a wall of text.
-- **Compact touch guidance pass** — compact tutorials now use `Tap` prompts, `TRES` and `LAIR` are direct bottom controls, compact wave banners say `Tap WAVE`, and a synthetic touch-control route reaches wave 2.
+- **Compact touch guidance pass** — compact tutorials now use `Tap` prompts, `TRES` and `LAIR` are direct room actions, compact wave banners say `Tap WAVE`, and a synthetic touch-control route reaches wave 2.
 - **Compact prep-risk trim** — compact prep risk now shortens Lair-bed detail to `Lair: used/open` copy while desktop keeps the full goblin/rat preference explanation.
 - **Mobile command tray v1** — compact controls now group actions under `BUILD`, `MON`, and `INFO` tabs, with direct build chips for `DIG`/`TRAP`/`GUARD`/`TRES`/`LAIR`, a `RAT` monster chip, and `PAN` under info so future actions do not keep expanding the bottom bar.
 
 Recommended next order:
 
-1. **Deploy and live-smoke the mobile command tray** — repeat the cache-busted compact touch route through wave 2, explicitly opening `BUILD`, `MON`, and `INFO`, and confirm the tray does not hide critical HUD guidance.
-2. **Real-device finger-targeting check** — the command tray reduces permanent buttons, but a real phone should still verify tap target comfort, thumb reach, and whether two-step action selection feels better than the old flat bar.
+1. **Real-device command-tray dogfood** — the cache-busted live build now has the command tray; verify on an actual phone whether `BUILD` → action feels better than the old flat bar, whether `MON` is understandable, and whether the helper line steals too much height.
+2. **Contextual tile-action prototype** — if the two-step tray feels acceptable but still too button-first, add a renderer-free selected-tile action list so tapping a dug tile can propose only valid build/monster choices.
 3. **Wave-3/4 route-screen guidance dogfood** — if phone targeting is acceptable, continue with discoverability for the later staged route-screen/final-hold decisions before adding new mechanics.
-4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.
+4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, saved dungeons, and custom art should wait until the complete five-wave loop is discoverable enough.
