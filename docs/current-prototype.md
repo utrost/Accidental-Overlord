@@ -48,7 +48,7 @@ Desktop:
 - `P` — Pan mode
 - mouse wheel — zoom
 - `+` / `-` — zoom
-- `SPACE` — start wave
+- `SPACE` — ask to start the next wave; press `SPACE` again to confirm
 - `SPACE` while the title card is visible — dismiss/start without also starting a wave
 - `H` — spawn one hero for quick testing
 - `C` — reset
@@ -59,6 +59,7 @@ Mobile/compact uses a two-row command tray instead of exposing every action as a
 - `BUILD` opens direct action chips: `DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
 - `MON` opens the monster chip: `RAT`.
 - `INFO` opens map navigation/inspection support: `PAN`.
+- `WAVE` is guarded by a confirmation tap in prep/wave-complete phases: first tap asks `Start the next wave?`, second tap starts it.
 - The tray includes a short helper line for the active category so new rooms/creatures can be added under an existing group instead of growing the bottom bar forever.
 
 The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, the HUD also shows one short `Hint:` line based on the staged five-wave dogfood recipe plus a concrete `Next prep:` micro-tutorial with two or three actions such as `D`/`DIG` side-spur digging, `L`/`LAIR` Lair building, `S`/`TRAP` trap/rearm, `G`/`GUARD` support, or final-hold rat placement.
@@ -233,8 +234,8 @@ Current phases:
 
 Rules:
 
-1. Start wave with `SPACE` or `WAVE`.
-2. If no route exists, heroes argue outside and Rumor rises.
+1. Request wave start with `SPACE` or `WAVE`; confirm with the same control before any wave-start side effects happen.
+2. If no route exists after confirmation, heroes argue outside and Rumor rises.
 3. Wave number and Rumor determine scheduled hero count.
 4. Reachable Treasury and reachable armed-trap targets determine specialist composition; higher Rumor can add extra thieves/scouts.
 5. Heroes spawn over time.

@@ -52,22 +52,18 @@ Desktop:
 - `P` — Pan mode.
 - Mouse wheel — zoom.
 - `+` / `-` — zoom.
-- `SPACE` — start wave.
+- `SPACE` — ask to start the next wave; press `SPACE` again to confirm before the wave actually starts.
 - `SPACE` while title/start card is visible — dismisses the card and does not also start a wave.
 - `H` — spawn one hero for quick testing.
 - `C` — reset.
 
-Mobile/compact:
+Mobile/compact uses a command tray:
 
-- `DIG`
-- `RAT`
-- `TRAP`
-- `GUARD`
-- `TRES`
-- `LAIR`
-- `PAN`
-- `WAVE`
-- `RESET`
+- Top-level tabs: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
+- `BUILD` opens direct action chips: `DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
+- `MON` opens the monster chip: `RAT`.
+- `INFO` opens map navigation/inspection support: `PAN`.
+- In prep and wave-complete phases, `WAVE` requires a second tap to confirm before starting the next wave.
 
 The title/start card appears before play and blocks map clicks until dismissed. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the premise. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card. After start, `M` toggles generated cues and the HUD reports `Audio: ON/OFF`.
 

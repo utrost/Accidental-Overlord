@@ -65,6 +65,8 @@ Compact/mobile uses a command tray:
 
 The first tap chooses the action family; the second tap chooses the exact action chip. After that, tap the map as usual.
 
+Starting a wave is deliberately two-step. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt, then press/tap the same control again to confirm. This prevents accidental wave starts while you are still building.
+
 ## The three resources
 
 ### Loot
@@ -114,7 +116,7 @@ A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` li
 4. Switch to `G` / Guard mode and place a Guard Zone on the first side tile.
 5. Switch back to `R` / Rat mode. Hover the second side tile; the preview should explain that the rat will be covered by the nearby Guard Zone.
 6. Place a second rat on that guarded side tile.
-7. Press `SPACE` / `WAVE`.
+7. Press `SPACE` / `WAVE`, then confirm.
 8. Watch what happens. This starter recipe is now covered by a deterministic renderer-free scenario test: it should resolve wave 1 with the Turnip Box undamaged. With the morale spike, some badly hurt fighters may flee instead of dying, which is safe for the Turnip Box but still raises Rumor if they escape.
 
 If the Turnip Box is damaged, you need a stronger kill zone closer to the path. If rats run around too late, improve Guard Zone placement. If heroes survive through a corridor, shape a narrower choke or add more defenders.
@@ -130,14 +132,14 @@ After wave 1 completes:
 3. Place Spike Traps at `(2,7)` and `(1,6)`.
 4. Place a rat at `(2,6)`.
 5. Place another Lair at `(2,8)`. Connected Lairs add a small capacity bonus.
-6. Press `SPACE` / `WAVE` for wave 2.
+6. Press `SPACE` / `WAVE`, then confirm for wave 2.
 
 After wave 2 completes:
 
 1. Dig `(3,8)`.
 2. Place a Lair at `(3,8)`.
 3. Place rats at `(2,7)` and `(1,6)` if the preview says capacity and Loot allow it.
-4. Press `SPACE` / `WAVE` for wave 3.
+4. Press `SPACE` / `WAVE`, then confirm for wave 3.
 
 This staged recipe is covered by the deterministic playtest report. With current tuning it survives wave 3 with the Turnip Box undamaged after one Scout disarms a trap.
 
@@ -146,7 +148,7 @@ After wave 3 completes:
 1. Dig `(3,7)`.
 2. Place a Lair at `(3,7)`. This connects the lower Lair footprint and opens enough capacity for a deeper route screen.
 3. Place rats directly on the main approach at `(0,6)`, `(0,7)`, and `(0,8)`.
-4. Press `SPACE` / `WAVE` for wave 4.
+4. Press `SPACE` / `WAVE`, then confirm for wave 4.
 
 This third upgrade is also covered by the deterministic report. It survives wave 4 with the Turnip Box undamaged by turning the main route into a sacrificial rat screen.
 
@@ -157,7 +159,7 @@ After wave 4 completes, spend the final build window on depth and rearmed teeth:
 3. Rearm the fired Spike Trap at `(1,6)`.
 4. Place Spike Traps at `(0,9)`, `(0,10)`, and `(1,10)`.
 5. Place rats at `(1,10)`, `(2,10)`, and `(3,9)`.
-6. Press `SPACE` / `WAVE` for wave 5.
+6. Press `SPACE` / `WAVE`, then confirm for wave 5.
 
 This final-hold upgrade is covered by the deterministic report. It survives wave 5 with the Turnip Box intact and reaches `run-won`; the comparison recipes still fail before the ending, so this is a prepared-route recipe rather than a broad difficulty nerf.
 

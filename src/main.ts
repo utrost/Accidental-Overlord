@@ -58,6 +58,7 @@ import { createTileFocusView } from './ui/tileFocusView';
 import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
 import { toggleAudioSettings } from './ui/audioSettingsView';
 import { createBannerMessageView } from './ui/bannerView';
+import { createWaveConfirmationPrompt, shouldRequestWaveConfirmation } from './ui/waveConfirmationView';
 import './style.css';
 
 type Rat = CreatureState;
@@ -102,6 +103,7 @@ class GameScene extends Phaser.Scene {
   private nextHeroId = 1;
   private lastDugKey = '';
   private message = 'Dig a path, place rats, then press SPACE.';
+  private waveStartConfirmationPending = false;
   private audioContext?: AudioContext;
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };
@@ -227,7 +229,7 @@ class GameScene extends Phaser.Scene {
     else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1);
-    else if (action.type === 'start-wave') this.startWave();
+    else if (action.type === 'start-wave') this.requestStartWave();
     else if (action.type === 'reset-scene') this.scene.restart();
   }
 
@@ -327,6 +329,21 @@ class GameScene extends Phaser.Scene {
     this.panPointer = { x: pointer.x, y: pointer.y };
   }
 
+  private requestStartWave() {
+    if (!shouldRequestWaveConfirmation(this.phase)) {
+      this.startWave();
+      return;
+    }
+    if (!this.waveStartConfirmationPending) {
+      this.waveStartConfirmationPending = true;
+      this.message = createWaveConfirmationPrompt({ compact: this.isCompact() });
+      this.updateHud();
+      return;
+    }
+    this.waveStartConfirmationPending = false;
+    this.startWave();
+  }
+
   private startWave() {
     if (this.phase === 'game-over' || this.phase === 'run-won') return;
     if (this.phase === 'wave-active') {
@@ -414,6 +431,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private executePlayerPlacementCommand(mode: PlayerPlacementMode, tile: GridPoint) {
+    this.waveStartConfirmationPending = false;
     if (this.phase === 'game-over' || this.phase === 'run-won') return;
     const state = this.toSimulationState();
     const command = createPlayerPlacementCommand(state, mode, tile);
@@ -740,6 +758,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private setMode(mode: Mode) {
+    this.waveStartConfirmationPending = false;
     this.mode = mode;
     this.activeTouchCategory = inferMobileCommandCategory(mode);
     this.panPointer = undefined;
@@ -801,10 +820,11 @@ class GameScene extends Phaser.Scene {
         pointer.event.stopPropagation();
         const action = resolveTouchControlAction(control.id);
         if (action.type === 'category') {
+          this.waveStartConfirmationPending = false;
           this.activeTouchCategory = action.category;
           this.updateTouchButtons();
         } else if (action.type === 'mode') this.setMode(action.mode);
-        else if (action.type === 'wave') this.startWave();
+        else if (action.type === 'wave') this.requestStartWave();
         else if (action.type === 'reset') this.scene.restart();
       });
       this.touchButtons.push(button);

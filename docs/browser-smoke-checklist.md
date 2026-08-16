@@ -78,6 +78,8 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] Tap `BUILD` and verify the submenu shows `DIG`, `TRAP`, `GUARD`, `TRES`, and `LAIR` plus a short build helper line.
 - [ ] Tap `MON` and verify the submenu shows `RAT`; tap `INFO` and verify the submenu shows `PAN`.
 - [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
+- [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
+- [ ] Tap `WAVE` again and verify the wave starts.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
