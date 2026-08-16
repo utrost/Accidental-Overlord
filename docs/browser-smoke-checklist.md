@@ -19,8 +19,8 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 
 - [ ] Start the local dev server with `npm run dev`.
 - [ ] Open `http://localhost:5173/`.
-- [ ] Confirm the title/start card is visible and readable before play.
-- [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, HUD, resource panel, mode text, and wave controls are visible without obvious overlap.
+- [ ] Confirm the title/start card is visible and readable before play, including the five-wave task and first rat-placement move.
+- [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, compact/status HUD, resource panel, mode text, and wave controls are visible without obvious overlap or repeated `Intro:`/first-rat tutorial paragraphs.
 - [ ] Keep the browser console open for the whole smoke pass.
 
 ## Alice preview
@@ -40,7 +40,8 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Press `L` and verify Lair mode is selected.
 - [ ] Press `P` and verify Pan mode is selected.
 - [ ] On a fresh page, press `SPACE` once and verify it dismisses the title card without immediately starting wave 1.
-- [ ] Press `SPACE` again from prep and verify a wave starts only from the expected phase.
+- [ ] Press `SPACE` again from prep and verify it shows the `Start the next wave? Press SPACE again to confirm.` prompt without spawning heroes.
+- [ ] Press `SPACE` a third time and verify the wave starts only from the expected phase.
 - [ ] Press `H` only for quick testing when needed and verify a single hero appears.
 - [ ] Press `C` and verify the run resets to a playable starter state.
 - [ ] Use `+`, `-`, and the mouse wheel and verify zoom does not hide essential HUD text.
@@ -83,7 +84,7 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
-- [ ] Confirm the title card and terminal restart card remain readable in the compact viewport.
+- [ ] Confirm the title card and terminal restart card remain readable in the compact viewport, and that the initial compact HUD after dismissal does not repeat the long opening intro/tutorial text.
 
 ## Audio cues
 

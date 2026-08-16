@@ -2,20 +2,28 @@ import { describe, expect, it } from 'vitest';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
-  it('introduces the premise and gives a single start action before play', () => {
+  it('introduces the task and first desktop move before play', () => {
     expect(createTitleOverlayView({ phase: 'preparing', started: false, compact: false })).toEqual({
       title: 'Accidental Overlord',
-      subtitle: 'A farmer, a root cellar, and a misunderstanding with strategic consequences.',
+      subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
       body: [
-        'Protect the Turnip Box through five waves.',
-        'Dig corridors, station rats, build rooms and traps, then start the wave.',
-        'SPACE / START begins. RESET restarts.',
+        'Task: protect the Turnip Box for five waves.',
+        'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
+        'Build, dig, then press SPACE twice when ready.',
       ],
       buttonLabel: 'START CELLAR DEFENSE',
       action: 'start',
       backdropAlpha: 0.82,
       suppressBackgroundHud: true,
     });
+  });
+
+  it('uses touch labels on the compact task intro', () => {
+    const view = createTitleOverlayView({ phase: 'preparing', started: false, compact: true });
+
+    expect(view.body).toContain('First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.');
+    expect(view.body.join(' ')).toContain('tap WAVE twice');
+    expect(view.body.join(' ')).not.toContain('press R');
   });
 
   it('switches to a one-button restart card after terminal phases', () => {

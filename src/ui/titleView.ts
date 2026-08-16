@@ -18,7 +18,7 @@ export type TitleOverlayInput = {
   compact: boolean;
 };
 
-export function createTitleOverlayView({ phase }: TitleOverlayInput): TitleOverlayView {
+export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): TitleOverlayView {
   if (phase === 'run-won') {
     return {
       title: 'Run survived',
@@ -51,11 +51,15 @@ export function createTitleOverlayView({ phase }: TitleOverlayInput): TitleOverl
 
   return {
     title: 'Accidental Overlord',
-    subtitle: 'A farmer, a root cellar, and a misunderstanding with strategic consequences.',
+    subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
     body: [
-      'Protect the Turnip Box through five waves.',
-      'Dig corridors, station rats, build rooms and traps, then start the wave.',
-      'SPACE / START begins. RESET restarts.',
+      'Task: protect the Turnip Box for five waves.',
+      compact
+        ? 'First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.'
+        : 'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
+      compact
+        ? 'Build, dig, then tap WAVE twice when ready.'
+        : 'Build, dig, then press SPACE twice when ready.',
     ],
     buttonLabel: 'START CELLAR DEFENSE',
     action: 'start',

@@ -37,7 +37,7 @@ Private Alice preview, when deployed:
 http://100.123.149.120:5174/
 ```
 
-You now land on a title card. Read the premise, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent. After play starts, press `M` to mute/unmute the generated cues; the HUD shows `Audio: ON` or `Audio: OFF`.
+You now land on a task-focused title card. It explains the five-wave goal and your first defender placement before any HUD counters appear. Read it, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent. After play starts, press `M` to mute/unmute the generated cues; the HUD shows `Audio: ON` or `Audio: OFF`.
 
 ## Controls
 
@@ -50,7 +50,7 @@ Desktop:
 - `T` — Treasury mode.
 - `L` — Lair mode.
 - `P` — Pan mode.
-- `SPACE` — dismiss the title card if visible; otherwise start the next wave.
+- `SPACE` — dismiss the title card if visible; otherwise ask to start the next wave; press again to confirm.
 - `H` — spawn one fighter for quick testing.
 - `M` — mute/unmute generated audio cues.
 - `C` — reset.
@@ -108,7 +108,7 @@ It rises when you dig, defeat heroes, build risky wealth, or let heroes/speciali
 
 ## First-wave recipe
 
-A simple way to read the loop. The HUD now opens wave 0 with a short `Intro:` line about the farmer defending his root cellar in self-defense and protecting the turnips at all costs, then shows `Tutorial:` prompts for these first economy steps:
+A simple way to read the loop. The title card now carries the opening task briefing instead of mashing the premise into the HUD: protect the Turnip Box for five waves, place the first rat defender, then build/dig before confirming the wave. After the card is dismissed, the HUD starts with counters, threat/room status, current-mode help, and later economy/tutorial nudges only after you have entered the build loop.
 
 1. Stay in `R` / Rat mode first. You start with 18 Loot, and rats cost 2 Loot.
 2. Place one rat on the already dug starter corridor, a few tiles away from the entry.

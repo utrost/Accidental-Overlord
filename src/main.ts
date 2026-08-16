@@ -842,7 +842,7 @@ class GameScene extends Phaser.Scene {
     const width = compact ? this.uiWidth() - 28 : Math.min(560, this.uiWidth() - 80);
     const x = this.scale.width / 2;
     const y = compact ? 84 : 120;
-    const cardHeight = compact ? 300 : 330;
+    const cardHeight = compact ? 360 : 390;
     const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
       .setScrollFactor(0).setDepth(20_000).setInteractive();
     const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.94)

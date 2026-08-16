@@ -433,7 +433,7 @@ Status: landed. Completing wave 5 now switches the simulation to `run-won`, emit
 
 ### Slice 18 — Title/start overlay v1
 
-Status: landed. `src/ui/titleView.ts` provides tested start/restart card copy, Phaser renders an initial title card that blocks map clicks until dismissed, and terminal `run-won`/`game-over` states show a restart card.
+Status: landed. `src/ui/titleView.ts` provides tested start/restart card copy; the opening card now carries the task briefing and first rat-placement move with desktop/touch-specific labels. Phaser renders it as an initial modal that blocks map clicks until dismissed, and terminal `run-won`/`game-over` states show a restart card.
 
 **Question:** Can someone open the URL and understand what kind of game this is before clicking?
 
@@ -533,7 +533,7 @@ Status: landed, then refreshed for the complete loop. The repo now has a reusabl
 
 ### Slice 22 — First-run HUD/modal declutter
 
-Status: landed. Title/restart cards now hide the background HUD and compact controls behind a stronger modal backdrop, and the initial wave-0 prep HUD omits advanced prep-risk, attraction, and next-wave preview lines until after the player has entered the basic loop.
+Status: landed. Title/restart cards now hide the background HUD and compact controls behind a stronger modal backdrop, the opening task/first-move copy has moved to the title card, and the initial wave-0 prep HUD omits advanced prep-risk, attraction, next-wave preview, and opening `Intro:`/first-rat `Tutorial:` paragraphs until after the player has entered the basic loop.
 
 **Question:** Can first-run presentation stay readable without removing useful expert HUD lines later?
 
@@ -542,8 +542,9 @@ Status: landed. Title/restart cards now hide the background HUD and compact cont
 **Implementation notes:**
 
 - Keep title-card modal treatment in `src/ui/titleView.ts` so copy/action/treatment remain tested.
+- Keep the opening task and first rat-placement move on the title card rather than in the post-dismiss HUD.
 - Hide background HUD/touch controls while title/restart cards are visible.
-- Suppress only wave-0 advanced HUD lines; keep them after the first wave and during wave-complete planning.
+- Suppress only wave-0 advanced HUD lines and opening intro/tutorial paragraphs; keep economy/tutorial nudges after the player enters the loop and planning guidance after waves.
 - Browser-smoke title, first dismiss, and second `SPACE` wave start.
 
 **Files likely touched:**
@@ -556,7 +557,7 @@ Status: landed. Title/restart cards now hide the background HUD and compact cont
 - `docs/current-prototype.md`
 - `docs/current-mechanics-reference.md`
 
-**Exit criteria:** Title/restart cards no longer show competing HUD text behind them, and initial prep HUD keeps only core counters/tutorial lines before wave 1.
+**Exit criteria:** Title/restart cards no longer show competing HUD text behind them, and initial prep HUD keeps only core counters/current-action status before wave 1.
 
 ### Slice 23 — Playtest harness summary output
 
