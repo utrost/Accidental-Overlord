@@ -12,9 +12,11 @@ export type ModeMessageContext = {
   creatureCapacity: number;
 };
 
-export type TouchControlId = 'dig' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
+export type MobileCommandCategory = 'build' | 'monsters' | 'info';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
 
 export type TouchControlAction =
+  | { type: 'category'; category: MobileCommandCategory }
   | { type: 'mode'; mode: Mode }
   | { type: 'wave' }
   | { type: 'reset' };
@@ -26,11 +28,13 @@ export type TouchControlView = {
   nextMode?: Mode;
 };
 
-const placementModes = new Set<Mode>(['dig', 'rat', 'guard', 'trap', 'treasury', 'lair']);
+export type MobileCommandTrayView = {
+  tabs: TouchControlView[];
+  actions: TouchControlView[];
+  helper: string;
+};
 
-export function nextRoomMode(mode: Mode): Mode {
-  return mode === 'treasury' ? 'lair' : 'treasury';
-}
+const placementModes = new Set<Mode>(['dig', 'rat', 'guard', 'trap', 'treasury', 'lair']);
 
 export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
   return placementModes.has(mode) ? mode as PlayerPlacementMode : undefined;
@@ -54,22 +58,55 @@ export function createModeMessageContext(rooms: RoomGrid, creatureCount: number)
   return { creatureCount, creatureCapacity: getRatCapacity(rooms) };
 }
 
-export function createTouchControlView(mode: Mode): TouchControlView[] {
+export function inferMobileCommandCategory(mode: Mode): MobileCommandCategory {
+  if (mode === 'rat') return 'monsters';
+  if (mode === 'pan') return 'info';
+  return 'build';
+}
+
+export function createMobileCommandTrayView({
+  mode,
+  activeCategory = inferMobileCommandCategory(mode),
+}: {
+  mode: Mode;
+  activeCategory?: MobileCommandCategory;
+}): MobileCommandTrayView {
+  const tabs: TouchControlView[] = [
+    { id: 'build', label: 'BUILD', active: activeCategory === 'build' },
+    { id: 'monsters', label: 'MON', active: activeCategory === 'monsters' },
+    { id: 'info', label: 'INFO', active: activeCategory === 'info' },
+    { id: 'wave', label: 'WAVE', active: false },
+    { id: 'reset', label: 'RESET', active: false },
+  ];
+  return { tabs, actions: createCategoryActions(activeCategory, mode), helper: createCategoryHelper(activeCategory) };
+}
+
+export function createTouchControlView(mode: Mode, activeCategory: MobileCommandCategory = inferMobileCommandCategory(mode)): TouchControlView[] {
+  const tray = createMobileCommandTrayView({ mode, activeCategory });
+  return [...tray.actions, ...tray.tabs];
+}
+
+export function resolveTouchControlAction(controlId: TouchControlId): TouchControlAction {
+  if (controlId === 'build' || controlId === 'monsters' || controlId === 'info') return { type: 'category', category: controlId };
+  if (controlId === 'wave') return { type: 'wave' };
+  if (controlId === 'reset') return { type: 'reset' };
+  return { type: 'mode', mode: controlId };
+}
+
+function createCategoryActions(category: MobileCommandCategory, mode: Mode): TouchControlView[] {
+  if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }];
+  if (category === 'info') return [{ id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }];
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
-    { id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' },
     { id: 'trap', label: 'TRAP', active: mode === 'trap', nextMode: 'trap' },
     { id: 'guard', label: 'GUARD', active: mode === 'guard', nextMode: 'guard' },
     { id: 'treasury', label: 'TRES', active: mode === 'treasury', nextMode: 'treasury' },
     { id: 'lair', label: 'LAIR', active: mode === 'lair', nextMode: 'lair' },
-    { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' },
-    { id: 'wave', label: 'WAVE', active: false },
-    { id: 'reset', label: 'RESET', active: false },
   ];
 }
 
-export function resolveTouchControlAction(controlId: TouchControlId): TouchControlAction {
-  if (controlId === 'wave') return { type: 'wave' };
-  if (controlId === 'reset') return { type: 'reset' };
-  return { type: 'mode', mode: controlId === 'treasury' ? 'treasury' : controlId };
+function createCategoryHelper(category: MobileCommandCategory): string {
+  if (category === 'build') return 'Build: choose Dig, room, trap, or guard, then tap the map.';
+  if (category === 'monsters') return 'Monsters: choose a creature, then tap a dug tile or Lair support tile.';
+  return 'Info: pan the map, then tap tiles to inspect routes, rooms, and danger.';
 }

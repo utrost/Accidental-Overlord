@@ -56,17 +56,14 @@ Desktop:
 - `C` — reset.
 - Mouse wheel or `+` / `-` — zoom.
 
-Compact/mobile buttons:
+Compact/mobile uses a command tray:
 
-- `DIG`
-- `RAT`
-- `TRAP`
-- `GUARD`
-- `TRES`
-- `LAIR`
-- `PAN`
-- `WAVE`
-- `RESET`
+- Top row: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
+- Tap `BUILD` for `DIG`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
+- Tap `MON` for `RAT`.
+- Tap `INFO` for `PAN`; tile inspection still happens by tapping/hovering the map.
+
+The first tap chooses the action family; the second tap chooses the exact action chip. After that, tap the map as usual.
 
 ## The three resources
 

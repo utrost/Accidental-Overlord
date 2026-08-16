@@ -49,7 +49,7 @@ import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRende
 import { createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
-import { createModeMessage, createModeMessageContext, createTouchControlView, resolveTouchControlAction, toPlacementMode, type Mode } from './ui/modeView';
+import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
@@ -83,6 +83,8 @@ class GameScene extends Phaser.Scene {
   private titleOverlayVisible = false;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
+  private touchHelper?: Phaser.GameObjects.Text;
+  private activeTouchCategory: MobileCommandCategory = 'build';
   private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
@@ -739,6 +741,7 @@ class GameScene extends Phaser.Scene {
 
   private setMode(mode: Mode) {
     this.mode = mode;
+    this.activeTouchCategory = inferMobileCommandCategory(mode);
     this.panPointer = undefined;
     if (this.phase !== 'run-won' && this.phase !== 'game-over') {
       this.message = createModeMessage(mode, createModeMessageContext(this.rooms, this.rats.length));
@@ -754,15 +757,42 @@ class GameScene extends Phaser.Scene {
   }
 
   private createTouchControls() {
-    const controls = createTouchControlView(this.mode);
-    const buttonWidth = Math.floor((this.uiWidth() - 20) / controls.length);
+    this.rebuildTouchControls();
+  }
+
+  private rebuildTouchControls() {
+    this.touchButtons.forEach(button => button.destroy());
+    this.touchButtons = [];
+    this.touchHelper?.destroy();
+    this.touchHelper = undefined;
+
+    const tray = createMobileCommandTrayView({ mode: this.mode, activeCategory: this.activeTouchCategory });
+    const controls = createTouchControlView(this.mode, this.activeTouchCategory);
+    const actionCount = tray.actions.length;
+    const actionButtonWidth = Math.floor((this.uiWidth() - 20) / Math.max(1, actionCount));
+    const tabButtonWidth = Math.floor((this.uiWidth() - 20) / tray.tabs.length);
+    this.touchHelper = this.add.text(10, this.scale.height - 112, tray.helper, {
+      fontFamily: 'monospace',
+      fontSize: '10px',
+      color: '#dbc392',
+      backgroundColor: '#241a20cc',
+      padding: { x: 6, y: 4 },
+      fixedWidth: this.uiWidth() - 20,
+      wordWrap: { width: this.uiWidth() - 32 },
+    }).setScrollFactor(0).setDepth(10_001);
+    this.cameras.main.ignore(this.touchHelper);
+
     controls.forEach((control, index) => {
-      const button = this.add.text(10 + index * buttonWidth, this.scale.height - 58, control.label, {
+      const actionRow = index < actionCount;
+      const rowIndex = actionRow ? index : index - actionCount;
+      const buttonWidth = actionRow ? actionButtonWidth : tabButtonWidth;
+      const y = actionRow ? this.scale.height - 84 : this.scale.height - 46;
+      const button = this.add.text(10 + rowIndex * buttonWidth, y, control.label, {
         fontFamily: 'monospace',
-        fontSize: controls.length > 6 ? '10px' : '12px',
+        fontSize: control.label.length > 5 ? '10px' : '12px',
         color: '#f5e6c8',
-        backgroundColor: '#352735dd',
-        padding: { x: controls.length > 6 ? 4 : 8, y: 10 },
+        backgroundColor: control.active ? '#6b4d35ee' : '#352735dd',
+        padding: { x: 4, y: 8 },
         align: 'center',
         fixedWidth: buttonWidth - 4,
       }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
@@ -770,13 +800,15 @@ class GameScene extends Phaser.Scene {
       button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         pointer.event.stopPropagation();
         const action = resolveTouchControlAction(control.id);
-        if (action.type === 'mode') this.setMode(action.mode);
+        if (action.type === 'category') {
+          this.activeTouchCategory = action.category;
+          this.updateTouchButtons();
+        } else if (action.type === 'mode') this.setMode(action.mode);
         else if (action.type === 'wave') this.startWave();
         else if (action.type === 'reset') this.scene.restart();
       });
       this.touchButtons.push(button);
     });
-    this.updateTouchButtons();
   }
 
   private showTitleOverlay(action: TitleOverlayAction) {
@@ -841,6 +873,7 @@ class GameScene extends Phaser.Scene {
     this.hud?.setVisible(visible);
     this.banner?.setVisible(visible);
     this.touchButtons.forEach(button => button.setVisible(visible));
+    this.touchHelper?.setVisible(visible);
   }
 
   private ensureAudioUnlocked() {
@@ -868,10 +901,8 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateTouchButtons() {
-    const controls = createTouchControlView(this.mode);
-    this.touchButtons.forEach((button, index) => {
-      button.setStyle({ backgroundColor: controls[index]?.active ? '#6b4d35ee' : '#352735dd' });
-    });
+    if (!this.isCompact()) return;
+    this.rebuildTouchControls();
   }
 
   private uiWidth() {

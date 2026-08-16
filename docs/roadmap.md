@@ -185,10 +185,11 @@ Recently landed follow-ups:
 - **Compact wave-complete HUD density pass** — compact wave-complete keeps actionable `Hint:`/`Next prep:`, `Prep:`, and `Next wave:` lines while suppressing lower-priority `Attraction:` and `Bark:` diagnostics so phone-sized planning moments do not become a wall of text.
 - **Compact touch guidance pass** — compact tutorials now use `Tap` prompts, `TRES` and `LAIR` are direct bottom controls, compact wave banners say `Tap WAVE`, and a synthetic touch-control route reaches wave 2.
 - **Compact prep-risk trim** — compact prep risk now shortens Lair-bed detail to `Lair: used/open` copy while desktop keeps the full goblin/rat preference explanation.
+- **Mobile command tray v1** — compact controls now group actions under `BUILD`, `MON`, and `INFO` tabs, with direct build chips for `DIG`/`TRAP`/`GUARD`/`TRES`/`LAIR`, a `RAT` monster chip, and `PAN` under info so future actions do not keep expanding the bottom bar.
 
 Recommended next order:
 
-1. **Deploy and live-smoke the compact prep-risk trim** — repeat the cache-busted compact touch route through wave 2 and confirm the live HUD shows the short `Lair: 1/2 beds used` copy.
-2. **Real-device finger-targeting check** — CDP touch emulation now reaches wave 2 with visible controls, but a real phone should still verify tap target comfort and thumb reach.
+1. **Deploy and live-smoke the mobile command tray** — repeat the cache-busted compact touch route through wave 2, explicitly opening `BUILD`, `MON`, and `INFO`, and confirm the tray does not hide critical HUD guidance.
+2. **Real-device finger-targeting check** — the command tray reduces permanent buttons, but a real phone should still verify tap target comfort, thumb reach, and whether two-step action selection feels better than the old flat bar.
 3. **Wave-3/4 route-screen guidance dogfood** — if phone targeting is acceptable, continue with discoverability for the later staged route-screen/final-hold decisions before adding new mechanics.
 4. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, and custom art should wait until the complete five-wave loop is discoverable enough.

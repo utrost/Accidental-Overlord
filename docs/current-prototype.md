@@ -53,17 +53,13 @@ Desktop:
 - `H` — spawn one hero for quick testing
 - `C` — reset
 
-Mobile/compact:
+Mobile/compact uses a two-row command tray instead of exposing every action as a permanent bottom button:
 
-- `DIG`
-- `RAT`
-- `TRAP`
-- `GUARD`
-- `TRES`
-- `LAIR`
-- `PAN`
-- `WAVE`
-- `RESET`
+- Top-level tabs: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
+- `BUILD` opens direct action chips: `DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
+- `MON` opens the monster chip: `RAT`.
+- `INFO` opens map navigation/inspection support: `PAN`.
+- The tray includes a short helper line for the active category so new rooms/creatures can be added under an existing group instead of growing the bottom bar forever.
 
 The initial title card explains the premise and short-run goal before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the premise, not the counters. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, the HUD also shows one short `Hint:` line based on the staged five-wave dogfood recipe plus a concrete `Next prep:` micro-tutorial with two or three actions such as `D`/`DIG` side-spur digging, `L`/`LAIR` Lair building, `S`/`TRAP` trap/rearm, `G`/`GUARD` support, or final-hold rat placement.
 
@@ -279,7 +275,7 @@ Rules:
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.
 - HUD and touch controls use a separate UI camera so they stay pinned while the dungeon pans/zooms.
-- HUD text, first-run story/tutorial prompts, next-wave previews and barks, post-wave defense guidance/micro-tutorial steps, monster-attraction summaries, Lair bed assignment summaries/labels, placement affordance messages, Spike Trap marker state, hero intent labels/threat summaries/escape aftermath messages, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and readability cues can be tested without Phaser.
+- HUD text, first-run story/tutorial prompts, next-wave previews and barks, post-wave defense guidance/micro-tutorial steps, monster-attraction summaries, Lair bed assignment summaries/labels, placement affordance messages, Spike Trap marker state, hero intent labels/threat summaries/escape aftermath messages, Guard Zone preview/guarded-rat summaries, tile focus/corridor-engagement hints, mobile command tray grouping, and prep-risk summaries/labels are built by renderer-free view-model helpers so compact/desktop counters and copy can diverge intentionally without duplicating game rules in Phaser.
 - Hero and rat sprites are kept in Phaser-side registries keyed by entity id; pure entity state no longer carries sprite references.
 
 ## Known limitations
