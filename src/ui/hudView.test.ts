@@ -105,7 +105,7 @@ describe('hud view model', () => {
     expect(lines.some(line => line.includes('Next wave:'))).toBe(false);
   });
 
-  it('shows staged-defense guidance after completed waves in desktop and compact HUDs', () => {
+  it('shows staged-defense guidance after completed waves on desktop but keeps compact HUD short', () => {
     const state = createInitialGameState();
     state.phase = 'wave-complete';
     state.wave = 2;
@@ -116,12 +116,12 @@ describe('hud view model', () => {
     expect(desktop).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
     expect(desktop).toContain('Next prep: prepare for Scouts');
     expect(desktop).toContain('1. Press S on fired Spike Traps to rearm them before starting wave 3.');
-    expect(compact[1]).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
-    expect(compact[1]).toContain('Next prep: prepare for Scouts');
-    expect(compact[1]).toContain('2. Tap GUARD near the trap approach so rats answer Scouts before they disarm everything.');
+    expect(compact[1]).not.toContain('Hint:');
+    expect(compact[1]).not.toContain('Next prep:');
+    expect(compact[1]).not.toContain('Tap GUARD');
   });
 
-  it('keeps compact wave-complete guidance focused on actions over diagnostics', () => {
+  it('keeps compact wave-complete planning text out of the HUD wall', () => {
     const state = createInitialGameState();
     state.phase = 'wave-complete';
     state.wave = 2;
@@ -130,9 +130,10 @@ describe('hud view model', () => {
 
     const compact = createHudLines({ state, mode: 'trap', compact: true });
 
-    expect(compact[1]).toContain('Next prep: prepare for Scouts');
-    expect(compact[1]).toContain('Next wave:');
-    expect(compact[1]).toContain('Prep:');
+    expect(compact[1]).not.toContain('Hint:');
+    expect(compact[1]).not.toContain('Next prep:');
+    expect(compact[1]).not.toContain('Next wave:');
+    expect(compact[1]).not.toContain('Prep:');
     expect(compact[1]).not.toContain('Attraction:');
     expect(compact[1]).not.toContain('Bark:');
   });

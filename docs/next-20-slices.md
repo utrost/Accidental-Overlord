@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ### Slice 24 — Post-wave micro-tutorial prompts
 
-Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete HUD steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores.
+Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete planning steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores. Desktop shows these in the HUD; compact/mobile routes them through `src/ui/postWaveDialogueView.ts` so the top status HUD does not become a wall of text.
 
 **Question:** Are the post-wave hints concrete enough to guide a tester without the dogfood report?
 
@@ -613,7 +613,7 @@ Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into co
 ## Suggested implementation order
 
 1. Final-hold evidence is now in place: the staged recipe reaches `run-won` in the wave-5 report, while comparison recipes still fail earlier.
-2. Post-wave micro-tutorial prompts now turn the staged route into concrete HUD steps; dogfood whether those steps are visible, understandable, and not too noisy on desktop/compact before adding broader tutorial machinery.
+2. Post-wave micro-tutorial prompts now turn the staged route into concrete planning steps; compact/mobile renders them in a separate planning dialogue. Dogfood whether those steps are visible, understandable, and not too noisy before adding broader tutorial machinery.
 3. Keep Inspector/Bureaucrat and boss/elite roles deferred until the complete five-wave loop has enough playtest feedback to prove another climax is needed.
 
 The ordering intentionally alternates gameplay/readability with architecture cleanup. If `src/main.ts` becomes painful earlier, pull Slices 13–15 forward before adding more mechanics.

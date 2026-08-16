@@ -46,13 +46,16 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
   const audio = createAudioSettingsView(audioSettings);
 
   const compactDiagnostics = compact && state.phase === 'wave-complete'
-    ? [prepRiskSummary, wavePreview.summary]
+    ? []
     : [prepRiskSummary, attraction.summary, wavePreview.summary, wavePreview.bark];
+  const compactPlanning = compact && state.phase === 'wave-complete'
+    ? []
+    : [guidance, microTutorial.title, ...microTutorial.steps];
 
   return compact
     ? [
         `AO ${phase} ${mode.toUpperCase()}  L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave} ${audio.label.replace(' ', '')}`,
-        [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, guidance, microTutorial.title, ...microTutorial.steps, ...compactDiagnostics].filter(Boolean).join('  '),
+        [ending?.title, ending?.summary, ending?.prompt, roomSummary, summary, threatSummary, tutorial.intro, tutorial.line, ...compactPlanning, ...compactDiagnostics].filter(Boolean).join('  '),
       ]
     : [
         'Accidental Overlord — greybox',

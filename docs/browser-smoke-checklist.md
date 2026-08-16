@@ -81,6 +81,7 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
 - [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
 - [ ] Tap `WAVE` again and verify the wave starts.
+- [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.

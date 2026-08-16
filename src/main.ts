@@ -59,6 +59,7 @@ import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView'
 import { toggleAudioSettings } from './ui/audioSettingsView';
 import { createBannerMessageView } from './ui/bannerView';
 import { createWaveConfirmationPrompt, shouldRequestWaveConfirmation } from './ui/waveConfirmationView';
+import { createPostWaveDialogueLines } from './ui/postWaveDialogueView';
 import './style.css';
 
 type Rat = CreatureState;
@@ -79,6 +80,7 @@ class GameScene extends Phaser.Scene {
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
+  private dialogue!: Phaser.GameObjects.Text;
   private titleOverlay: Phaser.GameObjects.GameObject[] = [];
   private titleOverlayAction: TitleOverlayAction = 'start';
   private titleOverlayVisible = false;
@@ -151,7 +153,13 @@ class GameScene extends Phaser.Scene {
       backgroundColor: '#241a20aa', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
       wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
     }).setScrollFactor(0).setDepth(10_000);
-    this.cameras.main.ignore([this.hud, this.banner]);
+    this.dialogue = this.add.text(10, compact ? 140 : 180, '', {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#f5e6c8',
+      backgroundColor: '#2d1f2dcc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
+      wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
+      lineSpacing: compact ? 4 : 6,
+    }).setScrollFactor(0).setDepth(10_000);
+    this.cameras.main.ignore([this.hud, this.banner, this.dialogue]);
 
     this.input.addPointer(2);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
@@ -744,9 +752,15 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
-    this.hud.setText(createHudLines({ state: this.toSimulationState(), mode: this.mode, compact: this.isCompact(), audioSettings: this.audioSettings }));
-    this.banner.setY(this.hud.y + this.hud.height + (this.isCompact() ? 8 : 12));
-    this.banner.setText(createBannerMessageView(this.message, { compact: this.isCompact() }));
+    const compact = this.isCompact();
+    const state = this.toSimulationState();
+    this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings }));
+    this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
+    this.banner.setText(createBannerMessageView(this.message, { compact }));
+    const dialogueLines = createPostWaveDialogueLines(state, { compact });
+    this.dialogue.setY(this.banner.y + (this.banner.text ? this.banner.height + (compact ? 8 : 12) : 0));
+    this.dialogue.setText(dialogueLines.join('\n'));
+    this.dialogue.setVisible(dialogueLines.length > 0 && !this.titleOverlayVisible);
   }
 
   private toggleAudio() {
@@ -892,6 +906,7 @@ class GameScene extends Phaser.Scene {
   private setBackgroundHudVisible(visible: boolean) {
     this.hud?.setVisible(visible);
     this.banner?.setVisible(visible);
+    this.dialogue?.setVisible(visible && Boolean(this.dialogue.text));
     this.touchButtons.forEach(button => button.setVisible(visible));
     this.touchHelper?.setVisible(visible);
   }

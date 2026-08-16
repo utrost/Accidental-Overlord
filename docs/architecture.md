@@ -60,7 +60,9 @@ Current source files:
 - `src/ui/prepRiskView.ts`
   - Renderer-free prep risk summary and tile-label view model for Treasury Loot risk, fired-trap rearm Materials, and Scout risk.
 - `src/ui/wavePreviewView.ts`
-  - Renderer-free next-wave summary/bark/reason view model for prep and wave-complete HUD readability.
+  - Renderer-free next-wave summary/bark/reason view model for prep and wave-complete readability.
+- `src/ui/postWaveDialogueView.ts`
+  - Renderer-free compact planning-dialogue builder that moves wave-complete `Hint:`, `Next prep:`, `Prep:`, and `Next wave:` text out of the top mobile HUD.
 - `src/simulation/monsterAttraction.ts`
   - Also exposes the renderer-free attraction summary/detail used by HUD lines.
 - `src/phaser/spriteRegistry.ts`
@@ -136,6 +138,7 @@ src/
     tileFocusView.ts        # renderer-free tile focus/corridor-danger hints
     prepRiskView.ts         # renderer-free prep risk summary and labels
     wavePreviewView.ts      # renderer-free next-wave composition preview and bark
+    postWaveDialogueView.ts  # renderer-free compact wave-complete planning dialogue
     lairBedView.ts          # renderer-free open/occupied Lair bed labels and focus text
     modeView.ts             # renderer-free mode messages/touch-control state
     playerPlacementCommand.ts # maps player placement modes to command objects/messages
