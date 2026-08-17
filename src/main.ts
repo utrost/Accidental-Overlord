@@ -51,6 +51,7 @@ import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
+import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
 import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
@@ -274,7 +275,7 @@ class GameScene extends Phaser.Scene {
     }
     if (this.mode === 'guard') {
       const focus = createGuardZonePreviewView(state, tile);
-      this.message = focus.message;
+      this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.drawGuardZoneCoveragePreview(focus.coveredTiles);
       this.updateHud();
@@ -282,36 +283,41 @@ class GameScene extends Phaser.Scene {
     }
     if (this.mode === 'rat') {
       const focus = createRatStationPreviewView(state, tile);
-      this.message = focus.message;
+      this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
     if (this.mode === 'dig') {
       const focus = createPlacementAffordanceView(state, { type: 'dig', row: tile.row, col: tile.col });
-      this.message = focus.message;
+      this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
     if (this.mode === 'trap') {
       const focus = createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', tile));
-      this.message = focus.message;
+      this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
     if (this.mode === 'treasury' || this.mode === 'lair') {
       const focus = createPlacementAffordanceView(state, { type: 'place-room', row: tile.row, col: tile.col, room: this.mode });
-      this.message = focus.message;
+      this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
     const focus = createTileFocusView(state, tile);
-    this.message = focus.message;
+    this.message = this.contextualTileMessage(state, tile, focus.message);
     this.drawTileFocus(tile, focus.highlightColor);
     this.updateHud();
+  }
+
+  private contextualTileMessage(state: GameState, tile: GridPoint, message: string): string {
+    const actions = createSelectedTileActionsView(state, tile, { compact: this.isCompact() });
+    return `${message}\n${actions.summary}`;
   }
 
   private drawTileFocus(tile: GridPoint, color: number) {

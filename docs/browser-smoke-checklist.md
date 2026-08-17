@@ -88,6 +88,8 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
 - [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field; tap the handle and verify the full plan returns.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
+- [ ] Focus/tap adjacent rock and verify the banner includes `Tile actions: DIG`; focus/tap an affordable dug tile and verify only currently valid actions are proposed (for example `TRAP · GUARD · TRES · LAIR · RAT`).
+- [ ] Focus/tap an existing room or armed trap and verify the banner proposes `INSPECT` instead of duplicate build buttons; focus/tap a fired trap and verify `REARM` appears when affordable.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
 - [ ] Confirm the title card and terminal restart card remain readable in the compact viewport, and that the initial compact HUD after dismissal does not repeat the long opening intro/tutorial text.

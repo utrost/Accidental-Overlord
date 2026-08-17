@@ -1,0 +1,94 @@
+import { roomDefinitions } from '../content/rooms';
+import { trapDefinitions } from '../content/traps';
+import type { GridPoint } from '../gameLogic';
+import { validatePlacement, type PlacementCommand } from '../simulation/placement';
+import type { GameState } from '../simulation/state';
+import type { Mode } from './modeView';
+
+export type SelectedTileActionId = 'inspect' | 'dig' | 'trap' | 'rearm-trap' | 'guard' | 'treasury' | 'lair' | 'rat';
+
+export type SelectedTileActionView = {
+  id: SelectedTileActionId;
+  label: string;
+  mode?: Mode;
+  command?: PlacementCommand;
+  hint: string;
+};
+
+export type SelectedTileActionsView = {
+  title: string;
+  summary: string;
+  actions: SelectedTileActionView[];
+};
+
+export function createSelectedTileActionsView(
+  state: GameState,
+  tile: GridPoint,
+  { compact = false }: { compact?: boolean } = {},
+): SelectedTileActionsView {
+  const actions = createActions(state, tile, compact);
+  return {
+    title: 'Tile actions',
+    summary: actions.length > 0
+      ? `Tile actions: ${actions.map(action => action.label).join(' · ')}`
+      : 'Tile actions: none valid here yet',
+    actions,
+  };
+}
+
+function createActions(state: GameState, tile: GridPoint, compact: boolean): SelectedTileActionView[] {
+  const existingTrap = state.traps[tile.row]?.[tile.col];
+  if (existingTrap) {
+    if (existingTrap.usesRemaining <= 0) {
+      const command: PlacementCommand = { type: 'rearm-trap', row: tile.row, col: tile.col };
+      return isValid(state, command)
+        ? [{ id: 'rearm-trap', label: 'REARM', mode: 'trap', command, hint: `${inputVerb(compact, 'S')} to rearm` }]
+        : [{ id: 'inspect', label: 'INSPECT', hint: 'check fired trap status' }];
+    }
+    return [{ id: 'inspect', label: 'INSPECT', hint: 'check armed trap danger' }];
+  }
+
+  if (state.rooms[tile.row]?.[tile.col] || state.guardZones[tile.row]?.[tile.col]) {
+    return [{ id: 'inspect', label: 'INSPECT', hint: 'check room or guard details' }];
+  }
+
+  const candidates: SelectedTileActionView[] = [
+    placementAction('dig', 'DIG', 'dig', { type: 'dig', row: tile.row, col: tile.col }, compact, 'carve rock'),
+    placementAction('trap', 'TRAP', 'trap', { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' }, compact, `arm for ${trapDefinitions['spike-trap'].materialCost} Materials`),
+    placementAction('guard', 'GUARD', 'guard', { type: 'place-guard-zone', row: tile.row, col: tile.col }, compact, 'mark rat territory'),
+    placementAction('treasury', 'TRES', 'treasury', { type: 'place-room', row: tile.row, col: tile.col, room: 'treasury' }, compact, `build Treasury for ${roomDefinitions.treasury.materialCost} Materials`),
+    placementAction('lair', 'LAIR', 'lair', { type: 'place-room', row: tile.row, col: tile.col, room: 'lair' }, compact, `build Lair for ${roomDefinitions.lair.materialCost} Materials`),
+    placementAction('rat', 'RAT', 'rat', { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' }, compact, 'station a rat'),
+  ];
+
+  return candidates.filter(action => action.command && isValid(state, action.command));
+}
+
+function placementAction(
+  id: SelectedTileActionId,
+  label: string,
+  mode: Mode,
+  command: PlacementCommand,
+  compact: boolean,
+  effect: string,
+): SelectedTileActionView {
+  return { id, label, mode, command, hint: `${inputVerb(compact, shortcutFor(mode))} to ${effect}` };
+}
+
+function isValid(state: GameState, command: PlacementCommand): boolean {
+  return validatePlacement(state, command).ok;
+}
+
+function inputVerb(compact: boolean, shortcut: string): string {
+  return compact ? 'tap' : `press ${shortcut} then click`;
+}
+
+function shortcutFor(mode: Mode): string {
+  if (mode === 'dig') return 'D';
+  if (mode === 'rat') return 'R';
+  if (mode === 'guard') return 'G';
+  if (mode === 'trap') return 'S';
+  if (mode === 'treasury') return 'T';
+  if (mode === 'lair') return 'L';
+  return 'P';
+}

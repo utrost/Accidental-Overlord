@@ -5,6 +5,7 @@ import { createGuardZonePreviewView, createRatStationPreviewView } from '../ui/g
 import { createPlacementAffordanceView } from '../ui/placementAffordanceView';
 import { createPrepRiskView } from '../ui/prepRiskView';
 import { createPlayerPlacementCommand } from '../ui/playerPlacementCommand';
+import { createSelectedTileActionsView } from '../ui/selectedTileActionsView';
 import { createTileFocusView } from '../ui/tileFocusView';
 
 export type TileOverlayRenderPlanInput = {
@@ -18,6 +19,7 @@ export type TileOverlayFocusPlan = {
   message: string;
   highlightColor: number;
   coveredTiles: GridPoint[];
+  actionsSummary?: string;
 };
 
 export type TileOverlayRenderPlan = {
@@ -45,29 +47,31 @@ export function createTileOverlayRenderPlan({
 }
 
 function createFocusPlan(state: GameState, mode: HudMode, focusedTile: GridPoint): TileOverlayFocusPlan {
+  const withActions = (focus: { message: string; highlightColor: number }, coveredTiles: GridPoint[] = []): TileOverlayFocusPlan => ({
+    message: focus.message,
+    highlightColor: focus.highlightColor,
+    coveredTiles,
+    actionsSummary: createSelectedTileActionsView(state, focusedTile).summary,
+  });
+
   if (mode === 'guard') {
     const focus = createGuardZonePreviewView(state, focusedTile);
-    return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: focus.coveredTiles };
+    return withActions(focus, focus.coveredTiles);
   }
   if (mode === 'rat') {
-    const focus = createRatStationPreviewView(state, focusedTile);
-    return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: [] };
+    return withActions(createRatStationPreviewView(state, focusedTile));
   }
   if (mode === 'dig') {
-    const focus = createPlacementAffordanceView(state, { type: 'dig', row: focusedTile.row, col: focusedTile.col });
-    return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: [] };
+    return withActions(createPlacementAffordanceView(state, { type: 'dig', row: focusedTile.row, col: focusedTile.col }));
   }
   if (mode === 'trap') {
-    const focus = createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', focusedTile));
-    return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: [] };
+    return withActions(createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', focusedTile)));
   }
   if (mode === 'treasury' || mode === 'lair') {
-    const focus = createPlacementAffordanceView(state, { type: 'place-room', row: focusedTile.row, col: focusedTile.col, room: mode });
-    return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: [] };
+    return withActions(createPlacementAffordanceView(state, { type: 'place-room', row: focusedTile.row, col: focusedTile.col, room: mode }));
   }
 
-  const focus = createTileFocusView(state, focusedTile);
-  return { message: focus.message, highlightColor: focus.highlightColor, coveredTiles: [] };
+  return withActions(createTileFocusView(state, focusedTile));
 }
 
 function tileKey(point: GridPoint): string {

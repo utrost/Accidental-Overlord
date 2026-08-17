@@ -81,6 +81,8 @@ Current source files:
   - Renderer-free ON/OFF audio settings copy and toggle helper for the `M` mute/unmute control.
 - `src/ui/modeView.ts`
   - Renderer-free mode messages, category-based mobile command tray, direct Treasury/Lair touch action chips, touch-control active states, and mode-to-placement-command mapping.
+- `src/ui/selectedTileActionsView.ts`
+  - Renderer-free contextual tile-action summaries for focused/tapped tiles, filtering proposed `DIG`/build/monster/rearm/inspect choices through the same placement validation seam used by commands.
 - `src/phaser/inputController.ts`
   - Thin keyboard-action mapping for Phaser input events so shortcut dispatch is testable outside `GameScene`.
 - `src/phaser/entityPresentation.ts`

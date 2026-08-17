@@ -19,6 +19,22 @@ describe('tile overlay renderer plan', () => {
     expect(plan.prepRiskLabels.get('0,1')?.text).toBe('RISK 18');
     expect(plan.prepRiskLabels.get('0,2')?.text).toBe('REARM 1M');
     expect(plan.focus?.message).toContain('Treasury vault');
+    expect(plan.focus?.actionsSummary).toBe('Tile actions: INSPECT');
+  });
+
+  it('adds contextual valid action proposals to passive dug-tile focus', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 4;
+    state.resources.loot = 2;
+
+    const plan = createTileOverlayRenderPlan({
+      state,
+      mode: 'pan',
+      focusedTile: { row: 0, col: 1 },
+      showPrepRiskLabels: false,
+    });
+
+    expect(plan.focus?.actionsSummary).toBe('Tile actions: TRAP · GUARD · TRES · LAIR · RAT');
   });
 
   it('returns selected-action focus and can suppress prep-risk labels', () => {
