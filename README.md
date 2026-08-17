@@ -42,7 +42,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 - Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
 - Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
-- Post-wave HUD hints now expose the staged five-wave dogfood route in-game: after waves 1-4 the player gets one short nudge toward depth, Scout counterplay, route screens, or final-hold rearming, followed by concrete `Next prep:` steps with the relevant mode keys and live build costs.
+- Post-wave HUD hints now expose the staged five-wave dogfood route in-game: after waves 1-4 the player gets one short nudge toward depth, Scout counterplay, route screens, or final-hold rearming, followed by concrete `Next prep:` steps with the relevant mode keys, live build costs, and late-run `Tile actions:` cues for `RAT`/`GUARD` route screens and `REARM`/`LAIR` final-hold prep.
 - The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
 ## Design documents
@@ -72,6 +72,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Compact Touch Dogfood Notes](docs/playtest-notes/2026-08-13-compact-touch-dogfood.md) — touch-control compact pass through wave 2 and touch-specific prompt/control fixes.
 - [Compact Prep-Risk Dogfood Notes](docs/playtest-notes/2026-08-13-compact-prep-risk-dogfood.md) — compact wave-2 prep-risk pass and Lair-bed summary trim.
 - [Mobile Command Tray Dogfood Notes](docs/playtest-notes/2026-08-16-mobile-command-tray.md) — grouped compact command tray replacing the always-growing flat touch-button bar.
+- [Route-Screen Guidance Slice](docs/playtest-notes/2026-08-17-route-screen-guidance.md) — late wave-3/4 planning prompts now reference contextual `Tile actions:` cues for route screens and final-hold prep.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.

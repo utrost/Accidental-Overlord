@@ -30,7 +30,7 @@ describe('defense guidance view', () => {
     state.phase = 'wave-complete';
     state.wave = 3;
 
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Wave 4 rewards a sacrificial route screen — place rats on the main approach, not only in distant side rooms.');
+    expect(createDefenseGuidanceView(state)).toBe('Hint: Wave 4 rewards a sacrificial route screen — use Tile actions to find RAT/GUARD spots on the main approach, not only distant rooms.');
   });
 
   it('points final prep toward rearmed traps and late depth', () => {
@@ -38,6 +38,6 @@ describe('defense guidance view', () => {
     state.phase = 'wave-complete';
     state.wave = 4;
 
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Final hold — rearm fired traps, add late Lair depth, and station fresh rats near the Turnip route before SPACE.');
+    expect(createDefenseGuidanceView(state)).toBe('Hint: Final hold — use Tile actions: REARM/RAT/LAIR, then start only after traps, route screen, and beds are ready.');
   });
 });

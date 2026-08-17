@@ -72,14 +72,14 @@ function createRouteScreenTutorial(options: MicroTutorialOptions): MicroTutorial
     title: 'Next prep: make a sacrificial route screen',
     steps: options.compact
       ? [
-          '1. Tap DIG to add a short bend or side pocket on the main Turnip route.',
-          '2. Tap RAT to station rats on that approach, not only in distant rooms.',
-          '3. Tap GUARD if possible so the screen has a home territory instead of wandering loose.',
+          '1. Tap INFO/PAN and inspect the main Turnip route; use Tile actions to find RAT/GUARD approach spots.',
+          '2. Tap DIG for a short bend or side pocket, then tap RAT directly on that approach.',
+          '3. Tap GUARD if the route tile offers it; the screen works best with home territory.',
         ]
       : [
-          '1. Press D to add a short bend or side pocket on the main Turnip route.',
-          '2. Press R to station rats on that approach, not only in distant rooms.',
-          '3. Press G if possible so the screen has a home territory instead of wandering loose.',
+          '1. Press P and hover the main Turnip route; use Tile actions to find RAT/GUARD approach spots.',
+          '2. Press D for a short bend or side pocket, then R to station rats directly on that approach.',
+          '3. Press G if the route tile offers GUARD; the screen works best with home territory.',
         ],
   };
 }
@@ -89,14 +89,14 @@ function createFinalHoldTutorial(options: MicroTutorialOptions): MicroTutorialVi
     title: 'Next prep: final hold checklist',
     steps: options.compact
       ? [
-          '1. Tap TRAP to rearm every fired Spike Trap before WAVE.',
-          '2. Tap LAIR, then spend late Materials on connected Lair depth.',
-          '3. Tap RAT near the Turnip route; wave 5 is about delaying long enough, not looking rich.',
+          '1. Tap TRAP on fired traps, or use Tile actions: REARM, before WAVE.',
+          '2. Tap DIG/LAIR to add connected Lair depth if Tile actions offers LAIR on dug side tiles.',
+          '3. Tap RAT for fresh rats on the Turnip route; tap WAVE twice only after screen and traps are ready.',
         ]
       : [
-          '1. Rearm every fired Spike Trap before SPACE.',
-          '2. Spend late Materials on connected Lair depth so replacement rats fit.',
-          '3. Place fresh rats near the Turnip route; wave 5 is about delaying long enough, not looking rich.',
+          '1. Press S on fired traps, or use Tile actions: REARM, before SPACE.',
+          '2. Press D/L to add connected Lair depth if Tile actions offers LAIR on dug side tiles.',
+          '3. Press R for fresh rats on the Turnip route; start only after the screen and traps are ready.',
         ],
   };
 }

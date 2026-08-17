@@ -11,11 +11,11 @@ const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
   ],
   [
     3,
-    'Hint: Wave 4 rewards a sacrificial route screen — place rats on the main approach, not only in distant side rooms.',
+    'Hint: Wave 4 rewards a sacrificial route screen — use Tile actions to find RAT/GUARD spots on the main approach, not only distant rooms.',
   ],
   [
     4,
-    'Hint: Final hold — rearm fired traps, add late Lair depth, and station fresh rats near the Turnip route before SPACE.',
+    'Hint: Final hold — use Tile actions: REARM/RAT/LAIR, then start only after traps, route screen, and beds are ready.',
   ],
 ]);
 
