@@ -9,7 +9,7 @@
 
 The current hosted build is at [simiono.com/overlord](https://simiono.com/overlord/).
 
-The current greybox is a **save-free short-run prototype**. It does not write runs to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. Treat each attempt as a disposable five-wave layout experiment until explicit save/load support is added.
+The current greybox is a **save-free short-run prototype**. It does not write runs to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. Treat each attempt as a disposable five-wave layout experiment until explicit save/load support is added. For late-wave mobile dogfood only, cache-busted URLs can start from deterministic staged states: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
 
 For local development:
 
@@ -43,6 +43,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
 - Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
 - Post-wave HUD hints now expose the staged five-wave dogfood route in-game: after waves 1-4 the player gets one short nudge toward depth, Scout counterplay, route screens, or final-hold rearming, followed by concrete `Next prep:` steps with the relevant mode keys, live build costs, and late-run `Tile actions:` cues for `RAT`/`GUARD` route screens and `REARM`/`LAIR` final-hold prep.
+- Dogfood launch URLs (`?dogfood=route-screen` and `?dogfood=final-hold`) start from deterministic staged wave-complete states so phone checks can focus on late Planning-window and `Tile actions:` readability without replaying the whole opening every time.
 - The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
 ## Design documents

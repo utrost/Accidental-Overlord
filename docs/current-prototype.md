@@ -67,7 +67,7 @@ The initial title card explains the premise, the five-wave task, and the first r
 
 ## Save/load state
 
-There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or confirming `C`/`RESET` starts a new disposable run.
+There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or confirming `C`/`RESET` starts a new disposable run. Explicit dogfood query parameters are the only exception: `?dogfood=route-screen` starts from the deterministic staged wave-3-complete route-screen planning state, and `?dogfood=final-hold` starts from the deterministic staged wave-4-complete final-hold planning state for focused phone checks.
 
 This is intentional for the current greybox: the implemented loop is a short five-wave run with restart, not a long-lived dungeon campaign. Saved dungeons and resume-after-reload should be treated as future work after the core loop is worth preserving.
 

@@ -191,8 +191,9 @@ Recently landed follow-ups:
 - **Compact prep-risk trim** — compact prep risk now shortens Lair-bed detail to `Lair: used/open` copy while desktop keeps the full goblin/rat preference explanation.
 - **Mobile command tray v1** — compact controls now group actions under `BUILD`, `MON`, and `INFO` tabs, with direct build chips for `DIG`/`TRAP`/`GUARD`/`TRES`/`LAIR`, a `RAT` monster chip, and `PAN` under info so future actions do not keep expanding the bottom bar.
 - **Contextual tile actions v0** — focused/tapped tiles now show a renderer-free `Tile actions:` summary that proposes only currently valid choices: `DIG` for adjacent rock, build/monster choices for affordable dug tiles, `REARM` for fired traps, and `INSPECT` for existing rooms/traps/guard zones.
+- **Route-screen/final-hold dogfood launcher** — explicit `?dogfood=route-screen` and `?dogfood=final-hold` URLs now build deterministic staged wave-complete states from the same tested playtest recipe helpers, skip the title card, and open directly into late Planning-window checks for `RAT`/`GUARD`, `REARM`, and `LAIR` readability.
 
 Recommended next order:
 
-1. **Real-device route-screen/final-hold dogfood** — on an actual phone, play from wave 3 into wave 5 and verify whether contextual `Tile actions:` plus the Planning window make `RAT`/`GUARD`, `REARM`, and `LAIR` prep legible before starting the next wave.
+1. **Real-device route-screen/final-hold dogfood** — on an actual phone, open `https://simiono.com/overlord/?v=<sha>&dogfood=route-screen` and `?dogfood=final-hold` to verify whether contextual `Tile actions:` plus the Planning window make `RAT`/`GUARD`, `REARM`, and `LAIR` prep legible before starting the next wave.
 2. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, saved dungeons, and custom art should wait until the complete five-wave loop is discoverable enough.

@@ -35,6 +35,7 @@ import { tileDefinitions } from './content/tiles';
 import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
+import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
@@ -195,9 +196,35 @@ class GameScene extends Phaser.Scene {
     }
     if (compact) this.createTouchControls();
 
+    const dogfoodScenarioId = resolveDogfoodScenarioId(window.location.search);
+    if (dogfoodScenarioId) this.applyDogfoodScenario(dogfoodScenarioId);
+
     this.redrawTiles();
     this.updateHud();
-    this.showTitleOverlay('start');
+    if (!dogfoodScenarioId) this.showTitleOverlay('start');
+  }
+
+  private applyDogfoodScenario(id: DogfoodScenarioId) {
+    const state = createDogfoodScenarioState(id);
+    this.tiles = state.tiles;
+    this.rooms = state.rooms;
+    this.traps = state.traps;
+    this.guardZones = state.guardZones;
+    this.resources = state.resources;
+    this.stats = state.stats;
+    this.phase = state.phase;
+    this.wave = state.wave;
+    this.heartHp = state.heartHp;
+    this.heroesScheduled = state.heroesScheduled;
+    this.heroesSpawnedThisWave = state.heroesSpawnedThisWave;
+    this.heroes = state.heroes as Hero[];
+    this.rats = state.creatures as Rat[];
+    this.nextRatId = 100;
+    this.nextHeroId = 100;
+    this.message = id === 'route-screen'
+      ? 'Dogfood route-screen: inspect main-route tiles for Tile actions before starting wave 4.'
+      : 'Dogfood final hold: inspect fired traps and Lair depth before starting wave 5.';
+    for (const rat of this.rats) this.createCreaturePresentation(rat.id, rat.kind, rat.row, rat.col);
   }
 
   update(_: number, deltaMs: number) {

@@ -8,7 +8,7 @@ Protect the **Turnip Box** at the center of the cellar.
 
 The current short-run goal is to survive **five waves**. If wave 5 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
 
-There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or confirming `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign.
+There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or confirming `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign. The only special launch states are dogfood URLs for testers: `?dogfood=route-screen` starts after wave 3 and `?dogfood=final-hold` starts after wave 4 so late guidance can be checked quickly.
 
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
