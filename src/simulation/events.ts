@@ -4,6 +4,7 @@ import type { CreatureKind, EntityId } from './state';
 
 export type GameCommand =
   | { type: 'dig'; row: number; col: number }
+  | { type: 'seal'; row: number; col: number }
   | { type: 'place-room'; row: number; col: number; room: RoomKind }
   | { type: 'place-guard-zone'; row: number; col: number }
   | { type: 'place-trap'; row: number; col: number; trap: TrapKind }

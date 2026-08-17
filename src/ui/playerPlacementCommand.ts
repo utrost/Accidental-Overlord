@@ -5,7 +5,7 @@ import type { CommandResult } from '../simulation/commands';
 import type { PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
 
-export type PlayerPlacementMode = 'dig' | 'rat' | 'guard' | 'trap' | RoomKind;
+export type PlayerPlacementMode = 'dig' | 'seal' | 'rat' | 'guard' | 'trap' | RoomKind;
 
 export function createPlayerPlacementCommand(
   state: GameState,
@@ -13,6 +13,7 @@ export function createPlayerPlacementCommand(
   tile: GridPoint,
 ): PlacementCommand {
   if (mode === 'dig') return { type: 'dig', row: tile.row, col: tile.col };
+  if (mode === 'seal') return { type: 'seal', row: tile.row, col: tile.col };
   if (mode === 'rat') return { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' };
   if (mode === 'guard') return { type: 'place-guard-zone', row: tile.row, col: tile.col };
   if (mode === 'trap') {
@@ -20,7 +21,8 @@ export function createPlayerPlacementCommand(
       ? { type: 'rearm-trap', row: tile.row, col: tile.col }
       : { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' };
   }
-  return { type: 'place-room', row: tile.row, col: tile.col, room: mode };
+  if (mode === 'treasury' || mode === 'lair') return { type: 'place-room', row: tile.row, col: tile.col, room: mode };
+  return { type: 'dig', row: tile.row, col: tile.col };
 }
 
 export function describePlayerPlacementResult(

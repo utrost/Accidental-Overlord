@@ -322,6 +322,13 @@ class GameScene extends Phaser.Scene {
       this.updateHud();
       return;
     }
+    if (this.mode === 'seal') {
+      const focus = createPlacementAffordanceView(state, { type: 'seal', row: tile.row, col: tile.col });
+      this.message = this.contextualTileMessage(state, tile, focus.message);
+      this.drawTileFocus(tile, focus.highlightColor);
+      this.updateHud();
+      return;
+    }
     if (this.mode === 'trap') {
       const focus = createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', tile));
       this.message = this.contextualTileMessage(state, tile, focus.message);

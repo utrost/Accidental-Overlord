@@ -12,6 +12,7 @@ export type KeyboardAction =
 
 const keyboardActions: Record<string, KeyboardAction> = {
   'keydown-D': { type: 'set-mode', mode: 'dig' },
+  'keydown-V': { type: 'set-mode', mode: 'seal' },
   'keydown-R': { type: 'set-mode', mode: 'rat' },
   'keydown-P': { type: 'set-mode', mode: 'pan' },
   'keydown-T': { type: 'set-mode', mode: 'treasury' },

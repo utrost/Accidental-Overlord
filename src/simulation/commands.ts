@@ -12,7 +12,7 @@ import {
 import type { GameCommand, SimEvent } from './events';
 import type { CreatureState, EntityId, GameState } from './state';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
-import { describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
+import { SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -32,6 +32,12 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   if (command.type === 'dig') {
     digTile(state.tiles, state.resources, command.row, command.col);
     return success(`Dug rock into corridor. -1 Loot, +2 Materials, +1 Rumor.`);
+  }
+
+  if (command.type === 'seal') {
+    state.tiles[command.row][command.col].kind = 'rock';
+    state.resources.materials -= SEAL_MATERIAL_COST;
+    return success(`Corridor sealed. -${SEAL_MATERIAL_COST} Materials. Heroes can still reach the Turnip Box.`);
   }
 
   if (command.type === 'place-room') {
@@ -148,5 +154,5 @@ function failure(reason: PlacementFailureReason, message: string): CommandResult
 }
 
 function isPlacementCommand(command: GameCommand): command is PlacementCommand {
-  return ['dig', 'place-room', 'place-guard-zone', 'place-trap', 'rearm-trap', 'place-creature'].includes(command.type);
+  return ['dig', 'seal', 'place-room', 'place-guard-zone', 'place-trap', 'rearm-trap', 'place-creature'].includes(command.type);
 }

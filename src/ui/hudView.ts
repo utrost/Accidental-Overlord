@@ -12,7 +12,7 @@ import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
 
-export type HudMode = 'dig' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;

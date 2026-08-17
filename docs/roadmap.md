@@ -6,7 +6,7 @@ The repo has a first playable greybox prototype:
 
 - Phaser 3 + TypeScript + Vite.
 - Isometric grid rendering.
-- Click/drag contiguous digging from existing corridors, rooms, or the Turnip Box.
+- Click/drag contiguous digging from existing corridors, rooms, or the Turnip Box, plus Seal mode for closing redundant plain corridor tiles with a Turnip-route reachability guard.
 - Turnip Box Heart tile.
 - Loot, Materials, and Rumor counters.
 - Hero spawning and grid pathfinding through dug tiles.
@@ -29,8 +29,8 @@ The repo has a first playable greybox prototype:
 - Wave composition v1: Rumor still scales hero count, matching reachable Treasury/trap targets can add up to two thieves/scouts at higher Rumor thresholds, and next-wave HUD barks now explain the party premise in one comedic line before the detailed `Why:` pressure text.
 - Post-wave defense guidance v1: after completed waves 1-4, desktop HUD lines show one staged-recipe `Hint:` line for depth, Scout counterplay, route screens, and the final hold. Later route-screen/final-hold prompts now point players at contextual `Tile actions:` cues (`RAT`/`GUARD`, `REARM`/`LAIR`) instead of relying only on keyboard-mode memory. Compact/mobile moves those action prompts plus `Prep:` and `Next wave:` planning into a separate tappable `Planning window` dialogue so the top HUD remains status-first and the player can collapse the plan when inspecting the field.
 - Compact touch guidance v1: first-run task copy lives on the compact title card with visible `Tap` control labels; post-wave prompts use visible `Tap` labels, `TRES` and `LAIR` are separate direct touch controls, compact banners say `Tap WAVE` instead of keyboard-only `SPACE` prompts, and compact Lair-bed prep risk uses a short summary.
-- Mobile command tray v1: compact controls are grouped under `BUILD`, `MON`, and `INFO` tabs. Build actions remain direct chips (`DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`), monsters currently expose `RAT`, and `PAN` lives under `INFO`, so future mechanics can grow inside categories instead of adding permanent bottom buttons.
-- Contextual tile actions v0: focused/tapped tiles add a tested `Tile actions:` summary listing only currently valid next choices such as `DIG` on adjacent rock, `TRAP`/`GUARD`/`TRES`/`LAIR`/`RAT` on affordable dug tiles, `REARM` on fired traps, or `INSPECT` on existing rooms/traps/guard zones.
+- Mobile command tray v1: compact controls are grouped under `BUILD`, `MON`, and `INFO` tabs. Build actions remain direct chips (`DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`), monsters currently expose `RAT`, and `PAN` lives under `INFO`, so future mechanics can grow inside categories instead of adding permanent bottom buttons.
+- Contextual tile actions v0: focused/tapped tiles add a tested `Tile actions:` summary listing only currently valid next choices such as `DIG` on adjacent rock, `SEAL` on redundant plain corridors, `TRAP`/`GUARD`/`TRES`/`LAIR`/`RAT` on affordable dug tiles, `REARM` on fired traps, or `INSPECT` on existing rooms/traps/guard zones.
 - Wave-start confirmation v1: `SPACE`/`WAVE` in prep states now requires a second confirmation before any wave-start side effects, preventing accidental starts while building on mobile.
 - Reset confirmation v1: `C`/`RESET` during in-progress no-save runs now requires a second confirmation before discarding the dungeon.
 - Room/Treasury placement polish v1: Treasury placement messages now report connected vault cluster size, wave-start Rumor pressure, and current Loot at risk.
@@ -189,9 +189,10 @@ Recently landed follow-ups:
 - **Compact wave-complete HUD density pass** — compact wave-complete keeps actionable `Hint:`/`Next prep:`, `Prep:`, and `Next wave:` lines while suppressing lower-priority `Attraction:` and `Bark:` diagnostics so phone-sized planning moments do not become a wall of text.
 - **Compact touch guidance pass** — compact tutorials now use `Tap` prompts, `TRES` and `LAIR` are direct room actions, compact wave banners say `Tap WAVE`, and a synthetic touch-control route reaches wave 2.
 - **Compact prep-risk trim** — compact prep risk now shortens Lair-bed detail to `Lair: used/open` copy while desktop keeps the full goblin/rat preference explanation.
-- **Mobile command tray v1** — compact controls now group actions under `BUILD`, `MON`, and `INFO` tabs, with direct build chips for `DIG`/`TRAP`/`GUARD`/`TRES`/`LAIR`, a `RAT` monster chip, and `PAN` under info so future actions do not keep expanding the bottom bar.
-- **Contextual tile actions v0** — focused/tapped tiles now show a renderer-free `Tile actions:` summary that proposes only currently valid choices: `DIG` for adjacent rock, build/monster choices for affordable dug tiles, `REARM` for fired traps, and `INSPECT` for existing rooms/traps/guard zones.
+- **Mobile command tray v1** — compact controls now group actions under `BUILD`, `MON`, and `INFO` tabs, with direct build chips for `DIG`/`SEAL`/`TRAP`/`GUARD`/`TRES`/`LAIR`, a `RAT` monster chip, and `PAN` under info so future actions do not keep expanding the bottom bar.
+- **Contextual tile actions v0** — focused/tapped tiles now show a renderer-free `Tile actions:` summary that proposes only currently valid choices: `DIG` for adjacent rock, `SEAL` for redundant plain corridors, build/monster choices for affordable dug tiles, `REARM` for fired traps, and `INSPECT` for existing rooms/traps/guard zones.
 - **Route-screen/final-hold dogfood launcher** — explicit `?dogfood=route-screen` and `?dogfood=final-hold` URLs now build deterministic staged wave-complete states from the same tested playtest recipe helpers, skip the title card, and open directly into late Planning-window checks for `RAT`/`GUARD`, `REARM`, and `LAIR` readability.
+- **Seal corridor v0** — `V`/`SEAL` closes redundant plain dug corridors for 2 Materials during prep/wave-complete, refuses built/occupied tiles, and tests that heroes still have an entry-to-Turnip path after the closure.
 
 Recommended next order:
 

@@ -8,6 +8,7 @@ describe('player placement command view-model', () => {
     const tile = { row: 0, col: 1 };
 
     expect(createPlayerPlacementCommand(state, 'dig', tile)).toEqual({ type: 'dig', row: 0, col: 1 });
+    expect(createPlayerPlacementCommand(state, 'seal', tile)).toEqual({ type: 'seal', row: 0, col: 1 });
     expect(createPlayerPlacementCommand(state, 'rat', tile)).toEqual({ type: 'place-creature', row: 0, col: 1, creature: 'rat' });
     expect(createPlayerPlacementCommand(state, 'guard', tile)).toEqual({ type: 'place-guard-zone', row: 0, col: 1 });
     expect(createPlayerPlacementCommand(state, 'trap', tile)).toEqual({ type: 'place-trap', row: 0, col: 1, trap: 'spike-trap' });

@@ -3,7 +3,7 @@ import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { createInitialGameState, type GameState } from './state';
-import { validatePlacement, placementFailureMessages } from './placement';
+import { SEAL_MATERIAL_COST, validatePlacement, placementFailureMessages } from './placement';
 
 function stateWithMaterials(materials: number): GameState {
   const state = createInitialGameState();
@@ -33,6 +33,44 @@ describe('placement validation', () => {
     expect(validatePlacement(state, { type: 'dig', row: 5, col: 5 })).toEqual({ ok: true });
 
     expect(validatePlacement(state, { type: 'dig', row: 10, col: 11 })).toEqual({ ok: true });
+  });
+
+  it('allows sealing redundant plain corridor tiles when materials are available', () => {
+    const state = stateWithMaterials(SEAL_MATERIAL_COST);
+
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 8 })).toEqual({ ok: true });
+  });
+
+  it('rejects sealing the only route from hero entry to the Turnip Box', () => {
+    const state = stateWithMaterials(SEAL_MATERIAL_COST);
+
+    expect(validatePlacement(state, { type: 'seal', row: 0, col: 1 })).toEqual({ ok: false, reason: 'turnip-route-blocked' });
+  });
+
+  it('rejects sealing occupied or built tiles and active-wave corridor edits', () => {
+    const state = stateWithMaterials(SEAL_MATERIAL_COST);
+    state.rooms[10][8] = 'lair';
+    state.traps[10][9] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.guardZones[11][10] = { row: 11, col: 10, radius: 3, capacity: 1 };
+    state.creatures.push({ id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0 });
+
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 8 })).toEqual({ ok: false, reason: 'room-already-present' });
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 9 })).toEqual({ ok: false, reason: 'trap-already-present' });
+    expect(validatePlacement(state, { type: 'seal', row: 11, col: 10 })).toEqual({ ok: false, reason: 'guard-zone-already-present' });
+    expect(validatePlacement(state, { type: 'seal', row: 0, col: 2 })).toEqual({ ok: false, reason: 'creature-already-present' });
+
+    state.rooms[10][8] = null;
+    state.phase = 'wave-active';
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 8 })).toEqual({ ok: false, reason: 'not-prep-phase' });
+  });
+
+  it('rejects sealing when materials are short or terrain is not a plain dug corridor', () => {
+    const state = stateWithMaterials(SEAL_MATERIAL_COST - 1);
+
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 8 })).toEqual({ ok: false, reason: 'insufficient-materials' });
+    state.resources.materials = SEAL_MATERIAL_COST;
+    expect(validatePlacement(state, { type: 'seal', row: 1, col: 0 })).toEqual({ ok: false, reason: 'not-dug' });
+    expect(validatePlacement(state, { type: 'seal', row: 10, col: 10 })).toEqual({ ok: false, reason: 'heart-tile' });
   });
 
   it('validates room placement with specific failure reasons', () => {

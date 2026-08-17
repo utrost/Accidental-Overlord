@@ -44,6 +44,7 @@ You now land on a task-focused title card. It explains the five-wave goal and yo
 Desktop:
 
 - `D` — Dig mode.
+- `V` — Seal mode; close redundant plain corridors for 2 Materials while keeping the Turnip Box reachable.
 - `R` — Rat mode.
 - `G` — Guard Zone mode.
 - `S` — Spike Trap mode.
@@ -59,7 +60,7 @@ Desktop:
 Compact/mobile uses a command tray:
 
 - Top row: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
-- Tap `BUILD` for `DIG`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
+- Tap `BUILD` for `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
 - Tap `MON` for `RAT`.
 - Tap `INFO` for `PAN`; tile inspection still happens by tapping/hovering the map.
 

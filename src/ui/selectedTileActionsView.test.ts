@@ -21,10 +21,11 @@ describe('createSelectedTileActionsView', () => {
     state.resources.materials = roomDefinitions.treasury.materialCost;
     state.resources.loot = 2;
 
-    const view = createSelectedTileActionsView(state, { row: 0, col: 1 }, { compact: true });
+    const view = createSelectedTileActionsView(state, { row: 10, col: 8 }, { compact: true });
 
-    expect(view.summary).toBe('Tile actions: TRAP · GUARD · TRES · LAIR · RAT');
-    expect(view.actions.map(action => action.id)).toEqual(['trap', 'guard', 'treasury', 'lair', 'rat']);
+    expect(view.summary).toBe('Tile actions: SEAL · TRAP · GUARD · TRES · LAIR · RAT');
+    expect(view.actions.map(action => action.id)).toEqual(['seal', 'trap', 'guard', 'treasury', 'lair', 'rat']);
+    expect(view.actions.find(action => action.id === 'seal')?.hint).toBe('tap to close corridor for 2 Materials');
     expect(view.actions.find(action => action.id === 'rat')?.hint).toContain('tap to station');
   });
 

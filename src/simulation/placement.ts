@@ -2,8 +2,11 @@ import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import {
+  HEART,
+  HERO_ENTRY,
   GUARD_ZONE_MATERIAL_COST,
   canPlaceRat,
+  findPath,
   inBounds,
   type RoomKind,
   type TrapKind,
@@ -14,6 +17,7 @@ import type { CreatureKind, GameState } from './state';
 export type PlacementCommand = Extract<
   GameCommand,
   | { type: 'dig' }
+  | { type: 'seal' }
   | { type: 'place-room' }
   | { type: 'place-guard-zone' }
   | { type: 'place-trap' }
@@ -23,6 +27,7 @@ export type PlacementCommand = Extract<
 
 export type PlacementFailureReason =
   | 'terminal-phase'
+  | 'not-prep-phase'
   | 'out-of-bounds'
   | 'not-rock'
   | 'not-adjacent-to-dungeon'
@@ -37,12 +42,14 @@ export type PlacementFailureReason =
   | 'trap-already-present'
   | 'no-trap-present'
   | 'trap-already-armed'
-  | 'guard-zone-already-present';
+  | 'guard-zone-already-present'
+  | 'turnip-route-blocked';
 
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
 
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
   'terminal-phase': 'The run is over. Press C or RESET before changing the cellar.',
+  'not-prep-phase': 'Can only seal corridors between waves.',
   'out-of-bounds': 'Outside the dungeon grid.',
   'not-rock': 'Needs an undug rock tile.',
   'not-adjacent-to-dungeon': 'Dig from an existing corridor or room.',
@@ -58,7 +65,10 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
   'no-trap-present': 'No trap is present on that tile.',
   'trap-already-armed': 'That trap is already armed.',
   'guard-zone-already-present': 'A Guard Zone already marks that tile.',
+  'turnip-route-blocked': 'Turnip route must stay open.',
 };
+
+export const SEAL_MATERIAL_COST = 2;
 
 export function describePlacementFailure(reason: PlacementFailureReason): string {
   return placementFailureMessages[reason];
@@ -80,6 +90,7 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
   if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
 
   if (command.type === 'dig') return validateDig(state, command.row, command.col);
+  if (command.type === 'seal') return validateSeal(state, command.row, command.col);
   if (command.type === 'rearm-trap') return validateTrapRearm(state, command.row, command.col);
   if (command.type === 'place-creature') return validateCreatureTerrainAndCost(state, command.row, command.col, command.creature);
   if (state.tiles[command.row][command.col].kind === 'heart') return fail('heart-tile');
@@ -96,6 +107,26 @@ function validateDig(state: GameState, row: number, col: number): PlacementResul
   if (!isAdjacentToDungeon(state, row, col)) return fail('not-adjacent-to-dungeon');
   if (state.resources.loot <= 0) return fail('insufficient-loot');
   return { ok: true };
+}
+
+function validateSeal(state: GameState, row: number, col: number): PlacementResult {
+  if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return fail('not-prep-phase');
+  if (state.tiles[row][col].kind === 'heart') return fail('heart-tile');
+  if (state.tiles[row][col].kind !== 'dug') return fail('not-dug');
+  if (state.rooms[row][col] !== null) return fail('room-already-present');
+  if (state.traps[row][col] !== null) return fail('trap-already-present');
+  if (state.guardZones[row][col] !== null) return fail('guard-zone-already-present');
+  if (state.creatures.some(creature => creature.row === row && creature.col === col)) return fail('creature-already-present');
+  if (state.heroes.some(hero => hero.row === row && hero.col === col)) return fail('creature-already-present');
+  if (state.resources.materials < SEAL_MATERIAL_COST) return fail('insufficient-materials');
+  if (!turnipRouteRemainsOpen(state, row, col)) return fail('turnip-route-blocked');
+  return { ok: true };
+}
+
+function turnipRouteRemainsOpen(state: GameState, sealedRow: number, sealedCol: number): boolean {
+  const tiles = state.tiles.map(row => row.map(tile => ({ ...tile })));
+  tiles[sealedRow][sealedCol].kind = 'rock';
+  return findPath(tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col).length > 0;
 }
 
 function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
@@ -156,6 +187,7 @@ function describeMaterialShortage(state: GameState, command: PlacementCommand): 
 }
 
 function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
+  if (command.type === 'seal') return SEAL_MATERIAL_COST;
   if (command.type === 'place-room') return roomDefinitions[command.room].materialCost;
   if (command.type === 'place-guard-zone') return GUARD_ZONE_MATERIAL_COST;
   if (command.type === 'place-trap') return trapDefinitions[command.trap].materialCost;
@@ -176,6 +208,7 @@ function describeLootShortage(command: PlacementCommand): string {
 }
 
 function describeDugTerrainRequirement(command: PlacementCommand): string {
+  if (command.type === 'seal') return 'Need a plain dug corridor to seal.';
   if (command.type === 'place-room') return `Need dug earth for a ${roomDefinitions[command.room].label}.`;
   if (command.type === 'place-guard-zone') return 'Need dug earth for a Guard Zone.';
   if (command.type === 'place-trap') return `Need dug earth for a ${trapDefinitions[command.trap].label}.`;

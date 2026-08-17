@@ -44,6 +44,7 @@ The prototype has five phases:
 Desktop:
 
 - `D` — Dig mode.
+- `V` — Seal mode; close redundant plain corridors for 2 Materials while preserving the hero route to the Turnip Box.
 - `R` — Rat placement mode.
 - `S` — Spike Trap placement mode.
 - `G` — Guard Zone mode.
@@ -60,7 +61,7 @@ Desktop:
 Mobile/compact uses a command tray:
 
 - Top-level tabs: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
-- `BUILD` opens direct action chips: `DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
+- `BUILD` opens direct action chips: `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
 - `MON` opens the monster chip: `RAT`.
 - `INFO` opens map navigation/inspection support: `PAN`.
 - In prep and wave-complete phases, `WAVE` requires a second tap to confirm before starting the next wave.
@@ -87,11 +88,12 @@ Touch gestures:
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
+- Seal mode closes redundant plain dug corridors for 2 Materials and refuses edits that would cut the hero route from entry to the Turnip Box.
 - During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep.
 - During the title/start and terminal restart cards, `src/ui/titleView.ts` supplies tested overlay text while Phaser owns the actual card rendering.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.
-- Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, or fired-trap rearm needs. The same focused/tapped tile also shows a `Tile actions:` summary with only valid contextual choices (`DIG`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, `REARM`, or `INSPECT`). Late post-wave route-screen/final-hold prompts now reference those `Tile actions:` labels directly so the planning text and tile inspection use the same language. Explicit `?dogfood=route-screen` and `?dogfood=final-hold` launch states exist only for focused late-wave dogfood and are generated from deterministic staged recipe helpers rather than persisted saves. Placement clicks may immediately replace the hint with the action result.
+- Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Seal, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, blocked Turnip routes, or fired-trap rearm needs. The same focused/tapped tile also shows a `Tile actions:` summary with only valid contextual choices (`DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, `REARM`, or `INSPECT`). Late post-wave route-screen/final-hold prompts now reference those `Tile actions:` labels directly so the planning text and tile inspection use the same language. Explicit `?dogfood=route-screen` and `?dogfood=final-hold` launch states exist only for focused late-wave dogfood and are generated from deterministic staged recipe helpers rather than persisted saves. Placement clicks may immediately replace the hint with the action result.
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
 - Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
@@ -119,6 +121,7 @@ Current uses:
 - Lair tiles cost Materials.
 - Guard Zones cost Materials.
 - Spike Traps cost Materials to build.
+- Sealing redundant plain corridors costs Materials.
 - Fired Spike Traps cost Materials to manually rearm in Trap mode.
 
 Current sources:
@@ -159,6 +162,7 @@ Placement checks for digging, rooms, Guard Zones, Spike Traps, trap rearming, an
 
 - Passable.
 - Can receive rooms, Guard Zones, Spike Traps, and rats.
+- Plain corridor tiles with no room, trap, Guard Zone, rat, or hero can be sealed back into rock during prep/wave-complete for 2 Materials, but only if the hero entry still has a path to the Turnip Box afterward.
 
 ### Turnip Box tile
 
@@ -182,6 +186,25 @@ Digging fails if:
 - the target is not rock
 - the target is not orthogonally adjacent to an existing corridor, room, or the Turnip Box
 - the player has no Loot, unless the call is an internal free dig used by tests/setup
+
+## Sealing corridors
+
+Sealing a dug corridor tile:
+
+- is allowed only during `preparing` or `wave-complete`
+- costs 2 Materials
+- changes a plain dug corridor tile back to `rock`
+- does not refund Loot or reduce Rumor
+- is refused if the hero entry would no longer have a path to the Turnip Box afterward
+
+Sealing fails if:
+
+- the target is outside the map
+- the target is rock or the Turnip Box
+- the tile has a room, Spike Trap, Guard Zone, stationed creature, or active hero
+- Materials are insufficient
+- the tile is part of the only current Turnip route
+- the wave is active or the run is already won/lost
 
 ## Rooms
 

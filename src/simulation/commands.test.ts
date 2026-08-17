@@ -19,6 +19,39 @@ describe('applyGameCommand', () => {
     expect(state.resources).toEqual({ loot: before.loot - 1, materials: before.materials + 2, rumor: before.rumor + 1 });
   });
 
+  it('applies seal commands by spending materials, closing plain corridors, and preserving dig resources', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 3;
+    const beforeLoot = state.resources.loot;
+    const beforeRumor = state.resources.rumor;
+
+    const result = applyGameCommand(state, { type: 'seal', row: 10, col: 8 });
+
+    expect(result).toEqual({
+      ok: true,
+      message: 'Corridor sealed. -2 Materials. Heroes can still reach the Turnip Box.',
+      events: [{ type: 'message', text: 'Corridor sealed. -2 Materials. Heroes can still reach the Turnip Box.' }],
+    });
+    expect(state.tiles[10][8].kind).toBe('rock');
+    expect(state.resources).toMatchObject({ loot: beforeLoot, materials: 1, rumor: beforeRumor });
+  });
+
+  it('rejects seal commands that would cut the Turnip route without mutating terrain', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 3;
+
+    const result = applyGameCommand(state, { type: 'seal', row: 0, col: 1 });
+
+    expect(result).toEqual({
+      ok: false,
+      reason: 'turnip-route-blocked',
+      message: 'Turnip route must stay open.',
+      events: [{ type: 'message', text: 'Turnip route must stay open.' }],
+    });
+    expect(state.tiles[0][1].kind).toBe('dug');
+    expect(state.resources.materials).toBe(3);
+  });
+
   it('rejects invalid placement commands without mutating resources', () => {
     const state = createInitialGameState();
     const before = { ...state.resources };

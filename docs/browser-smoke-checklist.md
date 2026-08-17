@@ -78,7 +78,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 Use mobile emulation or a narrow browser viewport if no physical phone is available.
 
 - [ ] Confirm compact command tray tabs are visible and tappable: `BUILD`, `MON`, `INFO`, `WAVE`, and `RESET`.
-- [ ] Tap `BUILD` and verify the submenu shows `DIG`, `TRAP`, `GUARD`, `TRES`, and `LAIR` plus a short build helper line.
+- [ ] Tap `BUILD` and verify the submenu shows `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, and `LAIR` plus a short build helper line.
 - [ ] Tap `MON` and verify the submenu shows `RAT`; tap `INFO` and verify the submenu shows `PAN`.
 - [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
 - [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
@@ -88,7 +88,7 @@ Use mobile emulation or a narrow browser viewport if no physical phone is availa
 - [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
 - [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field; tap the handle and verify the full plan returns.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
-- [ ] Focus/tap adjacent rock and verify the banner includes `Tile actions: DIG`; focus/tap an affordable dug tile and verify only currently valid actions are proposed (for example `TRAP · GUARD · TRES · LAIR · RAT`).
+- [ ] Focus/tap adjacent rock and verify the banner includes `Tile actions: DIG`; focus/tap an affordable redundant dug corridor and verify only currently valid actions are proposed (for example `SEAL · TRAP · GUARD · TRES · LAIR · RAT`).
 - [ ] Focus/tap an existing room or armed trap and verify the banner proposes `INSPECT` instead of duplicate build buttons; focus/tap a fired trap and verify `REARM` appears when affordable.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.

@@ -8,7 +8,7 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 2. **Phone-first, desktop-preserved.** Improve touch/compact UX without breaking existing keyboard controls.
 3. **No button sprawl.** Do not add a permanent bottom button for each new mechanic. Use shallow groups such as `BUILD`, `MON`, `INFO`, with direct `WAVE`/`RESET` only for major lifecycle actions.
 4. **Common actions stay 1-2 taps away.** Avoid deep paths such as `Build -> Rooms -> Economy -> Treasury`.
-5. **Keep `DIG` prominent.** Digging is the primary dungeon-building verb and should remain easy to discover.
+5. **Keep `DIG` prominent.** Digging is the primary dungeon-building verb and should remain easy to discover. Adjacent corrective verbs such as `SEAL` belong near `DIG`, not as global clutter.
 6. **Confirm costly commitments.** Actions that advance waves, discard a no-save run, or otherwise commit/destruct state require a second tap/press. The first activation explains; the second activation acts; the first activation has no side effects.
 7. **Separate UI jobs.** HUD shows status, banner shows aftermath, dialogue/window shows guidance, and command tray shows actions. Do not mash tutorial, status, aftermath, and controls into the same cramped block.
 8. **Guidance surfaces are collapsible or dismissible.** Title cards can be modal. In-game planning/tutorial/dialogue surfaces must collapse, minimize, or close and leave a clear way back.
@@ -21,6 +21,7 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 ## Current applied decisions
 
 - Compact controls use a grouped command tray instead of a flat action row.
+- `SEAL` lives in the compact `BUILD` tray beside `DIG`, with renderer-free placement validation and tile-action preview instead of a permanent extra bottom button.
 - `WAVE`/`SPACE` needs a second activation before spawning heroes.
 - `RESET`/`C` needs a second activation during in-progress runs before discarding the no-save dungeon.
 - The first-run task briefing lives on the title card, not in the HUD.

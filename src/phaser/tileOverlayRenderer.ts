@@ -64,6 +64,9 @@ function createFocusPlan(state: GameState, mode: HudMode, focusedTile: GridPoint
   if (mode === 'dig') {
     return withActions(createPlacementAffordanceView(state, { type: 'dig', row: focusedTile.row, col: focusedTile.col }));
   }
+  if (mode === 'seal') {
+    return withActions(createPlacementAffordanceView(state, { type: 'seal', row: focusedTile.row, col: focusedTile.col }));
+  }
   if (mode === 'trap') {
     return withActions(createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', focusedTile)));
   }

@@ -23,6 +23,16 @@ describe('createPlacementAffordanceView', () => {
       .toBe('Dig preview: Dig from an existing corridor or room.');
   });
 
+  it('previews a valid seal action and explains protected Turnip route tiles', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 2;
+
+    expect(createPlacementAffordanceView(state, { type: 'seal', row: 10, col: 8 }).message)
+      .toBe('Seal preview: tap to close corridor for 2 Materials. Turnip route remains open.');
+    expect(createPlacementAffordanceView(state, { type: 'seal', row: 0, col: 1 }).message)
+      .toBe('Seal preview: Turnip route must stay open.');
+  });
+
   it('previews room build costs and reports contextual material shortages', () => {
     const state = createInitialGameState();
     state.resources.materials = roomDefinitions.lair.materialCost - 1;

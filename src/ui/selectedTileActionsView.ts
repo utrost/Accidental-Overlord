@@ -1,11 +1,11 @@
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import type { GridPoint } from '../gameLogic';
-import { validatePlacement, type PlacementCommand } from '../simulation/placement';
+import { SEAL_MATERIAL_COST, validatePlacement, type PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
 import type { Mode } from './modeView';
 
-export type SelectedTileActionId = 'inspect' | 'dig' | 'trap' | 'rearm-trap' | 'guard' | 'treasury' | 'lair' | 'rat';
+export type SelectedTileActionId = 'inspect' | 'dig' | 'seal' | 'trap' | 'rearm-trap' | 'guard' | 'treasury' | 'lair' | 'rat';
 
 export type SelectedTileActionView = {
   id: SelectedTileActionId;
@@ -54,6 +54,7 @@ function createActions(state: GameState, tile: GridPoint, compact: boolean): Sel
 
   const candidates: SelectedTileActionView[] = [
     placementAction('dig', 'DIG', 'dig', { type: 'dig', row: tile.row, col: tile.col }, compact, 'carve rock'),
+    placementAction('seal', 'SEAL', 'seal', { type: 'seal', row: tile.row, col: tile.col }, compact, `close corridor for ${SEAL_MATERIAL_COST} Materials`),
     placementAction('trap', 'TRAP', 'trap', { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' }, compact, `arm for ${trapDefinitions['spike-trap'].materialCost} Materials`),
     placementAction('guard', 'GUARD', 'guard', { type: 'place-guard-zone', row: tile.row, col: tile.col }, compact, 'mark rat territory'),
     placementAction('treasury', 'TRES', 'treasury', { type: 'place-room', row: tile.row, col: tile.col, room: 'treasury' }, compact, `build Treasury for ${roomDefinitions.treasury.materialCost} Materials`),
@@ -85,6 +86,7 @@ function inputVerb(compact: boolean, shortcut: string): string {
 
 function shortcutFor(mode: Mode): string {
   if (mode === 'dig') return 'D';
+  if (mode === 'seal') return 'V';
   if (mode === 'rat') return 'R';
   if (mode === 'guard') return 'G';
   if (mode === 'trap') return 'S';
