@@ -39,7 +39,16 @@ The repo has a first playable greybox prototype:
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
-This is intentionally small and still placeholder-heavy. Its job is to validate whether layout-first defense feels promising before investing in custom Accidental Overlord tiles and sprites.
+This is intentionally small and still placeholder-heavy, but it has crossed an important line: the current hosted build can be opened on a phone, played as a complete save-free five-wave run, and reach the `run-won` ending. The job of the next phases is no longer to prove that a loop exists; it is to make that loop legible, robust, and worth polishing before adding breadth.
+
+## Current status snapshot — 2026-08-20
+
+- **Playable:** yes. The public greybox at `https://simiono.com/overlord/` is a short disposable five-wave browser run with title/start, wave-complete planning, win/loss restart cards, compact touch controls, optional generated audio cues, and deterministic dogfood launch states.
+- **Recently verified:** a real-phone playthrough reached the `run-won` card after surviving wave 5 on the `234fc61` live build. The win modal was readable, centered, and not visibly overlapped by the dimmed background HUD.
+- **Core loop evidence:** deterministic playtest recipes cover wave-1 starter survival, wave-3 defense depth, wave-4 route depth, wave-5 final hold, and the `run-won` ending. Dogfood launchers open directly into late route-screen/final-hold planning states.
+- **Main product risk:** discoverability/readability, especially late-wave compact guidance. The simulation can produce a win; the player still needs enough legible prompts, tile actions, route cues, and compact controls to understand why the winning route works.
+- **Main engineering risk:** `src/main.ts` still owns much of the Phaser scene wiring, but the important rules and UI copy are already moving into renderer-free seams with tests. Keep reducing scene pressure opportunistically, not through a large rewrite.
+- **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, Inspector/Bureaucrat, or a long campaign. These remain deliberately deferred until the short loop is clearer.
 
 ## Development principle
 
@@ -49,7 +58,7 @@ Build small loops that answer one question at a time. Commit each useful slice. 
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
-## Phase 0: Greybox loop hardening
+## Phase 0: Greybox loop hardening — substantially landed
 
 Goal: make the current prototype testable and less brittle.
 
@@ -67,7 +76,7 @@ Exit criteria:
 - A wave can start, resolve, reward/punish, and reset.
 - Build remains green with `npm run build`.
 
-## Phase 1: The dungeon is the tower
+## Phase 1: The dungeon is the tower — substantially landed in greybox form
 
 Goal: prove that layout choices create different outcomes.
 
@@ -84,7 +93,7 @@ Exit criteria:
 - Two visibly different layouts produce meaningfully different combat outcomes.
 - The player can explain why one layout worked better.
 
-## Phase 2: Creature ecology
+## Phase 2: Creature ecology — first greybox pass landed
 
 Goal: make defenders feel like autonomous inhabitants, not towers.
 
@@ -100,7 +109,7 @@ Exit criteria:
 - Player decisions before combat determine defender readiness.
 - Creatures can be misplaced or unsupported in ways that matter.
 
-## Phase 3: Hero parties and rumor pressure
+## Phase 3: Hero parties and rumor pressure — first greybox pass landed
 
 Goal: make enemies more interesting than hit points.
 
@@ -115,7 +124,7 @@ Exit criteria:
 - A wave can be dangerous even if it is not numerically larger.
 - Escapes feel like interesting failures, not bugs.
 
-## Phase 4: First polished vertical slice
+## Phase 4: First polished vertical slice — playable greybox achieved, polish still active
 
 Goal: make a shareable 5-minute browser game.
 
@@ -130,21 +139,113 @@ Exit criteria:
 
 - Someone can open a URL, play without explanation, and finish or lose a short run.
 
+Current assessment: the hosted build can already finish or lose a short run and has been won on mobile, but "without explanation" is not fully proven. Late-wave guidance, compact planning, and first-time understanding remain the active polish target before calling this phase release-candidate quality.
+
+## Phase 5: Playtest readability and release-candidate hardening
+
+Goal: turn the current complete greybox into a build that a fresh player can understand well enough to evaluate without the developer narrating every step.
+
+Recommended slices:
+
+- Real-device late-wave dogfood: replay `?dogfood=route-screen` and `?dogfood=final-hold` on an actual phone and capture whether `Tile actions: RAT/GUARD`, `REARM`, `LAIR`, and `SEAL` are visible at the moment of need.
+- Compact Planning-window polish: if the phone dogfood shows text density or coverage problems, adjust only the renderer-free planning/tile-action copy or collapse behavior needed to keep the playfield usable.
+- First-run fresh-player pass: record where a new player hesitates before wave 1 and whether the title card plus initial HUD explain the farmer/Turnip Box premise and first rat/dig actions.
+- Run-summary readability: consider adding one concise terminal-card summary line only if playtest feedback says the win/loss card feels too empty or uninformative.
+- RC evidence pass: run `npm run check`, local browser smoke, compact screenshot review, CI, public deploy marker checks, and one cache-busted live smoke before tagging a candidate.
+
+Exit criteria:
+
+- At least one real-device phone pass verifies the full loop or staged late-wave states without obvious overlapping controls or unreadable planning text.
+- A fresh tester can describe the basic loop: dig, build rooms/traps/guards, place/attract defenders, inspect tile actions, start waves twice-confirmed, survive or lose by the Turnip Box.
+- Known blockers are documented as blockers; non-blocking polish is triaged into later phases.
+- The public build is CI-green, cache-busted-smoked, and linked from the README/docs.
+
+## Phase 6: Strategic depth before new systems
+
+Goal: deepen decisions inside the proven five-wave loop without adding a campaign or broad content sprawl.
+
+Candidate slices:
+
+- Room-shape consequence v1: extend connected Treasury/Lair footprints into one additional tested decision, still short of a full room editor.
+- Placement correction polish: decide whether `SEAL` needs better previews, abandoned-wing handling, or remains a strict redundant-corridor tool.
+- Trap/guard route readability: add only the smallest overlay/copy improvement needed to explain why a route screen works.
+- Creature roster second pass: add at most one new creature behavior if it answers a specific layout question and fits existing Lair/Guard/attraction seams.
+- Hero-role second pass: revisit Inspector/Bureaucrat or an elite only after playtest evidence says the five-wave climax needs a different problem, not merely more enemies.
+
+Exit criteria:
+
+- Two different player-made layouts produce visibly different wave-4/wave-5 outcomes that can be explained from tile focus, planning copy, and the current mechanics reference.
+- New rules live in content registries or renderer-free simulation/UI seams and are covered by deterministic tests.
+
+## Phase 7: Persistence and shareability decision
+
+Goal: decide whether the game should remain a disposable five-wave toy or grow into saveable dungeons.
+
+Candidate slices:
+
+- Persistence design spike: document what should be saved, what should stay per-run, and what must remain deterministic before writing `localStorage` code.
+- RunState snapshot seam: if persistence is approved, add a pure versioned snapshot/restore contract before browser storage or Continue/New UI.
+- Shareable seed/state spike: consider a lightweight encoded recipe or dogfood-state URL before full save files if the immediate need is sharing test scenarios.
+- Continue/New/Abandon UX: only after the snapshot and storage seams exist, add player-facing resume controls with destructive-action confirmations.
+
+Exit criteria:
+
+- Either saves are explicitly deferred with rationale, or a tested renderer-free snapshot/storage seam exists before runtime UI wiring.
+- Reload behavior is no longer ambiguous in player-facing docs.
+
+## Phase 8: Art, sound, and presentation pass
+
+Goal: replace enough placeholder presentation to make the game charming while preserving the readability that made the greybox work.
+
+Candidate slices:
+
+- Finalize the low-poly toybox art direction for one small asset family at a time.
+- Replace temporary CC0 tile feel-test sprites with custom or generated project-owned assets once the gameplay surfaces stabilize.
+- Add a tiny run-summary flourish or ending illustration only after the terminal card remains readable on phone.
+- Decide whether generated audio cues are enough or whether licensed/owned sound assets are worth the maintenance.
+
+Exit criteria:
+
+- Visual upgrades do not hide path previews, tile actions, role labels, trap state, or Planning-window text.
+- Asset provenance is documented and the build remains small enough for the public static page.
+
+## Phase 9: Larger game expansion — explicitly post-vertical-slice
+
+Goal: only after the short-loop vertical slice is readable and fun, decide whether Accidental Overlord wants to become a larger game.
+
+Possible directions:
+
+- Procedural dungeon starts or challenge seeds.
+- Meta-progression or unlocks.
+- Larger creature ecology and happiness/upkeep.
+- Multiple entry points and broader hero party logic.
+- Level editor or shareable dungeon challenges.
+- Backend/cloud features.
+
+Exit criteria:
+
+- Expansion starts from playtest evidence and a fresh roadmap, not from leftover early brainstorming.
+- The five-wave short run remains playable as a stable baseline while experiments happen elsewhere.
+
 ## Deferred until after vertical slice
 
 - Procedural generation.
 - Meta-progression.
 - Large creature happiness simulation.
-- Backend/saved dungeons.
-- Mobile-specific UI.
+- Backend/cloud features.
+- Full saved dungeons, unless Phase 7 explicitly approves a small persistence slice.
 - Level editor.
-- Fancy assets.
+- Fancy/custom asset pass beyond readability-first polish.
+- Boss/elite roles and Inspector/Bureaucrat implementation until Phase 5 feedback says the five-wave climax needs them.
 
 ## Immediate next implementation candidates
 
-Guard-zone polish v1 has landed: Guard-mode placement preview, Rat-mode station-assignment text, guarded/unguarded rat summary feedback, and enforced Guard Zone capacity/assignment inspection are now in place. New rats choose covering/open Guard Zones, reroute when the covering zone is full, or remain unguarded when every zone is full.
+The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active next work is Phase 5 release-candidate hardening:
 
-For a bite-sized implementation sequence beyond the three immediate candidates, see [Next 20 Slices Roadmap](next-20-slices.md).
+1. **Late-wave compact dogfood note** — document a real-device pass through `?dogfood=route-screen`, `?dogfood=final-hold`, and/or a fresh full-loop phone run. Capture whether the Planning window, `Tile actions`, command tray, and terminal cards are readable.
+2. **Smallest readability fix from that evidence** — if the dogfood finds a real problem, patch the renderer-free UI/planning/tile-action seam instead of adding a new mechanic.
+3. **Release-candidate evidence pass** — after the blocking readability issues are fixed, run the full local gate, browser smoke, CI/deploy verification, and cache-busted live smoke to decide whether to call the build an RC.
+4. **Only then choose the first Phase 6 depth slice** — likely room-shape consequence, route/trap readability, or one contained creature/hero behavior if playtest evidence supports it.
 
 Recently landed follow-ups:
 

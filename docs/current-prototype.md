@@ -2,6 +2,14 @@
 
 This guide describes what is playable right now. It is intentionally factual and implementation-facing so testing feedback can be mapped to code and design documents.
 
+## Status snapshot — 2026-08-20
+
+- The public greybox is a **complete save-free five-wave run**: title card, prep/build phases, specialist waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
+- The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.
+- The current focus is **release-candidate hardening**, not feature breadth: late-wave compact readability, Planning-window usefulness, `Tile actions` discoverability, and a fresh-player understanding pass.
+- Deterministic dogfood launchers are available for focused checks: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
+- The active roadmap baseline is [Roadmap](roadmap.md), especially Phase 5 onward. The older [Next 20 Slices Roadmap](next-20-slices.md) now mostly records the landed path to the current vertical-slice greybox.
+
 For exact current costs, stats, formulas, rewards, and placement restrictions, see [Current Mechanics Reference](current-mechanics-reference.md).
 
 For a player-facing walkthrough and first-wave recipe, see [Player Guide](player-guide.md).
@@ -338,9 +346,9 @@ While testing manually, note:
 - Do guard-zone radius overlays help or clutter?
 - Do rats return sensibly after responding?
 - Does building Treasury/Lair/Guard Zone feel like a meaningful tradeoff?
-- Does mobile button density still work with eight buttons?
-- Is the Spike Trap marker readable before/after firing?
-- Are there situations where the hero or rat appears stuck?
+- Does the grouped compact command tray stay readable under `BUILD`/`MON`/`INFO`?
+- Does the Planning window help late-wave prep without covering too much of the field?
+- Are `Tile actions` discoverable enough for `RAT`/`GUARD`, `REARM`, `LAIR`, and `SEAL` decisions?
 - Is it clear why a placement failed?
 
 These observations should feed room/guard-zone readability polish.
