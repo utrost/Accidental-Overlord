@@ -242,7 +242,7 @@ Exit criteria:
 
 The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active next work is Phase 5 release-candidate hardening:
 
-1. **Late-wave compact dogfood note** — document a real-device pass through `?dogfood=route-screen`, `?dogfood=final-hold`, and/or a fresh full-loop phone run. Capture whether the Planning window, `Tile actions`, command tray, and terminal cards are readable.
+1. **Late-wave compact dogfood note** — [documented](playtest-notes/2026-08-20-late-wave-compact-dogfood.md) the real-phone `run-won` evidence and staged route-screen/final-hold checklist. Use this note as the evidence baseline for the next phone pass.
 2. **Smallest readability fix from that evidence** — if the dogfood finds a real problem, patch the renderer-free UI/planning/tile-action seam instead of adding a new mechanic.
 3. **Release-candidate evidence pass** — after the blocking readability issues are fixed, run the full local gate, browser smoke, CI/deploy verification, and cache-busted live smoke to decide whether to call the build an RC.
 4. **Only then choose the first Phase 6 depth slice** — likely room-shape consequence, route/trap readability, or one contained creature/hero behavior if playtest evidence supports it.

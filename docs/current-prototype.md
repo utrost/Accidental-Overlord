@@ -6,7 +6,7 @@ This guide describes what is playable right now. It is intentionally factual and
 
 - The public greybox is a **complete save-free five-wave run**: title card, prep/build phases, specialist waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
 - The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.
-- The current focus is **release-candidate hardening**, not feature breadth: late-wave compact readability, Planning-window usefulness, `Tile actions` discoverability, and a fresh-player understanding pass.
+- The current focus is **release-candidate hardening**, not feature breadth: late-wave compact readability, Planning-window usefulness, `Tile actions` discoverability, and a fresh-player understanding pass. The first Phase 5 evidence note is [Late-Wave Compact Dogfood](playtest-notes/2026-08-20-late-wave-compact-dogfood.md).
 - Deterministic dogfood launchers are available for focused checks: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
 - The active roadmap baseline is [Roadmap](roadmap.md), especially Phase 5 onward. The older [Next 20 Slices Roadmap](next-20-slices.md) now mostly records the landed path to the current vertical-slice greybox.
 
