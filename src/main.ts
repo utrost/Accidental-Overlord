@@ -440,16 +440,18 @@ class GameScene extends Phaser.Scene {
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const pressure = createWaveTargetPressure(this.toSimulationState());
-    const plan = createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount);
+    const plan = createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
     }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
     const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
+    const inspectorCount = plan.heroKinds.filter(kind => kind === 'inspector').length;
     const specialistSummary = [
       thiefCount > 0 ? `${thiefCount} ${thiefCount === 1 ? 'thief' : 'thieves'}` : '',
       scoutCount > 0 ? `${scoutCount} ${scoutCount === 1 ? 'scout' : 'scouts'}` : '',
+      inspectorCount > 0 ? `${inspectorCount} ${inspectorCount === 1 ? 'inspector' : 'inspectors'}` : '',
     ].filter(Boolean).join(' and ');
     this.message = specialistSummary
       ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including ${specialistSummary}. Rumor is drawing specialists.`
@@ -466,7 +468,9 @@ class GameScene extends Phaser.Scene {
         ? 'No known route to the Treasury. The thief spreads rumors about impossible wealth anyway.'
         : kind === 'scout'
           ? 'No known route to an armed trap. The scout reports suspicious cellar engineering anyway.'
-          : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
+          : kind === 'inspector'
+            ? 'No known route to suspicious evidence. The inspector writes a memo anyway.'
+            : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
       if (fromWave) this.heroesScheduled = this.heroesSpawnedThisWave;
       return;
     }
@@ -591,6 +595,12 @@ class GameScene extends Phaser.Scene {
         this.showAlert(event.at.row, event.at.col, 'DISARM');
         this.message = 'Scout disarmed a Spike Trap and is running back to spread the story.';
         this.redrawTiles();
+        this.drawPathPreview();
+      } else if (event.type === 'evidence-inspected') {
+        const sprite = this.heroSprites.get(event.heroId);
+        if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: heroDefinitions.inspector.presentation.color, strokeColor: 0xffffff });
+        this.showAlert(event.at.row, event.at.col, 'FILED');
+        this.message = 'Inspector found suspicious dungeon paperwork and is running back to file it.';
         this.drawPathPreview();
       } else if (event.type === 'loot-stolen') {
         const sprite = this.heroSprites.get(event.heroId);

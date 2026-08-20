@@ -313,6 +313,31 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'trap-disarmed', heroId: 'scout-1', trap: 'spike-trap', at: { row: 0, col: 2 } });
   });
 
+  it('lets an inspector inspect built evidence and switch to escape objective', () => {
+    const state = createInitialGameState();
+    state.guardZones[0][2] = { row: 0, col: 2, radius: 3, capacity: 1 };
+    state.heroes = [fighter({ id: 'inspector-1', kind: 'inspector', row: 0, col: 2, objective: { row: 0, col: 2 } })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.heroes[0]).toMatchObject({ kind: 'inspector', objective: HERO_ENTRY, escaping: true });
+    expect(events).toContainEqual({ type: 'evidence-inspected', heroId: 'inspector-1', at: { row: 0, col: 2 } });
+  });
+
+  it('removes an escaping inspector at the entry and raises extra rumor', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [fighter({ id: 'inspector-1', kind: 'inspector', row: HERO_ENTRY.row, col: HERO_ENTRY.col, objective: HERO_ENTRY, escaping: true })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.heroes).toEqual([]);
+    expect(state.resources.rumor).toBe(balance.initialResources.rumor + 2);
+    expect(events).toContainEqual({ type: 'hero-escaped', heroId: 'inspector-1', heroKind: 'inspector', stolenLoot: 0, rumorDelta: 2 });
+  });
+
   it('routes scouts around non-target armed Spike Traps when a safer path exists', () => {
     const state = createInitialGameState();
     for (let col = 0; col <= 4; col += 1) digTile(state.tiles, state.resources, 1, col, true);

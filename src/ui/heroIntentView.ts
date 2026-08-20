@@ -3,8 +3,8 @@ import type { SimEvent } from '../simulation/events';
 import type { HeroState } from '../simulation/state';
 
 export type HeroIntentView = {
-  label: 'F' | 'T' | 'S';
-  intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Escape';
+  label: 'F' | 'T' | 'S' | 'I';
+  intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Evidence' | 'Escape';
   labelColor: string;
 };
 
@@ -16,12 +16,14 @@ const labels: Record<HeroKind, HeroIntentView['label']> = {
   fighter: 'F',
   thief: 'T',
   scout: 'S',
+  inspector: 'I',
 };
 
 const labelColors: Record<HeroKind, string> = {
   fighter: '#d7f0ff',
   thief: '#fff0b3',
   scout: '#f0d5ff',
+  inspector: '#d8fff3',
 };
 
 export function createHeroIntentView(hero: HeroState): HeroIntentView {
@@ -35,7 +37,7 @@ export function createHeroIntentView(hero: HeroState): HeroIntentView {
 export function createThreatSummary(heroes: HeroState[]): string {
   if (heroes.length === 0) return 'Threats: none';
 
-  const counts: Record<HeroKind, number> = { fighter: 0, thief: 0, scout: 0 };
+  const counts: Record<HeroKind, number> = { fighter: 0, thief: 0, scout: 0, inspector: 0 };
   let escaping = 0;
   for (const hero of heroes) {
     counts[hero.kind] += 1;
@@ -46,6 +48,7 @@ export function createThreatSummary(heroes: HeroState[]): string {
     counts.fighter > 0 ? `F:${counts.fighter}` : '',
     counts.thief > 0 ? `T:${counts.thief}` : '',
     counts.scout > 0 ? `S:${counts.scout}` : '',
+    counts.inspector > 0 ? `I:${counts.inspector}` : '',
     escaping > 0 ? `Esc:${escaping}` : '',
   ].filter(Boolean);
 
@@ -60,6 +63,9 @@ export function createEscapeAftermathView(event: Extract<SimEvent, { type: 'hero
   if (event.heroKind === 'fighter') {
     return { message: `Fighter fled at low morale. ${rumorText}: surviving heroes now know the cellar fights back.` };
   }
+  if (event.heroKind === 'inspector') {
+    return { message: `Inspector escaped with evidence. ${rumorText}: the village now suspects zoning violations under the turnips.` };
+  }
   if (event.stolenLoot > 0) {
     return { message: `Thief escaped with ${event.stolenLoot} Loot. ${rumorText}: greed spreads, and future parties expect treasure.` };
   }
@@ -70,5 +76,6 @@ function getIntent(hero: HeroState): HeroIntentView['intent'] {
   if (hero.escaping) return 'Escape';
   if (hero.kind === 'thief') return 'Treasury';
   if (hero.kind === 'scout') return 'Trap';
+  if (hero.kind === 'inspector') return 'Evidence';
   return 'Turnip Box';
 }

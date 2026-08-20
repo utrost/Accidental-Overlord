@@ -10,7 +10,7 @@ describe('wave preview view model', () => {
 
     expect(preview.summary).toBe('Next wave: 3 heroes — 3 fighters.');
     expect(preview.bark).toBe('Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.');
-    expect(preview.reason).toBe('Why: Wave 1, Rumor 0, no Treasury, no armed traps.');
+    expect(preview.reason).toBe('Why: Wave 1, Rumor 0, no Treasury, no armed traps, no evidence tiles.');
   });
 
   it('previews one thief when the next wave can target Treasury', () => {
@@ -23,7 +23,7 @@ describe('wave preview view model', () => {
 
     expect(preview.summary).toBe('Next wave: 4 heroes — 3 fighters, 1 thief.');
     expect(preview.bark).toBe('Bark: Someone bragged about the shiny boxes. Thieves are coming for Treasury Loot.');
-    expect(preview.reason).toBe('Why: Wave 2, effective Rumor 5 after Treasury pressure, 1 Treasury, no armed traps.');
+    expect(preview.reason).toBe('Why: Wave 2, effective Rumor 5 after Treasury pressure, 1 Treasury, no armed traps, 1 evidence tile.');
   });
 
   it('previews extra specialists at higher Rumor when matching targets exist', () => {
@@ -37,9 +37,9 @@ describe('wave preview view model', () => {
 
     const preview = createWavePreviewView(state);
 
-    expect(preview.summary).toBe('Next wave: 7 heroes — 3 fighters, 2 thieves, 2 scouts.');
-    expect(preview.bark).toBe('Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.');
-    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps.');
+    expect(preview.summary).toBe('Next wave: 7 heroes — 2 fighters, 2 thieves, 2 scouts, 1 inspector.');
+    expect(preview.bark).toBe('Bark: The cellar looks organized. An Inspector is coming to find evidence and make it everyone’s problem.');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps, 4 evidence tiles.');
   });
 
   it('counts only reachable specialist targets so disconnected bait does not attract specialists', () => {
@@ -55,7 +55,7 @@ describe('wave preview view model', () => {
 
     expect(preview.summary).toBe('Next wave: 6 heroes — 6 fighters.');
     expect(preview.bark).toBe('Bark: Rumor is loud, but the bait is hidden. Fighters are marching at the turnips.');
-    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 14 after Treasury pressure, no reachable Treasury (1 total), no reachable armed traps (1 total).');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 14 after Treasury pressure, no reachable Treasury (1 total), no reachable armed traps (1 total), no reachable evidence tiles (2 total).');
   });
 
   it('hides during active waves and game over', () => {

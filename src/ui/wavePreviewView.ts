@@ -15,14 +15,16 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
   const nextWave = state.wave + 1;
   const roomRumor = calculateRoomWaveRumor(state.rooms);
   const effectiveRumor = state.resources.rumor + roomRumor;
-  const plan = createWavePlan(nextWave, effectiveRumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount);
+  const plan = createWavePlan(nextWave, effectiveRumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
   const fighterCount = plan.heroKinds.filter(kind => kind === 'fighter').length;
   const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
   const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
+  const inspectorCount = plan.heroKinds.filter(kind => kind === 'inspector').length;
   const composition = [
     formatCount(fighterCount, 'fighter', 'fighters'),
     formatCount(thiefCount, 'thief', 'thieves'),
     formatCount(scoutCount, 'scout', 'scouts'),
+    formatCount(inspectorCount, 'inspector', 'inspectors'),
   ].filter(Boolean).join(', ');
   const rumorText = roomRumor > 0
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
@@ -34,11 +36,12 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
       fighterCount,
       thiefCount,
       scoutCount,
+      inspectorCount,
       effectiveRumor,
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}.`,
+    reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}.`,
   };
 }
 
@@ -46,6 +49,7 @@ type WaveBarkInput = {
   fighterCount: number;
   thiefCount: number;
   scoutCount: number;
+  inspectorCount: number;
   effectiveRumor: number;
   reachableTreasuryCount: number;
   reachableArmedTrapCount: number;
@@ -54,10 +58,12 @@ type WaveBarkInput = {
 function createWaveBark({
   thiefCount,
   scoutCount,
+  inspectorCount,
   effectiveRumor,
   reachableTreasuryCount,
   reachableArmedTrapCount,
 }: WaveBarkInput): string {
+  if (inspectorCount > 0) return 'Bark: The cellar looks organized. An Inspector is coming to find evidence and make it everyone’s problem.';
   if (thiefCount > 0 && scoutCount > 0) {
     return 'Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.';
   }

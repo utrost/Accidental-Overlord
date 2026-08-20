@@ -132,6 +132,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
 
     if (processThiefObjective(state, hero, events)) continue;
     if (processScoutObjective(state, hero, events)) continue;
+    if (processInspectorObjective(state, hero, events)) continue;
 
     if (hero.row === HEART.row && hero.col === HEART.col) {
       hero.progress += dt;
@@ -234,6 +235,32 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
   events.push({ type: 'trap-disarmed', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col } });
   events.push({ type: 'message', text: 'Scout disarmed a Spike Trap and is running back to spread the story.' });
   return true;
+}
+
+function processInspectorObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
+  if (hero.kind !== 'inspector') return false;
+
+  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+    state.heroes = state.heroes.filter(item => item !== hero);
+    const rumorDelta = heroDefinitions.inspector.escapeRumor ?? 0;
+    state.resources.rumor += rumorDelta;
+    events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: 'inspector', stolenLoot: 0, rumorDelta });
+    return true;
+  }
+
+  if (hero.escaping) return false;
+  if (!isInspectorEvidenceTile(state, hero)) return false;
+
+  hero.escaping = true;
+  hero.objective = HERO_ENTRY;
+  hero.progress = 0;
+  events.push({ type: 'evidence-inspected', heroId: hero.id, at: { row: hero.row, col: hero.col } });
+  events.push({ type: 'message', text: 'Inspector found suspicious dungeon paperwork and is running back to file it.' });
+  return true;
+}
+
+function isInspectorEvidenceTile(state: GameState, point: { row: number; col: number }): boolean {
+  return Boolean(state.rooms[point.row]?.[point.col] || state.traps[point.row]?.[point.col] || state.guardZones[point.row]?.[point.col]);
 }
 
 function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]) {

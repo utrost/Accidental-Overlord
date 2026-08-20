@@ -42,6 +42,19 @@ export const heroDefinitions = {
     escapeRumor: 1,
     presentation: { color: 0xc77dff, strokeColor: 0xf0d5ff },
   },
+  inspector: {
+    id: 'inspector',
+    label: 'Inspector',
+    hp: 5,
+    hpPerWave: 1,
+    moveRate: 1.45,
+    attackDamage: 1,
+    attackInterval: 0.9,
+    objective: 'evidence',
+    abilities: ['melee-attack', 'inspect-evidence', 'escape'],
+    escapeRumor: 2,
+    presentation: { color: 0x7fffd4, strokeColor: 0xd8fff3 },
+  },
 } as const satisfies ContentRegistry<HeroDefinition>;
 
 export type HeroContentId = keyof typeof heroDefinitions;

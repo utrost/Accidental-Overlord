@@ -105,7 +105,7 @@ describe('playtest harness balance probes', () => {
     const waveFour = runPlaytestWave(state);
 
     expect(waveFour).toMatchObject({ wave: 4, phase: 'wave-complete', heartHp: balance.heartHp });
-    expect(waveFour.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout']);
+    expect(waveFour.heroKinds).toEqual(['fighter', 'fighter', 'fighter', 'fighter', 'fighter', 'scout', 'inspector']);
     expect(waveFour.defeated + waveFour.escaped).toBe(7);
     expect(waveFour.ratsLost).toBeGreaterThan(waveThree.ratsLost);
   });
@@ -140,9 +140,9 @@ describe('playtest harness balance probes', () => {
       'fighter',
       'fighter',
       'fighter',
-      'fighter',
       'scout',
       'scout',
+      'inspector',
     ]);
     expect(waveFive.defeated + waveFive.escaped).toBe(9);
     expect(waveFive.eventTypes).toContain('run-won');

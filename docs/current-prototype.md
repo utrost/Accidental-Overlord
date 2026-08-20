@@ -6,7 +6,7 @@ This guide describes what is playable right now. It is intentionally factual and
 
 - The public greybox is a **complete save-free five-wave run**: title card, prep/build phases, specialist waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
 - The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.
-- The current focus is **release-candidate hardening**, not feature breadth: late-wave compact readability, Planning-window usefulness, `Tile actions` discoverability, and a fresh-player understanding pass. The first Phase 5 evidence note is [Late-Wave Compact Dogfood](playtest-notes/2026-08-20-late-wave-compact-dogfood.md).
+- The current build now includes **Inspector v1** as the first bold post-win specialist: late Rumor plus reachable built evidence can draw an Inspector who files paperwork and escapes for extra Rumor. The remaining focus is to keep this readable on phone rather than adding more breadth immediately.
 - Deterministic dogfood launchers are available for focused checks: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
 - The active roadmap baseline is [Roadmap](roadmap.md), especially Phase 5 onward. The older [Next 20 Slices Roadmap](next-20-slices.md) now mostly records the landed path to the current vertical-slice greybox.
 
@@ -98,7 +98,7 @@ Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zo
 
 ### Rumor
 
-Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add base Rumor at wave start, and connected Treasury footprints add a small extra vault pressure bonus. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout pressure when matching reachable Treasury/trap targets exist.
+Pressure, not spendable currency. Digging and defeating heroes increase Rumor. Treasury tiles add base Rumor at wave start, and connected Treasury footprints add a small extra vault pressure bonus. Higher Rumor increases future hero counts and, at higher thresholds, adds more specialist thief/scout/inspector pressure when matching reachable Treasury/trap/evidence targets exist.
 
 ### Turnip Box
 
@@ -232,6 +232,15 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - After disarming, switches objective to the entry and tries to escape.
 - If the scout escapes, Rumor rises by 1.
 
+### Inspector
+
+- Appears from wave 4 when effective Rumor is at least 12 and at least one suspicious built evidence tile is reachable.
+- Evidence tiles are current rooms, Spike Trap tiles, or Guard Zone centers.
+- Paths to the nearest reachable evidence tile instead of the Turnip Box.
+- On reaching evidence, emits `evidence-inspected`, switches objective to the entry, and runs back with paperwork.
+- If the Inspector escapes, Rumor rises by 2 with explicit zoning-violation aftermath copy.
+- Uses compact role label `I` and a distinct square silhouette/color so the party composition is visible in the wave preview and on the map.
+
 ## Wave lifecycle
 
 Current phases:
@@ -247,7 +256,7 @@ Rules:
 1. Request wave start with `SPACE` or `WAVE`; confirm with the same control before any wave-start side effects happen.
 2. If no route exists after confirmation, heroes argue outside and Rumor rises.
 3. Wave number and Rumor determine scheduled hero count.
-4. Reachable Treasury and reachable armed-trap targets determine specialist composition; higher Rumor can add extra thieves/scouts.
+4. Reachable Treasury, reachable armed-trap, and reachable evidence targets determine specialist composition; higher Rumor can add extra thieves/scouts and one late Inspector.
 5. Heroes spawn over time.
 6. Wave completes when all scheduled heroes have spawned and no heroes remain.
 7. Aftermath reward grants Loot and Materials.
@@ -263,7 +272,7 @@ Rules:
 - Wave 4 is the current specialist climax.
 - Wave 5 is the final hold at the current 10-hero cap.
 - Surviving wave 5 now ends the short run in `run-won` rather than preparing wave 6.
-- Boss/elite and Inspector/Bureaucrat roles are explicitly deferred until the five-wave run ending is proven useful enough to need another climax.
+- Inspector/Bureaucrat roles are now represented by Inspector v1; bosses/elites remain deferred until playtest evidence says the five-wave run needs another climax.
 
 ## Current rendering
 
@@ -271,17 +280,17 @@ Rules:
 - Isometric rendering is a projection of a 2D grid.
 - The first low-poly visual spike is generated tile facets for rock, dug earth, and the Turnip Box plus generated low-poly entity silhouettes for fighters, thieves, scouts, rats, and goblins. These draw broad shaded planes/role shapes over the existing procedural readability layer and back off under path-preview dots so route readability stays dominant.
 - Blue line shows current hero path from entry to Turnip Box.
-- Orange line appears while a thief or scout is escaping back to the entry, including empty-handed escapes.
+- Orange line appears while a thief, scout, or inspector is escaping back to the entry, including empty-handed/evidence escapes.
 - Pointer focus draws a bright tile outline and updates the banner with tile-specific hints or selected-action affordances: dig previews, room/trap/rat build costs, Treasury vault identity with connected tiles/entrances/wave pressure/Loot risk, Lair burrow identity with connected tiles/entrances/bed occupancy/capacity, contextual invalid-placement reasons, rock diggability, whether a dug corridor is a narrow choke or wider junction on/off the current Turnip Box route, Guard Zone radius/capacity, and armed/fired Spike Trap danger/rearm state. Focused/tapped tiles also add a renderer-free `Tile actions:` summary that lists only valid contextual choices such as `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, `REARM`, or `INSPECT`. Placement clicks may immediately replace the hint with the action result.
 - Prep risk cues summarize Treasury Loot at risk, Lair bed occupancy/open guarded/open unguarded counts, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts. In prep/wave-complete phases, Treasury tiles can show `RISK n`, occupied Lair beds can show `RAT BED`/`GOB BED`, open guarded Lair beds can show `GOB BED`, open unguarded Lair beds can show `BED`, fired traps can show `REARM nM`, and armed traps can show `PATH +` when specialists may treat them as route-cost tiles.
-- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 2 scouts.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count. Completed-wave HUD lines also include staged-defense `Hint:` and `Next prep:` micro-tutorial copy for waves 1-4. The late route-screen and final-hold prompts now explicitly tell the player to use contextual `Tile actions:` to find `RAT`/`GUARD` spots, `REARM` fired traps, and add `LAIR` depth before committing to the next wave. The first wave-0 prep screen keeps these advanced lines hidden until the player has started learning the basic dig/rat loop. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
-- Heroes now use distinct low-poly role shapes plus compact role labels above their markers: kite-shield fighters (`F`), hooded-diamond thieves (`T`), and scout-triangle scouts (`S`). Rats are low-slung shapes; goblins use a pointed shape.
-- Active threats are summarized in the HUD as `Threats: F:n T:n S:n Esc:n`.
-- Thief, Scout, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH`.
-- When a thief or scout escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
+- Prep/wave-complete HUD lines include a next-wave preview such as `Next wave: 9 heroes — 5 fighters, 2 thieves, 1 scout, 1 inspector.`, a short `Bark:` line that explains the wave diegetically from the same preview data, and a `Why:` line with wave number, effective Rumor after Treasury pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count. Completed-wave HUD lines also include staged-defense `Hint:` and `Next prep:` micro-tutorial copy for waves 1-4. The late route-screen and final-hold prompts now explicitly tell the player to use contextual `Tile actions:` to find `RAT`/`GUARD` spots, `REARM` fired traps, and add `LAIR` depth before committing to the next wave. The first wave-0 prep screen keeps these advanced lines hidden until the player has started learning the basic dig/rat loop. Unreachable targets are reported as total-but-not-reachable bait and do not attract specialists.
+- Heroes now use distinct low-poly role shapes plus compact role labels above their markers: kite-shield fighters (`F`), hooded-diamond thieves (`T`), scout-triangle scouts (`S`), and square inspectors (`I`). Rats are low-slung shapes; goblins use a pointed shape.
+- Active threats are summarized in the HUD as `Threats: F:n T:n S:n I:n Esc:n`.
+- Thief, Scout, Inspector, escape, and creature-ability moments show explicit alerts: `STEAL`, `DISARM`, `FILED`, `ESCAPE`, `SWARM`, and `AMBUSH`.
+- When a thief, scout, or inspector escapes, the banner now shows tested renderer-free aftermath text with the role-specific reason, stolen Loot when applicable, and the exact Rumor delta.
 - When the run is won or lost, `src/ui/runEndingView.ts` supplies renderer-free ending text for the desktop and compact HUDs.
 - `src/ui/titleView.ts` supplies the title/start card and terminal restart card copy; Phaser renders the card and blocks map clicks until dismissed.
-- `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs and point plans for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
+- `src/phaser/entityPresentation.ts` now exposes tested low-poly silhouette IDs and point plans for current hero/creature roles (`shield-kite`, `hooded-diamond`, `scout-triangle`, `inspector-square`, `low-slung-rat`, `pointed-goblin`) so Phaser drawing or future sprite replacement can vary entity shape without adding rules to pure state.
 - `src/phaser/audioPresenter.ts` maps generated WebAudio cues for dig, wave start, trap/disarm, steal, and ending moments. Cues are muted until the player dismisses the title card, satisfying browser user-gesture audio rules without shipping audio assets. The cue resolver accepts an enabled/volume setting; `src/ui/audioSettingsView.ts` now provides tested ON/OFF HUD copy and a toggle helper used by the `M` key.
 - Procedural diamonds remain the readability fallback.
 - Temporary CC0 OpenGameArt sprites add texture but are not final art.

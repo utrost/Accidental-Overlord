@@ -43,6 +43,7 @@ export function startPlaytestWave(state: GameState): WavePlan {
     state.resources.rumor,
     pressure.reachableTreasuryCount,
     pressure.reachableArmedTrapCount,
+    pressure.reachableEvidenceCount,
   );
   state.heroesScheduled = plan.heroesToSpawn;
   return plan;

@@ -47,7 +47,7 @@ describe('hud view model', () => {
     expect(lines[6]).toBe('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1. Goblin interest 5.');
     expect(lines[7]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
     expect(lines[8]).toBe('Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.');
-    expect(lines[9]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap.');
+    expect(lines[9]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap, 5 evidence tiles.');
     expect(lines[10]).toContain('M: unmute generated cues');
     expect(lines[10]).toContain('Audio: OFF');
   });

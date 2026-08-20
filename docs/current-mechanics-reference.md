@@ -85,8 +85,8 @@ Touch gestures:
 - The low-poly tile-art spike is renderer-plan based: `src/phaser/tileFacetRenderer.ts` adds broad shaded facets for rock, dug, and Turnip Box tiles while preserving procedural diamond fallbacks and path-overlay priority.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
 - During `preparing` and wave 0, the HUD can show a short story intro and contextual tutorial prompts for the first economy steps: the first hero broke into the root cellar, the farmer defended himself, more heroes are coming, starting Loot can buy rats directly, digging converts Loot into Materials, and early Materials can build a Guard Zone or Spike Trap before `SPACE` starts the wave.
-- During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout composition.
-- The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, and reachable armed trap count.
+- During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout/inspector composition.
+- The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - Seal mode closes redundant plain dug corridors for 2 Materials and refuses edits that would cut the hero route from entry to the Turnip Box.
 - During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep.
@@ -97,7 +97,7 @@ Touch gestures:
 - Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, and Scout risk when the next wave can include Scouts.
 - Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
-- Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout.
+- Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout, `I` inspector.
 
 ## Resources
 
@@ -140,13 +140,14 @@ Current sources:
 - Defeating heroes with rats increases Rumor.
 - Thieves escaping from the entry after visiting Treasury increase Rumor by their content-defined escape Rumor value, even if they found no Loot.
 - Scouts escaping from the entry after disarming a Spike Trap increase Rumor by their content-defined escape Rumor value.
+- Inspectors escaping from the entry after inspecting built evidence increase Rumor by their content-defined escape Rumor value.
 - Trying to start a wave with no route to the Turnip Box increases Rumor.
-- Trying to spawn a hero or thief with no route to its objective increases Rumor.
+- Trying to spawn a hero with no route to its objective increases Rumor.
 
 Current effect:
 
 - Higher Rumor increases future hero counts at one extra hero per 15 Rumor, capped by the global wave maximum.
-- Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets.
+- Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets, and can add one late Inspector when reachable evidence exists.
 - Scout pressure is deliberately capped to one Scout through wave 3; double-Scout pressure can start from wave 4 at 15+ Rumor.
 
 ## Tile rules
@@ -393,6 +394,7 @@ A hero is removed when:
 - a fleeing fighter escapes at the entry
 - a thief escapes, even if it stole 0 Loot
 - a scout escapes after disarming a trap
+- an inspector escapes after inspecting evidence
 
 ### Fighter
 
@@ -475,6 +477,31 @@ Behavior:
 - While escaping, it has an orange route to the entry.
 - If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states the consequence: `Scout escaped after mapping the traps. Rumor +1: the village learns which floor spikes are real.`
 
+### Inspector
+
+Content values:
+
+- Base HP: 5.
+- HP per wave: +1.
+- Spawned HP formula: `5 + current wave`.
+- Damage: 1.
+- Move rate: 1.45 progress units per second.
+- Attack interval: 0.9 seconds.
+- Escape Rumor: +2.
+- Objective: built evidence.
+- Abilities: melee attack, inspect evidence, escape.
+
+Behavior:
+
+- Inspectors appear from wave 4 when effective Rumor is at least 12 and at least one evidence tile is reachable.
+- Evidence tiles are rooms, Spike Trap tiles, and Guard Zone centers.
+- An Inspector chooses the nearest reachable evidence tile by path length from the entry.
+- If no reachable evidence exists, it falls back to the Turnip Box objective.
+- If adjacent to a rat, it attacks the rat instead of moving.
+- On reaching evidence, it emits `evidence-inspected`, shows `FILED`, enters an explicit escaping state, and switches objective to the entry.
+- While escaping, it has an orange route to the entry.
+- If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states the consequence: `Inspector escaped with evidence. Rumor +2: the village now suspects zoning violations under the turnips.`
+
 ## Combat and movement
 
 Simulation update order:
@@ -501,7 +528,7 @@ Creature update:
 Hero update:
 
 - A hero attacks an adjacent rat if one exists.
-- Thief steal/escape and Scout disarm/escape checks happen before normal movement.
+- Thief steal/escape, Scout disarm/escape, and Inspector evidence/escape checks happen before normal movement.
 - A fighter standing on the Turnip Box damages it.
 - Otherwise, the hero moves one path step toward its current objective when movement progress reaches 1.
 - If a hero cannot find a path to its current objective during movement, a message is shown and the hero remains in place.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HEART, HERO_ENTRY, digTile } from '../gameLogic';
-import { resolveActiveHeroObjective, resolveSpawnObjective } from './objectives';
+import { getNearestReachableInspectorEvidenceTarget, resolveActiveHeroObjective, resolveSpawnObjective } from './objectives';
 import { createInitialGameState, type HeroState } from './state';
 
 function hero(overrides: Partial<HeroState> = {}): HeroState {
@@ -58,6 +58,25 @@ describe('hero objective resolution', () => {
     expect(resolveSpawnObjective(state, 'scout')).toEqual(HEART);
   });
 
+  it('resolves inspectors to the nearest reachable suspicious built evidence', () => {
+    const state = createInitialGameState();
+    digTile(state.tiles, state.resources, 1, 0, true);
+    state.rooms[0][10] = 'treasury';
+    state.guardZones[1][0] = { row: 1, col: 0, radius: 3, capacity: 1 };
+    state.traps[0][3] = { kind: 'spike-trap', usesRemaining: 0 };
+
+    expect(getNearestReachableInspectorEvidenceTarget(state)).toEqual({ row: 1, col: 0 });
+    expect(resolveSpawnObjective(state, 'inspector')).toEqual({ row: 1, col: 0 });
+  });
+
+  it('ignores unreachable suspicious evidence and falls back to Turnip Box for inspectors', () => {
+    const state = createInitialGameState();
+    state.rooms[5][5] = 'lair';
+    state.guardZones[6][6] = { row: 6, col: 6, radius: 3, capacity: 1 };
+
+    expect(resolveSpawnObjective(state, 'inspector')).toEqual(HEART);
+  });
+
   it('resolves escaping thieves to the entry regardless of stored objective', () => {
     const state = createInitialGameState();
 
@@ -68,6 +87,12 @@ describe('hero objective resolution', () => {
     const state = createInitialGameState();
 
     expect(resolveActiveHeroObjective(state, hero({ kind: 'scout', escaping: true, objective: { row: 9, col: 9 } }))).toEqual(HERO_ENTRY);
+  });
+
+  it('resolves escaping inspectors to the entry regardless of stored objective', () => {
+    const state = createInitialGameState();
+
+    expect(resolveActiveHeroObjective(state, hero({ kind: 'inspector', escaping: true, objective: { row: 9, col: 9 } }))).toEqual(HERO_ENTRY);
   });
 
   it('keeps non-escaping active heroes on their assigned objective', () => {

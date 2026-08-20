@@ -1,4 +1,5 @@
 import { HERO_ENTRY, findPath, getTreasuryTargets, type GridPoint } from '../gameLogic';
+import { countReachableInspectorEvidenceTargets } from './objectives';
 import type { GameState } from './state';
 
 export type WaveTargetPressure = {
@@ -6,16 +7,21 @@ export type WaveTargetPressure = {
   totalTreasuryCount: number;
   reachableArmedTrapCount: number;
   totalArmedTrapCount: number;
+  reachableEvidenceCount: number;
+  totalEvidenceCount: number;
 };
 
-export function createWaveTargetPressure(state: Pick<GameState, 'tiles' | 'rooms' | 'traps'>): WaveTargetPressure {
+export function createWaveTargetPressure(state: Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'>): WaveTargetPressure {
   const treasuryTargets = getTreasuryTargets(state.rooms);
   const armedTrapTargets = getArmedTrapTargets(state);
+  const evidence = countReachableInspectorEvidenceTargets(state);
   return {
     reachableTreasuryCount: treasuryTargets.filter(target => isReachable(state, target)).length,
     totalTreasuryCount: treasuryTargets.length,
     reachableArmedTrapCount: armedTrapTargets.filter(target => isReachable(state, target)).length,
     totalArmedTrapCount: armedTrapTargets.length,
+    reachableEvidenceCount: evidence.reachable,
+    totalEvidenceCount: evidence.total,
   };
 }
 

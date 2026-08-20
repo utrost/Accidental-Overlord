@@ -48,7 +48,8 @@ This is intentionally small and still placeholder-heavy, but it has crossed an i
 - **Core loop evidence:** deterministic playtest recipes cover wave-1 starter survival, wave-3 defense depth, wave-4 route depth, wave-5 final hold, and the `run-won` ending. Dogfood launchers open directly into late route-screen/final-hold planning states.
 - **Main product risk:** discoverability/readability, especially late-wave compact guidance. The simulation can produce a win; the player still needs enough legible prompts, tile actions, route cues, and compact controls to understand why the winning route works.
 - **Main engineering risk:** `src/main.ts` still owns much of the Phaser scene wiring, but the important rules and UI copy are already moving into renderer-free seams with tests. Keep reducing scene pressure opportunistically, not through a large rewrite.
-- **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, Inspector/Bureaucrat, or a long campaign. These remain deliberately deferred until the short loop is clearer.
+- Inspector v1: from wave 4 at Rumor 12+ with reachable evidence (room/trap/Guard Zone), one Inspector can replace a Fighter slot, inspect evidence, escape with paperwork, and raise Rumor by 2.
+- **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, or a long campaign. These remain deliberately deferred until the short loop is clearer.
 
 ## Development principle
 
@@ -113,7 +114,7 @@ Exit criteria:
 
 Goal: make enemies more interesting than hit points.
 
-- Add hero roles: fighter, thief, torchbearer/scout, priest.
+- Add hero roles: fighter, thief, torchbearer/scout, inspector.
 - Add party objectives: loot the Turnip Box Heart, steal gold, inspect and escape.
 - Add morale/flee behavior for at least one role.
 - Make escaped heroes increase future greed/attention.
@@ -170,7 +171,7 @@ Candidate slices:
 - Placement correction polish: decide whether `SEAL` needs better previews, abandoned-wing handling, or remains a strict redundant-corridor tool.
 - Trap/guard route readability: add only the smallest overlay/copy improvement needed to explain why a route screen works.
 - Creature roster second pass: add at most one new creature behavior if it answers a specific layout question and fits existing Lair/Guard/attraction seams.
-- Hero-role second pass: revisit Inspector/Bureaucrat or an elite only after playtest evidence says the five-wave climax needs a different problem, not merely more enemies.
+- Hero-role second pass: tune Inspector readability/counterplay or add an elite only after playtest evidence says the five-wave climax needs a different problem, not merely more enemies.
 
 Exit criteria:
 

@@ -104,20 +104,22 @@ export function createInitialRunStats(): RunStats {
   };
 }
 
-export function createWavePlan(wave: number, rumor: number, treasuryCount = 0, armedTrapCount = 0): WavePlan {
+export function createWavePlan(wave: number, rumor: number, treasuryCount = 0, armedTrapCount = 0, evidenceCount = 0): WavePlan {
   const heroesToSpawn = Math.min(2 + wave + Math.floor(rumor / balance.wave.rumorPerHero), balance.wave.maxHeroes);
   const scoutCap = wave >= balance.wave.doubleSpecialistMinWave && rumor >= balance.wave.doubleSpecialistRumor ? 2 : 1;
+  const inspectorCount = wave >= 4 && rumor >= 12 && evidenceCount > 0 ? 1 : 0;
   const thiefCount = wave >= 2 && treasuryCount > 0
-    ? Math.min(treasuryCount, rumor >= 10 ? 2 : 1, heroesToSpawn)
+    ? Math.min(treasuryCount, rumor >= 10 ? 2 : 1, heroesToSpawn - inspectorCount)
     : 0;
   const scoutCount = wave >= 3 && armedTrapCount > 0
-    ? Math.min(armedTrapCount, scoutCap, heroesToSpawn - thiefCount)
+    ? Math.min(armedTrapCount, scoutCap, heroesToSpawn - inspectorCount - thiefCount)
     : 0;
-  const fighterCount = Math.max(0, heroesToSpawn - thiefCount - scoutCount);
+  const fighterCount = Math.max(0, heroesToSpawn - inspectorCount - thiefCount - scoutCount);
   const heroKinds: HeroKind[] = [
     ...Array.from({ length: fighterCount }, () => heroDefinitions.fighter.id),
     ...Array.from({ length: scoutCount }, () => heroDefinitions.scout.id),
     ...Array.from({ length: thiefCount }, () => heroDefinitions.thief.id),
+    ...Array.from({ length: inspectorCount }, () => heroDefinitions.inspector.id),
   ];
   return { wave, heroesToSpawn, heroKinds };
 }

@@ -43,6 +43,7 @@ export function createFiveWaveScenarioContract(): FiveWaveScenarioContract {
         step.pressure.rumor,
         step.pressure.reachableTreasuryCount,
         step.pressure.reachableArmedTrapCount,
+        0,
       ),
     })),
   };

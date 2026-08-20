@@ -3,7 +3,7 @@ import { heroDefinitions } from '../content/heroes';
 import { createHeroIntentView } from '../ui/heroIntentView';
 import type { CreatureKind, HeroState } from '../simulation/state';
 
-export type EntitySilhouette = 'circle' | 'hooded-diamond' | 'shield-kite' | 'scout-triangle' | 'low-slung-rat' | 'pointed-goblin';
+export type EntitySilhouette = 'circle' | 'hooded-diamond' | 'shield-kite' | 'scout-triangle' | 'inspector-square' | 'low-slung-rat' | 'pointed-goblin';
 
 export type EntitySpriteSpec = {
   fillColor: number;
@@ -54,6 +54,7 @@ const heroSilhouettes: Record<HeroState['kind'], EntitySilhouette> = {
   fighter: 'shield-kite',
   thief: 'hooded-diamond',
   scout: 'scout-triangle',
+  inspector: 'inspector-square',
 };
 
 const creatureSilhouettes: Record<CreatureKind, EntitySilhouette> = {
@@ -123,6 +124,12 @@ export function createEntitySilhouettePlan(silhouette: EntitySilhouette, radius:
     return {
       body: [point(0, -radius * 1.2), point(radius, radius * 0.9), point(0, radius * 0.55), point(-radius, radius * 0.9)],
       accent: { kind: 'dot', at: point(0, -radius * 0.1), radius: Math.max(2, Math.round(radius * 0.22)) },
+    };
+  }
+  if (silhouette === 'inspector-square') {
+    return {
+      body: [point(-radius, -radius), point(radius, -radius), point(radius, radius), point(-radius, radius)],
+      accent: { kind: 'line', from: point(-radius * 0.55, -radius * 0.25), to: point(radius * 0.55, -radius * 0.25) },
     };
   }
   if (silhouette === 'low-slung-rat') {

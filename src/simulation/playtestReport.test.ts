@@ -31,7 +31,7 @@ describe('playtest balance report', () => {
     expect(report).toContain(`| First-wave recipe only | 1 | F3 | wave-complete | ${balance.heartHp} |`);
     expect(report).toContain('heart-damaged×');
     expect(report).toContain('Staged defense');
-    expect(report).toContain('| Staged defense | 5 | F7 S2 | run-won |');
+    expect(report).toContain('| Staged defense | 5 | F6 S2 I1 | run-won |');
     expect(report).toContain('final-hold upgrade');
     expect(report).toContain('Trap-heavy baseline');
     expect(report).toContain('Treasury-heavy baseline');

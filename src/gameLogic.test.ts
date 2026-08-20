@@ -326,6 +326,20 @@ describe('wave lifecycle', () => {
     expect(plan.heroKinds.filter(kind => kind === 'fighter')).toHaveLength(3);
   });
 
+  it('adds one inspector to late waves when organized dungeon evidence is reachable', () => {
+    const plan = createWavePlan(4, 12, 0, 0, 1);
+
+    expect(plan.heroesToSpawn).toBe(6);
+    expect(plan.heroKinds.filter(kind => kind === 'inspector')).toHaveLength(1);
+    expect(plan.heroKinds.filter(kind => kind === 'fighter')).toHaveLength(5);
+  });
+
+  it('keeps inspectors out of early waves even when evidence exists', () => {
+    const plan = createWavePlan(3, 12, 0, 0, 1);
+
+    expect(plan.heroKinds).not.toContain('inspector');
+  });
+
   it('does not add a scout when traps are only fired', () => {
     const plan = createWavePlan(3, 5, 0, 0);
 
