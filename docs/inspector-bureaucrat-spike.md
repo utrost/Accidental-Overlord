@@ -17,9 +17,9 @@ Current v1 trigger:
 
 ## Consequence
 
-If the Inspector reaches evidence, they switch to escaping and run back to the entry. If they escape:
+If the Inspector reaches evidence, they immediately file a citation, add Rumor +1, switch to escaping, and run back to the entry. If they escape:
 
-- Rumor rises by 2.
+- Rumor rises by another 2.
 - The escape aftermath explicitly says the village now suspects zoning violations under the turnips.
 - No Loot is stolen and no Materials are changed.
 
@@ -37,7 +37,7 @@ The player counters Inspectors with already-readable systems:
 - Content lives in `src/content/heroes.ts` with objective `evidence` and ability `inspect-evidence`.
 - Evidence targeting lives in `src/simulation/objectives.ts`.
 - Wave pressure counts reachable evidence through `src/simulation/waveTargetPressure.ts`.
-- Inspector inspect/escape resolution lives in `src/simulation/updateSimulation.ts` and emits `evidence-inspected` plus the existing `hero-escaped` aftermath.
+- Inspector inspect/escape resolution lives in `src/simulation/updateSimulation.ts` and emits `evidence-inspected` with citation Rumor +1, plus the existing `hero-escaped` aftermath if the Inspector reaches the entry.
 - UI role label is `I`; next-wave preview includes Inspector count/reason/bark.
 
 ## Deferred follow-ups

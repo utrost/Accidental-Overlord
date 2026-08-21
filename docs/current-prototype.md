@@ -237,8 +237,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Appears from wave 4 when effective Rumor is at least 12 and at least one suspicious built evidence tile is reachable.
 - Evidence tiles are current rooms, Spike Trap tiles, or Guard Zone centers.
 - Paths to the nearest reachable evidence tile instead of the Turnip Box.
-- On reaching evidence, emits `evidence-inspected`, switches objective to the entry, and runs back with paperwork.
-- If the Inspector escapes, Rumor rises by 2 with explicit zoning-violation aftermath copy.
+- On reaching evidence, emits `evidence-inspected`, shows `FILED`, immediately adds citation Rumor +1, switches objective to the entry, and runs back with paperwork.
+- If the Inspector escapes, Rumor rises by another 2 with explicit zoning-violation aftermath copy.
 - Uses compact role label `I` and a distinct square silhouette/color so the party composition is visible in the wave preview and on the map.
 
 ## Wave lifecycle

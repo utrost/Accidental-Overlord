@@ -285,7 +285,7 @@ Status: landed. Fighters now have one deterministic morale rule: if they survive
 
 ### Slice 12 — Inspector/Bureaucrat design-only spike
 
-Status: landed. `docs/inspector-bureaucrat-spike.md` defines objective, spawn condition, consequence, counterplay, and recommends deferring Inspector implementation until after the five-wave vertical slice is playable.
+Status: landed. `docs/inspector-bureaucrat-spike.md` defines objective, spawn condition, consequence, and counterplay. The design recommendation was superseded after the five-wave loop became playable: Inspector v1 is now implemented as a late-wave evidence specialist that files Rumor +1 citations before escaping for another +2.
 
 **Question:** Is the comic inspector role worth building soon?
 

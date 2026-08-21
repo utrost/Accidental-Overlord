@@ -16,7 +16,8 @@ required = [
     '## Deferred follow-ups',
     'Status: implemented as **Inspector v1** in the current greybox.',
     'replaces one Fighter slot',
-    'Rumor rises by 2',
+    'citation Rumor +1',
+    'Rumor rises by another 2',
 ]
 missing = [item for item in required if item not in text]
 if missing:

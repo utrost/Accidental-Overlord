@@ -69,9 +69,9 @@ Keep it lightweight:
 
 - A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
 - A title/start card now frames the premise before any map clicks are active.
-- One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout composition and reachable Treasury/trap pressure.
+- One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
 - Short defeat/survival barks.
-- Role-specific escape aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, and low-morale fighters warning that the cellar fights back.
+- Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
 - End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 5 with the Turnip Box intact and losing because the Turnip Box was smashed.
 - Terminal win/loss restart cards reuse that ending tone instead of adding menus.

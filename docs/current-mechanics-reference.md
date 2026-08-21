@@ -487,7 +487,8 @@ Content values:
 - Damage: 1.
 - Move rate: 1.45 progress units per second.
 - Attack interval: 0.9 seconds.
-- Escape Rumor: +2.
+- Citation Rumor: +1 when evidence is filed.
+- Escape Rumor: +2 more if the Inspector reaches the entry.
 - Objective: built evidence.
 - Abilities: melee attack, inspect evidence, escape.
 
@@ -498,7 +499,7 @@ Behavior:
 - An Inspector chooses the nearest reachable evidence tile by path length from the entry.
 - If no reachable evidence exists, it falls back to the Turnip Box objective.
 - If adjacent to a rat, it attacks the rat instead of moving.
-- On reaching evidence, it emits `evidence-inspected`, shows `FILED`, enters an explicit escaping state, and switches objective to the entry.
+- On reaching evidence, it emits `evidence-inspected`, shows `FILED`, immediately adds citation Rumor +1, enters an explicit escaping state, and switches objective to the entry.
 - While escaping, it has an orange route to the entry.
 - If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states the consequence: `Inspector escaped with evidence. Rumor +2: the village now suspects zoning violations under the turnips.`
 

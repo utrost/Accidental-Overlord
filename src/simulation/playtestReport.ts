@@ -123,7 +123,7 @@ function formatHeroMix(kinds: HeroContentId[]): string {
 }
 
 function formatNotableEvents(eventTypes: PlaytestWaveSummary['eventTypes']): string {
-  const interesting = ['heart-damaged', 'hero-escaped', 'trap-triggered', 'trap-disarmed', 'run-won'] as const;
+  const interesting = ['heart-damaged', 'hero-escaped', 'trap-triggered', 'trap-disarmed', 'evidence-inspected', 'run-won'] as const;
   const counts = interesting
     .map(type => [type, eventTypes.filter(event => event === type).length] as const)
     .filter(([, count]) => count > 0);

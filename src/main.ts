@@ -600,7 +600,7 @@ class GameScene extends Phaser.Scene {
         const sprite = this.heroSprites.get(event.heroId);
         if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: heroDefinitions.inspector.presentation.color, strokeColor: 0xffffff });
         this.showAlert(event.at.row, event.at.col, 'FILED');
-        this.message = 'Inspector found suspicious dungeon paperwork and is running back to file it.';
+        this.message = `Inspector filed a citation. Rumor +${event.rumorDelta} now; stop the escape before it becomes official.`;
         this.drawPathPreview();
       } else if (event.type === 'loot-stolen') {
         const sprite = this.heroSprites.get(event.heroId);

@@ -254,8 +254,10 @@ function processInspectorObjective(state: GameState, hero: HeroState, events: Si
   hero.escaping = true;
   hero.objective = HERO_ENTRY;
   hero.progress = 0;
-  events.push({ type: 'evidence-inspected', heroId: hero.id, at: { row: hero.row, col: hero.col } });
-  events.push({ type: 'message', text: 'Inspector found suspicious dungeon paperwork and is running back to file it.' });
+  const rumorDelta = 1;
+  state.resources.rumor += rumorDelta;
+  events.push({ type: 'evidence-inspected', heroId: hero.id, at: { row: hero.row, col: hero.col }, rumorDelta });
+  events.push({ type: 'message', text: 'Inspector filed a citation. Rumor +1 now; stop the escape before it becomes official.' });
   return true;
 }
 

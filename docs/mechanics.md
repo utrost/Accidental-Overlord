@@ -164,7 +164,7 @@ Armored tank; slow but hard to kill.
 
 ### Bureaucrat / Inspector
 
-Not a combat threat first. If they escape, greed/attention spikes. Current recommendation is to keep this role planned, not implemented, until after the five-wave contract is playable; see [Inspector/Bureaucrat Design Spike](inspector-bureaucrat-spike.md).
+Implemented late-wave comic specialist. Inspectors appear from wave 4 when Rumor 12+ and reachable evidence exists. They path to rooms, Spike Trap tiles, or Guard Zone centers; reaching evidence files a citation for immediate Rumor +1 and sends them escaping to the entry. If they escape, Rumor rises by another +2 with zoning-violation aftermath copy; see [Inspector/Bureaucrat Design Spike](inspector-bureaucrat-spike.md).
 
 ## Combat model
 
@@ -187,7 +187,7 @@ Possible later rules:
 
 ## Five-wave contract
 
-The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md), backed by renderer-free tests, and now ends in `run-won` when wave 5 is survived. Bosses, elites, and Inspectors should stay deferred until the ended short run proves it needs another climax.
+The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md), backed by renderer-free tests, and now ends in `run-won` when wave 5 is survived. Bosses and elites should stay deferred until the ended short run proves it needs another climax; the Inspector has moved from deferred design spike into the current late-wave specialist layer.
 
 ## MVP mechanics target
 
