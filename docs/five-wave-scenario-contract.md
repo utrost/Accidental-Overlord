@@ -38,9 +38,9 @@ This contract defines what a complete short run should feel like before title sc
 
 ## Elite/boss decision
 
-Current decision: `defer-boss-until-five-wave-contract-is-playable`.
+Current decision: `defer-boss-until-late-wave-readability-is-proven`.
 
-A boss or elite hero is tempting, but adding one before this contract is playable would hide basic pacing problems. First make the five-wave fighter/thief/scout run work; then decide whether the final hold needs a named elite, Inspector, or other non-combat climax.
+A boss or elite hero is tempting, but adding one before late-wave readability is proven would hide basic pacing and discoverability problems. The five-wave loop is now playable and Inspector v1 supplies a non-combat climax; keep the next decision focused on whether final-hold guidance and evidence counterplay are legible before adding a named elite.
 
 ## Done-before-ending criteria
 
@@ -49,4 +49,4 @@ Before Slice 17 adds run ending text, the repo should be able to answer:
 - Can the wave planner produce the five-step pressure curve deterministically?
 - Can a player see the next pressure before committing?
 - Can the game distinguish losing the Turnip Box from surviving the final hold?
-- Are future bosses/Inspectors still explicitly deferred instead of implied as current behavior?
+- Are future bosses/elites still explicitly deferred instead of implied as current behavior while Inspector v1 remains documented as current?

@@ -34,6 +34,27 @@ describe('createPrepRiskView', () => {
     expect(createPrepRiskView(state).summary).toContain('Scout risk: armed traps may attract Scouts next wave');
   });
 
+  it('warns about Inspector citations when late-wave Rumor and reachable evidence align', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.resources.rumor = 12;
+    state.rooms[0][1] = 'treasury';
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.guardZones[0][3] = { row: 0, col: 3, radius: 3, capacity: 1 };
+
+    expect(createPrepRiskView(state).summary)
+      .toContain('Inspector risk: 3 reachable evidence tiles can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave 4');
+  });
+
+  it('keeps Inspector risk quiet before the late-wave Rumor threshold', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.resources.rumor = 11;
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 1 };
+
+    expect(createPrepRiskView(state).summary).not.toContain('Inspector risk');
+  });
+
   it('summarizes open and occupied Lair beds when Lairs exist', () => {
     const state = createInitialGameState();
     state.rooms[0][1] = 'lair';

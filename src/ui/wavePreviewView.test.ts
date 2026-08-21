@@ -38,8 +38,8 @@ describe('wave preview view model', () => {
     const preview = createWavePreviewView(state);
 
     expect(preview.summary).toBe('Next wave: 7 heroes — 2 fighters, 2 thieves, 2 scouts, 1 inspector.');
-    expect(preview.bark).toBe('Bark: The cellar looks organized. An Inspector is coming to find evidence and make it everyone’s problem.');
-    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps, 4 evidence tiles.');
+    expect(preview.bark).toBe('Bark: The cellar looks organized. An Inspector is coming to file Rumor +1 evidence citations before escaping with paperwork.');
+    expect(preview.reason).toBe('Why: Wave 4, effective Rumor 16 after Treasury pressure, 2 Treasuries, 2 armed traps, 4 evidence tiles; Inspector evidence can file Rumor +1 before escape.');
   });
 
   it('counts only reachable specialist targets so disconnected bait does not attract specialists', () => {

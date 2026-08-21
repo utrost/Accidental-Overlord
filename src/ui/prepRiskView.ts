@@ -1,4 +1,4 @@
-import { HERO_ENTRY, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
+import { HERO_ENTRY, calculateRoomWaveRumor, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
 import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
@@ -43,6 +43,12 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
 
   if (state.wave + 1 >= 3 && pressure.reachableArmedTrapCount > 0) {
     parts.push('Scout risk: armed traps may attract Scouts next wave');
+  }
+
+  const nextWave = state.wave + 1;
+  const effectiveRumor = state.resources.rumor + calculateRoomWaveRumor(state.rooms);
+  if (nextWave >= 4 && effectiveRumor >= 12 && pressure.reachableEvidenceCount > 0) {
+    parts.push(`Inspector risk: ${pressure.reachableEvidenceCount} reachable ${pluralize('evidence tile', pressure.reachableEvidenceCount)} can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave ${nextWave}`);
   }
 
   const lairBeds = rooms.lair > 0 ? createLairBedAssignmentView(state) : null;

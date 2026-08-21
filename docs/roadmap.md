@@ -48,7 +48,7 @@ This is intentionally small and still placeholder-heavy, but it has crossed an i
 - **Core loop evidence:** deterministic playtest recipes cover wave-1 starter survival, wave-3 defense depth, wave-4 route depth, wave-5 final hold, and the `run-won` ending. Dogfood launchers open directly into late route-screen/final-hold planning states.
 - **Main product risk:** discoverability/readability, especially late-wave compact guidance. The simulation can produce a win; the player still needs enough legible prompts, tile actions, route cues, and compact controls to understand why the winning route works.
 - **Main engineering risk:** `src/main.ts` still owns much of the Phaser scene wiring, but the important rules and UI copy are already moving into renderer-free seams with tests. Keep reducing scene pressure opportunistically, not through a large rewrite.
-- Inspector v1: from wave 4 at Rumor 12+ with reachable evidence (room/trap/Guard Zone), one Inspector can replace a Fighter slot, inspect evidence, escape with paperwork, and raise Rumor by 2.
+- Inspector v1: from wave 4 at Rumor 12+ with reachable evidence (room/trap/Guard Zone), one Inspector can replace a Fighter slot, file a Rumor +1 citation at evidence, then escape with paperwork for another Rumor +2 if not stopped.
 - **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, or a long campaign. These remain deliberately deferred until the short loop is clearer.
 
 ## Development principle
@@ -237,7 +237,7 @@ Exit criteria:
 - Full saved dungeons, unless Phase 7 explicitly approves a small persistence slice.
 - Level editor.
 - Fancy/custom asset pass beyond readability-first polish.
-- Boss/elite roles and Inspector/Bureaucrat implementation until Phase 5 feedback says the five-wave climax needs them.
+- Boss/elite roles and broader Bureaucrat systems until Phase 5 feedback says the five-wave climax needs them; Inspector v1 is already the current late-wave evidence specialist.
 
 ## Immediate next implementation candidates
 
@@ -275,7 +275,7 @@ Recently landed follow-ups:
 - **Entity presentation seam** — hero/creature sprite, label, pulse, movement offset, and depth specs are tested in `src/phaser/entityPresentation.ts` while Phaser object lifecycles stay keyed through `SpriteRegistry`.
 - **Morale/fleeing spike** — badly hurt fighters now have one scoped morale rule: they can flee toward the entry and raise Rumor if they escape.
 - **Inspector evidence specialist** — Inspectors now appear from wave 4 when Rumor 12+ and reachable evidence exists, file immediate Rumor +1 citations at rooms/traps/Guard Zones, then escape for another Rumor +2 zoning-violation aftermath if not stopped.
-- **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until the contract is playable.
+- **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until late-wave readability says the run needs another climax.
 - **Run-ending states v1** — wave 5 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
 - **Title/start overlay v1** — the prototype opens with a tested premise/start card and terminal win/loss states show one-button restart cards.
 - **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added. A minimal `M` mute/unmute setting now appears in HUD copy.
@@ -299,4 +299,4 @@ Recently landed follow-ups:
 Recommended next order:
 
 1. **Real-device route-screen/final-hold dogfood** — on an actual phone, open `https://simiono.com/overlord/?v=<sha>&dogfood=route-screen` and `?dogfood=final-hold` to verify whether contextual `Tile actions:` plus the Planning window make `RAT`/`GUARD`, `REARM`, and `LAIR` prep legible before starting the next wave.
-2. **Defer new roles/art until guidance feedback lands** — Inspector/Bureaucrat, boss/elite roles, saved dungeons, and custom art should wait until the complete five-wave loop is discoverable enough.
+2. **Defer new roles/art until guidance feedback lands** — boss/elite roles, broader Bureaucrat systems, saved dungeons, and custom art should wait until the complete five-wave loop is discoverable enough.

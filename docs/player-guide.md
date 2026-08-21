@@ -241,7 +241,7 @@ Watch for:
 
 - `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
 - `Hint: ...` after a completed wave — a short nudge from the staged five-wave dogfood recipe, pointing toward depth, Scout counterplay, route screens, or final-hold rearming without requiring the report.
-- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, and reachable armed trap count driving that preview.
+- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count driving that preview. If an Inspector is predicted, the line also reminds you that evidence can file Rumor +1 before escape.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.
 - `REARM nM` on fired traps — Materials needed to fully rearm.
@@ -249,9 +249,9 @@ Watch for:
 - Rat groups bite harder when more than one rat surrounds the same hero; watch for the `SWARM` alert when the bonus bite fires.
 - Guarded goblins hit harder when they ambush heroes inside their home Guard Zone; watch for the `AMBUSH` alert.
 - Orange path — a thief or scout is escaping to the entry.
-- `STEAL`, `DISARM`, `ESCAPE`, `SWARM`, and `AMBUSH` alerts — major specialist and creature-ability events.
+- `STEAL`, `DISARM`, `FILED`, `ESCAPE`, `SWARM`, and `AMBUSH` alerts — major specialist and creature-ability events.
 
-Wave composition is based on wave number, Rumor, reachable Treasury targets, and reachable armed trap targets. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing. Disconnected Treasury/trap bait can still create Rumor/risk, but it will not attract a thief/scout specialist unless the target is reachable from the entry.
+Wave composition is based on wave number, Rumor, reachable Treasury targets, reachable armed trap targets, and reachable evidence. The next-wave preview uses the same planner as wave start, including Treasury Rumor pressure, so if you build more valuable or suspicious rooms you can see the specialist trouble before committing. Disconnected Treasury/trap/evidence bait can still create Rumor/risk, but it will not attract a thief/scout/Inspector specialist unless the target is reachable from the entry.
 
 ## What each hero wants
 
@@ -289,6 +289,19 @@ Counterplay:
 - guard trap approaches
 - rearm fired traps between waves if Materials allow
 
+### Inspector
+
+Inspectors can appear from wave 4 onward when effective Rumor is at least 12 and reachable evidence exists. Evidence means rooms, Spike Trap tiles, or Guard Zone centers.
+
+When an Inspector reaches evidence, it shows `FILED`, immediately adds Rumor +1, then escapes toward the entry with paperwork. If it reaches the entry, it adds another Rumor +2 with zoning-violation aftermath copy.
+
+Counterplay:
+
+- read the `Inspector risk:` prep line before starting late waves
+- guard evidence routes with rats and Guard Zones
+- rearm traps before the Inspector route becomes safe paperwork walking
+- use `SEAL` on redundant branches if they expose evidence without improving defense
+
 ## How to improve after a failed wave
 
 Ask what actually failed:
@@ -298,6 +311,7 @@ Ask what actually failed:
 - **Rats died quickly:** avoid spreading them too thin; use chokepoints and aftermath rewards to rebuild.
 - **A thief escaped:** move Treasury closer to defenders or guard the escape route.
 - **A scout disarmed traps:** protect trap approaches or use traps as bait instead of the only defense.
+- **An Inspector filed evidence:** move defenders onto evidence routes, rearm trap routes, or seal redundant exposed branches before the next wave.
 - **No resources left:** dig more carefully; digging gives Materials but also raises Rumor.
 
 ## Current greybox limits
@@ -307,7 +321,7 @@ This is still a prototype.
 - Rooms are single-tile overlays, not shaped room rectangles yet.
 - Guard Zone capacity is enforced for new assignments.
 - Rats and passive Goblin Stabbers are the current defender creatures.
-- Fighter, Thief, and Scout are the only hero roles.
+- Fighter, Thief, Scout, and Inspector are the current hero roles.
 - Spike Trap is the only trap.
 - There is no save/load; browser reloads and resets discard the current dungeon/run state.
 - There is no music, ambient loop, volume slider, or imported sound pack; only small generated cues for readability, with `M` as a mute/unmute toggle.

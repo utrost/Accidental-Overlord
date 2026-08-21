@@ -41,7 +41,7 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}.`,
+    reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
 }
 
@@ -63,7 +63,7 @@ function createWaveBark({
   reachableTreasuryCount,
   reachableArmedTrapCount,
 }: WaveBarkInput): string {
-  if (inspectorCount > 0) return 'Bark: The cellar looks organized. An Inspector is coming to find evidence and make it everyone’s problem.';
+  if (inspectorCount > 0) return 'Bark: The cellar looks organized. An Inspector is coming to file Rumor +1 evidence citations before escaping with paperwork.';
   if (thiefCount > 0 && scoutCount > 0) {
     return 'Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.';
   }
