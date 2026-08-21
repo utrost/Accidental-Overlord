@@ -45,6 +45,7 @@ Desktop:
 
 - `D` — Dig mode.
 - `V` — Seal mode; close redundant plain corridors for 2 Materials while keeping the Turnip Box reachable.
+- `B` — Door mode; build closed route valves for 2 Materials. Thieves can open them during waves.
 - `R` — Rat mode.
 - `G` — Guard Zone mode.
 - `S` — Spike Trap mode.
@@ -60,7 +61,7 @@ Desktop:
 Compact/mobile uses a command tray:
 
 - Top row: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
-- Tap `BUILD` for `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
+- Tap `BUILD` for `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
 - Tap `MON` for `RAT`.
 - Tap `INFO` for `PAN`; tile inspection still happens by tapping/hovering the map.
 
@@ -98,6 +99,7 @@ Spend them on:
 - Lair tiles
 - Guard Zones
 - Spike Traps
+- Doors
 - rearming fired Spike Traps
 
 Gain them from:
@@ -208,6 +210,18 @@ Lair tiles × 2 + connected Lair bonus + Treasury tiles + Guard Zones
 ```
 
 Every full 4 general attraction can attract a rat after a wave. From wave 2 onward, a guarded Lair plus Treasury/Guard appeal can attract a Goblin Stabber. Passive attraction is capped at 2 creatures per wave. This makes Lairs the habitat, Treasury the bait, and Guard Zones the promise of safety.
+
+
+### Use Doors as thief valves
+
+Doors are a softer version of sealing a corridor.
+
+- Build them in `B` / Door mode on redundant plain corridors.
+- A closed Door blocks normal heroes, so it can push fighters/scouts/inspectors toward your main kill path.
+- Thieves can open a closed Door when they step through it. Once opened, it stays open until the wave ends.
+- You cannot place a Door on the only route to the Turnip Box; there must still be a non-Door path for ordinary heroes.
+
+This makes Doors useful for shaping a backup route or treasury access without creating an absolute wall.
 
 ### Use Treasury as bait and risk
 

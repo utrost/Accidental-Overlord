@@ -88,6 +88,16 @@ describe('createTileFocusView', () => {
       .toBe('Guard Zone 0,1: 1/1 assigned (full; new rats choose another zone or stay unguarded); radius 3.');
   });
 
+  it('describes closed and open Doors as route valves', () => {
+    const state = createInitialGameState();
+    state.doors[10][8] = { state: 'closed' };
+
+    expect(createTileFocusView(state, { row: 10, col: 8 }).message).toContain('Closed Door: blocks most heroes; thieves can open it');
+
+    state.doors[10][8] = { state: 'open' };
+    expect(createTileFocusView(state, { row: 10, col: 8 }).message).toContain('Open Door: passable until the wave ends');
+  });
+
   it('returns a highlight color with every message', () => {
     const state = createInitialGameState();
 

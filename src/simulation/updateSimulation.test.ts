@@ -301,6 +301,33 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'loot-stolen', heroId: 'thief-1', amount: 3, from: { row: 0, col: 2 } });
   });
 
+  it('opens a closed Door when a thief steps through it', () => {
+    const state = createInitialGameState();
+    state.doors[0][1] = { state: 'closed' };
+    state.heroes = [fighter({ id: 'thief-1', kind: 'thief', row: 0, col: 0, objective: { row: 0, col: 2 }, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.thief.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
+    expect(state.doors[0][1]).toEqual({ state: 'open' });
+    expect(events).toContainEqual({ type: 'door-opened', heroId: 'thief-1', at: { row: 0, col: 1 } });
+  });
+
+  it('closes opened Doors after a survived wave', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 1;
+    state.heroesScheduled = 1;
+    state.heroesSpawnedThisWave = 1;
+    state.heroes = [];
+    state.doors[0][1] = { state: 'open' };
+
+    updateSimulation(state, 0);
+
+    expect(state.phase).toBe('wave-complete');
+    expect(state.doors[0][1]).toEqual({ state: 'closed' });
+  });
+
   it('lets a scout disarm an armed Spike Trap and switch to escape objective', () => {
     const state = createInitialGameState();
     state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 1 };

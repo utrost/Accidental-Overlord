@@ -2,7 +2,7 @@ import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
-import { SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
+import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
 import { getProspectiveRoomGroupSize } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
 
@@ -23,6 +23,9 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
   }
   if (command.type === 'seal') {
     return view(`Seal preview: tap to close corridor for ${SEAL_MATERIAL_COST} Materials. Turnip route remains open.`, 0x7fd17f);
+  }
+  if (command.type === 'place-door') {
+    return view(`Door preview: tap to build for ${DOOR_MATERIAL_COST} Materials. Blocks most heroes until a thief opens it.`, 0x7fd17f);
   }
   if (command.type === 'place-room') {
     const definition = roomDefinitions[command.room];
@@ -52,6 +55,7 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
 function createActionPrefix(state: GameState, command: PlacementCommand): string {
   if (command.type === 'dig') return 'Dig preview';
   if (command.type === 'seal') return 'Seal preview';
+  if (command.type === 'place-door') return 'Door preview';
   if (command.type === 'place-room') return `${roomLabel(command.room)} preview`;
   if (command.type === 'place-guard-zone') return 'Guard preview';
   if (command.type === 'place-trap') return `${trapDefinitions[command.trap].label} preview`;

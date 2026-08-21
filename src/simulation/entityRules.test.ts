@@ -70,6 +70,20 @@ describe('renderer-free entity rules', () => {
     expect(getNextHeroStepToward(state, hero({ kind: 'fighter' }), target)).toEqual({ row: 0, col: 1 });
   });
 
+  it('lets thieves path through closed Doors while fighters route around them', () => {
+    const state = createInitialGameState();
+    state.tiles[1][0].kind = 'dug';
+    state.tiles[1][1].kind = 'dug';
+    state.tiles[1][2].kind = 'dug';
+    state.doors[0][1] = { state: 'closed' };
+
+    const fighter = hero({ kind: 'fighter', row: 0, col: 0, objective: { row: 0, col: 2 } });
+    const thief = hero({ kind: 'thief', row: 0, col: 0, objective: { row: 0, col: 2 } });
+
+    expect(getNextHeroStepToward(state, fighter, fighter.objective)).toEqual({ row: 1, col: 0 });
+    expect(getNextHeroStepToward(state, thief, thief.objective)).toEqual({ row: 0, col: 1 });
+  });
+
   it('detects when a guarded creature should return home', () => {
     const guardedRat: CreatureState = { id: 'rat-1', kind: 'rat', row: 0, col: 5, hp: 5, cooldown: 0, home: { row: 0, col: 2, radius: 3, capacity: 1 } };
     const homeRat: CreatureState = { ...guardedRat, row: 0, col: 2 };

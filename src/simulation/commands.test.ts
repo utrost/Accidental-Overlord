@@ -93,6 +93,21 @@ describe('applyGameCommand', () => {
     expect(state.resources.materials).toBe(12 - roomDefinitions.treasury.materialCost - GUARD_ZONE_MATERIAL_COST - trapDefinitions['spike-trap'].materialCost);
   });
 
+  it('places a closed Door by spending materials', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 2;
+
+    const result = applyGameCommand(state, { type: 'place-door', row: 10, col: 8 });
+
+    expect(result).toEqual({
+      ok: true,
+      message: 'Door built. -2 Materials. Closed to most heroes; thieves can open it during a wave.',
+      events: [{ type: 'message', text: 'Door built. -2 Materials. Closed to most heroes; thieves can open it during a wave.' }],
+    });
+    expect(state.doors[10][8]).toEqual({ state: 'closed' });
+    expect(state.resources.materials).toBe(0);
+  });
+
   it('describes connected Treasury clusters and their wave pressure when expanding a vault', () => {
     const state = createInitialGameState();
     state.resources.materials = 8;

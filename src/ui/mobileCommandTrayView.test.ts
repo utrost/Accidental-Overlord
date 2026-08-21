@@ -14,7 +14,7 @@ describe('mobile command tray view', () => {
     const tray = createMobileCommandTrayView({ mode: 'lair', activeCategory: 'build' });
 
     expect(tray.helper).toContain('Build');
-    expect(tray.actions.map(action => action.label)).toEqual(['DIG', 'SEAL', 'TRAP', 'GUARD', 'TRES', 'LAIR']);
+    expect(tray.actions.map(action => action.label)).toEqual(['DIG', 'SEAL', 'DOOR', 'TRAP', 'GUARD', 'TRES', 'LAIR']);
     expect(tray.actions.find(action => action.id === 'lair')).toMatchObject({ active: true, nextMode: 'lair' });
   });
 

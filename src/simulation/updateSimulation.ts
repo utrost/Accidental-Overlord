@@ -153,12 +153,20 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
         hero.row = next.row;
         hero.col = next.col;
         events.push({ type: 'hero-moved', heroId: hero.id, to: next });
+        openDoorIfHeroCan(state, hero, events);
         if (!processScoutObjective(state, hero, events)) triggerTrapOnHeroTile(state, hero, events);
       } else {
         events.push({ type: 'message', text: 'A hero is lost; your maze is doing actual work.' });
       }
     }
   }
+}
+
+function openDoorIfHeroCan(state: GameState, hero: HeroState, events: SimEvent[]): void {
+  const door = state.doors[hero.row]?.[hero.col];
+  if (!door || door.state === 'open' || hero.kind !== 'thief') return;
+  door.state = 'open';
+  events.push({ type: 'door-opened', heroId: hero.id, at: { row: hero.row, col: hero.col } });
 }
 
 function processHeroEscape(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
@@ -337,6 +345,8 @@ function completeWaveIfReady(state: GameState, events: SimEvent[]) {
   const result = finishWave(state.resources, state.stats, state.wave);
   if (!result.completed) return;
 
+  closeAllDoors(state);
+
   state.phase = state.wave >= 5 ? 'run-won' : 'wave-complete';
   const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
@@ -348,4 +358,12 @@ function completeWaveIfReady(state: GameState, events: SimEvent[]) {
   events.push(...attraction.events);
   const attractionText = attraction.attracted > 0 ? ` ${attraction.message}` : '';
   events.push({ type: 'message', text: `${result.message}${attractionText} Press SPACE for the next wave.` });
+}
+
+function closeAllDoors(state: GameState): void {
+  for (const row of state.doors) {
+    for (const door of row) {
+      if (door) door.state = 'closed';
+    }
+  }
 }

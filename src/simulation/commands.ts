@@ -12,7 +12,7 @@ import {
 import type { GameCommand, SimEvent } from './events';
 import type { CreatureState, EntityId, GameState } from './state';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
-import { SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
+import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -55,6 +55,12 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
     placeTrap(state.traps, state.tiles, state.resources, command.row, command.col, command.trap);
     const definition = trapDefinitions[command.trap];
     return success(`${definition.label} armed. -${definition.materialCost} materials. Triggers once, then can be manually rearmed for ${definition.resetCost?.materials ?? 0} materials after firing.`);
+  }
+
+  if (command.type === 'place-door') {
+    state.doors[command.row][command.col] = { state: 'closed' };
+    state.resources.materials -= DOOR_MATERIAL_COST;
+    return success(`Door built. -${DOOR_MATERIAL_COST} Materials. Closed to most heroes; thieves can open it during a wave.`);
   }
 
   if (command.type === 'rearm-trap') {
@@ -154,5 +160,5 @@ function failure(reason: PlacementFailureReason, message: string): CommandResult
 }
 
 function isPlacementCommand(command: GameCommand): command is PlacementCommand {
-  return ['dig', 'seal', 'place-room', 'place-guard-zone', 'place-trap', 'rearm-trap', 'place-creature'].includes(command.type);
+  return ['dig', 'seal', 'place-room', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'place-creature'].includes(command.type);
 }

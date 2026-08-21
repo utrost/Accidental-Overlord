@@ -115,6 +115,35 @@ describe('placement validation', () => {
     expect(validatePlacement(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' })).toEqual({ ok: false, reason: 'insufficient-materials' });
   });
 
+  it('allows Door placement only on plain dug corridors with enough materials', () => {
+    const state = stateWithMaterials(2);
+
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 8 })).toEqual({ ok: true });
+
+    state.doors[10][8] = { state: 'closed' };
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 8 })).toEqual({ ok: false, reason: 'door-already-present' });
+
+    state.doors[10][8] = null;
+    state.resources.materials = 1;
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 9 })).toEqual({ ok: false, reason: 'insufficient-materials' });
+    expect(validatePlacement(state, { type: 'place-door', row: 2, col: 2 })).toEqual({ ok: false, reason: 'not-dug' });
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 10 })).toEqual({ ok: false, reason: 'heart-tile' });
+  });
+
+  it('rejects Door placement on built, occupied, or only-route tiles', () => {
+    const state = stateWithMaterials(2);
+    state.rooms[10][8] = 'lair';
+    state.traps[10][9] = { kind: 'spike-trap', usesRemaining: 1 };
+    state.guardZones[11][10] = { row: 11, col: 10, radius: 3, capacity: 1 };
+    state.creatures.push({ id: 'rat-1', kind: 'rat', row: 0, col: 2, hp: 3, cooldown: 0 });
+
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 8 })).toEqual({ ok: false, reason: 'room-already-present' });
+    expect(validatePlacement(state, { type: 'place-door', row: 10, col: 9 })).toEqual({ ok: false, reason: 'trap-already-present' });
+    expect(validatePlacement(state, { type: 'place-door', row: 11, col: 10 })).toEqual({ ok: false, reason: 'guard-zone-already-present' });
+    expect(validatePlacement(state, { type: 'place-door', row: 0, col: 2 })).toEqual({ ok: false, reason: 'creature-already-present' });
+    expect(validatePlacement(state, { type: 'place-door', row: 0, col: 1 })).toEqual({ ok: false, reason: 'turnip-route-blocked' });
+  });
+
   it('validates rat placement against terrain, capacity, duplicates, and loot', () => {
     const state = createInitialGameState();
 

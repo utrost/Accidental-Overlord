@@ -23,8 +23,8 @@ describe('createSelectedTileActionsView', () => {
 
     const view = createSelectedTileActionsView(state, { row: 10, col: 8 }, { compact: true });
 
-    expect(view.summary).toBe('Tile actions: SEAL · TRAP · GUARD · TRES · LAIR · RAT');
-    expect(view.actions.map(action => action.id)).toEqual(['seal', 'trap', 'guard', 'treasury', 'lair', 'rat']);
+    expect(view.summary).toBe('Tile actions: SEAL · DOOR · TRAP · GUARD · TRES · LAIR · RAT');
+    expect(view.actions.map(action => action.id)).toEqual(['seal', 'door', 'trap', 'guard', 'treasury', 'lair', 'rat']);
     expect(view.actions.find(action => action.id === 'seal')?.hint).toBe('tap to close corridor for 2 Materials');
     expect(view.actions.find(action => action.id === 'rat')?.hint).toContain('tap to station');
   });
@@ -56,6 +56,16 @@ describe('createSelectedTileActionsView', () => {
     expect(roomView.summary).toBe('Tile actions: INSPECT');
     expect(roomView.actions.map(action => action.id)).toEqual(['inspect']);
     expect(trapView.actions.map(action => action.id)).toEqual(['inspect']);
+  });
+
+  it('lists DOOR as a valid contextual build action for redundant plain corridors', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 2;
+
+    const view = createSelectedTileActionsView(state, { row: 10, col: 8 });
+
+    expect(view.summary).toContain('DOOR');
+    expect(view.actions).toContainEqual(expect.objectContaining({ id: 'door', label: 'DOOR', mode: 'door' }));
   });
 
   it('returns a quiet summary when nothing is currently actionable', () => {

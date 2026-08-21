@@ -21,6 +21,7 @@ export type PlacementCommand = Extract<
   | { type: 'place-room' }
   | { type: 'place-guard-zone' }
   | { type: 'place-trap' }
+  | { type: 'place-door' }
   | { type: 'rearm-trap' }
   | { type: 'place-creature' }
 >;
@@ -40,6 +41,7 @@ export type PlacementFailureReason =
   | 'creature-already-present'
   | 'room-already-present'
   | 'trap-already-present'
+  | 'door-already-present'
   | 'no-trap-present'
   | 'trap-already-armed'
   | 'guard-zone-already-present'
@@ -62,6 +64,7 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
   'creature-already-present': 'A creature is already stationed there.',
   'room-already-present': 'A room already occupies that tile.',
   'trap-already-present': 'A trap is already armed on that tile.',
+  'door-already-present': 'A door already controls that corridor.',
   'no-trap-present': 'No trap is present on that tile.',
   'trap-already-armed': 'That trap is already armed.',
   'guard-zone-already-present': 'A Guard Zone already marks that tile.',
@@ -69,6 +72,7 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
 };
 
 export const SEAL_MATERIAL_COST = 2;
+export const DOOR_MATERIAL_COST = 2;
 
 export function describePlacementFailure(reason: PlacementFailureReason): string {
   return placementFailureMessages[reason];
@@ -99,6 +103,7 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
   if (command.type === 'place-room') return validateRoom(state, command.row, command.col, command.room);
   if (command.type === 'place-guard-zone') return validateGuardZone(state, command.row, command.col);
   if (command.type === 'place-trap') return validateTrap(state, command.row, command.col, command.trap);
+  if (command.type === 'place-door') return validateDoor(state, command.row, command.col);
   return fail('out-of-bounds');
 }
 
@@ -116,6 +121,7 @@ function validateSeal(state: GameState, row: number, col: number): PlacementResu
   if (state.rooms[row][col] !== null) return fail('room-already-present');
   if (state.traps[row][col] !== null) return fail('trap-already-present');
   if (state.guardZones[row][col] !== null) return fail('guard-zone-already-present');
+  if (state.doors[row][col] !== null) return fail('door-already-present');
   if (state.creatures.some(creature => creature.row === row && creature.col === col)) return fail('creature-already-present');
   if (state.heroes.some(hero => hero.row === row && hero.col === col)) return fail('creature-already-present');
   if (state.resources.materials < SEAL_MATERIAL_COST) return fail('insufficient-materials');
@@ -155,6 +161,25 @@ function validateGuardZone(state: GameState, row: number, col: number): Placemen
   return { ok: true };
 }
 
+
+function validateDoor(state: GameState, row: number, col: number): PlacementResult {
+  if (state.rooms[row][col] !== null) return fail('room-already-present');
+  if (state.traps[row][col] !== null) return fail('trap-already-present');
+  if (state.guardZones[row][col] !== null) return fail('guard-zone-already-present');
+  if (state.doors[row][col] !== null) return fail('door-already-present');
+  if (state.creatures.some(creature => creature.row === row && creature.col === col)) return fail('creature-already-present');
+  if (state.heroes.some(hero => hero.row === row && hero.col === col)) return fail('creature-already-present');
+  if (state.resources.materials < DOOR_MATERIAL_COST) return fail('insufficient-materials');
+  if (!turnipRouteRemainsOpenWithDoor(state, row, col)) return fail('turnip-route-blocked');
+  return { ok: true };
+}
+
+function turnipRouteRemainsOpenWithDoor(state: GameState, doorRow: number, doorCol: number): boolean {
+  const tiles = state.tiles.map(row => row.map(tile => ({ ...tile })));
+  tiles[doorRow][doorCol].kind = 'rock';
+  return findPath(tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col).length > 0;
+}
+
 function validateTrap(state: GameState, row: number, col: number, trap: TrapKind): PlacementResult {
   if (state.traps[row][col] !== null) return fail('trap-already-present');
   if (state.resources.materials < trapDefinitions[trap].materialCost) return fail('insufficient-materials');
@@ -188,6 +213,7 @@ function describeMaterialShortage(state: GameState, command: PlacementCommand): 
 
 function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
   if (command.type === 'seal') return SEAL_MATERIAL_COST;
+  if (command.type === 'place-door') return DOOR_MATERIAL_COST;
   if (command.type === 'place-room') return roomDefinitions[command.room].materialCost;
   if (command.type === 'place-guard-zone') return GUARD_ZONE_MATERIAL_COST;
   if (command.type === 'place-trap') return trapDefinitions[command.trap].materialCost;
@@ -212,6 +238,7 @@ function describeDugTerrainRequirement(command: PlacementCommand): string {
   if (command.type === 'place-room') return `Need dug earth for a ${roomDefinitions[command.room].label}.`;
   if (command.type === 'place-guard-zone') return 'Need dug earth for a Guard Zone.';
   if (command.type === 'place-trap') return `Need dug earth for a ${trapDefinitions[command.trap].label}.`;
+  if (command.type === 'place-door') return 'Need dug earth for a Door.';
   if (command.type === 'place-creature') return `Need dug earth for a ${creatureDefinitions[command.creature].label}.`;
   return describePlacementFailure('not-dug');
 }

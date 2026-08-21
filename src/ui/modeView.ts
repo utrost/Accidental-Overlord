@@ -2,7 +2,7 @@ import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { GUARD_ZONE_MATERIAL_COST, getRatCapacity, type RoomGrid } from '../gameLogic';
-import { SEAL_MATERIAL_COST } from '../simulation/placement';
+import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST } from '../simulation/placement';
 import type { HudMode } from './hudView';
 import type { PlayerPlacementMode } from './playerPlacementCommand';
 
@@ -14,7 +14,7 @@ export type ModeMessageContext = {
 };
 
 export type MobileCommandCategory = 'build' | 'monsters' | 'info';
-export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
 
 export type TouchControlAction =
   | { type: 'category'; category: MobileCommandCategory }
@@ -35,7 +35,7 @@ export type MobileCommandTrayView = {
   helper: string;
 };
 
-const placementModes = new Set<Mode>(['dig', 'seal', 'rat', 'guard', 'trap', 'treasury', 'lair']);
+const placementModes = new Set<Mode>(['dig', 'seal', 'door', 'rat', 'guard', 'trap', 'treasury', 'lair']);
 
 export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
   return placementModes.has(mode) ? mode as PlayerPlacementMode : undefined;
@@ -44,6 +44,7 @@ export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
 export function createModeMessage(mode: Mode, context: ModeMessageContext): string {
   if (mode === 'dig') return 'Dig mode: tap/drag rock to carve corridors.';
   if (mode === 'seal') return `Seal mode: tap redundant plain corridors to close them (${SEAL_MATERIAL_COST} materials). Turnip route must stay open.`;
+  if (mode === 'door') return `Door mode: tap redundant corridors to add a route valve (${DOOR_MATERIAL_COST} materials). Thieves can open closed Doors.`;
   if (mode === 'rat') {
     return `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${context.creatureCount}/${context.creatureCapacity}.`;
   }
@@ -101,6 +102,7 @@ function createCategoryActions(category: MobileCommandCategory, mode: Mode): Tou
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
     { id: 'seal', label: 'SEAL', active: mode === 'seal', nextMode: 'seal' },
+    { id: 'door', label: 'DOOR', active: mode === 'door', nextMode: 'door' },
     { id: 'trap', label: 'TRAP', active: mode === 'trap', nextMode: 'trap' },
     { id: 'guard', label: 'GUARD', active: mode === 'guard', nextMode: 'guard' },
     { id: 'treasury', label: 'TRES', active: mode === 'treasury', nextMode: 'treasury' },
@@ -109,7 +111,7 @@ function createCategoryActions(category: MobileCommandCategory, mode: Mode): Tou
 }
 
 function createCategoryHelper(category: MobileCommandCategory): string {
-  if (category === 'build') return 'Build: choose Dig, Seal, room, trap, or guard, then tap the map.';
+  if (category === 'build') return 'Build: choose Dig, Seal, Door, room, trap, or guard, then tap the map.';
   if (category === 'monsters') return 'Monsters: choose a creature, then tap a dug tile or Lair support tile.';
   return 'Info: pan the map, then tap tiles to inspect routes, rooms, and danger.';
 }

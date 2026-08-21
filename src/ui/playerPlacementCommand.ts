@@ -5,7 +5,7 @@ import type { CommandResult } from '../simulation/commands';
 import type { PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
 
-export type PlayerPlacementMode = 'dig' | 'seal' | 'rat' | 'guard' | 'trap' | RoomKind;
+export type PlayerPlacementMode = 'dig' | 'seal' | 'door' | 'rat' | 'guard' | 'trap' | RoomKind;
 
 export function createPlayerPlacementCommand(
   state: GameState,
@@ -14,6 +14,7 @@ export function createPlayerPlacementCommand(
 ): PlacementCommand {
   if (mode === 'dig') return { type: 'dig', row: tile.row, col: tile.col };
   if (mode === 'seal') return { type: 'seal', row: tile.row, col: tile.col };
+  if (mode === 'door') return { type: 'place-door', row: tile.row, col: tile.col };
   if (mode === 'rat') return { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' };
   if (mode === 'guard') return { type: 'place-guard-zone', row: tile.row, col: tile.col };
   if (mode === 'trap') {

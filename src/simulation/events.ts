@@ -8,6 +8,7 @@ export type GameCommand =
   | { type: 'place-room'; row: number; col: number; room: RoomKind }
   | { type: 'place-guard-zone'; row: number; col: number }
   | { type: 'place-trap'; row: number; col: number; trap: TrapKind }
+  | { type: 'place-door'; row: number; col: number }
   | { type: 'rearm-trap'; row: number; col: number }
   | { type: 'place-creature'; row: number; col: number; creature: CreatureKind }
   | { type: 'start-wave' }
@@ -21,6 +22,7 @@ export type SimEvent =
   | { type: 'hero-fleeing'; heroId: EntityId; heroKind: HeroKind; at: GridPoint; hp: number }
   | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number }
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }
+  | { type: 'door-opened'; heroId: EntityId; at: GridPoint }
   | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number }
   | { type: 'hero-escaped'; heroId: EntityId; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }

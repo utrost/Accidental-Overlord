@@ -9,8 +9,10 @@ export type RoomKind = 'treasury' | 'lair';
 export type TrapKind = TrapContentId;
 export type RoomCell = RoomKind | null;
 export type TrapCell = { kind: TrapKind; usesRemaining: number } | null;
+export type DoorCell = { state: 'closed' | 'open' } | null;
 export type RoomGrid = RoomCell[][];
 export type TrapGrid = TrapCell[][];
+export type DoorGrid = DoorCell[][];
 export type RoomCounts = Record<RoomKind, number>;
 export type GuardZone = { row: number; col: number; radius: number; capacity: number };
 export type GuardZoneCell = GuardZone | null;
@@ -158,6 +160,10 @@ export function createInitialRooms(): RoomGrid {
 }
 
 export function createInitialTraps(): TrapGrid {
+  return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
+}
+
+export function createInitialDoors(): DoorGrid {
   return Array.from({ length: ROWS }, () => Array.from({ length: COLS }, () => null));
 }
 

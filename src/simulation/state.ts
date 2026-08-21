@@ -7,6 +7,8 @@ import {
   createInitialRunStats,
   createInitialTiles,
   createInitialTraps,
+  createInitialDoors,
+  type DoorGrid,
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
@@ -48,6 +50,7 @@ export type GameState = {
   tiles: Tile[][];
   rooms: RoomGrid;
   traps: TrapGrid;
+  doors: DoorGrid;
   guardZones: GuardZoneGrid;
   resources: Resources;
   stats: RunStats;
@@ -65,6 +68,7 @@ export function createInitialGameState(): GameState {
     tiles: createInitialTiles(),
     rooms: createInitialRooms(),
     traps: createInitialTraps(),
+    doors: createInitialDoors(),
     guardZones: createInitialGuardZones(),
     resources: createInitialResources(),
     stats: createInitialRunStats(),

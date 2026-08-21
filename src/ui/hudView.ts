@@ -12,7 +12,7 @@ import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
 
-export type HudMode = 'dig' | 'seal' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;
@@ -70,7 +70,7 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
         ...(prepRiskSummary ? [prepRiskSummary] : []),
         ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
         ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
-        `D: dig   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   ${audio.hint}   ${audio.label}   C: reset`,
+        `D: dig   V: seal   B: door   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   ${audio.hint}   ${audio.label}   C: reset`,
       ];
 }
 

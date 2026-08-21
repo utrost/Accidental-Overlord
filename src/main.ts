@@ -14,6 +14,7 @@ import {
   createInitialRunStats,
   createInitialTiles,
   createInitialTraps,
+  createInitialDoors,
   createWavePlan,
   findPath,
   nextCameraZoomFromPinch,
@@ -21,6 +22,7 @@ import {
   type GridPoint,
   type GuardZone,
   type GuardZoneGrid,
+  type DoorGrid,
   type HeroKind,
   type Resources,
   type RoomGrid,
@@ -76,6 +78,7 @@ class GameScene extends Phaser.Scene {
   private rooms: RoomGrid = [];
   private traps: TrapGrid = [];
   private guardZones: GuardZoneGrid = [];
+  private doors: DoorGrid = [];
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
   private focusGraphics!: Phaser.GameObjects.Graphics;
@@ -138,6 +141,7 @@ class GameScene extends Phaser.Scene {
     this.tiles = createInitialTiles();
     this.rooms = createInitialRooms();
     this.traps = createInitialTraps();
+    this.doors = createInitialDoors();
     this.guardZones = createInitialGuardZones();
     this.configureCamera();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -209,6 +213,7 @@ class GameScene extends Phaser.Scene {
     this.tiles = state.tiles;
     this.rooms = state.rooms;
     this.traps = state.traps;
+    this.doors = state.doors;
     this.guardZones = state.guardZones;
     this.resources = state.resources;
     this.stats = state.stats;
@@ -547,6 +552,7 @@ class GameScene extends Phaser.Scene {
       tiles: this.tiles,
       rooms: this.rooms,
       traps: this.traps,
+      doors: this.doors,
       guardZones: this.guardZones,
       resources: this.resources,
       stats: this.stats,
@@ -589,6 +595,11 @@ class GameScene extends Phaser.Scene {
         this.showAlert(event.at.row, event.at.col, `-${event.damage}`);
         this.cameras.main.shake(50, 0.002);
         this.redrawTiles();
+      } else if (event.type === 'door-opened') {
+        this.showAlert(event.at.row, event.at.col, 'OPEN');
+        this.message = 'Thief opened a Door. It stays open until the wave ends.';
+        this.redrawTiles();
+        this.drawPathPreview();
       } else if (event.type === 'trap-disarmed') {
         const sprite = this.heroSprites.get(event.heroId);
         if (sprite) this.repaintHeroSprite(event.heroId, { fillColor: heroDefinitions.scout.presentation.color, strokeColor: 0xffffff });
@@ -691,6 +702,22 @@ class GameScene extends Phaser.Scene {
           this.tileGraphics.fillStyle(roomColor, 0.5).lineStyle(2, roomOutline, 0.9);
           this.drawDiamond(this.tileGraphics, pos.x, pos.y - 2, TILE_W * 0.62, TILE_H * 0.62);
           this.addTileSprite(roomDefinition.presentation.assetKey ?? '', row, col, -12, 1, 160);
+        }
+
+        const door = this.doors[row]?.[col];
+        if (door) {
+          this.tileGraphics.fillStyle(door.state === 'closed' ? 0x7b4bc4 : 0xb889ff, door.state === 'closed' ? 0.62 : 0.34)
+            .lineStyle(2, 0xf1ddff, door.state === 'closed' ? 0.95 : 0.64);
+          this.drawDiamond(this.tileGraphics, pos.x, pos.y - 1, TILE_W * 0.46, TILE_H * 0.24);
+          const label = this.add.text(pos.x, pos.y + 10, door.state === 'closed' ? 'DOOR' : 'OPEN', {
+            fontFamily: 'monospace',
+            fontSize: '9px',
+            color: '#f1ddff',
+            stroke: '#241a20',
+            strokeThickness: 3,
+          }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 172));
+          this.uiCamera.ignore(label);
+          this.tileSprites.push(label);
         }
 
         const trap = this.traps[row]?.[col];
