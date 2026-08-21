@@ -15,7 +15,7 @@ export function getNextStepToward(tiles: Tile[][], start: GridPoint, target: Gri
   return path.length > 1 ? path[1] : null;
 }
 
-export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps' | 'doors'>, hero: HeroState, target: GridPoint): GridPoint | null {
+export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps' | 'doors' | 'wave'>, hero: HeroState, target: GridPoint): GridPoint | null {
   const path = findGridPath({
     start: hero,
     goal: target,
@@ -27,10 +27,14 @@ export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps' |
   return path.length > 1 ? path[1] : null;
 }
 
-function canHeroPassDoor(state: Pick<GameState, 'doors'>, hero: HeroState, point: GridPoint): boolean {
+export function canHeroOpenDoor(state: Pick<GameState, 'wave'>, hero: HeroState): boolean {
+  return hero.kind === 'thief' || (hero.kind === 'fighter' && state.wave >= 4);
+}
+
+function canHeroPassDoor(state: Pick<GameState, 'doors' | 'wave'>, hero: HeroState, point: GridPoint): boolean {
   const door = state.doors[point.row]?.[point.col];
   if (!door || door.state === 'open') return true;
-  return hero.kind === 'thief';
+  return canHeroOpenDoor(state, hero);
 }
 
 function getHeroMovementCost(state: Pick<GameState, 'traps'>, hero: HeroState, point: GridPoint, target: GridPoint): number {

@@ -60,7 +60,7 @@ export function applyGameCommand(state: GameState, command: GameCommand, options
   if (command.type === 'place-door') {
     state.doors[command.row][command.col] = { state: 'closed' };
     state.resources.materials -= DOOR_MATERIAL_COST;
-    return success(`Door built. -${DOOR_MATERIAL_COST} Materials. Closed to most heroes; thieves can open it during a wave.`);
+    return success(`Door built. -${DOOR_MATERIAL_COST} Materials. Closed to most heroes; thieves and wave-4 veteran fighters can open it during a wave.`);
   }
 
   if (command.type === 'rearm-trap') {

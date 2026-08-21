@@ -4,7 +4,7 @@ import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../c
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
-import { getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import { canHeroOpenDoor, getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { getRatEngagementLimitAt } from './corridorRules';
 import { attractMonstersAfterWave } from './monsterAttraction';
 import { resolveActiveHeroObjective } from './objectives';
@@ -164,9 +164,9 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
 
 function openDoorIfHeroCan(state: GameState, hero: HeroState, events: SimEvent[]): void {
   const door = state.doors[hero.row]?.[hero.col];
-  if (!door || door.state === 'open' || hero.kind !== 'thief') return;
+  if (!door || door.state === 'open' || !canHeroOpenDoor(state, hero)) return;
   door.state = 'open';
-  events.push({ type: 'door-opened', heroId: hero.id, at: { row: hero.row, col: hero.col } });
+  events.push({ type: 'door-opened', heroId: hero.id, heroKind: hero.kind, at: { row: hero.row, col: hero.col } });
 }
 
 function processHeroEscape(state: GameState, hero: HeroState, events: SimEvent[]): boolean {

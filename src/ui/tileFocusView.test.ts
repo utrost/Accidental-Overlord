@@ -92,7 +92,7 @@ describe('createTileFocusView', () => {
     const state = createInitialGameState();
     state.doors[10][8] = { state: 'closed' };
 
-    expect(createTileFocusView(state, { row: 10, col: 8 }).message).toContain('Closed Door: blocks most heroes; thieves can open it');
+    expect(createTileFocusView(state, { row: 10, col: 8 }).message).toContain('Closed Door: blocks most heroes; thieves and wave-4 veteran fighters can open it');
 
     state.doors[10][8] = { state: 'open' };
     expect(createTileFocusView(state, { row: 10, col: 8 }).message).toContain('Open Door: passable until the wave ends');

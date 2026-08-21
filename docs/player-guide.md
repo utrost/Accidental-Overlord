@@ -45,7 +45,7 @@ Desktop:
 
 - `D` — Dig mode.
 - `V` — Seal mode; close redundant plain corridors for 2 Materials while keeping the Turnip Box reachable.
-- `B` — Door mode; build closed route valves for 2 Materials. Thieves can open them during waves.
+- `B` — Door mode; build closed route valves for 2 Materials. Thieves and wave-4 veteran fighters can open them during waves.
 - `R` — Rat mode.
 - `G` — Guard Zone mode.
 - `S` — Spike Trap mode.
@@ -212,14 +212,14 @@ Lair tiles × 2 + connected Lair bonus + Treasury tiles + Guard Zones
 Every full 4 general attraction can attract a rat after a wave. From wave 2 onward, a guarded Lair plus Treasury/Guard appeal can attract a Goblin Stabber. Passive attraction is capped at 2 creatures per wave. This makes Lairs the habitat, Treasury the bait, and Guard Zones the promise of safety.
 
 
-### Use Doors as thief valves
+### Use Doors as route valves
 
 Doors are a softer version of sealing a corridor.
 
 - Build them in `B` / Door mode on redundant plain corridors.
-- A closed Door blocks normal heroes, so it can push fighters/scouts/inspectors toward your main kill path.
-- Thieves can open a closed Door when they step through it. Once opened, it stays open until the wave ends.
-- You cannot place a Door on the only route to the Turnip Box; there must still be a non-Door path for ordinary heroes.
+- A closed Door blocks early fighters, scouts, and inspectors, so it can push them toward your main kill path.
+- Thieves can pick open a closed Door, and wave-4 veteran fighters can bash one open when they step through it. Once opened, it stays open until the wave ends.
+- You cannot place a Door on the only route to the Turnip Box; there must still be a non-Door path for ordinary early heroes.
 
 This makes Doors useful for shaping a backup route or treasury access without creating an absolute wall.
 

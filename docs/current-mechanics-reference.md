@@ -45,7 +45,7 @@ Desktop:
 
 - `D` — Dig mode.
 - `V` — Seal mode; close redundant plain corridors for 2 Materials while preserving the hero route to the Turnip Box.
-- `B` — Door mode; build closed route valves on redundant plain corridors for 2 Materials. Thieves can open them during waves.
+- `B` — Door mode; build closed route valves on redundant plain corridors for 2 Materials. Thieves and wave-4 veteran fighters can open them during waves.
 - `R` — Rat placement mode.
 - `S` — Spike Trap placement mode.
 - `G` — Guard Zone mode.
@@ -224,9 +224,9 @@ Building a Door:
 
 Closed Doors:
 
-- block Fighters, Scouts, and Inspectors for pathfinding
-- can be crossed by Thieves
-- switch to `open` when a Thief steps through them
+- block early Fighters, Scouts, and Inspectors for pathfinding
+- can be crossed by Thieves and by veteran Fighters from wave 4 onward
+- switch to `open` when an eligible opener steps through them
 
 Open Doors:
 

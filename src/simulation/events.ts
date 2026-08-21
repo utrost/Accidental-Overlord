@@ -22,7 +22,7 @@ export type SimEvent =
   | { type: 'hero-fleeing'; heroId: EntityId; heroKind: HeroKind; at: GridPoint; hp: number }
   | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number }
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }
-  | { type: 'door-opened'; heroId: EntityId; at: GridPoint }
+  | { type: 'door-opened'; heroId: EntityId; heroKind: HeroKind; at: GridPoint }
   | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number }
   | { type: 'hero-escaped'; heroId: EntityId; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }

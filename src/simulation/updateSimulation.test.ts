@@ -310,7 +310,36 @@ describe('updateSimulation', () => {
 
     expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
     expect(state.doors[0][1]).toEqual({ state: 'open' });
-    expect(events).toContainEqual({ type: 'door-opened', heroId: 'thief-1', at: { row: 0, col: 1 } });
+    expect(events).toContainEqual({ type: 'door-opened', heroId: 'thief-1', heroKind: 'thief', at: { row: 0, col: 1 } });
+  });
+
+  it('opens a closed Door when a wave-4 veteran fighter bashes through it', () => {
+    const state = createInitialGameState();
+    state.wave = 4;
+    state.doors[0][1] = { state: 'closed' };
+    state.heroes = [fighter({ id: 'fighter-1', kind: 'fighter', row: 0, col: 0, objective: { row: 0, col: 2 }, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 0, col: 1 });
+    expect(state.doors[0][1]).toEqual({ state: 'open' });
+    expect(events).toContainEqual({ type: 'door-opened', heroId: 'fighter-1', heroKind: 'fighter', at: { row: 0, col: 1 } });
+  });
+
+  it('keeps early fighters from opening closed Doors before wave 4', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.tiles[1][0].kind = 'dug';
+    state.tiles[1][1].kind = 'dug';
+    state.tiles[1][2].kind = 'dug';
+    state.doors[0][1] = { state: 'closed' };
+    state.heroes = [fighter({ id: 'fighter-1', kind: 'fighter', row: 0, col: 0, objective: { row: 0, col: 2 }, progress: 0 })];
+
+    const events = updateSimulation(state, 1 / heroDefinitions.fighter.moveRate);
+
+    expect(state.heroes[0]).toMatchObject({ row: 1, col: 0 });
+    expect(state.doors[0][1]).toEqual({ state: 'closed' });
+    expect(events).not.toContainEqual({ type: 'door-opened', heroId: 'fighter-1', heroKind: 'fighter', at: { row: 0, col: 1 } });
   });
 
   it('closes opened Doors after a survived wave', () => {

@@ -25,7 +25,7 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
     return view(`Seal preview: tap to close corridor for ${SEAL_MATERIAL_COST} Materials. Turnip route remains open.`, 0x7fd17f);
   }
   if (command.type === 'place-door') {
-    return view(`Door preview: tap to build for ${DOOR_MATERIAL_COST} Materials. Blocks most heroes until a thief opens it.`, 0x7fd17f);
+    return view(`Door preview: tap to build for ${DOOR_MATERIAL_COST} Materials. Blocks most heroes until a thief or wave-4 veteran fighter opens it.`, 0x7fd17f);
   }
   if (command.type === 'place-room') {
     const definition = roomDefinitions[command.room];

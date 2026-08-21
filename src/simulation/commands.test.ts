@@ -101,8 +101,8 @@ describe('applyGameCommand', () => {
 
     expect(result).toEqual({
       ok: true,
-      message: 'Door built. -2 Materials. Closed to most heroes; thieves can open it during a wave.',
-      events: [{ type: 'message', text: 'Door built. -2 Materials. Closed to most heroes; thieves can open it during a wave.' }],
+      message: 'Door built. -2 Materials. Closed to most heroes; thieves and wave-4 veteran fighters can open it during a wave.',
+      events: [{ type: 'message', text: 'Door built. -2 Materials. Closed to most heroes; thieves and wave-4 veteran fighters can open it during a wave.' }],
     });
     expect(state.doors[10][8]).toEqual({ state: 'closed' });
     expect(state.resources.materials).toBe(0);

@@ -44,7 +44,7 @@ export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
 export function createModeMessage(mode: Mode, context: ModeMessageContext): string {
   if (mode === 'dig') return 'Dig mode: tap/drag rock to carve corridors.';
   if (mode === 'seal') return `Seal mode: tap redundant plain corridors to close them (${SEAL_MATERIAL_COST} materials). Turnip route must stay open.`;
-  if (mode === 'door') return `Door mode: tap redundant corridors to add a route valve (${DOOR_MATERIAL_COST} materials). Thieves can open closed Doors.`;
+  if (mode === 'door') return `Door mode: tap redundant corridors to add a route valve (${DOOR_MATERIAL_COST} materials). Thieves and wave-4 veteran fighters can open closed Doors.`;
   if (mode === 'rat') {
     return `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${context.creatureCount}/${context.creatureCapacity}.`;
   }

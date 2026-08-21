@@ -597,7 +597,9 @@ class GameScene extends Phaser.Scene {
         this.redrawTiles();
       } else if (event.type === 'door-opened') {
         this.showAlert(event.at.row, event.at.col, 'OPEN');
-        this.message = 'Thief opened a Door. It stays open until the wave ends.';
+        this.message = event.heroKind === 'thief'
+          ? 'Thief picked open a Door. It stays open until the wave ends.'
+          : 'Veteran fighter bashed open a Door. It stays open until the wave ends.';
         this.redrawTiles();
         this.drawPathPreview();
       } else if (event.type === 'trap-disarmed') {

@@ -168,7 +168,7 @@ Goal: deepen decisions inside the proven five-wave loop without adding a campaig
 Candidate slices:
 
 - Room-shape consequence v1: extend connected Treasury/Lair footprints into one additional tested decision, still short of a full room editor.
-- Door v0 landed: closed route valves cost Materials, block ordinary hero pathing, open when thieves pass through, close after waves, and stay renderer-free/tested.
+- Door v0 landed: closed route valves cost Materials, block ordinary hero pathing, open when thieves or wave-4 veteran fighters pass through, close after waves, and stay renderer-free/tested.
 - Placement correction polish: decide whether `SEAL`/`DOOR` need better previews, abandoned-wing handling, or remains a strict redundant-corridor tool.
 - Trap/guard route readability: add only the smallest overlay/copy improvement needed to explain why a route screen works.
 - Creature roster second pass: add at most one new creature behavior if it answers a specific layout question and fits existing Lair/Guard/attraction seams.

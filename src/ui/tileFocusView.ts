@@ -22,7 +22,7 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
 
   if (door) {
     return door.state === 'closed'
-      ? view('Closed Door: blocks most heroes; thieves can open it and leave it open until the wave ends.', 0xb889ff)
+      ? view('Closed Door: blocks most heroes; thieves and wave-4 veteran fighters can open it until the wave ends.', 0xb889ff)
       : view('Open Door: passable until the wave ends, then it closes again.', 0xd2b6ff);
   }
 
