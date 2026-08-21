@@ -473,7 +473,8 @@ Behavior:
 - Fired traps do not add Scout movement cost.
 - If every route crosses an armed trap, the Scout still takes a valid route and can disarm the trap it reaches.
 - On reaching an armed Spike Trap tile, it disarms the trap: `usesRemaining` becomes `0`; no Materials are refunded.
-- After disarming, it enters an explicit escaping state and switches objective to the entry.
+- If its chosen target trap has already fired by the time it arrives, it treats the fired trap as mapped, enters an explicit escaping state, and switches objective to the entry instead of waiting for the player to rearm the trap.
+- After disarming or finding the target already fired, it enters an explicit escaping state and switches objective to the entry.
 - While escaping, it has an orange route to the entry.
 - If it reaches the entry while escaping, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states the consequence: `Scout escaped after mapping the traps. Rumor +1: the village learns which floor spikes are real.`
 
@@ -529,7 +530,7 @@ Creature update:
 Hero update:
 
 - A hero attacks an adjacent rat if one exists.
-- Thief steal/escape, Scout disarm/escape, and Inspector evidence/escape checks happen before normal movement.
+- Thief steal/escape, Scout disarm/already-fired-target/escape, and Inspector evidence/escape checks happen before normal movement.
 - A fighter standing on the Turnip Box damages it.
 - Otherwise, the hero moves one path step toward its current objective when movement progress reaches 1.
 - If a hero cannot find a path to its current objective during movement, a message is shown and the hero remains in place.

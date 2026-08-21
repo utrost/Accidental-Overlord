@@ -226,7 +226,17 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
   if (hero.escaping) return false;
 
   const trap = state.traps[hero.row]?.[hero.col];
-  if (!trap || trap.usesRemaining <= 0) return false;
+  const reachedObjective = hero.row === hero.objective.row && hero.col === hero.objective.col;
+  if (!trap) return false;
+
+  if (trap.usesRemaining <= 0) {
+    if (!reachedObjective) return false;
+    hero.escaping = true;
+    hero.objective = HERO_ENTRY;
+    hero.progress = 0;
+    events.push({ type: 'message', text: 'Scout found the Spike Trap already fired and is running back to report the cellar engineering.' });
+    return true;
+  }
 
   trap.usesRemaining = 0;
   hero.escaping = true;

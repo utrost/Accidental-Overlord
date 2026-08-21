@@ -229,7 +229,8 @@ Digging is contiguous: new rock tiles can only be dug when orthogonally adjacent
 - Ignores fired and unreachable traps as objectives.
 - Prefers safer routes around non-target armed traps when another route exists.
 - On reaching an armed trap, disarms it, leaving the trap placed with 0 uses.
-- After disarming, switches objective to the entry and tries to escape.
+- If its target trap has already fired by the time it arrives, treats that as enough evidence and turns around instead of waiting for the player to rearm it.
+- After disarming or finding the target already fired, switches objective to the entry and tries to escape.
 - If the scout escapes, Rumor rises by 1.
 
 ### Inspector

@@ -313,6 +313,18 @@ describe('updateSimulation', () => {
     expect(events).toContainEqual({ type: 'trap-disarmed', heroId: 'scout-1', trap: 'spike-trap', at: { row: 0, col: 2 } });
   });
 
+  it('turns a scout around when their target trap has already fired', () => {
+    const state = createInitialGameState();
+    state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 0 };
+    state.heroes = [fighter({ id: 'scout-1', kind: 'scout', row: 0, col: 2, objective: { row: 0, col: 2 } })];
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.traps[0][2]).toEqual({ kind: 'spike-trap', usesRemaining: 0 });
+    expect(state.heroes[0]).toMatchObject({ kind: 'scout', objective: HERO_ENTRY, escaping: true });
+    expect(events).toContainEqual({ type: 'message', text: 'Scout found the Spike Trap already fired and is running back to report the cellar engineering.' });
+  });
+
   it('lets an inspector inspect built evidence and switch to escape objective', () => {
     const state = createInitialGameState();
     state.guardZones[0][2] = { row: 0, col: 2, radius: 3, capacity: 1 };
