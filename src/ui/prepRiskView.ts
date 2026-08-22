@@ -51,6 +51,11 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
     parts.push(`Inspector risk: ${pressure.reachableEvidenceCount} reachable ${pluralize('evidence tile', pressure.reachableEvidenceCount)} can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave ${nextWave}`);
   }
 
+  const breachableDoorCount = countReachableClosedDoors(state);
+  if (nextWave >= 4 && breachableDoorCount > 0) {
+    parts.push(`Door risk: ${breachableDoorCount} closed ${pluralize('Door', breachableDoorCount)} can be breached by veteran fighters next wave`);
+  }
+
   const lairBeds = rooms.lair > 0 ? createLairBedAssignmentView(state) : null;
   if (lairBeds) parts.push(options.compact ? createCompactLairBedSummary(state) : lairBeds.summary);
 
@@ -102,6 +107,10 @@ function createTileLabels(state: GameState): PrepRiskTileLabel[] {
       if (state.rooms[row]?.[col] === 'treasury') {
         labels.push({ row, col, text: `RISK ${state.resources.loot}`, color: '#ffd86b' });
       }
+      const door = state.doors[row]?.[col];
+      if (door?.state === 'closed' && shouldShowDoorBreachLabel(state, { row, col })) {
+        labels.push({ row, col, text: 'VET OPEN', color: '#d2b6ff' });
+      }
       const trap = state.traps[row]?.[col];
       if (trap && trap.usesRemaining <= 0) {
         const resetCost = trapDefinitions[trap.kind].resetCost?.materials ?? 0;
@@ -112,6 +121,21 @@ function createTileLabels(state: GameState): PrepRiskTileLabel[] {
     }
   }
   return labels;
+}
+
+function countReachableClosedDoors(state: GameState): number {
+  let total = 0;
+  for (let row = 0; row < state.doors.length; row += 1) {
+    for (let col = 0; col < (state.doors[row]?.length ?? 0); col += 1) {
+      const door = state.doors[row][col];
+      if (door?.state === 'closed' && isReachable(state, { row, col })) total += 1;
+    }
+  }
+  return total;
+}
+
+function shouldShowDoorBreachLabel(state: GameState, point: GridPoint): boolean {
+  return state.wave + 1 >= 4 && isReachable(state, point);
 }
 
 function shouldShowRouteCostLabel(state: GameState, point: GridPoint): boolean {

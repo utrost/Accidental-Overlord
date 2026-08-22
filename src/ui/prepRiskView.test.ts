@@ -46,6 +46,29 @@ describe('createPrepRiskView', () => {
       .toContain('Inspector risk: 3 reachable evidence tiles can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave 4');
   });
 
+  it('warns when the next wave can include veteran fighters that breach closed Doors', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.doors[0][1] = { state: 'closed' };
+    state.doors[10][8] = { state: 'open' };
+
+    expect(createPrepRiskView(state).summary)
+      .toContain('Door risk: 1 closed Door can be breached by veteran fighters next wave');
+  });
+
+  it('keeps Door breach risk quiet before wave 4 and when every Door is already open', () => {
+    const early = createInitialGameState();
+    early.wave = 2;
+    early.doors[0][1] = { state: 'closed' };
+
+    const openOnly = createInitialGameState();
+    openOnly.wave = 3;
+    openOnly.doors[0][1] = { state: 'open' };
+
+    expect(createPrepRiskView(early).summary).not.toContain('Door risk');
+    expect(createPrepRiskView(openOnly).summary).not.toContain('Door risk');
+  });
+
   it('keeps Inspector risk quiet before the late-wave Rumor threshold', () => {
     const state = createInitialGameState();
     state.wave = 3;
@@ -117,6 +140,19 @@ describe('createPrepRiskView', () => {
       col: 1,
       text: 'PATH +',
       color: '#ff8f70',
+    });
+  });
+
+  it('labels reachable closed Doors as veteran breach risk before wave 4+', () => {
+    const state = createInitialGameState();
+    state.wave = 3;
+    state.doors[0][1] = { state: 'closed' };
+
+    expect(createPrepRiskView(state).tileLabels).toContainEqual({
+      row: 0,
+      col: 1,
+      text: 'VET OPEN',
+      color: '#d2b6ff',
     });
   });
 
