@@ -80,9 +80,9 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '',
     '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
     '- **First-wave recipe only** now survives the full seven-lesson prologue because the tutorial arc uses smaller staged waves; keep the undefended control to catch pressure regressions.',
-    '- **Staged defense** is the current solo-tuning baseline carried forward from the old five-wave hold. It is intentionally overbuilt for the smaller seven-lesson prologue while the next balance pass redesigns guidance/actions.',
+    '- **Staged defense** is the current solo-tuning baseline carried forward from the old five-wave hold. It is intentionally overbuilt for the smaller seven-lesson prologue while balance work catches up to the new teaching order.',
+    '- Post-wave guidance now follows the seven-lesson prologue order: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, and Inspector paperwork.',
     '- Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.',
-    '- The former final-hold upgrade is now legacy comparison data: mine side rock for materials, extend the connected Lair, rearm one spent trap, add three route traps, and station three final-screen rats. Some late upgrade attempts may be unaffordable under the smaller tutorial economy, which is useful evidence for the upcoming balance/guidance pass.',
     '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
     '',
   );

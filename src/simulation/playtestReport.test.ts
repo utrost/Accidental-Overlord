@@ -32,7 +32,7 @@ describe('playtest balance report', () => {
     expect(report).toContain('heart-damaged×');
     expect(report).toContain('Staged defense');
     expect(report).toContain('| Staged defense | 7 | I1 | run-won |');
-    expect(report).toContain('former final-hold upgrade');
+    expect(report).toContain('Post-wave guidance now follows the seven-lesson prologue order');
     expect(report).toContain('Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.');
     expect(report).toContain('Trap-heavy baseline');
     expect(report).toContain('Treasury-heavy baseline');

@@ -3,19 +3,27 @@ import type { GameState } from '../simulation/state';
 const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
   [
     1,
-    'Hint: Wave 2 needs depth — dig a small side spur, add a Lair bed, then place traps before spending all Loot on rats.',
+    'Hint: Lesson 2 is digging — carve one adjacent rock before spending, so Materials feel earned instead of mysterious.',
   ],
   [
     2,
-    'Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.',
+    'Hint: Lesson 3 is Treasury bait — build one reachable Treasury and keep a rat near the route before the Thief arrives.',
   ],
   [
     3,
-    'Hint: Wave 4 rewards a sacrificial route screen — use Tile actions to find RAT/GUARD spots on the main approach, not only distant rooms.',
+    'Hint: Lesson 4 is Lair support — add one connected Lair bed so defenders can be replaced reliably.',
   ],
   [
     4,
-    'Hint: Final hold — use Tile actions: REARM/RAT/LAIR, then start only after traps, route screen, and beds are ready.',
+    'Hint: Lesson 5 is Trap vs Scout — arm one obvious Spike Trap and keep a defender close enough to punish the Scout.',
+  ],
+  [
+    5,
+    'Hint: Lesson 6 is Doors — use one redundant closed Door as a delay or redirect, not as the only path to the Turnip Box.',
+  ],
+  [
+    6,
+    'Hint: Lesson 7 is paperwork — Inspectors care about rooms, traps, and Guard Zones, so be ready to stop the escape after evidence is filed.',
   ],
 ]);
 

@@ -254,7 +254,7 @@ The banner and HUD are deliberately blunt.
 Watch for:
 
 - `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
-- `Hint: ...` after a completed wave — a short nudge from the staged dogfood recipe, pointing toward depth, Scout counterplay, route screens, or final-hold rearming without requiring the report.
+- `Hint: ...` after a completed wave — a short nudge toward the next seven-lesson prologue beat: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, or Inspector paperwork.
 - `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count driving that preview. If an Inspector is predicted, the line also reminds you that evidence can file Rumor +1 before escape.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.

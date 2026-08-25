@@ -116,9 +116,9 @@ describe('hud view model', () => {
     const desktop = createHudLines({ state, mode: 'dig', compact: false });
     const compact = createHudLines({ state, mode: 'dig', compact: true });
 
-    expect(desktop).toContain('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
-    expect(desktop).toContain('Next prep: prepare for Scouts');
-    expect(desktop).toContain('1. Press S on fired Spike Traps to rearm them before starting wave 3.');
+    expect(desktop).toContain('Hint: Lesson 3 is Treasury bait — build one reachable Treasury and keep a rat near the route before the Thief arrives.');
+    expect(desktop).toContain('Next prep: show the Thief one shiny mistake');
+    expect(desktop).toContain('1. Press T and build one reachable Treasury on a defended dug side tile.');
     expect(compact[1]).not.toContain('Hint:');
     expect(compact[1]).not.toContain('Next prep:');
     expect(compact[1]).not.toContain('Tap GUARD');

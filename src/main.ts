@@ -228,8 +228,8 @@ class GameScene extends Phaser.Scene {
     this.nextRatId = 100;
     this.nextHeroId = 100;
     this.message = id === 'route-screen'
-      ? 'Dogfood route-screen: inspect main-route tiles for Tile actions before starting wave 4.'
-      : 'Dogfood final hold: inspect fired traps and Lair depth before starting wave 5.';
+      ? 'Dogfood route-screen: inspect the Lair support lesson before starting wave 4.'
+      : 'Dogfood final hold: inspect Trap/Scout counterplay before starting wave 5.';
     for (const rat of this.rats) this.createCreaturePresentation(rat.id, rat.kind, rat.row, rat.col);
   }
 

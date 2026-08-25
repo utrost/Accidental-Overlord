@@ -587,7 +587,7 @@ Status: landed. `src/simulation/playtestReport.ts` runs named recipes through th
 
 ### Slice 24 — Post-wave micro-tutorial prompts
 
-Status: landed. `src/ui/microTutorialView.ts` now turns the staged route into concrete wave-complete planning steps: wave-2 depth uses `D`/`L`/`S` actions with current Lair and Spike Trap costs, wave-3 Scout prep calls out rearming and Guard placement, and later prompts cover route screens plus final-hold chores. Desktop shows these in the HUD; compact/mobile routes them through `src/ui/postWaveDialogueView.ts` so the top status HUD does not become a wall of text. The compact planning dialogue is tappable/collapsible so phone players can reveal the play field, and the UI guidelines are captured in `docs/ui-guidelines.md`. Lifecycle buttons now follow the same commitment rule: `WAVE`/`SPACE` and in-progress `RESET`/`C` both require a second activation before side effects.
+Status: landed. `src/ui/microTutorialView.ts` now turns the seven-lesson prologue into concrete wave-complete planning steps for waves 1-6: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, and Inspector paperwork. Desktop shows these in the HUD; compact/mobile routes them through `src/ui/postWaveDialogueView.ts` so the top status HUD does not become a wall of text. The compact planning dialogue is tappable/collapsible so phone players can reveal the play field, and the UI guidelines are captured in `docs/ui-guidelines.md`. Lifecycle buttons now follow the same commitment rule: `WAVE`/`SPACE` and in-progress `RESET`/`C` both require a second activation before side effects.
 
 **Question:** Are the post-wave hints concrete enough to guide a tester without the dogfood report?
 

@@ -14,9 +14,9 @@ describe('post-wave dialogue view model', () => {
     const lines = createPostWaveDialogueLines(state, { compact: true });
 
     expect(lines[0]).toBe('Planning window  [tap to hide]');
-    expect(lines).toContain('Hint: Wave 2 needs depth — dig a small side spur, add a Lair bed, then place traps before spending all Loot on rats.');
-    expect(lines).toContain('Next prep: build wave-2 depth');
-    expect(lines).toContain('1. Tap DIG and carve one side spur off the Turnip route for +2 Materials.');
+    expect(lines).toContain('Hint: Lesson 2 is digging — carve one adjacent rock before spending, so Materials feel earned instead of mysterious.');
+    expect(lines).toContain('Next prep: learn digging for Materials');
+    expect(lines).toContain('1. Tap DIG and carve one adjacent rock tile off the existing corridor.');
     expect(lines.some(line => line.startsWith('Prep:'))).toBe(true);
     expect(lines.some(line => line.startsWith('Next wave:'))).toBe(true);
   });
@@ -37,5 +37,20 @@ describe('post-wave dialogue view model', () => {
     expect(createPostWaveDialogueLines(state, { compact: true, collapsed: true })).toEqual([
       'Planning hidden — tap to show',
     ]);
+  });
+
+  it('shows late prologue Door and Inspector planning in compact dialogue', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 5;
+
+    const doorLines = createPostWaveDialogueLines(state, { compact: true });
+    expect(doorLines).toContain('Next prep: make one Door a delay');
+    expect(doorLines).toContain('1. Tap DOOR and place one Door on a redundant plain corridor, never the only Turnip path.');
+
+    state.wave = 6;
+    const inspectorLines = createPostWaveDialogueLines(state, { compact: true });
+    expect(inspectorLines).toContain('Next prep: prepare for paperwork');
+    expect(inspectorLines).toContain('2. Tap RAT or GUARD on the exit route, because filed paperwork still must escape.');
   });
 });

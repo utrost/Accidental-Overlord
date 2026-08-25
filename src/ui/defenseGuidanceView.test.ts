@@ -9,35 +9,26 @@ describe('defense guidance view', () => {
     expect(createDefenseGuidanceView(state)).toBe('');
   });
 
-  it('turns the staged dogfood recipe into a short wave-1 reinforcement hint', () => {
+  it.each([
+    [1, 'Hint: Lesson 2 is digging — carve one adjacent rock before spending, so Materials feel earned instead of mysterious.'],
+    [2, 'Hint: Lesson 3 is Treasury bait — build one reachable Treasury and keep a rat near the route before the Thief arrives.'],
+    [3, 'Hint: Lesson 4 is Lair support — add one connected Lair bed so defenders can be replaced reliably.'],
+    [4, 'Hint: Lesson 5 is Trap vs Scout — arm one obvious Spike Trap and keep a defender close enough to punish the Scout.'],
+    [5, 'Hint: Lesson 6 is Doors — use one redundant closed Door as a delay or redirect, not as the only path to the Turnip Box.'],
+    [6, 'Hint: Lesson 7 is paperwork — Inspectors care about rooms, traps, and Guard Zones, so be ready to stop the escape after evidence is filed.'],
+  ])('points completed wave %i at the next prologue lesson', (wave, hint) => {
     const state = createInitialGameState();
     state.phase = 'wave-complete';
-    state.wave = 1;
+    state.wave = wave;
 
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Wave 2 needs depth — dig a small side spur, add a Lair bed, then place traps before spending all Loot on rats.');
+    expect(createDefenseGuidanceView(state)).toBe(hint);
   });
 
-  it('names the next-wave scout risk after wave 2', () => {
+  it('stays quiet after the prologue has ended', () => {
     const state = createInitialGameState();
     state.phase = 'wave-complete';
-    state.wave = 2;
+    state.wave = 7;
 
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Wave 3 can bring Scouts — guard trap approaches and add another Lair so replacement rats fit.');
-  });
-
-  it('points wave-4 prep toward a route screen instead of isolated upgrades', () => {
-    const state = createInitialGameState();
-    state.phase = 'wave-complete';
-    state.wave = 3;
-
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Wave 4 rewards a sacrificial route screen — use Tile actions to find RAT/GUARD spots on the main approach, not only distant rooms.');
-  });
-
-  it('points final prep toward rearmed traps and late depth', () => {
-    const state = createInitialGameState();
-    state.phase = 'wave-complete';
-    state.wave = 4;
-
-    expect(createDefenseGuidanceView(state)).toBe('Hint: Final hold — use Tile actions: REARM/RAT/LAIR, then start only after traps, route screen, and beds are ready.');
+    expect(createDefenseGuidanceView(state)).toBe('');
   });
 });

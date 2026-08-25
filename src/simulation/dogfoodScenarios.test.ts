@@ -18,8 +18,8 @@ describe('dogfood scenario launch states', () => {
     expect(state.creatures.length).toBeGreaterThanOrEqual(4);
 
     const compactLines = createPostWaveDialogueLines(state, { compact: true });
-    expect(compactLines).toContain('Next prep: make a sacrificial route screen');
-    expect(compactLines).toContain('1. Tap INFO/PAN and inspect the main Turnip route; use Tile actions to find RAT/GUARD approach spots.');
+    expect(compactLines).toContain('Next prep: make defenders replaceable');
+    expect(compactLines).toContain('1. Tap LAIR and add one connected Lair bed near the defended route.');
   });
 
   it('starts the final-hold dogfood scenario at wave-4 complete with rearm/lair planning copy visible', () => {
@@ -30,8 +30,8 @@ describe('dogfood scenario launch states', () => {
     expect(state.traps.flat().some(trap => trap?.usesRemaining === 0)).toBe(true);
 
     const compactLines = createPostWaveDialogueLines(state, { compact: true });
-    expect(compactLines).toContain('Next prep: final hold checklist');
-    expect(compactLines).toContain('1. Tap TRAP on fired traps, or use Tile actions: REARM, before WAVE.');
-    expect(compactLines).toContain('3. Tap RAT for fresh rats on the Turnip route; tap WAVE twice only after screen and traps are ready.');
+    expect(compactLines).toContain('Next prep: make the Scout reveal trap counterplay');
+    expect(compactLines).toContain('1. Tap TRAP and arm one reachable Spike Trap on the obvious route.');
+    expect(compactLines).toContain('3. Tap WAVE twice and watch for DISARM, FIRED, or REARM cues.');
   });
 });
