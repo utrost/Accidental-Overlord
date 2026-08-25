@@ -67,7 +67,9 @@ Compact/mobile uses a command tray:
 
 The first tap chooses the action family; the second tap chooses the exact action chip. After that, tap the map as usual.
 
-Starting a wave is deliberately two-step. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt, then press/tap the same control again to confirm. This prevents accidental wave starts while you are still building.
+Starting a wave is deliberately staged. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt. Confirming opens a one-time mechanic splash for that tutorial wave if it has not appeared yet; dismiss the splash or press/tap the same wave control again to start the wave. This prevents accidental wave starts while also giving new roles like Scouts and Inspectors a readable introduction before they arrive.
+
+Mechanic splashes are intentionally absurd rather than dry help text. The Inspector card calls them a portable clipboard tribunal, explains that they target rooms, traps, Doors, and Guard Zones as evidence, file immediate Rumor, then try to escape with paperwork. The intended counterplay is simple: intercept the square purple nerd before the citation becomes official.
 
 On desktop, the long keyboard shortcut list is not part of the HUD text wall. The HUD uses separated `STATUS`, `GUIDANCE`, and `NEXT WAVE` blocks, and the shortcuts sit in a two-line bottom strip (`DIG D`, `WAVE SPACE`, `AUDIO M`, `RESET C`, etc.).
 

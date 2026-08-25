@@ -53,6 +53,7 @@ import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRende
 import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
+import { createMechanicIntroView, shouldShowMechanicIntro } from './ui/mechanicIntroView';
 import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
@@ -94,6 +95,7 @@ class GameScene extends Phaser.Scene {
   private titleOverlay: Phaser.GameObjects.GameObject[] = [];
   private titleOverlayAction: TitleOverlayAction = 'start';
   private titleOverlayVisible = false;
+  private shownMechanicIntroWaves = new Set<number>();
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
   private touchHelper?: Phaser.GameObjects.Text;
@@ -413,6 +415,11 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.waveStartConfirmationPending = false;
+    const nextWave = this.wave + 1;
+    if (shouldShowMechanicIntro(nextWave, this.shownMechanicIntroWaves)) {
+      this.showMechanicIntroOverlay(nextWave);
+      return;
+    }
     this.startWave();
   }
 
@@ -971,6 +978,55 @@ class GameScene extends Phaser.Scene {
     });
   }
 
+  private showMechanicIntroOverlay(wave: number) {
+    this.clearTitleOverlay();
+    const compact = this.isCompact();
+    const view = createMechanicIntroView(wave, { compact });
+    if (!view) {
+      this.startWave();
+      return;
+    }
+    this.shownMechanicIntroWaves.add(wave);
+    this.titleOverlayAction = 'start-wave';
+    this.titleOverlayVisible = true;
+    this.setBackgroundHudVisible(!view.suppressBackgroundHud);
+
+    const width = compact ? this.uiWidth() - 28 : Math.min(620, this.uiWidth() - 80);
+    const x = this.scale.width / 2;
+    const y = compact ? 62 : 92;
+    const cardHeight = compact ? 430 : 460;
+    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
+      .setScrollFactor(0).setDepth(20_000).setInteractive();
+    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.95)
+      .setStrokeStyle(2, 0xc77dff, 0.9).setScrollFactor(0).setDepth(20_001);
+    const eyebrow = this.add.text(x, y + 20, view.eyebrow, {
+      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#dbc392', align: 'center', fixedWidth: width - 36,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const title = this.add.text(x, y + (compact ? 44 : 48), view.title, {
+      fontFamily: 'monospace', fontSize: compact ? '21px' : '30px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
+      wordWrap: { width: width - 32 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const subtitle = this.add.text(x, y + (compact ? 94 : 105), view.subtitle, {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 44,
+      wordWrap: { width: width - 44 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const body = this.add.text(x, y + (compact ? 150 : 168), view.body.join('\n\n'), {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 56,
+      wordWrap: { width: width - 56 },
+      lineSpacing: compact ? 4 : 6,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const button = this.add.text(x, y + cardHeight - 66, view.buttonLabel, {
+      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
+      align: 'center', fixedWidth: width - 74,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
+    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      pointer.event.stopPropagation();
+      this.activateTitleOverlayAction();
+    });
+    this.titleOverlay = [backdrop, card, eyebrow, title, subtitle, body, button];
+    this.cameras.main.ignore(this.titleOverlay);
+  }
+
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
     const compact = this.isCompact();
@@ -1015,6 +1071,11 @@ class GameScene extends Phaser.Scene {
     this.ensureAudioUnlocked();
     if (this.titleOverlayAction === 'reset') {
       this.scene.restart();
+      return;
+    }
+    if (this.titleOverlayAction === 'start-wave') {
+      this.clearTitleOverlay();
+      this.startWave();
       return;
     }
     this.clearTitleOverlay();

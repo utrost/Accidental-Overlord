@@ -25,5 +25,6 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 - `WAVE`/`SPACE` needs a second activation before spawning heroes.
 - `RESET`/`C` needs a second activation during in-progress runs before discarding the no-save dungeon.
 - The first-run task briefing lives on the title card, not in the HUD.
+- Tutorial-wave roles/mechanics get one-time absurd-humor splash cards before the wave starts; those cards must explain the concrete objective/consequence/counterplay, not just vibe.
 - Desktop HUD copy is split into visible `STATUS`, `GUIDANCE`, and `NEXT WAVE` blocks; the keyboard shortcut legend lives in a separate bottom strip.
 - Compact post-wave planning text lives in a collapsible `Planning window`, separate from the HUD and aftermath banner.
