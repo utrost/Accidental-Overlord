@@ -1,9 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { createInitialGameState } from '../simulation/state';
-import { createHudLines } from './hudView';
+import { createCommandLegendLines, createHudLines } from './hudView';
 
 describe('hud view model', () => {
+  it('separates desktop HUD into readable sections and leaves command shortcuts out of the text wall', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 1;
+
+    const lines = createHudLines({ state, mode: 'dig', compact: false });
+
+    expect(lines).toContain('━━ STATUS ━━');
+    expect(lines).toContain('━━ GUIDANCE ━━');
+    expect(lines).toContain('━━ NEXT WAVE ━━');
+    expect(lines.join('\n')).not.toContain('D: dig');
+    expect(lines.join('\n')).not.toContain('SPACE: wave');
+    expect(lines.filter(line => line === '')).not.toHaveLength(0);
+  });
+
+  it('builds command legend lines for a separate bottom screen strip', () => {
+    const legend = createCommandLegendLines({ audioSettings: { enabled: false, volume: 0.6 } });
+
+    expect(legend).toEqual([
+      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   PAN P',
+      'WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
+    ]);
+  });
+
   it('builds desktop HUD lines from renderer-free state', () => {
     const state = createInitialGameState();
     state.resources = { loot: 7, materials: 5, rumor: 2 };
@@ -29,27 +53,31 @@ describe('hud view model', () => {
 
     expect(lines[0]).toBe('Accidental Overlord — greybox');
     expect(lines.some(line => line.startsWith('Tutorial:'))).toBe(false);
-    expect(lines[1]).toContain('Phase: preparing');
-    expect(lines[1]).toContain('Mode: TRAP');
-    expect(lines[1]).toContain('Loot: 7');
-    expect(lines[1]).toContain('Materials: 5');
-    expect(lines[1]).toContain('Rumor: 2');
-    expect(lines[1]).toContain(`${balance.heartHp - 7}`);
-    expect(lines[2]).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Rats:1/3 Guarded:0 Unguarded:1');
-    expect(lines[2]).toContain('Def:2 Rats:1 Surv:2');
-    expect(lines[2]).toContain('Loot gained: 9');
-    expect(lines[2]).toContain('Materials gained: 4');
-    expect(lines[3]).toBe('Threats: F:1 S:1 Esc:1');
-    expect(lines[4]).toContain('Risk: 7 Loot in 1 Treasury');
-    expect(lines[4]).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
-    expect(lines[4]).toContain('Scout risk');
-    expect(lines[5]).toContain('Attraction: 4 — no passive arrivals available; open Lair beds, capacity, or guarded Lair space first.');
-    expect(lines[6]).toBe('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1. Goblin interest 5.');
-    expect(lines[7]).toBe('Next wave: 2 heroes — 2 fighters.');
-    expect(lines[8]).toBe('Bark: Two Fighters arrive because the cellar now has bedding and a reputation.');
-    expect(lines[9]).toBe('Lesson 4: Lairs make defenders reliable — Lair space supports more rats before the route gets crowded. Unlocks after: TRAP.');
-    expect(lines[10]).toContain('M: unmute generated cues');
-    expect(lines[10]).toContain('Audio: OFF');
+    const phaseLine = lines.find(line => line.includes('Phase:')) ?? '';
+    const resourceLine = lines.find(line => line.includes('Loot: 7')) ?? '';
+    const roomLine = lines.find(line => line.includes('T:1 Lair:1')) ?? '';
+    const gainLine = lines.find(line => line.includes('Loot gained:')) ?? '';
+
+    expect(phaseLine).toContain('Phase: preparing');
+    expect(phaseLine).toContain('Mode: TRAP');
+    expect(resourceLine).toContain('Loot: 7');
+    expect(resourceLine).toContain('Materials: 5');
+    expect(resourceLine).toContain('Rumor: 2');
+    expect(resourceLine).toContain(`${balance.heartHp - 7}`);
+    expect(roomLine).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Rats:1/3 Guarded:0 Unguarded:1');
+    expect(roomLine).toContain('Def:2 Rats:1 Surv:2');
+    expect(gainLine).toContain('Loot gained: 9');
+    expect(gainLine).toContain('Materials gained: 4');
+    expect(lines).toContain('Threats: F:1 S:1 Esc:1');
+    expect(lines.find(line => line.includes('Risk: 7 Loot in 1 Treasury'))).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
+    expect(lines.find(line => line.includes('Risk: 7 Loot in 1 Treasury'))).toContain('Scout risk');
+    expect(lines).toContain('Attraction: 4 — no passive arrivals available; open Lair beds, capacity, or guarded Lair space first.');
+    expect(lines).toContain('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1. Goblin interest 5.');
+    expect(lines).toContain('Next wave: 2 heroes — 2 fighters.');
+    expect(lines).toContain('Bark: Two Fighters arrive because the cellar now has bedding and a reputation.');
+    expect(lines).toContain('Lesson 4: Lairs make defenders reliable — Lair space supports more rats before the route gets crowded. Unlocks after: TRAP.');
+    expect(lines.join('\n')).not.toContain('M: unmute generated cues');
+    expect(lines.join('\n')).not.toContain('Audio: OFF');
   });
 
   it('builds compact HUD lines with abbreviated counters', () => {

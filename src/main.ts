@@ -50,7 +50,7 @@ import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
-import { createHudLines, type HudMode } from './ui/hudView';
+import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
@@ -88,6 +88,7 @@ class GameScene extends Phaser.Scene {
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
+  private commandLegend!: Phaser.GameObjects.Text;
   private postWaveDialogueCollapsed = false;
   private postWaveDialogueKey = '';
   private titleOverlay: Phaser.GameObjects.GameObject[] = [];
@@ -170,13 +171,19 @@ class GameScene extends Phaser.Scene {
       wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
       lineSpacing: compact ? 4 : 6,
     }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
+    this.commandLegend = this.add.text(10, this.scale.height - 54, '', {
+      fontFamily: 'monospace', fontSize: '12px', color: '#f5e6c8',
+      backgroundColor: '#1d151ccc', padding: { x: 10, y: 7 },
+      wordWrap: { width: this.uiWidth() - 20 },
+      lineSpacing: 3,
+    }).setScrollFactor(0).setDepth(10_000);
     this.dialogue.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       pointer.event.stopPropagation();
       if (this.phase !== 'wave-complete' || !this.isCompact()) return;
       this.postWaveDialogueCollapsed = !this.postWaveDialogueCollapsed;
       this.updateHud();
     });
-    this.cameras.main.ignore([this.hud, this.banner, this.dialogue]);
+    this.cameras.main.ignore([this.hud, this.banner, this.dialogue, this.commandLegend]);
 
     this.input.addPointer(2);
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
@@ -866,6 +873,9 @@ class GameScene extends Phaser.Scene {
     this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings }));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     this.banner.setText(createBannerMessageView(this.message, { compact }));
+    this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
+    this.commandLegend.setVisible(!compact && !this.titleOverlayVisible);
+    this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
     const dialogueKey = `${state.phase}:${state.wave}`;
     if (dialogueKey !== this.postWaveDialogueKey) {
       this.postWaveDialogueKey = dialogueKey;
@@ -1023,6 +1033,7 @@ class GameScene extends Phaser.Scene {
     this.hud?.setVisible(visible);
     this.banner?.setVisible(visible);
     this.dialogue?.setVisible(visible && Boolean(this.dialogue.text));
+    this.commandLegend?.setVisible(visible && !this.isCompact());
     this.touchButtons.forEach(button => button.setVisible(visible));
     this.touchHelper?.setVisible(visible);
   }

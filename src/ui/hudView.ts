@@ -21,6 +21,18 @@ export type HudViewInput = {
   audioSettings?: AudioSettings;
 };
 
+export type CommandLegendInput = {
+  audioSettings?: AudioSettings;
+};
+
+export function createCommandLegendLines({ audioSettings = { enabled: true, volume: 1 } }: CommandLegendInput = {}): string[] {
+  const audio = createAudioSettingsView(audioSettings);
+  return [
+    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   PAN P',
+    `WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
+  ];
+}
+
 export function createHudLines({ state, mode, compact, audioSettings = { enabled: true, volume: 1 } }: HudViewInput): string[] {
   const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state) : null;
   const summary = `Def:${state.stats.heroesDefeated} Rats:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
@@ -59,18 +71,33 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
       ]
     : [
         'Accidental Overlord — greybox',
-        `Phase: ${state.phase}   Mode: ${mode.toUpperCase()}   ${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
-        ...(ending ? [ending.title, ending.summary, ending.prompt] : []),
-        `${roomSummary}   ${summary}   Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
+        '',
+        '━━ STATUS ━━',
+        `Phase: ${state.phase}   Mode: ${mode.toUpperCase()}`,
+        `${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
+        `${roomSummary}   ${summary}`,
+        `Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
         threatSummary,
-        ...(tutorial.intro ? [tutorial.intro] : []),
-        ...(tutorial.line ? [tutorial.line] : []),
-        ...(guidance ? [guidance] : []),
-        ...(microTutorial.title ? [microTutorial.title, ...microTutorial.steps] : []),
-        ...(prepRiskSummary ? [prepRiskSummary] : []),
-        ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
-        ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
-        `D: dig   V: seal   B: door   R: rat   G: guard   S: spike trap   T: treasury   L: lair   P: pan   Wheel/+/-: zoom   SPACE: wave   H: hero   ${audio.hint}   ${audio.label}   C: reset`,
+        ...(ending ? ['', '━━ ENDING ━━', ending.title, ending.summary, ending.prompt] : []),
+        ...(tutorial.intro || tutorial.line || guidance || microTutorial.title
+          ? [
+              '',
+              '━━ GUIDANCE ━━',
+              ...(tutorial.intro ? [tutorial.intro] : []),
+              ...(tutorial.line ? [tutorial.line] : []),
+              ...(guidance ? [guidance] : []),
+              ...(microTutorial.title ? [microTutorial.title, ...microTutorial.steps] : []),
+            ]
+          : []),
+        ...(prepRiskSummary || attraction.summary || wavePreview.summary
+          ? [
+              '',
+              '━━ NEXT WAVE ━━',
+              ...(prepRiskSummary ? [prepRiskSummary] : []),
+              ...(attraction.summary ? [attraction.summary, attraction.detail] : []),
+              ...(wavePreview.summary ? [wavePreview.summary, wavePreview.bark, wavePreview.reason] : []),
+            ]
+          : []),
       ];
 }
 
