@@ -1,5 +1,6 @@
 import { calculateRoomWaveRumor, createWavePlan } from '../gameLogic';
 import type { GameState } from '../simulation/state';
+import { createTutorialWavePlan, type TutorialWavePlan } from '../simulation/tutorialWavePlan';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 
 export type WavePreviewView = {
@@ -15,7 +16,8 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
   const nextWave = state.wave + 1;
   const roomRumor = calculateRoomWaveRumor(state.rooms);
   const effectiveRumor = state.resources.rumor + roomRumor;
-  const plan = createWavePlan(nextWave, effectiveRumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
+  const tutorialPlan = createTutorialWavePlan(nextWave);
+  const plan = tutorialPlan ?? createWavePlan(nextWave, effectiveRumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
   const fighterCount = plan.heroKinds.filter(kind => kind === 'fighter').length;
   const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
   const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
@@ -30,6 +32,14 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
     : `Rumor ${effectiveRumor}`;
 
+  if (tutorialPlan) {
+    return {
+      summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.`,
+      bark: createTutorialBark(tutorialPlan),
+      reason: createTutorialReason(tutorialPlan),
+    };
+  }
+
   return {
     summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.`,
     bark: createWaveBark({
@@ -43,6 +53,17 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
     }),
     reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
+}
+
+function createTutorialBark(plan: TutorialWavePlan): string {
+  return `Bark: ${plan.lesson.motivation}`;
+}
+
+function createTutorialReason(plan: TutorialWavePlan): string {
+  const unlocks = plan.lesson.unlocksAfter.length > 0
+    ? ` Unlocks after: ${plan.lesson.unlocksAfter.map(unlock => unlock.toUpperCase()).join(', ')}.`
+    : '';
+  return `${plan.lesson.title} — ${plan.lesson.playerLesson}${unlocks}`;
 }
 
 type WaveBarkInput = {

@@ -39,6 +39,7 @@ import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToSc
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
 import { resolveSpawnObjective } from './simulation/objectives';
+import { createTutorialWavePlan } from './simulation/tutorialWavePlan';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
@@ -445,7 +446,8 @@ class GameScene extends Phaser.Scene {
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const pressure = createWaveTargetPressure(this.toSimulationState());
-    const plan = createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
+    const plan = createTutorialWavePlan(this.wave)
+      ?? createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));

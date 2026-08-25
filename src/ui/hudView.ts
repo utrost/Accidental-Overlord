@@ -38,7 +38,7 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state, { compact }).summary : '';
-  const wavePreview = shouldShowAdvancedPrep(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
+  const wavePreview = shouldShowWavePreview(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode, { compact });
   const guidance = createDefenseGuidanceView(state);
@@ -76,6 +76,10 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
 
 function shouldShowAdvancedPrep(state: GameState): boolean {
   if (state.phase === 'preparing' && state.wave === 0) return false;
+  return state.phase === 'preparing' || state.phase === 'wave-complete';
+}
+
+function shouldShowWavePreview(state: GameState): boolean {
   return state.phase === 'preparing' || state.phase === 'wave-complete';
 }
 

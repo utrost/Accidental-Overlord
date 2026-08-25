@@ -245,14 +245,15 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority. The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active work is no longer release-candidate hardening; it is rebuilding the first-player teaching arc. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
 
-1. **Prologue wave contract and tutorial gates** — add a renderer-free staged early-wave plan where each wave introduces exactly one primary concept: first Fighter/rat fight, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door rule, then Inspector. Tests should prove the concept order and preview copy before Phaser wiring.
-2. **Jan Janssen story presence** — put the farmer's name and Turnip Box misunderstanding into title/tutorial/wave/end copy first. Do not make Jan a physical actor until a separate unit/loss-condition spike answers how he moves, fights, and dies.
+1. **Jan Janssen story presence** — put the farmer's name and Turnip Box misunderstanding into title/tutorial/wave/end copy first. Do not make Jan a physical actor until a separate unit/loss-condition spike answers how he moves, fights, and dies.
+2. **Run-length/prologue reachability slice** — the seven-step `tutorialWavePlan` contract already names Door and Inspector lessons, but the current terminal state still ends at wave 5. Decide whether to extend the short run to seven tutorial waves or split Door/Inspector into a second chapter.
 3. **Smaller, stronger wave tuning** — reduce early wave clutter and use one or two stronger, clearer threats instead of many Fighters. Update deterministic playtest reports so the new arc proves visibility as well as survivability.
 4. **Door dead-end prevention/gating** — hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
 5. **Long-run pacing spike** — after the prologue teaches properly, design a chaptered 100-wave direction with countdown/realtime preparation pressure. Do not turn the current manual five-wave loop into 100 flat button presses.
 
 Recently landed follow-ups:
 
+- **Prologue wave contract v1** — `src/simulation/tutorialWavePlan.ts` now defines seven explicit teaching beats with small hero mixes, Jan/Turnip misunderstanding motivation copy, player lessons, and unlock hints; HUD previews and Phaser wave spawning use the staged prologue composition for currently reachable waves while post-prologue previews preserve the freeform Rumor/target planner.
 - **Wave composition v1** — more role variation from Rumor thresholds.
 - **Broader path-cost tuning** — thieves now prefer safer routes around armed traps when another route exists; fighters remain direct and scouts keep trap-target semantics.
 - **Room/Treasury placement polish v1** — Treasury placement explains connected vault size, wave-start Rumor pressure, and Loot risk.

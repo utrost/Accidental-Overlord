@@ -45,9 +45,9 @@ describe('hud view model', () => {
     expect(lines[4]).toContain('Scout risk');
     expect(lines[5]).toContain('Attraction: 4 — no passive arrivals available; open Lair beds, capacity, or guarded Lair space first.');
     expect(lines[6]).toBe('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1. Goblin interest 5.');
-    expect(lines[7]).toBe('Next wave: 6 heroes — 4 fighters, 1 thief, 1 scout.');
-    expect(lines[8]).toBe('Bark: The village heard about gold and suspicious spikes. Thieves and scouts are arguing over who gets bitten first.');
-    expect(lines[9]).toBe('Why: Wave 4, effective Rumor 3 after Treasury pressure, 1 Treasury, 1 armed trap, 5 evidence tiles.');
+    expect(lines[7]).toBe('Next wave: 2 heroes — 2 fighters.');
+    expect(lines[8]).toBe('Bark: Two Fighters arrive because the cellar now has bedding and a reputation.');
+    expect(lines[9]).toBe('Lesson 4: Lairs make defenders reliable — Lair space supports more rats before the route gets crowded. Unlocks after: TRAP.');
     expect(lines[10]).toContain('M: unmute generated cues');
     expect(lines[10]).toContain('Audio: OFF');
   });
@@ -66,30 +66,33 @@ describe('hud view model', () => {
     expect(lines[0]).toContain('W:2');
     expect(lines[0]).toContain('Audio:OFF');
     expect(lines[1]).toContain('Prep: no Treasury risk; no trap maintenance.');
-    expect(lines[1]).toContain('Bark: Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box.');
-    expect(lines[1]).toContain('Next wave: 5 heroes — 5 fighters.');
+    expect(lines[1]).toContain('Bark: Someone saw Jan storing valuables near the turnips and invented a better story.');
+    expect(lines[1]).toContain('Next wave: 1 hero — 1 thief.');
   });
 
-  it('keeps the initial desktop HUD to status instead of repeating the intro card', () => {
+  it('keeps the initial desktop HUD to status plus the first prologue lesson instead of repeating the intro card', () => {
     const state = createInitialGameState();
 
     const lines = createHudLines({ state, mode: 'dig', compact: false });
 
     expect(lines.some(line => line.startsWith('Intro:'))).toBe(false);
     expect(lines.some(line => line.startsWith('Tutorial:'))).toBe(false);
-    expect(lines.some(line => line.includes('Next wave:'))).toBe(false);
+    expect(lines).toContain('Next wave: 1 hero — 1 fighter.');
+    expect(lines).toContain('Bark: He thinks Jan Janssen is guarding a relic chest. It is turnips.');
+    expect(lines).toContain('Lesson 1: one confused Fighter — One rat on the route can stop one idiot with a sword. Unlocks after: DIG.');
     expect(lines.some(line => line.includes('Attraction:'))).toBe(false);
     expect(lines.some(line => line.includes('Prep:'))).toBe(false);
   });
 
-  it('keeps the initial compact HUD summary free of intro/tutorial paragraphs', () => {
+  it('keeps the initial compact HUD summary free of intro paragraphs while showing the first prologue lesson', () => {
     const state = createInitialGameState();
 
     const lines = createHudLines({ state, mode: 'dig', compact: true });
 
     expect(lines[1]).not.toContain('Intro:');
     expect(lines[1]).not.toContain('Tutorial:');
-    expect(lines[1]).not.toContain('Next wave:');
+    expect(lines[1]).toContain('Next wave: 1 hero — 1 fighter.');
+    expect(lines[1]).toContain('Bark: He thinks Jan Janssen is guarding a relic chest. It is turnips.');
     expect(lines[1]).not.toContain('Attraction:');
   });
 
