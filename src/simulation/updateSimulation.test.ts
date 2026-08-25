@@ -553,22 +553,36 @@ describe('updateSimulation', () => {
     expect(secondEvents).not.toContainEqual({ type: 'wave-complete', wave: 1 });
   });
 
-  it('switches to run-won after the fifth scheduled wave resolves', () => {
+  it('keeps wave 5 as a survived prologue step instead of ending the run', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';
     state.wave = 5;
-    state.heroesScheduled = 1;
-    state.heroesSpawnedThisWave = 1;
-    state.heroes = [];
+    state.heroesScheduled = 0;
+    state.heroesSpawnedThisWave = 0;
+
+    const events = updateSimulation(state, 0);
+
+    expect(state.phase).toBe('wave-complete');
+    expect(state.stats.wavesSurvived).toBe(5);
+    expect(events).toContainEqual({ type: 'wave-complete', wave: 5 });
+    expect(events).not.toContainEqual({ type: 'run-won', wave: 5 });
+  });
+
+  it('switches to run-won after the seventh tutorial wave resolves', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 7;
+    state.heroesScheduled = 0;
+    state.heroesSpawnedThisWave = 0;
 
     const firstEvents = updateSimulation(state, 0);
     const secondEvents = updateSimulation(state, 0);
 
     expect(state.phase).toBe('run-won');
-    expect(state.stats.wavesSurvived).toBe(5);
-    expect(firstEvents).toContainEqual({ type: 'wave-complete', wave: 5 });
-    expect(firstEvents).toContainEqual({ type: 'run-won', wave: 5 });
-    expect(firstEvents).toContainEqual({ type: 'message', text: 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.' });
+    expect(state.stats.wavesSurvived).toBe(7);
+    expect(firstEvents).toContainEqual({ type: 'wave-complete', wave: 7 });
+    expect(firstEvents).toContainEqual({ type: 'run-won', wave: 7 });
+    expect(firstEvents).toContainEqual({ type: 'message', text: 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.' });
     expect(secondEvents).toEqual([]);
   });
 

@@ -7,7 +7,7 @@ describe('title overlay view model', () => {
       title: 'Accidental Overlord',
       subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
       body: [
-        'Task: protect the Turnip Box for five waves.',
+        'Task: protect the Turnip Box through seven lessons.',
         'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
         'Build, dig, then press SPACE twice when ready.',
       ],

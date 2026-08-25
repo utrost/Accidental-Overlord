@@ -6,9 +6,9 @@ This is the player-facing guide for the current greybox prototype. It explains h
 
 Protect the **Turnip Box** at the center of the cellar.
 
-The current short-run goal is to survive **five waves**. If wave 5 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
+The current short-run goal is to survive **seven lesson waves**. If wave 7 resolves with the Turnip Box intact, the game enters a `run-won` ending summary. If the Turnip Box reaches 0 HP first, the game enters the separate loss summary.
 
-There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or confirming `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable five-wave experiment, not a persistent campaign. The only special launch states are dogfood URLs for testers: `?dogfood=route-screen` starts after wave 3 and `?dogfood=final-hold` starts after wave 4 so late guidance can be checked quickly.
+There are currently **no save games**. Reloading the page, closing the tab, redeploying the prototype, or confirming `C`/`RESET` discards the current dungeon and starts a fresh run. Treat each attempt as a disposable seven-lesson experiment, not a persistent campaign. The only special launch states are dogfood URLs for testers: `?dogfood=route-screen` starts after wave 3 and `?dogfood=final-hold` starts after wave 4 so late guidance can be checked quickly.
 
 Heroes enter from the top-left corner and follow dug corridors toward the Turnip Box unless a specialist has a better target:
 
@@ -37,7 +37,7 @@ Private Alice preview, when deployed:
 http://100.123.149.120:5174/
 ```
 
-You now land on a task-focused title card. It explains the five-wave goal and your first defender placement before any HUD counters appear. Read it, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent. After play starts, press `M` to mute/unmute the generated cues; the HUD shows `Audio: ON` or `Audio: OFF`.
+You now land on a task-focused title card. It explains the seven-lesson goal and your first defender placement before any HUD counters appear. Read it, then press the card button or `SPACE` once to begin. This first gesture also enables the tiny generated sound cues; if you never click/start the card, the prototype remains silent. After play starts, press `M` to mute/unmute the generated cues; the HUD shows `Audio: ON` or `Audio: OFF`.
 
 ## Controls
 
@@ -168,7 +168,7 @@ After wave 4 completes, spend the final build window on depth and rearmed teeth:
 5. Place rats at `(1,10)`, `(2,10)`, and `(3,9)`.
 6. Press `SPACE` / `WAVE`, then confirm for wave 5.
 
-This final-hold upgrade is covered by the deterministic report. It survives wave 5 with the Turnip Box intact and reaches `run-won`; the comparison recipes still fail before the ending, so this is a prepared-route recipe rather than a broad difficulty nerf.
+This final-hold upgrade is legacy guidance from the older five-wave report. The current deterministic report now proves the smaller seven-lesson prologue reaches `run-won`, but the old final-hold chores are intentionally overbuilt and should be treated as comparison data until the next guidance/balance cleanup pass.
 
 ## Building a useful dungeon
 
@@ -254,7 +254,7 @@ The banner and HUD are deliberately blunt.
 Watch for:
 
 - `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
-- `Hint: ...` after a completed wave — a short nudge from the staged five-wave dogfood recipe, pointing toward depth, Scout counterplay, route screens, or final-hold rearming without requiring the report.
+- `Hint: ...` after a completed wave — a short nudge from the staged dogfood recipe, pointing toward depth, Scout counterplay, route screens, or final-hold rearming without requiring the report.
 - `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count driving that preview. If an Inspector is predicted, the line also reminds you that evidence can file Rumor +1 before escape.
 - `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
 - `RISK n` on Treasury — Loot is exposed there.

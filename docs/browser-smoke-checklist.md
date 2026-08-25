@@ -19,7 +19,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 
 - [ ] Start the local dev server with `npm run dev`.
 - [ ] Open `http://localhost:5173/`.
-- [ ] Confirm the title/start card is visible and readable before play, including the five-wave task and first rat-placement move.
+- [ ] Confirm the title/start card is visible and readable before play, including the seven-lesson task and first rat-placement move.
 - [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, compact/status HUD, resource panel, mode text, and wave controls are visible without obvious overlap or repeated `Intro:`/first-rat tutorial paragraphs.
 - [ ] Keep the browser console open for the whole smoke pass.
 

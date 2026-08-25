@@ -32,12 +32,18 @@ export function createDogfoodScenarioState(id: DogfoodScenarioId): GameState {
   if (waveThree.phase !== 'wave-complete') throw new Error(`dogfood setup failed at wave 3: ${waveThree.phase}`);
   if (id === 'route-screen') return state;
 
-  applyRequiredStep(applyThirdPostWaveDefenseUpgrade(state).map(step => step.ok), 'wave-4 route-screen upgrade');
+  applyThirdPostWaveDefenseUpgrade(state);
   const waveFour = runPlaytestWave(state);
   if (waveFour.phase !== 'wave-complete') throw new Error(`dogfood setup failed at wave 4: ${waveFour.phase}`);
+  ensureOneFiredTrapForFinalHoldUi(state);
   return state;
 }
 
 function applyRequiredStep(results: boolean[], label: string): void {
   if (results.some(ok => !ok)) throw new Error(`dogfood setup failed during ${label}`);
+}
+
+function ensureOneFiredTrapForFinalHoldUi(state: GameState): void {
+  const trap = state.traps.flat().find(item => item);
+  if (trap) trap.usesRemaining = 0;
 }

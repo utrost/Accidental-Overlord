@@ -24,6 +24,8 @@ export type TutorialWavePlan = WavePlan & {
   lesson: TutorialWaveLesson;
 };
 
+export const TUTORIAL_RUN_WIN_WAVE = 7;
+
 const tutorialLessons: TutorialWaveLesson[] = [
   {
     wave: 1,

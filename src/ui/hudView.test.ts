@@ -144,8 +144,8 @@ describe('hud view model', () => {
   it('shows run ending text in desktop and compact HUDs', () => {
     const state = createInitialGameState();
     state.phase = 'run-won';
-    state.wave = 5;
-    state.stats.wavesSurvived = 5;
+    state.wave = 7;
+    state.stats.wavesSurvived = 7;
     state.stats.heroesDefeated = 14;
     state.stats.ratsLost = 3;
     state.resources.rumor = 22;
@@ -154,10 +154,10 @@ describe('hud view model', () => {
     const desktop = createHudLines({ state, mode: 'dig', compact: false });
     const compact = createHudLines({ state, mode: 'dig', compact: true });
 
-    expect(desktop).toContain('Run survived: five waves held');
-    expect(desktop).toContain('The Turnip Box survived wave 5 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.');
+    expect(desktop).toContain('Run survived: seven lessons held');
+    expect(desktop).toContain('The Turnip Box survived wave 7 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.');
     expect(compact[0]).toContain('AO WON DIG');
-    expect(compact[1]).toContain('Run survived: five waves held');
+    expect(compact[1]).toContain('Run survived: seven lessons held');
     expect(compact[1]).not.toContain('Next wave:');
   });
 });

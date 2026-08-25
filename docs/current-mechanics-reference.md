@@ -68,7 +68,7 @@ Mobile/compact uses a command tray:
 - In prep and wave-complete phases, `WAVE` requires a second tap to confirm before starting the next wave.
 - During in-progress runs, `RESET` requires a second tap to confirm before discarding the current no-save run.
 
-The title/start card appears before play and blocks map clicks until dismissed. It includes the five-wave task and the first rat-placement move, with touch labels in compact layouts and keyboard labels on desktop. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the task briefing. After dismissal, the initial prep HUD does not repeat the opening `Intro:`/first-rat tutorial paragraphs. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card. After start, `M` toggles generated cues and the HUD reports `Audio: ON/OFF`. On compact/mobile wave-complete screens, the staged defense `Hint:`, `Next prep:` steps, `Prep:` risk/maintenance summary, and `Next wave:` summary render in a separate `Planning window` dialogue instead of the top status HUD. The planning dialogue is tappable: expanded copy shows `[tap to hide]`, and collapsed copy shows `Planning hidden — tap to show`.
+The title/start card appears before play and blocks map clicks until dismissed. It includes the seven-lesson prologue task and the first rat-placement move, with touch labels in compact layouts and keyboard labels on desktop. It hides the background HUD/touch controls under a stronger modal backdrop, so first-run counters do not compete with the task briefing. After dismissal, the initial prep HUD does not repeat the opening `Intro:`/first-rat tutorial paragraphs. Its start action unlocks optional generated audio cues. Terminal `run-won` and `game-over` states show a restart card. After start, `M` toggles generated cues and the HUD reports `Audio: ON/OFF`. On compact/mobile wave-complete screens, the staged defense `Hint:`, `Next prep:` steps, `Prep:` risk/maintenance summary, and `Next wave:` summary render in a separate `Planning window` dialogue instead of the top status HUD. The planning dialogue is tappable: expanded copy shows `[tap to hide]`, and collapsed copy shows `Planning hidden — tap to show`.
 
 Touch gestures:
 
@@ -644,12 +644,12 @@ Hero composition:
 Wave completion:
 
 - Occurs when all scheduled wave heroes have spawned and no heroes remain.
-- Phase changes to `wave-complete` for waves 1–4.
+- Phase changes to `wave-complete` for waves 1–6.
 - Wave aftermath reward is paid once.
 - Monster attraction is checked once and can add passive free rats and Goblin Stabbers before the next prep phase continues.
-- Completing wave 5 changes phase to `run-won`, emits a `run-won` event, skips passive monster attraction, and locks build/wave actions until reset.
-- The `run-won` HUD states that the Turnip Box survived wave 5, reports remaining Box HP, defeated heroes, lost defenders, and current Rumor, then prompts `C` or `RESET`.
-- Starting another wave is allowed after waves 1–4.
+- Completing wave 7 changes phase to `run-won`, emits a `run-won` event, skips passive monster attraction, and locks build/wave actions until reset.
+- The `run-won` HUD states that the Turnip Box survived wave 7, reports remaining Box HP, defeated heroes, lost defenders, and current Rumor, then prompts `C` or `RESET`.
+- Starting another wave is allowed after waves 1–6.
 
 ## Turnip Box and game over
 

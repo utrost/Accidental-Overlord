@@ -9,6 +9,7 @@ import {
 import type { SimEvent } from './events';
 import { resolveSpawnObjective } from './objectives';
 import type { GameState, HeroState } from './state';
+import { createTutorialWavePlan } from './tutorialWavePlan';
 import { updateSimulation } from './updateSimulation';
 import { createWaveTargetPressure } from './waveTargetPressure';
 
@@ -38,7 +39,7 @@ export function startPlaytestWave(state: GameState): WavePlan {
   state.heroesSpawnedThisWave = 0;
 
   const pressure = createWaveTargetPressure(state);
-  const plan = createWavePlan(
+  const plan = createTutorialWavePlan(state.wave) ?? createWavePlan(
     state.wave,
     state.resources.rumor,
     pressure.reachableTreasuryCount,

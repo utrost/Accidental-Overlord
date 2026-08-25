@@ -408,7 +408,7 @@ Status: landed. `src/simulation/fiveWaveContract.ts` and `docs/five-wave-scenari
 
 ### Slice 17 — Run ending text v1
 
-Status: landed. Completing wave 5 now switches the simulation to `run-won`, emits a tested `run-won` event, shows renderer-free win text in desktop/compact HUDs, and keeps the existing Turnip Box `game-over` loss text separate.
+Status: superseded by the seven-lesson prologue reachability slice. The original implementation made wave 5 terminal; current `run-won` now fires after wave 7 while keeping the same renderer-free win/loss text seam and Turnip Box `game-over` separation.
 
 **Question:** Can the game conclude a short run with the right tone?
 

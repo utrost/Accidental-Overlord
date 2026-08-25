@@ -13,7 +13,7 @@ The repo has a first playable greybox prototype:
 - Autonomous rat defenders.
 - Simple melee combat.
 - Rumor-scaled waves.
-- Wave lifecycle states, wave-complete reward, game-over lock, tested wave-5 `run-won` ending, and run summary counters.
+- Wave lifecycle states, wave-complete reward, game-over lock, tested wave-7 `run-won` ending for the seven-lesson prologue, and run summary counters.
 - Camera panning/zooming for mobile inspection and desktop mouse-wheel testing.
 - Rooms v0/v2 footprint prototype: Treasury and Lair overlays, material build costs, Treasury base rumor pressure plus a connected-vault pressure bonus, Lair-based rat capacity, and a connected-Lair footprint capacity bonus.
 - Monster attraction v2 / Monster roster v1: Lair habitat, connected Lair footprints, Treasury bait, and Guard Zones create an attraction score that can passively add free rats or Goblin Stabbers after completed waves when capacity and Lair beds are open. Goblins require wave 2+, guarded Lair space, and enough Treasury/Guard appeal.
@@ -39,13 +39,13 @@ The repo has a first playable greybox prototype:
 - Current Mechanics Reference: exact current costs, stats, wave formula, rewards, placement restrictions, and known simplifications are documented separately from broader design direction.
 - Prototype OpenGameArt CC0 sprites for tile feel-testing: rock clutter, dug holes, turnip-box placeholder, Treasury chest, and Lair mushrooms.
 
-This is intentionally small and still placeholder-heavy, but it has crossed an important line: the current hosted build can be opened on a phone, played as a complete save-free five-wave run, and reach the `run-won` ending. The job of the next phases is no longer to prove that a loop exists; it is to make that loop legible, robust, and worth polishing before adding breadth.
+This is intentionally small and still placeholder-heavy, but it has crossed an important line: the current hosted build can be opened on a phone, played as a complete save-free run, and reach the `run-won` ending. The job of the next phases is no longer to prove that a loop exists; it is to make that seven-lesson prologue legible, robust, and worth polishing before adding breadth.
 
 ## Current status snapshot — 2026-08-25
 
-- **Playable:** yes. The public greybox at `https://simiono.com/overlord/` is a short disposable five-wave browser run with title/start, wave-complete planning, win/loss restart cards, compact touch controls, optional generated audio cues, and deterministic dogfood launch states.
+- **Playable:** yes. The public greybox at `https://simiono.com/overlord/` is a short disposable seven-lesson browser run with title/start, wave-complete planning, win/loss restart cards, compact touch controls, optional generated audio cues, and deterministic dogfood launch states.
 - **Recently verified:** the live build has reached `run-won` on a real phone and the Door readability follow-up was cache-busted-smoked after deployment. The game is technically playable, but an extensive playtest found that the teaching arc is now the main blocker.
-- **Core loop evidence:** deterministic playtest recipes cover wave-1 starter survival, wave-3 defense depth, wave-4 route depth, wave-5 final hold, and the `run-won` ending. Dogfood launchers open directly into late route-screen/final-hold planning states.
+- **Core loop evidence:** deterministic playtest recipes now reach the wave-7 `run-won` ending through the staged tutorial wave plan. Older route-screen/final-hold dogfood launchers still open directly into late planning states for focused UI checks.
 - **Main product risk:** first-player comprehension. The prototype introduces too many mechanics before players understand the previous one; players build wrong because Fighters, Thieves, Scouts, Inspectors, Doors, Lairs, Traps, Treasury, and Turnip Box motivation are not demonstrated one by one.
 - **New design direction from playtest:** rebuild the early run as a guided prologue with smaller, stronger waves; introduce one mechanic per wave; add Jan Janssen as the farmer/story center; and treat any 100-wave ambition as a later chaptered pacing plan, not a flat extension of the current five-wave formula. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
 - **Main engineering risk:** `src/main.ts` still owns much of the Phaser scene wiring, but the important rules and UI copy are already moving into renderer-free seams with tests. Keep reducing scene pressure opportunistically, not through a large rewrite.
@@ -246,14 +246,15 @@ Exit criteria:
 The extensive 2026-08-25 playtest changed the priority. The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active work is no longer release-candidate hardening; it is rebuilding the first-player teaching arc. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
 
 1. **Jan Janssen story presence** — put the farmer's name and Turnip Box misunderstanding into title/tutorial/wave/end copy first. Do not make Jan a physical actor until a separate unit/loss-condition spike answers how he moves, fights, and dies.
-2. **Run-length/prologue reachability slice** — the seven-step `tutorialWavePlan` contract already names Door and Inspector lessons, but the current terminal state still ends at wave 5. Decide whether to extend the short run to seven tutorial waves or split Door/Inspector into a second chapter.
-3. **Smaller, stronger wave tuning** — reduce early wave clutter and use one or two stronger, clearer threats instead of many Fighters. Update deterministic playtest reports so the new arc proves visibility as well as survivability.
+2. **Smaller, stronger wave tuning and guidance cleanup** — the seven lesson waves are now reachable, but the old staged-defense guidance/recipe remains overbuilt for the smaller tutorial economy. Update deterministic playtest reports/guidance so the new arc proves visibility as well as survivability.
+3. **Door/Inspector lesson readability pass** — now that waves 6 and 7 are reachable, make their prep guidance, wave bark, and aftermath/counterplay copy explicit before adding broader roles.
 4. **Door dead-end prevention/gating** — hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
 5. **Long-run pacing spike** — after the prologue teaches properly, design a chaptered 100-wave direction with countdown/realtime preparation pressure. Do not turn the current manual five-wave loop into 100 flat button presses.
 
 Recently landed follow-ups:
 
-- **Prologue wave contract v1** — `src/simulation/tutorialWavePlan.ts` now defines seven explicit teaching beats with small hero mixes, Jan/Turnip misunderstanding motivation copy, player lessons, and unlock hints; HUD previews and Phaser wave spawning use the staged prologue composition for currently reachable waves while post-prologue previews preserve the freeform Rumor/target planner.
+- **Run-length/prologue reachability slice** — surviving wave 5 now continues into lesson waves 6 and 7; surviving wave 7 enters `run-won`, and deterministic playtest recipes/reporting use the same staged tutorial wave plan as Phaser.
+- **Prologue wave contract v1** — `src/simulation/tutorialWavePlan.ts` now defines seven explicit teaching beats with small hero mixes, Jan/Turnip misunderstanding motivation copy, player lessons, and unlock hints; HUD previews and Phaser wave spawning use the staged prologue composition while post-prologue previews preserve the freeform Rumor/target planner.
 - **Wave composition v1** — more role variation from Rumor thresholds.
 - **Broader path-cost tuning** — thieves now prefer safer routes around armed traps when another route exists; fighters remain direct and scouts keep trap-target semantics.
 - **Room/Treasury placement polish v1** — Treasury placement explains connected vault size, wave-start Rumor pressure, and Loot risk.
@@ -280,7 +281,7 @@ Recently landed follow-ups:
 - **Morale/fleeing spike** — badly hurt fighters now have one scoped morale rule: they can flee toward the entry and raise Rumor if they escape.
 - **Inspector evidence specialist** — Inspectors now appear from wave 4 when Rumor 12+ and reachable evidence exists, file immediate Rumor +1 citations at rooms/traps/Guard Zones, then escape for another Rumor +2 zoning-violation aftermath if not stopped.
 - **Five-wave scenario contract** — `src/simulation/fiveWaveContract.ts` now locks the short-run pressure curve from setup through final hold and explicitly defers bosses/elites until late-wave readability says the run needs another climax.
-- **Run-ending states v1** — wave 5 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
+- **Run-ending states v1** — wave 7 survival now enters a tested `run-won` phase with farmer-overlord ending copy, while Turnip Box destruction keeps a separate loss summary.
 - **Title/start overlay v1** — the prototype opens with a tested premise/start card and terminal win/loss states show one-button restart cards.
 - **Generated audio cues spike** — tiny WebAudio oscillator cues for dig, wave start, trap/disarm, steal, and endings are wired after the start card unlocks audio; no assets or licenses were added. A minimal `M` mute/unmute setting now appears in HUD copy.
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.

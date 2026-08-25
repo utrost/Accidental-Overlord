@@ -3,19 +3,19 @@ import { createInitialGameState } from '../simulation/state';
 import { createRunEndingView } from './runEndingView';
 
 describe('run ending view model', () => {
-  it('summarizes a survived five-wave run with farmer-overlord tone and concrete stats', () => {
+  it('summarizes a survived seven-lesson prologue with farmer-overlord tone and concrete stats', () => {
     const state = createInitialGameState();
     state.phase = 'run-won';
-    state.wave = 5;
-    state.stats.wavesSurvived = 5;
+    state.wave = 7;
+    state.stats.wavesSurvived = 7;
     state.stats.heroesDefeated = 14;
     state.stats.ratsLost = 3;
     state.resources.rumor = 22;
     state.heartHp = 9;
 
     expect(createRunEndingView(state)).toEqual({
-      title: 'Run survived: five waves held',
-      summary: 'The Turnip Box survived wave 5 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.',
+      title: 'Run survived: seven lessons held',
+      summary: 'The Turnip Box survived wave 7 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.',
       prompt: 'The farmer calls this a normal cellar incident. Everyone else is updating the maps. Press C or RESET to start over.',
     });
   });

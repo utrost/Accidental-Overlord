@@ -22,7 +22,7 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
   if (phase === 'run-won') {
     return {
       title: 'Run survived',
-      subtitle: 'The Turnip Box endured five waves. That is probably how paperwork becomes overlordship.',
+      subtitle: 'The Turnip Box endured seven lessons. That is probably how paperwork becomes overlordship.',
       body: [
         'The cellar held. The heroes will now insist it was an organized dungeon.',
         'Reset for a fresh layout before the rumor gets ideas.',
@@ -39,7 +39,7 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
       title: 'Turnip Box smashed',
       subtitle: 'The heroes are confused but victorious. The farmer is taking notes.',
       body: [
-        'The box fell before the five-wave hold was complete.',
+        'The box fell before the seven-lesson prologue was complete.',
         'Reset, dig a better route, and make the cellar look less negotiable.',
       ],
       buttonLabel: 'RESET AND TRY AGAIN',
@@ -53,7 +53,7 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
     title: 'Accidental Overlord',
     subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
     body: [
-      'Task: protect the Turnip Box for five waves.',
+      'Task: protect the Turnip Box through seven lessons.',
       compact
         ? 'First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.'
         : 'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',

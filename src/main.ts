@@ -647,7 +647,7 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'run-won') {
-        this.message = 'Five waves survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
+        this.message = 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
         this.showTitleOverlay('reset');
       } else if (event.type === 'game-over') {
         this.message = 'The turnip box is smashed. The heroes are confused but victorious. Press C or RESET.';

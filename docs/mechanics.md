@@ -177,7 +177,7 @@ Keep combat deterministic-ish and legible:
 
 ## Morale
 
-Morale is a high-potential mechanic, but not MVP-critical. The greybox now has exactly one scoped morale spike: badly hurt fighters flee rather than fighting to the last hit point. Do not expand this into meters, corpse fear, or monster morale until the five-wave run is playable.
+Morale is a high-potential mechanic, but not MVP-critical. The greybox now has exactly one scoped morale spike: badly hurt fighters flee rather than fighting to the last hit point. Do not expand this into meters, corpse fear, or monster morale until the seven-lesson prologue is readable.
 
 Possible later rules:
 
@@ -185,9 +185,9 @@ Possible later rules:
 - Fleeing heroes increase rumor severity if they escape.
 - Monsters flee when unpaid, hungry, or unsupported.
 
-## Five-wave contract
+## Prologue contract
 
-The immediate vertical-slice target is a five-wave short run: setup, first thief pressure, combined thief/scout pressure, climax pressure, and final hold. The contract is documented in [Five-Wave Scenario Contract](five-wave-scenario-contract.md), backed by renderer-free tests, and now ends in `run-won` when wave 5 is survived. Bosses and elites should stay deferred until the ended short run proves it needs another climax; the Inspector has moved from deferred design spike into the current late-wave specialist layer.
+The immediate vertical-slice target is now a seven-lesson prologue: one confused Fighter, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door breach, and Inspector evidence. The active contract is backed by renderer-free tests in `src/simulation/tutorialWavePlan.ts` and now ends in `run-won` when wave 7 is survived. The older [Five-Wave Scenario Contract](five-wave-scenario-contract.md) remains historical comparison data for the pre-prologue pressure curve. Bosses and elites should stay deferred until the ended prologue proves it needs another climax.
 
 ## MVP mechanics target
 
@@ -199,6 +199,6 @@ The current playtest phase should prove this loop:
 4. Rats fight autonomously within/around their stationed territory.
 5. Hero death grants Loot and raises Rumor.
 6. Rumor makes next wave worse.
-7. If the Turnip Box falls, the run ends in `game-over`; if wave 5 is survived, the run ends in `run-won`.
+7. If the Turnip Box falls, the run ends in `game-over`; if wave 7 is survived, the run ends in `run-won`.
 
 Everything else is optional until that loop creates interesting choices.

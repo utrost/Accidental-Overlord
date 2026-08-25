@@ -2,9 +2,9 @@
 
 This guide describes what is playable right now. It is intentionally factual and implementation-facing so testing feedback can be mapped to code and design documents.
 
-## Status snapshot — 2026-08-20
+## Status snapshot — 2026-08-25
 
-- The public greybox is a **complete save-free five-wave run**: title card, prep/build phases, specialist waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
+- The public greybox is a **complete save-free seven-lesson prologue run**: title card, prep/build phases, small staged Fighter/Thief/Scout/Door/Inspector lesson waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
 - The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.
 - The current build now includes **Inspector v1** as the first bold post-win specialist: late Rumor plus reachable built evidence can draw an Inspector who files paperwork and escapes for extra Rumor. The remaining focus is to keep this readable on phone rather than adding more breadth immediately.
 - Deterministic dogfood launchers are available for focused checks: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
@@ -72,13 +72,13 @@ Mobile/compact uses a two-row command tray instead of exposing every action as a
 - `RESET` is guarded by a confirmation tap during in-progress runs: first tap asks `Discard this run?`, second tap restarts the no-save prototype.
 - The tray includes a short helper line for the active category so new rooms/creatures can be added under an existing group instead of growing the bottom bar forever.
 
-The initial title card explains the premise, the five-wave task, and the first rat-placement move before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the task, not the counters. After start, the first prep HUD no longer repeats the `Intro:`/first-rat tutorial paragraphs; it stays to compact status, current-mode guidance, tile focus, and the command tray. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, desktop HUD lines still show one short `Hint:` line plus a concrete `Next prep:` micro-tutorial. In compact/mobile wave-complete states, those planning lines move out of the top HUD into a separate `Planning window` dialogue below the aftermath banner, along with compact `Prep:` maintenance/risk and `Next wave:` summary text. Tap the planning dialogue to collapse it to `Planning hidden — tap to show`; tap the handle again to restore the full plan.
+The initial title card explains the premise, the seven-lesson prologue task, and the first rat-placement move before play. Its button/`SPACE` dismisses the card and unlocks generated audio cues. While the card is open, the background HUD/touch controls are hidden behind a stronger modal backdrop so the first read is the task, not the counters. After start, the first prep HUD no longer repeats the `Intro:`/first-rat tutorial paragraphs; it stays to compact status, current-mode guidance, tile focus, and the command tray. When the run reaches `run-won` or `game-over`, a terminal card appears with a one-button reset action. After start, the HUD shows `Audio: ON/OFF` and `M` toggles the generated cues without changing the chosen volume value. After completed waves 1-4, desktop HUD lines still show one short `Hint:` line plus a concrete `Next prep:` micro-tutorial. In compact/mobile wave-complete states, those planning lines move out of the top HUD into a separate `Planning window` dialogue below the aftermath banner, along with compact `Prep:` maintenance/risk and `Next wave:` summary text. Tap the planning dialogue to collapse it to `Planning hidden — tap to show`; tap the handle again to restore the full plan.
 
 ## Save/load state
 
 There are currently **no save games**. The prototype does not persist dungeon/run state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service. Reloading the browser tab, closing the page, deploying a fresh build, or confirming `C`/`RESET` starts a new disposable run. Explicit dogfood query parameters are the only exception: `?dogfood=route-screen` starts from the deterministic staged wave-3-complete route-screen planning state, and `?dogfood=final-hold` starts from the deterministic staged wave-4-complete final-hold planning state for focused phone checks.
 
-This is intentional for the current greybox: the implemented loop is a short five-wave run with restart, not a long-lived dungeon campaign. Saved dungeons and resume-after-reload should be treated as future work after the core loop is worth preserving.
+This is intentional for the current greybox: the implemented loop is a short seven-lesson prologue with restart, not a long-lived dungeon campaign. Saved dungeons and resume-after-reload should be treated as future work after the core loop is worth preserving.
 
 Touch gestures:
 
@@ -261,20 +261,21 @@ Rules:
 5. Heroes spawn over time.
 6. Wave completes when all scheduled heroes have spawned and no heroes remain.
 7. Aftermath reward grants Loot and Materials.
-8. If wave 5 completes, the phase becomes `run-won`; the HUD shows a tested survival summary and build/wave actions stay locked until reset.
+8. If wave 7 completes, the phase becomes `run-won`; the HUD shows a tested survival summary and build/wave actions stay locked until reset.
 9. If the Turnip Box reaches zero HP, game over locks further build actions until reset and shows separate loss text.
 
-### Five-wave contract
+### Seven-lesson prologue contract
 
-- The planned short-run arc is now tested in `src/simulation/fiveWaveContract.ts`.
-- A new renderer-free tutorial/prologue contract in `src/simulation/tutorialWavePlan.ts` defines seven teaching beats: one confused Fighter, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door breach, and Inspector evidence. The HUD next-wave preview now uses this lesson copy for prologue waves, and Phaser wave spawning uses the staged prologue composition for waves it can currently reach.
-- Wave 1 is setup pressure with fighters only.
-- Wave 2 introduces thief pressure when a reachable Treasury exists.
-- Wave 3 combines the first Scout pressure with fighter pressure; double-Scout pressure is held until wave 4 so the first Scout cliff stays readable.
-- Wave 4 is the current specialist climax.
-- Wave 5 is the final hold at the current 10-hero cap.
-- Surviving wave 5 still ends the current short run in `run-won` rather than preparing wave 6, so the Door and Inspector lesson beats are currently a tested contract for the next run-length slice rather than reachable runtime waves.
-- Inspector/Bureaucrat roles are now represented by Inspector v1; bosses/elites remain deferred until playtest evidence says the five-wave run needs another climax.
+- The historical five-wave pressure curve remains tested in `src/simulation/fiveWaveContract.ts` as comparison data.
+- The active renderer-free tutorial/prologue contract in `src/simulation/tutorialWavePlan.ts` defines seven reachable teaching beats: one confused Fighter, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door breach, and Inspector evidence. The HUD next-wave preview, Phaser spawning, and deterministic playtest harness use the same staged prologue composition.
+- Wave 1 teaches one Fighter on the route.
+- Wave 2 keeps the Fighter pressure small while the player learns digging for Materials.
+- Wave 3 introduces one Thief/Treasury lesson.
+- Wave 4 introduces Lair support through two Fighters.
+- Wave 5 introduces Scout/trap interaction.
+- Wave 6 introduces Door delay/breach behavior.
+- Wave 7 introduces Inspector evidence/paperwork and then reaches `run-won` if the Turnip Box survives.
+- After the prologue contract, next-wave preview logic still falls back to the freeform Rumor/reachable-target wave planner for future chapter experiments.
 
 ## Current rendering
 
