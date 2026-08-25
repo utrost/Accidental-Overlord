@@ -2,9 +2,11 @@
 
 ## Core premise
 
-A turnip farmer accidentally becomes the villain of a growing heroic legend.
+A turnip farmer named **Jan Janssen** accidentally becomes the villain of a growing heroic legend.
 
-The farmer did not set out to rule anything. He wanted quiet and one good box of turnips stored safely in the cellar. The first adventurer mistook the root cellar for a forgotten crypt and, inexplicably, tried to loot the turnips. The farmer defended himself. The hero's gear was hidden nearby, but the real prize — the sacred, stupid, initial box of turnips — stayed in the cellar. Rumors grew. More adventurers came. The defensive cellar slowly became a dungeon, then a lair, then a regional problem.
+Jan did not set out to rule anything. He wanted quiet and one good box of turnips stored safely in the cellar. The first adventurer mistook the root cellar for a forgotten crypt and, inexplicably, tried to loot the turnips. Jan defended himself. The hero's gear was hidden nearby, but the real prize — the sacred, stupid, initial box of turnips — stayed in the cellar. Rumors grew. More adventurers came. The defensive cellar slowly became a dungeon, then a lair, then a regional problem.
+
+The heroes do **not** know the prize is turnips. That misunderstanding is the point: every role invents a better explanation than vegetables. Fighters think Jan guards a relic chest. Thieves hear about shiny loot. Scouts see suspicious floor spikes. Inspectors eventually decide the cellar is an unlicensed hostile workplace.
 
 ## Tone
 
@@ -65,7 +67,18 @@ This makes **greed** the central narrative/statistical pressure meter.
 
 ## Story delivery for MVP
 
-Keep it lightweight:
+The extensive 2026-08-25 playtest changed this from “lightweight flavor” to “the tutorial spine.” The early game should introduce one mechanic at a time through staged waves:
+
+- first Fighter: Jan, one rat, and the Turnip Box misunderstanding;
+- first Thief: visible Treasury Loot and escape/Rumor pressure;
+- first Lair support beat: why more rats need space;
+- first Trap/Scout beat: strong traps invite disarmers;
+- first Door beat: Doors are route valves, not walls;
+- first Inspector beat: built dungeon evidence has bureaucratic consequences.
+
+Keep individual dialogue short, but make each line teach the current problem before combining it with earlier systems.
+
+Current lightweight delivery surfaces:
 
 - A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
 - A title/start card now frames the premise before any map clicks are active.

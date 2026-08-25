@@ -41,15 +41,16 @@ The repo has a first playable greybox prototype:
 
 This is intentionally small and still placeholder-heavy, but it has crossed an important line: the current hosted build can be opened on a phone, played as a complete save-free five-wave run, and reach the `run-won` ending. The job of the next phases is no longer to prove that a loop exists; it is to make that loop legible, robust, and worth polishing before adding breadth.
 
-## Current status snapshot — 2026-08-20
+## Current status snapshot — 2026-08-25
 
 - **Playable:** yes. The public greybox at `https://simiono.com/overlord/` is a short disposable five-wave browser run with title/start, wave-complete planning, win/loss restart cards, compact touch controls, optional generated audio cues, and deterministic dogfood launch states.
-- **Recently verified:** a real-phone playthrough reached the `run-won` card after surviving wave 5 on the `234fc61` live build. The win modal was readable, centered, and not visibly overlapped by the dimmed background HUD.
+- **Recently verified:** the live build has reached `run-won` on a real phone and the Door readability follow-up was cache-busted-smoked after deployment. The game is technically playable, but an extensive playtest found that the teaching arc is now the main blocker.
 - **Core loop evidence:** deterministic playtest recipes cover wave-1 starter survival, wave-3 defense depth, wave-4 route depth, wave-5 final hold, and the `run-won` ending. Dogfood launchers open directly into late route-screen/final-hold planning states.
-- **Main product risk:** discoverability/readability, especially late-wave compact guidance. The simulation can produce a win; the player still needs enough legible prompts, tile actions, route cues, and compact controls to understand why the winning route works.
+- **Main product risk:** first-player comprehension. The prototype introduces too many mechanics before players understand the previous one; players build wrong because Fighters, Thieves, Scouts, Inspectors, Doors, Lairs, Traps, Treasury, and Turnip Box motivation are not demonstrated one by one.
+- **New design direction from playtest:** rebuild the early run as a guided prologue with smaller, stronger waves; introduce one mechanic per wave; add Jan Janssen as the farmer/story center; and treat any 100-wave ambition as a later chaptered pacing plan, not a flat extension of the current five-wave formula. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
 - **Main engineering risk:** `src/main.ts` still owns much of the Phaser scene wiring, but the important rules and UI copy are already moving into renderer-free seams with tests. Keep reducing scene pressure opportunistically, not through a large rewrite.
-- Inspector v1: from wave 4 at Rumor 12+ with reachable evidence (room/trap/Guard Zone), one Inspector can replace a Fighter slot, file a Rumor +1 citation at evidence, then escape with paperwork for another Rumor +2 if not stopped.
-- **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, or a long campaign. These remain deliberately deferred until the short loop is clearer.
+- Inspector v1: from wave 4 at Rumor 12+ with reachable evidence (room/trap/Guard Zone), one Inspector can replace a Fighter slot, file a Rumor +1 citation at evidence, then escape with paperwork for another Rumor +2 if not stopped. Playtest says this role needs explicit staged introduction before it is fair to expect players to counter it.
+- **Not yet:** save/load, procedural generation, full room rectangles, custom final art, level editor, meta-progression, bosses/elites, a physical Jan Janssen unit, or a long 100-wave campaign. These remain deferred until the teaching prologue is clear.
 
 ## Development principle
 
@@ -242,12 +243,13 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active next work is Phase 5 release-candidate hardening:
+The extensive 2026-08-25 playtest changed the priority. The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active work is no longer release-candidate hardening; it is rebuilding the first-player teaching arc. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
 
-1. **Late-wave compact dogfood note** — [documented](playtest-notes/2026-08-20-late-wave-compact-dogfood.md) the real-phone `run-won` evidence and staged route-screen/final-hold checklist. Use this note as the evidence baseline for the next phone pass.
-2. **Smallest readability fix from that evidence** — if the dogfood finds a real problem, patch the renderer-free UI/planning/tile-action seam instead of adding a new mechanic.
-3. **Release-candidate evidence pass** — after the blocking readability issues are fixed, run the full local gate, browser smoke, CI/deploy verification, and cache-busted live smoke to decide whether to call the build an RC.
-4. **Only then choose the first Phase 6 depth slice** — likely room-shape consequence, route/trap readability, or one contained creature/hero behavior if playtest evidence supports it.
+1. **Prologue wave contract and tutorial gates** — add a renderer-free staged early-wave plan where each wave introduces exactly one primary concept: first Fighter/rat fight, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door rule, then Inspector. Tests should prove the concept order and preview copy before Phaser wiring.
+2. **Jan Janssen story presence** — put the farmer's name and Turnip Box misunderstanding into title/tutorial/wave/end copy first. Do not make Jan a physical actor until a separate unit/loss-condition spike answers how he moves, fights, and dies.
+3. **Smaller, stronger wave tuning** — reduce early wave clutter and use one or two stronger, clearer threats instead of many Fighters. Update deterministic playtest reports so the new arc proves visibility as well as survivability.
+4. **Door dead-end prevention/gating** — hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
+5. **Long-run pacing spike** — after the prologue teaches properly, design a chaptered 100-wave direction with countdown/realtime preparation pressure. Do not turn the current manual five-wave loop into 100 flat button presses.
 
 Recently landed follow-ups:
 

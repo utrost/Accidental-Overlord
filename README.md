@@ -63,6 +63,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Inspector/Bureaucrat Design Spike](docs/inspector-bureaucrat-spike.md) — planned specialist role, counterplay, and recommendation to defer until after the 5-wave slice.
 - [Five-Wave Scenario Contract](docs/five-wave-scenario-contract.md) — tested short-run pressure curve through final hold and `run-won` ending.
 - [Playtest Report Template](docs/playtest-report-template.md) — short form for solo dogfooding, hallway tests, and remote notes.
+- [Extensive Playtest Redesign Notes](docs/playtest-notes/2026-08-25-extensive-playtest-redesign.md) — current pivot toward a staged tutorial/prologue, Jan Janssen story center, smaller stronger waves, Door dead-end prevention, and a later 100-wave pacing plan.
 - [Live Dogfood Notes](docs/playtest-notes/2026-08-10-live-dogfood.md) — first solo QA pass on the simiono.com build.
 - [Wave-3 Triage Report](docs/playtest-notes/2026-08-12-wave-3-triage.md) — generated deterministic wave-summary table showing that slower Rumor scaling and one-Scout wave 3 pressure softened but did not yet solve the next cliff.
 - [Wave-3 Defense-Depth Report](docs/playtest-notes/2026-08-12-wave-3-defense-depth.md) — follow-up deterministic report showing the staged recipe now survives wave 3 and moves the cliff to wave 4.
