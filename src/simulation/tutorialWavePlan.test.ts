@@ -37,6 +37,8 @@ describe('tutorial wave plan', () => {
     expect(getTutorialWaveLesson(7)).toMatchObject({
       concept: 'inspector-evidence',
       title: 'Lesson 7: the Inspector has paperwork',
+      motivation: 'Jan wrote labels on rooms and accidentally created evidence.',
+      playerLesson: 'Inspectors care about Jan\'s rooms, traps, and Guard Zones as evidence before they escape with Rumor.',
       unlocksAfter: [],
     });
   });

@@ -80,14 +80,14 @@ Keep individual dialogue short, but make each line teach the current problem bef
 
 Current lightweight delivery surfaces:
 
-- A first-run HUD intro that frames the self-defense/root-cellar misunderstanding before the first wave.
-- A title/start card now frames the premise before any map clicks are active.
+- The title/start card names Jan Janssen, frames the root-cellar misunderstanding before any map clicks are active, and makes the first task Jan's Turnip Box rather than an abstract objective.
+- The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement.
 - One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
-- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 5 with the Turnip Box intact and losing because the Turnip Box was smashed.
-- Terminal win/loss restart cards reuse that ending tone instead of adding menus.
+- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed.
+- Terminal win/loss restart cards reuse that ending tone and now mention Jan directly instead of only "the farmer".
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
 

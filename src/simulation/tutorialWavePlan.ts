@@ -79,8 +79,8 @@ const tutorialLessons: TutorialWaveLesson[] = [
     wave: 7,
     concept: 'inspector-evidence',
     title: 'Lesson 7: the Inspector has paperwork',
-    motivation: 'The cellar now looks organized enough to violate several village rules.',
-    playerLesson: 'Inspectors care about rooms, traps, and Guard Zones as evidence before they escape with Rumor.',
+    motivation: 'Jan wrote labels on rooms and accidentally created evidence.',
+    playerLesson: 'Inspectors care about Jan\'s rooms, traps, and Guard Zones as evidence before they escape with Rumor.',
     unlocksAfter: [],
   },
 ];

@@ -22,7 +22,7 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
   if (phase === 'run-won') {
     return {
       title: 'Run survived',
-      subtitle: 'The Turnip Box endured seven lessons. That is probably how paperwork becomes overlordship.',
+      subtitle: 'Jan Janssen\'s Turnip Box endured seven lessons. That is probably how paperwork becomes overlordship.',
       body: [
         'The cellar held. The heroes will now insist it was an organized dungeon.',
         'Reset for a fresh layout before the rumor gets ideas.',
@@ -37,7 +37,7 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
   if (phase === 'game-over') {
     return {
       title: 'Turnip Box smashed',
-      subtitle: 'The heroes are confused but victorious. The farmer is taking notes.',
+      subtitle: 'The heroes are confused but victorious. Jan is taking notes.',
       body: [
         'The box fell before the seven-lesson prologue was complete.',
         'Reset, dig a better route, and make the cellar look less negotiable.',
@@ -51,16 +51,19 @@ export function createTitleOverlayView({ phase, compact }: TitleOverlayInput): T
 
   return {
     title: 'Accidental Overlord',
-    subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
-    body: [
-      'Task: protect the Turnip Box through seven lessons.',
-      compact
-        ? 'First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.'
-        : 'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
-      compact
-        ? 'Build, dig, then tap WAVE twice when ready.'
-        : 'Build, dig, then press SPACE twice when ready.',
-    ],
+    subtitle: 'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
+    body: compact
+      ? [
+          'Jan\'s Turnip Box is turnips, not a relic chest.',
+          'First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.',
+          'Build, dig, then tap WAVE twice when ready.',
+        ]
+      : [
+          'Task: protect Jan\'s Turnip Box through seven lessons.',
+          'The box is turnips, not a relic chest. This distinction is lost on armed visitors.',
+          'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
+          'Build, dig, then press SPACE twice when ready.',
+        ],
     buttonLabel: 'START CELLAR DEFENSE',
     action: 'start',
     backdropAlpha: 0.82,

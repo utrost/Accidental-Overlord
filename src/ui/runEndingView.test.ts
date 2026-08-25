@@ -16,7 +16,7 @@ describe('run ending view model', () => {
     expect(createRunEndingView(state)).toEqual({
       title: 'Run survived: seven lessons held',
       summary: 'The Turnip Box survived wave 7 with 9 HP. 14 heroes defeated, 3 defenders lost, Rumor 22.',
-      prompt: 'The farmer calls this a normal cellar incident. Everyone else is updating the maps. Press C or RESET to start over.',
+      prompt: 'Jan calls this normal cellar maintenance. Everyone else is updating the maps. Press C or RESET to start over.',
     });
   });
 
@@ -29,8 +29,8 @@ describe('run ending view model', () => {
 
     expect(createRunEndingView(state)).toEqual({
       title: 'Run lost: Turnip Box smashed',
-      summary: 'The cellar held for 2 waves before the heroes reached the turnips.',
-      prompt: 'The heroes are confused but victorious. Press C or RESET to try a better floor plan.',
+      summary: 'Jan\'s cellar held for 2 waves before the heroes reached the turnips.',
+      prompt: 'The heroes are confused but victorious. Jan is mostly annoyed about the smashed vegetables. Press C or RESET to try a better floor plan.',
     });
   });
 });

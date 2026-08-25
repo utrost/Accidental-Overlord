@@ -5,9 +5,10 @@ describe('title overlay view model', () => {
   it('introduces the task and first desktop move before play', () => {
     expect(createTitleOverlayView({ phase: 'preparing', started: false, compact: false })).toEqual({
       title: 'Accidental Overlord',
-      subtitle: 'Tonight the cellar becomes a dungeon, whether you meant it or not.',
+      subtitle: 'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
       body: [
-        'Task: protect the Turnip Box through seven lessons.',
+        'Task: protect Jan\'s Turnip Box through seven lessons.',
+        'The box is turnips, not a relic chest. This distinction is lost on armed visitors.',
         'First: press R, then click a dug corridor to station one rat defender for 2 Loot.',
         'Build, dig, then press SPACE twice when ready.',
       ],
@@ -21,20 +22,30 @@ describe('title overlay view model', () => {
   it('uses touch labels on the compact task intro', () => {
     const view = createTitleOverlayView({ phase: 'preparing', started: false, compact: true });
 
+    expect(view.subtitle).toContain('Jan Janssen');
     expect(view.body).toContain('First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.');
     expect(view.body.join(' ')).toContain('tap WAVE twice');
     expect(view.body.join(' ')).not.toContain('press R');
   });
 
+  it('keeps compact title-card body short enough to clear the start button', () => {
+    const view = createTitleOverlayView({ phase: 'preparing', started: false, compact: true });
+
+    expect(view.body).toHaveLength(3);
+    expect(view.body.join('\n').length).toBeLessThanOrEqual(230);
+  });
+
   it('switches to a one-button restart card after terminal phases', () => {
     expect(createTitleOverlayView({ phase: 'run-won', started: true, compact: true })).toMatchObject({
       title: 'Run survived',
+      subtitle: 'Jan Janssen\'s Turnip Box endured seven lessons. That is probably how paperwork becomes overlordship.',
       buttonLabel: 'RESET AND TRY A STRANGER CELLAR',
       action: 'reset',
       suppressBackgroundHud: true,
     });
     expect(createTitleOverlayView({ phase: 'game-over', started: true, compact: false })).toMatchObject({
       title: 'Turnip Box smashed',
+      subtitle: 'The heroes are confused but victorious. Jan is taking notes.',
       buttonLabel: 'RESET AND TRY AGAIN',
       action: 'reset',
     });

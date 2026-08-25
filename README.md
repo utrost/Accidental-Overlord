@@ -41,7 +41,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 ## Playtest-ready additions
 
-- Title/start card explains the premise before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset.
+- Title/start card names Jan Janssen, explains the root-cellar misunderstanding before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset with Jan-specific copy.
 - Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
 - Post-wave HUD hints now follow the seven-lesson prologue instead of the older five-wave dogfood route: after completed waves 1-6 the player gets one short nudge toward the next lesson (digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, Inspector paperwork), followed by concrete `Next prep:` steps with desktop keys or compact touch labels.
 - Dogfood launch URLs (`?dogfood=route-screen` and `?dogfood=final-hold`) start from deterministic staged wave-complete states so phone checks can focus on late Planning-window and `Tile actions:` readability without replaying the whole opening every time.
