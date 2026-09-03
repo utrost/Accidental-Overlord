@@ -247,12 +247,11 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission contract seam** — add a renderer-free mission definition model (`src/simulation/missions.ts`) for id/title/chapter, starting layout/resources, unlocked actions, wave-plan references, and win/loss descriptors. No mission-select UI yet.
-2. **Convert current prologue into Mission 1** — make the current seven-lesson run load from the mission registry as `Root Cellar, Allegedly` while preserving the current tutorial wave plan, start resources/layout, deterministic playtest report, and wave-7 `run-won` ending.
-3. **Unlock/gating from mission data** — drive action availability from mission/tutorial state so Doors, later rooms, and late role concepts do not appear before their lesson.
-4. **Mission-select/start screen v0** — replace the implicit single-run start with a simple `Start Prologue` surface plus locked/placeholder later missions; still no save/load.
-5. **Chapter 1 mission roadmap** — define the first chapter's mission list (`Root Cellar, Allegedly`, `Visible Wealth Was A Mistake`, `Suspicious Floor Technology`, `Municipal Dungeon Rating`, `Door With Aspirations`, `Known Nuisance`) with target duration, unlocks, one lesson, and failure joke before implementing mission breadth.
-6. **Door dead-end prevention/gating** — after mission unlocks exist, hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
+1. **Phaser start path loads Mission 1** — replace direct initial-state creation in `src/main.ts` with the mission factory for `root-cellar-allegedly`; keep reset/start behavior visually unchanged.
+2. **Unlock/gating from mission data** — drive action availability from mission/tutorial state so Doors, later rooms, and late role concepts do not appear before their lesson.
+3. **Mission-select/start screen v0** — replace the implicit single-run start with a simple `Start Prologue` surface plus locked/placeholder later missions; still no save/load.
+4. **Chapter 1 mission roadmap** — define the first chapter's mission list (`Root Cellar, Allegedly`, `Visible Wealth Was A Mistake`, `Suspicious Floor Technology`, `Municipal Dungeon Rating`, `Door With Aspirations`, `Known Nuisance`) with target duration, unlocks, one lesson, and failure joke before implementing mission breadth.
+5. **Door dead-end prevention/gating** — after mission unlocks exist, hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
 
 Recently landed follow-ups:
 

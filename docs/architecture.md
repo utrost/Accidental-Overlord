@@ -25,6 +25,8 @@ Current source files:
   - JSON-compatible content registry for current fighter/thief/scout/rat/goblin/rooms/terrain/traps and future content additions.
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
+- `src/simulation/missions.ts`
+  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, and initial-state factory for `root-cellar-allegedly`.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`

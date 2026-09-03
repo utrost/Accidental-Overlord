@@ -39,6 +39,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 01 — Mission type and registry seam
 
+**Status:** Landed in `src/simulation/missions.ts` with a tested JSON-compatible registry for `root-cellar-allegedly`.
+
 **Question:** Can the game describe a mission without involving Phaser?
 
 **Player outcome:** None visible yet; this is the data seam that prevents mission logic from scattering through the scene.
@@ -61,6 +63,8 @@ The next work should not add a new hero or monster first. It should add the miss
 **Exit criteria:** A test can look up `root-cellar-allegedly` and assert its title, chapter, initial resources, unlocks, wave plan reference, and win/loss descriptors.
 
 ### Slice 02 — Mission initial-state factory
+
+**Status:** Landed in `createGameStateForMission('root-cellar-allegedly')`; it currently preserves the existing prologue baseline and applies mission starting resources only.
 
 **Question:** Can a mission create the same starting run the prototype uses today?
 
