@@ -247,7 +247,7 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Chapter 1 mission contracts** — expand the locked placeholders into docs contracts with target duration, unlocks, one lesson, failure joke, and non-goals before implementing mission breadth.
+1. **First new mission slice: Visible Wealth Was A Mistake** — use [Chapter 1 Mission Contracts](chapter-1-mission-contracts.md) to implement the Treasury/Thief economy-risk mission one small renderer-free seam at a time.
 2. **Door dead-end prevention polish** — Doors now stay hidden until their lesson; next decide whether Doors remain role-specific blockers or become delay/breach tiles, then improve preview warnings accordingly.
 
 Recently landed follow-ups:

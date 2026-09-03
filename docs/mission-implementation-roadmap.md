@@ -379,6 +379,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 15 — Chapter 1 design contracts
 
+**Status:** Landed in [Chapter 1 Mission Contracts](chapter-1-mission-contracts.md), with a regression test ensuring every registered Chapter 1 mission has the required contract fields.
+
 **Question:** Can each Chapter 1 mission state its lesson before code breadth begins?
 
 **Player outcome:** None visible yet; this avoids adding missions as vague content dumps.

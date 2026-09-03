@@ -157,6 +157,8 @@ Reserved for levels that combine several mechanics and feel like a real dungeon 
 
 Goal: teach the core loop and make Jan's problem personal.
 
+The concrete implementation contracts for these missions live in [Chapter 1 Mission Contracts](chapter-1-mission-contracts.md).
+
 Possible missions:
 
 1. **Root Cellar, Allegedly**
