@@ -115,7 +115,7 @@ class GameScene extends Phaser.Scene {
   private message = 'Dig a path, place rats, then press SPACE.';
   private waveStartConfirmationPending = false;
   private resetConfirmationPending = false;
-  private activeMissionId = ACTIVE_MISSION_ID;
+  private activeMissionId: string = ACTIVE_MISSION_ID;
   private audioContext?: AudioContext;
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };

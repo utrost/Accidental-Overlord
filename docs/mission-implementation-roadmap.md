@@ -331,6 +331,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 13 — Chapter and mission-select data
 
+**Status:** Landed. `missionDefinitions` now lists all six Chapter 1 missions in order, with only `root-cellar-allegedly` playable and the remaining five locked placeholders.
+
 **Question:** Can the game list missions and locked placeholders without starting them?
 
 **Player outcome:** Future levels have a visible home, but only the prologue is playable at first.

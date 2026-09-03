@@ -4,7 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -17,10 +17,15 @@ export type MissionUnlockedAction =
   | 'rearm-trap'
   | 'start-wave';
 
-export type MissionWavePlanReference = {
-  kind: 'tutorial-prologue';
-  waves: readonly number[];
-};
+export type MissionWavePlanReference =
+  | {
+      kind: 'tutorial-prologue';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'planned-placeholder';
+      waves: readonly [];
+    };
 
 export type MissionWinCondition = {
   kind: 'survive-planned-waves';
@@ -73,14 +78,87 @@ export const rootCellarAllegedlyMission = {
   },
 } as const satisfies MissionDefinition;
 
+function lockedChapterOneMission(
+  id: string,
+  title: string,
+  summary: string,
+): MissionDefinition {
+  return {
+    id,
+    title,
+    chapter: 1,
+    status: 'locked',
+    summary,
+    targetDurationMinutes: { min: 10, max: 18 },
+    startingLayout: 'planned-chapter-one-layout',
+    startingResources: { ...balance.initialResources },
+    initialUnlockedActions: [],
+    wavePlan: { kind: 'planned-placeholder', waves: [] },
+    winCondition: { kind: 'survive-planned-waves', wavesRequired: 0 },
+    lossCondition: { kind: 'turnip-box-destroyed' },
+    copyKeys: {
+      intro: `mission.${id}.intro`,
+      success: `mission.${id}.success`,
+      failure: `mission.${id}.failure.turnip-box`,
+    },
+  };
+}
+
+const visibleWealthWasAMistakeMission = lockedChapterOneMission(
+  'visible-wealth-was-a-mistake',
+  'Visible Wealth Was A Mistake',
+  'Treasury helps Jan buy time, then teaches nearby thieves that turnip storage has a liquidity problem.',
+);
+
+const suspiciousFloorTechnologyMission = lockedChapterOneMission(
+  'suspicious-floor-technology',
+  'Suspicious Floor Technology',
+  'Spike Traps solve simple heroes until Scouts start turning rural carpentry into evidence.',
+);
+
+const municipalDungeonRatingMission = lockedChapterOneMission(
+  'municipal-dungeon-rating',
+  'Municipal Dungeon Rating',
+  'Inspectors learn that the cellar has rooms, traps, exits, and far too little signage.',
+);
+
+const doorWithAspirationsMission = lockedChapterOneMission(
+  'door-with-aspirations',
+  'Door With Aspirations',
+  'A closed rectangle tries to become strategy while heroes argue about whether it is public infrastructure.',
+);
+
+const knownNuisanceMission = lockedChapterOneMission(
+  'known-nuisance',
+  'Known Nuisance',
+  'Jan survives formal dungeon classification by combining early rooms, traps, doors, rats, and denial.',
+);
+
 export const missionDefinitions = {
   [rootCellarAllegedlyMission.id]: rootCellarAllegedlyMission,
+  [visibleWealthWasAMistakeMission.id]: visibleWealthWasAMistakeMission,
+  [suspiciousFloorTechnologyMission.id]: suspiciousFloorTechnologyMission,
+  [municipalDungeonRatingMission.id]: municipalDungeonRatingMission,
+  [doorWithAspirationsMission.id]: doorWithAspirationsMission,
+  [knownNuisanceMission.id]: knownNuisanceMission,
 } as const satisfies Record<string, MissionDefinition>;
 
 export type MissionId = keyof typeof missionDefinitions;
 
 export function missionIds(): MissionId[] {
   return Object.keys(missionDefinitions) as MissionId[];
+}
+
+export function chapterMissionDefinitions(chapter: number): MissionDefinition[] {
+  return missionIds()
+    .map(id => missionDefinitions[id])
+    .filter(mission => mission.chapter === chapter);
+}
+
+export function playableMissionDefinitions(): MissionDefinition[] {
+  return missionIds()
+    .map(id => missionDefinitions[id])
+    .filter(mission => mission.status === 'playable');
 }
 
 export function getMission(id: string): MissionDefinition | null {
@@ -121,7 +199,7 @@ export function resolveMissionUnlockedActions(mission: MissionDefinition, comple
 
 export function createGameStateForMission(id: string): GameState | null {
   const mission = getMission(id);
-  if (!mission) return null;
+  if (!mission || mission.status !== 'playable') return null;
 
   const state = createInitialGameState();
   state.resources = { ...mission.startingResources };

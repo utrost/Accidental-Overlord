@@ -26,7 +26,7 @@ Current source files:
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/missions.ts`
-  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, initial-state factory for `root-cellar-allegedly`, and lesson-based action-unlock resolver.
+  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, initial-state factory for `root-cellar-allegedly`, lesson-based action-unlock resolver, and locked Chapter 1 placeholder mission metadata.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`

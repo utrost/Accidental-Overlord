@@ -1,9 +1,9 @@
 import type { DoorGrid, GuardZoneGrid, Resources, RoomGrid, RunStats, Tile, TrapGrid } from '../gameLogic';
-import { createGameStateForMission, type MissionId } from '../simulation/missions';
+import { createGameStateForMission } from '../simulation/missions';
 import type { CreatureState, GamePhase, HeroState } from '../simulation/state';
 
 export type SceneRunState = {
-  missionId: MissionId;
+  missionId: string;
   tiles: Tile[][];
   rooms: RoomGrid;
   traps: TrapGrid;
@@ -30,7 +30,7 @@ export function createSceneRunStateForMission(id: string): SceneRunState | null 
   if (!state) return null;
 
   return {
-    missionId: id as MissionId,
+    missionId: id,
     tiles: state.tiles,
     rooms: state.rooms,
     traps: state.traps,

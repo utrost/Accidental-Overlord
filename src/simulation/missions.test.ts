@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, resolveMissionUnlockedActions, rootCellarAllegedlyMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -41,8 +41,32 @@ describe('mission registry', () => {
     });
   });
 
+  it('lists Chapter 1 missions in product-vision order with only the prologue playable', () => {
+    expect(missionIds()).toEqual([
+      'root-cellar-allegedly',
+      'visible-wealth-was-a-mistake',
+      'suspicious-floor-technology',
+      'municipal-dungeon-rating',
+      'door-with-aspirations',
+      'known-nuisance',
+    ]);
+
+    const chapterOne = chapterMissionDefinitions(1);
+    expect(chapterOne.map(mission => mission.title)).toEqual([
+      'Root Cellar, Allegedly',
+      'Visible Wealth Was A Mistake',
+      'Suspicious Floor Technology',
+      'Municipal Dungeon Rating',
+      'Door With Aspirations',
+      'Known Nuisance',
+    ]);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly']);
+    expect(chapterOne.slice(1).every(mission => mission.status === 'locked')).toBe(true);
+  });
+
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {
-    expect(missionIds()).toEqual(['root-cellar-allegedly']);
+    expect(missionIds()[0]).toBe('root-cellar-allegedly');
+    expect(missionIds()).toHaveLength(6);
     expect(rootCellarAllegedlyMission.summary).toContain('Jan Janssen');
     expect(getMission('missing-mission')).toBeNull();
     expect(() => assertJsonCompatibleContent(missionDefinitions)).not.toThrow();
@@ -79,6 +103,7 @@ describe('mission registry', () => {
     expect(missionState?.doors).toEqual(currentBaseline.doors);
     expect(missionState?.guardZones).toEqual(currentBaseline.guardZones);
     expect(missionState?.resources).not.toBe(rootCellarAllegedlyMission.startingResources);
+    expect(createGameStateForMission('visible-wealth-was-a-mistake')).toBeNull();
     expect(createGameStateForMission('missing-mission')).toBeNull();
   });
 });
