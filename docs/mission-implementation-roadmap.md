@@ -89,6 +89,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 03 — Active mission id in run state
 
+**Status:** Landed as a narrow Phaser-facing run wrapper in `src/phaser/sceneState.ts`, not as a broad `GameState` field.
+
 **Question:** Can runtime code know which mission produced the current run?
 
 **Player outcome:** None visible yet; future copy, unlocks, results, and dogfood states can ask a single source of truth.
@@ -110,6 +112,8 @@ The next work should not add a new hero or monster first. It should add the miss
 **Exit criteria:** Any renderer-free view model that needs mission identity can receive it without importing Phaser or hardcoding the prologue.
 
 ### Slice 04 — Prologue wave plan adapter
+
+**Status:** Landed in `createMissionWavePlan(...)`, and `src/main.ts` now uses the mission adapter instead of importing the tutorial plan directly.
 
 **Question:** Can Mission 1 use the existing seven-lesson wave plan through the mission registry?
 
@@ -134,6 +138,8 @@ The next work should not add a new hero or monster first. It should add the miss
 ## Phase B — Convert the running game to Mission 1
 
 ### Slice 05 — Phaser start path loads a mission
+
+**Status:** Landed. `GameScene` hydrates its initial run fields from `createSceneRunStateForMission('root-cellar-allegedly')`, while dogfood launchers can still override the staged state afterward.
 
 **Question:** Can the actual game scene start from the mission factory without visual regression?
 

@@ -8,13 +8,7 @@ import {
   applyCameraPan,
   calculateRoomWaveRumor,
   clampCameraZoom,
-  createInitialGuardZones,
-  createInitialResources,
-  createInitialRooms,
   createInitialRunStats,
-  createInitialTiles,
-  createInitialTraps,
-  createInitialDoors,
   createWavePlan,
   findPath,
   nextCameraZoomFromPinch,
@@ -38,8 +32,8 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
+import { createMissionWavePlan, getMission } from './simulation/missions';
 import { resolveSpawnObjective } from './simulation/objectives';
-import { createTutorialWavePlan } from './simulation/tutorialWavePlan';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
 import type { SimEvent } from './simulation/events';
@@ -49,6 +43,7 @@ import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/aud
 import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { SpriteRegistry } from './phaser/spriteRegistry';
+import { createSceneRunStateForMission } from './phaser/sceneState';
 import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
 import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
@@ -74,6 +69,7 @@ type Hero = HeroState;
 
 const TILE_W = 58;
 const TILE_H = 30;
+const ACTIVE_MISSION_ID = 'root-cellar-allegedly';
 
 class GameScene extends Phaser.Scene {
   private tiles: Tile[][] = [];
@@ -106,7 +102,7 @@ class GameScene extends Phaser.Scene {
   private ratSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
   private heroSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
   private heroLabels = new Map<string, Phaser.GameObjects.Text>();
-  private resources: Resources = createInitialResources();
+  private resources: Resources = { ...balance.initialResources };
   private stats: RunStats = createInitialRunStats();
   private phase: GamePhase = 'preparing';
   private wave = 0;
@@ -142,11 +138,7 @@ class GameScene extends Phaser.Scene {
     this.uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height).setScroll(0, 0).setZoom(1);
     this.uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics]);
 
-    this.tiles = createInitialTiles();
-    this.rooms = createInitialRooms();
-    this.traps = createInitialTraps();
-    this.doors = createInitialDoors();
-    this.guardZones = createInitialGuardZones();
+    this.loadActiveMissionState();
     this.configureCamera();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.heroSprites.destroyAll();
@@ -216,6 +208,29 @@ class GameScene extends Phaser.Scene {
     this.redrawTiles();
     this.updateHud();
     if (!dogfoodScenarioId) this.showTitleOverlay('start');
+  }
+
+  private loadActiveMissionState() {
+    const state = createSceneRunStateForMission(ACTIVE_MISSION_ID);
+    if (!state) throw new Error(`Missing active mission: ${ACTIVE_MISSION_ID}`);
+
+    this.tiles = state.tiles;
+    this.rooms = state.rooms;
+    this.traps = state.traps;
+    this.doors = state.doors;
+    this.guardZones = state.guardZones;
+    this.resources = state.resources;
+    this.stats = state.stats;
+    this.phase = state.phase;
+    this.wave = state.wave;
+    this.heartHp = state.heartHp;
+    this.heroesScheduled = state.heroesScheduled;
+    this.heroesSpawnedThisWave = state.heroesSpawnedThisWave;
+    this.heroes = state.heroes as Hero[];
+    this.rats = state.creatures as Rat[];
+    this.nextRatId = state.nextCreatureId;
+    this.nextHeroId = state.nextHeroId;
+    this.message = state.message;
   }
 
   private applyDogfoodScenario(id: DogfoodScenarioId) {
@@ -460,8 +475,11 @@ class GameScene extends Phaser.Scene {
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const pressure = createWaveTargetPressure(this.toSimulationState());
-    const plan = createTutorialWavePlan(this.wave)
-      ?? createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
+    const activeMission = getMission(ACTIVE_MISSION_ID);
+    const plan = activeMission
+      ? createMissionWavePlan(activeMission, this.wave)
+        ?? createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount)
+      : createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
     this.heroesScheduled = plan.heroesToSpawn;
     for (let i = 0; i < plan.heroesToSpawn; i += 1) {
       this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));

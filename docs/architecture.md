@@ -71,6 +71,8 @@ Current source files:
   - Renderer-free compact planning-dialogue builder that moves wave-complete `Hint:`, `Next prep:`, `Prep:`, and `Next wave:` text out of the top mobile HUD, with expanded/collapsed copy for the tappable hide/show handle.
 - `src/simulation/monsterAttraction.ts`
   - Also exposes the renderer-free attraction summary/detail used by HUD lines.
+- `src/phaser/sceneState.ts`
+  - Renderer-free Phaser-facing adapter that hydrates scene-owned run fields from a mission-created `GameState`, including active mission id, entity id seeds, and initial banner copy.
 - `src/phaser/spriteRegistry.ts`
   - Small Phaser-side registry that keeps sprite objects keyed by entity id, outside pure entity state.
 - `src/phaser/tileOverlayRenderer.ts`
