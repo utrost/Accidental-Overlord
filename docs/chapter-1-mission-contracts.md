@@ -20,7 +20,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Visible Wealth Was A Mistake
 
 - **Mission id:** `visible-wealth-was-a-mistake`
-- **Status:** locked placeholder
+- **Status:** playable renderer-free greybox foundation
 - **Target duration:** 10–14 minutes
 - **Starting situation:** Jan has learned to survive basic trespass and now tries storing valuables near turnips because apparently chests are comforting.
 - **Unlocked / foregrounded actions:** Treasury is foregrounded early; Dig, Rat, Wave remain available; Lair can appear late only if the level needs capacity contrast.

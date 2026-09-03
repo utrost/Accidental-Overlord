@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, visibleWealthWasAMistakeMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -41,7 +41,7 @@ describe('mission registry', () => {
     });
   });
 
-  it('lists Chapter 1 missions in product-vision order with only the prologue playable', () => {
+  it('lists Chapter 1 missions in product-vision order with the first two incidents playable', () => {
     expect(missionIds()).toEqual([
       'root-cellar-allegedly',
       'visible-wealth-was-a-mistake',
@@ -60,8 +60,41 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly']);
-    expect(chapterOne.slice(1).every(mission => mission.status === 'locked')).toBe(true);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake']);
+    expect(chapterOne.slice(2).every(mission => mission.status === 'locked')).toBe(true);
+  });
+
+  it('defines Mission 2 as a short Treasury and Thief lesson', () => {
+    const mission = getMission('visible-wealth-was-a-mistake');
+
+    expect(mission).toMatchObject({
+      id: 'visible-wealth-was-a-mistake',
+      title: 'Visible Wealth Was A Mistake',
+      chapter: 1,
+      status: 'playable',
+      targetDurationMinutes: { min: 10, max: 14 },
+      startingLayout: 'treasury-temptation-cellar',
+      startingResources: { loot: 20, materials: 4, rumor: 4 },
+      initialUnlockedActions: ['dig', 'place-creature', 'place-treasury', 'start-wave'],
+      wavePlan: { kind: 'visible-wealth', waves: [1, 2, 3, 4] },
+      winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+      copyKeys: {
+        intro: 'mission.visible-wealth-was-a-mistake.intro',
+        success: 'mission.visible-wealth-was-a-mistake.success',
+        failure: 'mission.visible-wealth-was-a-mistake.failure.turnip-box',
+      },
+    });
+  });
+
+  it('adapts Mission 2 waves to a compact fighter-to-thief teaching plan', () => {
+    const mission = getMission('visible-wealth-was-a-mistake');
+    expect(mission).not.toBeNull();
+
+    expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter'] });
+    expect(createMissionWavePlan(mission!, 2)).toMatchObject({ wave: 2, heroKinds: ['thief'] });
+    expect(createMissionWavePlan(mission!, 3)).toMatchObject({ wave: 3, heroKinds: ['fighter', 'thief'] });
+    expect(createMissionWavePlan(mission!, 4)).toMatchObject({ wave: 4, heroKinds: ['fighter', 'thief', 'thief'] });
+    expect(createMissionWavePlan(mission!, 5)).toBeNull();
   });
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {
@@ -103,7 +136,23 @@ describe('mission registry', () => {
     expect(missionState?.doors).toEqual(currentBaseline.doors);
     expect(missionState?.guardZones).toEqual(currentBaseline.guardZones);
     expect(missionState?.resources).not.toBe(rootCellarAllegedlyMission.startingResources);
-    expect(createGameStateForMission('visible-wealth-was-a-mistake')).toBeNull();
     expect(createGameStateForMission('missing-mission')).toBeNull();
+  });
+
+  it('creates Mission 2 initial state with enough budget to choose an early Treasury', () => {
+    const missionState = createGameStateForMission('visible-wealth-was-a-mistake');
+
+    expect(missionState).not.toBeNull();
+    expect(missionState).toMatchObject({
+      phase: 'preparing',
+      wave: 0,
+      resources: { loot: 20, materials: 4, rumor: 4 },
+      heroesScheduled: 0,
+      heroesSpawnedThisWave: 0,
+      heroes: [],
+      creatures: [],
+    });
+    expect(missionState?.rooms.flat().filter(Boolean)).toEqual([]);
+    expect(missionState?.resources).not.toBe(visibleWealthWasAMistakeMission.startingResources);
   });
 });

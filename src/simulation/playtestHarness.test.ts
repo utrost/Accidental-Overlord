@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
+import { applyGameCommand } from './commands';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
+import { createGameStateForMission, getMission } from './missions';
 import { runPlaytestWave, runPlaytestWaves } from './playtestHarness';
 import { createInitialGameState } from './state';
 
@@ -51,5 +53,47 @@ describe('playtest harness tutorial probes', () => {
     ]);
     expect(summaries.at(-1)).toMatchObject({ wave: 7, phase: 'run-won', heartHp: balance.heartHp });
     expect(summaries.at(-1)?.eventTypes).toContain('run-won');
+  });
+
+  it('uses Mission 2 wave plans and marks the short Treasury incident won after wave 4', () => {
+    const mission = getMission('visible-wealth-was-a-mistake');
+    const state = createGameStateForMission('visible-wealth-was-a-mistake');
+    expect(mission).not.toBeNull();
+    expect(state).not.toBeNull();
+    if (!mission || !state) throw new Error('Mission 2 missing');
+
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' });
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' });
+
+    const summaries = runPlaytestWaves(state, 4, 160, mission);
+
+    expect(summaries.map(summary => summary.heroKinds)).toEqual([
+      ['fighter'],
+      ['thief'],
+      ['fighter', 'thief'],
+      ['fighter', 'thief', 'thief'],
+    ]);
+    expect(summaries.at(-1)).toMatchObject({ wave: 4, phase: 'run-won', heartHp: balance.heartHp });
+    expect(summaries.at(-1)?.eventTypes).toContain('run-won');
+  });
+
+  it('shows Mission 2 theft pressure when visible Treasury is left undefended', () => {
+    const mission = getMission('visible-wealth-was-a-mistake');
+    const state = createGameStateForMission('visible-wealth-was-a-mistake');
+    expect(mission).not.toBeNull();
+    expect(state).not.toBeNull();
+    if (!mission || !state) throw new Error('Mission 2 missing');
+
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' });
+    state.wave = 1;
+
+    const summary = runPlaytestWave(state, 160, mission);
+
+    expect(summary.wave).toBe(2);
+    expect(summary.heroKinds).toEqual(['thief']);
+    expect(summary.eventTypes).toContain('hero-escaped');
+    expect(summary.escaped).toBe(1);
+    expect(summary.loot).toBeLessThan(20);
+    expect(summary.rumor).toBeGreaterThan(4);
   });
 });

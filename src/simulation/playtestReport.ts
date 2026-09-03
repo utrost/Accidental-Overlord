@@ -1,5 +1,6 @@
 import type { HeroContentId } from '../content/heroes';
 import type { CommandResult } from './commands';
+import { createGameStateForMission, getMission } from './missions';
 import { runPlaytestWave, type PlaytestWaveSummary } from './playtestHarness';
 import { playtestRecipes, type PlaytestRecipe } from './playtestRecipes';
 import { createInitialGameState, type GameState } from './state';
@@ -13,13 +14,15 @@ export type PlaytestRecipeRun = {
 };
 
 export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = 7): PlaytestRecipeRun {
-  const state = createInitialGameState();
+  const mission = recipe.missionId ? getMission(recipe.missionId) : null;
+  const state = recipe.missionId ? createGameStateForMission(recipe.missionId) : createInitialGameState();
+  if (!state) throw new Error(`Cannot create playtest state for mission ${recipe.missionId}`);
   const setupResults = recipe.setup(state);
   const afterWaveResults: Record<number, CommandResult[]> = {};
   const summaries: PlaytestWaveSummary[] = [];
 
   for (let index = 0; index < maxWaves && state.phase !== 'game-over' && state.phase !== 'run-won'; index += 1) {
-    const summary = runPlaytestWave(state);
+    const summary = runPlaytestWave(state, 160, mission ?? undefined);
     summaries.push(summary);
     if (isTerminalPhase(summary.phase)) break;
     const results = recipe.afterWave?.(state, summary.wave) ?? [];
@@ -84,6 +87,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '- Post-wave guidance now follows the seven-lesson prologue order: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, and Inspector paperwork.',
     '- Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.',
     '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
+    '- Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.',
     '',
   );
 

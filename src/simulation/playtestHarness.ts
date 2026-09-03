@@ -7,6 +7,7 @@ import {
   type WavePlan,
 } from '../gameLogic';
 import type { SimEvent } from './events';
+import { createMissionWavePlan, type MissionDefinition } from './missions';
 import { resolveSpawnObjective } from './objectives';
 import type { GameState, HeroState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
@@ -28,7 +29,7 @@ export type PlaytestWaveSummary = {
   eventTypes: SimEvent['type'][];
 };
 
-export function startPlaytestWave(state: GameState): WavePlan {
+export function startPlaytestWave(state: GameState, mission?: MissionDefinition): WavePlan {
   if (state.phase === 'game-over' || state.phase === 'run-won') {
     return { wave: state.wave, heroesToSpawn: 0, heroKinds: [] };
   }
@@ -39,7 +40,7 @@ export function startPlaytestWave(state: GameState): WavePlan {
   state.heroesSpawnedThisWave = 0;
 
   const pressure = createWaveTargetPressure(state);
-  const plan = createTutorialWavePlan(state.wave) ?? createWavePlan(
+  const plan = (mission ? createMissionWavePlan(mission, state.wave) : createTutorialWavePlan(state.wave)) ?? createWavePlan(
     state.wave,
     state.resources.rumor,
     pressure.reachableTreasuryCount,
@@ -50,8 +51,8 @@ export function startPlaytestWave(state: GameState): WavePlan {
   return plan;
 }
 
-export function runPlaytestWave(state: GameState, maxTicks = 160): PlaytestWaveSummary {
-  const plan = startPlaytestWave(state);
+export function runPlaytestWave(state: GameState, maxTicks = 160, mission?: MissionDefinition): PlaytestWaveSummary {
+  const plan = startPlaytestWave(state, mission);
   const events: SimEvent[] = [];
   let nextSpawnIndex = 0;
 
@@ -63,13 +64,18 @@ export function runPlaytestWave(state: GameState, maxTicks = 160): PlaytestWaveS
     events.push(...updateSimulation(state, 0.35));
   }
 
+  if (mission && state.phase === 'wave-complete' && state.wave >= mission.winCondition.wavesRequired) {
+    state.phase = 'run-won';
+    events.push({ type: 'run-won', wave: state.wave });
+  }
+
   return summarizeWave(state, plan, events);
 }
 
-export function runPlaytestWaves(state: GameState, count: number, maxTicksPerWave = 160): PlaytestWaveSummary[] {
+export function runPlaytestWaves(state: GameState, count: number, maxTicksPerWave = 160, mission?: MissionDefinition): PlaytestWaveSummary[] {
   const summaries: PlaytestWaveSummary[] = [];
   for (let i = 0; i < count && state.phase !== 'game-over' && state.phase !== 'run-won'; i += 1) {
-    summaries.push(runPlaytestWave(state, maxTicksPerWave));
+    summaries.push(runPlaytestWave(state, maxTicksPerWave, mission));
   }
   return summaries;
 }

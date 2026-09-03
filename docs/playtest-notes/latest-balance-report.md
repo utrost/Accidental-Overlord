@@ -1,6 +1,6 @@
 # Playtest Balance Report
 
-Generated: 2026-08-25
+Generated: 2026-09-03
 
 This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.
 
@@ -13,6 +13,8 @@ This report is deterministic simulation output, not a substitute for human feel.
   - After wave 4 failures: That trap is already armed.; Not enough Materials: need 2.; Not enough Loot: need 2.; Not enough Loot: need 2.; Not enough Loot: need 2.
 - **Trap-heavy baseline** (`trap-heavy`): Alternative tuning recipe: invests the first upgrade into redundant Spike Traps before adding treasure bait.
 - **Treasury-heavy baseline** (`treasury-heavy`): Greedy tuning recipe: adds reachable Treasury pressure early so thief targeting remains visible in reports.
+- **Mission 2 undefended Treasury** (`visible-wealth-undefended`): Mission 2 bad-layout control: visible wealth draws a Thief who can steal and escape when Jan leaves the chest unguarded.
+- **Mission 2 guarded Treasury** (`visible-wealth-guarded`): Mission 2 success baseline: place visible wealth with rats on the route and survive the short Treasury incident.
 
 ## Wave summaries
 
@@ -47,6 +49,12 @@ This report is deterministic simulation output, not a substitute for human feel.
 | Treasury-heavy baseline | 5 | S1 | wave-complete | 20 | 19 | 7 | 26 | 1 | 0 | 0 | none |
 | Treasury-heavy baseline | 6 | F1 | wave-complete | 20 | 23 | 8 | 31 | 1 | 0 | 0 | none |
 | Treasury-heavy baseline | 7 | I1 | run-won | 20 | 27 | 9 | 36 | 1 | 0 | 1 | run-won×1 |
+| Mission 2 undefended Treasury | 2 | T1 | wave-complete | 20 | 18 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
+| Mission 2 undefended Treasury | 3 | F1 T1 | game-over | 0 | 15 | 1 | 8 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1 |
+| Mission 2 guarded Treasury | 1 | F1 | wave-complete | 20 | 17 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
+| Mission 2 guarded Treasury | 2 | T1 | wave-complete | 20 | 21 | 2 | 9 | 1 | 0 | 0 | none |
+| Mission 2 guarded Treasury | 3 | F1 T1 | wave-complete | 20 | 29 | 4 | 14 | 2 | 0 | 0 | none |
+| Mission 2 guarded Treasury | 4 | F1 T2 | run-won | 20 | 37 | 6 | 20 | 2 | 1 | 1 | hero-escaped×1, run-won×1 |
 
 ## Reading the table
 
@@ -56,4 +64,5 @@ This report is deterministic simulation output, not a substitute for human feel.
 - Post-wave guidance now follows the seven-lesson prologue order: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, and Inspector paperwork.
 - Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.
 - **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.
+- Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.
 

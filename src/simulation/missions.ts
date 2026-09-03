@@ -1,10 +1,10 @@
 import { balance } from '../content/balance';
-import type { Resources } from '../gameLogic';
+import type { HeroKind, Resources, WavePlan } from '../gameLogic';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -20,6 +20,10 @@ export type MissionUnlockedAction =
 export type MissionWavePlanReference =
   | {
       kind: 'tutorial-prologue';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'visible-wealth';
       waves: readonly number[];
     }
   | {
@@ -104,11 +108,25 @@ function lockedChapterOneMission(
   };
 }
 
-const visibleWealthWasAMistakeMission = lockedChapterOneMission(
-  'visible-wealth-was-a-mistake',
-  'Visible Wealth Was A Mistake',
-  'Treasury helps Jan buy time, then teaches nearby thieves that turnip storage has a liquidity problem.',
-);
+export const visibleWealthWasAMistakeMission = {
+  id: 'visible-wealth-was-a-mistake',
+  title: 'Visible Wealth Was A Mistake',
+  chapter: 1,
+  status: 'playable',
+  summary: 'Treasury helps Jan buy time, then teaches nearby thieves that turnip storage has a liquidity problem.',
+  targetDurationMinutes: { min: 10, max: 14 },
+  startingLayout: 'treasury-temptation-cellar',
+  startingResources: { loot: 20, materials: 4, rumor: 4 },
+  initialUnlockedActions: ['dig', 'place-creature', 'place-treasury', 'start-wave'],
+  wavePlan: { kind: 'visible-wealth', waves: [1, 2, 3, 4] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.visible-wealth-was-a-mistake.intro',
+    success: 'mission.visible-wealth-was-a-mistake.success',
+    failure: 'mission.visible-wealth-was-a-mistake.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
 
 const suspiciousFloorTechnologyMission = lockedChapterOneMission(
   'suspicious-floor-technology',
@@ -165,8 +183,20 @@ export function getMission(id: string): MissionDefinition | null {
   return missionDefinitions[id as MissionId] ?? null;
 }
 
-export function createMissionWavePlan(mission: MissionDefinition, wave: number): TutorialWavePlan | null {
+const visibleWealthHeroKinds: Record<number, HeroKind[]> = {
+  1: ['fighter'],
+  2: ['thief'],
+  3: ['fighter', 'thief'],
+  4: ['fighter', 'thief', 'thief'],
+};
+
+export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
+  if (mission.wavePlan.kind === 'visible-wealth') {
+    const heroKinds = visibleWealthHeroKinds[wave];
+    if (!heroKinds) return null;
+    return { wave, heroesToSpawn: heroKinds.length, heroKinds };
+  }
   return null;
 }
 

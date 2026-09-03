@@ -403,6 +403,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 16 — Mission 2 greybox: Visible Wealth Was A Mistake
 
+**Status:** Landed as a renderer-free mission/playtest foundation. Mission 2 is now marked playable in the registry, has a four-wave Fighter/Thief incident plan, starts with Treasury budget and Treasury unlocked, and the deterministic playtest report includes guarded/undefended Treasury recipes.
+
 **Question:** Can a short mission teach Treasury as both help and bait?
 
 **Player outcome:** A new playable mission focuses on visible wealth, Thief behavior, and Rumor consequence.

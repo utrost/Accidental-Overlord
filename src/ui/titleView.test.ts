@@ -29,7 +29,7 @@ describe('title overlay view model', () => {
     expect(view.body.join(' ')).not.toContain('press R');
   });
 
-  it('shows the playable prologue and locked Chapter 1 mission placeholders on the start card', () => {
+  it('shows the prologue start plus Mission 2 as the next playable incident on the start card', () => {
     const view = createTitleOverlayView({
       phase: 'preparing',
       started: false,
@@ -40,13 +40,13 @@ describe('title overlay view model', () => {
     expect(view.subtitle).toBe('Chapter 1: Root Cellar Accident');
     expect(view.body).toEqual(expect.arrayContaining([
       '▶ Start Prologue: Root Cellar, Allegedly — 5–8 min',
-      'Locked next: Visible Wealth Was A Mistake',
+      'Playable next: Visible Wealth Was A Mistake — 10–14 min',
       'Locked later: Suspicious Floor Technology · Municipal Dungeon Rating · Door With Aspirations · Known Nuisance',
     ]));
     expect(view.buttonLabel).toBe('START PROLOGUE');
   });
 
-  it('keeps the compact mission-start card short while naming locked missions', () => {
+  it('keeps the compact mission-start card short while counting playable and locked missions', () => {
     const view = createTitleOverlayView({
       phase: 'preparing',
       started: false,
@@ -56,8 +56,9 @@ describe('title overlay view model', () => {
 
     expect(view.body).toHaveLength(5);
     expect(view.body.join('\n')).toContain('▶ Root Cellar, Allegedly');
-    expect(view.body.join('\n')).toContain('Locked: 5 later Chapter 1 incidents');
-    expect(view.body.join('\n').length).toBeLessThanOrEqual(260);
+    expect(view.body.join('\n')).toContain('Next: Visible Wealth Was A Mistake');
+    expect(view.body.join('\n')).toContain('Locked: 4 later Chapter 1 incidents');
+    expect(view.body.join('\n').length).toBeLessThanOrEqual(285);
   });
 
   it('keeps compact title-card body short enough to clear the start button', () => {

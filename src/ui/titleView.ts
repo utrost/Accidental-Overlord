@@ -86,7 +86,9 @@ export function createTitleOverlayView({ phase, compact, missions }: TitleOverla
 }
 
 function createMissionStartBody(missions: readonly MissionDefinition[], compact: boolean): string[] {
-  const playable = missions.find(mission => mission.status === 'playable') ?? missions[0];
+  const playableMissions = missions.filter(mission => mission.status === 'playable');
+  const playable = playableMissions[0] ?? missions[0];
+  const nextPlayable = playableMissions.find(mission => mission.id !== playable.id) ?? null;
   const locked = missions.filter(mission => mission.status !== 'playable');
   const duration = `${playable.targetDurationMinutes.min}–${playable.targetDurationMinutes.max} min`;
 
@@ -94,18 +96,20 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
     return [
       'Jan\'s Turnip Box is turnips, not a relic chest.',
       `▶ ${playable.title} — ${duration}`,
-      `Locked: ${locked.length} later Chapter 1 incidents`,
-      'First: tap MON, tap RAT, then tap a dug corridor.',
-      'Tap WAVE twice when ready.',
+      nextPlayable ? `Next: ${nextPlayable.title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
+      nextPlayable ? `Locked: ${locked.length} later Chapter 1 incidents` : 'First: tap MON, tap RAT, then tap a dug corridor.',
+      nextPlayable ? 'Tap WAVE twice when ready.' : 'Tap WAVE twice when ready.',
     ];
   }
 
-  const [nextLocked, ...laterLocked] = locked;
+  const nextPlayableLine = nextPlayable
+    ? `Playable next: ${nextPlayable.title} — ${nextPlayable.targetDurationMinutes.min}–${nextPlayable.targetDurationMinutes.max} min`
+    : null;
   return [
     'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
     `▶ Start Prologue: ${playable.title} — ${duration}`,
-    nextLocked ? `Locked next: ${nextLocked.title}` : 'Locked next: none',
-    laterLocked.length > 0 ? `Locked later: ${laterLocked.map(mission => mission.title).join(' · ')}` : 'Locked later: none',
+    nextPlayableLine ?? (locked[0] ? `Locked next: ${locked[0].title}` : 'Locked next: none'),
+    locked.length > 0 ? `Locked later: ${locked.map(mission => mission.title).join(' · ')}` : 'Locked later: none',
     'First move: station a rat, dig a route, then start the wave when ready.',
   ];
 }

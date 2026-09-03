@@ -2,10 +2,18 @@ import { applyGameCommand, type CommandResult } from './commands';
 import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
 import type { GameState } from './state';
 
-export type PlaytestRecipeId = 'undefended' | 'first-wave-recipe' | 'staged-defense' | 'trap-heavy' | 'treasury-heavy';
+export type PlaytestRecipeId =
+  | 'undefended'
+  | 'first-wave-recipe'
+  | 'staged-defense'
+  | 'trap-heavy'
+  | 'treasury-heavy'
+  | 'visible-wealth-undefended'
+  | 'visible-wealth-guarded';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
+  missionId?: string;
   label: string;
   purpose: string;
   setup: (state: GameState) => CommandResult[];
@@ -51,6 +59,20 @@ export const playtestRecipes: PlaytestRecipe[] = [
     purpose: 'Greedy tuning recipe: adds reachable Treasury pressure early so thief targeting remains visible in reports.',
     setup: state => applyDocumentedFirstWaveRecipe(state).steps,
     afterWave: (state, wave) => (wave === 1 ? applyTreasuryHeavyUpgrade(state) : []),
+  },
+  {
+    id: 'visible-wealth-undefended',
+    missionId: 'visible-wealth-was-a-mistake',
+    label: 'Mission 2 undefended Treasury',
+    purpose: 'Mission 2 bad-layout control: visible wealth draws a Thief who can steal and escape when Jan leaves the chest unguarded.',
+    setup: state => applyVisibleWealthUndefendedSetup(state),
+  },
+  {
+    id: 'visible-wealth-guarded',
+    missionId: 'visible-wealth-was-a-mistake',
+    label: 'Mission 2 guarded Treasury',
+    purpose: 'Mission 2 success baseline: place visible wealth with rats on the route and survive the short Treasury incident.',
+    setup: state => applyVisibleWealthGuardedSetup(state),
   },
 ];
 
@@ -116,6 +138,20 @@ export function applyTreasuryHeavyUpgrade(state: GameState): CommandResult[] {
     ...digPostWaveSpur(state),
     applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'treasury' }),
     applyGameCommand(state, { type: 'place-room', row: 2, col: 7, room: 'treasury' }),
+  ];
+}
+
+export function applyVisibleWealthUndefendedSetup(state: GameState): CommandResult[] {
+  const results = [applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' })];
+  state.wave = 1;
+  return results;
+}
+
+export function applyVisibleWealthGuardedSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-2-rat-1' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'mission-2-rat-2' }),
   ];
 }
 
