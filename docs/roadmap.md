@@ -247,10 +247,9 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Unlock/gating from mission data** — drive action availability from mission/tutorial state so Doors, later rooms, and late role concepts do not appear before their lesson.
-2. **Mission-select/start screen v0** — replace the implicit single-run start with a simple `Start Prologue` surface plus locked/placeholder later missions; still no save/load.
-3. **Chapter 1 mission roadmap** — define the first chapter's mission list (`Root Cellar, Allegedly`, `Visible Wealth Was A Mistake`, `Suspicious Floor Technology`, `Municipal Dungeon Rating`, `Door With Aspirations`, `Known Nuisance`) with target duration, unlocks, one lesson, and failure joke before implementing mission breadth.
-4. **Door dead-end prevention/gating** — after mission unlocks exist, hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
+1. **Mission-select/start screen v0** — replace the implicit single-run start with a simple `Start Prologue` surface plus locked/placeholder later missions; still no save/load.
+2. **Chapter 1 mission roadmap** — define the first chapter's mission list (`Root Cellar, Allegedly`, `Visible Wealth Was A Mistake`, `Suspicious Floor Technology`, `Municipal Dungeon Rating`, `Door With Aspirations`, `Known Nuisance`) with target duration, unlocks, one lesson, and failure joke before implementing mission breadth.
+3. **Door dead-end prevention polish** — Doors now stay hidden until their lesson; next decide whether Doors remain role-specific blockers or become delay/breach tiles, then improve preview warnings accordingly.
 
 Recently landed follow-ups:
 

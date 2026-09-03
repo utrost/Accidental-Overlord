@@ -232,6 +232,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 09 — Mission unlock model
 
+**Status:** Landed in `resolveMissionUnlockedActions(...)` for Mission 1, including one-lesson-at-a-time unlock progression from tutorial wave data.
+
 **Question:** Can available player actions be computed from mission/tutorial progress?
 
 **Player outcome:** Early mobile controls stop advertising mechanics before the player has learned them.
@@ -254,6 +256,8 @@ The next work should not add a new hero or monster first. It should add the miss
 **Exit criteria:** Tests prove compact action lists shrink/expand according to Mission 1 progress.
 
 ### Slice 10 — Command tray uses mission unlocks
+
+**Status:** Landed. `createMobileCommandTrayView(...)` and `createTouchControlView(...)` accept mission unlocks; `GameScene` threads current Mission 1 progress into the compact controls and blocks locked direct mode switches with a friendly message.
 
 **Question:** Can compact controls show only mission-appropriate actions?
 
@@ -278,6 +282,8 @@ The next work should not add a new hero or monster first. It should add the miss
 **Exit criteria:** Compact tray tests show `TRES`, `LAIR`, `TRAP`, and `DOOR` hidden before their mission lessons and visible afterward.
 
 ### Slice 11 — Placement commands respect locks
+
+**Status:** Partly covered by the landed UI/controller gating: contextual tile actions are filtered by mission unlocks and direct mode changes are blocked. A pure command-seam guard can still be added later if mission unlock state moves deeper than the Phaser controller.
 
 **Question:** Can early keyboard/touch shortcuts fail safely when a mission has not unlocked the mechanic?
 

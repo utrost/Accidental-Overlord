@@ -16,6 +16,20 @@ describe('createSelectedTileActionsView', () => {
     expect(view.actions[0]).toMatchObject({ id: 'dig', mode: 'dig', hint: 'tap to carve rock' });
   });
 
+  it('filters contextual tile actions by mission unlocks before placement validity', () => {
+    const state = createInitialGameState();
+    state.resources.materials = roomDefinitions.treasury.materialCost;
+    state.resources.loot = 2;
+
+    const view = createSelectedTileActionsView(state, { row: 10, col: 8 }, {
+      compact: true,
+      unlockedActions: ['dig', 'place-creature', 'start-wave'],
+    });
+
+    expect(view.summary).toBe('Tile actions: RAT');
+    expect(view.actions.map(action => action.id)).toEqual(['rat']);
+  });
+
   it('offers only valid dug-tile build and monster actions with touch labels', () => {
     const state = createInitialGameState();
     state.resources.materials = roomDefinitions.treasury.materialCost;

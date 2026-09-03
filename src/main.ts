@@ -32,7 +32,7 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
-import { createMissionWavePlan, getMission } from './simulation/missions';
+import { createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionUnlockedAction } from './simulation/missions';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
@@ -49,7 +49,7 @@ import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hud
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMechanicIntroView, shouldShowMechanicIntro } from './ui/mechanicIntroView';
-import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
+import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, isModeUnlocked, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
@@ -115,6 +115,7 @@ class GameScene extends Phaser.Scene {
   private message = 'Dig a path, place rats, then press SPACE.';
   private waveStartConfirmationPending = false;
   private resetConfirmationPending = false;
+  private activeMissionId = ACTIVE_MISSION_ID;
   private audioContext?: AudioContext;
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };
@@ -214,6 +215,7 @@ class GameScene extends Phaser.Scene {
     const state = createSceneRunStateForMission(ACTIVE_MISSION_ID);
     if (!state) throw new Error(`Missing active mission: ${ACTIVE_MISSION_ID}`);
 
+    this.activeMissionId = state.missionId;
     this.tiles = state.tiles;
     this.rooms = state.rooms;
     this.traps = state.traps;
@@ -380,8 +382,14 @@ class GameScene extends Phaser.Scene {
   }
 
   private contextualTileMessage(state: GameState, tile: GridPoint, message: string): string {
-    const actions = createSelectedTileActionsView(state, tile, { compact: this.isCompact() });
+    const actions = createSelectedTileActionsView(state, tile, { compact: this.isCompact(), unlockedActions: this.currentUnlockedActions() });
     return `${message}\n${actions.summary}`;
+  }
+
+  private currentUnlockedActions(): MissionUnlockedAction[] | undefined {
+    const mission = getMission(this.activeMissionId);
+    if (!mission) return undefined;
+    return resolveMissionUnlockedActions(mission, this.wave);
   }
 
   private drawTileFocus(tile: GridPoint, color: number) {
@@ -921,6 +929,15 @@ class GameScene extends Phaser.Scene {
   }
 
   private setMode(mode: Mode) {
+    const unlockedActions = this.currentUnlockedActions();
+    if (!isModeUnlocked(mode, unlockedActions)) {
+      this.waveStartConfirmationPending = false;
+      this.resetConfirmationPending = false;
+      this.message = 'That tool is still locked. Survive the next lesson to explain it to Jan.';
+      this.updateTouchButtons();
+      this.updateHud();
+      return;
+    }
     this.waveStartConfirmationPending = false;
     this.resetConfirmationPending = false;
     this.mode = mode;
@@ -949,8 +966,9 @@ class GameScene extends Phaser.Scene {
     this.touchHelper?.destroy();
     this.touchHelper = undefined;
 
-    const tray = createMobileCommandTrayView({ mode: this.mode, activeCategory: this.activeTouchCategory });
-    const controls = createTouchControlView(this.mode, this.activeTouchCategory);
+    const unlockedActions = this.currentUnlockedActions();
+    const tray = createMobileCommandTrayView({ mode: this.mode, activeCategory: this.activeTouchCategory, unlockedActions });
+    const controls = createTouchControlView(this.mode, this.activeTouchCategory, unlockedActions);
     const actionCount = tray.actions.length;
     const actionButtonWidth = Math.floor((this.uiWidth() - 20) / Math.max(1, actionCount));
     const tabButtonWidth = Math.floor((this.uiWidth() - 20) / tray.tabs.length);

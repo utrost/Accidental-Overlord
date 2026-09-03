@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createModeMessage, createTouchControlView, resolveTouchControlAction, toPlacementMode } from './modeView';
+import { createMobileCommandTrayView, createModeMessage, createTouchControlView, isModeUnlocked, resolveTouchControlAction, toPlacementMode } from './modeView';
 
 describe('mode view/controller helpers', () => {
   it('keeps mode messages out of the Phaser scene', () => {
@@ -8,11 +8,44 @@ describe('mode view/controller helpers', () => {
     expect(createModeMessage('trap', { creatureCount: 0, creatureCapacity: 0 })).toContain('tap fired traps to rearm');
   });
 
+  it('checks direct keyboard modes against mission unlocks', () => {
+    const earlyUnlocks = ['dig', 'place-creature', 'start-wave'] as const;
+
+    expect(isModeUnlocked('dig', earlyUnlocks)).toBe(true);
+    expect(isModeUnlocked('rat', earlyUnlocks)).toBe(true);
+    expect(isModeUnlocked('door', earlyUnlocks)).toBe(false);
+    expect(isModeUnlocked('treasury', earlyUnlocks)).toBe(false);
+    expect(isModeUnlocked('pan', earlyUnlocks)).toBe(true);
+  });
+
   it('maps playable modes to placement command modes but rejects pan', () => {
     expect(toPlacementMode('trap')).toBe('trap');
     expect(toPlacementMode('lair')).toBe('lair');
     expect(toPlacementMode('seal')).toBe('seal');
     expect(toPlacementMode('pan')).toBeUndefined();
+  });
+
+  it('filters compact tray actions by mission unlocks while keeping tabs available', () => {
+    const tray = createMobileCommandTrayView({
+      mode: 'rat',
+      activeCategory: 'build',
+      unlockedActions: ['dig', 'place-creature', 'start-wave'],
+    });
+
+    expect(tray.tabs.map(tab => tab.id)).toEqual(['build', 'monsters', 'info', 'wave', 'reset']);
+    expect(tray.actions.map(action => action.id)).toEqual(['dig']);
+    expect(tray.helper).toBe('Build: choose an available action, then tap the map. More tools unlock after later lessons.');
+  });
+
+  it('keeps only unlocked monster actions in the compact tray', () => {
+    const tray = createMobileCommandTrayView({
+      mode: 'rat',
+      activeCategory: 'monsters',
+      unlockedActions: ['dig', 'start-wave'],
+    });
+
+    expect(tray.actions).toEqual([]);
+    expect(tray.helper).toBe('Monsters: no creatures unlocked for this lesson yet.');
   });
 
   it('marks compact Treasury and Lair touch controls independently inside the Build submenu', () => {

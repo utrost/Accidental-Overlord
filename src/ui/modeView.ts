@@ -3,6 +3,7 @@ import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { GUARD_ZONE_MATERIAL_COST, getRatCapacity, type RoomGrid } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST } from '../simulation/placement';
+import type { MissionUnlockedAction } from '../simulation/missions';
 import type { HudMode } from './hudView';
 import type { PlayerPlacementMode } from './playerPlacementCommand';
 
@@ -41,6 +42,12 @@ export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
   return placementModes.has(mode) ? mode as PlayerPlacementMode : undefined;
 }
 
+export function isModeUnlocked(mode: Mode, unlockedActions?: readonly MissionUnlockedAction[]): boolean {
+  if (!unlockedActions) return true;
+  if (mode === 'pan') return true;
+  return actionForMode(mode, unlockedActions);
+}
+
 export function createModeMessage(mode: Mode, context: ModeMessageContext): string {
   if (mode === 'dig') return 'Dig mode: tap/drag rock to carve corridors.';
   if (mode === 'seal') return `Seal mode: tap redundant plain corridors to close them (${SEAL_MATERIAL_COST} materials). Turnip route must stay open.`;
@@ -70,9 +77,11 @@ export function inferMobileCommandCategory(mode: Mode): MobileCommandCategory {
 export function createMobileCommandTrayView({
   mode,
   activeCategory = inferMobileCommandCategory(mode),
+  unlockedActions,
 }: {
   mode: Mode;
   activeCategory?: MobileCommandCategory;
+  unlockedActions?: readonly MissionUnlockedAction[];
 }): MobileCommandTrayView {
   const tabs: TouchControlView[] = [
     { id: 'build', label: 'BUILD', active: activeCategory === 'build' },
@@ -81,11 +90,16 @@ export function createMobileCommandTrayView({
     { id: 'wave', label: 'WAVE', active: false },
     { id: 'reset', label: 'RESET', active: false },
   ];
-  return { tabs, actions: createCategoryActions(activeCategory, mode), helper: createCategoryHelper(activeCategory) };
+  const actions = createCategoryActions(activeCategory, mode).filter(action => isTouchActionUnlocked(action, unlockedActions));
+  return { tabs, actions, helper: createCategoryHelper(activeCategory, actions.length, Boolean(unlockedActions)) };
 }
 
-export function createTouchControlView(mode: Mode, activeCategory: MobileCommandCategory = inferMobileCommandCategory(mode)): TouchControlView[] {
-  const tray = createMobileCommandTrayView({ mode, activeCategory });
+export function createTouchControlView(
+  mode: Mode,
+  activeCategory: MobileCommandCategory = inferMobileCommandCategory(mode),
+  unlockedActions?: readonly MissionUnlockedAction[],
+): TouchControlView[] {
+  const tray = createMobileCommandTrayView({ mode, activeCategory, unlockedActions });
   return [...tray.actions, ...tray.tabs];
 }
 
@@ -110,8 +124,36 @@ function createCategoryActions(category: MobileCommandCategory, mode: Mode): Tou
   ];
 }
 
-function createCategoryHelper(category: MobileCommandCategory): string {
-  if (category === 'build') return 'Build: choose Dig, Seal, Door, room, trap, or guard, then tap the map.';
+function createCategoryHelper(category: MobileCommandCategory, actionCount = 1, gated = false): string {
+  if (actionCount === 0) {
+    if (category === 'monsters') return 'Monsters: no creatures unlocked for this lesson yet.';
+    if (category === 'build') return 'Build: no construction tools unlocked for this lesson yet.';
+    return 'Info: no info tools available.';
+  }
+  if (category === 'build') {
+    return gated
+      ? 'Build: choose an available action, then tap the map. More tools unlock after later lessons.'
+      : 'Build: choose Dig, Seal, Door, room, trap, or guard, then tap the map.';
+  }
   if (category === 'monsters') return 'Monsters: choose a creature, then tap a dug tile or Lair support tile.';
   return 'Info: pan the map, then tap tiles to inspect routes, rooms, and danger.';
+}
+
+function isTouchActionUnlocked(action: TouchControlView, unlockedActions?: readonly MissionUnlockedAction[]): boolean {
+  if (!unlockedActions) return true;
+  if (!action.nextMode) return true;
+  return actionForMode(action.nextMode, unlockedActions);
+}
+
+function actionForMode(mode: Mode, unlockedActions: readonly MissionUnlockedAction[]): boolean {
+  const unlocked = new Set(unlockedActions);
+  if (mode === 'dig') return unlocked.has('dig');
+  if (mode === 'seal') return unlocked.has('seal');
+  if (mode === 'door') return unlocked.has('place-door');
+  if (mode === 'rat') return unlocked.has('place-creature');
+  if (mode === 'trap') return unlocked.has('place-trap');
+  if (mode === 'guard') return unlocked.has('place-guard-zone');
+  if (mode === 'treasury') return unlocked.has('place-treasury');
+  if (mode === 'lair') return unlocked.has('place-lair');
+  return true;
 }

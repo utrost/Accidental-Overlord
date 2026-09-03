@@ -3,6 +3,7 @@ import { trapDefinitions } from '../content/traps';
 import type { GridPoint } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, validatePlacement, type PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
+import type { MissionUnlockedAction } from '../simulation/missions';
 import type { Mode } from './modeView';
 
 export type SelectedTileActionId = 'inspect' | 'dig' | 'seal' | 'door' | 'trap' | 'rearm-trap' | 'guard' | 'treasury' | 'lair' | 'rat';
@@ -24,9 +25,9 @@ export type SelectedTileActionsView = {
 export function createSelectedTileActionsView(
   state: GameState,
   tile: GridPoint,
-  { compact = false }: { compact?: boolean } = {},
+  { compact = false, unlockedActions }: { compact?: boolean; unlockedActions?: readonly MissionUnlockedAction[] } = {},
 ): SelectedTileActionsView {
-  const actions = createActions(state, tile, compact);
+  const actions = createActions(state, tile, compact, unlockedActions);
   return {
     title: 'Tile actions',
     summary: actions.length > 0
@@ -36,7 +37,12 @@ export function createSelectedTileActionsView(
   };
 }
 
-function createActions(state: GameState, tile: GridPoint, compact: boolean): SelectedTileActionView[] {
+function createActions(
+  state: GameState,
+  tile: GridPoint,
+  compact: boolean,
+  unlockedActions?: readonly MissionUnlockedAction[],
+): SelectedTileActionView[] {
   const existingTrap = state.traps[tile.row]?.[tile.col];
   if (existingTrap) {
     if (existingTrap.usesRemaining <= 0) {
@@ -67,7 +73,9 @@ function createActions(state: GameState, tile: GridPoint, compact: boolean): Sel
     placementAction('rat', 'RAT', 'rat', { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' }, compact, 'station a rat'),
   ];
 
-  return candidates.filter(action => action.command && isValid(state, action.command));
+  return candidates
+    .filter(action => isSelectedTileActionUnlocked(action, unlockedActions))
+    .filter(action => action.command && isValid(state, action.command));
 }
 
 function placementAction(
@@ -99,4 +107,22 @@ function shortcutFor(mode: Mode): string {
   if (mode === 'treasury') return 'T';
   if (mode === 'lair') return 'L';
   return 'P';
+}
+
+function isSelectedTileActionUnlocked(
+  action: SelectedTileActionView,
+  unlockedActions?: readonly MissionUnlockedAction[],
+): boolean {
+  if (!unlockedActions) return true;
+  const unlocked = new Set(unlockedActions);
+  if (action.id === 'dig') return unlocked.has('dig');
+  if (action.id === 'seal') return unlocked.has('seal');
+  if (action.id === 'door') return unlocked.has('place-door');
+  if (action.id === 'rat') return unlocked.has('place-creature');
+  if (action.id === 'trap') return unlocked.has('place-trap');
+  if (action.id === 'rearm-trap') return unlocked.has('rearm-trap');
+  if (action.id === 'guard') return unlocked.has('place-guard-zone');
+  if (action.id === 'treasury') return unlocked.has('place-treasury');
+  if (action.id === 'lair') return unlocked.has('place-lair');
+  return true;
 }

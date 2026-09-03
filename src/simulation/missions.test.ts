@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, rootCellarAllegedlyMission } from './missions';
+import { createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, resolveMissionUnlockedActions, rootCellarAllegedlyMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
-describe('mission definitions', () => {
+describe('mission registry', () => {
+  it('unlocks prologue actions one lesson at a time instead of exposing late-game buttons immediately', () => {
+    const mission = getMission('root-cellar-allegedly');
+    expect(mission).not.toBeNull();
+    if (!mission) throw new Error('mission missing');
+
+    expect(resolveMissionUnlockedActions(mission, 0)).toEqual(['dig', 'place-creature', 'start-wave']);
+    expect(resolveMissionUnlockedActions(mission, 2)).toContain('place-treasury');
+    expect(resolveMissionUnlockedActions(mission, 2)).not.toContain('place-lair');
+    expect(resolveMissionUnlockedActions(mission, 4)).toEqual(expect.arrayContaining(['place-treasury', 'place-lair', 'place-trap', 'rearm-trap']));
+    expect(resolveMissionUnlockedActions(mission, 5)).toEqual(expect.arrayContaining(['place-door', 'seal']));
+  });
+
   it('registers Root Cellar, Allegedly as the first playable mission contract', () => {
     const mission = getMission('root-cellar-allegedly');
 
@@ -17,7 +29,7 @@ describe('mission definitions', () => {
       targetDurationMinutes: { min: 5, max: 8 },
       startingLayout: 'current-prologue-root-cellar',
       startingResources: balance.initialResources,
-      initialUnlockedActions: ['place-creature', 'start-wave'],
+      initialUnlockedActions: ['dig', 'place-creature', 'start-wave'],
       wavePlan: { kind: 'tutorial-prologue', waves: [1, 2, 3, 4, 5, 6, 7] },
       winCondition: { kind: 'survive-planned-waves', wavesRequired: 7 },
       lossCondition: { kind: 'turnip-box-destroyed' },

@@ -26,7 +26,7 @@ Current source files:
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/missions.ts`
-  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, and initial-state factory for `root-cellar-allegedly`.
+  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, initial-state factory for `root-cellar-allegedly`, and lesson-based action-unlock resolver.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`
@@ -84,9 +84,9 @@ Current source files:
 - `src/ui/audioSettingsView.ts`
   - Renderer-free ON/OFF audio settings copy and toggle helper for the `M` mute/unmute control.
 - `src/ui/modeView.ts`
-  - Renderer-free mode messages, category-based mobile command tray, direct Treasury/Lair touch action chips, touch-control active states, and mode-to-placement-command mapping.
+  - Renderer-free mode messages, mission-gated category-based mobile command tray, direct Treasury/Lair touch action chips, touch-control active states, and mode-to-placement-command mapping.
 - `src/ui/selectedTileActionsView.ts`
-  - Renderer-free contextual tile-action summaries for focused/tapped tiles, filtering proposed `DIG`/build/monster/rearm/inspect choices through the same placement validation seam used by commands.
+  - Renderer-free contextual tile-action summaries for focused/tapped tiles, filtering proposed `DIG`/build/monster/rearm/inspect choices through mission action unlocks and the same placement validation seam used by commands.
 - `src/phaser/inputController.ts`
   - Thin keyboard-action mapping for Phaser input events so shortcut dispatch is testable outside `GameScene`.
 - `src/phaser/entityPresentation.ts`

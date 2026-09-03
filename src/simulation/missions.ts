@@ -9,7 +9,8 @@ export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
   | 'place-creature'
-  | 'place-room'
+  | 'place-treasury'
+  | 'place-lair'
   | 'place-guard-zone'
   | 'place-trap'
   | 'place-door'
@@ -61,7 +62,7 @@ export const rootCellarAllegedlyMission = {
   targetDurationMinutes: { min: 5, max: 8 },
   startingLayout: 'current-prologue-root-cellar',
   startingResources: { ...balance.initialResources },
-  initialUnlockedActions: ['place-creature', 'start-wave'],
+  initialUnlockedActions: ['dig', 'place-creature', 'start-wave'],
   wavePlan: { kind: 'tutorial-prologue', waves: [1, 2, 3, 4, 5, 6, 7] },
   winCondition: { kind: 'survive-planned-waves', wavesRequired: 7 },
   lossCondition: { kind: 'turnip-box-destroyed' },
@@ -89,6 +90,33 @@ export function getMission(id: string): MissionDefinition | null {
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): TutorialWavePlan | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
   return null;
+}
+
+export function resolveMissionUnlockedActions(mission: MissionDefinition, completedWaves: number): MissionUnlockedAction[] {
+  const actions = new Set<MissionUnlockedAction>(mission.initialUnlockedActions);
+
+  if (mission.wavePlan.kind === 'tutorial-prologue') {
+    for (let wave = 1; wave <= completedWaves; wave += 1) {
+      const plan = createTutorialWavePlan(wave);
+      for (const unlock of plan?.lesson.unlocksAfter ?? []) {
+        if (unlock === 'treasury') actions.add('place-treasury');
+        if (unlock === 'lair') {
+          actions.add('place-lair');
+          actions.add('place-guard-zone');
+        }
+        if (unlock === 'trap') {
+          actions.add('place-trap');
+          actions.add('rearm-trap');
+        }
+        if (unlock === 'door') {
+          actions.add('place-door');
+          actions.add('seal');
+        }
+      }
+    }
+  }
+
+  return Array.from(actions);
 }
 
 export function createGameStateForMission(id: string): GameState | null {
