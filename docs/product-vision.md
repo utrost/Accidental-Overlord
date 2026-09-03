@@ -320,6 +320,8 @@ Do not implement physical Jan until these are answered.
 
 ## Near-term roadmap from this vision
 
+The detailed forward slice sequence for this section lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). The short list below records the high-level order.
+
 ### Slice 1 — Commit this product vision
 
 Create this document, link it from README/roadmap, and use it as the stable reference for future design decisions.

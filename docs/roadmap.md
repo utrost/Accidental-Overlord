@@ -58,7 +58,7 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
-The stable target shape is now documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven.
+The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
@@ -245,7 +245,7 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam.
+The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
 1. **Mission contract seam** — add a renderer-free mission definition model (`src/simulation/missions.ts`) for id/title/chapter, starting layout/resources, unlocked actions, wave-plan references, and win/loss descriptors. No mission-select UI yet.
 2. **Convert current prologue into Mission 1** — make the current seven-lesson run load from the mission registry as `Root Cellar, Allegedly` while preserving the current tutorial wave plan, start resources/layout, deterministic playtest report, and wave-7 `run-won` ending.

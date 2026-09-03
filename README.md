@@ -50,6 +50,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 ## Design documents
 
 - [Product Vision](docs/product-vision.md) — target game shape: mobile-first, mission/chapter-based, humor-as-tutorial, and survival/100-wave modes deferred until the mission loop works.
+- [Mission Implementation Roadmap](docs/mission-implementation-roadmap.md) — active forward slice sequence for turning the seven-lesson prologue into Mission 1, then building Chapter 1.
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Player Guide](docs/player-guide.md) — how to play the current greybox, read waves, and improve after failures.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.
@@ -80,8 +81,9 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Late-Wave Compact Dogfood Notes](docs/playtest-notes/2026-08-20-late-wave-compact-dogfood.md) — real-phone `run-won` evidence plus the staged route-screen/final-hold checklist for Phase 5 RC hardening.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
-- [Roadmap](docs/roadmap.md) — current state, phases, exit criteria, recommended next tasks.
-- [Next 20 Slices Roadmap](docs/next-20-slices.md) — bite-sized implementation sequence from current greybox toward a 5-wave vertical slice.
+- [Roadmap](docs/roadmap.md) — current state, broad phases, exit criteria, recommended next tasks.
+- [Mission Implementation Roadmap](docs/mission-implementation-roadmap.md) — active bite-sized forward implementation sequence for the mission/chapter pivot.
+- [Next 20 Slices Roadmap](docs/next-20-slices.md) — historical bite-sized sequence that produced the current greybox vertical slice.
 
 ## CI and Alice Tailscale preview
 

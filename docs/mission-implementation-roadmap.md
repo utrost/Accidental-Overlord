@@ -1,0 +1,639 @@
+# Mission Implementation Roadmap
+
+Date: 2026-09-03
+
+This roadmap translates the [Product Vision](product-vision.md) into a concrete implementation sequence. The goal is to move Accidental Overlord from a complete seven-lesson greybox run into a **mobile-first chaptered mission game** without losing the renderer-free seams, deterministic tests, and readability discipline that already make the prototype maintainable.
+
+The older [Next 20 Slices Roadmap](next-20-slices.md) is now mostly implementation history for the first vertical-slice greybox. This document is the active forward roadmap for the mission/chapter pivot.
+
+## Product target
+
+Build missions first, not endlessness.
+
+A mission is a small scenario contract with a title, premise, starting layout/resources, unlocked actions, planned waves/events, win/loss conditions, intro/ending copy, and one or two lessons. The current seven-lesson prologue should become **Mission 1: Root Cellar, Allegedly**.
+
+## Guiding rules
+
+- **Mission data owns structure.** Mission id, chapter, starting state, unlocks, waves, win/loss descriptors, and copy keys should live in typed data before UI screens depend on them.
+- **Renderer-free first.** Add mission, unlock, chapter, and results behavior in pure simulation/UI view models before Phaser wiring.
+- **One question per slice.** Each slice below answers one design or engineering question and should be small enough for a focused TDD commit.
+- **Mobile-first command pressure.** If a mission does not need a command yet, keep it hidden or disabled. Do not grow the compact command tray early just because a mechanic exists in the codebase.
+- **Humor teaches rules.** Mission intro/failure/success copy should explain what happened, why it matters mechanically, and why Jan Janssen finds this unfair.
+- **No survival fork.** Any future challenge/survival mode should reuse the mission/scenario infrastructure. Do not create a parallel run system.
+- **No physical Jan yet.** Jan remains story/UI presence until a dedicated design spike accepts a mechanical role.
+- **Keep current behavior and planned behavior separate.** Current mechanics belong in current docs; planned mission breadth belongs here or product/design docs.
+
+## Current baseline
+
+The repository already has:
+
+- a tested `GameState` and `createInitialGameState()` in `src/simulation/state.ts`;
+- seven staged tutorial wave lessons in `src/simulation/tutorialWavePlan.ts`;
+- tested win/loss ending view models;
+- renderer-free command, placement, pathfinding, objective, wave-preview, tutorial, title, HUD, mobile-tray, and playtest-report seams;
+- a public short-run prototype that can reach `run-won` after wave 7.
+
+The next work should not add a new hero or monster first. It should add the mission layer that lets the current prologue become one named scenario, then use that layer to build Chapter 1.
+
+## Phase A — Mission contract foundation
+
+### Slice 01 — Mission type and registry seam
+
+**Question:** Can the game describe a mission without involving Phaser?
+
+**Player outcome:** None visible yet; this is the data seam that prevents mission logic from scattering through the scene.
+
+**Implementation notes:**
+
+- Add a typed mission contract with id, title, chapter, summary, target duration, starting layout key, starting resources, initial unlocked actions, wave plan kind, win/loss descriptors, and copy keys.
+- Register `root-cellar-allegedly` as the only playable mission.
+- Keep the contract JSON-compatible where practical, but use TypeScript string unions for safety.
+- Do not add a mission-select UI in this slice.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missions.test.ts`
+- `src/simulation/tutorialWavePlan.ts`
+- `docs/content-registry.md`
+- `docs/current-prototype.md`
+
+**Exit criteria:** A test can look up `root-cellar-allegedly` and assert its title, chapter, initial resources, unlocks, wave plan reference, and win/loss descriptors.
+
+### Slice 02 — Mission initial-state factory
+
+**Question:** Can a mission create the same starting run the prototype uses today?
+
+**Player outcome:** Starting the game still feels identical, but the start is now mission-driven.
+
+**Implementation notes:**
+
+- Add a pure `createGameStateForMission(missionId)` or equivalent factory.
+- Initially delegate to `createInitialGameState()` and then apply mission-specific resources/layout/unlocks only where needed.
+- Preserve current starter corridor, Turnip Box HP, resources, phase, and empty hero/creature state.
+- Add tests that compare the mission-created state against current expected baseline fields.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missions.test.ts`
+- `src/simulation/state.ts`
+- `src/gameLogic.ts`
+- `docs/architecture.md`
+
+**Exit criteria:** The prologue mission factory starts in `preparing`, wave `0`, with current resources/layout behavior preserved.
+
+### Slice 03 — Active mission id in run state
+
+**Question:** Can runtime code know which mission produced the current run?
+
+**Player outcome:** None visible yet; future copy, unlocks, results, and dogfood states can ask a single source of truth.
+
+**Implementation notes:**
+
+- Add `missionId` to `GameState` only if the code needs it at runtime; otherwise keep it in a small run/session wrapper. Prefer the narrowest shape that avoids passing globals through every view.
+- Existing tests should make the chosen ownership explicit.
+- Keep save/load concerns out of scope.
+
+**Files likely touched:**
+
+- `src/simulation/state.ts`
+- `src/simulation/missions.ts`
+- `src/simulation/updateSimulation.test.ts`
+- `src/ui/hudView.ts`
+- `docs/architecture.md`
+
+**Exit criteria:** Any renderer-free view model that needs mission identity can receive it without importing Phaser or hardcoding the prologue.
+
+### Slice 04 — Prologue wave plan adapter
+
+**Question:** Can Mission 1 use the existing seven-lesson wave plan through the mission registry?
+
+**Player outcome:** The current seven-lesson run remains unchanged, but its wave plan is no longer an implicit global prototype assumption.
+
+**Implementation notes:**
+
+- Add a function such as `createMissionWavePlan(mission, wave, state)` that calls `createTutorialWavePlan()` for `root-cellar-allegedly`.
+- Preserve post-prologue/freeform behavior if current code has it after wave 7, but keep wave-7 `run-won` unchanged.
+- Keep the existing tutorial lesson data in place until later slices decide whether it should move into mission content.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/tutorialWavePlan.ts`
+- `src/simulation/tutorialWavePlan.test.ts`
+- `src/ui/wavePreviewView.ts`
+- `src/ui/wavePreviewView.test.ts`
+
+**Exit criteria:** Tests prove Mission 1 waves 1–7 produce the same hero kinds and lesson concepts as the current tutorial plan.
+
+## Phase B — Convert the running game to Mission 1
+
+### Slice 05 — Phaser start path loads a mission
+
+**Question:** Can the actual game scene start from the mission factory without visual regression?
+
+**Player outcome:** No intended visible change; this is the point where the live prologue becomes a named mission under the hood.
+
+**Implementation notes:**
+
+- Replace direct initial-state creation in `src/main.ts` with the mission factory for `root-cellar-allegedly`.
+- Keep reset behavior creating a new run of the same active mission.
+- Keep title/start card behavior exactly as it is unless mission title copy is trivially injected.
+
+**Files likely touched:**
+
+- `src/main.ts`
+- `src/simulation/missions.ts`
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `docs/current-prototype.md`
+
+**Exit criteria:** Existing tests pass and a browser smoke can start, reset, and reach the same initial playable state.
+
+### Slice 06 — Dogfood launchers become mission scenarios
+
+**Question:** Can deterministic dogfood starts identify both the mission and the staged state?
+
+**Player outcome:** Late-wave phone QA URLs keep working while becoming less special-case.
+
+**Implementation notes:**
+
+- Update `?dogfood=route-screen` and `?dogfood=final-hold` builders to start from the mission factory.
+- Add mission id to dogfood scenario metadata or labels where helpful.
+- Preserve exact URLs and current staged behavior.
+
+**Files likely touched:**
+
+- `src/simulation/dogfoodScenarios.ts`
+- `src/simulation/dogfoodScenarios.test.ts`
+- `src/main.ts`
+- `docs/browser-smoke-checklist.md`
+- `docs/current-prototype.md`
+
+**Exit criteria:** Existing dogfood tests still pass and both documented dogfood URL names remain valid.
+
+### Slice 07 — Mission-aware run ending copy
+
+**Question:** Can win/loss cards describe the mission result instead of a generic run ending?
+
+**Player outcome:** The terminal card can say Jan survived the specific misunderstanding, not just that wave 7 ended.
+
+**Implementation notes:**
+
+- Keep `runEndingView` renderer-free.
+- Pull mission success/failure copy keys or short copy from the mission registry.
+- Do not create a campaign progress system yet.
+- Include the Turnip Box loss route separately from success.
+
+**Files likely touched:**
+
+- `src/ui/runEndingView.ts`
+- `src/ui/runEndingView.test.ts`
+- `src/simulation/missions.ts`
+- `src/main.ts`
+- `docs/story.md`
+
+**Exit criteria:** Tests cover Mission 1 success and Turnip Box failure copy with Jan/turnip-specific language.
+
+### Slice 08 — Mission-aware title card
+
+**Question:** Can the title/start card introduce the selected mission without becoming a menu?
+
+**Player outcome:** The first screen frames the run as **Root Cellar, Allegedly** and gives one concrete first action.
+
+**Implementation notes:**
+
+- Add optional mission title/subtitle/briefing input to `createTitleView()`.
+- Keep the same one-button start flow.
+- Keep compact layout readable; no mission select yet.
+- The title card can mention that this is the prologue mission.
+
+**Files likely touched:**
+
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `src/main.ts`
+- `docs/current-prototype.md`
+
+**Exit criteria:** The renderer-free title view has a tested Mission 1 variant and default/fallback copy still works.
+
+## Phase C — Unlocks and mobile command pressure
+
+### Slice 09 — Mission unlock model
+
+**Question:** Can available player actions be computed from mission/tutorial progress?
+
+**Player outcome:** Early mobile controls stop advertising mechanics before the player has learned them.
+
+**Implementation notes:**
+
+- Define action ids for build, monster, info, wave, and reset controls.
+- Add a pure function that returns available/locked actions for mission id plus wave/progress.
+- Start with Mission 1: wave 0 exposes only the current required basics; later completed waves unlock Treasury, Lair, Trap, Door, and Inspector-related info when their lessons arrive.
+- Decide whether locked actions are hidden or disabled per surface; for compact/mobile, prefer hiding until needed.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/ui/modeView.ts`
+- `src/ui/modeView.test.ts`
+- `src/ui/mobileCommandTrayView.test.ts`
+- `src/ui/selectedTileActionsView.ts`
+
+**Exit criteria:** Tests prove compact action lists shrink/expand according to Mission 1 progress.
+
+### Slice 10 — Command tray uses mission unlocks
+
+**Question:** Can compact controls show only mission-appropriate actions?
+
+**Player outcome:** The first few screens are less intimidating on phone.
+
+**Implementation notes:**
+
+- Thread available action ids into `createMobileCommandTrayView()`.
+- Keep desktop keyboard shortcuts allowed only if the action is available, or show a clear locked message if pressed early.
+- Keep `WAVE`, `RESET`, and `INFO/PAN` available according to current safety rules.
+- Avoid adding new CSS/layout unless button count changes expose a real overlap issue.
+
+**Files likely touched:**
+
+- `src/ui/modeView.ts`
+- `src/ui/modeView.test.ts`
+- `src/phaser/inputController.ts`
+- `src/phaser/inputController.test.ts`
+- `src/main.ts`
+- `docs/ui-guidelines.md`
+
+**Exit criteria:** Compact tray tests show `TRES`, `LAIR`, `TRAP`, and `DOOR` hidden before their mission lessons and visible afterward.
+
+### Slice 11 — Placement commands respect locks
+
+**Question:** Can early keyboard/touch shortcuts fail safely when a mission has not unlocked the mechanic?
+
+**Player outcome:** A player cannot bypass the tutorial by pressing hidden desktop keys or old habit shortcuts.
+
+**Implementation notes:**
+
+- Add an unlock check before applying placement commands, preferably before resource mutation.
+- Return a friendly, short locked message that points to the upcoming lesson.
+- Keep tests renderer-free through command or placement seams.
+
+**Files likely touched:**
+
+- `src/simulation/commands.ts`
+- `src/simulation/commands.test.ts`
+- `src/ui/playerPlacementCommand.ts`
+- `src/main.ts`
+- `docs/current-mechanics-reference.md`
+
+**Exit criteria:** Attempting locked `door`, `trap`, `treasury`, or `lair` placement before its unlock leaves state/resources unchanged and produces tested feedback.
+
+### Slice 12 — Tutorial guidance reads unlock state
+
+**Question:** Can post-wave guidance stop recommending actions that are not yet available?
+
+**Player outcome:** The `Planning window` and HUD guidance match the actual buttons/keys on screen.
+
+**Implementation notes:**
+
+- Thread mission progress/unlocks into `microTutorialView`, `defenseGuidanceView`, or the narrowest current guidance seam.
+- Remove duplicated assumptions about which wave teaches which action if the mission registry now owns them.
+- Keep copy short and mission-specific.
+
+**Files likely touched:**
+
+- `src/ui/microTutorialView.ts`
+- `src/ui/microTutorialView.test.ts`
+- `src/ui/defenseGuidanceView.ts`
+- `src/ui/postWaveDialogueView.ts`
+- `src/simulation/missions.ts`
+
+**Exit criteria:** Tests prove each Mission 1 completed-wave prompt references only actions that are either already unlocked or explicitly about to unlock.
+
+## Phase D — Chapter 1 mission content scaffold
+
+### Slice 13 — Chapter and mission-select data
+
+**Question:** Can the game list missions and locked placeholders without starting them?
+
+**Player outcome:** Future levels have a visible home, but only the prologue is playable at first.
+
+**Implementation notes:**
+
+- Add chapter metadata and mission availability status to the mission registry.
+- Add locked placeholder definitions for Chapter 1 missions from the product vision: `visible-wealth-was-a-mistake`, `suspicious-floor-technology`, `municipal-dungeon-rating`, `door-with-aspirations`, and `known-nuisance`.
+- Do not implement their gameplay yet.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missions.test.ts`
+- `docs/story.md`
+- `docs/product-vision.md`
+- `docs/current-prototype.md`
+
+**Exit criteria:** Tests can enumerate Chapter 1 missions in order and show only Mission 1 as playable.
+
+### Slice 14 — Start screen / mission select v0
+
+**Question:** Can the player see the prologue as the first mission instead of being dropped directly into a run?
+
+**Player outcome:** The start screen exposes `Start Prologue` plus locked later mission titles.
+
+**Implementation notes:**
+
+- Extend title/start UI just enough to show the current playable mission and locked placeholders.
+- Keep one-click/tap start for Mission 1.
+- Do not add save slots, profile progress, campaign persistence, or settings menus.
+
+**Files likely touched:**
+
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `src/main.ts`
+- `src/style.css`
+- `docs/current-prototype.md`
+
+**Exit criteria:** Title view tests cover one playable mission, locked placeholders, and compact-readable labels.
+
+### Slice 15 — Chapter 1 design contracts
+
+**Question:** Can each Chapter 1 mission state its lesson before code breadth begins?
+
+**Player outcome:** None visible yet; this avoids adding missions as vague content dumps.
+
+**Implementation notes:**
+
+- Create a docs contract for each Chapter 1 mission: premise, lesson, starting resources/layout, unlocks, wave count, hero-role focus, win/loss text direction, and explicit non-goals.
+- Keep implementation order independent: contracts can exist before playable missions.
+- Make Mission 2 the smallest possible Treasury/Thief lesson, not a full economy redesign.
+
+**Files likely touched:**
+
+- `docs/chapter-1-mission-contracts.md`
+- `docs/story.md`
+- `docs/mechanics.md`
+- `docs/mission-implementation-roadmap.md`
+- `README.md`
+
+**Exit criteria:** The docs define all six Chapter 1 mission contracts with one primary lesson each.
+
+### Slice 16 — Mission 2 greybox: Visible Wealth Was A Mistake
+
+**Question:** Can a short mission teach Treasury as both help and bait?
+
+**Player outcome:** A new playable mission focuses on visible wealth, Thief behavior, and Rumor consequence.
+
+**Implementation notes:**
+
+- Use the mission registry to make Mission 2 playable only if manual selection is available; no persistent unlocks yet.
+- Reuse existing Treasury/Thief mechanics.
+- Start from a small layout/resources setup that forces one Treasury decision quickly.
+- Keep wave count low, likely 3–4 waves.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/tutorialWavePlan.ts` or new `src/simulation/missionWavePlans.ts`
+- `src/simulation/playtestHarness.ts`
+- `src/simulation/playtestReport.test.ts`
+- `docs/chapter-1-mission-contracts.md`
+- `docs/player-guide.md`
+
+**Exit criteria:** Deterministic mission test/report proves Mission 2 can be won and that a Thief can steal/escape if Treasury is undefended.
+
+### Slice 17 — Mission-specific playtest reports
+
+**Question:** Can balance evidence be generated per mission rather than per global run?
+
+**Player outcome:** None directly; mission tuning stops relying on one historical staged recipe.
+
+**Implementation notes:**
+
+- Add mission id to named playtest recipes and report headings.
+- Preserve existing report command behavior.
+- Include wave count, result phase, mission id/title, resources, Turnip HP, defeated/escaped counts, and notable role events.
+
+**Files likely touched:**
+
+- `src/simulation/playtestReport.ts`
+- `src/simulation/playtestReport.test.ts`
+- `src/simulation/playtestRecipes.ts`
+- `scripts/generate-playtest-report.mjs`
+- `docs/playtest-notes/latest-balance-report.md`
+
+**Exit criteria:** `npm run playtest:report -- docs/playtest-notes/latest-balance-report.md` can output at least Mission 1 and Mission 2 recipe sections.
+
+### Slice 18 — Mission 3 greybox: Suspicious Floor Technology
+
+**Question:** Can a mission teach Spike Traps and Scout counterplay without also teaching everything else?
+
+**Player outcome:** A short mission centered on traps firing once, rearming, and Scouts disarming obvious danger.
+
+**Implementation notes:**
+
+- Reuse existing Trap/Scout mechanics.
+- Keep Treasury optional or prebuilt only if needed to fund the lesson.
+- Keep Doors and Inspectors unavailable.
+- Add deterministic recipes for trap-heavy success and ignored-rearm failure.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missionWavePlans.ts`
+- `src/simulation/scenarios.test.ts`
+- `src/ui/microTutorialView.ts`
+- `docs/chapter-1-mission-contracts.md`
+- `docs/current-mechanics-reference.md`
+
+**Exit criteria:** Mission 3 can be won with trap use, and tests prove Scouts interact with armed traps in the mission wave plan.
+
+## Phase E — Door, Inspector, and finale readability
+
+### Slice 19 — Door lesson design decision
+
+**Question:** Should Doors remain specialist blockers, become delay valves, or be hidden until later?
+
+**Player outcome:** Door behavior becomes less misleading before the Door-focused mission lands.
+
+**Implementation notes:**
+
+- Write a short decision note comparing current Door behavior with the product vision's `delay/route valve` language.
+- Use existing playtest evidence about dead ends and veteran fighters.
+- Do not change code in the same slice unless the decision is a tiny copy/doc correction.
+
+**Files likely touched:**
+
+- `docs/door-design-decision.md`
+- `docs/current-mechanics-reference.md`
+- `docs/mission-implementation-roadmap.md`
+- `docs/ui-guidelines.md`
+
+**Exit criteria:** The repo says exactly what Doors mean for Mission 5 before implementation changes continue.
+
+### Slice 20 — Mission 4 greybox: Municipal Dungeon Rating
+
+**Question:** Can Inspectors be taught as evidence/escape pressure instead of surprise punishment?
+
+**Player outcome:** A short mission makes paperwork pressure funny and fair.
+
+**Implementation notes:**
+
+- Reuse existing Inspector evidence behavior.
+- Construct a small mission that deliberately creates evidence and then teaches how to intercept the Inspector before escape.
+- Keep Doors out unless the prior Door decision says they are needed for route delay.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missionWavePlans.ts`
+- `src/ui/wavePreviewView.ts`
+- `src/ui/heroIntentView.ts`
+- `docs/chapter-1-mission-contracts.md`
+- `docs/inspector-bureaucrat-spike.md`
+
+**Exit criteria:** Mission 4 preview, wave bark, and aftermath copy all explain filed evidence and escaped-paperwork Rumor.
+
+### Slice 21 — Mission 5 greybox: Door With Aspirations
+
+**Question:** Can Doors teach delay/routing without creating unwinnable sealed-path confusion?
+
+**Player outcome:** A short mission shows Doors as a tactical delay, not a magic wall.
+
+**Implementation notes:**
+
+- Implement any chosen Door behavior/copy changes from the Door decision.
+- Keep all reachability guards intact.
+- Add a test for a Door helping but not fully preventing a capable hero from progressing.
+- Keep placement preview especially explicit on mobile.
+
+**Files likely touched:**
+
+- `src/simulation/placement.ts`
+- `src/simulation/commands.ts`
+- `src/ui/placementAffordanceView.ts`
+- `src/ui/trapView.ts` or new `src/ui/doorView.ts`
+- `src/simulation/missionWavePlans.ts`
+- `docs/chapter-1-mission-contracts.md`
+
+**Exit criteria:** Mission 5 can be won, Door placement has tested feedback, and no test fixture can close the only Turnip route.
+
+### Slice 22 — Mission 6 finale: Known Nuisance
+
+**Question:** Can Chapter 1 combine early roles into one readable final incident?
+
+**Player outcome:** Chapter 1 ends with a small multi-role mission and a strong Jan punchline.
+
+**Implementation notes:**
+
+- Combine Fighter, Thief, Scout, Inspector, Treasury, Lair, Trap, Guard, and Door only after Missions 2–5 each taught their core lesson.
+- Keep wave count and text density lower than survival mode.
+- Add finale success/failure copy but no boss yet.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missionWavePlans.ts`
+- `src/ui/runEndingView.ts`
+- `src/simulation/playtestRecipes.ts`
+- `docs/chapter-1-mission-contracts.md`
+- `docs/story.md`
+
+**Exit criteria:** Deterministic report shows one winning finale recipe and at least one understandable failure recipe.
+
+## Phase F — Chapter UX, persistence decision, and challenge seed
+
+### Slice 23 — Chapter completion state spike
+
+**Question:** Does the game need persistence after Chapter 1 exists, and what is the smallest safe form?
+
+**Player outcome:** Either the game remains intentionally session-only, or progress starts to survive reloads in a narrow tested way.
+
+**Implementation notes:**
+
+- Write the design before code: what progress means, whether mission unlocks require persistence, how reset/clear works, and what happens across deploys.
+- If approved, add a versioned localStorage contract in a later slice, not here.
+- If rejected, update docs to say all missions are selectable for playtest builds.
+
+**Files likely touched:**
+
+- `docs/persistence-decision.md`
+- `docs/current-prototype.md`
+- `docs/roadmap.md`
+- `docs/ui-guidelines.md`
+
+**Exit criteria:** A clear go/no-go decision exists before any save/progress code is written.
+
+### Slice 24 — Mission-select progression v1
+
+**Question:** Can the start screen represent Chapter 1 progress without becoming a campaign system?
+
+**Player outcome:** Players can choose or unlock Chapter 1 missions in a simple, understandable way.
+
+**Implementation notes:**
+
+- If persistence is deferred, make all implemented missions selectable and mark unimplemented missions locked.
+- If persistence is approved, store only completed mission ids and schema version.
+- Keep destructive reset/clear progress behind confirmation.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `src/main.ts`
+- `docs/player-guide.md`
+- `docs/current-prototype.md`
+
+**Exit criteria:** Implemented missions can be started from the title screen and progress behavior matches the persistence decision.
+
+### Slice 25 — Challenge/survival design spike
+
+**Question:** What optional post-Chapter-1 mode can reuse missions without becoming 100 flat waves?
+
+**Player outcome:** None yet; this contains survival ambition until missions prove the loop.
+
+**Implementation notes:**
+
+- Define one optional challenge shape: daily seed, hold-20, rats-only, inspectors-only, or survival cellar.
+- Reuse the mission contract shape with procedural or generated wave/event references.
+- Include milestone screens every 5–10 waves if considering longer runs.
+- Do not implement runtime code unless Chapter 1 missions are playable and understandable.
+
+**Files likely touched:**
+
+- `docs/challenge-survival-spike.md`
+- `docs/product-vision.md`
+- `docs/mission-implementation-roadmap.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** The repo has one concrete challenge/survival proposal and still explicitly rejects 100 manual button presses.
+
+## Suggested implementation order
+
+1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
+2. Slices 05–08: convert live prologue to Mission 1, keep dogfood launchers, make title/ending mission-aware.
+3. Slices 09–12: mission unlocks, mobile command tray gating, locked placement feedback, guidance consistency.
+4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
+5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
+6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
+7. Slices 23–25: persistence decision, progression/select UX, optional challenge/survival spike.
+
+If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
+
+## Definition of done for each slice
+
+- New behavior starts with a failing test where practical.
+- Simulation and UI decisions live in renderer-free modules before Phaser wiring.
+- Player-facing docs are updated when controls, rules, mission availability, or current behavior changes.
+- `npm run check` passes.
+- `git diff --check` passes before commit.
+- Browser smoke covers start, reset, compact/mobile controls touched by the slice, and console errors.
+- If public behavior changes are deployed, the live URL is cache-busted-smoked and the current hosted status docs are updated.
+
+## First concrete task
+
+Start with **Slice 01 — Mission type and registry seam**.
+
+Do not touch `src/main.ts` yet. The first commit should only prove that the product-vision mission contract exists in code and that `Root Cellar, Allegedly` can be looked up with the expected metadata.
