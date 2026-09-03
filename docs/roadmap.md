@@ -58,6 +58,8 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
+The stable target shape is now documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven.
+
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
 ## Phase 0: Greybox loop hardening — substantially landed
@@ -243,13 +245,14 @@ Exit criteria:
 
 ## Immediate next implementation candidates
 
-The extensive 2026-08-25 playtest changed the priority. The old guard-zone/room/readability candidates have landed and the earlier [Next 20 Slices Roadmap](next-20-slices.md) now functions mostly as implementation history. The active work is no longer release-candidate hardening; it is rebuilding the first-player teaching arc. See [Extensive playtest redesign notes](playtest-notes/2026-08-25-extensive-playtest-redesign.md).
+The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam.
 
-1. **Jan Janssen story presence** — put the farmer's name and Turnip Box misunderstanding into title/tutorial/wave/end copy first. Do not make Jan a physical actor until a separate unit/loss-condition spike answers how he moves, fights, and dies.
-2. **Smaller, stronger wave tuning and guidance cleanup** — the seven lesson waves are now reachable, but the old staged-defense guidance/recipe remains overbuilt for the smaller tutorial economy. Update deterministic playtest reports/guidance so the new arc proves visibility as well as survivability.
-3. **Door/Inspector lesson readability pass** — now that waves 6 and 7 are reachable, make their prep guidance, wave bark, and aftermath/counterplay copy explicit before adding broader roles.
-4. **Door dead-end prevention/gating** — hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
-5. **Long-run pacing spike** — after the prologue teaches properly, design a chaptered 100-wave direction with countdown/realtime preparation pressure. Do not turn the current manual five-wave loop into 100 flat button presses.
+1. **Mission contract seam** — add a renderer-free mission definition model (`src/simulation/missions.ts`) for id/title/chapter, starting layout/resources, unlocked actions, wave-plan references, and win/loss descriptors. No mission-select UI yet.
+2. **Convert current prologue into Mission 1** — make the current seven-lesson run load from the mission registry as `Root Cellar, Allegedly` while preserving the current tutorial wave plan, start resources/layout, deterministic playtest report, and wave-7 `run-won` ending.
+3. **Unlock/gating from mission data** — drive action availability from mission/tutorial state so Doors, later rooms, and late role concepts do not appear before their lesson.
+4. **Mission-select/start screen v0** — replace the implicit single-run start with a simple `Start Prologue` surface plus locked/placeholder later missions; still no save/load.
+5. **Chapter 1 mission roadmap** — define the first chapter's mission list (`Root Cellar, Allegedly`, `Visible Wealth Was A Mistake`, `Suspicious Floor Technology`, `Municipal Dungeon Rating`, `Door With Aspirations`, `Known Nuisance`) with target duration, unlocks, one lesson, and failure joke before implementing mission breadth.
+6. **Door dead-end prevention/gating** — after mission unlocks exist, hide/disable Doors until the Door lesson or add much clearer preview warnings; then decide whether Doors remain role-specific blockers or become delay/breach tiles.
 
 Recently landed follow-ups:
 

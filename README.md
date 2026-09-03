@@ -49,6 +49,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 ## Design documents
 
+- [Product Vision](docs/product-vision.md) — target game shape: mobile-first, mission/chapter-based, humor-as-tutorial, and survival/100-wave modes deferred until the mission loop works.
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Player Guide](docs/player-guide.md) — how to play the current greybox, read waves, and improve after failures.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.

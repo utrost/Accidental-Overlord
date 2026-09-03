@@ -8,7 +8,7 @@ This guide describes what is playable right now. It is intentionally factual and
 - The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.
 - The current build now includes **Inspector v1** as the first bold post-win specialist: late Rumor plus reachable built evidence can draw an Inspector who files paperwork and escapes for extra Rumor. The remaining focus is to keep this readable on phone rather than adding more breadth immediately.
 - Deterministic dogfood launchers are available for focused checks: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
-- The active roadmap baseline is [Roadmap](roadmap.md), especially Phase 5 onward. The older [Next 20 Slices Roadmap](next-20-slices.md) now mostly records the landed path to the current vertical-slice greybox.
+- The active product direction is [Product Vision](product-vision.md): mobile-first, mission/chapter-based, humor-as-tutorial, and survival/100-wave modes deferred until missions work. The active roadmap baseline is [Roadmap](roadmap.md), especially the immediate mission-contract slices.
 
 For exact current costs, stats, formulas, rewards, and placement restrictions, see [Current Mechanics Reference](current-mechanics-reference.md).
 
