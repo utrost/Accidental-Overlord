@@ -32,7 +32,7 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
-import { createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionUnlockedAction } from './simulation/missions';
+import { chapterMissionDefinitions, createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionUnlockedAction } from './simulation/missions';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
@@ -1066,7 +1066,7 @@ class GameScene extends Phaser.Scene {
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
     const compact = this.isCompact();
-    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact });
+    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: chapterMissionDefinitions(1) });
     this.titleOverlayAction = view.action;
     this.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);

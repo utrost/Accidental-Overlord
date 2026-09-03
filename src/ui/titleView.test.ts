@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { chapterMissionDefinitions } from '../simulation/missions';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
@@ -26,6 +27,37 @@ describe('title overlay view model', () => {
     expect(view.body).toContain('First: tap MON, tap RAT, then tap a dug corridor to station one rat defender for 2 Loot.');
     expect(view.body.join(' ')).toContain('tap WAVE twice');
     expect(view.body.join(' ')).not.toContain('press R');
+  });
+
+  it('shows the playable prologue and locked Chapter 1 mission placeholders on the start card', () => {
+    const view = createTitleOverlayView({
+      phase: 'preparing',
+      started: false,
+      compact: false,
+      missions: chapterMissionDefinitions(1),
+    });
+
+    expect(view.subtitle).toBe('Chapter 1: Root Cellar Accident');
+    expect(view.body).toEqual(expect.arrayContaining([
+      '▶ Start Prologue: Root Cellar, Allegedly — 5–8 min',
+      'Locked next: Visible Wealth Was A Mistake',
+      'Locked later: Suspicious Floor Technology · Municipal Dungeon Rating · Door With Aspirations · Known Nuisance',
+    ]));
+    expect(view.buttonLabel).toBe('START PROLOGUE');
+  });
+
+  it('keeps the compact mission-start card short while naming locked missions', () => {
+    const view = createTitleOverlayView({
+      phase: 'preparing',
+      started: false,
+      compact: true,
+      missions: chapterMissionDefinitions(1),
+    });
+
+    expect(view.body).toHaveLength(5);
+    expect(view.body.join('\n')).toContain('▶ Root Cellar, Allegedly');
+    expect(view.body.join('\n')).toContain('Locked: 5 later Chapter 1 incidents');
+    expect(view.body.join('\n').length).toBeLessThanOrEqual(260);
   });
 
   it('keeps compact title-card body short enough to clear the start button', () => {

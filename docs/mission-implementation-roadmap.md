@@ -355,6 +355,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 14 — Start screen / mission select v0
 
+**Status:** Landed. The title view accepts the Chapter 1 mission list and renders one playable prologue plus locked later incidents while keeping the one-button start flow.
+
 **Question:** Can the player see the prologue as the first mission instead of being dropped directly into a run?
 
 **Player outcome:** The start screen exposes `Start Prologue` plus locked later mission titles.

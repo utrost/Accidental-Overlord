@@ -48,7 +48,7 @@ Current source files:
 - `src/ui/hudView.ts`
   - Renderer-free HUD line builder for desktop and compact layouts.
 - `src/ui/titleView.ts`
-  - Renderer-free title/start and terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
+  - Renderer-free title/start, mission-select-lite, and terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
 - `src/ui/tutorialView.ts`
   - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
