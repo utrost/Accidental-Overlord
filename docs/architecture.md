@@ -26,9 +26,9 @@ Current source files:
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/missions.ts`
-  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, Mission 2 visible-wealth wave-plan adapter, initial-state factories for `root-cellar-allegedly` and `visible-wealth-was-a-mistake`, lesson-based action-unlock resolver, and locked Chapter 1 placeholder mission metadata.
+  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, Mission 2 visible-wealth wave-plan adapter, Mission 3 suspicious-floor wave-plan adapter, initial-state factories for `root-cellar-allegedly`, `visible-wealth-was-a-mistake`, and `suspicious-floor-technology`, lesson-based action-unlock resolver, and locked Chapter 1 placeholder mission metadata.
 - `src/simulation/playtestReport.ts`
-  - Renderer-free deterministic balance report generator. Recipe runs now carry their owning mission definition and the Markdown output groups wave summaries under Mission 1/Mission 2 headings with mission id/title and planned-wave counts, preserving the existing `npm run playtest:report -- <path>` command.
+  - Renderer-free deterministic balance report generator. Recipe runs now carry their owning mission definition and the Markdown output groups wave summaries under Mission 1/Mission 2/Mission 3 headings with mission id/title and planned-wave counts, preserving the existing `npm run playtest:report -- <path>` command.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`
@@ -52,7 +52,7 @@ Current source files:
 - `src/ui/titleView.ts`
   - Renderer-free title/start, mission-select-lite, per-playable-mission start button descriptors, and mission-aware terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
 - `src/ui/tutorialView.ts`
-  - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow; selected Mission 2 gets Treasury/Thief first-step guidance.
+  - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow; selected missions can swap in Treasury/Thief or Trap/Scout first-step guidance.
 - `src/ui/heroIntentView.ts`
   - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout/fighter morale escapes.
 - `src/ui/trapView.ts`

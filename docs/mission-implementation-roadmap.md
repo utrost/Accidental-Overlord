@@ -357,7 +357,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 14 — Start screen / mission select v0
 
-**Status:** Landed, then expanded to interaction v1. The title view accepts the Chapter 1 mission list, renders playable mission button descriptors for Mission 1 and Mission 2, keeps locked later incidents as copy-only rows, and Phaser can hydrate/start the clicked mission while wave planning reads `this.activeMissionId`.
+**Status:** Landed, then expanded to interaction v2. The title view accepts the Chapter 1 mission list, renders playable mission button descriptors for Mission 1, Mission 2, and Mission 3, keeps locked later incidents as copy-only rows, and Phaser can hydrate/start the clicked mission while wave planning reads `this.activeMissionId`.
 
 **Question:** Can the player see the prologue as the first mission instead of being dropped directly into a run?
 
@@ -431,7 +431,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 17 — Mission-specific playtest reports
 
-**Status:** Landed. `src/simulation/playtestReport.ts` now attaches each recipe run to a mission definition and emits separate Mission 1 and Mission 2 Markdown sections. The report command is unchanged, and the generated report includes mission id/title, planned wave count, recipe count, per-wave resources, Turnip Box HP, defeated/escaped counts, and notable events.
+**Status:** Landed, then expanded by Mission 3. `src/simulation/playtestReport.ts` now attaches each recipe run to a mission definition and emits separate Mission 1, Mission 2, and Mission 3 Markdown sections. The report command is unchanged, and the generated report includes mission id/title, planned wave count, recipe count, per-wave resources, Turnip Box HP, defeated/escaped counts, and notable events.
 
 **Question:** Can balance evidence be generated per mission rather than per global run?
 
@@ -451,9 +451,11 @@ The next work should not add a new hero or monster first. It should add the miss
 - `scripts/generate-playtest-report.mjs`
 - `docs/playtest-notes/latest-balance-report.md`
 
-**Exit criteria:** `npm run playtest:report -- docs/playtest-notes/latest-balance-report.md` can output at least Mission 1 and Mission 2 recipe sections.
+**Exit criteria:** `npm run playtest:report -- docs/playtest-notes/latest-balance-report.md` can output at least Mission 1, Mission 2, and Mission 3 recipe sections.
 
 ### Slice 18 — Mission 3 greybox: Suspicious Floor Technology
+
+**Status:** Landed. Mission 3 is playable from mission select, starts with Spike Trap/Rearm/Rat/Dig/Wave unlocked, uses a four-wave Fighter/Scout plan, adds first-step Trap/Scout HUD guidance plus post-wave rearm/Scout hints, and the deterministic report covers both trap-and-rearm success and ignored-rearm control recipes.
 
 **Question:** Can a mission teach Spike Traps and Scout counterplay without also teaching everything else?
 

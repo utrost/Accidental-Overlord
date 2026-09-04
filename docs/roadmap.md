@@ -247,8 +247,8 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission 3 greybox: Suspicious Floor Technology** — add the trap/scout-focused mission now that per-mission reports stop mixing evidence.
-2. **Door lesson design decision** — decide whether Doors stay specialist blockers, become delay valves, or wait until after Mission 3 feedback.
+1. **Door lesson design decision** — decide whether Doors stay specialist blockers, become delay valves, or wait until after Mission 3 feedback.
+2. **Mission 4 greybox: Municipal Dungeon Rating** — teach Inspector/evidence pressure after the Trap/Scout mission has a clean baseline.
 
 Recently landed follow-ups:
 
@@ -286,7 +286,7 @@ Recently landed follow-ups:
 - **Low-poly tile facet spike** — rock, dug earth, and Turnip Box tiles now get tested broad facet render plans and Phaser facet drawing while preserving path readability.
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
-- **Mission-specific playtest reports** — `npm run playtest:report -- docs/playtest-notes/latest-balance-report.md` now generates separate Mission 1 and Mission 2 sections with mission id/title, planned wave count, recipe count, per-wave resources/Turnip Box HP, defeated/escaped counts, and notable events.
+- **Mission 3 greybox** — **Suspicious Floor Technology** is playable with a four-wave Fighter/Scout trap lesson, Spike Trap/Rearm foregrounded from the start, first-step HUD copy, post-wave rearm/Scout hints, and deterministic success/ignored-rearm report recipes.
 - **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
 - **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.
 - **Complete-loop dogfood note** — a docs-gated 2026-08-12 note combines live smoke of the polished build with deterministic five-wave staged-defense evidence and names recipe discoverability as the next UX risk.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 
@@ -40,5 +40,18 @@ describe('defense guidance view', () => {
 
     expect(createDefenseGuidanceView(state, visibleWealthWasAMistakeMission))
       .toBe('Hint: Next theft lesson — visible Treasury Loot attracts Thieves. Keep the bait reachable but guarded before wave 2.');
+  });
+
+  it('uses Mission 3 post-wave guidance for trap firing, rearming, and Scout counterplay', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+
+    state.wave = 1;
+    expect(createDefenseGuidanceView(state, suspiciousFloorTechnologyMission))
+      .toBe('Hint: Rearm lesson — a fired Spike Trap is only a threatening floor rumor until you spend Materials to arm it again before Scouts arrive.');
+
+    state.wave = 2;
+    expect(createDefenseGuidanceView(state, suspiciousFloorTechnologyMission))
+      .toBe('Hint: Scout lesson — Scouts disarm armed traps, so keep a rat close enough to punish the clipboard triangle after it steps onto danger.');
   });
 });

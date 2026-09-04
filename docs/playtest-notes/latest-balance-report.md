@@ -72,6 +72,28 @@ Status: playable · Planned waves: 4 · Recipes: 2
 | Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 3 | F1 T1 | wave-complete | 20 | 29 | 4 | 14 | 2 | 0 | 0 | none |
 | Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 4 | F1 T2 | run-won | 20 | 37 | 6 | 20 | 2 | 1 | 1 | hero-escaped×1, run-won×1 |
 
+## Mission 3 — Suspicious Floor Technology (`suspicious-floor-technology`)
+
+Status: playable · Planned waves: 4 · Recipes: 2
+
+### Recipe purposes
+
+- **Mission 3 trap-and-rearm success** (`suspicious-floor-success`): Mission 3 success baseline: place route traps, keep rats close, and rearm fired floor danger before Scout pressure escalates.
+  - After wave 1 failures: That trap is already armed.
+  - After wave 2 failures: That trap is already armed.
+  - After wave 3 failures: That trap is already armed.
+- **Mission 3 ignored rearm control** (`suspicious-floor-ignored-rearm`): Mission 3 control: prove Scouts can disarm the obvious trap when Jan treats one fired spike floor as a complete plan.
+
+### Wave summaries
+
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Suspicious Floor Technology | Mission 3 trap-and-rearm success | 1 | F1 | wave-complete | 20 | 15 | 4 | 7 | 0 | 1 | 0 | hero-escaped×1, trap-triggered×1 |
+| Suspicious Floor Technology | Mission 3 trap-and-rearm success | 2 | F1 S1 | wave-complete | 20 | 19 | 4 | 10 | 1 | 1 | 0 | hero-escaped×1, trap-triggered×1 |
+| Suspicious Floor Technology | Mission 3 trap-and-rearm success | 3 | F2 S1 | wave-complete | 20 | 23 | 4 | 14 | 1 | 2 | 0 | hero-escaped×2, trap-triggered×1 |
+| Suspicious Floor Technology | Mission 3 trap-and-rearm success | 4 | F1 S2 | run-won | 20 | 27 | 4 | 18 | 1 | 2 | 0 | hero-escaped×2, trap-disarmed×1, run-won×1 |
+| Suspicious Floor Technology | Mission 3 ignored rearm control | 2 | F1 S1 | game-over | 0 | 17 | 5 | 8 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1, trap-disarmed×1 |
+
 ## Reading the table
 
 - Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.
@@ -82,4 +104,5 @@ Status: playable · Planned waves: 4 · Recipes: 2
 - Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.
 - **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.
 - Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.
+- Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.
 

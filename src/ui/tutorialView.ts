@@ -19,6 +19,7 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   if (state.phase !== 'preparing' || state.wave > 0) return NO_TUTORIAL;
 
   if (options.mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthOpeningTutorial(options);
+  if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);
 
   const ratCost = creatureDefinitions.rat.cost.loot ?? 0;
   if (state.creatures.length === 0 && state.resources.loot >= ratCost) {
@@ -52,5 +53,14 @@ function createVisibleWealthOpeningTutorial(options: TutorialOptions): TutorialV
     line: options.compact
       ? 'Tutorial: Tap TRES for one reachable Treasury, then tap MON/RAT on the thief route. WAVE only after the shiny mistake has teeth.'
       : 'Tutorial: Build one reachable Treasury, then station a rat where thieves must pass. The shiny box is budget and bait.',
+  };
+}
+
+function createSuspiciousFloorOpeningTutorial(options: TutorialOptions): TutorialView {
+  return {
+    intro: 'Mission 3: Suspicious Floor Technology.',
+    line: options.compact
+      ? 'Tutorial: Tap BUILD/TRAP on the route, tap MON/RAT nearby, then WAVE. After FIRED, tap the trap and REARM before Scouts arrive.'
+      : 'Tutorial: Arm one Spike Trap on the route, station a rat nearby, and save Materials to rearm after the floor explains itself.',
   };
 }

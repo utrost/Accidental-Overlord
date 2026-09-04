@@ -1078,7 +1078,7 @@ class GameScene extends Phaser.Scene {
     const width = compact ? this.uiWidth() - 28 : Math.min(560, this.uiWidth() - 80);
     const x = this.scale.width / 2;
     const y = compact ? 84 : 120;
-    const cardHeight = compact ? 360 : 390;
+    const cardHeight = compact ? 430 : 480;
     const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
       .setScrollFactor(0).setDepth(20_000).setInteractive();
     const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.94)
@@ -1096,9 +1096,10 @@ class GameScene extends Phaser.Scene {
       lineSpacing: compact ? 5 : 8,
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
     const buttonViews = view.missionButtons ?? [];
+    const missionButtonTop = y + cardHeight - 70 - Math.max(0, buttonViews.length - 1) * 40;
     const buttons = buttonViews.length > 0
       ? buttonViews.map((buttonView, index) => {
-          const button = this.add.text(x, y + cardHeight - 78 + index * 40, buttonView.label, {
+          const button = this.add.text(x, missionButtonTop + index * 40, buttonView.label, {
             fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: buttonView.primary ? '#ffd08a' : '#dbc392', padding: { x: 14, y: 8 },
             align: 'center', fixedWidth: width - 70,
           }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
@@ -1129,9 +1130,11 @@ class GameScene extends Phaser.Scene {
     const mission = getMission(this.activeMissionId);
     this.message = mission?.id === 'visible-wealth-was-a-mistake'
       ? 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.'
-      : mission
-        ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
-        : 'Dig, place rats, then press SPACE or WAVE when ready.';
+      : mission?.id === 'suspicious-floor-technology'
+        ? 'Mission 3: arm a Spike Trap on the route, keep a rat nearby, then rearm after it fires.'
+        : mission
+          ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
+          : 'Dig, place rats, then press SPACE or WAVE when ready.';
     this.redrawTiles();
     this.updateTouchButtons();
     this.updateHud();

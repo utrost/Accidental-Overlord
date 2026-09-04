@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, visibleWealthWasAMistakeMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -60,8 +60,8 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake']);
-    expect(chapterOne.slice(2).every(mission => mission.status === 'locked')).toBe(true);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology']);
+    expect(chapterOne.slice(3).every(mission => mission.status === 'locked')).toBe(true);
   });
 
   it('defines Mission 2 as a short Treasury and Thief lesson', () => {
@@ -95,6 +95,57 @@ describe('mission registry', () => {
     expect(createMissionWavePlan(mission!, 3)).toMatchObject({ wave: 3, heroKinds: ['fighter', 'thief'] });
     expect(createMissionWavePlan(mission!, 4)).toMatchObject({ wave: 4, heroKinds: ['fighter', 'thief', 'thief'] });
     expect(createMissionWavePlan(mission!, 5)).toBeNull();
+  });
+
+  it('defines Mission 3 as a short Trap and Scout lesson', () => {
+    const mission = getMission('suspicious-floor-technology');
+
+    expect(mission).toMatchObject({
+      id: 'suspicious-floor-technology',
+      title: 'Suspicious Floor Technology',
+      chapter: 1,
+      status: 'playable',
+      targetDurationMinutes: { min: 10, max: 16 },
+      startingLayout: 'trap-workshop-cellar',
+      startingResources: { loot: 18, materials: 7, rumor: 6 },
+      initialUnlockedActions: ['dig', 'place-creature', 'place-trap', 'rearm-trap', 'start-wave'],
+      wavePlan: { kind: 'suspicious-floor', waves: [1, 2, 3, 4] },
+      winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+      copyKeys: {
+        intro: 'mission.suspicious-floor-technology.intro',
+        success: 'mission.suspicious-floor-technology.success',
+        failure: 'mission.suspicious-floor-technology.failure.turnip-box',
+      },
+    });
+    expect(suspiciousFloorTechnologyMission.summary).toContain('Spike Traps');
+  });
+
+  it('adapts Mission 3 waves to trap first and Scout counterplay second', () => {
+    const mission = getMission('suspicious-floor-technology');
+    expect(mission).not.toBeNull();
+
+    expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter'] });
+    expect(createMissionWavePlan(mission!, 2)).toMatchObject({ wave: 2, heroKinds: ['fighter', 'scout'] });
+    expect(createMissionWavePlan(mission!, 3)).toMatchObject({ wave: 3, heroKinds: ['fighter', 'scout', 'fighter'] });
+    expect(createMissionWavePlan(mission!, 4)).toMatchObject({ wave: 4, heroKinds: ['scout', 'fighter', 'scout'] });
+    expect(createMissionWavePlan(mission!, 5)).toBeNull();
+  });
+
+  it('creates Mission 3 initial state with trap budget but no prebuilt trap', () => {
+    const missionState = createGameStateForMission('suspicious-floor-technology');
+
+    expect(missionState).not.toBeNull();
+    expect(missionState).toMatchObject({
+      phase: 'preparing',
+      wave: 0,
+      resources: { loot: 18, materials: 7, rumor: 6 },
+      heroesScheduled: 0,
+      heroesSpawnedThisWave: 0,
+      heroes: [],
+      creatures: [],
+    });
+    expect(missionState?.traps.flat().filter(Boolean)).toEqual([]);
+    expect(missionState?.resources).not.toBe(suspiciousFloorTechnologyMission.startingResources);
   });
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {

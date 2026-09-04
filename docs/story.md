@@ -81,12 +81,12 @@ Keep individual dialogue short, but make each line teach the current problem bef
 Current lightweight delivery surfaces:
 
 - The title/start card names Jan Janssen, frames the root-cellar misunderstanding before any map clicks are active, and makes the first task Jan's Turnip Box rather than an abstract objective.
-- The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement. When Mission 2 is selected, the same HUD seam instead introduces **Visible Wealth Was A Mistake** and tells the player to build a reachable Treasury, guard the thief route, and start wave 1 only after the bait has teeth.
+- The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement. Selected missions can swap that seam into mission-specific first-step guidance: Mission 2 introduces **Visible Wealth Was A Mistake** with reachable Treasury bait, while Mission 3 introduces **Suspicious Floor Technology** with a Spike Trap, nearby rat, and rearm reminder.
 - One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
-- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed; selected Mission 2 endings now talk specifically about Treasury as budget/bait rather than the generic prologue.
+- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed; selected mission endings can talk about the active lesson instead of the generic prologue.
 - Terminal win/loss restart cards reuse that ending tone, mention Jan directly, and can now switch to active-mission copy when a mission was selected.
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.

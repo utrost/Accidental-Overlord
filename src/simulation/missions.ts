@@ -4,7 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -24,6 +24,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'visible-wealth';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'suspicious-floor';
       waves: readonly number[];
     }
   | {
@@ -128,11 +132,25 @@ export const visibleWealthWasAMistakeMission = {
   },
 } as const satisfies MissionDefinition;
 
-const suspiciousFloorTechnologyMission = lockedChapterOneMission(
-  'suspicious-floor-technology',
-  'Suspicious Floor Technology',
-  'Spike Traps solve simple heroes until Scouts start turning rural carpentry into evidence.',
-);
+export const suspiciousFloorTechnologyMission = {
+  id: 'suspicious-floor-technology',
+  title: 'Suspicious Floor Technology',
+  chapter: 1,
+  status: 'playable',
+  summary: 'Spike Traps solve simple heroes until Scouts start turning rural carpentry into evidence.',
+  targetDurationMinutes: { min: 10, max: 16 },
+  startingLayout: 'trap-workshop-cellar',
+  startingResources: { loot: 18, materials: 7, rumor: 6 },
+  initialUnlockedActions: ['dig', 'place-creature', 'place-trap', 'rearm-trap', 'start-wave'],
+  wavePlan: { kind: 'suspicious-floor', waves: [1, 2, 3, 4] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.suspicious-floor-technology.intro',
+    success: 'mission.suspicious-floor-technology.success',
+    failure: 'mission.suspicious-floor-technology.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
 
 const municipalDungeonRatingMission = lockedChapterOneMission(
   'municipal-dungeon-rating',
@@ -190,10 +208,22 @@ const visibleWealthHeroKinds: Record<number, HeroKind[]> = {
   4: ['fighter', 'thief', 'thief'],
 };
 
+const suspiciousFloorHeroKinds: Record<number, HeroKind[]> = {
+  1: ['fighter'],
+  2: ['fighter', 'scout'],
+  3: ['fighter', 'scout', 'fighter'],
+  4: ['scout', 'fighter', 'scout'],
+};
+
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
   if (mission.wavePlan.kind === 'visible-wealth') {
     const heroKinds = visibleWealthHeroKinds[wave];
+    if (!heroKinds) return null;
+    return { wave, heroesToSpawn: heroKinds.length, heroKinds };
+  }
+  if (mission.wavePlan.kind === 'suspicious-floor') {
+    const heroKinds = suspiciousFloorHeroKinds[wave];
     if (!heroKinds) return null;
     return { wave, heroesToSpawn: heroKinds.length, heroKinds };
   }

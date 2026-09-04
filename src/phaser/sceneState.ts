@@ -25,6 +25,12 @@ export type SceneRunState = {
 
 const INITIAL_MISSION_MESSAGE = 'Dig a path, place rats, then press SPACE.';
 
+function createInitialMissionMessage(missionId?: string): string {
+  if (missionId === 'visible-wealth-was-a-mistake') return 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.';
+  if (missionId === 'suspicious-floor-technology') return 'Mission 3: arm a Spike Trap on the route, keep a rat nearby, then rearm after it fires.';
+  return INITIAL_MISSION_MESSAGE;
+}
+
 export function createSceneRunStateForMission(id: string): SceneRunState | null {
   const state = createGameStateForMission(id);
   if (!state) return null;
@@ -48,8 +54,6 @@ export function createSceneRunStateForMission(id: string): SceneRunState | null 
     creatures: state.creatures,
     nextCreatureId: 1,
     nextHeroId: 1,
-    message: mission?.id === 'visible-wealth-was-a-mistake'
-      ? 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.'
-      : INITIAL_MISSION_MESSAGE,
+    message: createInitialMissionMessage(mission?.id),
   };
 }

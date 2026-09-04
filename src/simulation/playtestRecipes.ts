@@ -9,7 +9,9 @@ export type PlaytestRecipeId =
   | 'trap-heavy'
   | 'treasury-heavy'
   | 'visible-wealth-undefended'
-  | 'visible-wealth-guarded';
+  | 'visible-wealth-guarded'
+  | 'suspicious-floor-success'
+  | 'suspicious-floor-ignored-rearm';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -73,6 +75,21 @@ export const playtestRecipes: PlaytestRecipe[] = [
     label: 'Mission 2 guarded Treasury',
     purpose: 'Mission 2 success baseline: place visible wealth with rats on the route and survive the short Treasury incident.',
     setup: state => applyVisibleWealthGuardedSetup(state),
+  },
+  {
+    id: 'suspicious-floor-success',
+    missionId: 'suspicious-floor-technology',
+    label: 'Mission 3 trap-and-rearm success',
+    purpose: 'Mission 3 success baseline: place route traps, keep rats close, and rearm fired floor danger before Scout pressure escalates.',
+    setup: state => applySuspiciousFloorSuccessSetup(state),
+    afterWave: (state, wave) => applySuspiciousFloorRearmPlan(state, wave),
+  },
+  {
+    id: 'suspicious-floor-ignored-rearm',
+    missionId: 'suspicious-floor-technology',
+    label: 'Mission 3 ignored rearm control',
+    purpose: 'Mission 3 control: prove Scouts can disarm the obvious trap when Jan treats one fired spike floor as a complete plan.',
+    setup: state => applySuspiciousFloorIgnoredRearmSetup(state),
   },
 ];
 
@@ -153,6 +170,36 @@ export function applyVisibleWealthGuardedSetup(state: GameState): CommandResult[
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-2-rat-1' }),
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'mission-2-rat-2' }),
   ];
+}
+
+export function applySuspiciousFloorSuccessSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 3, creature: 'rat' }, { entityId: 'mission-3-rat-1' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-3-rat-2' }),
+  ];
+}
+
+export function applySuspiciousFloorRearmPlan(state: GameState, wave: number): CommandResult[] {
+  if (wave === 1 || wave === 2 || wave === 3) {
+    return [
+      applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 2 }),
+      applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 4 }),
+    ];
+  }
+  return [];
+}
+
+export function applySuspiciousFloorIgnoredRearmSetup(state: GameState): CommandResult[] {
+  const results = [
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
+    applyGameCommand(state, { type: 'place-trap', row: 1, col: 2, trap: 'spike-trap' }),
+  ];
+  state.traps[0][2]!.usesRemaining = 0;
+  state.wave = 1;
+  return results;
 }
 
 function digPostWaveSpur(state: GameState): CommandResult[] {

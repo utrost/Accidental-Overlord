@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMissionDefinitions, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { chapterMissionDefinitions, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
@@ -29,7 +29,7 @@ describe('title overlay view model', () => {
     expect(view.body.join(' ')).not.toContain('press R');
   });
 
-  it('shows the prologue start plus Mission 2 as the next playable incident on the start card', () => {
+  it('shows the prologue start plus Mission 2 and Mission 3 as playable incidents on the start card', () => {
     const view = createTitleOverlayView({
       phase: 'preparing',
       started: false,
@@ -41,11 +41,13 @@ describe('title overlay view model', () => {
     expect(view.body).toEqual(expect.arrayContaining([
       '▶ Start Prologue: Root Cellar, Allegedly — 5–8 min',
       'Playable next: Visible Wealth Was A Mistake — 10–14 min',
-      'Locked later: Suspicious Floor Technology · Municipal Dungeon Rating · Door With Aspirations · Known Nuisance',
+      'Playable next: Suspicious Floor Technology — 10–16 min',
+      'Locked later: Municipal Dungeon Rating · Door With Aspirations · Known Nuisance',
     ]));
     expect(view.missionButtons).toEqual([
       { missionId: 'root-cellar-allegedly', label: 'START PROLOGUE', primary: true },
       { missionId: 'visible-wealth-was-a-mistake', label: 'START VISIBLE WEALTH', primary: false },
+      { missionId: 'suspicious-floor-technology', label: 'START SUSPICIOUS FLOOR', primary: false },
     ]);
     expect(view.buttonLabel).toBe('START PROLOGUE');
   });
@@ -61,8 +63,9 @@ describe('title overlay view model', () => {
     expect(view.body).toHaveLength(5);
     expect(view.body.join('\n')).toContain('▶ Root Cellar, Allegedly');
     expect(view.body.join('\n')).toContain('Next: Visible Wealth Was A Mistake');
-    expect(view.body.join('\n')).toContain('Locked: 4 later Chapter 1 incidents');
-    expect(view.body.join('\n').length).toBeLessThanOrEqual(285);
+    expect(view.body.join('\n')).toContain('Next: Suspicious Floor Technology');
+    expect(view.body.join('\n')).toContain('Locked: 3 later Chapter 1 incidents');
+    expect(view.body.join('\n').length).toBeLessThanOrEqual(330);
   });
 
   it('keeps compact title-card body short enough to clear the start button', () => {

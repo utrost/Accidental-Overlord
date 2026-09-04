@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -62,5 +62,23 @@ describe('tutorial view model', () => {
 
     expect(createTutorialView(state, 'treasury', { compact: true, mission: visibleWealthWasAMistakeMission }).line)
       .toBe('Tutorial: Tap TRES for one reachable Treasury, then tap MON/RAT on the thief route. WAVE only after the shiny mistake has teeth.');
+  });
+
+  it('introduces Mission 3 as a trap-and-Scout lesson before the first wave', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 7, rumor: 6 };
+
+    expect(createTutorialView(state, 'trap', { mission: suspiciousFloorTechnologyMission })).toEqual({
+      intro: 'Mission 3: Suspicious Floor Technology.',
+      line: 'Tutorial: Arm one Spike Trap on the route, station a rat nearby, and save Materials to rearm after the floor explains itself.',
+    });
+  });
+
+  it('uses compact Mission 3 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 7, rumor: 6 };
+
+    expect(createTutorialView(state, 'trap', { compact: true, mission: suspiciousFloorTechnologyMission }).line)
+      .toBe('Tutorial: Tap BUILD/TRAP on the route, tap MON/RAT nearby, then WAVE. After FIRED, tap the trap and REARM before Scouts arrive.');
   });
 });

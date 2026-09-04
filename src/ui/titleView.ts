@@ -141,7 +141,7 @@ function createMissionButtons(missions: readonly MissionDefinition[]): TitleMiss
 function createMissionStartBody(missions: readonly MissionDefinition[], compact: boolean): string[] {
   const playableMissions = missions.filter(mission => mission.status === 'playable');
   const playable = playableMissions[0] ?? missions[0];
-  const nextPlayable = playableMissions.find(mission => mission.id !== playable.id) ?? null;
+  const nextPlayableMissions = playableMissions.filter(mission => mission.id !== playable.id);
   const locked = missions.filter(mission => mission.status !== 'playable');
   const duration = `${playable.targetDurationMinutes.min}–${playable.targetDurationMinutes.max} min`;
 
@@ -149,19 +149,19 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
     return [
       'Jan\'s Turnip Box is turnips, not a relic chest.',
       `▶ ${playable.title} — ${duration}`,
-      nextPlayable ? `Next: ${nextPlayable.title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
-      nextPlayable ? `Locked: ${locked.length} later Chapter 1 incidents` : 'First: tap MON, tap RAT, then tap a dug corridor.',
+      nextPlayableMissions[0] ? `Next: ${nextPlayableMissions[0].title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
+      nextPlayableMissions[1] ? `Next: ${nextPlayableMissions[1].title} · Locked: ${locked.length} later Chapter 1 incidents` : `Locked: ${locked.length} later Chapter 1 incidents`,
       'Tap WAVE twice when ready.',
     ];
   }
 
-  const nextPlayableLine = nextPlayable
-    ? `Playable next: ${nextPlayable.title} — ${nextPlayable.targetDurationMinutes.min}–${nextPlayable.targetDurationMinutes.max} min`
-    : null;
+  const nextPlayableLines = nextPlayableMissions.map(
+    mission => `Playable next: ${mission.title} — ${mission.targetDurationMinutes.min}–${mission.targetDurationMinutes.max} min`,
+  );
   return [
     'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
     `▶ Start Prologue: ${playable.title} — ${duration}`,
-    nextPlayableLine ?? (locked[0] ? `Locked next: ${locked[0].title}` : 'Locked next: none'),
+    ...(nextPlayableLines.length > 0 ? nextPlayableLines : [locked[0] ? `Locked next: ${locked[0].title}` : 'Locked next: none']),
     locked.length > 0 ? `Locked later: ${locked.map(mission => mission.title).join(' · ')}` : 'Locked later: none',
     'First move: station a rat, dig a route, then start the wave when ready.',
   ];
