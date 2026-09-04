@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { createInitialGameState } from '../simulation/state';
+import { visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createCommandLegendLines, createHudLines } from './hudView';
 
 describe('hud view model', () => {
@@ -187,5 +188,23 @@ describe('hud view model', () => {
     expect(compact[0]).toContain('AO WON DIG');
     expect(compact[1]).toContain('Run survived: seven lessons held');
     expect(compact[1]).not.toContain('Next wave:');
+  });
+
+  it('shows active mission ending text in desktop and compact HUDs', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    state.wave = 4;
+    state.stats.wavesSurvived = 4;
+    state.stats.heroesDefeated = 6;
+    state.stats.ratsLost = 1;
+    state.resources.rumor = 9;
+    state.heartHp = 8;
+
+    const desktop = createHudLines({ state, mode: 'dig', compact: false, mission: visibleWealthWasAMistakeMission });
+    const compact = createHudLines({ state, mode: 'dig', compact: true, mission: visibleWealthWasAMistakeMission });
+
+    expect(desktop).toContain('Mission survived: Visible Wealth Was A Mistake');
+    expect(desktop).not.toContain('Run survived: seven lessons held');
+    expect(compact[1]).toContain('The Turnip Box survived mission wave 4/4 with 8 HP.');
   });
 });

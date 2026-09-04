@@ -25,9 +25,14 @@ export type TitleOverlayInput = {
   started: boolean;
   compact: boolean;
   missions?: readonly MissionDefinition[];
+  mission?: MissionDefinition | null;
 };
 
-export function createTitleOverlayView({ phase, compact, missions }: TitleOverlayInput): TitleOverlayView {
+export function createTitleOverlayView({ phase, compact, missions, mission }: TitleOverlayInput): TitleOverlayView {
+  if (mission?.id === 'visible-wealth-was-a-mistake' && (phase === 'run-won' || phase === 'game-over')) {
+    return createVisibleWealthTerminalCard(phase);
+  }
+
   if (phase === 'run-won') {
     return {
       title: 'Run survived',
@@ -88,6 +93,36 @@ export function createTitleOverlayView({ phase, compact, missions }: TitleOverla
         ],
     buttonLabel: 'START CELLAR DEFENSE',
     action: 'start',
+    backdropAlpha: 0.82,
+    suppressBackgroundHud: true,
+  };
+}
+
+function createVisibleWealthTerminalCard(phase: GamePhase): TitleOverlayView {
+  if (phase === 'run-won') {
+    return {
+      title: 'Visible Wealth survived',
+      subtitle: 'The Treasury was both budget and bait, and Jan survived the accounting lesson.',
+      body: [
+        'The thieves learned that accounting is easier when rats object in person.',
+        'Reset to try another cellar incident before anyone invents invoices.',
+      ],
+      buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
+      action: 'reset',
+      backdropAlpha: 0.82,
+      suppressBackgroundHud: true,
+    };
+  }
+
+  return {
+    title: 'Visible Wealth lost',
+    subtitle: 'The thieves have opinions about visible wealth. Jan has a smashed Turnip Box.',
+    body: [
+      'A Treasury without enough teeth is just an invitation with a lid.',
+      'Reset, guard the shiny mistake, and make the route less charitable.',
+    ],
+    buttonLabel: 'RESET AND TRY AGAIN',
+    action: 'reset',
     backdropAlpha: 0.82,
     suppressBackgroundHud: true,
   };

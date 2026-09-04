@@ -32,7 +32,7 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
-import { chapterMissionDefinitions, createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionUnlockedAction } from './simulation/missions';
+import { chapterMissionDefinitions, createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
@@ -387,9 +387,13 @@ class GameScene extends Phaser.Scene {
   }
 
   private currentUnlockedActions(): MissionUnlockedAction[] | undefined {
-    const mission = getMission(this.activeMissionId);
+    const mission = this.currentMission();
     if (!mission) return undefined;
     return resolveMissionUnlockedActions(mission, this.wave);
+  }
+
+  private currentMission(): MissionDefinition | null {
+    return getMission(this.activeMissionId);
   }
 
   private drawTileFocus(tile: GridPoint, color: number) {
@@ -903,7 +907,7 @@ class GameScene extends Phaser.Scene {
   private updateHud() {
     const compact = this.isCompact();
     const state = this.toSimulationState();
-    this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings }));
+    this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings, mission: this.currentMission() }));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     this.banner.setText(createBannerMessageView(this.message, { compact }));
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
@@ -1066,7 +1070,7 @@ class GameScene extends Phaser.Scene {
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
     const compact = this.isCompact();
-    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: chapterMissionDefinitions(1) });
+    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: chapterMissionDefinitions(1), mission: this.currentMission() });
     this.titleOverlayAction = view.action;
     this.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);

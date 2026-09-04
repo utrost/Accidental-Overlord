@@ -23,7 +23,7 @@ The prototype has five phases:
 - `preparing` — player can dig, build, place Doors, place rats, place traps, and start a wave.
 - `wave-active` — heroes spawn and the autonomous simulation resolves.
 - `wave-complete` — wave has finished; starting the next wave is allowed.
-- `run-won` — wave 5 has been survived; build/wave actions are locked until reset.
+- `run-won` — the active mission's planned waves have been survived; build/wave actions are locked until reset.
 - `game-over` — the Turnip Box was destroyed; build actions are locked until reset.
 
 ## Starting state
@@ -90,7 +90,7 @@ Touch gestures:
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - Seal mode closes redundant plain dug corridors for 2 Materials and refuses edits that would cut the hero route from entry to the Turnip Box. Door mode uses the same redundant-route guard, builds a closed route valve for 2 Materials, and shows `DOOR`/`OPEN` labels.
-- During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep.
+- During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep; selected missions can supply mission-specific success/loss wording.
 - During the title/start and terminal restart cards, `src/ui/titleView.ts` supplies tested overlay text while Phaser owns the actual card rendering.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.

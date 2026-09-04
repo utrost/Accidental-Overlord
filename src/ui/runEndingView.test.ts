@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../simulation/state';
+import { visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createRunEndingView } from './runEndingView';
 
 describe('run ending view model', () => {
@@ -31,6 +32,37 @@ describe('run ending view model', () => {
       title: 'Run lost: Turnip Box smashed',
       summary: 'Jan\'s cellar held for 2 waves before the heroes reached the turnips.',
       prompt: 'The heroes are confused but victorious. Jan is mostly annoyed about the smashed vegetables. Press C or RESET to try a better floor plan.',
+    });
+  });
+
+  it('uses active mission success copy instead of seven-lesson prologue copy', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    state.wave = 4;
+    state.stats.wavesSurvived = 4;
+    state.stats.heroesDefeated = 6;
+    state.stats.ratsLost = 1;
+    state.resources.rumor = 9;
+    state.heartHp = 8;
+
+    expect(createRunEndingView(state, visibleWealthWasAMistakeMission)).toEqual({
+      title: 'Mission survived: Visible Wealth Was A Mistake',
+      summary: 'The Turnip Box survived mission wave 4/4 with 8 HP. 6 heroes defeated, 1 defenders lost, Rumor 9.',
+      prompt: 'Jan has learned that a Treasury is both budget and bait. Reset to try another cellar incident.',
+    });
+  });
+
+  it('uses active mission failure copy instead of prologue failure copy', () => {
+    const state = createInitialGameState();
+    state.phase = 'game-over';
+    state.wave = 2;
+    state.stats.wavesSurvived = 1;
+    state.heartHp = 0;
+
+    expect(createRunEndingView(state, visibleWealthWasAMistakeMission)).toEqual({
+      title: 'Mission lost: Visible Wealth Was A Mistake',
+      summary: 'Jan\'s Treasury lesson ended after 1/4 survived waves; the Turnip Box is now a cautionary receipt.',
+      prompt: 'Try again with the visible wealth guarded before the thieves treat it as public infrastructure.',
     });
   });
 });

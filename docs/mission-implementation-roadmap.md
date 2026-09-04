@@ -185,6 +185,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 07 — Mission-aware run ending copy
 
+**Status:** Landed for the renderer-free HUD ending and terminal restart card seams. Mission 2 now has selected-mission success/failure copy for Treasury-as-budget-and-bait, while the historical generic prologue fallback remains for non-mission/default calls.
+
 **Question:** Can win/loss cards describe the mission result instead of a generic run ending?
 
 **Player outcome:** The terminal card can say Jan survived the specific misunderstanding, not just that wave 7 ended.

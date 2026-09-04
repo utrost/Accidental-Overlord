@@ -20,4 +20,12 @@ describe('GameScene mission wiring', () => {
     expect(main).toContain('getMission(this.activeMissionId)');
     expect(main).not.toContain('getMission(ACTIVE_MISSION_ID)');
   });
+
+  it('passes the active mission into renderer-free HUD and terminal-card copy', () => {
+    const main = mainSource;
+
+    expect(main).toContain('createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings, mission: this.currentMission() })');
+    expect(main).toContain('createTitleOverlayView({ phase: this.phase, started: action === \'reset\', compact, missions: chapterMissionDefinitions(1), mission: this.currentMission() })');
+    expect(main).toContain('private currentMission()');
+  });
 });

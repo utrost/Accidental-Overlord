@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMissionDefinitions } from '../simulation/missions';
+import { chapterMissionDefinitions, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
@@ -83,6 +83,21 @@ describe('title overlay view model', () => {
     expect(createTitleOverlayView({ phase: 'game-over', started: true, compact: false })).toMatchObject({
       title: 'Turnip Box smashed',
       subtitle: 'The heroes are confused but victorious. Jan is taking notes.',
+      buttonLabel: 'RESET AND TRY AGAIN',
+      action: 'reset',
+    });
+  });
+
+  it('uses active mission terminal card copy when a selected mission ends', () => {
+    expect(createTitleOverlayView({ phase: 'run-won', started: true, compact: false, mission: visibleWealthWasAMistakeMission })).toMatchObject({
+      title: 'Visible Wealth survived',
+      subtitle: 'The Treasury was both budget and bait, and Jan survived the accounting lesson.',
+      buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
+      action: 'reset',
+    });
+    expect(createTitleOverlayView({ phase: 'game-over', started: true, compact: true, mission: visibleWealthWasAMistakeMission })).toMatchObject({
+      title: 'Visible Wealth lost',
+      subtitle: 'The thieves have opinions about visible wealth. Jan has a smashed Turnip Box.',
       buttonLabel: 'RESET AND TRY AGAIN',
       action: 'reset',
     });

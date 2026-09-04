@@ -86,8 +86,8 @@ Current lightweight delivery surfaces:
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
-- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed.
-- Terminal win/loss restart cards reuse that ending tone and now mention Jan directly instead of only "the farmer".
+- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed; selected Mission 2 endings now talk specifically about Treasury as budget/bait rather than the generic prologue.
+- Terminal win/loss restart cards reuse that ending tone, mention Jan directly, and can now switch to active-mission copy when a mission was selected.
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
 

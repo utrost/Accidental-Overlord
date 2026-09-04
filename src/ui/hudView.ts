@@ -11,6 +11,7 @@ import { createAudioSettingsView } from './audioSettingsView';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
+import type { MissionDefinition } from '../simulation/missions';
 
 export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
 
@@ -19,6 +20,7 @@ export type HudViewInput = {
   mode: HudMode;
   compact: boolean;
   audioSettings?: AudioSettings;
+  mission?: MissionDefinition | null;
 };
 
 export type CommandLegendInput = {
@@ -33,8 +35,8 @@ export function createCommandLegendLines({ audioSettings = { enabled: true, volu
   ];
 }
 
-export function createHudLines({ state, mode, compact, audioSettings = { enabled: true, volume: 1 } }: HudViewInput): string[] {
-  const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state) : null;
+export function createHudLines({ state, mode, compact, audioSettings = { enabled: true, volume: 1 }, mission }: HudViewInput): string[] {
+  const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state, mission) : null;
   const summary = `Def:${state.stats.heroesDefeated} Rats:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
   const rooms = getRoomCounts(state.rooms);
   const guardZoneCount = state.guardZones.flat().filter(Boolean).length;

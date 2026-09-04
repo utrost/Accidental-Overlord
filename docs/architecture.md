@@ -46,9 +46,9 @@ Current source files:
 - `src/simulation/monsterAttraction.ts`
   - Renderer-free monster-attraction scoring, arrival caps, free Lair-bed selection, and attracted-rat event generation.
 - `src/ui/hudView.ts`
-  - Renderer-free HUD line builder for desktop and compact layouts.
+  - Renderer-free HUD line builder for desktop and compact layouts, including optional active-mission ending copy.
 - `src/ui/titleView.ts`
-  - Renderer-free title/start, mission-select-lite, per-playable-mission start button descriptors, and terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
+  - Renderer-free title/start, mission-select-lite, per-playable-mission start button descriptors, and mission-aware terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
 - `src/ui/tutorialView.ts`
   - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
 - `src/ui/heroIntentView.ts`
