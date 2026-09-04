@@ -94,6 +94,26 @@ Status: playable · Planned waves: 4 · Recipes: 2
 | Suspicious Floor Technology | Mission 3 trap-and-rearm success | 4 | F1 S2 | run-won | 20 | 27 | 4 | 18 | 1 | 2 | 0 | hero-escaped×2, trap-disarmed×1, run-won×1 |
 | Suspicious Floor Technology | Mission 3 ignored rearm control | 2 | F1 S1 | game-over | 0 | 17 | 5 | 8 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1, trap-disarmed×1 |
 
+## Mission 4 — Municipal Dungeon Rating (`municipal-dungeon-rating`)
+
+Status: playable · Planned waves: 4 · Recipes: 2
+
+### Recipe purposes
+
+- **Mission 4 inspector-intercept success** (`municipal-rating-intercepted`): Mission 4 success baseline: build clear evidence, then station rats on the exit route so filed citations do not escape as official Rumor.
+- **Mission 4 paperwork escape control** (`municipal-rating-paperwork-escaped`): Mission 4 control: prove an Inspector can inspect evidence and escape with paperwork when Jan builds suspicious things but leaves the exit unguarded.
+
+### Wave summaries
+
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Municipal Dungeon Rating | Mission 4 inspector-intercept success | 1 | F1 | wave-complete | 20 | 15 | 3 | 12 | 0 | 1 | 0 | hero-escaped×1, trap-triggered×1 |
+| Municipal Dungeon Rating | Mission 4 inspector-intercept success | 2 | I1 | wave-complete | 20 | 16 | 4 | 15 | 0 | 1 | 0 | hero-escaped×1, evidence-inspected×1 |
+| Municipal Dungeon Rating | Mission 4 inspector-intercept success | 3 | F1 I1 | wave-complete | 20 | 20 | 5 | 20 | 1 | 1 | 0 | hero-escaped×1, evidence-inspected×1 |
+| Municipal Dungeon Rating | Mission 4 inspector-intercept success | 4 | F1 I2 | run-won | 20 | 24 | 6 | 26 | 1 | 2 | 0 | hero-escaped×2, evidence-inspected×1, run-won×1 |
+| Municipal Dungeon Rating | Mission 4 paperwork escape control | 2 | I1 | wave-complete | 20 | 19 | 7 | 14 | 0 | 1 | 0 | hero-escaped×1, evidence-inspected×1 |
+| Municipal Dungeon Rating | Mission 4 paperwork escape control | 3 | F1 I1 | game-over | 0 | 19 | 7 | 17 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1, evidence-inspected×1 |
+
 ## Reading the table
 
 - Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.
@@ -105,4 +125,5 @@ Status: playable · Planned waves: 4 · Recipes: 2
 - **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.
 - Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.
 - Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.
+- Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 

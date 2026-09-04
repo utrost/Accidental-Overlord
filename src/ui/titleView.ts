@@ -133,9 +133,15 @@ function createMissionButtons(missions: readonly MissionDefinition[]): TitleMiss
     .filter(mission => mission.status === 'playable')
     .map((mission, index) => ({
       missionId: mission.id,
-      label: index === 0 ? 'START PROLOGUE' : `START ${mission.title.split(' ').slice(0, 2).join(' ').toUpperCase()}`,
+      label: createMissionButtonLabel(mission, index),
       primary: index === 0,
     }));
+}
+
+function createMissionButtonLabel(mission: MissionDefinition, index: number): string {
+  if (index === 0) return 'START PROLOGUE';
+  if (mission.id === 'municipal-dungeon-rating') return 'START MUNICIPAL RATING';
+  return `START ${mission.title.split(' ').slice(0, 2).join(' ').toUpperCase()}`;
 }
 
 function createMissionStartBody(missions: readonly MissionDefinition[], compact: boolean): string[] {
@@ -150,8 +156,7 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
       'Jan\'s Turnip Box is turnips, not a relic chest.',
       `▶ ${playable.title} — ${duration}`,
       nextPlayableMissions[0] ? `Next: ${nextPlayableMissions[0].title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
-      nextPlayableMissions[1] ? `Next: ${nextPlayableMissions[1].title} · Locked: ${locked.length} later Chapter 1 incidents` : `Locked: ${locked.length} later Chapter 1 incidents`,
-      'Tap WAVE twice when ready.',
+      nextPlayableMissions.length > 1 ? `More playable: ${nextPlayableMissions.length - 1} · Locked: ${locked.length} later incidents` : `Locked: ${locked.length} later Chapter 1 incidents`,
     ];
   }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, getMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -41,7 +41,7 @@ describe('mission registry', () => {
     });
   });
 
-  it('lists Chapter 1 missions in product-vision order with the first two incidents playable', () => {
+  it('lists Chapter 1 missions in product-vision order with the first four incidents playable', () => {
     expect(missionIds()).toEqual([
       'root-cellar-allegedly',
       'visible-wealth-was-a-mistake',
@@ -60,8 +60,8 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology']);
-    expect(chapterOne.slice(3).every(mission => mission.status === 'locked')).toBe(true);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating']);
+    expect(chapterOne.slice(4).every(mission => mission.status === 'locked')).toBe(true);
   });
 
   it('defines Mission 2 as a short Treasury and Thief lesson', () => {
@@ -146,6 +146,57 @@ describe('mission registry', () => {
     });
     expect(missionState?.traps.flat().filter(Boolean)).toEqual([]);
     expect(missionState?.resources).not.toBe(suspiciousFloorTechnologyMission.startingResources);
+  });
+
+  it('defines Mission 4 as a short Inspector evidence and escape lesson', () => {
+    const mission = getMission('municipal-dungeon-rating');
+
+    expect(mission).toMatchObject({
+      id: 'municipal-dungeon-rating',
+      title: 'Municipal Dungeon Rating',
+      chapter: 1,
+      status: 'playable',
+      targetDurationMinutes: { min: 10, max: 16 },
+      startingLayout: 'evidence-office-cellar',
+      startingResources: { loot: 18, materials: 8, rumor: 11 },
+      initialUnlockedActions: ['dig', 'place-creature', 'place-trap', 'place-guard-zone', 'start-wave'],
+      wavePlan: { kind: 'municipal-rating', waves: [1, 2, 3, 4] },
+      winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+      copyKeys: {
+        intro: 'mission.municipal-dungeon-rating.intro',
+        success: 'mission.municipal-dungeon-rating.success',
+        failure: 'mission.municipal-dungeon-rating.failure.turnip-box',
+      },
+    });
+    expect(municipalDungeonRatingMission.summary).toContain('Inspector');
+  });
+
+  it('adapts Mission 4 waves to introduce Inspectors before mixed paperwork pressure', () => {
+    const mission = getMission('municipal-dungeon-rating');
+    expect(mission).not.toBeNull();
+
+    expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter'] });
+    expect(createMissionWavePlan(mission!, 2)).toMatchObject({ wave: 2, heroKinds: ['inspector'] });
+    expect(createMissionWavePlan(mission!, 3)).toMatchObject({ wave: 3, heroKinds: ['fighter', 'inspector'] });
+    expect(createMissionWavePlan(mission!, 4)).toMatchObject({ wave: 4, heroKinds: ['inspector', 'fighter', 'inspector'] });
+    expect(createMissionWavePlan(mission!, 5)).toBeNull();
+  });
+
+  it('creates Mission 4 initial state with paperwork pressure budget but no Doors', () => {
+    const missionState = createGameStateForMission('municipal-dungeon-rating');
+
+    expect(missionState).not.toBeNull();
+    expect(missionState).toMatchObject({
+      phase: 'preparing',
+      wave: 0,
+      resources: { loot: 18, materials: 8, rumor: 11 },
+      heroesScheduled: 0,
+      heroesSpawnedThisWave: 0,
+      heroes: [],
+      creatures: [],
+    });
+    expect(missionState?.doors.flat().filter(Boolean)).toEqual([]);
+    expect(missionState?.resources).not.toBe(municipalDungeonRatingMission.startingResources);
   });
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {

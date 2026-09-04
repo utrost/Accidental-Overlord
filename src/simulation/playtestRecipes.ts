@@ -11,7 +11,9 @@ export type PlaytestRecipeId =
   | 'visible-wealth-undefended'
   | 'visible-wealth-guarded'
   | 'suspicious-floor-success'
-  | 'suspicious-floor-ignored-rearm';
+  | 'suspicious-floor-ignored-rearm'
+  | 'municipal-rating-intercepted'
+  | 'municipal-rating-paperwork-escaped';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -90,6 +92,20 @@ export const playtestRecipes: PlaytestRecipe[] = [
     label: 'Mission 3 ignored rearm control',
     purpose: 'Mission 3 control: prove Scouts can disarm the obvious trap when Jan treats one fired spike floor as a complete plan.',
     setup: state => applySuspiciousFloorIgnoredRearmSetup(state),
+  },
+  {
+    id: 'municipal-rating-intercepted',
+    missionId: 'municipal-dungeon-rating',
+    label: 'Mission 4 inspector-intercept success',
+    purpose: 'Mission 4 success baseline: build clear evidence, then station rats on the exit route so filed citations do not escape as official Rumor.',
+    setup: state => applyMunicipalRatingInterceptedSetup(state),
+  },
+  {
+    id: 'municipal-rating-paperwork-escaped',
+    missionId: 'municipal-dungeon-rating',
+    label: 'Mission 4 paperwork escape control',
+    purpose: 'Mission 4 control: prove an Inspector can inspect evidence and escape with paperwork when Jan builds suspicious things but leaves the exit unguarded.',
+    setup: state => applyMunicipalRatingPaperworkEscapedSetup(state),
   },
 ];
 
@@ -198,6 +214,24 @@ export function applySuspiciousFloorIgnoredRearmSetup(state: GameState): Command
     applyGameCommand(state, { type: 'place-trap', row: 1, col: 2, trap: 'spike-trap' }),
   ];
   state.traps[0][2]!.usesRemaining = 0;
+  state.wave = 1;
+  return results;
+}
+
+export function applyMunicipalRatingInterceptedSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-4-rat-1' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-4-rat-2' }),
+  ];
+}
+
+export function applyMunicipalRatingPaperworkEscapedSetup(state: GameState): CommandResult[] {
+  const results = [
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 2 }),
+  ];
   state.wave = 1;
   return results;
 }

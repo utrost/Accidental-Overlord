@@ -4,7 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -28,6 +28,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'suspicious-floor';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'municipal-rating';
       waves: readonly number[];
     }
   | {
@@ -152,11 +156,25 @@ export const suspiciousFloorTechnologyMission = {
   },
 } as const satisfies MissionDefinition;
 
-const municipalDungeonRatingMission = lockedChapterOneMission(
-  'municipal-dungeon-rating',
-  'Municipal Dungeon Rating',
-  'Inspectors learn that the cellar has rooms, traps, exits, and far too little signage.',
-);
+export const municipalDungeonRatingMission = {
+  id: 'municipal-dungeon-rating',
+  title: 'Municipal Dungeon Rating',
+  chapter: 1,
+  status: 'playable',
+  summary: 'An Inspector mistakes Jan\'s guard signs and floor spikes for municipal dungeon evidence, then tries to escape with paperwork.',
+  targetDurationMinutes: { min: 10, max: 16 },
+  startingLayout: 'evidence-office-cellar',
+  startingResources: { loot: 18, materials: 8, rumor: 11 },
+  initialUnlockedActions: ['dig', 'place-creature', 'place-trap', 'place-guard-zone', 'start-wave'],
+  wavePlan: { kind: 'municipal-rating', waves: [1, 2, 3, 4] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.municipal-dungeon-rating.intro',
+    success: 'mission.municipal-dungeon-rating.success',
+    failure: 'mission.municipal-dungeon-rating.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
 
 const doorWithAspirationsMission = lockedChapterOneMission(
   'door-with-aspirations',
@@ -215,6 +233,13 @@ const suspiciousFloorHeroKinds: Record<number, HeroKind[]> = {
   4: ['scout', 'fighter', 'scout'],
 };
 
+const municipalRatingHeroKinds: Record<number, HeroKind[]> = {
+  1: ['fighter'],
+  2: ['inspector'],
+  3: ['fighter', 'inspector'],
+  4: ['inspector', 'fighter', 'inspector'],
+};
+
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
   if (mission.wavePlan.kind === 'visible-wealth') {
@@ -224,6 +249,11 @@ export function createMissionWavePlan(mission: MissionDefinition, wave: number):
   }
   if (mission.wavePlan.kind === 'suspicious-floor') {
     const heroKinds = suspiciousFloorHeroKinds[wave];
+    if (!heroKinds) return null;
+    return { wave, heroesToSpawn: heroKinds.length, heroKinds };
+  }
+  if (mission.wavePlan.kind === 'municipal-rating') {
+    const heroKinds = municipalRatingHeroKinds[wave];
     if (!heroKinds) return null;
     return { wave, heroesToSpawn: heroKinds.length, heroKinds };
   }

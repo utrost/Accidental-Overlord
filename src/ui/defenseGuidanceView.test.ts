@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 
@@ -53,5 +53,18 @@ describe('defense guidance view', () => {
     state.wave = 2;
     expect(createDefenseGuidanceView(state, suspiciousFloorTechnologyMission))
       .toBe('Hint: Scout lesson — Scouts disarm armed traps, so keep a rat close enough to punish the clipboard triangle after it steps onto danger.');
+  });
+
+  it('uses Mission 4 post-wave guidance for evidence citations and paperwork escape risk', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+
+    state.wave = 1;
+    expect(createDefenseGuidanceView(state, municipalDungeonRatingMission))
+      .toBe('Hint: Evidence lesson — rooms, traps, and Guard Zones are suspicious paperwork targets. Put rats where an Inspector must leave after filing.');
+
+    state.wave = 2;
+    expect(createDefenseGuidanceView(state, municipalDungeonRatingMission))
+      .toBe('Hint: Citation lesson — filed evidence adds Rumor now; the real disaster is letting paperwork escape for more Rumor.');
   });
 });

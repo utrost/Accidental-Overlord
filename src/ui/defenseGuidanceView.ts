@@ -32,6 +32,7 @@ export function createDefenseGuidanceView(state: GameState, mission?: MissionDef
   if (state.phase !== 'wave-complete') return '';
   if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthGuidance(state.wave);
   if (mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorGuidance(state.wave);
+  if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
 }
 
@@ -46,5 +47,12 @@ function createSuspiciousFloorGuidance(completedWave: number): string {
   if (completedWave === 1) return 'Hint: Rearm lesson — a fired Spike Trap is only a threatening floor rumor until you spend Materials to arm it again before Scouts arrive.';
   if (completedWave === 2) return 'Hint: Scout lesson — Scouts disarm armed traps, so keep a rat close enough to punish the clipboard triangle after it steps onto danger.';
   if (completedWave === 3) return 'Hint: Last Mission 3 wave sends two Scouts around one Fighter. Rearm fired traps and keep the route defended before WAVE.';
+  return '';
+}
+
+function createMunicipalRatingGuidance(completedWave: number): string {
+  if (completedWave === 1) return 'Hint: Evidence lesson — rooms, traps, and Guard Zones are suspicious paperwork targets. Put rats where an Inspector must leave after filing.';
+  if (completedWave === 2) return 'Hint: Citation lesson — filed evidence adds Rumor now; the real disaster is letting paperwork escape for more Rumor.';
+  if (completedWave === 3) return 'Hint: Last Mission 4 wave sends two Inspectors. Keep evidence reachable but guard the exit route before WAVE.';
   return '';
 }

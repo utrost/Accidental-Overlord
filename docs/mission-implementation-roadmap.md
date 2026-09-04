@@ -506,6 +506,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 20 — Mission 4 greybox: Municipal Dungeon Rating
 
+**Status:** Landed. Mission 4 is playable from mission select, starts with Dig/Rat/Guard Zone/Spike Trap/Wave unlocked, uses a four-wave Fighter/Inspector plan, adds first-step Inspector/evidence HUD guidance plus post-wave citation/escape hints, and the deterministic report covers both guarded-intercept success and unguarded-paperwork escape control recipes.
+
 **Question:** Can Inspectors be taught as evidence/escape pressure instead of surprise punishment?
 
 **Player outcome:** A short mission makes paperwork pressure funny and fair.

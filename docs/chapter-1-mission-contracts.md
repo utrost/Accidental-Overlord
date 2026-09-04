@@ -33,7 +33,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Suspicious Floor Technology
 
 - **Mission id:** `suspicious-floor-technology`
-- **Status:** locked placeholder
+- **Status:** playable Trap/Scout greybox
 - **Target duration:** 10–16 minutes
 - **Starting situation:** The Treasury incident made Jan rich enough to buy pointy boards. The cellar now has obvious flooring decisions and not enough shame.
 - **Unlocked / foregrounded actions:** Spike Trap and Rearm are primary; Treasury remains available as bait; Scout appears as the specialist counter-pressure.
@@ -46,10 +46,10 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Municipal Dungeon Rating
 
 - **Mission id:** `municipal-dungeon-rating`
-- **Status:** locked placeholder
-- **Target duration:** 12–18 minutes
-- **Starting situation:** The cellar has rooms, traps, defenders, and rumors. That means an Inspector can now be wrong with paperwork.
-- **Unlocked / foregrounded actions:** Inspector counterplay, evidence awareness, route inspection, and existing Treasury/Lair/Trap tools; no new build family unless needed for clarity.
+- **Status:** playable Inspector/evidence greybox
+- **Target duration:** 10–16 minutes
+- **Starting situation:** The cellar has traps, Guard Zones, defenders, and rumors. That means an Inspector can now be wrong with paperwork.
+- **Unlocked / foregrounded actions:** Dig, Rat, Guard Zone, Spike Trap, and Wave. Inspector counterplay is evidence awareness plus route interception; Doors stay unavailable until Mission 5.
 - **Wave/event shape:** Mixed low-pressure waves create reachable evidence, then Inspectors attempt to visit and escape with citations while other intruders distract defenders.
 - **Primary lesson:** Some enemies do not need to destroy the Turnip Box to hurt the run; evidence and escape routes are strategic pressure.
 - **Win condition:** Survive the inspection while preventing at least one major evidence escape, or keep Rumor under a mission-specific threshold after planned waves.

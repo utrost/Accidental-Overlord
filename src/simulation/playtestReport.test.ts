@@ -16,6 +16,8 @@ describe('playtest balance report', () => {
       'visible-wealth-guarded',
       'suspicious-floor-success',
       'suspicious-floor-ignored-rearm',
+      'municipal-rating-intercepted',
+      'municipal-rating-paperwork-escaped',
     ]);
     expect(runs.map(run => `${run.mission.id}:${run.recipe.id}`)).toEqual([
       'root-cellar-allegedly:undefended',
@@ -27,6 +29,8 @@ describe('playtest balance report', () => {
       'visible-wealth-was-a-mistake:visible-wealth-guarded',
       'suspicious-floor-technology:suspicious-floor-success',
       'suspicious-floor-technology:suspicious-floor-ignored-rearm',
+      'municipal-dungeon-rating:municipal-rating-intercepted',
+      'municipal-dungeon-rating:municipal-rating-paperwork-escaped',
     ]);
     expect(runs[0].summaries[0]).toMatchObject({ wave: 1, phase: 'game-over', spawned: 1 });
     expect(runs[1].summaries[0]).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
@@ -40,6 +44,9 @@ describe('playtest balance report', () => {
     expect(runs.find(run => run.recipe.id === 'suspicious-floor-success')?.summaries.at(-1)).toMatchObject({ wave: 4, phase: 'run-won', heartHp: balance.heartHp });
     expect(runs.find(run => run.recipe.id === 'suspicious-floor-success')?.summaries.some(summary => summary.eventTypes.includes('trap-triggered'))).toBe(true);
     expect(runs.find(run => run.recipe.id === 'suspicious-floor-ignored-rearm')?.summaries.some(summary => summary.eventTypes.includes('trap-disarmed'))).toBe(true);
+    expect(runs.find(run => run.recipe.id === 'municipal-rating-intercepted')?.summaries.at(-1)).toMatchObject({ wave: 4, phase: 'run-won', heartHp: balance.heartHp });
+    expect(runs.find(run => run.recipe.id === 'municipal-rating-intercepted')?.summaries.some(summary => summary.eventTypes.includes('evidence-inspected'))).toBe(true);
+    expect(runs.find(run => run.recipe.id === 'municipal-rating-paperwork-escaped')?.summaries.some(summary => summary.heroKinds.includes('inspector') && summary.eventTypes.includes('hero-escaped'))).toBe(true);
   });
 
   it('formats a Markdown table that can be checked into playtest notes', () => {
@@ -66,6 +73,9 @@ describe('playtest balance report', () => {
     expect(report).toContain('## Mission 3 — Suspicious Floor Technology (`suspicious-floor-technology`)');
     expect(report).toContain('Status: playable · Planned waves: 4 · Recipes: 2');
     expect(report).toContain('| Suspicious Floor Technology | Mission 3 trap-and-rearm success | 4 | F1 S2 | run-won |');
+    expect(report).toContain('## Mission 4 — Municipal Dungeon Rating (`municipal-dungeon-rating`)');
+    expect(report).toContain('| Municipal Dungeon Rating | Mission 4 inspector-intercept success | 4 | F1 I2 | run-won |');
+    expect(report).toContain('Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.');
     expect(report).toContain('Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');
   });

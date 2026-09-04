@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -80,5 +80,23 @@ describe('tutorial view model', () => {
 
     expect(createTutorialView(state, 'trap', { compact: true, mission: suspiciousFloorTechnologyMission }).line)
       .toBe('Tutorial: Tap BUILD/TRAP on the route, tap MON/RAT nearby, then WAVE. After FIRED, tap the trap and REARM before Scouts arrive.');
+  });
+
+  it('introduces Mission 4 as an Inspector evidence and escape lesson before the first wave', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 8, rumor: 11 };
+
+    expect(createTutorialView(state, 'guard', { mission: municipalDungeonRatingMission })).toEqual({
+      intro: 'Mission 4: Municipal Dungeon Rating.',
+      line: 'Tutorial: Build one suspicious Guard Zone or trap as evidence, station rats on the exit route, and stop Inspectors after they file paperwork.',
+    });
+  });
+
+  it('uses compact Mission 4 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 8, rumor: 11 };
+
+    expect(createTutorialView(state, 'guard', { compact: true, mission: municipalDungeonRatingMission }).line)
+      .toBe('Tutorial: Tap BUILD/GUARD or BUILD/TRAP to create evidence, tap MON/RAT on the exit route, then stop Inspectors before paperwork escapes.');
   });
 });
