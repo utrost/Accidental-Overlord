@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chapterMissionDefinitions } from './missions';
 import contracts from '../../docs/chapter-1-mission-contracts.md?raw';
+import doorDecision from '../../docs/door-lesson-decision.md?raw';
 
 const requiredContractFields = [
   '- **Target duration:**',
@@ -41,5 +42,13 @@ describe('Chapter 1 mission contract document', () => {
     for (const mission of chapterMissionDefinitions(1)) {
       expect(contracts).toContain(`- **Mission id:** \`${mission.id}\``);
     }
+  });
+
+  it('records the first Door lesson decision before Mission 4 broadens the chapter', () => {
+    expect(doorDecision).toContain('# Door Lesson Decision');
+    expect(doorDecision).toContain('- **Decision:** Doors are delay valves, not specialist blockers or magic walls.');
+    expect(doorDecision).toContain('- **Mission placement:** Door teaching remains Mission 5 (`door-with-aspirations`); Mission 4 should teach Inspectors first.');
+    expect(doorDecision).toContain('- **First implementation rule:** closed Doors cost Materials, preserve a valid route, delay most early Fighters, and can be opened by Thieves or veteran Fighters.');
+    expect(doorDecision).toContain('- **Explicit deferrals:** no keys, locks, ownership, repair workers, breach squads, or reinforced-door upgrade trees yet.');
   });
 });

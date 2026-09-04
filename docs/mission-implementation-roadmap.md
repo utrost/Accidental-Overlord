@@ -483,6 +483,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 19 — Door lesson design decision
 
+**Status:** Landed in [Door Lesson Decision](door-lesson-decision.md). Decision: Doors are route-safe delay valves, not specialist blockers or magic walls. Door teaching remains Mission 5; Mission 4 should teach Inspector/evidence first.
+
 **Question:** Should Doors remain specialist blockers, become delay valves, or be hidden until later?
 
 **Player outcome:** Door behavior becomes less misleading before the Door-focused mission lands.

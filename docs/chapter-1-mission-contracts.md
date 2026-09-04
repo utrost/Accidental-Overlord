@@ -64,7 +64,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Starting situation:** Jan installs a Door, immediately creating questions of access control, fire safety, and whether heroes can be delayed by rural optimism.
 - **Unlocked / foregrounded actions:** Door and Seal become primary; route preview and placement warnings must be obvious; earlier rooms/traps provide reasons to steer traffic.
 - **Wave/event shape:** Short waves force the player to compare open corridors, sealed shortcuts, and Door delays, with at least one setup that would become a dead-end if built carelessly.
-- **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable.
+- **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable. See [Door Lesson Decision](door-lesson-decision.md).
 - **Win condition:** Survive planned breach waves while keeping a valid route and using at least one Door or seal to change path timing.
 - **Loss/failure joke:** The Door achieves civic personhood before Jan achieves sleep, then fails to explain itself to a Fighter.
 - **Non-goals:** Do not add lock/key systems, door ownership, or procedural breach teams yet; decide only the first readable Door rule.
