@@ -247,8 +247,8 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission 2 player-facing guidance** — the selected Mission 2 start currently reuses generic prep/wave copy; add short Treasury/Thief intro and first-step prompts before broadening the mission.
-2. **Mission-specific playtest reports** — balance evidence should report mission id/title and per-mission outcomes rather than only global run recipes.
+1. **Mission-specific playtest reports** — balance evidence should report mission id/title and per-mission outcomes rather than only global run recipes.
+2. **Mission 3 greybox: Suspicious Floor Technology** — add the trap/scout-focused mission only after per-mission reports stop mixing evidence.
 
 Recently landed follow-ups:
 

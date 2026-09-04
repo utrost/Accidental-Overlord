@@ -1,5 +1,5 @@
 import type { DoorGrid, GuardZoneGrid, Resources, RoomGrid, RunStats, Tile, TrapGrid } from '../gameLogic';
-import { createGameStateForMission } from '../simulation/missions';
+import { createGameStateForMission, getMission } from '../simulation/missions';
 import type { CreatureState, GamePhase, HeroState } from '../simulation/state';
 
 export type SceneRunState = {
@@ -28,6 +28,7 @@ const INITIAL_MISSION_MESSAGE = 'Dig a path, place rats, then press SPACE.';
 export function createSceneRunStateForMission(id: string): SceneRunState | null {
   const state = createGameStateForMission(id);
   if (!state) return null;
+  const mission = getMission(id);
 
   return {
     missionId: id,
@@ -47,6 +48,8 @@ export function createSceneRunStateForMission(id: string): SceneRunState | null 
     creatures: state.creatures,
     nextCreatureId: 1,
     nextHeroId: 1,
-    message: INITIAL_MISSION_MESSAGE,
+    message: mission?.id === 'visible-wealth-was-a-mistake'
+      ? 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.'
+      : INITIAL_MISSION_MESSAGE,
   };
 }

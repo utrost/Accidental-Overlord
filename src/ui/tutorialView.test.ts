@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -43,5 +44,23 @@ describe('tutorial view model', () => {
     state.phase = 'wave-active';
 
     expect(createTutorialView(state, 'dig')).toEqual({ intro: '', line: '' });
+  });
+
+  it('introduces Mission 2 as a Treasury-and-Thief lesson before the first wave', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 20, materials: 4, rumor: 4 };
+
+    expect(createTutorialView(state, 'treasury', { mission: visibleWealthWasAMistakeMission })).toEqual({
+      intro: 'Mission 2: Visible Wealth Was A Mistake.',
+      line: 'Tutorial: Build one reachable Treasury, then station a rat where thieves must pass. The shiny box is budget and bait.',
+    });
+  });
+
+  it('uses compact Mission 2 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 20, materials: 4, rumor: 4 };
+
+    expect(createTutorialView(state, 'treasury', { compact: true, mission: visibleWealthWasAMistakeMission }).line)
+      .toBe('Tutorial: Tap TRES for one reachable Treasury, then tap MON/RAT on the thief route. WAVE only after the shiny mistake has teeth.');
   });
 });

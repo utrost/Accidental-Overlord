@@ -207,4 +207,16 @@ describe('hud view model', () => {
     expect(desktop).not.toContain('Run survived: seven lessons held');
     expect(compact[1]).toContain('The Turnip Box survived mission wave 4/4 with 8 HP.');
   });
+
+  it('shows Mission 2 first-step guidance in HUD copy', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 20, materials: 4, rumor: 4 };
+
+    const desktop = createHudLines({ state, mode: 'treasury', compact: false, mission: visibleWealthWasAMistakeMission });
+    const compact = createHudLines({ state, mode: 'treasury', compact: true, mission: visibleWealthWasAMistakeMission });
+
+    expect(desktop).toContain('Mission 2: Visible Wealth Was A Mistake.');
+    expect(desktop).toContain('Tutorial: Build one reachable Treasury, then station a rat where thieves must pass. The shiny box is budget and bait.');
+    expect(compact[1]).toContain('Tap TRES');
+  });
 });

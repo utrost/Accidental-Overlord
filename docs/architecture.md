@@ -50,7 +50,7 @@ Current source files:
 - `src/ui/titleView.ts`
   - Renderer-free title/start, mission-select-lite, per-playable-mission start button descriptors, and mission-aware terminal restart card copy/action model; Phaser owns only the card rendering and button dispatch.
 - `src/ui/tutorialView.ts`
-  - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow.
+  - Renderer-free first-run story intro and onboarding prompts for the farmer self-defense premise plus initial Loot → rat → dig Materials → early structure flow; selected Mission 2 gets Treasury/Thief first-step guidance.
 - `src/ui/heroIntentView.ts`
   - Renderer-free hero role labels, intent strings, active threat summaries, and escape aftermath banner text for thief/scout/fighter morale escapes.
 - `src/ui/trapView.ts`

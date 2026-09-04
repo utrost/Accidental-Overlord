@@ -81,7 +81,7 @@ Keep individual dialogue short, but make each line teach the current problem bef
 Current lightweight delivery surfaces:
 
 - The title/start card names Jan Janssen, frames the root-cellar misunderstanding before any map clicks are active, and makes the first task Jan's Turnip Box rather than an abstract objective.
-- The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement.
+- The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement. When Mission 2 is selected, the same HUD seam instead introduces **Visible Wealth Was A Mistake** and tells the player to build a reachable Treasury, guard the thief route, and start wave 1 only after the bait has teeth.
 - One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.

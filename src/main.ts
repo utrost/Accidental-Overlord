@@ -1127,9 +1127,11 @@ class GameScene extends Phaser.Scene {
     this.clearTitleOverlay();
     this.loadActiveMissionState(missionId);
     const mission = getMission(this.activeMissionId);
-    this.message = mission
-      ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
-      : 'Dig, place rats, then press SPACE or WAVE when ready.';
+    this.message = mission?.id === 'visible-wealth-was-a-mistake'
+      ? 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.'
+      : mission
+        ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
+        : 'Dig, place rats, then press SPACE or WAVE when ready.';
     this.redrawTiles();
     this.updateTouchButtons();
     this.updateHud();

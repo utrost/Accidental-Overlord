@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 
@@ -30,5 +31,14 @@ describe('defense guidance view', () => {
     state.wave = 7;
 
     expect(createDefenseGuidanceView(state)).toBe('');
+  });
+
+  it('uses Mission 2 post-wave guidance instead of prologue lesson numbers', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 1;
+
+    expect(createDefenseGuidanceView(state, visibleWealthWasAMistakeMission))
+      .toBe('Hint: Next theft lesson — visible Treasury Loot attracts Thieves. Keep the bait reachable but guarded before wave 2.');
   });
 });

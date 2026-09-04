@@ -1,4 +1,5 @@
 import type { GameState } from '../simulation/state';
+import type { MissionDefinition } from '../simulation/missions';
 
 const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
   [
@@ -27,7 +28,15 @@ const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
   ],
 ]);
 
-export function createDefenseGuidanceView(state: GameState): string {
+export function createDefenseGuidanceView(state: GameState, mission?: MissionDefinition | null): string {
   if (state.phase !== 'wave-complete') return '';
+  if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
+}
+
+function createVisibleWealthGuidance(completedWave: number): string {
+  if (completedWave === 1) return 'Hint: Next theft lesson — visible Treasury Loot attracts Thieves. Keep the bait reachable but guarded before wave 2.';
+  if (completedWave === 2) return 'Hint: Thieves escape with stories. Put the rat where stolen Loot must pass on the way out.';
+  if (completedWave === 3) return 'Hint: Last Mission 2 wave mixes Fighter pressure with two Thieves. Guard the Treasury route before you press WAVE.';
+  return '';
 }

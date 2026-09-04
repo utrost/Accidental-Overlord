@@ -1,4 +1,5 @@
 import { creatureDefinitions } from '../content/creatures';
+import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import type { HudMode } from './hudView';
 
@@ -9,12 +10,15 @@ export type TutorialView = {
 
 export type TutorialOptions = {
   compact?: boolean;
+  mission?: MissionDefinition | null;
 };
 
 const NO_TUTORIAL: TutorialView = { intro: '', line: '' };
 
 export function createTutorialView(state: GameState, _mode: HudMode, options: TutorialOptions = {}): TutorialView {
   if (state.phase !== 'preparing' || state.wave > 0) return NO_TUTORIAL;
+
+  if (options.mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthOpeningTutorial(options);
 
   const ratCost = creatureDefinitions.rat.cost.loot ?? 0;
   if (state.creatures.length === 0 && state.resources.loot >= ratCost) {
@@ -40,4 +44,13 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   }
 
   return NO_TUTORIAL;
+}
+
+function createVisibleWealthOpeningTutorial(options: TutorialOptions): TutorialView {
+  return {
+    intro: 'Mission 2: Visible Wealth Was A Mistake.',
+    line: options.compact
+      ? 'Tutorial: Tap TRES for one reachable Treasury, then tap MON/RAT on the thief route. WAVE only after the shiny mistake has teeth.'
+      : 'Tutorial: Build one reachable Treasury, then station a rat where thieves must pass. The shiny box is budget and bait.',
+  };
 }

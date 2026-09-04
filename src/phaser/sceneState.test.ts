@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
+import { visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createSceneRunStateForMission } from './sceneState';
 
@@ -34,5 +35,13 @@ describe('Phaser scene mission state adapter', () => {
 
   it('fails closed for unknown mission ids so Phaser can keep an explicit fallback', () => {
     expect(createSceneRunStateForMission('missing-mission')).toBeNull();
+  });
+
+  it('hydrates a Mission 2 first-step banner about Treasury bait', () => {
+    expect(createSceneRunStateForMission(visibleWealthWasAMistakeMission.id)).toMatchObject({
+      missionId: 'visible-wealth-was-a-mistake',
+      resources: { loot: 20, materials: 4, rumor: 4 },
+      message: 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.',
+    });
   });
 });
