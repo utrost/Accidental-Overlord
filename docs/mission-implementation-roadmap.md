@@ -355,7 +355,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 14 — Start screen / mission select v0
 
-**Status:** Landed. The title view accepts the Chapter 1 mission list and renders one playable prologue plus locked later incidents while keeping the one-button start flow.
+**Status:** Landed, then expanded to interaction v1. The title view accepts the Chapter 1 mission list, renders playable mission button descriptors for Mission 1 and Mission 2, keeps locked later incidents as copy-only rows, and Phaser can hydrate/start the clicked mission while wave planning reads `this.activeMissionId`.
 
 **Question:** Can the player see the prologue as the first mission instead of being dropped directly into a run?
 

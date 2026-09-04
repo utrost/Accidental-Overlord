@@ -211,9 +211,9 @@ class GameScene extends Phaser.Scene {
     if (!dogfoodScenarioId) this.showTitleOverlay('start');
   }
 
-  private loadActiveMissionState() {
-    const state = createSceneRunStateForMission(ACTIVE_MISSION_ID);
-    if (!state) throw new Error(`Missing active mission: ${ACTIVE_MISSION_ID}`);
+  private loadActiveMissionState(missionId = ACTIVE_MISSION_ID) {
+    const state = createSceneRunStateForMission(missionId);
+    if (!state) throw new Error(`Missing active mission: ${missionId}`);
 
     this.activeMissionId = state.missionId;
     this.tiles = state.tiles;
@@ -483,7 +483,7 @@ class GameScene extends Phaser.Scene {
     this.phase = 'wave-active';
     this.heroesSpawnedThisWave = 0;
     const pressure = createWaveTargetPressure(this.toSimulationState());
-    const activeMission = getMission(ACTIVE_MISSION_ID);
+    const activeMission = getMission(this.activeMissionId);
     const plan = activeMission
       ? createMissionWavePlan(activeMission, this.wave)
         ?? createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount)
@@ -1091,16 +1091,44 @@ class GameScene extends Phaser.Scene {
       wordWrap: { width: width - 54 },
       lineSpacing: compact ? 5 : 8,
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const button = this.add.text(x, y + cardHeight - 70, view.buttonLabel, {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
-      align: 'center', fixedWidth: width - 70,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
-    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      pointer.event.stopPropagation();
-      this.activateTitleOverlayAction();
-    });
-    this.titleOverlay = [backdrop, card, title, subtitle, body, button];
+    const buttonViews = view.missionButtons ?? [];
+    const buttons = buttonViews.length > 0
+      ? buttonViews.map((buttonView, index) => {
+          const button = this.add.text(x, y + cardHeight - 78 + index * 40, buttonView.label, {
+            fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: buttonView.primary ? '#ffd08a' : '#dbc392', padding: { x: 14, y: 8 },
+            align: 'center', fixedWidth: width - 70,
+          }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
+          button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+            pointer.event.stopPropagation();
+            this.startSelectedMission(buttonView.missionId);
+          });
+          return button;
+        })
+      : [this.add.text(x, y + cardHeight - 70, view.buttonLabel, {
+          fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
+          align: 'center', fixedWidth: width - 70,
+        }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true })];
+    if (buttonViews.length === 0) {
+      buttons[0].on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+        pointer.event.stopPropagation();
+        this.activateTitleOverlayAction();
+      });
+    }
+    this.titleOverlay = [backdrop, card, title, subtitle, body, ...buttons];
     this.cameras.main.ignore(this.titleOverlay);
+  }
+
+  private startSelectedMission(missionId: string) {
+    this.ensureAudioUnlocked();
+    this.clearTitleOverlay();
+    this.loadActiveMissionState(missionId);
+    const mission = getMission(this.activeMissionId);
+    this.message = mission
+      ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
+      : 'Dig, place rats, then press SPACE or WAVE when ready.';
+    this.redrawTiles();
+    this.updateTouchButtons();
+    this.updateHud();
   }
 
   private activateTitleOverlayAction() {

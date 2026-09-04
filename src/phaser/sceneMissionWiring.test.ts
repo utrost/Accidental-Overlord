@@ -10,4 +10,14 @@ describe('GameScene mission wiring', () => {
     expect(main).not.toContain("from './simulation/tutorialWavePlan'");
     expect(main).not.toContain('createTutorialWavePlan(this.wave)');
   });
+
+  it('starts and waves from the selected active mission instead of the default constant', () => {
+    const main = mainSource;
+
+    expect(main).toContain('private loadActiveMissionState(missionId = ACTIVE_MISSION_ID)');
+    expect(main).toContain('createSceneRunStateForMission(missionId)');
+    expect(main).toContain('private startSelectedMission(missionId: string)');
+    expect(main).toContain('getMission(this.activeMissionId)');
+    expect(main).not.toContain('getMission(ACTIVE_MISSION_ID)');
+  });
 });

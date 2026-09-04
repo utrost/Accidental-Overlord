@@ -247,8 +247,8 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission-select interaction v1** — the start card now exposes Mission 2 as playable data but still starts the prologue only; add explicit selection/start wiring before broader mission playtesting.
-2. **Mission-specific ending copy** — win/loss cards should read the active mission result instead of the global seven-lesson prologue wording.
+1. **Mission-specific ending copy** — win/loss cards should read the active mission result instead of the global seven-lesson prologue wording.
+2. **Mission 2 player-facing guidance** — the selected Mission 2 start currently reuses generic prep/wave copy; add short Treasury/Thief intro and first-step prompts before broadening the mission.
 
 Recently landed follow-ups:
 

@@ -8,9 +8,16 @@ export type TitleOverlayView = {
   subtitle: string;
   body: string[];
   buttonLabel: string;
+  missionButtons?: TitleMissionButton[];
   action: TitleOverlayAction;
   backdropAlpha: number;
   suppressBackgroundHud: boolean;
+};
+
+export type TitleMissionButton = {
+  missionId: string;
+  label: string;
+  primary: boolean;
 };
 
 export type TitleOverlayInput = {
@@ -57,6 +64,7 @@ export function createTitleOverlayView({ phase, compact, missions }: TitleOverla
       subtitle: 'Chapter 1: Root Cellar Accident',
       body: createMissionStartBody(missions, compact),
       buttonLabel: 'START PROLOGUE',
+      missionButtons: createMissionButtons(missions),
       action: 'start',
       backdropAlpha: 0.82,
       suppressBackgroundHud: true,
@@ -85,6 +93,16 @@ export function createTitleOverlayView({ phase, compact, missions }: TitleOverla
   };
 }
 
+function createMissionButtons(missions: readonly MissionDefinition[]): TitleMissionButton[] {
+  return missions
+    .filter(mission => mission.status === 'playable')
+    .map((mission, index) => ({
+      missionId: mission.id,
+      label: index === 0 ? 'START PROLOGUE' : `START ${mission.title.split(' ').slice(0, 2).join(' ').toUpperCase()}`,
+      primary: index === 0,
+    }));
+}
+
 function createMissionStartBody(missions: readonly MissionDefinition[], compact: boolean): string[] {
   const playableMissions = missions.filter(mission => mission.status === 'playable');
   const playable = playableMissions[0] ?? missions[0];
@@ -98,7 +116,7 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
       `▶ ${playable.title} — ${duration}`,
       nextPlayable ? `Next: ${nextPlayable.title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
       nextPlayable ? `Locked: ${locked.length} later Chapter 1 incidents` : 'First: tap MON, tap RAT, then tap a dug corridor.',
-      nextPlayable ? 'Tap WAVE twice when ready.' : 'Tap WAVE twice when ready.',
+      'Tap WAVE twice when ready.',
     ];
   }
 

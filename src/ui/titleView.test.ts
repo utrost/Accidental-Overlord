@@ -43,6 +43,10 @@ describe('title overlay view model', () => {
       'Playable next: Visible Wealth Was A Mistake — 10–14 min',
       'Locked later: Suspicious Floor Technology · Municipal Dungeon Rating · Door With Aspirations · Known Nuisance',
     ]));
+    expect(view.missionButtons).toEqual([
+      { missionId: 'root-cellar-allegedly', label: 'START PROLOGUE', primary: true },
+      { missionId: 'visible-wealth-was-a-mistake', label: 'START VISIBLE WEALTH', primary: false },
+    ]);
     expect(view.buttonLabel).toBe('START PROLOGUE');
   });
 
