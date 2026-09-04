@@ -431,6 +431,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 17 — Mission-specific playtest reports
 
+**Status:** Landed. `src/simulation/playtestReport.ts` now attaches each recipe run to a mission definition and emits separate Mission 1 and Mission 2 Markdown sections. The report command is unchanged, and the generated report includes mission id/title, planned wave count, recipe count, per-wave resources, Turnip Box HP, defeated/escaped counts, and notable events.
+
 **Question:** Can balance evidence be generated per mission rather than per global run?
 
 **Player outcome:** None directly; mission tuning stops relying on one historical staged recipe.

@@ -1,12 +1,13 @@
 import type { HeroContentId } from '../content/heroes';
 import type { CommandResult } from './commands';
-import { createGameStateForMission, getMission } from './missions';
+import { createGameStateForMission, getMission, rootCellarAllegedlyMission, type MissionDefinition } from './missions';
 import { runPlaytestWave, type PlaytestWaveSummary } from './playtestHarness';
 import { playtestRecipes, type PlaytestRecipe } from './playtestRecipes';
 import { createInitialGameState, type GameState } from './state';
 
 export type PlaytestRecipeRun = {
   recipe: PlaytestRecipe;
+  mission: MissionDefinition;
   setupResults: CommandResult[];
   afterWaveResults: Record<number, CommandResult[]>;
   summaries: PlaytestWaveSummary[];
@@ -14,7 +15,8 @@ export type PlaytestRecipeRun = {
 };
 
 export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = 7): PlaytestRecipeRun {
-  const mission = recipe.missionId ? getMission(recipe.missionId) : null;
+  const mission = recipe.missionId ? getMission(recipe.missionId) : rootCellarAllegedlyMission;
+  if (!mission) throw new Error(`Unknown playtest mission ${recipe.missionId}`);
   const state = recipe.missionId ? createGameStateForMission(recipe.missionId) : createInitialGameState();
   if (!state) throw new Error(`Cannot create playtest state for mission ${recipe.missionId}`);
   const setupResults = recipe.setup(state);
@@ -29,7 +31,7 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = 7): Playtes
     if (results.length > 0) afterWaveResults[summary.wave] = results;
   }
 
-  return { recipe, setupResults, afterWaveResults, summaries, finalPhase: state.phase };
+  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase };
 }
 
 export function runDefaultPlaytestRecipes(maxWaves = 7): PlaytestRecipeRun[] {
@@ -45,42 +47,55 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '',
     'This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.',
     '',
-    '## Recipe purposes',
-    '',
-    ...runs.flatMap(run => [`- **${run.recipe.label}** (` + '`' + `${run.recipe.id}` + '`' + `): ${run.recipe.purpose}`, setupFailureLine(run), ...afterWaveFailureLines(run)].filter(Boolean) as string[]),
-    '',
-    '## Wave summaries',
-    '',
-    '| Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |',
-    '|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
   ];
 
-  for (const run of runs) {
-    for (const summary of run.summaries) {
-      lines.push([
-        escapeCell(run.recipe.label),
-        String(summary.wave),
-        escapeCell(formatHeroMix(summary.heroKinds)),
-        escapeCell(summary.phase),
-        String(summary.heartHp),
-        String(summary.loot),
-        String(summary.materials),
-        String(summary.rumor),
-        String(summary.defeated),
-        String(summary.escaped),
-        String(summary.ratsLost),
-        escapeCell(formatNotableEvents(summary.eventTypes)),
-      ].join(' | ').replace(/^/, '| ').replace(/$/, ' |'));
+  for (const [missionIndex, missionRuns] of groupRunsByMission(runs).entries()) {
+    const mission = missionRuns[0].mission;
+    lines.push(
+      `## Mission ${missionIndex + 1} — ${mission.title} (` + '`' + `${mission.id}` + '`' + ')',
+      '',
+      `Status: ${mission.status} · Planned waves: ${mission.winCondition.wavesRequired} · Recipes: ${missionRuns.length}`,
+      '',
+      '### Recipe purposes',
+      '',
+      ...missionRuns.flatMap(run => [`- **${run.recipe.label}** (` + '`' + `${run.recipe.id}` + '`' + `): ${run.recipe.purpose}`, setupFailureLine(run), ...afterWaveFailureLines(run)].filter(Boolean) as string[]),
+      '',
+      '### Wave summaries',
+      '',
+      '| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |',
+      '|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
+    );
+
+    for (const run of missionRuns) {
+      for (const summary of run.summaries) {
+        lines.push([
+          escapeCell(run.mission.title),
+          escapeCell(run.recipe.label),
+          String(summary.wave),
+          escapeCell(formatHeroMix(summary.heroKinds)),
+          escapeCell(summary.phase),
+          String(summary.heartHp),
+          String(summary.loot),
+          String(summary.materials),
+          String(summary.rumor),
+          String(summary.defeated),
+          String(summary.escaped),
+          String(summary.ratsLost),
+          escapeCell(formatNotableEvents(summary.eventTypes)),
+        ].join(' | ').replace(/^/, '| ').replace(/$/, ' |'));
+      }
+      if (run.summaries.length === 0) {
+        lines.push(`| ${escapeCell(run.mission.title)} | ${escapeCell(run.recipe.label)} | - | - | ${run.finalPhase} | - | - | - | - | - | - | - | no wave run |`);
+      }
     }
-    if (run.summaries.length === 0) {
-      lines.push(`| ${escapeCell(run.recipe.label)} | - | - | ${run.finalPhase} | - | - | - | - | - | - | - | no wave run |`);
-    }
+
+    lines.push('');
   }
 
   lines.push(
-    '',
     '## Reading the table',
     '',
+    '- Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.',
     '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
     '- **First-wave recipe only** now survives the full seven-lesson prologue because the tutorial arc uses smaller staged waves; keep the undefended control to catch pressure regressions.',
     '- **Staged defense** is the current solo-tuning baseline carried forward from the old five-wave hold. It is intentionally overbuilt for the smaller seven-lesson prologue while balance work catches up to the new teaching order.',
@@ -96,6 +111,16 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
 
 function isTerminalPhase(phase: GameState['phase']): boolean {
   return phase === 'game-over' || phase === 'run-won';
+}
+
+function groupRunsByMission(runs: PlaytestRecipeRun[]): PlaytestRecipeRun[][] {
+  const groups: PlaytestRecipeRun[][] = [];
+  for (const run of runs) {
+    const current = groups.at(-1);
+    if (current && current[0].mission.id === run.mission.id) current.push(run);
+    else groups.push([run]);
+  }
+  return groups;
 }
 
 function setupFailureLine(run: PlaytestRecipeRun): string | null {

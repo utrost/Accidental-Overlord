@@ -1,10 +1,14 @@
 # Playtest Balance Report
 
-Generated: 2026-09-03
+Generated: 2026-09-04
 
 This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.
 
-## Recipe purposes
+## Mission 1 — Root Cellar, Allegedly (`root-cellar-allegedly`)
+
+Status: playable · Planned waves: 7 · Recipes: 5
+
+### Recipe purposes
 
 - **Undefended baseline** (`undefended`): Bad-layout control: proves the harness detects an obvious loss.
 - **First-wave recipe only** (`first-wave-recipe`): Onboarding baseline: follows the player-guide recipe and then stops adding help.
@@ -13,51 +17,64 @@ This report is deterministic simulation output, not a substitute for human feel.
   - After wave 4 failures: That trap is already armed.; Not enough Materials: need 2.; Not enough Loot: need 2.; Not enough Loot: need 2.; Not enough Loot: need 2.
 - **Trap-heavy baseline** (`trap-heavy`): Alternative tuning recipe: invests the first upgrade into redundant Spike Traps before adding treasure bait.
 - **Treasury-heavy baseline** (`treasury-heavy`): Greedy tuning recipe: adds reachable Treasury pressure early so thief targeting remains visible in reports.
+
+### Wave summaries
+
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Root Cellar, Allegedly | Undefended baseline | 1 | F1 | game-over | 0 | 18 | 0 | 0 | 0 | 0 | 0 | heart-damaged×20 |
+| Root Cellar, Allegedly | First-wave recipe only | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | First-wave recipe only | 2 | F1 | wave-complete | 20 | 14 | 4 | 4 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | First-wave recipe only | 3 | T1 | wave-complete | 20 | 18 | 5 | 6 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | First-wave recipe only | 4 | F2 | wave-complete | 20 | 19 | 6 | 8 | 0 | 2 | 0 | hero-escaped×2 |
+| Root Cellar, Allegedly | First-wave recipe only | 5 | S1 | wave-complete | 20 | 23 | 7 | 10 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | First-wave recipe only | 6 | F1 | wave-complete | 20 | 27 | 8 | 12 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | First-wave recipe only | 7 | I1 | run-won | 20 | 31 | 9 | 14 | 1 | 0 | 1 | run-won×1 |
+| Root Cellar, Allegedly | Staged defense | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Staged defense | 2 | F1 | wave-complete | 20 | 8 | 2 | 8 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Staged defense | 3 | T1 | wave-complete | 20 | 7 | 2 | 11 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Staged defense | 4 | F2 | wave-complete | 20 | 5 | 2 | 14 | 0 | 2 | 0 | hero-escaped×2 |
+| Root Cellar, Allegedly | Staged defense | 5 | S1 | wave-complete | 20 | 5 | 1 | 20 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Staged defense | 6 | F1 | wave-complete | 20 | 9 | 2 | 22 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Staged defense | 7 | I1 | run-won | 20 | 13 | 3 | 24 | 1 | 0 | 1 | run-won×1 |
+| Root Cellar, Allegedly | Trap-heavy baseline | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Trap-heavy baseline | 2 | F1 | wave-complete | 20 | 10 | 6 | 8 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Trap-heavy baseline | 3 | T1 | wave-complete | 20 | 14 | 7 | 10 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Trap-heavy baseline | 4 | F2 | wave-complete | 20 | 15 | 8 | 12 | 0 | 2 | 0 | hero-escaped×2 |
+| Root Cellar, Allegedly | Trap-heavy baseline | 5 | S1 | wave-complete | 20 | 19 | 9 | 14 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Trap-heavy baseline | 6 | F1 | wave-complete | 20 | 23 | 10 | 16 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Trap-heavy baseline | 7 | I1 | run-won | 20 | 27 | 11 | 18 | 1 | 0 | 1 | run-won×1 |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 2 | F1 | wave-complete | 20 | 10 | 4 | 11 | 0 | 1 | 0 | hero-escaped×1 |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 3 | T1 | wave-complete | 20 | 14 | 5 | 16 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 4 | F2 | wave-complete | 20 | 15 | 6 | 21 | 0 | 2 | 0 | hero-escaped×2 |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 5 | S1 | wave-complete | 20 | 19 | 7 | 26 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 6 | F1 | wave-complete | 20 | 23 | 8 | 31 | 1 | 0 | 0 | none |
+| Root Cellar, Allegedly | Treasury-heavy baseline | 7 | I1 | run-won | 20 | 27 | 9 | 36 | 1 | 0 | 1 | run-won×1 |
+
+## Mission 2 — Visible Wealth Was A Mistake (`visible-wealth-was-a-mistake`)
+
+Status: playable · Planned waves: 4 · Recipes: 2
+
+### Recipe purposes
+
 - **Mission 2 undefended Treasury** (`visible-wealth-undefended`): Mission 2 bad-layout control: visible wealth draws a Thief who can steal and escape when Jan leaves the chest unguarded.
 - **Mission 2 guarded Treasury** (`visible-wealth-guarded`): Mission 2 success baseline: place visible wealth with rats on the route and survive the short Treasury incident.
 
-## Wave summaries
+### Wave summaries
 
-| Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
-|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Undefended baseline | 1 | F1 | game-over | 0 | 18 | 0 | 0 | 0 | 0 | 0 | heart-damaged×20 |
-| First-wave recipe only | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
-| First-wave recipe only | 2 | F1 | wave-complete | 20 | 14 | 4 | 4 | 0 | 1 | 0 | hero-escaped×1 |
-| First-wave recipe only | 3 | T1 | wave-complete | 20 | 18 | 5 | 6 | 1 | 0 | 0 | none |
-| First-wave recipe only | 4 | F2 | wave-complete | 20 | 19 | 6 | 8 | 0 | 2 | 0 | hero-escaped×2 |
-| First-wave recipe only | 5 | S1 | wave-complete | 20 | 23 | 7 | 10 | 1 | 0 | 0 | none |
-| First-wave recipe only | 6 | F1 | wave-complete | 20 | 27 | 8 | 12 | 1 | 0 | 0 | none |
-| First-wave recipe only | 7 | I1 | run-won | 20 | 31 | 9 | 14 | 1 | 0 | 1 | run-won×1 |
-| Staged defense | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
-| Staged defense | 2 | F1 | wave-complete | 20 | 8 | 2 | 8 | 0 | 1 | 0 | hero-escaped×1 |
-| Staged defense | 3 | T1 | wave-complete | 20 | 7 | 2 | 11 | 1 | 0 | 0 | none |
-| Staged defense | 4 | F2 | wave-complete | 20 | 5 | 2 | 14 | 0 | 2 | 0 | hero-escaped×2 |
-| Staged defense | 5 | S1 | wave-complete | 20 | 5 | 1 | 20 | 1 | 0 | 0 | none |
-| Staged defense | 6 | F1 | wave-complete | 20 | 9 | 2 | 22 | 1 | 0 | 0 | none |
-| Staged defense | 7 | I1 | run-won | 20 | 13 | 3 | 24 | 1 | 0 | 1 | run-won×1 |
-| Trap-heavy baseline | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
-| Trap-heavy baseline | 2 | F1 | wave-complete | 20 | 10 | 6 | 8 | 0 | 1 | 0 | hero-escaped×1 |
-| Trap-heavy baseline | 3 | T1 | wave-complete | 20 | 14 | 7 | 10 | 1 | 0 | 0 | none |
-| Trap-heavy baseline | 4 | F2 | wave-complete | 20 | 15 | 8 | 12 | 0 | 2 | 0 | hero-escaped×2 |
-| Trap-heavy baseline | 5 | S1 | wave-complete | 20 | 19 | 9 | 14 | 1 | 0 | 0 | none |
-| Trap-heavy baseline | 6 | F1 | wave-complete | 20 | 23 | 10 | 16 | 1 | 0 | 0 | none |
-| Trap-heavy baseline | 7 | I1 | run-won | 20 | 27 | 11 | 18 | 1 | 0 | 1 | run-won×1 |
-| Treasury-heavy baseline | 1 | F1 | wave-complete | 20 | 13 | 3 | 3 | 0 | 1 | 0 | hero-escaped×1 |
-| Treasury-heavy baseline | 2 | F1 | wave-complete | 20 | 10 | 4 | 11 | 0 | 1 | 0 | hero-escaped×1 |
-| Treasury-heavy baseline | 3 | T1 | wave-complete | 20 | 14 | 5 | 16 | 1 | 0 | 0 | none |
-| Treasury-heavy baseline | 4 | F2 | wave-complete | 20 | 15 | 6 | 21 | 0 | 2 | 0 | hero-escaped×2 |
-| Treasury-heavy baseline | 5 | S1 | wave-complete | 20 | 19 | 7 | 26 | 1 | 0 | 0 | none |
-| Treasury-heavy baseline | 6 | F1 | wave-complete | 20 | 23 | 8 | 31 | 1 | 0 | 0 | none |
-| Treasury-heavy baseline | 7 | I1 | run-won | 20 | 27 | 9 | 36 | 1 | 0 | 1 | run-won×1 |
-| Mission 2 undefended Treasury | 2 | T1 | wave-complete | 20 | 18 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
-| Mission 2 undefended Treasury | 3 | F1 T1 | game-over | 0 | 15 | 1 | 8 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1 |
-| Mission 2 guarded Treasury | 1 | F1 | wave-complete | 20 | 17 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
-| Mission 2 guarded Treasury | 2 | T1 | wave-complete | 20 | 21 | 2 | 9 | 1 | 0 | 0 | none |
-| Mission 2 guarded Treasury | 3 | F1 T1 | wave-complete | 20 | 29 | 4 | 14 | 2 | 0 | 0 | none |
-| Mission 2 guarded Treasury | 4 | F1 T2 | run-won | 20 | 37 | 6 | 20 | 2 | 1 | 1 | hero-escaped×1, run-won×1 |
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Visible Wealth Was A Mistake | Mission 2 undefended Treasury | 2 | T1 | wave-complete | 20 | 18 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
+| Visible Wealth Was A Mistake | Mission 2 undefended Treasury | 3 | F1 T1 | game-over | 0 | 15 | 1 | 8 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1 |
+| Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 1 | F1 | wave-complete | 20 | 17 | 1 | 6 | 0 | 1 | 0 | hero-escaped×1 |
+| Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 2 | T1 | wave-complete | 20 | 21 | 2 | 9 | 1 | 0 | 0 | none |
+| Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 3 | F1 T1 | wave-complete | 20 | 29 | 4 | 14 | 2 | 0 | 0 | none |
+| Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 4 | F1 T2 | run-won | 20 | 37 | 6 | 20 | 2 | 1 | 1 | hero-escaped×1, run-won×1 |
 
 ## Reading the table
 
+- Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.
 - **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.
 - **First-wave recipe only** now survives the full seven-lesson prologue because the tutorial arc uses smaller staged waves; keep the undefended control to catch pressure regressions.
 - **Staged defense** is the current solo-tuning baseline carried forward from the old five-wave hold. It is intentionally overbuilt for the smaller seven-lesson prologue while balance work catches up to the new teaching order.

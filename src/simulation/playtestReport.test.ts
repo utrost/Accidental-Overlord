@@ -15,6 +15,15 @@ describe('playtest balance report', () => {
       'visible-wealth-undefended',
       'visible-wealth-guarded',
     ]);
+    expect(runs.map(run => `${run.mission.id}:${run.recipe.id}`)).toEqual([
+      'root-cellar-allegedly:undefended',
+      'root-cellar-allegedly:first-wave-recipe',
+      'root-cellar-allegedly:staged-defense',
+      'root-cellar-allegedly:trap-heavy',
+      'root-cellar-allegedly:treasury-heavy',
+      'visible-wealth-was-a-mistake:visible-wealth-undefended',
+      'visible-wealth-was-a-mistake:visible-wealth-guarded',
+    ]);
     expect(runs[0].summaries[0]).toMatchObject({ wave: 1, phase: 'game-over', spawned: 1 });
     expect(runs[1].summaries[0]).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
     expect(runs[2].afterWaveResults[1].map(result => result.ok)).toEqual([true, true, true, true, true, true, true, true, true]);
@@ -30,19 +39,23 @@ describe('playtest balance report', () => {
     const report = createPlaytestMarkdownReport(runDefaultPlaytestRecipes());
 
     expect(report).toContain('# Playtest Balance Report');
-    expect(report).toContain('| Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |');
-    expect(report).toContain('| Undefended baseline | 1 | F1 | game-over |');
+    expect(report).toContain('## Mission 1 — Root Cellar, Allegedly (`root-cellar-allegedly`)');
+    expect(report).toContain('Status: playable · Planned waves: 7 · Recipes: 5');
+    expect(report).toContain('## Mission 2 — Visible Wealth Was A Mistake (`visible-wealth-was-a-mistake`)');
+    expect(report).toContain('Status: playable · Planned waves: 4 · Recipes: 2');
+    expect(report).toContain('| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |');
+    expect(report).toContain('| Root Cellar, Allegedly | Undefended baseline | 1 | F1 | game-over |');
     expect(report).toContain(`| First-wave recipe only | 1 | F1 | wave-complete | ${balance.heartHp} |`);
     expect(report).toContain('heart-damaged×');
     expect(report).toContain('Staged defense');
-    expect(report).toContain('| Staged defense | 7 | I1 | run-won |');
+    expect(report).toContain('| Root Cellar, Allegedly | Staged defense | 7 | I1 | run-won |');
     expect(report).toContain('Post-wave guidance now follows the seven-lesson prologue order');
     expect(report).toContain('Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.');
     expect(report).toContain('Trap-heavy baseline');
     expect(report).toContain('Treasury-heavy baseline');
     expect(report).toContain('Mission 2 undefended Treasury');
     expect(report).toContain('Mission 2 guarded Treasury');
-    expect(report).toContain('| Mission 2 guarded Treasury | 4 | F1 T2 | run-won |');
+    expect(report).toContain('| Visible Wealth Was A Mistake | Mission 2 guarded Treasury | 4 | F1 T2 | run-won |');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');
   });
 });

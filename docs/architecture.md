@@ -27,6 +27,8 @@ Current source files:
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/missions.ts`
   - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, Mission 2 visible-wealth wave-plan adapter, initial-state factories for `root-cellar-allegedly` and `visible-wealth-was-a-mistake`, lesson-based action-unlock resolver, and locked Chapter 1 placeholder mission metadata.
+- `src/simulation/playtestReport.ts`
+  - Renderer-free deterministic balance report generator. Recipe runs now carry their owning mission definition and the Markdown output groups wave summaries under Mission 1/Mission 2 headings with mission id/title and planned-wave counts, preserving the existing `npm run playtest:report -- <path>` command.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`
