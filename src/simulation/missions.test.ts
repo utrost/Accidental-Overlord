@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, doorWithAspirationsMission, getMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, doorWithAspirationsMission, getMission, knownNuisanceMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -41,7 +41,7 @@ describe('mission registry', () => {
     });
   });
 
-  it('lists Chapter 1 missions in product-vision order with the first five incidents playable', () => {
+  it('lists Chapter 1 missions in product-vision order with all six incidents playable', () => {
     expect(missionIds()).toEqual([
       'root-cellar-allegedly',
       'visible-wealth-was-a-mistake',
@@ -60,8 +60,8 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations']);
-    expect(chapterOne.slice(5).every(mission => mission.status === 'locked')).toBe(true);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations', 'known-nuisance']);
+    expect(chapterOne.every(mission => mission.status === 'playable')).toBe(true);
   });
 
   it('defines Mission 2 as a short Treasury and Thief lesson', () => {
@@ -248,6 +248,59 @@ describe('mission registry', () => {
     });
     expect(missionState?.doors.flat().filter(Boolean)).toEqual([]);
     expect(missionState?.resources).not.toBe(doorWithAspirationsMission.startingResources);
+  });
+
+  it('defines Mission 6 as the compact Chapter 1 finale combining all taught tools', () => {
+    const mission = getMission('known-nuisance');
+
+    expect(mission).toMatchObject({
+      id: 'known-nuisance',
+      title: 'Known Nuisance',
+      chapter: 1,
+      status: 'playable',
+      targetDurationMinutes: { min: 14, max: 20 },
+      startingLayout: 'chapter-one-finale-cellar',
+      startingResources: { loot: 24, materials: 12, rumor: 14 },
+      initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+      wavePlan: { kind: 'known-nuisance', waves: [1, 2, 3, 4, 5] },
+      winCondition: { kind: 'survive-planned-waves', wavesRequired: 5 },
+      copyKeys: {
+        intro: 'mission.known-nuisance.intro',
+        success: 'mission.known-nuisance.success',
+        failure: 'mission.known-nuisance.failure.turnip-box',
+      },
+    });
+    expect(knownNuisanceMission.summary).toContain('combining');
+  });
+
+  it('adapts Mission 6 waves to mix Fighters, Thieves, Scouts, and Inspectors without becoming survival mode', () => {
+    const mission = getMission('known-nuisance');
+    expect(mission).not.toBeNull();
+
+    expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter', 'thief'] });
+    expect(createMissionWavePlan(mission!, 2)).toMatchObject({ wave: 2, heroKinds: ['fighter', 'scout'] });
+    expect(createMissionWavePlan(mission!, 3)).toMatchObject({ wave: 3, heroKinds: ['inspector', 'fighter', 'thief'] });
+    expect(createMissionWavePlan(mission!, 4)).toMatchObject({ wave: 4, heroKinds: ['scout', 'fighter', 'inspector'] });
+    expect(createMissionWavePlan(mission!, 5)).toMatchObject({ wave: 5, heroKinds: ['fighter', 'thief', 'scout', 'inspector'] });
+    expect(createMissionWavePlan(mission!, 6)).toBeNull();
+  });
+
+  it('creates Mission 6 initial state with all Chapter 1 tools budgeted but no prebuilt solution', () => {
+    const missionState = createGameStateForMission('known-nuisance');
+
+    expect(missionState).not.toBeNull();
+    expect(missionState).toMatchObject({
+      phase: 'preparing',
+      wave: 0,
+      resources: { loot: 24, materials: 12, rumor: 14 },
+      heroesScheduled: 0,
+      heroesSpawnedThisWave: 0,
+      heroes: [],
+      creatures: [],
+    });
+    expect(missionState?.doors.flat().filter(Boolean)).toEqual([]);
+    expect(missionState?.traps.flat().filter(Boolean)).toEqual([]);
+    expect(missionState?.resources).not.toBe(knownNuisanceMission.startingResources);
   });
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {

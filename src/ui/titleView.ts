@@ -142,6 +142,7 @@ function createMissionButtonLabel(mission: MissionDefinition, index: number): st
   if (index === 0) return 'START PROLOGUE';
   if (mission.id === 'municipal-dungeon-rating') return 'START MUNICIPAL RATING';
   if (mission.id === 'door-with-aspirations') return 'START DOOR ASPIRATIONS';
+  if (mission.id === 'known-nuisance') return 'START KNOWN NUISANCE';
   return `START ${mission.title.split(' ').slice(0, 2).join(' ').toUpperCase()}`;
 }
 
@@ -153,16 +154,25 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   const duration = `${playable.targetDurationMinutes.min}–${playable.targetDurationMinutes.max} min`;
 
   if (compact) {
+    if (nextPlayableMissions.length >= 5 && locked.length === 0) {
+      return [
+        'Jan\'s Turnip Box is still turnips.',
+        `▶ Prologue · 5 more · Finale`,
+      ];
+    }
+
     return [
       'Jan\'s Turnip Box is turnips, not a relic chest.',
       `▶ ${playable.title} — ${duration}`,
       nextPlayableMissions[0] ? `Next: ${nextPlayableMissions[0].title}` : `Locked: ${locked.length} later Chapter 1 incidents`,
-      nextPlayableMissions.length > 1 ? `More playable: ${nextPlayableMissions.length - 1} · Locked: ${locked.length} later incidents` : `Locked: ${locked.length} later Chapter 1 incidents`,
+      nextPlayableMissions.length > 1
+        ? `More playable: ${nextPlayableMissions.length - 1} · ${locked.length === 0 ? 'Chapter 1 finale selectable' : `Locked: ${locked.length} later incidents`}`
+        : `Locked: ${locked.length} later Chapter 1 incidents`,
     ];
   }
 
   const nextPlayableLines = nextPlayableMissions.map(
-    mission => `Playable next: ${mission.title} — ${mission.targetDurationMinutes.min}–${mission.targetDurationMinutes.max} min`,
+    mission => `${mission.id === 'known-nuisance' ? 'Playable finale' : 'Playable next'}: ${mission.title} — ${mission.targetDurationMinutes.min}–${mission.targetDurationMinutes.max} min`,
   );
   return [
     'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',

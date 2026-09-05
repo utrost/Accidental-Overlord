@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doorWithAspirationsMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { doorWithAspirationsMission, knownNuisanceMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -116,5 +116,23 @@ describe('tutorial view model', () => {
 
     expect(createTutorialView(state, 'door', { compact: true, mission: doorWithAspirationsMission }).line)
       .toBe('Tutorial: Tap BUILD/DOOR on a redundant corridor, tap MON/RAT near the delayed route, then WAVE. Doors buy time; they do not solve doors.');
+  });
+
+  it('introduces Mission 6 as a combined Chapter 1 finale before the first wave', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 24, materials: 12, rumor: 14 };
+
+    expect(createTutorialView(state, 'guard', { mission: knownNuisanceMission })).toEqual({
+      intro: 'Mission 6: Known Nuisance.',
+      line: 'Tutorial: This is the Chapter 1 finale. Build one budget, one delay, one trap, and one guarded exit before everyone arrives with opinions.',
+    });
+  });
+
+  it('uses compact Mission 6 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 24, materials: 12, rumor: 14 };
+
+    expect(createTutorialView(state, 'guard', { compact: true, mission: knownNuisanceMission }).line)
+      .toBe('Tutorial: Finale: use TRES, TRAP, DOOR, GUARD, and MON/RAT together. Keep evidence and loot guarded before WAVE.');
   });
 });

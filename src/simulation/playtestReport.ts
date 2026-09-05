@@ -106,6 +106,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '- Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.',
     '- Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.',
     '- Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.',
+    '- Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.',
     '',
   );
 

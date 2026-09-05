@@ -15,7 +15,9 @@ export type PlaytestRecipeId =
   | 'municipal-rating-intercepted'
   | 'municipal-rating-paperwork-escaped'
   | 'door-delay-success'
-  | 'door-delay-no-door-control';
+  | 'door-delay-no-door-control'
+  | 'known-nuisance-success'
+  | 'known-nuisance-neglected-paperwork';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -122,6 +124,21 @@ export const playtestRecipes: PlaytestRecipe[] = [
     label: 'Mission 5 no-Door control',
     purpose: 'Mission 5 control: leave the corridor open so raw route pressure reaches the Turnip Box without a visible Door delay event.',
     setup: state => applyDoorDelayNoDoorControlSetup(state),
+  },
+  {
+    id: 'known-nuisance-success',
+    missionId: 'known-nuisance',
+    label: 'Mission 6 finale success',
+    purpose: 'Mission 6 success baseline: combine Treasury bait, route-safe Door delay, rearmed trap damage, and guarded paperwork exits.',
+    setup: state => applyKnownNuisanceSuccessSetup(state),
+    afterWave: (state, wave) => applyKnownNuisanceMaintenancePlan(state, wave),
+  },
+  {
+    id: 'known-nuisance-neglected-paperwork',
+    missionId: 'known-nuisance',
+    label: 'Mission 6 neglected paperwork control',
+    purpose: 'Mission 6 control: build tempting evidence and loot but neglect the exit, proving the finale can fail for an understandable combined-pressure reason.',
+    setup: state => applyKnownNuisanceNeglectedPaperworkSetup(state),
   },
 ];
 
@@ -268,6 +285,44 @@ export function applyDoorDelayNoDoorControlSetup(state: GameState): CommandResul
   return [
     applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-5-control-rat-1' }),
+  ];
+}
+
+export function applyKnownNuisanceSuccessSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'dig', row: 1, col: 0 }),
+    applyGameCommand(state, { type: 'dig', row: 1, col: 1 }),
+    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
+    applyGameCommand(state, { type: 'place-door', row: 0, col: 1 }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 7, room: 'lair' }),
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 8, room: 'lair' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-6-rat-1' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-6-rat-2' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'mission-6-rat-3' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 8, creature: 'rat' }, { entityId: 'mission-6-rat-4' }),
+  ];
+}
+
+export function applyKnownNuisanceMaintenancePlan(state: GameState, wave: number): CommandResult[] {
+  if (wave < 1 || wave > 4) return [];
+  const results: CommandResult[] = [];
+  for (const [row, col] of [[0, 2], [0, 4]] as const) {
+    const trap = state.traps[row]?.[col];
+    if (trap && trap.usesRemaining < 1 && state.resources.materials >= 1) {
+      results.push(applyGameCommand(state, { type: 'rearm-trap', row, col }));
+    }
+  }
+  return results;
+}
+
+export function applyKnownNuisanceNeglectedPaperworkSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 2 }),
   ];
 }
 

@@ -22,6 +22,7 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);
   if (options.mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingOpeningTutorial(options);
   if (options.mission?.id === 'door-with-aspirations') return createDoorAspirationsOpeningTutorial(options);
+  if (options.mission?.id === 'known-nuisance') return createKnownNuisanceOpeningTutorial(options);
 
   const ratCost = creatureDefinitions.rat.cost.loot ?? 0;
   if (state.creatures.length === 0 && state.resources.loot >= ratCost) {
@@ -82,5 +83,14 @@ function createDoorAspirationsOpeningTutorial(options: TutorialOptions): Tutoria
     line: options.compact
       ? 'Tutorial: Tap BUILD/DOOR on a redundant corridor, tap MON/RAT near the delayed route, then WAVE. Doors buy time; they do not solve doors.'
       : 'Tutorial: Build one Door on a redundant corridor to buy time, but remember thieves and veteran fighters can open rural architecture.',
+  };
+}
+
+function createKnownNuisanceOpeningTutorial(options: TutorialOptions): TutorialView {
+  return {
+    intro: 'Mission 6: Known Nuisance.',
+    line: options.compact
+      ? 'Tutorial: Finale: use TRES, TRAP, DOOR, GUARD, and MON/RAT together. Keep evidence and loot guarded before WAVE.'
+      : 'Tutorial: This is the Chapter 1 finale. Build one budget, one delay, one trap, and one guarded exit before everyone arrives with opinions.',
   };
 }

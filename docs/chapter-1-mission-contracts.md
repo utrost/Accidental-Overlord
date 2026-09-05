@@ -72,11 +72,11 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Known Nuisance
 
 - **Mission id:** `known-nuisance`
-- **Status:** locked placeholder
-- **Target duration:** 18–25 minutes
+- **Status:** playable Chapter 1 finale greybox
+- **Target duration:** 14–20 minutes
 - **Starting situation:** Jan is now a documented local problem. Everyone brings their own theory of what the cellar is, and every theory is armed or notarized.
 - **Unlocked / foregrounded actions:** All Chapter 1 tools: Dig, Seal, Door, Rat, Guard Zone, Trap, Rearm, Treasury, Lair, Wave, and route/evidence inspection.
-- **Wave/event shape:** A chapter-finale mix of Fighters, Thieves, Scouts, and Inspectors that asks the player to combine economy bait, defenders, traps, doors, and route shaping.
+- **Wave/event shape:** Five finale waves mix Fighters, Thieves, Scouts, and Inspectors. The deterministic success recipe combines Treasury bait, route-safe Door delay, Spike Traps with maintenance, Lair-supported rats, and guarded evidence/exit routes.
 - **Primary lesson:** A compact dungeon plan can balance greed, delay, damage, and evidence control; Jan can survive classification only by combining previous lessons.
 - **Win condition:** Survive the finale waves with the Turnip Box intact and without letting the combined pressure spiral beyond the mission threshold.
 - **Loss/failure joke:** The authorities upgrade Jan from “confused farmer” to “known nuisance,” which he considers libel with better stationery.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doorWithAspirationsMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { doorWithAspirationsMission, knownNuisanceMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 
@@ -79,5 +79,26 @@ describe('defense guidance view', () => {
     state.wave = 2;
     expect(createDefenseGuidanceView(state, doorWithAspirationsMission))
       .toBe('Hint: Opener lesson — Thieves and wave-4 veteran Fighters can open Doors, so use the delay to let rats arrive.');
+  });
+
+  it('uses Mission 6 post-wave guidance to combine the earlier lessons without adding new rules', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+
+    state.wave = 1;
+    expect(createDefenseGuidanceView(state, knownNuisanceMission))
+      .toBe('Hint: Finale economy — visible Treasury invites Thieves, so keep budget bait reachable but inside rat coverage.');
+
+    state.wave = 2;
+    expect(createDefenseGuidanceView(state, knownNuisanceMission))
+      .toBe('Hint: Finale floor — Scouts erase unattended traps. Rearm fired spikes and guard the square that makes paperwork interesting.');
+
+    state.wave = 3;
+    expect(createDefenseGuidanceView(state, knownNuisanceMission))
+      .toBe('Hint: Finale paperwork — Inspectors add Rumor when they cite evidence, then worse Rumor if they escape. Guard the exit route.');
+
+    state.wave = 4;
+    expect(createDefenseGuidanceView(state, knownNuisanceMission))
+      .toBe('Hint: Last Chapter 1 wave mixes every misunderstanding. Doors buy time, traps buy damage, rats buy Jan one more morning.');
   });
 });

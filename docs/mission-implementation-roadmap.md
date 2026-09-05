@@ -333,7 +333,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 13 — Chapter and mission-select data
 
-**Status:** Landed. `missionDefinitions` now lists all six Chapter 1 missions in order, with only `root-cellar-allegedly` playable and the remaining five locked placeholders.
+**Status:** Landed, then expanded through Chapter 1. `missionDefinitions` now lists all six Chapter 1 missions in order and all six are selectable/playable greybox incidents.
 
 **Question:** Can the game list missions and locked placeholders without starting them?
 
@@ -556,6 +556,8 @@ The next work should not add a new hero or monster first. It should add the miss
 **Exit criteria:** Mission 5 can be won, Door placement has tested feedback, and no test fixture can close the only Turnip route.
 
 ### Slice 22 — Mission 6 finale: Known Nuisance
+
+**Status:** Landed. Mission 6 is playable from mission select, starts with every Chapter 1 build/monster/wave action unlocked, uses a five-wave Fighter/Thief/Scout/Inspector finale plan, adds first-step finale HUD guidance plus post-wave combination hints, and the deterministic report covers both a combined-tools success and neglected-paperwork failure control recipe.
 
 **Question:** Can Chapter 1 combine early roles into one readable final incident?
 

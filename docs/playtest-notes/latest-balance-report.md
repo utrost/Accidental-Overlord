@@ -136,6 +136,26 @@ Status: playable · Planned waves: 4 · Recipes: 2
 | Door With Aspirations | Mission 5 no-Door control | 3 | F2 | wave-complete | 20 | 29 | 10 | 15 | 2 | 0 | 0 | none |
 | Door With Aspirations | Mission 5 no-Door control | 4 | F2 T1 | game-over | 0 | 29 | 10 | 16 | 0 | 1 | 1 | heart-damaged×20, hero-escaped×1 |
 
+## Mission 6 — Known Nuisance (`known-nuisance`)
+
+Status: playable · Planned waves: 5 · Recipes: 2
+
+### Recipe purposes
+
+- **Mission 6 finale success** (`known-nuisance-success`): Mission 6 success baseline: combine Treasury bait, route-safe Door delay, rearmed trap damage, and guarded paperwork exits.
+- **Mission 6 neglected paperwork control** (`known-nuisance-neglected-paperwork`): Mission 6 control: build tempting evidence and loot but neglect the exit, proving the finale can fail for an understandable combined-pressure reason.
+
+### Wave summaries
+
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Known Nuisance | Mission 6 finale success | 1 | F1 T1 | wave-complete | 20 | 17 | 1 | 21 | 1 | 1 | 0 | hero-escaped×1, trap-triggered×1, door-opened×1 |
+| Known Nuisance | Mission 6 finale success | 2 | F1 S1 | wave-complete | 20 | 21 | 1 | 25 | 1 | 1 | 0 | hero-escaped×1, trap-triggered×1 |
+| Known Nuisance | Mission 6 finale success | 3 | F1 T1 I1 | wave-complete | 20 | 29 | 2 | 33 | 2 | 1 | 1 | hero-escaped×1, trap-triggered×2, door-opened×1, evidence-inspected×1 |
+| Known Nuisance | Mission 6 finale success | 4 | F1 S1 I1 | wave-complete | 20 | 33 | 1 | 40 | 1 | 2 | 1 | hero-escaped×2, trap-triggered×2, door-opened×1, evidence-inspected×1 |
+| Known Nuisance | Mission 6 finale success | 5 | F1 T1 S1 I1 | run-won | 20 | 45 | 3 | 50 | 3 | 1 | 1 | hero-escaped×1, trap-triggered×1, door-opened×1, evidence-inspected×1, run-won×1 |
+| Known Nuisance | Mission 6 neglected paperwork control | 1 | F1 T1 | game-over | 0 | 21 | 6 | 16 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1 |
+
 ## Reading the table
 
 - Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.
@@ -149,4 +169,5 @@ Status: playable · Planned waves: 4 · Recipes: 2
 - Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.
 - Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 - Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.
+- Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.
 

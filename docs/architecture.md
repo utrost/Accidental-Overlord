@@ -26,9 +26,9 @@ Current source files:
 - `src/iso/coordinates.ts`
   - Renderer-free isometric projection, reverse tile picking, and depth helpers.
 - `src/simulation/missions.ts`
-  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, Mission 2 visible-wealth wave-plan adapter, Mission 3 suspicious-floor wave-plan adapter, Mission 4 municipal-rating wave-plan adapter, Mission 5 door-delay wave-plan adapter, initial-state factories for `root-cellar-allegedly`, `visible-wealth-was-a-mistake`, `suspicious-floor-technology`, `municipal-dungeon-rating`, and `door-with-aspirations`, lesson-based action-unlock resolver, and remaining locked Chapter 1 finale metadata.
+  - Renderer-free mission contract, registry lookup, Mission 1 wave-plan adapter, Mission 2 visible-wealth wave-plan adapter, Mission 3 suspicious-floor wave-plan adapter, Mission 4 municipal-rating wave-plan adapter, Mission 5 door-delay wave-plan adapter, Mission 6 known-nuisance wave-plan adapter, initial-state factories for all six Chapter 1 mission ids, lesson-based action-unlock resolver, and no remaining locked Chapter 1 placeholders.
 - `src/simulation/playtestReport.ts`
-  - Renderer-free deterministic balance report generator. Recipe runs now carry their owning mission definition and the Markdown output groups wave summaries under Mission 1/Mission 2/Mission 3/Mission 4/Mission 5 headings with mission id/title and planned-wave counts, preserving the existing `npm run playtest:report -- <path>` command.
+  - Renderer-free deterministic balance report generator. Recipe runs now carry their owning mission definition and the Markdown output groups wave summaries under Mission 1/Mission 2/Mission 3/Mission 4/Mission 5/Mission 6 headings with mission id/title and planned-wave counts, preserving the existing `npm run playtest:report -- <path>` command.
 - `src/simulation/state.ts`
   - Initial renderer-free state shape for tiles, rooms, guard zones, resources, stats, phase, wave, heart HP, heroes, and creatures.
 - `src/simulation/events.ts`

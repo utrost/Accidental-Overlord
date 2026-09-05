@@ -4,7 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -36,6 +36,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'door-delay';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'known-nuisance';
       waves: readonly number[];
     }
   | {
@@ -200,11 +204,25 @@ export const doorWithAspirationsMission = {
   },
 } as const satisfies MissionDefinition;
 
-const knownNuisanceMission = lockedChapterOneMission(
-  'known-nuisance',
-  'Known Nuisance',
-  'Jan survives formal dungeon classification by combining early rooms, traps, doors, rats, and denial.',
-);
+export const knownNuisanceMission = {
+  id: 'known-nuisance',
+  title: 'Known Nuisance',
+  chapter: 1,
+  status: 'playable',
+  summary: 'Jan survives formal dungeon classification by combining economy bait, traps, doors, rats, paperwork control, and denial.',
+  targetDurationMinutes: { min: 14, max: 20 },
+  startingLayout: 'chapter-one-finale-cellar',
+  startingResources: { loot: 24, materials: 12, rumor: 14 },
+  initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+  wavePlan: { kind: 'known-nuisance', waves: [1, 2, 3, 4, 5] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 5 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.known-nuisance.intro',
+    success: 'mission.known-nuisance.success',
+    failure: 'mission.known-nuisance.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
 
 export const missionDefinitions = {
   [rootCellarAllegedlyMission.id]: rootCellarAllegedlyMission,
@@ -265,6 +283,14 @@ const doorDelayHeroKinds: Record<number, HeroKind[]> = {
   4: ['fighter', 'thief', 'fighter'],
 };
 
+const knownNuisanceHeroKinds: Record<number, HeroKind[]> = {
+  1: ['fighter', 'thief'],
+  2: ['fighter', 'scout'],
+  3: ['inspector', 'fighter', 'thief'],
+  4: ['scout', 'fighter', 'inspector'],
+  5: ['fighter', 'thief', 'scout', 'inspector'],
+};
+
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
   if (mission.wavePlan.kind === 'visible-wealth') {
@@ -284,6 +310,11 @@ export function createMissionWavePlan(mission: MissionDefinition, wave: number):
   }
   if (mission.wavePlan.kind === 'door-delay') {
     const heroKinds = doorDelayHeroKinds[wave];
+    if (!heroKinds) return null;
+    return { wave, heroesToSpawn: heroKinds.length, heroKinds };
+  }
+  if (mission.wavePlan.kind === 'known-nuisance') {
+    const heroKinds = knownNuisanceHeroKinds[wave];
     if (!heroKinds) return null;
     return { wave, heroesToSpawn: heroKinds.length, heroKinds };
   }

@@ -1136,7 +1136,9 @@ class GameScene extends Phaser.Scene {
           ? 'Mission 4: create one suspicious evidence target, guard the exit route, and stop paperwork before it escapes.'
           : mission?.id === 'door-with-aspirations'
             ? 'Mission 5: build one Door on a redundant route, station rats nearby, and treat opened Doors as delayed trouble.'
-            : mission
+            : mission?.id === 'known-nuisance'
+              ? 'Mission 6: combine budget bait, Door delay, trap damage, and paperwork interception. This is how a misunderstanding gets minutes.'
+              : mission
             ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
             : 'Dig, place rats, then press SPACE or WAVE when ready.';
     this.redrawTiles();

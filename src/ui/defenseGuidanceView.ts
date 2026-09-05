@@ -34,6 +34,7 @@ export function createDefenseGuidanceView(state: GameState, mission?: MissionDef
   if (mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorGuidance(state.wave);
   if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);
   if (mission?.id === 'door-with-aspirations') return createDoorAspirationsGuidance(state.wave);
+  if (mission?.id === 'known-nuisance') return createKnownNuisanceGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
 }
 
@@ -62,5 +63,13 @@ function createDoorAspirationsGuidance(completedWave: number): string {
   if (completedWave === 1) return 'Hint: Door lesson — one closed Door should delay or redirect ordinary Fighters, not seal the only Turnip Box route.';
   if (completedWave === 2) return 'Hint: Opener lesson — Thieves and wave-4 veteran Fighters can open Doors, so use the delay to let rats arrive.';
   if (completedWave === 3) return 'Hint: Last Mission 5 wave brings capable openers. Treat the Door as bought time, then station rats where the reopened route leads.';
+  return '';
+}
+
+function createKnownNuisanceGuidance(completedWave: number): string {
+  if (completedWave === 1) return 'Hint: Finale economy — visible Treasury invites Thieves, so keep budget bait reachable but inside rat coverage.';
+  if (completedWave === 2) return 'Hint: Finale floor — Scouts erase unattended traps. Rearm fired spikes and guard the square that makes paperwork interesting.';
+  if (completedWave === 3) return 'Hint: Finale paperwork — Inspectors add Rumor when they cite evidence, then worse Rumor if they escape. Guard the exit route.';
+  if (completedWave === 4) return 'Hint: Last Chapter 1 wave mixes every misunderstanding. Doors buy time, traps buy damage, rats buy Jan one more morning.';
   return '';
 }

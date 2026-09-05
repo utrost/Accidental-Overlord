@@ -58,7 +58,7 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
-The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). The next candidate is **Mission 6 finale: Known Nuisance**, now that Mission 5 has taught Doors as delay valves after Mission 4 taught Inspector paperwork pressure.
+The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). Chapter 1 now has six selectable greybox missions through **Known Nuisance**; the next candidate is the chapter completion / persistence decision spike.
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 

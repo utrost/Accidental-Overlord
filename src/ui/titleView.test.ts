@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMissionDefinitions, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { chapterMissionDefinitions, knownNuisanceMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
@@ -29,7 +29,7 @@ describe('title overlay view model', () => {
     expect(view.body.join(' ')).not.toContain('press R');
   });
 
-  it('shows the prologue start plus Missions 2-5 as playable incidents on the start card', () => {
+  it('shows all six Chapter 1 missions as playable incidents on the start card', () => {
     const view = createTitleOverlayView({
       phase: 'preparing',
       started: false,
@@ -44,7 +44,7 @@ describe('title overlay view model', () => {
       'Playable next: Suspicious Floor Technology — 10–16 min',
       'Playable next: Municipal Dungeon Rating — 10–16 min',
       'Playable next: Door With Aspirations — 10–16 min',
-      'Locked later: Known Nuisance',
+      'Playable finale: Known Nuisance — 14–20 min',
     ]));
     expect(view.missionButtons).toEqual([
       { missionId: 'root-cellar-allegedly', label: 'START PROLOGUE', primary: true },
@@ -52,6 +52,7 @@ describe('title overlay view model', () => {
       { missionId: 'suspicious-floor-technology', label: 'START SUSPICIOUS FLOOR', primary: false },
       { missionId: 'municipal-dungeon-rating', label: 'START MUNICIPAL RATING', primary: false },
       { missionId: 'door-with-aspirations', label: 'START DOOR ASPIRATIONS', primary: false },
+      { missionId: 'known-nuisance', label: 'START KNOWN NUISANCE', primary: false },
     ]);
     expect(view.buttonLabel).toBe('START PROLOGUE');
   });
@@ -64,12 +65,11 @@ describe('title overlay view model', () => {
       missions: chapterMissionDefinitions(1),
     });
 
-    expect(view.body).toHaveLength(4);
-    expect(view.body.join('\n')).toContain('▶ Root Cellar, Allegedly');
-    expect(view.body.join('\n')).toContain('Next: Visible Wealth Was A Mistake');
-    expect(view.body.join('\n')).toContain('More playable: 3');
-    expect(view.body.join('\n')).toContain('Locked: 1 later incidents');
-    expect(view.body.join('\n').length).toBeLessThanOrEqual(330);
+    expect(view.body).toHaveLength(2);
+    expect(view.body.join('\n')).toContain('▶ Prologue');
+    expect(view.body.join('\n')).toContain('5 more');
+    expect(view.body.join('\n')).toContain('Finale');
+    expect(view.body.join('\n').length).toBeLessThanOrEqual(100);
   });
 
   it('keeps compact title-card body short enough to clear the start button', () => {
