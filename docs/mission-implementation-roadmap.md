@@ -607,6 +607,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 24 — Mission-select progression v1
 
+**Status:** Landed as save-free mission-select clarity. Because [Persistence Decision](persistence-decision.md) deferred progress storage, the title card now explicitly says it is a no-progress playtest selector while keeping all implemented Chapter 1 missions directly startable.
+
 **Question:** Can the start screen represent Chapter 1 progress without becoming a campaign system?
 
 **Player outcome:** Players can choose or unlock Chapter 1 missions in a simple, understandable way.

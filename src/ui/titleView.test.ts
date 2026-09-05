@@ -39,6 +39,7 @@ describe('title overlay view model', () => {
 
     expect(view.subtitle).toBe('Chapter 1: Root Cellar Accident');
     expect(view.body).toEqual(expect.arrayContaining([
+      'Save-free playtest selector: pick any implemented incident; no progress is stored.',
       '▶ Start Prologue: Root Cellar, Allegedly — 5–8 min',
       'Playable next: Visible Wealth Was A Mistake — 10–14 min',
       'Playable next: Suspicious Floor Technology — 10–16 min',
@@ -66,6 +67,7 @@ describe('title overlay view model', () => {
     });
 
     expect(view.body).toHaveLength(2);
+    expect(view.body.join('\n')).toContain('No saves');
     expect(view.body.join('\n')).toContain('▶ Prologue');
     expect(view.body.join('\n')).toContain('5 more');
     expect(view.body.join('\n')).toContain('Finale');

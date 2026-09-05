@@ -156,7 +156,7 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   if (compact) {
     if (nextPlayableMissions.length >= 5 && locked.length === 0) {
       return [
-        'Jan\'s Turnip Box is still turnips.',
+        'No saves. Jan\'s Turnip Box: still turnips.',
         `▶ Prologue · 5 more · Finale`,
       ];
     }
@@ -176,6 +176,7 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   );
   return [
     'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
+    'Save-free playtest selector: pick any implemented incident; no progress is stored.',
     `▶ Start Prologue: ${playable.title} — ${duration}`,
     ...(nextPlayableLines.length > 0 ? nextPlayableLines : [locked[0] ? `Locked next: ${locked[0].title}` : 'Locked next: none']),
     locked.length > 0 ? `Locked later: ${locked.map(mission => mission.title).join(' · ')}` : 'Locked later: none',
