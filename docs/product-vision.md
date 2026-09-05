@@ -101,7 +101,9 @@ The current seven-lesson prologue should become **Mission 1**, not the whole gam
 
 ### Secondary mode: challenge / survival
 
-Later, once missions are readable and fun, add optional modes:
+Later, once missions are readable and fun, add optional modes. The first concrete proposal is [Challenge / Survival Spike](challenge-survival-spike.md): `hold-20`, a mission-shaped optional longer cellar test with milestone cards every five waves.
+
+Other later possibilities remain:
 
 - daily seed;
 - survival cellar;

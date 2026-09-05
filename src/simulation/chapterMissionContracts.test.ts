@@ -3,6 +3,7 @@ import { chapterMissionDefinitions } from './missions';
 import contracts from '../../docs/chapter-1-mission-contracts.md?raw';
 import doorDecision from '../../docs/door-lesson-decision.md?raw';
 import persistenceDecision from '../../docs/persistence-decision.md?raw';
+import challengeSurvivalSpike from '../../docs/challenge-survival-spike.md?raw';
 
 const requiredContractFields = [
   '- **Target duration:**',
@@ -59,5 +60,13 @@ describe('Chapter 1 mission contract document', () => {
     expect(persistenceDecision).toContain('- **Smallest safe form if revisited:** a versioned localStorage record containing only completed mission ids and a schema version.');
     expect(persistenceDecision).toContain('- **Current mission-select behavior:** all implemented Chapter 1 missions remain selectable for playtest builds.');
     expect(persistenceDecision).toContain('- **Explicit non-goals:** no saved dungeons, mid-wave resume, campaign economy, cloud accounts, or cross-device sync in the current prototype.');
+  });
+
+  it('records the optional challenge/survival shape without forking mission infrastructure', () => {
+    expect(challengeSurvivalSpike).toContain('# Challenge / Survival Spike');
+    expect(challengeSurvivalSpike).toContain('- **Proposal:** `hold-20` is the first optional challenge shape.');
+    expect(challengeSurvivalSpike).toContain('- **Infrastructure rule:** reuse mission/scenario contracts; do not create a parallel survival run system.');
+    expect(challengeSurvivalSpike).toContain('- **Pacing rule:** no 100 manual button presses; use milestone screens every 5 waves if the mode grows longer.');
+    expect(challengeSurvivalSpike).toContain('- **Explicit deferrals:** no daily seed, leaderboard, meta-progression, save/resume, procedural event deck, or 100-wave chronicle in this slice.');
   });
 });

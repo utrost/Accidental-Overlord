@@ -632,6 +632,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 25 — Challenge/survival design spike
 
+**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md). Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet.
+
 **Question:** What optional post-Chapter-1 mode can reuse missions without becoming 100 flat waves?
 
 **Player outcome:** None yet; this contains survival ambition until missions prove the loop.
