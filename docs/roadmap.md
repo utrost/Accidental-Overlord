@@ -58,7 +58,7 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
-The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). The next candidate is **Mission 5 greybox: Door With Aspirations**, using the landed Door decision after Mission 4 taught Inspector paperwork pressure.
+The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). The next candidate is **Mission 6 finale: Known Nuisance**, now that Mission 5 has taught Doors as delay valves after Mission 4 taught Inspector paperwork pressure.
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
@@ -247,8 +247,8 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission 4 greybox: Municipal Dungeon Rating** — teach Inspector/evidence pressure after the Trap/Scout mission has a clean baseline.
-2. **Mission 5 greybox: Door With Aspirations** — reuse the Door lesson decision: Doors are delay valves, not specialist blockers or magic walls.
+1. **Mission 6 finale: Known Nuisance** — combine the individually taught Chapter 1 tools into one readable final incident.
+2. **Chapter completion state spike** — decide whether selectable missions remain save-free or need a tiny progress/persistence contract.
 
 Recently landed follow-ups:
 
@@ -287,6 +287,8 @@ Recently landed follow-ups:
 - **Solo dogfood/playtest harness** — `docs/playtest-report-template.md` and the first live dogfood note capture manual QA findings, while `src/simulation/playtestHarness.ts` adds deterministic wave-summary probes for undefended, first-wave recipe, and staged-layout baselines.
 - **First-run HUD/modal declutter** — title/restart cards now hide background HUD/touch controls behind a stronger modal backdrop, and wave-0 prep HUD suppresses advanced risk/attraction/next-wave lines until the basic dig/rat loop has room to breathe.
 - **Mission 3 greybox** — **Suspicious Floor Technology** is playable with a four-wave Fighter/Scout trap lesson, Spike Trap/Rearm foregrounded from the start, first-step HUD copy, post-wave rearm/Scout hints, and deterministic success/ignored-rearm report recipes.
+- **Mission 4 greybox** — **Municipal Dungeon Rating** is playable with a four-wave Fighter/Inspector evidence lesson, first-step HUD copy, post-wave citation/escape hints, and deterministic guarded-intercept/escaped-paperwork report recipes.
+- **Mission 5 greybox** — **Door With Aspirations** is playable with a four-wave Fighter/Thief Door lesson, route-safe Door placement foregrounded, first-step HUD copy, post-wave opener hints, and deterministic Door-delay/no-Door control report recipes.
 - **Door lesson decision** — documented in [Door Lesson Decision](door-lesson-decision.md): Doors stay as route-safe delay valves, not specialist blockers or magic walls. Mission 4 remains Inspector-first; Mission 5 can reuse existing Door/Seal mechanics without adding keys, locks, ownership, repair workers, breach squads, or reinforced-door tech trees.
 - **Wave-2 survivability/balance pass** — rat base HP/damage was tuned through content data, the staged-defense upgrade now reinforces with Lair/trap/rat support, and the generated report includes trap-heavy and treasury-heavy comparison recipes. The previous wave-2 cliff now moves to wave 3.
 - **Low-poly entity silhouettes** — fighters, thieves, scouts, rats, and goblins now use tested generated polygon silhouettes instead of all sharing circle markers; compact role labels remain above heroes.

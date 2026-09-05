@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { doorWithAspirationsMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 
@@ -66,5 +66,18 @@ describe('defense guidance view', () => {
     state.wave = 2;
     expect(createDefenseGuidanceView(state, municipalDungeonRatingMission))
       .toBe('Hint: Citation lesson — filed evidence adds Rumor now; the real disaster is letting paperwork escape for more Rumor.');
+  });
+
+  it('uses Mission 5 post-wave guidance for Door delay and capable opener pressure', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+
+    state.wave = 1;
+    expect(createDefenseGuidanceView(state, doorWithAspirationsMission))
+      .toBe('Hint: Door lesson — one closed Door should delay or redirect ordinary Fighters, not seal the only Turnip Box route.');
+
+    state.wave = 2;
+    expect(createDefenseGuidanceView(state, doorWithAspirationsMission))
+      .toBe('Hint: Opener lesson — Thieves and wave-4 veteran Fighters can open Doors, so use the delay to let rats arrive.');
   });
 });

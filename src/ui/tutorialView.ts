@@ -21,6 +21,7 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   if (options.mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthOpeningTutorial(options);
   if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);
   if (options.mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingOpeningTutorial(options);
+  if (options.mission?.id === 'door-with-aspirations') return createDoorAspirationsOpeningTutorial(options);
 
   const ratCost = creatureDefinitions.rat.cost.loot ?? 0;
   if (state.creatures.length === 0 && state.resources.loot >= ratCost) {
@@ -72,5 +73,14 @@ function createMunicipalRatingOpeningTutorial(options: TutorialOptions): Tutoria
     line: options.compact
       ? 'Tutorial: Tap BUILD/GUARD or BUILD/TRAP to create evidence, tap MON/RAT on the exit route, then stop Inspectors before paperwork escapes.'
       : 'Tutorial: Build one suspicious Guard Zone or trap as evidence, station rats on the exit route, and stop Inspectors after they file paperwork.',
+  };
+}
+
+function createDoorAspirationsOpeningTutorial(options: TutorialOptions): TutorialView {
+  return {
+    intro: 'Mission 5: Door With Aspirations.',
+    line: options.compact
+      ? 'Tutorial: Tap BUILD/DOOR on a redundant corridor, tap MON/RAT near the delayed route, then WAVE. Doors buy time; they do not solve doors.'
+      : 'Tutorial: Build one Door on a redundant corridor to buy time, but remember thieves and veteran fighters can open rural architecture.',
   };
 }

@@ -13,7 +13,9 @@ export type PlaytestRecipeId =
   | 'suspicious-floor-success'
   | 'suspicious-floor-ignored-rearm'
   | 'municipal-rating-intercepted'
-  | 'municipal-rating-paperwork-escaped';
+  | 'municipal-rating-paperwork-escaped'
+  | 'door-delay-success'
+  | 'door-delay-no-door-control';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -106,6 +108,20 @@ export const playtestRecipes: PlaytestRecipe[] = [
     label: 'Mission 4 paperwork escape control',
     purpose: 'Mission 4 control: prove an Inspector can inspect evidence and escape with paperwork when Jan builds suspicious things but leaves the exit unguarded.',
     setup: state => applyMunicipalRatingPaperworkEscapedSetup(state),
+  },
+  {
+    id: 'door-delay-success',
+    missionId: 'door-with-aspirations',
+    label: 'Mission 5 Door delay success',
+    purpose: 'Mission 5 success baseline: build one route-safe Door and use the bought time to let rats cover the reopened corridor.',
+    setup: state => applyDoorDelaySuccessSetup(state),
+  },
+  {
+    id: 'door-delay-no-door-control',
+    missionId: 'door-with-aspirations',
+    label: 'Mission 5 no-Door control',
+    purpose: 'Mission 5 control: leave the corridor open so raw route pressure reaches the Turnip Box without a visible Door delay event.',
+    setup: state => applyDoorDelayNoDoorControlSetup(state),
   },
 ];
 
@@ -234,6 +250,25 @@ export function applyMunicipalRatingPaperworkEscapedSetup(state: GameState): Com
   ];
   state.wave = 1;
   return results;
+}
+
+export function applyDoorDelaySuccessSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'dig', row: 1, col: 0 }),
+    applyGameCommand(state, { type: 'dig', row: 1, col: 1 }),
+    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
+    applyGameCommand(state, { type: 'place-door', row: 0, col: 1 }),
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-5-rat-1' }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-5-rat-2' }),
+  ];
+}
+
+export function applyDoorDelayNoDoorControlSetup(state: GameState): CommandResult[] {
+  return [
+    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
+    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-5-control-rat-1' }),
+  ];
 }
 
 function digPostWaveSpur(state: GameState): CommandResult[] {

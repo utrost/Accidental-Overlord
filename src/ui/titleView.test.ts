@@ -29,7 +29,7 @@ describe('title overlay view model', () => {
     expect(view.body.join(' ')).not.toContain('press R');
   });
 
-  it('shows the prologue start plus Missions 2-4 as playable incidents on the start card', () => {
+  it('shows the prologue start plus Missions 2-5 as playable incidents on the start card', () => {
     const view = createTitleOverlayView({
       phase: 'preparing',
       started: false,
@@ -43,13 +43,15 @@ describe('title overlay view model', () => {
       'Playable next: Visible Wealth Was A Mistake — 10–14 min',
       'Playable next: Suspicious Floor Technology — 10–16 min',
       'Playable next: Municipal Dungeon Rating — 10–16 min',
-      'Locked later: Door With Aspirations · Known Nuisance',
+      'Playable next: Door With Aspirations — 10–16 min',
+      'Locked later: Known Nuisance',
     ]));
     expect(view.missionButtons).toEqual([
       { missionId: 'root-cellar-allegedly', label: 'START PROLOGUE', primary: true },
       { missionId: 'visible-wealth-was-a-mistake', label: 'START VISIBLE WEALTH', primary: false },
       { missionId: 'suspicious-floor-technology', label: 'START SUSPICIOUS FLOOR', primary: false },
       { missionId: 'municipal-dungeon-rating', label: 'START MUNICIPAL RATING', primary: false },
+      { missionId: 'door-with-aspirations', label: 'START DOOR ASPIRATIONS', primary: false },
     ]);
     expect(view.buttonLabel).toBe('START PROLOGUE');
   });
@@ -65,8 +67,8 @@ describe('title overlay view model', () => {
     expect(view.body).toHaveLength(4);
     expect(view.body.join('\n')).toContain('▶ Root Cellar, Allegedly');
     expect(view.body.join('\n')).toContain('Next: Visible Wealth Was A Mistake');
-    expect(view.body.join('\n')).toContain('More playable: 2');
-    expect(view.body.join('\n')).toContain('Locked: 2 later incidents');
+    expect(view.body.join('\n')).toContain('More playable: 3');
+    expect(view.body.join('\n')).toContain('Locked: 1 later incidents');
     expect(view.body.join('\n').length).toBeLessThanOrEqual(330);
   });
 

@@ -141,6 +141,7 @@ function createMissionButtons(missions: readonly MissionDefinition[]): TitleMiss
 function createMissionButtonLabel(mission: MissionDefinition, index: number): string {
   if (index === 0) return 'START PROLOGUE';
   if (mission.id === 'municipal-dungeon-rating') return 'START MUNICIPAL RATING';
+  if (mission.id === 'door-with-aspirations') return 'START DOOR ASPIRATIONS';
   return `START ${mission.title.split(' ').slice(0, 2).join(' ').toUpperCase()}`;
 }
 

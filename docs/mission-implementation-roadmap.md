@@ -531,6 +531,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 21 — Mission 5 greybox: Door With Aspirations
 
+**Status:** Landed. Mission 5 is playable from mission select, starts with Dig/Seal/Door/Guard Zone/Rat/Wave unlocked, uses a four-wave Fighter/Thief/opener plan, adds first-step Door delay HUD guidance plus post-wave opener hints, keeps Door placement route-safe, and the deterministic report covers both Door-delay success and no-Door pressure control recipes.
+
 **Question:** Can Doors teach delay/routing without creating unwinnable sealed-path confusion?
 
 **Player outcome:** A short mission shows Doors as a tactical delay, not a magic wall.

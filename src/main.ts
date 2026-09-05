@@ -1134,9 +1134,11 @@ class GameScene extends Phaser.Scene {
         ? 'Mission 3: arm a Spike Trap on the route, keep a rat nearby, then rearm after it fires.'
         : mission?.id === 'municipal-dungeon-rating'
           ? 'Mission 4: create one suspicious evidence target, guard the exit route, and stop paperwork before it escapes.'
-          : mission
-          ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
-          : 'Dig, place rats, then press SPACE or WAVE when ready.';
+          : mission?.id === 'door-with-aspirations'
+            ? 'Mission 5: build one Door on a redundant route, station rats nearby, and treat opened Doors as delayed trouble.'
+            : mission
+            ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
+            : 'Dig, place rats, then press SPACE or WAVE when ready.';
     this.redrawTiles();
     this.updateTouchButtons();
     this.updateHud();

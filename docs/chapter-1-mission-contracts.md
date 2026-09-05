@@ -59,11 +59,11 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Door With Aspirations
 
 - **Mission id:** `door-with-aspirations`
-- **Status:** locked placeholder
+- **Status:** playable Door delay-valve greybox
 - **Target duration:** 10–16 minutes
-- **Starting situation:** Jan installs a Door, immediately creating questions of access control, fire safety, and whether heroes can be delayed by rural optimism.
-- **Unlocked / foregrounded actions:** Door and Seal become primary; route preview and placement warnings must be obvious; earlier rooms/traps provide reasons to steer traffic.
-- **Wave/event shape:** Short waves force the player to compare open corridors, sealed shortcuts, and Door delays, with at least one setup that would become a dead-end if built carelessly.
+- **Starting situation:** Jan installs a route-safe Door on a redundant corridor, immediately creating questions of access control, fire safety, and whether heroes can be delayed by rural optimism.
+- **Unlocked / foregrounded actions:** Dig, Seal, Door, Guard Zone, Rat, and Wave. Route preview and placement warnings stay obvious; earlier room/trap systems stay out of this slice so Door timing is the lesson.
+- **Wave/event shape:** Short waves compare ordinary Fighters who route around a closed Door with Thieves and veteran Fighters who can open it; the no-Door control proves raw route pressure is worse.
 - **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable. See [Door Lesson Decision](door-lesson-decision.md).
 - **Win condition:** Survive planned breach waves while keeping a valid route and using at least one Door or seal to change path timing.
 - **Loss/failure joke:** The Door achieves civic personhood before Jan achieves sleep, then fails to explain itself to a Fighter.

@@ -105,6 +105,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '- Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.',
     '- Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.',
     '- Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.',
+    '- Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.',
     '',
   );
 
@@ -155,7 +156,7 @@ function formatHeroMix(kinds: HeroContentId[]): string {
 }
 
 function formatNotableEvents(eventTypes: PlaytestWaveSummary['eventTypes']): string {
-  const interesting = ['heart-damaged', 'hero-escaped', 'trap-triggered', 'trap-disarmed', 'evidence-inspected', 'run-won'] as const;
+  const interesting = ['heart-damaged', 'hero-escaped', 'trap-triggered', 'trap-disarmed', 'door-opened', 'evidence-inspected', 'run-won'] as const;
   const counts = interesting
     .map(type => [type, eventTypes.filter(event => event === type).length] as const)
     .filter(([, count]) => count > 0);

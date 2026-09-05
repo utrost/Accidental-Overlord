@@ -33,6 +33,7 @@ export function createDefenseGuidanceView(state: GameState, mission?: MissionDef
   if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthGuidance(state.wave);
   if (mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorGuidance(state.wave);
   if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);
+  if (mission?.id === 'door-with-aspirations') return createDoorAspirationsGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
 }
 
@@ -54,5 +55,12 @@ function createMunicipalRatingGuidance(completedWave: number): string {
   if (completedWave === 1) return 'Hint: Evidence lesson — rooms, traps, and Guard Zones are suspicious paperwork targets. Put rats where an Inspector must leave after filing.';
   if (completedWave === 2) return 'Hint: Citation lesson — filed evidence adds Rumor now; the real disaster is letting paperwork escape for more Rumor.';
   if (completedWave === 3) return 'Hint: Last Mission 4 wave sends two Inspectors. Keep evidence reachable but guard the exit route before WAVE.';
+  return '';
+}
+
+function createDoorAspirationsGuidance(completedWave: number): string {
+  if (completedWave === 1) return 'Hint: Door lesson — one closed Door should delay or redirect ordinary Fighters, not seal the only Turnip Box route.';
+  if (completedWave === 2) return 'Hint: Opener lesson — Thieves and wave-4 veteran Fighters can open Doors, so use the delay to let rats arrive.';
+  if (completedWave === 3) return 'Hint: Last Mission 5 wave brings capable openers. Treat the Door as bought time, then station rats where the reopened route leads.';
   return '';
 }

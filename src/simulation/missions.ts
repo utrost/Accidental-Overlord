@@ -4,7 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -32,6 +32,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'municipal-rating';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'door-delay';
       waves: readonly number[];
     }
   | {
@@ -176,11 +180,25 @@ export const municipalDungeonRatingMission = {
   },
 } as const satisfies MissionDefinition;
 
-const doorWithAspirationsMission = lockedChapterOneMission(
-  'door-with-aspirations',
-  'Door With Aspirations',
-  'A closed rectangle tries to become strategy while heroes argue about whether it is public infrastructure.',
-);
+export const doorWithAspirationsMission = {
+  id: 'door-with-aspirations',
+  title: 'Door With Aspirations',
+  chapter: 1,
+  status: 'playable',
+  summary: 'A Door tries to become a delay valve while Jan learns that a closed rectangle is not the same as a solved hero problem.',
+  targetDurationMinutes: { min: 10, max: 16 },
+  startingLayout: 'door-delay-cellar',
+  startingResources: { loot: 18, materials: 8, rumor: 8 },
+  initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-door', 'place-guard-zone', 'start-wave'],
+  wavePlan: { kind: 'door-delay', waves: [1, 2, 3, 4] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 4 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.door-with-aspirations.intro',
+    success: 'mission.door-with-aspirations.success',
+    failure: 'mission.door-with-aspirations.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
 
 const knownNuisanceMission = lockedChapterOneMission(
   'known-nuisance',
@@ -240,6 +258,13 @@ const municipalRatingHeroKinds: Record<number, HeroKind[]> = {
   4: ['inspector', 'fighter', 'inspector'],
 };
 
+const doorDelayHeroKinds: Record<number, HeroKind[]> = {
+  1: ['fighter'],
+  2: ['thief'],
+  3: ['fighter', 'fighter'],
+  4: ['fighter', 'thief', 'fighter'],
+};
+
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
   if (mission.wavePlan.kind === 'visible-wealth') {
@@ -254,6 +279,11 @@ export function createMissionWavePlan(mission: MissionDefinition, wave: number):
   }
   if (mission.wavePlan.kind === 'municipal-rating') {
     const heroKinds = municipalRatingHeroKinds[wave];
+    if (!heroKinds) return null;
+    return { wave, heroesToSpawn: heroKinds.length, heroKinds };
+  }
+  if (mission.wavePlan.kind === 'door-delay') {
+    const heroKinds = doorDelayHeroKinds[wave];
     if (!heroKinds) return null;
     return { wave, heroesToSpawn: heroKinds.length, heroKinds };
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { doorWithAspirationsMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -98,5 +98,23 @@ describe('tutorial view model', () => {
 
     expect(createTutorialView(state, 'guard', { compact: true, mission: municipalDungeonRatingMission }).line)
       .toBe('Tutorial: Tap BUILD/GUARD or BUILD/TRAP to create evidence, tap MON/RAT on the exit route, then stop Inspectors before paperwork escapes.');
+  });
+
+  it('introduces Mission 5 as a Door delay lesson before the first wave', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 6, rumor: 8 };
+
+    expect(createTutorialView(state, 'door', { mission: doorWithAspirationsMission })).toEqual({
+      intro: 'Mission 5: Door With Aspirations.',
+      line: 'Tutorial: Build one Door on a redundant corridor to buy time, but remember thieves and veteran fighters can open rural architecture.',
+    });
+  });
+
+  it('uses compact Mission 5 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+    state.resources = { loot: 18, materials: 6, rumor: 8 };
+
+    expect(createTutorialView(state, 'door', { compact: true, mission: doorWithAspirationsMission }).line)
+      .toBe('Tutorial: Tap BUILD/DOOR on a redundant corridor, tap MON/RAT near the delayed route, then WAVE. Doors buy time; they do not solve doors.');
   });
 });
