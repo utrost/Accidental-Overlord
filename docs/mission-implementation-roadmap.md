@@ -584,6 +584,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 23 — Chapter completion state spike
 
+**Status:** Landed in [Persistence Decision](persistence-decision.md). Decision: defer save/progress persistence for Chapter 1 greybox builds; keep all implemented missions directly selectable for playtesting; if revisited, start with a versioned completed-mission-id record only, not saved dungeons.
+
 **Question:** Does the game need persistence after Chapter 1 exists, and what is the smallest safe form?
 
 **Player outcome:** Either the game remains intentionally session-only, or progress starts to survive reloads in a narrow tested way.
@@ -611,8 +613,8 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Implementation notes:**
 
-- If persistence is deferred, make all implemented missions selectable and mark unimplemented missions locked.
-- If persistence is approved, store only completed mission ids and schema version.
+- Persistence is deferred: keep all implemented missions selectable and mark future/unimplemented missions locked.
+- If later persistence is approved, store only completed mission ids and schema version.
 - Keep destructive reset/clear progress behind confirmation.
 
 **Files likely touched:**

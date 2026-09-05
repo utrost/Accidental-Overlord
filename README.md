@@ -9,7 +9,7 @@
 
 The current hosted build is at [simiono.com/overlord](https://simiono.com/overlord/).
 
-The current greybox is a **save-free short-run prototype**. It does not write runs to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. Treat each attempt as a disposable seven-lesson prologue experiment until explicit save/load support is added. For late-wave mobile dogfood only, cache-busted URLs can still start from deterministic staged states: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
+The current greybox is a **save-free Chapter 1 playtest selector**. It does not write runs or mission progress to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. All six implemented Chapter 1 greybox missions are selectable directly until explicit progress persistence is approved; see the [Persistence Decision](docs/persistence-decision.md). For late-wave mobile dogfood only, cache-busted URLs can still start from deterministic staged states: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
 
 For local development:
 
@@ -52,6 +52,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Product Vision](docs/product-vision.md) — target game shape: mobile-first, mission/chapter-based, humor-as-tutorial, and survival/100-wave modes deferred until the mission loop works.
 - [Chapter 1 Mission Contracts](docs/chapter-1-mission-contracts.md) — concrete contracts for the six Root Cellar Accident missions before gameplay breadth.
 - [Mission Implementation Roadmap](docs/mission-implementation-roadmap.md) — active forward slice sequence for turning the seven-lesson prologue into Mission 1, then building Chapter 1.
+- [Persistence Decision](docs/persistence-decision.md) — Chapter 1 stays a save-free playtest selector for now; future persistence starts with tiny completed-mission progress, not saved dungeons.
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Player Guide](docs/player-guide.md) — how to play the current greybox, read waves, and improve after failures.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.

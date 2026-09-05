@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chapterMissionDefinitions } from './missions';
 import contracts from '../../docs/chapter-1-mission-contracts.md?raw';
 import doorDecision from '../../docs/door-lesson-decision.md?raw';
+import persistenceDecision from '../../docs/persistence-decision.md?raw';
 
 const requiredContractFields = [
   '- **Target duration:**',
@@ -50,5 +51,13 @@ describe('Chapter 1 mission contract document', () => {
     expect(doorDecision).toContain('- **Mission placement:** Door teaching remains Mission 5 (`door-with-aspirations`); Mission 4 should teach Inspectors first.');
     expect(doorDecision).toContain('- **First implementation rule:** closed Doors cost Materials, preserve a valid route, delay most early Fighters, and can be opened by Thieves or veteran Fighters.');
     expect(doorDecision).toContain('- **Explicit deferrals:** no keys, locks, ownership, repair workers, breach squads, or reinforced-door upgrade trees yet.');
+  });
+
+  it('records the Chapter 1 persistence decision before progress code exists', () => {
+    expect(persistenceDecision).toContain('# Persistence Decision');
+    expect(persistenceDecision).toContain('- **Decision:** defer save/progress persistence for Chapter 1 greybox builds.');
+    expect(persistenceDecision).toContain('- **Smallest safe form if revisited:** a versioned localStorage record containing only completed mission ids and a schema version.');
+    expect(persistenceDecision).toContain('- **Current mission-select behavior:** all implemented Chapter 1 missions remain selectable for playtest builds.');
+    expect(persistenceDecision).toContain('- **Explicit non-goals:** no saved dungeons, mid-wave resume, campaign economy, cloud accounts, or cross-device sync in the current prototype.');
   });
 });

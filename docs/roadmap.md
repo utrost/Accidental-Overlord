@@ -58,7 +58,7 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
-The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). Chapter 1 now has six selectable greybox missions through **Known Nuisance**; the next candidate is the chapter completion / persistence decision spike.
+The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). Chapter 1 now has six selectable greybox missions through **Known Nuisance**; the [Persistence Decision](persistence-decision.md) keeps current builds save-free with all implemented missions directly selectable, so the next candidate is mission-select progression/clarity without a campaign system.
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
@@ -188,8 +188,8 @@ Goal: decide whether the game should remain a disposable five-wave toy or grow i
 
 Candidate slices:
 
-- Persistence design spike: document what should be saved, what should stay per-run, and what must remain deterministic before writing `localStorage` code.
-- RunState snapshot seam: if persistence is approved, add a pure versioned snapshot/restore contract before browser storage or Continue/New UI.
+- Persistence design spike landed in [Persistence Decision](persistence-decision.md): Chapter 1 greybox builds stay save-free; future persistence, if approved, starts with completed mission ids only.
+- RunState snapshot seam: if full dungeon persistence is approved later, add a pure versioned snapshot/restore contract before browser storage or Continue/New UI.
 - Shareable seed/state spike: consider a lightweight encoded recipe or dogfood-state URL before full save files if the immediate need is sharing test scenarios.
 - Continue/New/Abandon UX: only after the snapshot and storage seams exist, add player-facing resume controls with destructive-action confirmations.
 

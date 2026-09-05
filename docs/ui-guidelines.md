@@ -14,7 +14,7 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 8. **Guidance surfaces are collapsible or dismissible.** Title cards can be modal. In-game planning/tutorial/dialogue surfaces must collapse, minimize, or close and leave a clear way back.
 9. **Guidance names visible controls.** Compact copy should say `tap MON`, `tap RAT`, `tap WAVE twice`, or `tap RESET again`; desktop copy should say `press R`, `press SPACE twice`, or `press C again`.
 10. **Prefer contextual help over clutter.** Tile focus, selected-action previews, and invalid-action reasons should explain the next likely action without adding permanent UI.
-11. **Keep greybox copy honest.** If a feature is not implemented, say so. Save/load is absent until a specific save/load slice lands.
+11. **Keep greybox copy honest.** If a feature is not implemented, say so. Save/load and persistent mission progress are absent until a specific persistence slice lands.
 12. **Test UI behavior renderer-free.** Command grouping, confirmations, HUD/dialogue copy, minimization, and previews should live in pure view-model seams with tests before Phaser wiring.
 13. **Verify with the browser.** UI changes need the normal check suite plus at least a local browser smoke and console inspection. Public runtime changes need live cache-busted verification after deploy.
 
@@ -25,6 +25,7 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 - `WAVE`/`SPACE` needs a second activation before spawning heroes.
 - `RESET`/`C` needs a second activation during in-progress runs before discarding the no-save dungeon.
 - The first-run task briefing lives on the title card, not in the HUD.
+- The mission selector is currently a save-free playtest selector: implemented missions stay directly selectable until a future persistence slice explicitly changes that.
 - Tutorial-wave roles/mechanics get one-time absurd-humor splash cards before the wave starts; those cards must explain the concrete objective/consequence/counterplay, not just vibe.
 - Desktop HUD copy is split into visible `STATUS`, `GUIDANCE`, and `NEXT WAVE` blocks; the keyboard shortcut legend lives in a separate bottom strip.
 - Compact post-wave planning text lives in a collapsible `Planning window`, separate from the HUD and aftermath banner.
