@@ -64,7 +64,7 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 
 ## Implementation guardrails for a later slice
 
-1. Add `challenge` or equivalent non-numbered chapter metadata to the mission registry.
+1. `hold-20` is registered with `chapter: 'challenge'` metadata as a planned, non-playable mission-shaped record.
 2. Keep `hold-20` initially `planned` until a deterministic wave-plan contract exists.
 3. RED-test the exact wave/milestone count before adding UI.
 4. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
@@ -84,6 +84,6 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 
 ## Consequences
 
-- **Mission Implementation Roadmap Slice 25** can be marked as a design-spike slice once this document is linked and tested.
-- The next implementation candidate should either be a fresh readability/dogfood pass across the six missions or a small `hold-20` registry placeholder slice, not an immediate full survival mode.
+- **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` now has a planned, non-playable registry placeholder.
+- The next implementation candidate is a `hold-20` deterministic wave/milestone contract, not a playable survival runtime yet.
 - If `hold-20` becomes playable later, it should generate its own mission-sectioned playtest report before any public release claim.

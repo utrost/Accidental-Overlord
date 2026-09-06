@@ -632,7 +632,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 25 — Challenge/survival design spike
 
-**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md). Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet.
+**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md), then given a planned registry placeholder. Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet. The registry now contains `hold-20` as `chapter: 'challenge'`, `status: 'planned'`, with a 20-wave win target and no playable runtime state.
 
 **Question:** What optional post-Chapter-1 mode can reuse missions without becoming 100 flat waves?
 
@@ -654,6 +654,30 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Exit criteria:** The repo has one concrete challenge/survival proposal and still explicitly rejects 100 manual button presses.
 
+### Slice 26 — `hold-20` wave-plan contract
+
+**Status:** Next candidate. Define the deterministic 20-wave escalation and milestone-card shape while keeping `hold-20` non-playable until success/control recipes exist.
+
+**Question:** Can a longer Chapter 1 challenge be specified as mission data before runtime survival UI exists?
+
+**Player outcome:** None yet; the challenge remains hidden/non-playable, but future implementation has a tested wave and pacing contract.
+
+**Implementation notes:**
+
+- Add a renderer-free `hold-20` wave-plan/milestone helper instead of adding a separate survival runner.
+- Assert exactly 20 waves and milestone breaks after waves 5, 10, 15, and 20.
+- Keep `createGameStateForMission('hold-20')` returning `null` until deterministic success/control recipes prove the mode can be presented honestly.
+- Do not add a title-card challenge button in this slice.
+
+**Files likely touched:**
+
+- `src/simulation/missions.ts`
+- `src/simulation/missions.test.ts`
+- `docs/challenge-survival-spike.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** Tests prove the 20-wave/milestone contract exists and `hold-20` remains non-playable.
+
 ## Suggested implementation order
 
 1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
@@ -662,7 +686,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–25: persistence decision, progression/select UX, optional challenge/survival spike.
+7. Slices 23–26: persistence decision, progression/select UX, optional challenge/survival spike, and planned `hold-20` wave-contract staging.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 

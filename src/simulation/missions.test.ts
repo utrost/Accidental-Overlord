@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
-import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, doorWithAspirationsMission, getMission, knownNuisanceMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
+import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, doorWithAspirationsMission, getMission, holdTwentyUnfortunatelyMission, knownNuisanceMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -49,6 +49,7 @@ describe('mission registry', () => {
       'municipal-dungeon-rating',
       'door-with-aspirations',
       'known-nuisance',
+      'hold-20',
     ]);
 
     const chapterOne = chapterMissionDefinitions(1);
@@ -303,9 +304,37 @@ describe('mission registry', () => {
     expect(missionState?.resources).not.toBe(knownNuisanceMission.startingResources);
   });
 
+  it('keeps hold-20 as a planned challenge placeholder without making it playable', () => {
+    const mission = getMission('hold-20');
+
+    expect(mission).toMatchObject({
+      id: 'hold-20',
+      title: 'Hold Twenty, Unfortunately',
+      chapter: 'challenge',
+      status: 'planned',
+      targetDurationMinutes: { min: 20, max: 35 },
+      startingLayout: 'chapter-one-finale-cellar',
+      startingResources: { loot: 24, materials: 12, rumor: 14 },
+      initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+      wavePlan: { kind: 'planned-hold-20', waves: [] },
+      winCondition: { kind: 'survive-planned-waves', wavesRequired: 20 },
+      copyKeys: {
+        intro: 'mission.hold-20.intro',
+        success: 'mission.hold-20.success',
+        failure: 'mission.hold-20.failure.turnip-box',
+      },
+    });
+    expect(holdTwentyUnfortunatelyMission.summary).toContain('optional longer cellar test');
+    expect(chapterMissionDefinitions(1).map(chapterMission => chapterMission.id)).not.toContain('hold-20');
+    expect(playableMissionDefinitions().map(playableMission => playableMission.id)).not.toContain('hold-20');
+    expect(createGameStateForMission('hold-20')).toBeNull();
+    expect(createMissionWavePlan(mission!, 1)).toBeNull();
+  });
+
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {
     expect(missionIds()[0]).toBe('root-cellar-allegedly');
-    expect(missionIds()).toHaveLength(6);
+    expect(missionIds()).toHaveLength(7);
+    expect(missionIds().at(-1)).toBe('hold-20');
     expect(rootCellarAllegedlyMission.summary).toContain('Jan Janssen');
     expect(getMission('missing-mission')).toBeNull();
     expect(() => assertJsonCompatibleContent(missionDefinitions)).not.toThrow();

@@ -4,6 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
+export type MissionChapter = number | 'challenge';
 export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
@@ -45,6 +46,10 @@ export type MissionWavePlanReference =
   | {
       kind: 'planned-placeholder';
       waves: readonly [];
+    }
+  | {
+      kind: 'planned-hold-20';
+      waves: readonly [];
     };
 
 export type MissionWinCondition = {
@@ -65,7 +70,7 @@ export type MissionCopyKeys = {
 export type MissionDefinition = {
   id: string;
   title: string;
-  chapter: number;
+  chapter: MissionChapter;
   status: MissionStatus;
   summary: string;
   targetDurationMinutes: { min: number; max: number };
@@ -224,6 +229,26 @@ export const knownNuisanceMission = {
   },
 } as const satisfies MissionDefinition;
 
+export const holdTwentyUnfortunatelyMission = {
+  id: 'hold-20',
+  title: 'Hold Twenty, Unfortunately',
+  chapter: 'challenge',
+  status: 'planned',
+  summary: 'An optional longer cellar test that reuses Chapter 1 tools and mission infrastructure before any survival-mode fork exists.',
+  targetDurationMinutes: { min: 20, max: 35 },
+  startingLayout: 'chapter-one-finale-cellar',
+  startingResources: { loot: 24, materials: 12, rumor: 14 },
+  initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+  wavePlan: { kind: 'planned-hold-20', waves: [] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 20 },
+  lossCondition: { kind: 'turnip-box-destroyed' },
+  copyKeys: {
+    intro: 'mission.hold-20.intro',
+    success: 'mission.hold-20.success',
+    failure: 'mission.hold-20.failure.turnip-box',
+  },
+} as const satisfies MissionDefinition;
+
 export const missionDefinitions = {
   [rootCellarAllegedlyMission.id]: rootCellarAllegedlyMission,
   [visibleWealthWasAMistakeMission.id]: visibleWealthWasAMistakeMission,
@@ -231,6 +256,7 @@ export const missionDefinitions = {
   [municipalDungeonRatingMission.id]: municipalDungeonRatingMission,
   [doorWithAspirationsMission.id]: doorWithAspirationsMission,
   [knownNuisanceMission.id]: knownNuisanceMission,
+  [holdTwentyUnfortunatelyMission.id]: holdTwentyUnfortunatelyMission,
 } as const satisfies Record<string, MissionDefinition>;
 
 export type MissionId = keyof typeof missionDefinitions;
@@ -239,7 +265,7 @@ export function missionIds(): MissionId[] {
   return Object.keys(missionDefinitions) as MissionId[];
 }
 
-export function chapterMissionDefinitions(chapter: number): MissionDefinition[] {
+export function chapterMissionDefinitions(chapter: MissionChapter): MissionDefinition[] {
   return missionIds()
     .map(id => missionDefinitions[id])
     .filter(mission => mission.chapter === chapter);
