@@ -656,7 +656,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 26 — `hold-20` wave-plan contract
 
-**Status:** Next candidate. Define the deterministic 20-wave escalation and milestone-card shape while keeping `hold-20` non-playable until success/control recipes exist.
+**Status:** Landed. `src/simulation/holdTwentyChallenge.ts` defines exactly 20 deterministic waves, stage labels for recap/maintenance/rumor/finale pressure, milestone breaks after waves 5/10/15/20, terminal wave-20 copy, and no boss. `hold-20` remains hidden/non-playable until success/control recipes and report grouping exist.
 
 **Question:** Can a longer Chapter 1 challenge be specified as mission data before runtime survival UI exists?
 
@@ -678,6 +678,31 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Exit criteria:** Tests prove the 20-wave/milestone contract exists and `hold-20` remains non-playable.
 
+### Slice 27 — `hold-20` recipe/report scaffold
+
+**Status:** Next candidate. Add deterministic challenge report scaffolding before the challenge can appear in UI.
+
+**Question:** Can the repo represent a success recipe and a control/failure recipe for a 20-wave challenge without claiming it is playable yet?
+
+**Player outcome:** None yet; testers and future code get a report shape that can prove or reject challenge readability before the mode is exposed.
+
+**Implementation notes:**
+
+- Add recipe ids for a future `hold-20` success path and at least one failure/control path.
+- Extend playtest report grouping so challenge sections can be emitted separately from Chapter 1 missions.
+- Keep recipe execution conservative; placeholders must not fake a passed 20-wave survival result.
+- Keep `hold-20` status planned and the title-card challenge button absent.
+
+**Files likely touched:**
+
+- `src/simulation/playtestRecipes.ts`
+- `src/simulation/playtestReport.ts`
+- `src/simulation/playtestReport.test.ts`
+- `docs/challenge-survival-spike.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** The report has a tested challenge section shape and still does not advertise `hold-20` as startable.
+
 ## Suggested implementation order
 
 1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
@@ -686,7 +711,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–26: persistence decision, progression/select UX, optional challenge/survival spike, and planned `hold-20` wave-contract staging.
+7. Slices 23–27: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, and recipe/report scaffolding.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 

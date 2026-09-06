@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
 import { assertJsonCompatibleContent } from '../content/schema';
 import { chapterMissionDefinitions, createMissionWavePlan, createGameStateForMission, doorWithAspirationsMission, getMission, holdTwentyUnfortunatelyMission, knownNuisanceMission, missionDefinitions, missionIds, municipalDungeonRatingMission, playableMissionDefinitions, resolveMissionUnlockedActions, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from './missions';
+import { holdTwentyWaveNumbers } from './holdTwentyChallenge';
 import { createInitialGameState } from './state';
 import { createTutorialWavePlan } from './tutorialWavePlan';
 
@@ -316,7 +317,7 @@ describe('mission registry', () => {
       startingLayout: 'chapter-one-finale-cellar',
       startingResources: { loot: 24, materials: 12, rumor: 14 },
       initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
-      wavePlan: { kind: 'planned-hold-20', waves: [] },
+      wavePlan: { kind: 'hold-20-escalation', waves: holdTwentyWaveNumbers },
       winCondition: { kind: 'survive-planned-waves', wavesRequired: 20 },
       copyKeys: {
         intro: 'mission.hold-20.intro',

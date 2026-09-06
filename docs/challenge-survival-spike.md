@@ -31,7 +31,7 @@ The challenge should be represented as mission/scenario data, roughly:
   startingLayout: 'chapter-one-finale-cellar',
   startingResources: { loot: 24, materials: 12, rumor: 14 },
   initialUnlockedActions: 'chapter-one-all-tools',
-  wavePlan: 'hold-20-escalation',
+  wavePlan: 'hold-20-escalation', // tested contract exists; runtime remains gated while status is planned
   winCondition: 'survive-planned-waves',
   lossCondition: 'turnip-box-destroyed',
 }
@@ -65,8 +65,8 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 ## Implementation guardrails for a later slice
 
 1. `hold-20` is registered with `chapter: 'challenge'` metadata as a planned, non-playable mission-shaped record.
-2. Keep `hold-20` initially `planned` until a deterministic wave-plan contract exists.
-3. RED-test the exact wave/milestone count before adding UI.
+2. `hold-20` now has a deterministic wave/milestone contract, but remains `planned` until success/control recipes exist.
+3. The exact wave/milestone count is tested before UI is added.
 4. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
 5. Add deterministic success/control recipes before browser UI claims the challenge is playable.
 6. Browser-smoke the selector density again if a challenge button appears on the title card.
@@ -85,5 +85,6 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 ## Consequences
 
 - **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` now has a planned, non-playable registry placeholder.
-- The next implementation candidate is a `hold-20` deterministic wave/milestone contract, not a playable survival runtime yet.
+- The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, milestone cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
+- The next implementation candidate is a challenge recipe/report scaffold, not a playable survival runtime yet.
 - If `hold-20` becomes playable later, it should generate its own mission-sectioned playtest report before any public release claim.

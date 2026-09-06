@@ -27,7 +27,7 @@ Playable missions:
 
 Planned but not playable:
 
-- **Hold Twenty, Unfortunately** is planned challenge data only. It is registered as `hold-20` with a future 20-wave target, but there is no runtime wave plan, no saved challenge state, and no `HOLD 20` button yet.
+- **Hold Twenty, Unfortunately** is planned challenge data only. It is registered as `hold-20` with a tested future 20-wave escalation/milestone contract, but there is no playable runtime state, no saved challenge state, and no `HOLD 20` button yet.
 
 ## Start the prototype locally
 

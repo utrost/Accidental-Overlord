@@ -1,6 +1,7 @@
 import { balance } from '../content/balance';
 import type { HeroKind, Resources, WavePlan } from '../gameLogic';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
+import { holdTwentyWaveNumbers } from './holdTwentyChallenge';
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
@@ -48,8 +49,8 @@ export type MissionWavePlanReference =
       waves: readonly [];
     }
   | {
-      kind: 'planned-hold-20';
-      waves: readonly [];
+      kind: 'hold-20-escalation';
+      waves: readonly number[];
     };
 
 export type MissionWinCondition = {
@@ -239,7 +240,7 @@ export const holdTwentyUnfortunatelyMission = {
   startingLayout: 'chapter-one-finale-cellar',
   startingResources: { loot: 24, materials: 12, rumor: 14 },
   initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
-  wavePlan: { kind: 'planned-hold-20', waves: [] },
+  wavePlan: { kind: 'hold-20-escalation', waves: holdTwentyWaveNumbers },
   winCondition: { kind: 'survive-planned-waves', wavesRequired: 20 },
   lossCondition: { kind: 'turnip-box-destroyed' },
   copyKeys: {
