@@ -148,9 +148,9 @@ export const playtestRecipes: PlaytestRecipe[] = [
     id: 'hold-20-staged-proof',
     missionId: 'hold-20',
     label: 'Hold 20 staged proof',
-    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup and maintenance cadence to find the earliest real 20-wave cliff before exposing the mode.',
+    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the first fifteen hidden challenge waves before exposing the mode.',
     setup: state => applyKnownNuisanceSuccessSetup(state),
-    afterWave: (state, wave) => applyKnownNuisanceMaintenancePlan(state, wave),
+    afterWave: (state, wave) => applyHoldTwentyStagedMaintenancePlan(state, wave),
     runWhilePlanned: true,
     maxWaves: 20,
   },
@@ -337,6 +337,47 @@ export function applyKnownNuisanceMaintenancePlan(state: GameState, wave: number
     const trap = state.traps[row]?.[col];
     if (trap && trap.usesRemaining < 1 && state.resources.materials >= 1) {
       results.push(applyGameCommand(state, { type: 'rearm-trap', row, col }));
+    }
+  }
+  return results;
+}
+
+export function applyHoldTwentyStagedMaintenancePlan(state: GameState, wave: number): CommandResult[] {
+  const results = wave <= 4 ? [...applyKnownNuisanceMaintenancePlan(state, wave)] : [];
+  if (wave === 5) {
+    results.push(
+      applyGameCommand(state, { type: 'dig', row: 1, col: 8 }),
+      applyGameCommand(state, { type: 'place-room', row: 1, col: 8, room: 'lair' }),
+      applyGameCommand(state, { type: 'place-creature', row: 1, col: 8, creature: 'rat' }, { entityId: 'hold-20-rat-5' }),
+    );
+  }
+  if (wave === 6) {
+    results.push(
+      applyGameCommand(state, { type: 'dig', row: 1, col: 7 }),
+      applyGameCommand(state, { type: 'place-room', row: 1, col: 7, room: 'lair' }),
+      applyGameCommand(state, { type: 'place-creature', row: 1, col: 7, creature: 'rat' }, { entityId: 'hold-20-rat-6' }),
+    );
+  }
+  if (wave === 7) {
+    results.push(
+      applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 9 }),
+      applyGameCommand(state, { type: 'place-creature', row: 0, col: 9, creature: 'rat' }, { entityId: 'hold-20-rat-7' }),
+    );
+  }
+  if (wave === 8) {
+    results.push(
+      applyGameCommand(state, { type: 'dig', row: 1, col: 9 }),
+      applyGameCommand(state, { type: 'place-trap', row: 1, col: 9, trap: 'spike-trap' }),
+      applyGameCommand(state, { type: 'place-creature', row: 1, col: 9, creature: 'rat' }, { entityId: 'hold-20-rat-8' }),
+    );
+  }
+  if (wave === 9) {
+    const rearTrap = state.traps[1]?.[9];
+    if (rearTrap && rearTrap.usesRemaining < 1) {
+      results.push(applyGameCommand(state, { type: 'rearm-trap', row: 1, col: 9 }));
+    }
+    if (state.resources.materials >= 2) {
+      results.push(applyGameCommand(state, { type: 'place-guard-zone', row: 10, col: 9 }));
     }
   }
   return results;

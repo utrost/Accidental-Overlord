@@ -162,7 +162,7 @@ Status: planned · Planned waves: 20 · Recipes: 2
 
 ### Recipe purposes
 
-- **Hold 20 staged proof** (`hold-20-staged-proof`): Challenge proof probe: reuse the Chapter 1 finale setup and maintenance cadence to find the earliest real 20-wave cliff before exposing the mode.
+- **Hold 20 staged proof** (`hold-20-staged-proof`): Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the first fifteen hidden challenge waves before exposing the mode.
 - **Hold 20 neglected control** (`hold-20-neglected-control`): Challenge control: run the all-tools challenge with no setup so the report proves obvious neglect still fails immediately.
 
 ### Wave summaries
@@ -174,9 +174,17 @@ Status: planned · Planned waves: 20 · Recipes: 2
 | Hold Twenty, Unfortunately | Hold 20 staged proof | 3 | F1 T1 S1 | wave-complete | 20 | 26 | 2 | 29 | 2 | 1 | 1 | hero-escaped×1, trap-triggered×2, door-opened×1 |
 | Hold Twenty, Unfortunately | Hold 20 staged proof | 4 | F1 T1 I1 | wave-complete | 20 | 34 | 2 | 37 | 2 | 1 | 1 | hero-escaped×1, trap-triggered×2, door-opened×1, evidence-inspected×1 |
 | Hold Twenty, Unfortunately | Hold 20 staged proof | 5 | F1 T1 S1 I1 | wave-complete | 20 | 38 | 1 | 45 | 1 | 3 | 1 | hero-escaped×3, trap-triggered×2, door-opened×1, evidence-inspected×1 |
-| Hold Twenty, Unfortunately | Hold 20 staged proof | 6 | F2 T1 | wave-complete | 20 | 50 | 4 | 52 | 3 | 0 | 2 | door-opened×1 |
-| Hold Twenty, Unfortunately | Hold 20 staged proof | 7 | F2 T1 S1 | wave-complete | 20 | 51 | 5 | 58 | 1 | 3 | 3 | hero-escaped×3, door-opened×1 |
-| Hold Twenty, Unfortunately | Hold 20 staged proof | 8 | F1 T1 S1 I1 | game-over | 0 | 48 | 5 | 63 | 0 | 2 | 4 | heart-damaged×20, hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 6 | F2 T1 | wave-complete | 20 | 47 | 3 | 53 | 3 | 0 | 2 | door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 7 | F2 T1 S1 | wave-complete | 20 | 53 | 5 | 62 | 3 | 1 | 3 | hero-escaped×1, door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 8 | F1 T1 S1 | wave-complete | 20 | 56 | 5 | 68 | 2 | 1 | 3 | hero-escaped×1, door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 9 | F1 T1 I1 | wave-complete | 20 | 54 | 6 | 76 | 1 | 2 | 3 | hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 10 | F2 T1 S1 I1 | wave-complete | 20 | 63 | 7 | 87 | 3 | 2 | 3 | hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 11 | F1 T1 S1 I1 | wave-complete | 20 | 64 | 8 | 95 | 1 | 3 | 3 | hero-escaped×3, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 12 | F2 T1 I1 | wave-complete | 20 | 62 | 9 | 102 | 0 | 4 | 3 | hero-escaped×4, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 13 | F1 T1 S2 I1 | wave-complete | 20 | 71 | 12 | 113 | 3 | 2 | 4 | hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 14 | F2 T1 S1 I1 | wave-complete | 20 | 80 | 15 | 124 | 3 | 2 | 5 | hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 15 | F1 T1 S1 I2 | wave-complete | 20 | 85 | 17 | 136 | 2 | 3 | 6 | hero-escaped×3, door-opened×1, evidence-inspected×2 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 16 | F2 T1 S1 I1 | game-over | 0 | 82 | 17 | 143 | 0 | 4 | 8 | heart-damaged×20, hero-escaped×4, trap-disarmed×1, door-opened×1, evidence-inspected×1 |
 | Hold Twenty, Unfortunately | Hold 20 neglected control | 1 | F1 T1 | game-over | 0 | 24 | 12 | 14 | 0 | 0 | 0 | heart-damaged×20 |
 
 ## Reading the table
@@ -193,5 +201,5 @@ Status: planned · Planned waves: 20 · Recipes: 2
 - Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 - Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.
 - Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.
-- The staged proof currently reaches wave 8 before the Turnip Box falls, while the neglected control fails immediately; keep the challenge hidden and tune the wave-8 cliff before UI exposure.
+- The staged proof now reaches the wave-15 milestone before failing on wave 16, while the neglected control fails immediately; keep the challenge hidden until the wave-20 finale band is proven and readable.
 

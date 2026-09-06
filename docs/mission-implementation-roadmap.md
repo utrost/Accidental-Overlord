@@ -731,16 +731,43 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 29 — `hold-20` wave-8 tuning/readability
 
-**Status:** Next candidate. The first real proof dies at wave 8. Tune the challenge recipe/maintenance cadence, pressure shape, or target length until the deterministic evidence either reaches wave 20 honestly or documents a smaller challenge that should replace the 20-wave premise.
+**Status:** Landed. Tuning reduced waves 8 and 9 from all-tools pileups into a gentler maintenance band, and the staged recipe now adds named milestone maintenance after waves 5–9. The deterministic report reaches the wave-15 milestone before failing on wave 16, with the neglected control still failing immediately. `hold-20` stays `planned` and hidden because the proof does not survive to wave 20 yet.
 
-**Question:** Is the wave-8 cliff a balance problem, a recipe maintenance problem, or evidence that `hold-20` is too long for the current no-save greybox?
+**Question:** Was the wave-8 cliff a balance problem, a recipe maintenance problem, or evidence that `hold-20` is too long for the current no-save greybox? Current answer: mixed. The first cliff was mostly recipe/pressure ramp debt; after tuning, the remaining cliff is the wave-16 finale band.
 
-**Player outcome:** None until a challenge button exists; the team gets a sharper yes/no decision about whether `hold-20` is viable without persistence.
+**Player outcome:** None until a challenge button exists; the team now has a sharper next decision about whether the final five waves are viable without persistence.
 
 **Implementation notes:**
 
-- Start with RED assertions around the current wave-8 cliff so the next tuning change cannot hide it.
-- Prefer recipe/pressure tuning at named seams over increasing Turnip Box HP broadly.
+- Started with RED assertions around the existing wave-8 cliff so the tuning change could not hide it.
+- Preferred recipe/pressure tuning at named seams over increasing Turnip Box HP broadly.
+- Kept `hold-20` `status: planned` and hidden because wave-20 proof is still absent.
+- Left save/resume, daily seeds, leaderboard, meta-progression, and playable challenge UI out of scope.
+
+**Files likely touched:**
+
+- `src/simulation/holdTwentyChallenge.ts`
+- `src/simulation/playtestRecipes.ts`
+- `src/simulation/playtestReport.test.ts`
+- `src/simulation/playtestReport.ts`
+- `docs/playtest-notes/latest-balance-report.md`
+- `docs/challenge-survival-spike.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** Met for this tuning slice: the report names the post-tuning wave-16 cliff and docs keep the challenge hidden.
+
+### Slice 30 — `hold-20` wave-16 finale-band tuning
+
+**Status:** Next candidate. The staged proof now reaches the wave-15 milestone and then dies on wave 16. Tune the final pressure band or document a shorter 15-wave challenge envelope before exposing any UI.
+
+**Question:** Is the wave-16 cliff a final-band balance problem, a missing late-run maintenance mechanic, or proof that the current no-save greybox should stop at 15 waves?
+
+**Player outcome:** None until a challenge button exists; the team gets either honest wave-20 evidence or a deliberate shorter challenge decision.
+
+**Implementation notes:**
+
+- Start with RED assertions around the current wave-16 cliff.
+- Prefer named finale-band pressure/maintenance tuning over increasing Turnip Box HP broadly.
 - Keep `hold-20` `status: planned` and hidden unless wave-20 proof and selector readability both pass.
 - If tuning suggests a shorter challenge, update the challenge doc and milestone contract instead of pretending the title is still accurate.
 
@@ -753,7 +780,7 @@ The next work should not add a new hero or monster first. It should add the miss
 - `docs/challenge-survival-spike.md`
 - `docs/roadmap.md`
 
-**Exit criteria:** The report names the post-tuning cliff or wave-20 success, and docs make the playable/hidden decision explicit.
+**Exit criteria:** The report names either wave-20 success or the deliberately accepted shorter challenge envelope, and docs make the playable/hidden decision explicit.
 
 ## Suggested implementation order
 
@@ -763,7 +790,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–29: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, and wave-8 tuning/readability.
+7. Slices 23–30: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, wave-8 tuning/readability, and wave-16 finale-band tuning.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 
@@ -779,6 +806,6 @@ If `src/main.ts` grows too much while wiring the start screen or mission selecti
 
 ## Current concrete task
 
-Continue from **Slice 29 — `hold-20` wave-8 tuning/readability** unless a newer decision changes priority.
+Continue from **Slice 30 — `hold-20` wave-16 finale-band tuning** unless a newer decision changes priority.
 
 Keep `hold-20` hidden until the deterministic report either reaches wave 20 honestly or documents a deliberately shorter challenge envelope.
