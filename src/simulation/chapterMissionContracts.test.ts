@@ -4,6 +4,7 @@ import contracts from '../../docs/chapter-1-mission-contracts.md?raw';
 import doorDecision from '../../docs/door-lesson-decision.md?raw';
 import persistenceDecision from '../../docs/persistence-decision.md?raw';
 import challengeSurvivalSpike from '../../docs/challenge-survival-spike.md?raw';
+import chapterOneReadabilityDogfood from '../../docs/playtest-notes/2026-09-05-chapter-1-readability-dogfood.md?raw';
 
 const requiredContractFields = [
   '- **Target duration:**',
@@ -68,5 +69,17 @@ describe('Chapter 1 mission contract document', () => {
     expect(challengeSurvivalSpike).toContain('- **Infrastructure rule:** reuse mission/scenario contracts; do not create a parallel survival run system.');
     expect(challengeSurvivalSpike).toContain('- **Pacing rule:** no 100 manual button presses; use milestone screens every 5 waves if the mode grows longer.');
     expect(challengeSurvivalSpike).toContain('- **Explicit deferrals:** no daily seed, leaderboard, meta-progression, save/resume, procedural event deck, or 100-wave chronicle in this slice.');
+  });
+
+  it('records the Chapter 1 readability dogfood pass across selectable missions', () => {
+    expect(chapterOneReadabilityDogfood).toContain('# Chapter 1 Readability Dogfood — 2026-09-05');
+    expect(chapterOneReadabilityDogfood).toContain('## Target and build');
+    expect(chapterOneReadabilityDogfood).toContain('## Mission selector smoke');
+    expect(chapterOneReadabilityDogfood).toContain('## First-move readability by mission');
+    expect(chapterOneReadabilityDogfood).toContain('## Findings');
+    expect(chapterOneReadabilityDogfood).toContain('## Suggested next slice');
+    for (const mission of chapterMissionDefinitions(1)) {
+      expect(chapterOneReadabilityDogfood).toContain(`- ${mission.title}:`);
+    }
   });
 });
