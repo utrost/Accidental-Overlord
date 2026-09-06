@@ -705,7 +705,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 28 — `hold-20` real recipe proof/control
 
-**Status:** Next candidate. Replace the skipped scaffold with honest deterministic evidence only when the simulation can run the challenge under controlled conditions.
+**Status:** Landed. The skipped scaffold is now real deterministic evidence: a staged all-tools proof uses the hidden challenge wave plan and reaches wave 8 before the Turnip Box falls, while the neglected control fails immediately. `hold-20` stays `planned` and hidden because the proof does not survive to wave 20 yet.
 
 **Question:** Can one reasonable all-tools layout survive the 20-wave contract, and can one contrasting control fail for an understandable reason?
 
@@ -729,6 +729,32 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Exit criteria:** The report contains actual `hold-20` wave rows for both recipes or an explicitly tested, named cliff that explains why the challenge remains hidden.
 
+### Slice 29 — `hold-20` wave-8 tuning/readability
+
+**Status:** Next candidate. The first real proof dies at wave 8. Tune the challenge recipe/maintenance cadence, pressure shape, or target length until the deterministic evidence either reaches wave 20 honestly or documents a smaller challenge that should replace the 20-wave premise.
+
+**Question:** Is the wave-8 cliff a balance problem, a recipe maintenance problem, or evidence that `hold-20` is too long for the current no-save greybox?
+
+**Player outcome:** None until a challenge button exists; the team gets a sharper yes/no decision about whether `hold-20` is viable without persistence.
+
+**Implementation notes:**
+
+- Start with RED assertions around the current wave-8 cliff so the next tuning change cannot hide it.
+- Prefer recipe/pressure tuning at named seams over increasing Turnip Box HP broadly.
+- Keep `hold-20` `status: planned` and hidden unless wave-20 proof and selector readability both pass.
+- If tuning suggests a shorter challenge, update the challenge doc and milestone contract instead of pretending the title is still accurate.
+
+**Files likely touched:**
+
+- `src/simulation/holdTwentyChallenge.ts`
+- `src/simulation/playtestRecipes.ts`
+- `src/simulation/playtestReport.test.ts`
+- `docs/playtest-notes/latest-balance-report.md`
+- `docs/challenge-survival-spike.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** The report names the post-tuning cliff or wave-20 success, and docs make the playable/hidden decision explicit.
+
 ## Suggested implementation order
 
 1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
@@ -737,7 +763,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–28: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, and real recipe proof/control.
+7. Slices 23–29: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, and wave-8 tuning/readability.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 
@@ -751,8 +777,8 @@ If `src/main.ts` grows too much while wiring the start screen or mission selecti
 - Browser smoke covers start, reset, compact/mobile controls touched by the slice, and console errors.
 - If public behavior changes are deployed, the live URL is cache-busted-smoked and the current hosted status docs are updated.
 
-## First concrete task
+## Current concrete task
 
-Start with **Slice 01 — Mission type and registry seam**.
+Continue from **Slice 29 — `hold-20` wave-8 tuning/readability** unless a newer decision changes priority.
 
-Do not touch `src/main.ts` yet. The first commit should only prove that the product-vision mission contract exists in code and that `Root Cellar, Allegedly` can be looked up with the expected metadata.
+Keep `hold-20` hidden until the deterministic report either reaches wave 20 honestly or documents a deliberately shorter challenge envelope.

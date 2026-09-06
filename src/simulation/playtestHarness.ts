@@ -62,6 +62,10 @@ export function runPlaytestWave(state: GameState, maxTicks = 160, mission?: Miss
       nextSpawnIndex += 1;
     }
     events.push(...updateSimulation(state, 0.35));
+    if (mission && hasPrematureMissionWin(state, mission)) {
+      state.phase = 'wave-complete';
+      removePrematureRunWonEvents(events);
+    }
   }
 
   if (mission && state.phase === 'wave-complete' && state.wave >= mission.winCondition.wavesRequired) {
@@ -78,6 +82,17 @@ export function runPlaytestWaves(state: GameState, count: number, maxTicksPerWav
     summaries.push(runPlaytestWave(state, maxTicksPerWave, mission));
   }
   return summaries;
+}
+
+function hasPrematureMissionWin(state: GameState, mission: MissionDefinition): boolean {
+  const phase: GameState['phase'] = state.phase;
+  return phase === 'run-won' && state.wave < mission.winCondition.wavesRequired;
+}
+
+function removePrematureRunWonEvents(events: SimEvent[]): void {
+  for (let index = events.length - 1; index >= 0; index -= 1) {
+    if (events[index].type === 'run-won') events.splice(index, 1);
+  }
 }
 
 function spawnPlaytestHero(state: GameState, kind: HeroContentId): void {

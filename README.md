@@ -53,7 +53,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Chapter 1 Mission Contracts](docs/chapter-1-mission-contracts.md) — concrete contracts for the six Root Cellar Accident missions before gameplay breadth.
 - [Mission Implementation Roadmap](docs/mission-implementation-roadmap.md) — active forward slice sequence for turning the seven-lesson prologue into Mission 1, then building Chapter 1.
 - [Persistence Decision](docs/persistence-decision.md) — Chapter 1 stays a save-free playtest selector for now; future persistence starts with tiny completed-mission progress, not saved dungeons.
-- [Challenge / Survival Spike](docs/challenge-survival-spike.md) — optional `hold-20` shape that reuses mission contracts and rejects a flat 100-wave button march; the registry now carries it as planned/non-playable challenge data with a tested 20-wave milestone contract and skipped report scaffold.
+- [Challenge / Survival Spike](docs/challenge-survival-spike.md) — optional `hold-20` shape that reuses mission contracts and rejects a flat 100-wave button march; the registry now carries it as planned/non-playable challenge data with a tested 20-wave milestone contract and real report probes that currently expose a wave-8 cliff.
 - [Story Direction](docs/story.md) — farmer-to-overlord premise, escalation ladder, tone, wave barks.
 - [Player Guide](docs/player-guide.md) — how to play the current greybox, read waves, and improve after failures.
 - [Current Prototype Guide](docs/current-prototype.md) — playable slice, controls, resources, structures, known limitations, testing notes.

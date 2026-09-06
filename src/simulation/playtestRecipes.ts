@@ -18,8 +18,8 @@ export type PlaytestRecipeId =
   | 'door-delay-no-door-control'
   | 'known-nuisance-success'
   | 'known-nuisance-neglected-paperwork'
-  | 'hold-20-success-scaffold'
-  | 'hold-20-control-scaffold';
+  | 'hold-20-staged-proof'
+  | 'hold-20-neglected-control';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -28,6 +28,8 @@ export type PlaytestRecipe = {
   purpose: string;
   setup: (state: GameState) => CommandResult[];
   afterWave?: (state: GameState, wave: number) => CommandResult[];
+  runWhilePlanned?: boolean;
+  maxWaves?: number;
 };
 
 export const playtestRecipes: PlaytestRecipe[] = [
@@ -143,18 +145,23 @@ export const playtestRecipes: PlaytestRecipe[] = [
     setup: state => applyKnownNuisanceNeglectedPaperworkSetup(state),
   },
   {
-    id: 'hold-20-success-scaffold',
+    id: 'hold-20-staged-proof',
     missionId: 'hold-20',
-    label: 'Challenge recipe scaffold: Hold 20 success route',
-    purpose: 'Challenge scaffold: reserves the future success recipe slot without pretending the planned challenge is playable or already balanced.',
-    setup: () => [],
+    label: 'Hold 20 staged proof',
+    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup and maintenance cadence to find the earliest real 20-wave cliff before exposing the mode.',
+    setup: state => applyKnownNuisanceSuccessSetup(state),
+    afterWave: (state, wave) => applyKnownNuisanceMaintenancePlan(state, wave),
+    runWhilePlanned: true,
+    maxWaves: 20,
   },
   {
-    id: 'hold-20-control-scaffold',
+    id: 'hold-20-neglected-control',
     missionId: 'hold-20',
-    label: 'Challenge recipe scaffold: Hold 20 failure/control route',
-    purpose: 'Challenge scaffold: reserves the future failure/control slot so the report can require contrast before a title-card button appears.',
+    label: 'Hold 20 neglected control',
+    purpose: 'Challenge control: run the all-tools challenge with no setup so the report proves obvious neglect still fails immediately.',
     setup: () => [],
+    runWhilePlanned: true,
+    maxWaves: 20,
   },
 ];
 

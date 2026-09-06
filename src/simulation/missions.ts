@@ -1,7 +1,7 @@
 import { balance } from '../content/balance';
 import type { HeroKind, Resources, WavePlan } from '../gameLogic';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
-import { holdTwentyWaveNumbers } from './holdTwentyChallenge';
+import { createHoldTwentyWavePlan, holdTwentyWaveNumbers } from './holdTwentyChallenge';
 import { createInitialGameState, type GameState } from './state';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
@@ -345,6 +345,7 @@ export function createMissionWavePlan(mission: MissionDefinition, wave: number):
     if (!heroKinds) return null;
     return { wave, heroesToSpawn: heroKinds.length, heroKinds };
   }
+  if (mission.wavePlan.kind === 'hold-20-escalation') return createHoldTwentyWavePlan(wave);
   return null;
 }
 

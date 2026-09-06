@@ -329,7 +329,7 @@ describe('mission registry', () => {
     expect(chapterMissionDefinitions(1).map(chapterMission => chapterMission.id)).not.toContain('hold-20');
     expect(playableMissionDefinitions().map(playableMission => playableMission.id)).not.toContain('hold-20');
     expect(createGameStateForMission('hold-20')).toBeNull();
-    expect(createMissionWavePlan(mission!, 1)).toBeNull();
+    expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter', 'thief'] });
   });
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {

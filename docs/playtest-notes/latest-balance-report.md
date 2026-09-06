@@ -162,15 +162,22 @@ Status: planned · Planned waves: 20 · Recipes: 2
 
 ### Recipe purposes
 
-- **Challenge recipe scaffold: Hold 20 success route** (`hold-20-success-scaffold`): Challenge scaffold: reserves the future success recipe slot without pretending the planned challenge is playable or already balanced.
-- **Challenge recipe scaffold: Hold 20 failure/control route** (`hold-20-control-scaffold`): Challenge scaffold: reserves the future failure/control slot so the report can require contrast before a title-card button appears.
+- **Hold 20 staged proof** (`hold-20-staged-proof`): Challenge proof probe: reuse the Chapter 1 finale setup and maintenance cadence to find the earliest real 20-wave cliff before exposing the mode.
+- **Hold 20 neglected control** (`hold-20-neglected-control`): Challenge control: run the all-tools challenge with no setup so the report proves obvious neglect still fails immediately.
 
 ### Wave summaries
 
 | Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
 |---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 success route | - | - | planned — hold-20 remains planned/non-playable until deterministic recipes are proven | - | - | - | - | - | - | - | no wave run |
-| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 failure/control route | - | - | planned — hold-20 remains planned/non-playable until deterministic recipes are proven | - | - | - | - | - | - | - | no wave run |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 1 | F1 T1 | wave-complete | 20 | 17 | 1 | 21 | 1 | 1 | 0 | hero-escaped×1, trap-triggered×1, door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 2 | F1 S1 | wave-complete | 20 | 21 | 1 | 25 | 1 | 1 | 0 | hero-escaped×1, trap-triggered×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 3 | F1 T1 S1 | wave-complete | 20 | 26 | 2 | 29 | 2 | 1 | 1 | hero-escaped×1, trap-triggered×2, door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 4 | F1 T1 I1 | wave-complete | 20 | 34 | 2 | 37 | 2 | 1 | 1 | hero-escaped×1, trap-triggered×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 5 | F1 T1 S1 I1 | wave-complete | 20 | 38 | 1 | 45 | 1 | 3 | 1 | hero-escaped×3, trap-triggered×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 6 | F2 T1 | wave-complete | 20 | 50 | 4 | 52 | 3 | 0 | 2 | door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 7 | F2 T1 S1 | wave-complete | 20 | 51 | 5 | 58 | 1 | 3 | 3 | hero-escaped×3, door-opened×1 |
+| Hold Twenty, Unfortunately | Hold 20 staged proof | 8 | F1 T1 S1 I1 | game-over | 0 | 48 | 5 | 63 | 0 | 2 | 4 | heart-damaged×20, hero-escaped×2, door-opened×1, evidence-inspected×1 |
+| Hold Twenty, Unfortunately | Hold 20 neglected control | 1 | F1 T1 | game-over | 0 | 24 | 12 | 14 | 0 | 0 | 0 | heart-damaged×20 |
 
 ## Reading the table
 
@@ -186,5 +193,5 @@ Status: planned · Planned waves: 20 · Recipes: 2
 - Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 - Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.
 - Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.
-- `hold-20` challenge recipes are scaffolded but intentionally skipped while the mission remains planned/non-playable; do not treat an empty challenge table as a passed 20-wave run.
+- The staged proof currently reaches wave 8 before the Turnip Box falls, while the neglected control fails immediately; keep the challenge hidden and tune the wave-8 cliff before UI exposure.
 
