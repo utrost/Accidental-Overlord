@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { createChallengeMilestoneOverlayView } from './challengeMilestoneView';
 
 describe('challenge milestone overlay view model', () => {
-  it('turns hold-20 milestone data into short continue cards', () => {
+  it('turns hold-20 milestone data into short story recap cards', () => {
     expect(createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 5, compact: false })).toEqual({
-      eyebrow: 'CHALLENGE MILESTONE',
+      eyebrow: 'RUMOR RECAP',
       title: 'Complaint received',
       subtitle: 'Hold Twenty, Unfortunately · Wave 5/20 held',
       body: [
-        'Jan has been informed that his cellar now has hours. Continue without opening a shop.',
-        'Next: repair, rearm, and start wave 6 when ready.',
+        'World: the village now believes Jan’s cellar has opening hours.',
+        'Jan: suspects the turnip crate label was too formal.',
+        'Next: mixed parties are coming. Repair the route, rearm traps, and keep Treasury bait defended.',
       ],
       buttonLabel: 'CONTINUE TO WAVE 6',
       terminal: false,
@@ -18,7 +19,30 @@ describe('challenge milestone overlay view model', () => {
     });
   });
 
-  it('uses terminal copy for the final hold-20 milestone and stays compact enough for phone cards', () => {
+  it('uses a four-beat story escalation across hold-20 milestone screens', () => {
+    const wave10 = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 10, compact: false });
+    const wave15 = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 15, compact: false });
+    const wave20 = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 20, compact: false });
+
+    expect(wave10?.body.join('\n')).toContain('maintained hostile agricultural facility');
+    expect(wave10?.body.join('\n')).toContain('spare rats');
+    expect(wave15?.body.join('\n')).toContain('A municipal file now exists');
+    expect(wave15?.body.join('\n')).toContain('Guard evidence routes');
+    expect(wave20?.body.join('\n')).toContain('officially a known nuisance');
+    expect(wave20?.body.join('\n')).toContain('The turnips are safe');
+  });
+
+  it('keeps compact recap cards short enough for phone cards', () => {
+    for (const completedWave of [5, 10, 15, 20]) {
+      const view = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave, compact: true });
+      expect(view).not.toBeNull();
+      expect(view!.eyebrow).toBe('RUMOR RECAP');
+      expect(view!.body).toHaveLength(3);
+      expect(view!.body.join('\n').length).toBeLessThanOrEqual(230);
+    }
+  });
+
+  it('uses terminal copy for the final hold-20 milestone', () => {
     const view = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 20, compact: true });
 
     expect(view).not.toBeNull();
@@ -28,7 +52,6 @@ describe('challenge milestone overlay view model', () => {
       buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
       terminal: true,
     });
-    expect(view!.body.join('\n').length).toBeLessThanOrEqual(180);
   });
 
   it('returns null for non-challenge waves and unknown missions', () => {

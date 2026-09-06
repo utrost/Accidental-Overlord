@@ -31,7 +31,7 @@ The challenge should be represented as mission/scenario data, roughly:
   startingLayout: 'chapter-one-finale-cellar',
   startingResources: { loot: 24, materials: 12, rumor: 14 },
   initialUnlockedActions: 'chapter-one-all-tools',
-  wavePlan: 'hold-20-escalation', // tested contract exists; runtime uses milestone cards
+  wavePlan: 'hold-20-escalation', // tested contract exists; runtime uses Rumor Recap cards
   winCondition: 'survive-planned-waves',
   lossCondition: 'turnip-box-destroyed',
 }
@@ -50,7 +50,7 @@ This means future code should extend the current mission registry and wave-plan 
 - Waves 16-20: finale-style mixed waves; no boss required for the first challenge.
 - Milestone 20: terminal success card and deterministic run summary.
 
-Milestones are important because a long mode without breaks becomes twenty repeated `WAVE` presses. The milestone cards should be short, skippable, and mission-aware.
+Milestones are important because a long mode without breaks becomes twenty repeated `WAVE` presses. The milestone cards are now short **Rumor Recap** screens: each says what the world believes, what Jan thinks, and what maintenance problem comes next.
 
 ## Player-facing contract
 
@@ -86,6 +86,6 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 ## Consequences
 
 - **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` has moved from placeholder/proof into a playable optional Challenge entry.
-- The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, milestone cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
+- The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, Rumor Recap cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
 - The staged proof reaches wave 20 with HP remaining, and the runtime now exposes that same 20-wave envelope through selector and milestone presentation.
 - Broader survival/chronicle systems remain deferred until real play feedback justifies them.

@@ -632,7 +632,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 25 — Challenge/survival design spike
 
-**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md), then promoted through proof/tuning into a playable Challenge entry. Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet. The registry now contains `hold-20` as `chapter: 'challenge'`, `status: 'playable'`, with a 20-wave win target and runtime milestone cards.
+**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md), then promoted through proof/tuning into a playable Challenge entry. Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet. The registry now contains `hold-20` as `chapter: 'challenge'`, `status: 'playable'`, with a 20-wave win target and runtime Rumor Recap cards.
 
 **Question:** What optional post-Chapter-1 mode can reuse missions without becoming 100 flat waves?
 
@@ -785,7 +785,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 31 — `hold-20` selector/runtime milestone presentation
 
-**Status:** Landed. Deterministic evidence proved the 20-wave envelope, so `hold-20` is now startable through an explicitly labeled `START HOLD 20` Challenge affordance. Runtime uses mission-specific win-wave options so the challenge no longer ends at the seven-wave prologue boundary, and `src/ui/challengeMilestoneView.ts` presents milestone cards after waves 5/10/15/20 without adding save/resume or broader survival systems.
+**Status:** Landed. Deterministic evidence proved the 20-wave envelope, so `hold-20` is now startable through an explicitly labeled `START HOLD 20` Challenge affordance. Runtime uses mission-specific win-wave options so the challenge no longer ends at the seven-wave prologue boundary, and `src/ui/challengeMilestoneView.ts` presents milestone pauses after waves 5/10/15/20 without adding save/resume or broader survival systems.
 
 **Question:** Can `hold-20` be exposed as a small optional Challenge button without crowding the title card, confusing it with Chapter 1 progression, or implying save/resume/leaderboard systems that do not exist?
 
@@ -811,6 +811,33 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Exit criteria:** Met locally for this slice: `hold-20` is startable only through an explicitly labeled Challenge affordance, six Chapter 1 mission buttons remain distinct, milestone copy appears after waves 5/10/15/20, and docs do not imply persistence or broader survival systems.
 
+### Slice 32 — `hold-20` Rumor Recap cards
+
+**Status:** Landed. The existing every-five-wave Challenge milestone pauses now tell the 1–20 escalation as compact story-dialogue cards. Each card has three tested beats — what the world believes, what Jan thinks, and what the player should maintain next — so the challenge feels like a rising misunderstanding instead of twenty repeated `WAVE` presses.
+
+**Question:** Can the `hold-20` story be told through safe-pause recap screens without adding dialogue trees, cutscenes, persistence, or a broader narrative system?
+
+**Player outcome:** After waves 5/10/15/20, the player sees the world reclassify Jan's cellar from complaint to maintained hostile farm room to municipal file to official known nuisance, while the practical next-step text still teaches maintenance.
+
+**Implementation notes:**
+
+- Keep story delivery renderer-free in `src/ui/challengeMilestoneView.ts`.
+- Reuse the already-wired Challenge milestone overlay rather than adding a second modal stack.
+- Keep compact cards to three short body lines so phone layout remains viable.
+- Keep broader story systems, dialogue history, unlocks, and persistence out of scope.
+
+**Files touched:**
+
+- `src/ui/challengeMilestoneView.ts`
+- `src/ui/challengeMilestoneView.test.ts`
+- `docs/story.md`
+- `docs/current-prototype.md`
+- `docs/challenge-survival-spike.md`
+- `docs/architecture.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** Rumor Recap cards appear for waves 5/10/15/20, compact copy stays bounded, full tests/build pass, and a browser smoke verifies a recap card does not crowd the phone-sized overlay.
+
 ## Suggested implementation order
 
 1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
@@ -819,7 +846,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–31: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, wave-8 tuning/readability, wave-16 finale-band tuning, and challenge selector/runtime milestone presentation.
+7. Slices 23–32: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, wave-8 tuning/readability, wave-16 finale-band tuning, challenge selector/runtime milestone presentation, and Rumor Recap cards.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 
@@ -837,4 +864,4 @@ If `src/main.ts` grows too much while wiring the start screen or mission selecti
 
 Continue from the next small post-challenge-exposure readability/playtest slice unless a newer decision changes priority.
 
-Do not broaden `hold-20` into save/resume, daily seeds, leaderboards, or a 100-wave chronicle. The next work should be evidence-led: browser/phone play the no-save challenge, then fix selector density, milestone readability, or late-wave guidance issues that the smoke/playtest actually exposes.
+Do not broaden `hold-20` into save/resume, daily seeds, leaderboards, or a 100-wave chronicle. The next work should be evidence-led: browser/phone play the no-save challenge, then fix selector density, recap-card readability, or late-wave guidance issues that the smoke/playtest actually exposes.

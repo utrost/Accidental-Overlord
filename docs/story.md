@@ -82,12 +82,22 @@ Current lightweight delivery surfaces:
 
 - The title/start card names Jan Janssen, frames the root-cellar misunderstanding before any map clicks are active, and makes the first task Jan's Turnip Box rather than an abstract objective.
 - The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement. Selected missions can swap that seam into mission-specific first-step guidance: Mission 2 introduces **Visible Wealth Was A Mistake** with reachable Treasury bait, Mission 3 introduces **Suspicious Floor Technology** with a Spike Trap, nearby rat, and rearm reminder, Mission 4 introduces **Municipal Dungeon Rating** with evidence targets, citation Rumor, and paperwork escape risk, Mission 5 introduces **Door With Aspirations** with route-safe Door delay, and Mission 6 introduces **Known Nuisance** as the combined Chapter 1 incident.
+- `hold-20` now uses its every-five-wave milestone pauses as **Rumor Recap** cards. These are not cutscenes or dialogue trees; they are short safe-pause story screens with three jobs: what the world believes, what Jan thinks, and what the player should maintain next.
 - One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
 - A greed title that changes with thresholds.
 - End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed; selected mission endings can talk about the active lesson instead of the generic prologue.
 - Terminal win/loss restart cards reuse that ending tone, mention Jan directly, and can now switch to active-mission copy when a mission was selected.
+
+## `hold-20` recap-dialogue spine
+
+The optional twenty-wave Challenge tells the Chapter 1 escalation in four tiny cards:
+
+- **Wave 5 — Complaint received:** the village now believes Jan's cellar has opening hours; Jan blames an overly formal turnip label; the player is nudged to repair, rearm, and keep Treasury bait defended.
+- **Wave 10 — Planning card, not a shop:** survivors report a maintained hostile agricultural facility; Jan starts keeping spare rats and a list of things heroes step on; the player is told that maintenance and escape prevention now matter.
+- **Wave 15 — Administratively famous:** a municipal file exists, with tabs; Jan learns that doors, traps, and rats count as infrastructure; the player is told to guard evidence routes before the final complaints.
+- **Wave 20 — Twenty held, unfortunately:** the cellar is officially a known nuisance; the turnips are safe and Jan remains legally confused; the card resolves the challenge without pretending it became a 100-wave chronicle.
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
 

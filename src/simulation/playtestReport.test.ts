@@ -119,7 +119,7 @@ describe('playtest balance report', () => {
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 1 | F1 T1 | wave-complete | 20 |');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 neglected control | 1 | F1 T1 | game-over |');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 20 | F2 T2 S1 I1 | run-won |');
-    expect(report).toContain('The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; the challenge is now startable through the save-free selector with milestone cards every five waves.');
+    expect(report).toContain('The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; the challenge is now startable through the save-free selector with Rumor Recap cards every five waves.');
     expect(report).not.toContain('planned — hold-20 remains planned/non-playable until deterministic recipes are proven');
     expect(report).toContain('Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');

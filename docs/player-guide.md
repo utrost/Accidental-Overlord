@@ -27,7 +27,7 @@ Playable missions:
 
 Optional challenge:
 
-- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with milestone cards after waves 5, 10, 15, and 20. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
+- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with **Rumor Recap** cards after waves 5, 10, 15, and 20. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
 
 ## Start the prototype locally
 
