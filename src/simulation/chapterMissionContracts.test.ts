@@ -5,6 +5,7 @@ import doorDecision from '../../docs/door-lesson-decision.md?raw';
 import persistenceDecision from '../../docs/persistence-decision.md?raw';
 import challengeSurvivalSpike from '../../docs/challenge-survival-spike.md?raw';
 import chapterOneReadabilityDogfood from '../../docs/playtest-notes/2026-09-05-chapter-1-readability-dogfood.md?raw';
+import playerGuide from '../../docs/player-guide.md?raw';
 
 const requiredContractFields = [
   '- **Target duration:**',
@@ -81,5 +82,17 @@ describe('Chapter 1 mission contract document', () => {
     for (const mission of chapterMissionDefinitions(1)) {
       expect(chapterOneReadabilityDogfood).toContain(`- ${mission.title}:`);
     }
+  });
+
+  it('keeps the player guide aligned with selectable Chapter 1 missions and planned challenges', () => {
+    expect(playerGuide).toContain('# Player Guide');
+    expect(playerGuide).toContain('## Pick a mission');
+    expect(playerGuide).toContain('Save-free Chapter 1 selector');
+    for (const mission of chapterMissionDefinitions(1)) {
+      expect(playerGuide).toContain(`**${mission.title}**`);
+    }
+    expect(playerGuide).toContain('**Hold Twenty, Unfortunately** is planned challenge data only');
+    expect(playerGuide).toContain('There is no `HOLD 20` button yet');
+    expect(playerGuide).toContain('no save games or persistent mission unlocks');
   });
 });

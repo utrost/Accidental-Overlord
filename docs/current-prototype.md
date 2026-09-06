@@ -64,6 +64,7 @@ Desktop:
 
 - `D` — Dig mode (dig connected rock only)
 - `V` — Seal mode (close redundant plain corridors for 2 Materials; Turnip route must remain reachable)
+- `B` — Door mode (build closed route valves for 2 Materials; thieves and veteran fighters can open them)
 - `R` — Rat placement mode
 - `S` — Spike Trap placement mode
 - `G` — Guard Zone mode
@@ -76,11 +77,12 @@ Desktop:
 - `SPACE` while the title card is visible — dismiss/start without also starting a wave
 - `H` — spawn one hero for quick testing
 - `C` — ask to discard the current no-save run; press `C` again to confirm while a run is in progress
+- `M` — mute/unmute generated audio cues
 
 Mobile/compact uses a two-row command tray instead of exposing every action as a permanent bottom button:
 
 - Top-level tabs: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
-- `BUILD` opens direct action chips: `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
+- `BUILD` opens direct action chips as they are unlocked: `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`.
 - `MON` opens the monster chip: `RAT`.
 - `INFO` opens map navigation/inspection support: `PAN`.
 - `WAVE` is guarded by a confirmation tap in prep/wave-complete phases: first tap asks `Start the next wave?`, second tap opens that wave's mechanic splash if one has not been shown yet, and the splash button/next `WAVE` starts the wave.
@@ -109,7 +111,7 @@ Flexible currency from defeated heroes and aftermath rewards. Digging currently 
 
 ### Materials
 
-Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zones, and Spike Traps cost Materials.
+Construction resource. Digging rock produces Materials. Treasury, Lair, Guard Zones, Spike Traps, Doors, rearming, and sealing redundant corridors cost Materials.
 
 ### Rumor
 

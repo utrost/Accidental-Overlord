@@ -20,7 +20,7 @@ npm run dev
 
 Open the Vite URL, usually `http://localhost:5173/`.
 
-New players should start with the [Player Guide](docs/player-guide.md). It explains the current objective, first-wave recipe, resources, structures, hero roles, and how to diagnose failed waves.
+New players should start with the [Player Guide](docs/player-guide.md). It explains the current save-free Chapter 1 selector, six playable greybox missions, resources, structures, hero roles, and how to diagnose failed waves.
 
 Controls:
 - `D` — dig mode; click/drag rock tiles adjacent to existing corridors/rooms to carve connected corridors.
