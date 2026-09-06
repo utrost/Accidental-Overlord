@@ -632,7 +632,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 25 — Challenge/survival design spike
 
-**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md), then given a planned registry placeholder. Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet. The registry now contains `hold-20` as `chapter: 'challenge'`, `status: 'planned'`, with a 20-wave win target and no playable runtime state.
+**Status:** Landed in [Challenge / Survival Spike](challenge-survival-spike.md), then promoted through proof/tuning into a playable Challenge entry. Proposal: `hold-20` is the first optional challenge shape, still mission/scenario-shaped, with milestones every 5 waves and no daily seed, leaderboard, save/resume, procedural deck, or 100-wave chronicle yet. The registry now contains `hold-20` as `chapter: 'challenge'`, `status: 'playable'`, with a 20-wave win target and runtime milestone cards.
 
 **Question:** What optional post-Chapter-1 mode can reuse missions without becoming 100 flat waves?
 
@@ -656,7 +656,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 26 — `hold-20` wave-plan contract
 
-**Status:** Landed. `src/simulation/holdTwentyChallenge.ts` defines exactly 20 deterministic waves, stage labels for recap/maintenance/rumor/finale pressure, milestone breaks after waves 5/10/15/20, terminal wave-20 copy, and no boss. `hold-20` remains hidden/non-playable until success/control recipes and report grouping exist.
+**Status:** Landed. `src/simulation/holdTwentyChallenge.ts` defines exactly 20 deterministic waves, stage labels for recap/maintenance/rumor/finale pressure, milestone breaks after waves 5/10/15/20, terminal wave-20 copy, and no boss. This contract now feeds the playable no-save Challenge runtime.
 
 **Question:** Can a longer Chapter 1 challenge be specified as mission data before runtime survival UI exists?
 
@@ -666,7 +666,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 - Add a renderer-free `hold-20` wave-plan/milestone helper instead of adding a separate survival runner.
 - Assert exactly 20 waves and milestone breaks after waves 5, 10, 15, and 20.
-- Keep `createGameStateForMission('hold-20')` returning `null` until deterministic success/control recipes prove the mode can be presented honestly.
+- Keep `createGameStateForMission('hold-20')` returning `null` until deterministic success/control recipes prove the mode can be presented honestly; after Slice 31 it returns a normal challenge initial state.
 - Do not add a title-card challenge button in this slice.
 
 **Files likely touched:**
@@ -758,7 +758,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 30 — `hold-20` wave-16 finale-band tuning
 
-**Status:** Landed. Final-band pressure was reduced at waves 16–19, and the staged recipe now adds late-route traps/guard/rats after wave 15 plus rearm maintenance through wave 19. The deterministic report reaches wave 20 with HP remaining, while the neglected control still fails immediately. `hold-20` stays `planned` and hidden because selector density and runtime milestone presentation are not exposed yet.
+**Status:** Landed. Final-band pressure was reduced at waves 16–19, and the staged recipe now adds late-route traps/guard/rats after wave 15 plus rearm maintenance through wave 19. The deterministic report reaches wave 20 with HP remaining, while the neglected control still fails immediately. This provided the evidence needed for the later selector/runtime exposure slice.
 
 **Question:** Is the wave-16 cliff a final-band balance problem, a missing late-run maintenance mechanic, or proof that the current no-save greybox should stop at 15 waves? Current answer: mixed but solvable. The final band needed less stacked pressure and a visible late-maintenance step; the 20-wave envelope is now plausible in deterministic evidence.
 
@@ -768,7 +768,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 - Started with RED assertions around the current wave-16 cliff.
 - Preferred named finale-band pressure/maintenance tuning over increasing Turnip Box HP broadly.
-- Kept `hold-20` `status: planned` and hidden even after wave-20 proof.
+- Kept `hold-20` `status: planned` and hidden at this slice boundary even after wave-20 proof.
 - Left save/resume, daily seeds, leaderboards, meta-progression, and 100-wave chronicle systems out of scope.
 
 **Files likely touched:**
@@ -785,7 +785,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 31 — `hold-20` selector/runtime milestone presentation
 
-**Status:** Next candidate. Deterministic evidence now proves the 20-wave envelope, but the challenge is still not startable and milestone cards are not wired into runtime presentation.
+**Status:** Landed. Deterministic evidence proved the 20-wave envelope, so `hold-20` is now startable through an explicitly labeled `START HOLD 20` Challenge affordance. Runtime uses mission-specific win-wave options so the challenge no longer ends at the seven-wave prologue boundary, and `src/ui/challengeMilestoneView.ts` presents milestone cards after waves 5/10/15/20 without adding save/resume or broader survival systems.
 
 **Question:** Can `hold-20` be exposed as a small optional Challenge button without crowding the title card, confusing it with Chapter 1 progression, or implying save/resume/leaderboard systems that do not exist?
 
@@ -809,7 +809,7 @@ The next work should not add a new hero or monster first. It should add the miss
 - `docs/current-prototype.md`
 - `docs/roadmap.md`
 
-**Exit criteria:** `hold-20` is startable only through an explicitly labeled Challenge affordance, six Chapter 1 mission buttons remain readable, milestone copy appears after waves 5/10/15/20, and docs do not imply persistence or broader survival systems.
+**Exit criteria:** Met locally for this slice: `hold-20` is startable only through an explicitly labeled Challenge affordance, six Chapter 1 mission buttons remain distinct, milestone copy appears after waves 5/10/15/20, and docs do not imply persistence or broader survival systems.
 
 ## Suggested implementation order
 
@@ -835,6 +835,6 @@ If `src/main.ts` grows too much while wiring the start screen or mission selecti
 
 ## Current concrete task
 
-Continue from **Slice 31 — `hold-20` selector/runtime milestone presentation** unless a newer decision changes priority.
+Continue from the next small post-challenge-exposure readability/playtest slice unless a newer decision changes priority.
 
-Keep `hold-20` hidden until the selector affordance and milestone runtime presentation are tested and browser-smoked; do not broaden into save/resume, daily seeds, leaderboards, or 100-wave chronicle systems.
+Do not broaden `hold-20` into save/resume, daily seeds, leaderboards, or a 100-wave chronicle. The next work should be evidence-led: browser/phone play the no-save challenge, then fix selector density, milestone readability, or late-wave guidance issues that the smoke/playtest actually exposes.

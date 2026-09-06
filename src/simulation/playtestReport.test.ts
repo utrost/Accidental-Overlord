@@ -113,13 +113,13 @@ describe('playtest balance report', () => {
     expect(report).toContain('| Known Nuisance | Mission 6 finale success | 5 | F1 T1 S1 I1 | run-won |');
     expect(report).toContain('Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.');
     expect(report).toContain('## Challenge — Hold Twenty, Unfortunately (`hold-20`)');
-    expect(report).toContain('Status: planned · Planned waves: 20 · Recipes: 2');
+    expect(report).toContain('Status: playable · Planned waves: 20 · Recipes: 2');
     expect(report).toContain('Hold 20 staged proof');
     expect(report).toContain('Hold 20 neglected control');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 1 | F1 T1 | wave-complete | 20 |');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 neglected control | 1 | F1 T1 | game-over |');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 20 | F2 T2 S1 I1 | run-won |');
-    expect(report).toContain('The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; keep the challenge hidden until selector density and runtime milestone presentation are proven.');
+    expect(report).toContain('The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; the challenge is now startable through the save-free selector with milestone cards every five waves.');
     expect(report).not.toContain('planned — hold-20 remains planned/non-playable until deterministic recipes are proven');
     expect(report).toContain('Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');

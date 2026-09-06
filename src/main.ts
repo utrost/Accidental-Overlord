@@ -32,7 +32,7 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
-import { chapterMissionDefinitions, createMissionWavePlan, getMission, resolveMissionUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
+import { createMissionWavePlan, getMission, playableMissionDefinitions, resolveMissionUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
 import { resolveSpawnObjective } from './simulation/objectives';
 import { updateSimulation } from './simulation/updateSimulation';
 import { createWaveTargetPressure } from './simulation/waveTargetPressure';
@@ -49,6 +49,7 @@ import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hud
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMechanicIntroView, shouldShowMechanicIntro } from './ui/mechanicIntroView';
+import { createChallengeMilestoneOverlayView } from './ui/challengeMilestoneView';
 import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, isModeUnlocked, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
@@ -261,7 +262,13 @@ class GameScene extends Phaser.Scene {
 
   update(_: number, deltaMs: number) {
     const state = this.toSimulationState();
-    const events = updateSimulation(state, deltaMs / 1000);
+    const activeMission = this.currentMission();
+    const events = updateSimulation(state, deltaMs / 1000, activeMission ? {
+      winWave: activeMission.winCondition.wavesRequired,
+      winMessage: activeMission.id === 'hold-20'
+        ? 'Twenty held. Jan remains legally confused. Press C or RESET.'
+        : undefined,
+    } : undefined);
 
     this.phase = state.phase;
     this.heartHp = state.heartHp;
@@ -271,6 +278,7 @@ class GameScene extends Phaser.Scene {
     this.rats = state.creatures as Rat[];
 
     this.applySimulationEvents(events);
+    this.showChallengeMilestoneOverlayIfReady(events);
     this.updateHud();
   }
   private handlePointer(pointer: Phaser.Input.Pointer) {
@@ -1018,6 +1026,54 @@ class GameScene extends Phaser.Scene {
     });
   }
 
+  private showChallengeMilestoneOverlayIfReady(events: SimEvent[]) {
+    const completed = events.find((event): event is Extract<SimEvent, { type: 'wave-complete' }> => event.type === 'wave-complete');
+    if (!completed) return;
+    const view = createChallengeMilestoneOverlayView({ missionId: this.activeMissionId, completedWave: completed.wave, compact: this.isCompact() });
+    if (!view) return;
+
+    this.clearTitleOverlay();
+    const compact = this.isCompact();
+    this.titleOverlayAction = view.terminal ? 'reset' : 'start-wave';
+    this.titleOverlayVisible = true;
+    this.setBackgroundHudVisible(!view.suppressBackgroundHud);
+
+    const width = compact ? this.uiWidth() - 28 : Math.min(600, this.uiWidth() - 80);
+    const x = this.scale.width / 2;
+    const y = compact ? 72 : 110;
+    const cardHeight = compact ? 360 : 400;
+    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
+      .setScrollFactor(0).setDepth(20_000).setInteractive();
+    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.95)
+      .setStrokeStyle(2, 0xffd08a, 0.9).setScrollFactor(0).setDepth(20_001);
+    const eyebrow = this.add.text(x, y + 18, view.eyebrow, {
+      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#dbc392', align: 'center', fixedWidth: width - 36,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const title = this.add.text(x, y + (compact ? 44 : 48), view.title, {
+      fontFamily: 'monospace', fontSize: compact ? '21px' : '30px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
+      wordWrap: { width: width - 32 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const subtitle = this.add.text(x, y + (compact ? 92 : 106), view.subtitle, {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 44,
+      wordWrap: { width: width - 44 },
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const body = this.add.text(x, y + (compact ? 144 : 162), view.body.join('\n\n'), {
+      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 56,
+      wordWrap: { width: width - 56 },
+      lineSpacing: compact ? 4 : 6,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
+    const button = this.add.text(x, y + cardHeight - 64, view.buttonLabel, {
+      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
+      align: 'center', fixedWidth: width - 74,
+    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
+    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      pointer.event.stopPropagation();
+      this.activateTitleOverlayAction();
+    });
+    this.titleOverlay = [backdrop, card, eyebrow, title, subtitle, body, button];
+    this.cameras.main.ignore(this.titleOverlay);
+  }
+
   private showMechanicIntroOverlay(wave: number) {
     this.clearTitleOverlay();
     const compact = this.isCompact();
@@ -1070,7 +1126,7 @@ class GameScene extends Phaser.Scene {
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
     const compact = this.isCompact();
-    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: chapterMissionDefinitions(1), mission: this.currentMission() });
+    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: playableMissionDefinitions(), mission: this.currentMission() });
     this.titleOverlayAction = view.action;
     this.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
@@ -1090,16 +1146,17 @@ class GameScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 42,
       wordWrap: { width: width - 42 },
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const body = this.add.text(x, y + (compact ? 120 : 145), view.body.join('\n'), {
+    const body = this.add.text(x, y + (compact ? 100 : 145), view.body.join('\n'), {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 54,
       wordWrap: { width: width - 54 },
       lineSpacing: compact ? 5 : 8,
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
     const buttonViews = view.missionButtons ?? [];
-    const missionButtonTop = y + cardHeight - 70 - Math.max(0, buttonViews.length - 1) * 40;
+    const missionButtonSpacing = compact ? 34 : 40;
+    const missionButtonTop = y + cardHeight - 58 - Math.max(0, buttonViews.length - 1) * missionButtonSpacing;
     const buttons = buttonViews.length > 0
       ? buttonViews.map((buttonView, index) => {
-          const button = this.add.text(x, missionButtonTop + index * 40, buttonView.label, {
+          const button = this.add.text(x, missionButtonTop + index * missionButtonSpacing, buttonView.label, {
             fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: buttonView.primary ? '#ffd08a' : '#dbc392', padding: { x: 14, y: 8 },
             align: 'center', fixedWidth: width - 70,
           }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
@@ -1138,7 +1195,9 @@ class GameScene extends Phaser.Scene {
             ? 'Mission 5: build one Door on a redundant route, station rats nearby, and treat opened Doors as delayed trouble.'
             : mission?.id === 'known-nuisance'
               ? 'Mission 6: combine budget bait, Door delay, trap damage, and paperwork interception. This is how a misunderstanding gets minutes.'
-              : mission
+              : mission?.id === 'hold-20'
+                ? 'Challenge: hold 20 waves with all Chapter 1 tools. Milestone cards pause after waves 5, 10, 15, and 20.'
+                : mission
             ? `Mission started: ${mission.title}. Dig, place rats, then press SPACE or WAVE when ready.`
             : 'Dig, place rats, then press SPACE or WAVE when ready.';
     this.redrawTiles();

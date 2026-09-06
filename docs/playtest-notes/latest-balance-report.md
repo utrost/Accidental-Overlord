@@ -158,11 +158,11 @@ Status: playable · Planned waves: 5 · Recipes: 2
 
 ## Challenge — Hold Twenty, Unfortunately (`hold-20`)
 
-Status: planned · Planned waves: 20 · Recipes: 2
+Status: playable · Planned waves: 20 · Recipes: 2
 
 ### Recipe purposes
 
-- **Hold 20 staged proof** (`hold-20-staged-proof`): Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the first fifteen hidden challenge waves before exposing the mode.
+- **Hold 20 staged proof** (`hold-20-staged-proof`): Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the exposed no-save 20-wave challenge envelope.
 - **Hold 20 neglected control** (`hold-20-neglected-control`): Challenge control: run the all-tools challenge with no setup so the report proves obvious neglect still fails immediately.
 
 ### Wave summaries
@@ -205,5 +205,5 @@ Status: planned · Planned waves: 20 · Recipes: 2
 - Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 - Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.
 - Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.
-- The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; keep the challenge hidden until selector density and runtime milestone presentation are proven.
+- The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; the challenge is now startable through the save-free selector with milestone cards every five waves.
 

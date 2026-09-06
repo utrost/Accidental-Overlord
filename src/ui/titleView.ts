@@ -29,6 +29,9 @@ export type TitleOverlayInput = {
 };
 
 export function createTitleOverlayView({ phase, compact, missions, mission }: TitleOverlayInput): TitleOverlayView {
+  if (mission?.id === 'hold-20' && (phase === 'run-won' || phase === 'game-over')) {
+    return createHoldTwentyTerminalCard(phase);
+  }
   if (mission?.id === 'visible-wealth-was-a-mistake' && (phase === 'run-won' || phase === 'game-over')) {
     return createVisibleWealthTerminalCard(phase);
   }
@@ -128,6 +131,35 @@ function createVisibleWealthTerminalCard(phase: GamePhase): TitleOverlayView {
   };
 }
 
+function createHoldTwentyTerminalCard(phase: GamePhase): TitleOverlayView {
+  if (phase === 'run-won') {
+    return {
+      title: 'Twenty held, unfortunately',
+      subtitle: 'Hold Twenty survived without becoming a chronicle.',
+      body: [
+        'The cellar held twenty waves. Jan remains legally confused.',
+        'Reset for another incident before someone suggests wave 100.',
+      ],
+      buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
+      action: 'reset',
+      backdropAlpha: 0.82,
+      suppressBackgroundHud: true,
+    };
+  }
+
+  return {
+    title: 'Hold Twenty lost',
+    subtitle: 'The long test found a weak seam in the cellar paperwork.',
+    body: [
+      'Reset and try a sturdier route, more Lair capacity, and better trap maintenance.',
+    ],
+    buttonLabel: 'RESET AND TRY AGAIN',
+    action: 'reset',
+    backdropAlpha: 0.82,
+    suppressBackgroundHud: true,
+  };
+}
+
 function createMissionButtons(missions: readonly MissionDefinition[]): TitleMissionButton[] {
   return missions
     .filter(mission => mission.status === 'playable')
@@ -140,6 +172,7 @@ function createMissionButtons(missions: readonly MissionDefinition[]): TitleMiss
 
 function createMissionButtonLabel(mission: MissionDefinition, index: number): string {
   if (index === 0) return 'START PROLOGUE';
+  if (mission.id === 'hold-20') return 'START HOLD 20';
   if (mission.id === 'municipal-dungeon-rating') return 'START MUNICIPAL RATING';
   if (mission.id === 'door-with-aspirations') return 'START DOOR ASPIRATIONS';
   if (mission.id === 'known-nuisance') return 'START KNOWN NUISANCE';
@@ -148,8 +181,10 @@ function createMissionButtonLabel(mission: MissionDefinition, index: number): st
 
 function createMissionStartBody(missions: readonly MissionDefinition[], compact: boolean): string[] {
   const playableMissions = missions.filter(mission => mission.status === 'playable');
+  const playableChallenges = playableMissions.filter(mission => mission.chapter === 'challenge');
+  const playableChapterMissions = playableMissions.filter(mission => mission.chapter !== 'challenge');
   const playable = playableMissions[0] ?? missions[0];
-  const nextPlayableMissions = playableMissions.filter(mission => mission.id !== playable.id);
+  const nextPlayableMissions = playableChapterMissions.filter(mission => mission.id !== playable.id);
   const locked = missions.filter(mission => mission.status !== 'playable');
   const duration = `${playable.targetDurationMinutes.min}–${playable.targetDurationMinutes.max} min`;
 
@@ -157,7 +192,8 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
     if (nextPlayableMissions.length >= 5 && locked.length === 0) {
       return [
         'No saves. Jan\'s Turnip Box: still turnips.',
-        `▶ Prologue · 5 more · Finale`,
+        '▶ Prologue · 5 more · Finale',
+        ...(playableChallenges.length > 0 ? ['Challenge: Hold 20'] : []),
       ];
     }
 
@@ -174,11 +210,24 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   const nextPlayableLines = nextPlayableMissions.map(
     mission => `${mission.id === 'known-nuisance' ? 'Playable finale' : 'Playable next'}: ${mission.title} — ${mission.targetDurationMinutes.min}–${mission.targetDurationMinutes.max} min`,
   );
+  const challengeLines = playableChallenges.map(
+    mission => `Challenge available: ${mission.title} — ${mission.targetDurationMinutes.min}–${mission.targetDurationMinutes.max} min`,
+  );
+  if (playableChallenges.length > 0 && nextPlayableMissions.length >= 5 && locked.length === 0) {
+    return [
+      'Save-free playtest selector: six Chapter 1 incidents remain directly selectable; no progress is stored.',
+      `▶ Start Prologue: ${playable.title} — ${duration}`,
+      'Chapter 1: Visible Wealth · Suspicious Floor · Municipal Rating · Door Aspirations · Known Nuisance',
+      ...challengeLines,
+    ];
+  }
+
   return [
     'Jan Janssen owns a root cellar. Everyone else has mistaken it for a dungeon.',
     'Save-free playtest selector: pick any implemented incident; no progress is stored.',
     `▶ Start Prologue: ${playable.title} — ${duration}`,
     ...(nextPlayableLines.length > 0 ? nextPlayableLines : [locked[0] ? `Locked next: ${locked[0].title}` : 'Locked next: none']),
+    ...challengeLines,
     locked.length > 0 ? `Locked later: ${locked.map(mission => mission.title).join(' · ')}` : 'Locked later: none',
     'First move: station a rat, dig a route, then start the wave when ready.',
   ];

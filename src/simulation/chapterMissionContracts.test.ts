@@ -84,15 +84,15 @@ describe('Chapter 1 mission contract document', () => {
     }
   });
 
-  it('keeps the player guide aligned with selectable Chapter 1 missions and planned challenges', () => {
+  it('keeps the player guide aligned with selectable Chapter 1 missions and the optional challenge', () => {
     expect(playerGuide).toContain('# Player Guide');
     expect(playerGuide).toContain('## Pick a mission');
-    expect(playerGuide).toContain('Save-free Chapter 1 selector');
+    expect(playerGuide).toContain('save-free Chapter 1 + Challenge selector');
     for (const mission of chapterMissionDefinitions(1)) {
       expect(playerGuide).toContain(`**${mission.title}**`);
     }
-    expect(playerGuide).toContain('**Hold Twenty, Unfortunately** is planned challenge data only');
-    expect(playerGuide).toContain('There is no `HOLD 20` button yet');
+    expect(playerGuide).toContain('**Hold Twenty, Unfortunately** — `hold-20`');
+    expect(playerGuide).toContain('playable now through `START HOLD 20`');
     expect(playerGuide).toContain('no save games or persistent mission unlocks');
   });
 });

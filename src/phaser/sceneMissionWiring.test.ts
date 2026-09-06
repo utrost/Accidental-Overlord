@@ -25,7 +25,16 @@ describe('GameScene mission wiring', () => {
     const main = mainSource;
 
     expect(main).toContain('createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings, mission: this.currentMission() })');
-    expect(main).toContain('createTitleOverlayView({ phase: this.phase, started: action === \'reset\', compact, missions: chapterMissionDefinitions(1), mission: this.currentMission() })');
+    expect(main).toContain('createTitleOverlayView({ phase: this.phase, started: action === \'reset\', compact, missions: playableMissionDefinitions(), mission: this.currentMission() })');
     expect(main).toContain('private currentMission()');
+  });
+
+  it('uses mission runtime win waves and challenge milestone overlays in the Phaser scene', () => {
+    const main = mainSource;
+
+    expect(main).toContain('updateSimulation(state, deltaMs / 1000, activeMission ? {');
+    expect(main).toContain('winWave: activeMission.winCondition.wavesRequired');
+    expect(main).toContain('createChallengeMilestoneOverlayView');
+    expect(main).toContain('showChallengeMilestoneOverlayIfReady(events)');
   });
 });

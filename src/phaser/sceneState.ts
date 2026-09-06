@@ -29,6 +29,7 @@ function createInitialMissionMessage(missionId?: string): string {
   if (missionId === 'root-cellar-allegedly') return 'Mission 1: dig a path, place one rat, then start the first confused Fighter wave.';
   if (missionId === 'visible-wealth-was-a-mistake') return 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.';
   if (missionId === 'suspicious-floor-technology') return 'Mission 3: arm a Spike Trap on the route, keep a rat nearby, then rearm after it fires.';
+  if (missionId === 'hold-20') return 'Challenge: hold 20 waves with all Chapter 1 tools. Milestone cards pause after waves 5, 10, 15, and 20.';
   return INITIAL_MISSION_MESSAGE;
 }
 

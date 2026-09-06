@@ -148,7 +148,7 @@ export const playtestRecipes: PlaytestRecipe[] = [
     id: 'hold-20-staged-proof',
     missionId: 'hold-20',
     label: 'Hold 20 staged proof',
-    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the first fifteen hidden challenge waves before exposing the mode.',
+    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the exposed no-save 20-wave challenge envelope.',
     setup: state => applyKnownNuisanceSuccessSetup(state),
     afterWave: (state, wave) => applyHoldTwentyStagedMaintenancePlan(state, wave),
     runWhilePlanned: true,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../simulation/state';
-import { visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { holdTwentyUnfortunatelyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createRunEndingView } from './runEndingView';
 
 describe('run ending view model', () => {
@@ -63,6 +63,23 @@ describe('run ending view model', () => {
       title: 'Mission lost: Visible Wealth Was A Mistake',
       summary: 'Jan\'s Treasury lesson ended after 1/4 survived waves; the Turnip Box is now a cautionary receipt.',
       prompt: 'Try again with the visible wealth guarded before the thieves treat it as public infrastructure.',
+    });
+  });
+
+  it('uses explicit challenge ending copy for hold-20 runtime wins', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    state.wave = 20;
+    state.stats.wavesSurvived = 20;
+    state.stats.heroesDefeated = 33;
+    state.stats.ratsLost = 8;
+    state.resources.rumor = 62;
+    state.heartHp = 20;
+
+    expect(createRunEndingView(state, holdTwentyUnfortunatelyMission)).toEqual({
+      title: 'Challenge survived: Hold Twenty, Unfortunately',
+      summary: 'The Turnip Box survived challenge wave 20/20 with 20 HP. 33 heroes defeated, 8 defenders lost, Rumor 62.',
+      prompt: 'Twenty waves held. This is a proven challenge envelope, not a 100-wave chronicle. Reset to try another incident.',
     });
   });
 });

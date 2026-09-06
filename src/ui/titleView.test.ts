@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMissionDefinitions, knownNuisanceMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { chapterMissionDefinitions, knownNuisanceMission, municipalDungeonRatingMission, playableMissionDefinitions, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createTitleOverlayView } from './titleView';
 
 describe('title overlay view model', () => {
@@ -56,6 +56,28 @@ describe('title overlay view model', () => {
       { missionId: 'known-nuisance', label: 'START KNOWN NUISANCE', primary: false },
     ]);
     expect(view.buttonLabel).toBe('START PROLOGUE');
+  });
+
+  it('adds hold-20 as a separate challenge button only after it is playable and keeps compact selector copy short', () => {
+    const desktop = createTitleOverlayView({
+      phase: 'preparing',
+      started: false,
+      compact: false,
+      missions: playableMissionDefinitions(),
+    });
+    const compact = createTitleOverlayView({
+      phase: 'preparing',
+      started: false,
+      compact: true,
+      missions: playableMissionDefinitions(),
+    });
+
+    expect(desktop.body).toContain('Challenge available: Hold Twenty, Unfortunately — 20–35 min');
+    expect(desktop.body.length).toBeLessThanOrEqual(4);
+    expect(desktop.missionButtons?.at(-1)).toEqual({ missionId: 'hold-20', label: 'START HOLD 20', primary: false });
+    expect(compact.body.join('\n')).toContain('Challenge: Hold 20');
+    expect(compact.body.join('\n').length).toBeLessThanOrEqual(105);
+    expect(compact.missionButtons).toHaveLength(7);
   });
 
   it('keeps the compact mission-start card short while counting playable and locked missions', () => {

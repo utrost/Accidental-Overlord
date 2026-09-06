@@ -9,6 +9,7 @@ export type RunEndingView = {
 
 export function createRunEndingView(state: GameState, mission?: MissionDefinition | null): RunEndingView {
   if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthEndingView(state, mission);
+  if (mission?.id === 'hold-20') return createHoldTwentyEndingView(state, mission);
 
   if (state.phase === 'run-won') {
     return {
@@ -39,5 +40,22 @@ function createVisibleWealthEndingView(state: GameState, mission: MissionDefinit
     title: `Mission lost: ${mission.title}`,
     summary: `Jan's Treasury lesson ended after ${state.stats.wavesSurvived}/${wavesRequired} survived waves; the Turnip Box is now a cautionary receipt.`,
     prompt: 'Try again with the visible wealth guarded before the thieves treat it as public infrastructure.',
+  };
+}
+
+function createHoldTwentyEndingView(state: GameState, mission: MissionDefinition): RunEndingView {
+  const wavesRequired = mission.winCondition.wavesRequired;
+  if (state.phase === 'run-won') {
+    return {
+      title: `Challenge survived: ${mission.title}`,
+      summary: `The Turnip Box survived challenge wave ${state.wave}/${wavesRequired} with ${state.heartHp} HP. ${state.stats.heroesDefeated} heroes defeated, ${state.stats.ratsLost} defenders lost, Rumor ${state.resources.rumor}.`,
+      prompt: 'Twenty waves held. This is a proven challenge envelope, not a 100-wave chronicle. Reset to try another incident.',
+    };
+  }
+
+  return {
+    title: `Challenge lost: ${mission.title}`,
+    summary: `Jan held ${state.stats.wavesSurvived}/${wavesRequired} challenge waves before the Turnip Box became public evidence.`,
+    prompt: 'Reset and try a sturdier twenty-wave maintenance route.',
   };
 }

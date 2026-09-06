@@ -26,12 +26,12 @@ The challenge should be represented as mission/scenario data, roughly:
   id: 'hold-20',
   chapter: 'challenge',
   title: 'Hold Twenty, Unfortunately',
-  status: 'planned',
+  status: 'playable',
   targetDurationMinutes: { min: 20, max: 35 },
   startingLayout: 'chapter-one-finale-cellar',
   startingResources: { loot: 24, materials: 12, rumor: 14 },
   initialUnlockedActions: 'chapter-one-all-tools',
-  wavePlan: 'hold-20-escalation', // tested contract exists; runtime remains gated while status is planned
+  wavePlan: 'hold-20-escalation', // tested contract exists; runtime uses milestone cards
   winCondition: 'survive-planned-waves',
   lossCondition: 'turnip-box-destroyed',
 }
@@ -62,15 +62,15 @@ If implemented, the start screen should label the mode as optional and post-Chap
 
 It should not imply persistence, unlock rewards, leaderboards, daily rotation, or campaign completion.
 
-## Implementation guardrails for a later slice
+## Implementation guardrails
 
-1. `hold-20` is registered with `chapter: 'challenge'` metadata as a planned, non-playable mission-shaped record.
-2. `hold-20` now has a deterministic wave/milestone contract, but remains `planned` until challenge readability/UI is explicitly exposed.
+1. `hold-20` is registered with `chapter: 'challenge'` metadata as a playable, explicitly optional mission-shaped Challenge record.
+2. `hold-20` has a deterministic wave/milestone contract and is exposed only through the labeled `START HOLD 20` affordance.
 3. The exact wave/milestone count is tested before UI is added.
 4. Playtest report grouping now includes real `hold-20` staged/control wave rows: the staged proof reaches wave 20 with HP remaining, while the neglected control fails immediately.
 5. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
-6. Keep the challenge hidden until selector density and runtime milestone presentation are proven in the browser.
-7. Browser-smoke the selector density again if a challenge button appears on the title card.
+6. Keep the challenge save-free and separate from Chapter 1 progression until persistence is reopened intentionally.
+7. Browser-smoke selector density whenever the challenge button or title-card copy changes.
 8. Do not add save/resume inside this slice; if a 20-wave mode proves too long without saves, reopen the persistence decision first.
 
 ## Non-goals
@@ -85,7 +85,7 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 
 ## Consequences
 
-- **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` now has a planned, non-playable registry placeholder.
+- **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` has moved from placeholder/proof into a playable optional Challenge entry.
 - The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, milestone cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
-- The staged proof now reaches wave 20 with HP remaining; the next implementation candidate is challenge selector/runtime milestone presentation, not save/resume or 100-wave expansion.
-- If `hold-20` becomes playable later, it should expose only the proven 20-wave envelope and keep broader survival/chronicle systems deferred until real play feedback justifies them.
+- The staged proof reaches wave 20 with HP remaining, and the runtime now exposes that same 20-wave envelope through selector and milestone presentation.
+- Broader survival/chronicle systems remain deferred until real play feedback justifies them.

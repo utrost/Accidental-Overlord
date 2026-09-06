@@ -62,7 +62,7 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations', 'known-nuisance']);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations', 'known-nuisance', 'hold-20']);
     expect(chapterOne.every(mission => mission.status === 'playable')).toBe(true);
   });
 
@@ -305,14 +305,14 @@ describe('mission registry', () => {
     expect(missionState?.resources).not.toBe(knownNuisanceMission.startingResources);
   });
 
-  it('keeps hold-20 as a planned challenge placeholder without making it playable', () => {
+  it('exposes hold-20 as a playable challenge now that deterministic proof and milestone presentation exist', () => {
     const mission = getMission('hold-20');
 
     expect(mission).toMatchObject({
       id: 'hold-20',
       title: 'Hold Twenty, Unfortunately',
       chapter: 'challenge',
-      status: 'planned',
+      status: 'playable',
       targetDurationMinutes: { min: 20, max: 35 },
       startingLayout: 'chapter-one-finale-cellar',
       startingResources: { loot: 24, materials: 12, rumor: 14 },
@@ -327,8 +327,12 @@ describe('mission registry', () => {
     });
     expect(holdTwentyUnfortunatelyMission.summary).toContain('optional longer cellar test');
     expect(chapterMissionDefinitions(1).map(chapterMission => chapterMission.id)).not.toContain('hold-20');
-    expect(playableMissionDefinitions().map(playableMission => playableMission.id)).not.toContain('hold-20');
-    expect(createGameStateForMission('hold-20')).toBeNull();
+    expect(playableMissionDefinitions().map(playableMission => playableMission.id)).toContain('hold-20');
+    expect(createGameStateForMission('hold-20')).toMatchObject({
+      phase: 'preparing',
+      wave: 0,
+      resources: { loot: 24, materials: 12, rumor: 14 },
+    });
     expect(createMissionWavePlan(mission!, 1)).toMatchObject({ wave: 1, heroKinds: ['fighter', 'thief'] });
   });
 

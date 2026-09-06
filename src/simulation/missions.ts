@@ -234,7 +234,7 @@ export const holdTwentyUnfortunatelyMission = {
   id: 'hold-20',
   title: 'Hold Twenty, Unfortunately',
   chapter: 'challenge',
-  status: 'planned',
+  status: 'playable',
   summary: 'An optional longer cellar test that reuses Chapter 1 tools and mission infrastructure before any survival-mode fork exists.',
   targetDurationMinutes: { min: 20, max: 35 },
   startingLayout: 'chapter-one-finale-cellar',

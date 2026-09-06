@@ -586,6 +586,34 @@ describe('updateSimulation', () => {
     expect(secondEvents).toEqual([]);
   });
 
+  it('uses an explicit mission win wave for longer challenge runtimes instead of hardcoding seven waves', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-active';
+    state.wave = 7;
+    state.heroesScheduled = 0;
+    state.heroesSpawnedThisWave = 0;
+
+    const waveSevenEvents = updateSimulation(state, 0, {
+      winWave: 20,
+      winMessage: 'Twenty held. Jan remains legally confused. Press C or RESET.',
+    });
+
+    expect(state.phase).toBe('wave-complete');
+    expect(waveSevenEvents).toContainEqual({ type: 'wave-complete', wave: 7 });
+    expect(waveSevenEvents).not.toContainEqual({ type: 'run-won', wave: 7 });
+
+    state.phase = 'wave-active';
+    state.wave = 20;
+    const waveTwentyEvents = updateSimulation(state, 0, {
+      winWave: 20,
+      winMessage: 'Twenty held. Jan remains legally confused. Press C or RESET.',
+    });
+
+    expect(state.phase).toBe('run-won');
+    expect(waveTwentyEvents).toContainEqual({ type: 'run-won', wave: 20 });
+    expect(waveTwentyEvents).toContainEqual({ type: 'message', text: 'Twenty held. Jan remains legally confused. Press C or RESET.' });
+  });
+
   it('attracts rats once when a wave completes and the dungeon has enough attraction', () => {
     const state = createInitialGameState();
     state.phase = 'wave-active';

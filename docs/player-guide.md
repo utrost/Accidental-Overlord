@@ -6,7 +6,7 @@ This is the player-facing guide for the current greybox prototype. It explains w
 
 Protect Jan Janssen's **Turnip Box** at the center of the cellar.
 
-The current game is a **save-free Chapter 1 mission selector**, not a persistent campaign. Pick one implemented incident, build a small dungeon layout, start waves when ready, and survive that mission's planned wave count with the Turnip Box intact.
+The current game is a **save-free Chapter 1 mission plus Challenge selector**, not a persistent campaign. Pick one implemented incident or the optional `hold-20` challenge, build a small dungeon layout, start waves when ready, and survive that run's planned wave count with the Turnip Box intact.
 
 If the Turnip Box reaches 0 HP first, the mission ends in the loss summary. If the final planned wave resolves with the Turnip Box intact, the mission enters its `run-won` summary.
 
@@ -14,7 +14,7 @@ You do not control rats during a wave. Your job is to carve routes, place rooms,
 
 ## Pick a mission
 
-The title card is now a **Save-free Chapter 1 selector**. It says no progress is stored and lets you start any implemented Chapter 1 incident directly for playtesting.
+The title card is now a **save-free Chapter 1 + Challenge selector**. It says no progress is stored, lets you start any implemented Chapter 1 incident directly for playtesting, and labels `hold-20` as a separate optional Challenge.
 
 Playable missions:
 
@@ -25,9 +25,9 @@ Playable missions:
 - **Door With Aspirations** — Mission 5. Four waves about Doors as delay valves, not magic walls. Starts with Dig, Seal, Rat, Door, Guard Zone, and Wave.
 - **Known Nuisance** — Mission 6 / Chapter 1 finale. Five mixed waves using every Chapter 1 tool: route shaping, Treasury bait, Lairs, Guard Zones, Traps/Rearm, Doors/Seal, Rats, and Wave.
 
-Planned but not playable:
+Optional challenge:
 
-- **Hold Twenty, Unfortunately** is planned challenge data only. It is registered as `hold-20` with a tested future 20-wave escalation/milestone contract and real report probes, but there is no playable runtime state, no saved challenge state, no `HOLD 20` button, and no exposed success route yet. The deterministic staged proof currently reaches wave 20 with HP remaining, which is evidence for the next selector/runtime presentation slice rather than a promise to players.
+- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with milestone cards after waves 5, 10, 15, and 20. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
 
 ## Start the prototype locally
 
@@ -317,8 +317,8 @@ Ask what actually failed:
 
 This is still a prototype.
 
-- Six Chapter 1 greybox missions are playable; `hold-20` is registered only as planned challenge data.
-- There is no `HOLD 20` button yet and no playable survival/challenge runtime.
+- Six Chapter 1 greybox missions plus the optional `hold-20` Challenge are playable in the save-free selector.
+- `START HOLD 20` is now present, but there is no save/resume, daily seed, leaderboard, meta-progression, boss, or broader survival/challenge runtime beyond the proven 20-wave envelope.
 - There is no save/load; browser reloads and resets discard the current dungeon/run state.
 - Rooms are single-tile overlays, not shaped room rectangles yet.
 - Guard Zone capacity is enforced for new assignments.
