@@ -731,7 +731,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 29 — `hold-20` wave-8 tuning/readability
 
-**Status:** Landed. Tuning reduced waves 8 and 9 from all-tools pileups into a gentler maintenance band, and the staged recipe now adds named milestone maintenance after waves 5–9. The deterministic report reaches the wave-15 milestone before failing on wave 16, with the neglected control still failing immediately. `hold-20` stays `planned` and hidden because the proof does not survive to wave 20 yet.
+**Status:** Landed. Tuning reduced waves 8 and 9 from all-tools pileups into a gentler maintenance band, and the staged recipe added named milestone maintenance after waves 5–9. At this slice boundary the deterministic report reached the wave-15 milestone before failing on wave 16, with the neglected control still failing immediately.
 
 **Question:** Was the wave-8 cliff a balance problem, a recipe maintenance problem, or evidence that `hold-20` is too long for the current no-save greybox? Current answer: mixed. The first cliff was mostly recipe/pressure ramp debt; after tuning, the remaining cliff is the wave-16 finale band.
 
@@ -741,7 +741,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 - Started with RED assertions around the existing wave-8 cliff so the tuning change could not hide it.
 - Preferred recipe/pressure tuning at named seams over increasing Turnip Box HP broadly.
-- Kept `hold-20` `status: planned` and hidden because wave-20 proof is still absent.
+- Kept `hold-20` `status: planned` and hidden at that boundary because wave-20 proof was still absent.
 - Left save/resume, daily seeds, leaderboard, meta-progression, and playable challenge UI out of scope.
 
 **Files likely touched:**
@@ -758,29 +758,58 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 30 — `hold-20` wave-16 finale-band tuning
 
-**Status:** Next candidate. The staged proof now reaches the wave-15 milestone and then dies on wave 16. Tune the final pressure band or document a shorter 15-wave challenge envelope before exposing any UI.
+**Status:** Landed. Final-band pressure was reduced at waves 16–19, and the staged recipe now adds late-route traps/guard/rats after wave 15 plus rearm maintenance through wave 19. The deterministic report reaches wave 20 with HP remaining, while the neglected control still fails immediately. `hold-20` stays `planned` and hidden because selector density and runtime milestone presentation are not exposed yet.
 
-**Question:** Is the wave-16 cliff a final-band balance problem, a missing late-run maintenance mechanic, or proof that the current no-save greybox should stop at 15 waves?
+**Question:** Is the wave-16 cliff a final-band balance problem, a missing late-run maintenance mechanic, or proof that the current no-save greybox should stop at 15 waves? Current answer: mixed but solvable. The final band needed less stacked pressure and a visible late-maintenance step; the 20-wave envelope is now plausible in deterministic evidence.
 
-**Player outcome:** None until a challenge button exists; the team gets either honest wave-20 evidence or a deliberate shorter challenge decision.
+**Player outcome:** None until a challenge button exists; the team now has honest wave-20 evidence for the next selector/runtime presentation slice.
 
 **Implementation notes:**
 
-- Start with RED assertions around the current wave-16 cliff.
-- Prefer named finale-band pressure/maintenance tuning over increasing Turnip Box HP broadly.
-- Keep `hold-20` `status: planned` and hidden unless wave-20 proof and selector readability both pass.
-- If tuning suggests a shorter challenge, update the challenge doc and milestone contract instead of pretending the title is still accurate.
+- Started with RED assertions around the current wave-16 cliff.
+- Preferred named finale-band pressure/maintenance tuning over increasing Turnip Box HP broadly.
+- Kept `hold-20` `status: planned` and hidden even after wave-20 proof.
+- Left save/resume, daily seeds, leaderboards, meta-progression, and 100-wave chronicle systems out of scope.
 
 **Files likely touched:**
 
 - `src/simulation/holdTwentyChallenge.ts`
 - `src/simulation/playtestRecipes.ts`
 - `src/simulation/playtestReport.test.ts`
+- `src/simulation/playtestReport.ts`
 - `docs/playtest-notes/latest-balance-report.md`
 - `docs/challenge-survival-spike.md`
 - `docs/roadmap.md`
 
-**Exit criteria:** The report names either wave-20 success or the deliberately accepted shorter challenge envelope, and docs make the playable/hidden decision explicit.
+**Exit criteria:** Met for this tuning slice: the report names wave-20 success, and docs keep the playable/hidden decision explicit.
+
+### Slice 31 — `hold-20` selector/runtime milestone presentation
+
+**Status:** Next candidate. Deterministic evidence now proves the 20-wave envelope, but the challenge is still not startable and milestone cards are not wired into runtime presentation.
+
+**Question:** Can `hold-20` be exposed as a small optional Challenge button without crowding the title card, confusing it with Chapter 1 progression, or implying save/resume/leaderboard systems that do not exist?
+
+**Player outcome:** A player can deliberately start the proven 20-wave challenge and see the 5/10/15/20 milestone copy at the right moments, while still understanding that this is an optional no-save challenge.
+
+**Implementation notes:**
+
+- Start with RED title-view/mission-selector contracts that keep six Chapter 1 missions distinct from one optional Challenge entry.
+- Add runtime milestone presentation from `holdTwentyMilestoneForCompletedWave(...)` without adding save/resume or a broader survival mode.
+- Browser-smoke selector density before enabling any challenge button claim.
+- Keep 100-wave chronicle, daily seeds, leaderboards, meta-progression, bosses, and Chapter 2 out of scope.
+
+**Files likely touched:**
+
+- `src/ui/titleView.ts`
+- `src/ui/titleView.test.ts`
+- `src/simulation/missions.ts`
+- `src/ui/runEndingView.ts` or the wave-complete/milestone presenter seam
+- `src/main.ts` only for final Phaser wiring
+- `docs/player-guide.md`
+- `docs/current-prototype.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** `hold-20` is startable only through an explicitly labeled Challenge affordance, six Chapter 1 mission buttons remain readable, milestone copy appears after waves 5/10/15/20, and docs do not imply persistence or broader survival systems.
 
 ## Suggested implementation order
 
@@ -790,7 +819,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–30: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, wave-8 tuning/readability, and wave-16 finale-band tuning.
+7. Slices 23–31: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, real recipe proof/control, wave-8 tuning/readability, wave-16 finale-band tuning, and challenge selector/runtime milestone presentation.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 
@@ -806,6 +835,6 @@ If `src/main.ts` grows too much while wiring the start screen or mission selecti
 
 ## Current concrete task
 
-Continue from **Slice 30 — `hold-20` wave-16 finale-band tuning** unless a newer decision changes priority.
+Continue from **Slice 31 — `hold-20` selector/runtime milestone presentation** unless a newer decision changes priority.
 
-Keep `hold-20` hidden until the deterministic report either reaches wave 20 honestly or documents a deliberately shorter challenge envelope.
+Keep `hold-20` hidden until the selector affordance and milestone runtime presentation are tested and browser-smoked; do not broaden into save/resume, daily seeds, leaderboards, or 100-wave chronicle systems.

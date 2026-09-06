@@ -27,7 +27,7 @@ Playable missions:
 
 Planned but not playable:
 
-- **Hold Twenty, Unfortunately** is planned challenge data only. It is registered as `hold-20` with a tested future 20-wave escalation/milestone contract and real report probes, but there is no playable runtime state, no saved challenge state, no `HOLD 20` button, and no exposed success route yet. The deterministic staged proof currently reaches the wave-15 milestone before failing on wave 16, which is evidence for future tuning rather than a promise to players.
+- **Hold Twenty, Unfortunately** is planned challenge data only. It is registered as `hold-20` with a tested future 20-wave escalation/milestone contract and real report probes, but there is no playable runtime state, no saved challenge state, no `HOLD 20` button, and no exposed success route yet. The deterministic staged proof currently reaches wave 20 with HP remaining, which is evidence for the next selector/runtime presentation slice rather than a promise to players.
 
 ## Start the prototype locally
 

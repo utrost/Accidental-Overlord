@@ -371,13 +371,36 @@ export function applyHoldTwentyStagedMaintenancePlan(state: GameState, wave: num
       applyGameCommand(state, { type: 'place-creature', row: 1, col: 9, creature: 'rat' }, { entityId: 'hold-20-rat-8' }),
     );
   }
-  if (wave === 9) {
-    const rearTrap = state.traps[1]?.[9];
-    if (rearTrap && rearTrap.usesRemaining < 1) {
-      results.push(applyGameCommand(state, { type: 'rearm-trap', row: 1, col: 9 }));
-    }
-    if (state.resources.materials >= 2) {
-      results.push(applyGameCommand(state, { type: 'place-guard-zone', row: 10, col: 9 }));
+  if (wave === 15) {
+    results.push(
+      ...applyIfAffordable(state, { type: 'dig', row: 1, col: 10 }),
+      ...applyIfAffordable(state, { type: 'place-room', row: 1, col: 10, room: 'lair' }),
+      ...applyIfAffordable(state, { type: 'place-guard-zone', row: 2, col: 10 }),
+      ...applyIfAffordable(state, { type: 'place-trap', row: 3, col: 10, trap: 'spike-trap' }),
+      ...applyIfAffordable(state, { type: 'place-trap', row: 5, col: 10, trap: 'spike-trap' }),
+      ...applyIfAffordable(state, { type: 'place-trap', row: 7, col: 10, trap: 'spike-trap' }),
+      ...applyIfAffordable(state, { type: 'place-creature', row: 1, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15a' }),
+      ...applyIfAffordable(state, { type: 'place-creature', row: 2, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15b' }),
+      ...applyIfAffordable(state, { type: 'place-creature', row: 3, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15c' }),
+    );
+  }
+  if (wave >= 16 && wave <= 19) {
+    results.push(...applyHoldTwentyTrapRearms(state));
+  }
+  return results;
+}
+
+function applyIfAffordable(state: GameState, command: Parameters<typeof applyGameCommand>[1], options?: Parameters<typeof applyGameCommand>[2]): CommandResult[] {
+  const result = applyGameCommand(state, command, options);
+  return result.ok ? [result] : [];
+}
+
+function applyHoldTwentyTrapRearms(state: GameState): CommandResult[] {
+  const results: CommandResult[] = [];
+  for (const [row, col] of [[0, 2], [0, 4], [1, 9], [3, 10], [5, 10], [7, 10]] as const) {
+    const trap = state.traps[row]?.[col];
+    if (trap && trap.usesRemaining < 1 && state.resources.materials >= 1) {
+      results.push(applyGameCommand(state, { type: 'rearm-trap', row, col }));
     }
   }
   return results;

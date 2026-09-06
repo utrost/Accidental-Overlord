@@ -247,11 +247,12 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **`hold-20` wave-16 finale-band tuning** — the staged proof now reaches the wave-15 milestone and then dies on wave 16; tune the final pressure band or explicitly shorten the challenge before exposing any title-card button.
+1. **`hold-20` selector/runtime milestone presentation** — deterministic evidence now proves the 20-wave envelope, but the mode remains hidden; add the smallest tested selector and milestone presentation slice before making any broader survival/100-wave promises.
 
 Recently landed follow-ups:
 
-- **`hold-20` wave-8 tuning/readability** — tuning reduced the first maintenance band pressure and added named staged maintenance after waves 5–9. The proof now reaches the wave-15 milestone before failing on wave 16, so the next work is finale-band tuning rather than UI exposure.
+- **`hold-20` wave-16 finale-band tuning** — final-band pressure was reduced and late milestone maintenance added so the staged proof now reaches wave 20 with HP remaining. The neglected control still fails immediately; UI exposure remains deferred to selector/runtime presentation.
+- **`hold-20` wave-8 tuning/readability** — tuning reduced the first maintenance band pressure and added named staged maintenance after waves 5–9. The proof reached the wave-15 milestone before failing on wave 16, setting up finale-band tuning.
 - **`hold-20` real recipe proof/control** — the skipped scaffold became real report evidence: its initial staged all-tools proof reached wave 8 before the Turnip Box fell, and the neglected control failed immediately, setting up the targeted challenge-tuning slice.
 - **`hold-20` recipe/report scaffold** — the deterministic report now has a planned Challenge section with success/control scaffold rows that are explicitly skipped while `hold-20` stays non-playable, preventing an empty table from being mistaken for a passed 20-wave run.
 - **`hold-20` wave-plan contract** — `src/simulation/holdTwentyChallenge.ts` now defines exactly 20 deterministic waves, stage labels, every-five-wave milestones, terminal wave-20 copy, and no boss; the challenge remains planned/non-playable until recipes prove it.

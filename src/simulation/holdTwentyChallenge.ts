@@ -40,10 +40,10 @@ const holdTwentyHeroKinds: Record<number, HeroKind[]> = {
   13: ['scout', 'inspector', 'fighter', 'thief', 'scout'],
   14: ['fighter', 'thief', 'inspector', 'fighter', 'scout'],
   15: ['inspector', 'fighter', 'thief', 'scout', 'inspector'],
-  16: ['fighter', 'thief', 'scout', 'inspector', 'fighter'],
-  17: ['scout', 'fighter', 'inspector', 'thief', 'fighter'],
-  18: ['thief', 'fighter', 'scout', 'inspector', 'thief'],
-  19: ['inspector', 'fighter', 'thief', 'scout', 'fighter'],
+  16: ['fighter', 'thief', 'inspector'],
+  17: ['scout', 'fighter', 'thief'],
+  18: ['thief', 'fighter', 'inspector'],
+  19: ['fighter', 'thief', 'scout', 'fighter'],
   20: ['fighter', 'thief', 'scout', 'inspector', 'fighter', 'thief'],
 };
 

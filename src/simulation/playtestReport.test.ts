@@ -72,8 +72,8 @@ describe('playtest balance report', () => {
     expect(holdTwentyStaged?.summaries[0]).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
     expect(holdTwentyStaged?.afterWaveResults).toBeDefined();
     expect(Object.values(holdTwentyStaged?.afterWaveResults ?? {}).flat().every(result => result.ok)).toBe(true);
-    expect(holdTwentyStaged?.summaries.at(-2)).toMatchObject({ wave: 15, phase: 'wave-complete', heartHp: balance.heartHp });
-    expect(holdTwentyStaged?.summaries.at(-1)).toMatchObject({ wave: 16, phase: 'game-over', heartHp: 0 });
+    expect(holdTwentyStaged?.summaries.at(-1)).toMatchObject({ wave: 20, phase: 'run-won' });
+    expect(holdTwentyStaged?.summaries.at(-1)?.heartHp).toBeGreaterThan(0);
     expect(holdTwentyControl?.skippedReason).toBeUndefined();
     expect(holdTwentyControl?.summaries[0]).toMatchObject({ wave: 1, phase: 'game-over' });
   });
@@ -118,9 +118,8 @@ describe('playtest balance report', () => {
     expect(report).toContain('Hold 20 neglected control');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 1 | F1 T1 | wave-complete | 20 |');
     expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 neglected control | 1 | F1 T1 | game-over |');
-    expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 15 | F1 T1 S1 I2 | wave-complete | 20 |');
-    expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 16 | F2 T1 S1 I1 | game-over | 0 |');
-    expect(report).toContain('The staged proof now reaches the wave-15 milestone before failing on wave 16, while the neglected control fails immediately; keep the challenge hidden until the wave-20 finale band is proven and readable.');
+    expect(report).toContain('| Hold Twenty, Unfortunately | Hold 20 staged proof | 20 | F2 T2 S1 I1 | run-won |');
+    expect(report).toContain('The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; keep the challenge hidden until selector density and runtime milestone presentation are proven.');
     expect(report).not.toContain('planned — hold-20 remains planned/non-playable until deterministic recipes are proven');
     expect(report).toContain('Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');

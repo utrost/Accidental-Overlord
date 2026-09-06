@@ -67,9 +67,9 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 1. `hold-20` is registered with `chapter: 'challenge'` metadata as a planned, non-playable mission-shaped record.
 2. `hold-20` now has a deterministic wave/milestone contract, but remains `planned` until challenge readability/UI is explicitly exposed.
 3. The exact wave/milestone count is tested before UI is added.
-4. Playtest report grouping now includes real `hold-20` staged/control wave rows: the staged proof reaches the wave-15 milestone before failing on wave 16, while the neglected control fails immediately.
+4. Playtest report grouping now includes real `hold-20` staged/control wave rows: the staged proof reaches wave 20 with HP remaining, while the neglected control fails immediately.
 5. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
-6. Tune the wave-16 cliff before browser UI claims the challenge is playable.
+6. Keep the challenge hidden until selector density and runtime milestone presentation are proven in the browser.
 7. Browser-smoke the selector density again if a challenge button appears on the title card.
 8. Do not add save/resume inside this slice; if a 20-wave mode proves too long without saves, reopen the persistence decision first.
 
@@ -87,5 +87,5 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 
 - **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` now has a planned, non-playable registry placeholder.
 - The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, milestone cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
-- The staged proof now reaches the wave-15 milestone before failing on wave 16; the next implementation candidate is a challenge wave-16 tuning/readability slice, not a playable survival runtime yet.
-- If `hold-20` becomes playable later, it should first prove wave-20 survival or deliberately document a shorter challenge envelope in its own mission-sectioned playtest report before any public release claim.
+- The staged proof now reaches wave 20 with HP remaining; the next implementation candidate is challenge selector/runtime milestone presentation, not save/resume or 100-wave expansion.
+- If `hold-20` becomes playable later, it should expose only the proven 20-wave envelope and keep broader survival/chronicle systems deferred until real play feedback justifies them.
