@@ -22,6 +22,8 @@ describe('playtest balance report', () => {
       'door-delay-no-door-control',
       'known-nuisance-success',
       'known-nuisance-neglected-paperwork',
+      'hold-20-success-scaffold',
+      'hold-20-control-scaffold',
     ]);
     expect(runs.map(run => `${run.mission.id}:${run.recipe.id}`)).toEqual([
       'root-cellar-allegedly:undefended',
@@ -39,6 +41,8 @@ describe('playtest balance report', () => {
       'door-with-aspirations:door-delay-no-door-control',
       'known-nuisance:known-nuisance-success',
       'known-nuisance:known-nuisance-neglected-paperwork',
+      'hold-20:hold-20-success-scaffold',
+      'hold-20:hold-20-control-scaffold',
     ]);
     expect(runs[0].summaries[0]).toMatchObject({ wave: 1, phase: 'game-over', spawned: 1 });
     expect(runs[1].summaries[0]).toMatchObject({ wave: 1, phase: 'wave-complete', heartHp: balance.heartHp });
@@ -61,6 +65,12 @@ describe('playtest balance report', () => {
     expect(runs.find(run => run.recipe.id === 'known-nuisance-success')?.summaries.at(-1)).toMatchObject({ wave: 5, phase: 'run-won', heartHp: balance.heartHp });
     expect(runs.find(run => run.recipe.id === 'known-nuisance-success')?.summaries.flatMap(summary => summary.eventTypes)).toEqual(expect.arrayContaining(['trap-triggered', 'door-opened', 'evidence-inspected', 'run-won']));
     expect(runs.find(run => run.recipe.id === 'known-nuisance-neglected-paperwork')?.summaries.some(summary => summary.phase === 'game-over' || summary.eventTypes.includes('hero-escaped'))).toBe(true);
+    const holdTwentySuccess = runs.find(run => run.recipe.id === 'hold-20-success-scaffold');
+    const holdTwentyControl = runs.find(run => run.recipe.id === 'hold-20-control-scaffold');
+    expect(holdTwentySuccess).toMatchObject({ finalPhase: 'planned', skippedReason: 'hold-20 remains planned/non-playable until deterministic recipes are proven' });
+    expect(holdTwentySuccess?.summaries).toEqual([]);
+    expect(holdTwentyControl).toMatchObject({ finalPhase: 'planned', skippedReason: 'hold-20 remains planned/non-playable until deterministic recipes are proven' });
+    expect(holdTwentyControl?.setupResults).toEqual([]);
   });
 
   it('formats a Markdown table that can be checked into playtest notes', () => {
@@ -97,6 +107,12 @@ describe('playtest balance report', () => {
     expect(report).toContain('Status: playable · Planned waves: 5 · Recipes: 2');
     expect(report).toContain('| Known Nuisance | Mission 6 finale success | 5 | F1 T1 S1 I1 | run-won |');
     expect(report).toContain('Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.');
+    expect(report).toContain('## Challenge — Hold Twenty, Unfortunately (`hold-20`)');
+    expect(report).toContain('Status: planned · Planned waves: 20 · Recipes: 2');
+    expect(report).toContain('Challenge recipe scaffold: Hold 20 success route');
+    expect(report).toContain('Challenge recipe scaffold: Hold 20 failure/control route');
+    expect(report).toContain('| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 success route | - | - | planned — hold-20 remains planned/non-playable until deterministic recipes are proven |');
+    expect(report).not.toContain('| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 success route | 20 |');
     expect(report).toContain('Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.');
     expect(report).toContain('Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.');
   });

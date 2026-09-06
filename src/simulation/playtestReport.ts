@@ -11,14 +11,25 @@ export type PlaytestRecipeRun = {
   setupResults: CommandResult[];
   afterWaveResults: Record<number, CommandResult[]>;
   summaries: PlaytestWaveSummary[];
-  finalPhase: GameState['phase'];
+  finalPhase: GameState['phase'] | 'planned';
+  skippedReason?: string;
 };
 
 export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = 7): PlaytestRecipeRun {
   const mission = recipe.missionId ? getMission(recipe.missionId) : rootCellarAllegedlyMission;
   if (!mission) throw new Error(`Unknown playtest mission ${recipe.missionId}`);
   const state = recipe.missionId ? createGameStateForMission(recipe.missionId) : createInitialGameState();
-  if (!state) throw new Error(`Cannot create playtest state for mission ${recipe.missionId}`);
+  if (!state) {
+    return {
+      recipe,
+      mission,
+      setupResults: [],
+      afterWaveResults: {},
+      summaries: [],
+      finalPhase: 'planned',
+      skippedReason: `${mission.id} remains planned/non-playable until deterministic recipes are proven`,
+    };
+  }
   const setupResults = recipe.setup(state);
   const afterWaveResults: Record<number, CommandResult[]> = {};
   const summaries: PlaytestWaveSummary[] = [];
@@ -52,7 +63,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
   for (const [missionIndex, missionRuns] of groupRunsByMission(runs).entries()) {
     const mission = missionRuns[0].mission;
     lines.push(
-      `## Mission ${missionIndex + 1} — ${mission.title} (` + '`' + `${mission.id}` + '`' + ')',
+      reportSectionHeading(mission, missionIndex),
       '',
       `Status: ${mission.status} · Planned waves: ${mission.winCondition.wavesRequired} · Recipes: ${missionRuns.length}`,
       '',
@@ -85,7 +96,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
         ].join(' | ').replace(/^/, '| ').replace(/$/, ' |'));
       }
       if (run.summaries.length === 0) {
-        lines.push(`| ${escapeCell(run.mission.title)} | ${escapeCell(run.recipe.label)} | - | - | ${run.finalPhase} | - | - | - | - | - | - | - | no wave run |`);
+        lines.push(noWaveRunLine(run));
       }
     }
 
@@ -107,6 +118,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
     '- Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.',
     '- Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.',
     '- Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.',
+    '- `hold-20` challenge recipes are scaffolded but intentionally skipped while the mission remains planned/non-playable; do not treat an empty challenge table as a passed 20-wave run.',
     '',
   );
 
@@ -115,6 +127,11 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
 
 function isTerminalPhase(phase: GameState['phase']): boolean {
   return phase === 'game-over' || phase === 'run-won';
+}
+
+function reportSectionHeading(mission: MissionDefinition, missionIndex: number): string {
+  if (mission.chapter === 'challenge') return `## Challenge — ${mission.title} (` + '`' + `${mission.id}` + '`' + ')';
+  return `## Mission ${missionIndex + 1} — ${mission.title} (` + '`' + `${mission.id}` + '`' + ')';
 }
 
 function groupRunsByMission(runs: PlaytestRecipeRun[]): PlaytestRecipeRun[][] {
@@ -140,6 +157,11 @@ function afterWaveFailureLines(run: PlaytestRecipeRun): string[] {
       ? [`  - After wave ${wave} failures: ${failures.map(failure => failure.message).join('; ')}`]
       : [];
   });
+}
+
+function noWaveRunLine(run: PlaytestRecipeRun): string {
+  const result = run.skippedReason ? `${run.finalPhase} — ${run.skippedReason}` : `${run.finalPhase}`;
+  return `| ${escapeCell(run.mission.title)} | ${escapeCell(run.recipe.label)} | - | - | ${escapeCell(result)} | - | - | - | - | - | - | - | no wave run |`;
 }
 
 function formatHeroMix(kinds: HeroContentId[]): string {

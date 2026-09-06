@@ -1,6 +1,6 @@
 # Playtest Balance Report
 
-Generated: 2026-09-05
+Generated: 2026-09-06
 
 This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.
 
@@ -156,6 +156,22 @@ Status: playable · Planned waves: 5 · Recipes: 2
 | Known Nuisance | Mission 6 finale success | 5 | F1 T1 S1 I1 | run-won | 20 | 45 | 3 | 50 | 3 | 1 | 1 | hero-escaped×1, trap-triggered×1, door-opened×1, evidence-inspected×1, run-won×1 |
 | Known Nuisance | Mission 6 neglected paperwork control | 1 | F1 T1 | game-over | 0 | 21 | 6 | 16 | 0 | 1 | 0 | heart-damaged×20, hero-escaped×1 |
 
+## Challenge — Hold Twenty, Unfortunately (`hold-20`)
+
+Status: planned · Planned waves: 20 · Recipes: 2
+
+### Recipe purposes
+
+- **Challenge recipe scaffold: Hold 20 success route** (`hold-20-success-scaffold`): Challenge scaffold: reserves the future success recipe slot without pretending the planned challenge is playable or already balanced.
+- **Challenge recipe scaffold: Hold 20 failure/control route** (`hold-20-control-scaffold`): Challenge scaffold: reserves the future failure/control slot so the report can require contrast before a title-card button appears.
+
+### Wave summaries
+
+| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |
+|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 success route | - | - | planned — hold-20 remains planned/non-playable until deterministic recipes are proven | - | - | - | - | - | - | - | no wave run |
+| Hold Twenty, Unfortunately | Challenge recipe scaffold: Hold 20 failure/control route | - | - | planned — hold-20 remains planned/non-playable until deterministic recipes are proven | - | - | - | - | - | - | - | no wave run |
+
 ## Reading the table
 
 - Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.
@@ -170,4 +186,5 @@ Status: playable · Planned waves: 5 · Recipes: 2
 - Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.
 - Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.
 - Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.
+- `hold-20` challenge recipes are scaffolded but intentionally skipped while the mission remains planned/non-playable; do not treat an empty challenge table as a passed 20-wave run.
 

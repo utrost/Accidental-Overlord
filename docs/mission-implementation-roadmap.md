@@ -680,7 +680,7 @@ The next work should not add a new hero or monster first. It should add the miss
 
 ### Slice 27 — `hold-20` recipe/report scaffold
 
-**Status:** Next candidate. Add deterministic challenge report scaffolding before the challenge can appear in UI.
+**Status:** Landed. Deterministic report generation now includes a planned Challenge section for `hold-20` with success/control scaffold rows, both skipped with an explicit planned/non-playable reason. It does not fake a passed 20-wave result.
 
 **Question:** Can the repo represent a success recipe and a control/failure recipe for a 20-wave challenge without claiming it is playable yet?
 
@@ -703,6 +703,32 @@ The next work should not add a new hero or monster first. It should add the miss
 
 **Exit criteria:** The report has a tested challenge section shape and still does not advertise `hold-20` as startable.
 
+### Slice 28 — `hold-20` real recipe proof/control
+
+**Status:** Next candidate. Replace the skipped scaffold with honest deterministic evidence only when the simulation can run the challenge under controlled conditions.
+
+**Question:** Can one reasonable all-tools layout survive the 20-wave contract, and can one contrasting control fail for an understandable reason?
+
+**Player outcome:** None until the evidence is green; after this slice, the team can decide whether a hidden Challenge button is honest enough to expose.
+
+**Implementation notes:**
+
+- Add the minimum state factory/test harness support needed to run `hold-20` without changing `status: planned` or the title card.
+- Implement a real success recipe and a real failure/control recipe through existing command helpers.
+- Require wave 20 `run-won` only for the success recipe if the tuning evidence supports it; otherwise land the earliest reproducible cliff as the finding and keep the challenge hidden.
+- Keep save/resume and daily/leaderboard/meta systems out of scope.
+
+**Files likely touched:**
+
+- `src/simulation/playtestRecipes.ts`
+- `src/simulation/playtestReport.ts`
+- `src/simulation/playtestReport.test.ts`
+- `src/simulation/playtestHarness.ts`
+- `docs/playtest-notes/latest-balance-report.md`
+- `docs/roadmap.md`
+
+**Exit criteria:** The report contains actual `hold-20` wave rows for both recipes or an explicitly tested, named cliff that explains why the challenge remains hidden.
+
 ## Suggested implementation order
 
 1. Slices 01–04: mission data, mission factory, mission id ownership, wave plan adapter.
@@ -711,7 +737,7 @@ The next work should not add a new hero or monster first. It should add the miss
 4. Slices 13–15: chapter/mission-select data and Chapter 1 design contracts.
 5. Slices 16–18: first new missions around Treasury/Thief and Trap/Scout, plus mission-aware playtest reports.
 6. Slices 19–22: Door decision, Inspector lesson, Door lesson, Chapter 1 finale.
-7. Slices 23–27: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, and recipe/report scaffolding.
+7. Slices 23–28: persistence decision, progression/select UX, optional challenge/survival spike, planned `hold-20` wave-contract staging, recipe/report scaffolding, and real recipe proof/control.
 
 If `src/main.ts` grows too much while wiring the start screen or mission selection, pause content work and extract the smallest additional renderer-free UI/presenter seam needed before continuing.
 

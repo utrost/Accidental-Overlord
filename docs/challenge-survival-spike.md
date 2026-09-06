@@ -65,12 +65,13 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 ## Implementation guardrails for a later slice
 
 1. `hold-20` is registered with `chapter: 'challenge'` metadata as a planned, non-playable mission-shaped record.
-2. `hold-20` now has a deterministic wave/milestone contract, but remains `planned` until success/control recipes exist.
+2. `hold-20` now has a deterministic wave/milestone contract, but remains `planned` until real success/control recipes exist.
 3. The exact wave/milestone count is tested before UI is added.
-4. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
-5. Add deterministic success/control recipes before browser UI claims the challenge is playable.
-6. Browser-smoke the selector density again if a challenge button appears on the title card.
-7. Do not add save/resume inside this slice; if a 20-wave mode proves too long without saves, reopen the persistence decision first.
+4. Playtest report grouping now includes skipped `hold-20` success/control scaffold rows so future slices cannot mistake an absent challenge result for a pass.
+5. Reuse `createMissionWavePlan(...)`, title mission button descriptors, run-ending view models, and playtest report grouping.
+6. Add deterministic success/control recipes before browser UI claims the challenge is playable.
+7. Browser-smoke the selector density again if a challenge button appears on the title card.
+8. Do not add save/resume inside this slice; if a 20-wave mode proves too long without saves, reopen the persistence decision first.
 
 ## Non-goals
 
@@ -86,5 +87,5 @@ It should not imply persistence, unlock rewards, leaderboards, daily rotation, o
 
 - **Mission Implementation Roadmap Slice 25** is a landed design-spike slice, and `hold-20` now has a planned, non-playable registry placeholder.
 - The `hold-20` deterministic wave/milestone contract is landed: exactly 20 waves, stage labels, milestone cards after waves 5/10/15/20, terminal wave-20 copy, and no boss.
-- The next implementation candidate is a challenge recipe/report scaffold, not a playable survival runtime yet.
+- The next implementation candidate is a real challenge recipe proof/control slice, not a playable survival runtime yet.
 - If `hold-20` becomes playable later, it should generate its own mission-sectioned playtest report before any public release claim.

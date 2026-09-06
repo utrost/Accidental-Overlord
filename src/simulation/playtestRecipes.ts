@@ -17,7 +17,9 @@ export type PlaytestRecipeId =
   | 'door-delay-success'
   | 'door-delay-no-door-control'
   | 'known-nuisance-success'
-  | 'known-nuisance-neglected-paperwork';
+  | 'known-nuisance-neglected-paperwork'
+  | 'hold-20-success-scaffold'
+  | 'hold-20-control-scaffold';
 
 export type PlaytestRecipe = {
   id: PlaytestRecipeId;
@@ -139,6 +141,20 @@ export const playtestRecipes: PlaytestRecipe[] = [
     label: 'Mission 6 neglected paperwork control',
     purpose: 'Mission 6 control: build tempting evidence and loot but neglect the exit, proving the finale can fail for an understandable combined-pressure reason.',
     setup: state => applyKnownNuisanceNeglectedPaperworkSetup(state),
+  },
+  {
+    id: 'hold-20-success-scaffold',
+    missionId: 'hold-20',
+    label: 'Challenge recipe scaffold: Hold 20 success route',
+    purpose: 'Challenge scaffold: reserves the future success recipe slot without pretending the planned challenge is playable or already balanced.',
+    setup: () => [],
+  },
+  {
+    id: 'hold-20-control-scaffold',
+    missionId: 'hold-20',
+    label: 'Challenge recipe scaffold: Hold 20 failure/control route',
+    purpose: 'Challenge scaffold: reserves the future failure/control slot so the report can require contrast before a title-card button appears.',
+    setup: () => [],
   },
 ];
 
