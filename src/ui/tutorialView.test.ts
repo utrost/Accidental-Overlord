@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doorWithAspirationsMission, knownNuisanceMission, municipalDungeonRatingMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { doorWithAspirationsMission, knownNuisanceMission, municipalDungeonRatingMission, rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createTutorialView } from './tutorialView';
 
@@ -14,6 +14,22 @@ describe('tutorial view model', () => {
     const state = createInitialGameState();
 
     expect(createTutorialView(state, 'dig', { compact: true })).toEqual({ intro: '', line: '' });
+  });
+
+  it('introduces Mission 1 by name after the chapter selector starts the prologue', () => {
+    const state = createInitialGameState();
+
+    expect(createTutorialView(state, 'dig', { mission: rootCellarAllegedlyMission })).toEqual({
+      intro: 'Mission 1: Root Cellar, Allegedly.',
+      line: 'Tutorial: Dig a short route, station one rat, then start the first confused Fighter wave.',
+    });
+  });
+
+  it('uses compact Mission 1 guidance with visible touch labels', () => {
+    const state = createInitialGameState();
+
+    expect(createTutorialView(state, 'dig', { compact: true, mission: rootCellarAllegedlyMission }).line)
+      .toBe('Tutorial: Tap DIG to shape the route, tap MON/RAT on the corridor, then WAVE twice for the first confused Fighter.');
   });
 
   it('tells the player how to make Materials after placing a first rat', () => {

@@ -58,7 +58,7 @@ Do not build the full game yet.
 
 Build small loops that answer one question at a time. Commit each useful slice. If a mechanic does not improve spatial decision-making, delay it.
 
-The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). Chapter 1 now has six selectable greybox missions through **Known Nuisance**; the [Persistence Decision](persistence-decision.md) keeps current builds save-free with all implemented missions directly selectable, and [Challenge / Survival Spike](challenge-survival-spike.md) captures `hold-20` as the first optional longer-mode proposal. The latest [Chapter 1 readability dogfood](playtest-notes/2026-09-05-chapter-1-readability-dogfood.md) recommends a small Mission 1 start-identity/helper follow-up before implementing `hold-20`.
+The stable target shape is documented in [Product Vision](product-vision.md): Accidental Overlord should grow into a mobile-first, chaptered mission game first, with open-ended/survival and 100-wave chronicle modes deferred until the mission loop is proven. The concrete forward implementation sequence lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). Chapter 1 now has six selectable greybox missions through **Known Nuisance**; the [Persistence Decision](persistence-decision.md) keeps current builds save-free with all implemented missions directly selectable, [Challenge / Survival Spike](challenge-survival-spike.md) captures `hold-20` as the first optional longer-mode proposal, and the [Chapter 1 readability dogfood](playtest-notes/2026-09-05-chapter-1-readability-dogfood.md) Mission 1 start-identity/helper gap is now fixed.
 
 The phase lists below describe broader design milestones. Some bullets already have greybox v0 implementations in the Current state section; those still remain here when the full/polished version is not done yet.
 
@@ -247,11 +247,11 @@ Exit criteria:
 
 The extensive 2026-08-25 playtest changed the priority, and [Product Vision](product-vision.md) now fixes the target shape: mobile-first, mission/chapter-based, humor-as-tutorial, with survival/100-wave modes deferred. The active work is to turn the current seven-lesson prologue into the first mission and then grow chaptered levels from that seam. For exact slice order, files, and exit criteria, use the active [Mission Implementation Roadmap](mission-implementation-roadmap.md).
 
-1. **Mission 1 start-identity/helper follow-up** — make the post-dismiss first active state explicitly say `Mission 1: Root Cellar, Allegedly` and tune the compact helper when all relevant tools are already available.
-2. **`hold-20` registry placeholder** — only after the Mission 1 clarity fix, add the optional challenge as planned mission/scenario data first without runtime survival logic.
+1. **`hold-20` registry placeholder** — now that the Mission 1 clarity fix is in place, add the optional challenge as planned mission/scenario data first without runtime survival logic.
 
 Recently landed follow-ups:
 
+- **Mission 1 start-identity/helper follow-up** — the prologue's first active banner and HUD tutorial now explicitly say `Mission 1: Root Cellar, Allegedly`, name the initial Dig/Rat/Wave loop, and stop Mission 6's compact build helper from promising future tool unlocks when every Chapter 1 tool is already visible.
 - **Run-length/prologue reachability slice** — surviving wave 5 now continues into lesson waves 6 and 7; surviving wave 7 enters `run-won`, and deterministic playtest recipes/reporting use the same staged tutorial wave plan as Phaser.
 - **Prologue wave contract v1** — `src/simulation/tutorialWavePlan.ts` now defines seven explicit teaching beats with small hero mixes, Jan/Turnip misunderstanding motivation copy, player lessons, and unlock hints; HUD previews and Phaser wave spawning use the staged prologue composition while post-prologue previews preserve the freeform Rumor/target planner.
 - **Wave composition v1** — more role variation from Rumor thresholds.

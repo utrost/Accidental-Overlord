@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { balance } from '../content/balance';
-import { suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
+import { rootCellarAllegedlyMission, suspiciousFloorTechnologyMission, visibleWealthWasAMistakeMission } from '../simulation/missions';
 import { createInitialGameState } from '../simulation/state';
 import { createSceneRunStateForMission } from './sceneState';
 
@@ -26,11 +26,18 @@ describe('Phaser scene mission state adapter', () => {
       heartHp: baseline.heartHp,
       nextCreatureId: 1,
       nextHeroId: 1,
-      message: 'Dig a path, place rats, then press SPACE.',
+      message: 'Mission 1: dig a path, place one rat, then start the first confused Fighter wave.',
     });
     expect(sceneState?.heroes).toEqual([]);
     expect(sceneState?.creatures).toEqual([]);
     expect(sceneState?.resources).not.toBe(baseline.resources);
+  });
+
+  it('keeps Mission 1 identity visible in the first active banner after the selector', () => {
+    expect(createSceneRunStateForMission(rootCellarAllegedlyMission.id)).toMatchObject({
+      missionId: 'root-cellar-allegedly',
+      message: 'Mission 1: dig a path, place one rat, then start the first confused Fighter wave.',
+    });
   });
 
   it('fails closed for unknown mission ids so Phaser can keep an explicit fallback', () => {

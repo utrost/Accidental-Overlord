@@ -37,6 +37,17 @@ describe('mode view/controller helpers', () => {
     expect(tray.helper).toBe('Build: choose an available action, then tap the map. More tools unlock after later lessons.');
   });
 
+  it('does not promise later lessons when the compact build tray already exposes every Chapter 1 tool', () => {
+    const tray = createMobileCommandTrayView({
+      mode: 'guard',
+      activeCategory: 'build',
+      unlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+    });
+
+    expect(tray.actions.map(action => action.id)).toEqual(['dig', 'seal', 'door', 'trap', 'guard', 'treasury', 'lair']);
+    expect(tray.helper).toBe('Build: all Chapter 1 tools are available. Combine route, bait, delay, trap, guard, and beds before WAVE.');
+  });
+
   it('keeps only unlocked monster actions in the compact tray', () => {
     const tray = createMobileCommandTrayView({
       mode: 'rat',

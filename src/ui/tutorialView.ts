@@ -18,6 +18,7 @@ const NO_TUTORIAL: TutorialView = { intro: '', line: '' };
 export function createTutorialView(state: GameState, _mode: HudMode, options: TutorialOptions = {}): TutorialView {
   if (state.phase !== 'preparing' || state.wave > 0) return NO_TUTORIAL;
 
+  if (options.mission?.id === 'root-cellar-allegedly') return createRootCellarOpeningTutorial(options);
   if (options.mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthOpeningTutorial(options);
   if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);
   if (options.mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingOpeningTutorial(options);
@@ -48,6 +49,15 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   }
 
   return NO_TUTORIAL;
+}
+
+function createRootCellarOpeningTutorial(options: TutorialOptions): TutorialView {
+  return {
+    intro: 'Mission 1: Root Cellar, Allegedly.',
+    line: options.compact
+      ? 'Tutorial: Tap DIG to shape the route, tap MON/RAT on the corridor, then WAVE twice for the first confused Fighter.'
+      : 'Tutorial: Dig a short route, station one rat, then start the first confused Fighter wave.',
+  };
 }
 
 function createVisibleWealthOpeningTutorial(options: TutorialOptions): TutorialView {

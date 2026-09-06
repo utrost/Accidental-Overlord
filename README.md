@@ -82,7 +82,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 - [Mobile Command Tray Dogfood Notes](docs/playtest-notes/2026-08-16-mobile-command-tray.md) — grouped compact command tray replacing the always-growing flat touch-button bar.
 - [Route-Screen Guidance Slice](docs/playtest-notes/2026-08-17-route-screen-guidance.md) — late wave-3/4 planning prompts now reference contextual `Tile actions:` cues for route screens and final-hold prep.
 - [Late-Wave Compact Dogfood Notes](docs/playtest-notes/2026-08-20-late-wave-compact-dogfood.md) — real-phone `run-won` evidence plus the staged route-screen/final-hold checklist for Phase 5 RC hardening.
-- [Chapter 1 Readability Dogfood](docs/playtest-notes/2026-09-05-chapter-1-readability-dogfood.md) — six-mission selector and first-state smoke after Chapter 1 became fully selectable; recommends a Mission 1 start-identity/helper follow-up before `hold-20`.
+- [Chapter 1 Readability Dogfood](docs/playtest-notes/2026-09-05-chapter-1-readability-dogfood.md) — six-mission selector and first-state smoke after Chapter 1 became fully selectable; its Mission 1 start-identity/helper follow-up is now implemented.
 - [Art and Experience Direction](docs/art-direction.md) — readable isometric toybox, rural absurdity, cozy menace.
 - [Low-Poly Aesthetic Design](docs/low-poly-aesthetic.md) — low-poly diorama style, palette, shape language, asset rules, first visual spike.
 - [Roadmap](docs/roadmap.md) — current state, broad phases, exit criteria, recommended next tasks.

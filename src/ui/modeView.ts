@@ -131,6 +131,7 @@ function createCategoryHelper(category: MobileCommandCategory, actionCount = 1, 
     return 'Info: no info tools available.';
   }
   if (category === 'build') {
+    if (gated && actionCount >= 7) return 'Build: all Chapter 1 tools are available. Combine route, bait, delay, trap, guard, and beds before WAVE.';
     return gated
       ? 'Build: choose an available action, then tap the map. More tools unlock after later lessons.'
       : 'Build: choose Dig, Seal, Door, room, trap, or guard, then tap the map.';
