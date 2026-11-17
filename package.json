@@ -10,7 +10,8 @@
     "test": "vitest run",
     "check:docs": "python3 scripts/check-markdown-links.py && python3 scripts/check-smoke-checklist.py && python3 scripts/check-placement-command-seam.py && python3 scripts/check-inspector-design-spike.py && python3 scripts/check-complete-loop-dogfood.py",
     "playtest:report": "node scripts/generate-playtest-report.mjs",
-    "check": "npm run check:docs && npm test && npm run build"
+    "check": "npm run check:docs && npm run check:release && npm test && npm run build",
+    "check:release": "python3 -m unittest discover -s scripts -p 'test_release.py'"
   },
   "dependencies": {
     "phaser": "^3.90.0",

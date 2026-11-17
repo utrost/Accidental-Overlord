@@ -85,18 +85,18 @@ Touch gestures:
 - The HUD and touch controls use a UI camera so they remain pinned while the dungeon pans/zooms.
 - The low-poly tile-art spike is renderer-plan based: `src/phaser/tileFacetRenderer.ts` adds broad shaded facets for rock, dug, and Turnip Box tiles while preserving procedural diamond fallbacks and path-overlay priority.
 - HUD room/defense summary includes guarded vs. unguarded rat counts.
-- During `preparing` and wave 0, the HUD can show a short story intro and contextual tutorial prompts for the first economy steps: the first hero broke into the root cellar, the farmer defended himself, more heroes are coming, starting Loot can buy rats directly, digging converts Loot into Materials, and early Materials can build a Guard Zone or Spike Trap before `SPACE` starts the wave. Selected missions can replace that prologue prompt with focused first-step guidance: Mission 2 teaches reachable Treasury bait and rat coverage, Mission 3 teaches route Spike Traps, nearby rats, and rearming fired traps, Mission 4 teaches evidence targets plus Inspector exit interception, Mission 5 teaches route-safe Door delays plus capable Door openers, and Mission 6 teaches combining all Chapter 1 tools in a compact finale.
+- During `preparing` and wave 0, the HUD can show a short story intro and contextual tutorial prompts for the first economy steps: the first hero broke into the root cellar, the farmer defended himself, more heroes are coming, starting Loot can buy rats directly, digging converts Loot into Materials, and later lessons unlock Guard Zones and Spike Traps. Locked tools cannot be executed before their unlock. Selected missions can replace that prologue prompt with focused first-step guidance: Mission 2 teaches reachable Treasury bait and rat coverage, Mission 3 teaches route Spike Traps, nearby rats, and rearming fired traps, Mission 4 teaches evidence targets plus Inspector exit interception, Mission 5 teaches route-safe Door delays plus capable Door openers, and Mission 6 teaches combining all Chapter 1 tools in a compact finale.
 - During `preparing` and `wave-complete`, the HUD previews the next wave's total hero count and fighter/thief/scout/inspector composition.
 - The next-wave preview reason shows next wave number, effective Rumor after Treasury wave-start pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count.
 - During `preparing` and `wave-complete`, the HUD also shows monster attraction and its Lair/Treasury/Guard factor breakdown.
 - Seal mode closes redundant plain dug corridors for 2 Materials and refuses edits that would cut the hero route from entry to the Turnip Box. Door mode uses the same redundant-route guard, builds a closed route valve for 2 Materials, and shows `DOOR`/`OPEN` labels.
 - During `run-won` and `game-over`, the HUD shows renderer-free ending text instead of next-wave prep; selected missions can supply mission-specific success/loss wording.
-- During the title/start and terminal restart cards, `src/ui/titleView.ts` supplies tested overlay text while Phaser owns the actual card rendering.
+- During the title/start and terminal restart cards, `src/ui/titleView.ts` supplies tested overlay text while a responsive HTML presenter owns the scrollable modal card rendering.
 - Blue path preview shows the current path from entry to Turnip Box when reachable.
 - Orange path preview appears for thieves/scouts in escaping state, including thieves that found no Loot.
 - Pointer focus draws a highlighted tile outline and shows banner hints for rock, corridor engagement limits on/off the current Turnip Box route, Treasury Loot risk, Guard Zone radius/capacity, rat Guard Zone assignment, and armed/fired Spike Trap danger. In Dig, Seal, Room, Trap, Guard, and Rat modes, pointer focus previews the selected action before placement, including exact build costs and contextual invalid-placement reasons such as missing Materials, wrong terrain, remote digging, occupied rooms/traps, blocked Turnip routes, or fired-trap rearm needs. The same focused/tapped tile also shows a `Tile actions:` summary with only valid contextual choices (`DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, `REARM`, or `INSPECT`). Late post-wave route-screen/final-hold prompts now reference those `Tile actions:` labels directly so the planning text and tile inspection use the same language. Explicit `?dogfood=route-screen` and `?dogfood=final-hold` launch states exist only for focused late-wave dogfood and are generated from deterministic staged recipe helpers rather than persisted saves. Placement clicks may immediately replace the hint with the action result.
-- Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, Scout risk when the next wave can include Scouts, Inspector citation risk, and Door breach risk when the next wave can include veteran fighters.
-- Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, closed Doors as `VET OPEN` before wave-4+ veteran pressure, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
+- Prep risk summary shows Treasury Loot at risk, armed/fired trap counts, Materials needed to fully rearm fired traps, Scout risk when the next wave can include Scouts, Inspector citation risk, and Door opening risk when the selected next wave includes a Thief or veteran Fighter.
+- Prep/wave-complete overlays can label Treasury tiles as `RISK n`, fired traps as `REARM nM`, closed Doors as `CAN OPEN` when the actual upcoming roster includes Thieves or wave-4+ veteran Fighters, and armed traps as `PATH +` when specialists may treat them as route-cost tiles.
 - Spike Trap markers display `ARMED` or `FIRED` labels so fired traps are not only communicated by dimming.
 - Hero markers display compact role labels: `F` fighter, `T` thief, `S` scout, `I` inspector.
 
@@ -144,9 +144,9 @@ Current sources:
 - Scouts escaping from the entry after disarming a Spike Trap increase Rumor by their content-defined escape Rumor value.
 - Inspectors escaping from the entry after inspecting built evidence increase Rumor by their content-defined escape Rumor value.
 - Trying to start a wave with no route to the Turnip Box increases Rumor.
-- Trying to spawn a hero with no route to its objective increases Rumor.
+- Specialists choose a role-reachable objective or fall back to the Turnip Box; they retarget if a Door makes their assigned objective unreachable.
 
-Current effect:
+Current mission effect: selectable missions and Hold 20 have fixed authored parties. Rumor does not change those rosters. The following thresholds apply only to the freeform planner used in lower-level tests:
 
 - Higher Rumor increases future hero counts at one extra hero per 15 Rumor, capped by the global wave maximum.
 - Higher Rumor can add extra thieves/scouts when the dungeon has multiple matching reachable Treasury/trap targets, and can add one late Inspector when reachable evidence exists.
@@ -297,7 +297,7 @@ Wave-completion arrival rules:
 - Goblins prefer a guarded Lair tile; open guarded beds are marked `GOB BED` while unguarded beds are marked `BED`. Rats use remaining free Lair tiles.
 - If there is no open capacity or no free Lair tile, no creature arrives.
 - Attracted creatures cost no Loot; rats remain the direct Rat-mode placement creature.
-- Attracted creatures use normal creature state and guard-zone home assignment.
+- Attracted creatures use the same capacity-limited Guard Zone assignment as stationed rats. A full covering zone reroutes them to another open zone, or leaves them unguarded when all zones are full. Previews and real arrivals claim beds consistently; there are no arrivals after terminal victory.
 
 ## Creature abilities
 
@@ -412,7 +412,7 @@ Behavior:
 - Fighter morale spike: fighters have `moraleFleeHp: 2`. If a fighter survives damage at 2 HP or lower, they stop brawling, switch objective to the entry, emit a `hero-fleeing` event, show `FLEE`, and can escape for Rumor +1.
 - Thieves and Scouts still use their existing objective-completion escape rules; the fighter rule is the only general morale rule currently implemented.
 
-Heroes spawn at the entry tile. Wave heroes spawn over time, 650 ms apart.
+Heroes spawn at the entry tile. Wave heroes spawn over time, 650 ms apart. The browser and playtest harness share fixed 1/60-second updates and one scheduler. Timestamped input observes elapsed simulation ticks before applying commands, including between rendered frames. Replays agree at 30, 60, and 120 FPS. Active long-frame time is carried forward; each render frame has a bounded catch-up workload. Overdue input applies after catch-up without rewinding, and hidden-tab pause time is excluded on resume. Victory uses the selected mission’s wave count, and stops without extra terminal arrivals.
 
 A hero is removed when:
 
@@ -445,7 +445,7 @@ Behavior:
 - If damaged but still alive at 2 HP or lower, morale breaks. The fighter switches objective to the entry, stops brawling with adjacent rats while fleeing, emits `hero-fleeing`, and shows a `FLEE` alert.
 - If a fleeing fighter reaches the entry, it leaves the wave and emits a renderer-free escape aftermath event with hero kind, stolen Loot `0`, and Rumor delta. The banner message states: `Fighter fled at low morale. Rumor +1: surviving heroes now know the cellar fights back.`
 - If standing on the Turnip Box tile, damages the Turnip Box.
-- If no route exists, the hero does not spawn and Rumor rises by 1.
+- Normal Door/Seal edits preserve a permanent entry-to-Box route even with every Door closed. Existing Doors are considered together, and new Doors cannot strand active heroes away from the entry.
 
 ### Thief
 

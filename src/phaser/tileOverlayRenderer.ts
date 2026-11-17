@@ -1,4 +1,6 @@
-import { HEART, HERO_ENTRY, findPath, type GridPoint } from '../gameLogic';
+import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
+import { findHeroPath } from '../simulation/entityRules';
+import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import type { HudMode } from '../ui/hudView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from '../ui/guardZoneView';
@@ -13,6 +15,7 @@ export type TileOverlayRenderPlanInput = {
   mode: HudMode;
   focusedTile?: GridPoint;
   showPrepRiskLabels: boolean;
+  mission?: MissionDefinition | null;
 };
 
 export type TileOverlayFocusPlan = {
@@ -33,10 +36,11 @@ export function createTileOverlayRenderPlan({
   mode,
   focusedTile,
   showPrepRiskLabels,
+  mission,
 }: TileOverlayRenderPlanInput): TileOverlayRenderPlan {
-  const previewPath = findPath(state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+  const previewPath = findHeroPath({ ...state, wave: state.phase === 'wave-active' ? state.wave : state.wave + 1 }, { kind: 'fighter' }, HERO_ENTRY, HEART);
   const prepRiskLabels = showPrepRiskLabels
-    ? new Map(createPrepRiskView(state).tileLabels.map(label => [`${label.row},${label.col}`, { text: label.text, color: label.color }]))
+    ? new Map(createPrepRiskView(state, { mission }).tileLabels.map(label => [`${label.row},${label.col}`, { text: label.text, color: label.color }]))
     : new Map<string, { text: string; color: string }>();
 
   return {

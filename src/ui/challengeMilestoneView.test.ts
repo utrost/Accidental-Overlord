@@ -12,7 +12,7 @@ describe('challenge milestone overlay view model', () => {
         'Jan: suspects the turnip crate label was too formal.',
         'Next: mixed parties are coming. Repair the route, rearm traps, and keep Treasury bait defended.',
       ],
-      buttonLabel: 'CONTINUE TO WAVE 6',
+      buttonLabel: 'PREPARE FOR WAVE 6',
       terminal: false,
       backdropAlpha: 0.76,
       suppressBackgroundHud: true,

@@ -71,7 +71,7 @@ describe('hud view model', () => {
     expect(gainLine).toContain('Materials gained: 4');
     expect(lines).toContain('Threats: F:1 S:1 Esc:1');
     expect(lines.find(line => line.includes('Risk: 7 Loot in 1 Treasury'))).toContain('Traps: 1 armed / 1 fired — need 1 Material to fully rearm');
-    expect(lines.find(line => line.includes('Risk: 7 Loot in 1 Treasury'))).toContain('Scout risk');
+    expect(lines.find(line => line.includes('Risk: 7 Loot in 1 Treasury'))).not.toContain('Scout risk');
     expect(lines).toContain('Attraction: 4 — no passive arrivals available; open Lair beds, capacity, or guarded Lair space first.');
     expect(lines).toContain('Lair habitat 2, connected Lair bonus 0, Treasury bait 1, Guard safety 1. Goblin interest 5.');
     expect(lines).toContain('Next wave: 2 heroes — 2 fighters.');

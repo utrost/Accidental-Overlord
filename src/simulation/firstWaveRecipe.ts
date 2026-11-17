@@ -11,7 +11,6 @@ export function applyDocumentedFirstWaveRecipe(state: GameState): FirstWaveRecip
     applyGameCommand(state, { type: 'place-creature', row: 0, col: 4, creature: 'rat' }, { entityId: 'recipe-rat-1' }),
     applyGameCommand(state, { type: 'dig', row: 1, col: 4 }),
     applyGameCommand(state, { type: 'dig', row: 1, col: 5 }),
-    applyGameCommand(state, { type: 'place-guard-zone', row: 1, col: 4 }),
     applyGameCommand(state, { type: 'place-creature', row: 1, col: 5, creature: 'rat' }, { entityId: 'recipe-rat-2' }),
   ];
 

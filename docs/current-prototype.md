@@ -2,7 +2,13 @@
 
 This guide describes what is playable right now. It is intentionally factual and implementation-facing so testing feedback can be mapped to code and design documents.
 
-## Status snapshot — 2026-08-25
+## Current local hardening — 2026-11-17
+
+The implementation now shares one fixed-step runtime with the legal playtest harness, honors selected mission waves/unlocks/guidance, protects UI input, resets interaction and pointer state, and relayouts controls/camera after resizing. Modal cards use responsive HTML flow; the dungeon and pinned HUD remain Phaser 2D. Challenge recaps return to maintenance planning.
+
+See the [local validation record](playtest-notes/2026-11-17-p1-local-validation.md), generated [legal Balance Report](playtest-notes/latest-balance-report.md), and [Local Release Testing](local-release-testing.md). Public deployment is deferred at the user's request. Older live-device evidence below applies only to its dated build, not to this local implementation. Current mission parties are fixed plans; adaptive Rumor consequences remain future work.
+
+## Historical status and implementation notes — August–September 2026
 
 - The public greybox is a **complete save-free seven-lesson prologue run**: title card, prep/build phases, small staged Fighter/Thief/Scout/Door/Inspector lesson waves, wave-complete planning, `run-won` or `game-over`, and one-button restart cards.
 - The `234fc61` live build has been **won on a real phone**. The terminal `Run survived` card fit the mobile screen with no obvious text/button overlap.

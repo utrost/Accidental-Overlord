@@ -2,6 +2,16 @@
 
 Accidental Overlord is currently a small Phaser greybox, but the architecture should be treated as if the game may grow into a larger simulation or get a later 3D renderer spike.
 
+## P1 runtime and UI boundaries — 2026-11-17
+
+`src/simulation/runtime.ts` owns fixed-step accumulation, the configured spawn cadence, and mission-aware runtime options. `wavePlanning.ts` resolves the same plan for execution and previews. Render updates and input share a monotonic timestamp clock. Before a command mutates the run, the clock processes elapsed simulation time; overdue input applies after recovery without rewinding. Render catch-up is bounded and remaining time is retained. Phaser visibility/resume events rebase the clock so hidden-tab pause time is excluded. The harness uses this runtime and includes explicit preparation time before maintenance, after successful commands, and before each wave.
+
+Mission-aware command execution is checked in `applyUnlockedGameCommand`; player input and balance transcripts use that gate. Low-level placement still supports explicit test fixtures. Role-aware navigation is shared by movement, specialist objective reachability, and pressure checks. Door/Seal validation requires a route that remains usable when every Door closes.
+
+`src/ui/runInteraction.ts` creates fresh run-local modes, focus, confirmations, intro history, and gesture state. Phaser pointers reset with the run and on blur. `viewportLayout.ts` gives rendering a stable world origin and a resize-aware camera viewport, while the UI camera remains pinned. `src/phaser/modalPresenter.ts` renders scrollable HTML dialog cards above the canvas; native and Phaser UI events are consumed before map commands. The established simulation remains independent of DOM and Phaser.
+
+`playtestRecipes.ts` now describes legal player replays with every attempted command retained. Historical dogfood-only helpers live in `dogfoodFixtures.ts` and are excluded from balance proofs. The source revision is emitted by Vite and verified in retained local artifacts; see [Local Release Testing](local-release-testing.md).
+
 ## Architectural thesis
 
 The game is not “Phaser logic with some helpers.” The intended shape is:

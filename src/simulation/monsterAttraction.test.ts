@@ -78,11 +78,32 @@ describe('monster attraction', () => {
         col: 2,
         hp: creatureDefinitions.rat.hp,
         cooldown: 0,
-        home: { row: 0, col: 1, radius: 3, capacity: 1 },
+        home: undefined,
       },
     ]);
     expect(result.events).toContainEqual({ type: 'creature-attracted', creatureId: 'attracted-1', creature: 'goblin', at: { row: 0, col: 1 } });
     expect(result.events).toContainEqual({ type: 'creature-attracted', creatureId: 'attracted-2', creature: 'rat', at: { row: 0, col: 2 } });
+  });
+
+  it('reroutes passive arrivals to an open zone and leaves excess arrivals unguarded', () => {
+    const state = createInitialGameState();
+    state.wave = 2;
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.rooms[0][3] = 'treasury';
+    const full = { row: 0, col: 1, radius: 3, capacity: 1 };
+    const open = { row: 0, col: 5, radius: 3, capacity: 1 };
+    state.guardZones[0][1] = full;
+    state.guardZones[0][5] = open;
+    state.creatures.push({ id: 'assigned', kind: 'rat', row: 0, col: 4, hp: 8, cooldown: 0, home: full });
+    const preview = createMonsterAttractionView(state);
+    const result = attractMonstersAfterWave(state);
+    expect(preview.potentialArrivals).toBe(result.attracted);
+    expect(state.creatures[1].home).toEqual(open);
+    expect(state.creatures[2].home).toBeUndefined();
+    for (const zone of [full, open]) {
+      expect(state.creatures.filter(creature => creature.home?.col === zone.col)).toHaveLength(1);
+    }
   });
 
   it('does not attract goblins before wave two even when the dungeon has guarded appeal', () => {
@@ -162,4 +183,29 @@ describe('monster attraction', () => {
     expect(result.attracted).toBe(0);
     expect(result.message).toBe('Attraction 13: no creature arrived; open Lair beds or capacity first.');
   });
+  it('forecasts the next completed wave, including the first Goblin-eligible maintenance break', () => {
+    const state = createInitialGameState();
+    state.phase = 'wave-complete';
+    state.wave = 1;
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.rooms[0][3] = 'treasury';
+    state.guardZones[0][1] = { row: 0, col: 1, radius: 3, capacity: 1 };
+    const forecast = createMonsterAttractionView(state);
+    expect(forecast.summary).toContain('1 goblin and 1 rat');
+    state.wave = 2;
+    state.phase = 'wave-active';
+    const arrivals = attractMonstersAfterWave(state);
+    expect(forecast.potentialArrivals).toBe(arrivals.attracted);
+  });
+
+  it('does not forecast arrivals for a terminal run', () => {
+    const state = createInitialGameState();
+    state.phase = 'run-won';
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    expect(createMonsterAttractionView(state).potentialArrivals).toBe(0);
+    expect(attractMonstersAfterWave(state).attracted).toBe(0);
+  });
+
 });

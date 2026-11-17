@@ -1,7 +1,7 @@
 import type { GamePhase } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 
-export type TitleOverlayAction = 'start' | 'reset' | 'start-wave';
+export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave';
 
 export type TitleOverlayView = {
   title: string;

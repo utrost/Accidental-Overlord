@@ -376,6 +376,11 @@ export function resolveMissionUnlockedActions(mission: MissionDefinition, comple
   return Array.from(actions);
 }
 
+/** Active waves have not earned their lesson unlocks yet. */
+export function resolveRunUnlockedActions(mission: MissionDefinition, state: Pick<GameState, 'stats'>): MissionUnlockedAction[] {
+  return resolveMissionUnlockedActions(mission, state.stats.wavesSurvived);
+}
+
 export function createGameStateForMission(id: string): GameState | null {
   const mission = getMission(id);
   if (!mission || mission.status !== 'playable') return null;

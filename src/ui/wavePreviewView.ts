@@ -1,6 +1,8 @@
-import { calculateRoomWaveRumor, createWavePlan } from '../gameLogic';
+import { calculateRoomWaveRumor } from '../gameLogic';
+import { createNextWavePlan } from '../simulation/wavePlanning';
+import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
-import { createTutorialWavePlan, type TutorialWavePlan } from '../simulation/tutorialWavePlan';
+import { type TutorialWavePlan } from '../simulation/tutorialWavePlan';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 
 export type WavePreviewView = {
@@ -9,15 +11,15 @@ export type WavePreviewView = {
   reason: string;
 };
 
-export function createWavePreviewView(state: GameState): WavePreviewView {
+export function createWavePreviewView(state: GameState, mission?: MissionDefinition | null): WavePreviewView {
   if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return { summary: '', bark: '', reason: '' };
 
   const pressure = createWaveTargetPressure(state);
   const nextWave = state.wave + 1;
   const roomRumor = calculateRoomWaveRumor(state.rooms);
   const effectiveRumor = state.resources.rumor + roomRumor;
-  const tutorialPlan = createTutorialWavePlan(nextWave);
-  const plan = tutorialPlan ?? createWavePlan(nextWave, effectiveRumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
+  const plan = createNextWavePlan(state, mission);
+  const tutorialPlan = 'lesson' in plan ? plan : null;
   const fighterCount = plan.heroKinds.filter(kind => kind === 'fighter').length;
   const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
   const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
@@ -51,7 +53,7 @@ export function createWavePreviewView(state: GameState): WavePreviewView {
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
+    reason: mission ? `Why: ${mission.title}, fixed wave ${nextWave}. Rumor and room evidence do not change this mission roster.` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
 }
 

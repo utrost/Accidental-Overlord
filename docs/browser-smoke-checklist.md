@@ -6,7 +6,7 @@ Use this manual checklist after `npm run check` for UI/readability slices. The g
 
 Run this when a change touches Phaser rendering, HUD text, input handling, controls, placement previews, camera/zoom behavior, or player-facing documentation that claims something can be verified in the browser.
 
-Do not add Playwright automation yet. If this checklist repeatedly catches the same regression, promote that specific finding into a deterministic test or a future automation slice.
+Repeated P1 regressions now have a focused native Firefox WebDriver runner: see [Local Release Testing](local-release-testing.md). Run it against the built local artifact, including the generated challenge transcript. Keep this manual checklist for visual review and real-device evidence that headless automation does not establish.
 
 ## Before you start
 
@@ -18,19 +18,21 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 ## Local preview
 
 - [ ] Start the local dev server with `npm run dev`.
-- [ ] Open `http://localhost:5173/`.
-- [ ] Confirm the title/start card is visible and readable before play, including the seven-lesson task and first rat-placement move.
+- [ ] Open `http://localhost:5173/overlord/`.
+- [ ] Confirm the title/start card is visible and readable before play, including all six Chapter 1 missions, the Hold 20 challenge, and the build marker. Scroll short cards and confirm every action remains reachable.
 - [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, compact/status HUD, resource panel, mode text, and wave controls are visible without obvious overlap or repeated `Intro:`/first-rat tutorial paragraphs.
 - [ ] Keep the browser console open for the whole smoke pass.
 
 ## Alice preview
 
 - [ ] Deploy when the slice affects playability/UI: `./scripts/deploy-alice-tailscale.sh`.
-- [ ] Check the service responds: `curl -I --max-time 10 http://100.123.149.120:5174/`.
-- [ ] Open `http://100.123.149.120:5174/`.
+- [ ] Check the service responds: `curl -I --max-time 10 http://100.123.149.120:5174/overlord/`.
+- [ ] Open `http://100.123.149.120:5174/overlord/`.
 - [ ] Repeat the same interaction pass used locally and note any difference from local behavior.
 
 ## Desktop keyboard
+
+Select **Known Nuisance** for all-tools checks. Separately confirm a fresh prologue exposes only Dig/Rat/Wave and rejects locked construction, including during an active lesson.
 
 - [ ] Press `D` and verify Dig mode is selected.
 - [ ] Press `R` and verify Rat mode is selected.
@@ -41,7 +43,7 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 - [ ] Press `P` and verify Pan mode is selected.
 - [ ] On a fresh page, press `SPACE` once and verify it dismisses the title card without immediately starting wave 1.
 - [ ] Press `SPACE` again from prep and verify it shows the `Start the next wave? Press SPACE again to confirm.` prompt without spawning heroes.
-- [ ] Press `SPACE` a third time and verify the wave starts only from the expected phase.
+- [ ] Press `SPACE` a third time and verify the mission-appropriate introduction appears when needed; acknowledge it to start the wave. A modal acknowledgement must not also trigger an extra canvas action.
 - [ ] Press `H` only for quick testing when needed and verify a single hero appears.
 - [ ] Press `C` once and verify it shows the `Discard this run? Press C again to confirm.` prompt without restarting.
 - [ ] Change mode, then press `C` again and verify the prompt appears again instead of restarting from the cancelled confirmation.
@@ -78,21 +80,31 @@ Do not add Playwright automation yet. If this checklist repeatedly catches the s
 Use mobile emulation or a narrow browser viewport if no physical phone is available.
 
 - [ ] Confirm compact command tray tabs are visible and tappable: `BUILD`, `MON`, `INFO`, `WAVE`, and `RESET`.
-- [ ] Tap `BUILD` and verify the submenu shows `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, and `LAIR` plus a short build helper line.
+- [ ] Tap `BUILD` and verify the submenu shows currently unlocked actions. Known Nuisance includes `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, and `LAIR`; the fresh prologue must not show its locked tools.
 - [ ] Tap `MON` and verify the submenu shows `RAT`; tap `INFO` and verify the submenu shows `PAN`.
 - [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
 - [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
-- [ ] Tap `WAVE` again and verify the wave starts.
+- [ ] Tap `WAVE` again and acknowledge the selected mission’s introduction when present. Verify the actual spawned roles match the preview.
 - [ ] Tap `RESET` once and verify it asks `Discard this run? Tap RESET again to confirm.` without restarting; tap a different category and verify the pending reset confirmation is cancelled.
 - [ ] Tap `RESET` twice in a row and verify the run restarts.
 - [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
-- [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field; tap the handle and verify the full plan returns.
+- [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field without spending Loot or Materials or changing a map tile; tap the handle and verify the full plan returns. Short landscape view opens the full plan in a scrollable card.
 - [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
 - [ ] Focus/tap adjacent rock and verify the banner includes `Tile actions: DIG`; focus/tap an affordable redundant dug corridor and verify only currently valid actions are proposed (for example `SEAL · TRAP · GUARD · TRES · LAIR · RAT`).
 - [ ] Focus/tap an existing room or armed trap and verify the banner proposes `INSPECT` instead of duplicate build buttons; focus/tap a fired trap and verify `REARM` appears when affordable.
 - [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
 - [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
 - [ ] Confirm the title card and terminal restart card remain readable in the compact viewport, and that the initial compact HUD after dismissal does not repeat the long opening intro/tutorial text.
+
+## Resize, reset, and challenge maintenance
+
+- [ ] Check 320×568, 390×844, 844×390, and 1440×900. Resize a running scene across portrait/landscape and compact/desktop boundaries; controls and the camera must relayout without reloading.
+- [ ] After resizing, click a known adjacent rock tile and confirm the highlighted tile, dug tile, and single Loot charge agree.
+- [ ] Press/drag from the HUD or Planning window onto the map; confirm the gesture does not dig or build underneath. Release outside the canvas and confirm the next map gesture works.
+- [ ] Reset from an unrestricted mission into Mission 2 or 3. Confirm Dig mode, fresh focus/intro history/confirmations, and rejection of locked commands.
+- [ ] Complete prologue lesson 2. Treasury must remain locked during the wave and appear in the tray immediately after completion.
+- [ ] At Hold 20 recaps after waves 5/10/15, return to maintenance, replace a defender or rearm a trap, and explicitly confirm the next wave. Dismissing the recap alone must not start combat.
+- [ ] Tab through modal actions, including a scrolled short-viewport selector. Space must activate only the focused modal action.
 
 ## Audio cues
 

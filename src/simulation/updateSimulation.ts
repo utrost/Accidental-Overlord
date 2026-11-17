@@ -121,6 +121,7 @@ function isHeroInsideCreatureHome(creature: CreatureState, hero: HeroState): boo
 
 function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
   for (const hero of [...state.heroes]) {
+    if (state.phase === 'game-over') break;
     if (!state.heroes.includes(hero)) continue;
 
     if (processHeroEscape(state, hero, events)) continue;

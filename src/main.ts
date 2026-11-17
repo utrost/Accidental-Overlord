@@ -6,15 +6,11 @@ import {
   ROWS,
   Tile,
   applyCameraPan,
-  calculateRoomWaveRumor,
-  clampCameraZoom,
   createInitialRunStats,
-  createWavePlan,
   findPath,
   nextCameraZoomFromPinch,
   nextCameraZoomFromWheel,
   type GridPoint,
-  type GuardZone,
   type GuardZoneGrid,
   type DoorGrid,
   type HeroKind,
@@ -30,32 +26,34 @@ import { roomDefinitions } from './content/rooms';
 import { tileDefinitions } from './content/tiles';
 import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileDepth, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
-import { applyGameCommand } from './simulation/commands';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
-import { createMissionWavePlan, getMission, playableMissionDefinitions, resolveMissionUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
-import { resolveSpawnObjective } from './simulation/objectives';
-import { updateSimulation } from './simulation/updateSimulation';
-import { createWaveTargetPressure } from './simulation/waveTargetPressure';
+import { getMission, playableMissionDefinitions, resolveRunUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
+import { advanceRuntimeToTime, createRuntimeClock, runtimeOptionsForMission, spawnRuntimeHero, startRuntimeWave } from './simulation/runtime';
 import type { SimEvent } from './simulation/events';
 import type { CreatureKind, CreatureState, GamePhase, GameState, HeroState } from './simulation/state';
 import { createCreaturePresentationSpec, createEntitySilhouettePlan, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './phaser/entityPresentation';
 import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/audioPresenter';
 import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
+import { zoomCameraAt } from './phaser/cameraViewport';
 import { SpriteRegistry } from './phaser/spriteRegistry';
 import { createSceneRunStateForMission } from './phaser/sceneState';
 import { createTileFacetPlan, type TileFacetSide } from './phaser/tileFacetRenderer';
-import { createCommandLegendLines, createHudLines, type HudMode } from './ui/hudView';
+import { createCommandLegendLines, createHudLines } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMechanicIntroView, shouldShowMechanicIntro } from './ui/mechanicIntroView';
 import { createChallengeMilestoneOverlayView } from './ui/challengeMilestoneView';
-import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, isModeUnlocked, resolveTouchControlAction, toPlacementMode, type MobileCommandCategory, type Mode } from './ui/modeView';
+import { createMobileCommandTrayView, createModeMessage, createModeMessageContext, createTouchControlView, inferMobileCommandCategory, isModeUnlocked, resolveTouchControlAction, toPlacementMode, type Mode } from './ui/modeView';
 import { createPlacementAffordanceView } from './ui/placementAffordanceView';
 import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
 import { createTileOverlayRenderPlan } from './phaser/tileOverlayRenderer';
 import { createTrapMarkerView } from './ui/trapView';
-import { createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
+import { applyPlayerPlacementCommand, createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
+import { createViewportLayout } from './ui/viewportLayout';
+import { mountModal, type ModalHandle, type ModalView } from './phaser/modalPresenter';
+import { createRunInteractionState, finishPointerGesture } from './ui/runInteraction';
+import { shouldBlockMapPointer } from './ui/inputProtection';
 import { createTileFocusView } from './ui/tileFocusView';
 import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
 import { toggleAudioSettings } from './ui/audioSettingsView';
@@ -73,6 +71,7 @@ const TILE_H = 30;
 const ACTIVE_MISSION_ID = 'root-cellar-allegedly';
 
 class GameScene extends Phaser.Scene {
+  private interaction = createRunInteractionState();
   private tiles: Tile[][] = [];
   private rooms: RoomGrid = [];
   private traps: TrapGrid = [];
@@ -81,23 +80,15 @@ class GameScene extends Phaser.Scene {
   private tileGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
   private focusGraphics!: Phaser.GameObjects.Graphics;
-  private focusedTile?: GridPoint;
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   private hud!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
   private commandLegend!: Phaser.GameObjects.Text;
-  private postWaveDialogueCollapsed = false;
-  private postWaveDialogueKey = '';
-  private titleOverlay: Phaser.GameObjects.GameObject[] = [];
-  private titleOverlayAction: TitleOverlayAction = 'start';
-  private titleOverlayVisible = false;
-  private shownMechanicIntroWaves = new Set<number>();
+  private titleOverlay?: ModalHandle;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
   private touchHelper?: Phaser.GameObjects.Text;
-  private activeTouchCategory: MobileCommandCategory = 'build';
-  private mode: Mode = 'dig';
   private rats: Rat[] = [];
   private heroes: Hero[] = [];
   private ratSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
@@ -111,18 +102,12 @@ class GameScene extends Phaser.Scene {
   private heroesSpawnedThisWave = 0;
   private heartHp: number = balance.heartHp;
   private nextRatId = 1;
-  private nextHeroId = 1;
-  private lastDugKey = '';
+  private runtimeClock = createRuntimeClock();
   private message = 'Dig a path, place rats, then press SPACE.';
-  private waveStartConfirmationPending = false;
-  private resetConfirmationPending = false;
   private activeMissionId: string = ACTIVE_MISSION_ID;
   private audioContext?: AudioContext;
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };
-  private panPointer?: { x: number; y: number };
-  private previousPinchDistance = 0;
-  private previousPinchCenter?: { x: number; y: number };
 
   preload() {
     this.load.image('oga-rocks', resolvePublicAssetPath('assets/oga/iso-parts/rocks01.png'));
@@ -154,17 +139,17 @@ class GameScene extends Phaser.Scene {
     this.hud = this.add.text(10, 10, '', {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '16px', color: '#f5e6c8',
       backgroundColor: '#241a20cc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 10 },
-      wordWrap: { width: compact ? this.uiWidth() - 20 : 720 },
+      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
     }).setScrollFactor(0).setDepth(10_000);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392',
       backgroundColor: '#241a20aa', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
-      wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
+      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
     }).setScrollFactor(0).setDepth(10_000);
     this.dialogue = this.add.text(10, compact ? 140 : 180, '', {
       fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#f5e6c8',
       backgroundColor: '#2d1f2dcc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
-      wordWrap: { width: compact ? this.uiWidth() - 20 : 560 },
+      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
       lineSpacing: compact ? 4 : 6,
     }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
     this.commandLegend = this.add.text(10, this.scale.height - 54, '', {
@@ -173,36 +158,61 @@ class GameScene extends Phaser.Scene {
       wordWrap: { width: this.uiWidth() - 20 },
       lineSpacing: 3,
     }).setScrollFactor(0).setDepth(10_000);
-    this.dialogue.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      pointer.event.stopPropagation();
+    this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
+      this.consumeUiPointer(event);
       if (this.phase !== 'wave-complete' || !this.isCompact()) return;
-      this.postWaveDialogueCollapsed = !this.postWaveDialogueCollapsed;
+      if (this.scale.height < 500) {
+        const body = createPostWaveDialogueLines(this.toSimulationState(), { compact: true, mission: this.currentMission() }).slice(1);
+        this.clearTitleOverlay();
+        this.interaction.titleOverlayVisible = true;
+        this.interaction.titleOverlayAction = 'prepare-wave';
+        this.presentModal({ title: 'Maintenance planning', subtitle: 'Prepare before starting the next wave.', body, buttonLabel: 'RETURN TO THE CELLAR' });
+        return;
+      }
+      this.interaction.postWaveDialogueCollapsed = !this.interaction.postWaveDialogueCollapsed;
       this.updateHud();
     });
     this.cameras.main.ignore([this.hud, this.banner, this.dialogue, this.commandLegend]);
 
-    this.input.addPointer(2);
+    const missingPointers = Math.max(0, 3 - this.input.manager.pointers.length);
+    if (missingPointers) this.input.addPointer(missingPointers);
+    const onBlur = () => {
+      this.input.resetPointers();
+      finishPointerGesture(this.interaction, 0);
+    };
+    const onResume = () => { this.runtimeClock.lastUpdatedAtMs = performance.now(); };
+    this.game.events.on(Phaser.Core.Events.VISIBLE, onResume);
+    this.game.events.on(Phaser.Core.Events.RESUME, onResume);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.game.events.off(Phaser.Core.Events.VISIBLE, onResume);
+      this.game.events.off(Phaser.Core.Events.RESUME, onResume);
+    });
+    this.game.events.on(Phaser.Core.Events.BLUR, onBlur);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, onBlur));
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
     this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
-      if (this.titleOverlayVisible) return;
+      if (this.isPointerOverUi(pointer)) {
+        if (pointer.isDown) this.interaction.pointerGestureConsumed = true;
+        return;
+      }
       if (this.handlePinch()) return;
       if (pointer.isDown) this.handlePointer(pointer);
       else this.updateTileFocus(pointer);
     });
-    this.input.on('pointerup', () => {
-      this.lastDugKey = '';
-      this.panPointer = undefined;
-      this.previousPinchDistance = 0;
-      this.previousPinchCenter = undefined;
-    });
+    const onPointerUp = () => finishPointerGesture(this.interaction, this.input.manager.pointers.filter(pointer => pointer.isDown).length);
+    this.input.on('pointerup', onPointerUp);
+    this.input.on('pointerupoutside', onPointerUp);
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
-      if (this.titleOverlayVisible) return;
+      if (this.isPointerOverUi(pointer)) return;
       this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy));
     });
     for (const eventName of keyboardActionEvents) {
-      this.input.keyboard?.on(eventName, () => this.applyKeyboardAction(eventName));
+      this.input.keyboard?.on(eventName, (event: KeyboardEvent) => this.applyKeyboardAction(eventName, event.timeStamp));
     }
-    if (compact) this.createTouchControls();
+    this.relayoutViewport();
+    const onResize = () => this.relayoutViewport(true);
+    this.scale.on(Phaser.Scale.Events.RESIZE, onResize);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, onResize));
 
     const dogfoodScenarioId = resolveDogfoodScenarioId(window.location.search);
     if (dogfoodScenarioId) this.applyDogfoodScenario(dogfoodScenarioId);
@@ -213,6 +223,8 @@ class GameScene extends Phaser.Scene {
   }
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID) {
+    this.interaction = createRunInteractionState();
+    this.input.resetPointers();
     const state = createSceneRunStateForMission(missionId);
     if (!state) throw new Error(`Missing active mission: ${missionId}`);
 
@@ -232,7 +244,7 @@ class GameScene extends Phaser.Scene {
     this.heroes = state.heroes as Hero[];
     this.rats = state.creatures as Rat[];
     this.nextRatId = state.nextCreatureId;
-    this.nextHeroId = state.nextHeroId;
+    this.runtimeClock = createRuntimeClock(state.nextHeroId, performance.now());
     this.message = state.message;
   }
 
@@ -253,22 +265,20 @@ class GameScene extends Phaser.Scene {
     this.heroes = state.heroes as Hero[];
     this.rats = state.creatures as Rat[];
     this.nextRatId = 100;
-    this.nextHeroId = 100;
+    this.runtimeClock = createRuntimeClock(100, performance.now());
     this.message = id === 'route-screen'
       ? 'Dogfood route-screen: inspect the Lair support lesson before starting wave 4.'
       : 'Dogfood final hold: inspect Trap/Scout counterplay before starting wave 5.';
     for (const rat of this.rats) this.createCreaturePresentation(rat.id, rat.kind, rat.row, rat.col);
   }
 
-  update(_: number, deltaMs: number) {
+  update(timeMs: number) {
+    this.synchronizeRunAt(timeMs);
+  }
+
+  private synchronizeRunAt(timeMs: number, beforeInput = false) {
     const state = this.toSimulationState();
-    const activeMission = this.currentMission();
-    const events = updateSimulation(state, deltaMs / 1000, activeMission ? {
-      winWave: activeMission.winCondition.wavesRequired,
-      winMessage: activeMission.id === 'hold-20'
-        ? 'Twenty held. Jan remains legally confused. Press C or RESET.'
-        : undefined,
-    } : undefined);
+    const events = advanceRuntimeToTime(state, this.runtimeClock, timeMs, runtimeOptionsForMission(this.currentMission()), beforeInput);
 
     this.phase = state.phase;
     this.heartHp = state.heartHp;
@@ -281,31 +291,54 @@ class GameScene extends Phaser.Scene {
     this.showChallengeMilestoneOverlayIfReady(events);
     this.updateHud();
   }
+  private inputTime(timeMs: number): number {
+    const normalized = timeMs > 1e12 ? timeMs - performance.timeOrigin : timeMs;
+    return Number.isFinite(normalized) && normalized >= 0 ? normalized : performance.now();
+  }
+
+  private consumeUiPointer(event: Phaser.Types.Input.EventData) {
+    this.interaction.pointerGestureConsumed = true;
+    event.stopPropagation();
+  }
+
+  private isPointerOverUi(pointer: Phaser.Input.Pointer): boolean {
+    if (this.interaction.titleOverlayVisible) return true;
+    const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, ...this.touchButtons];
+    const regions = controls.filter((control): control is Phaser.GameObjects.Text => Boolean(control?.visible && control.text))
+      .map(control => control.getBounds());
+    return shouldBlockMapPointer(pointer, regions, this.interaction.pointerGestureConsumed);
+  }
+
   private handlePointer(pointer: Phaser.Input.Pointer) {
-    if (this.titleOverlayVisible) return;
-    if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
-    if (this.mode === 'pan') {
+    this.synchronizeRunAt(this.inputTime(pointer.event.timeStamp), true);
+    if (this.isPointerOverUi(pointer)) {
+      this.interaction.pointerGestureConsumed = true;
+      return;
+    }
+    if (this.interaction.mode === 'pan') {
       this.panCamera(pointer);
       return;
     }
 
+    if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(pointer.x, pointer.y)) return;
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
     const tile = this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
     this.focusTile(tile);
-    if (this.mode === 'dig') {
+    if (this.interaction.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
-      if (key === this.lastDugKey) return;
-      this.lastDugKey = key;
+      if (key === this.interaction.lastDugKey) return;
+      this.interaction.lastDugKey = key;
     }
-    const placementMode = toPlacementMode(this.mode);
+    const placementMode = toPlacementMode(this.interaction.mode);
     if (placementMode) this.executePlayerPlacementCommand(placementMode, tile);
   }
 
-  private applyKeyboardAction(eventName: string) {
+  private applyKeyboardAction(eventName: string, timeMs = performance.now()) {
+    this.synchronizeRunAt(this.inputTime(timeMs), true);
     const action = getKeyboardAction(eventName);
-    if (this.titleOverlayVisible) {
-      if (action.type === 'start-wave' || (action.type === 'reset-scene' && this.titleOverlayAction === 'reset')) {
+    if (this.interaction.titleOverlayVisible) {
+      if (action.type === 'start-wave' || (action.type === 'reset-scene' && this.interaction.titleOverlayAction === 'reset')) {
         this.activateTitleOverlayAction();
       }
       return;
@@ -313,18 +346,19 @@ class GameScene extends Phaser.Scene {
     if (action.type === 'set-mode') this.setMode(action.mode);
     else if (action.type === 'spawn-hero') this.spawnHero();
     else if (action.type === 'toggle-audio') this.toggleAudio();
-    else if (action.type === 'zoom-in') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom + 0.1);
-    else if (action.type === 'zoom-out') this.zoomAt(this.scale.width / 2, this.scale.height / 2, this.cameras.main.zoom - 0.1);
+    else if (action.type === 'zoom-in') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom + 0.1);
+    else if (action.type === 'zoom-out') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom - 0.1);
     else if (action.type === 'start-wave') this.requestStartWave();
     else if (action.type === 'reset-scene') this.requestResetScene();
   }
 
   private updateTileFocus(pointer: Phaser.Input.Pointer) {
-    if (this.touchButtons.some(button => button.getBounds().contains(pointer.x, pointer.y))) return;
+    if (this.isPointerOverUi(pointer)) return;
+    if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(pointer.x, pointer.y)) return;
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
     const tile = this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) {
-      this.focusedTile = undefined;
+      this.interaction.focusedTile = undefined;
       this.focusGraphics.clear();
       return;
     }
@@ -332,15 +366,15 @@ class GameScene extends Phaser.Scene {
   }
 
   private focusTile(tile: GridPoint) {
-    if (this.focusedTile?.row === tile.row && this.focusedTile.col === tile.col) return;
-    this.focusedTile = tile;
+    if (this.interaction.focusedTile?.row === tile.row && this.interaction.focusedTile.col === tile.col) return;
+    this.interaction.focusedTile = tile;
     const state = this.toSimulationState();
     if (state.phase === 'run-won' || state.phase === 'game-over') {
       this.drawTileFocus(tile, 0xffd86b);
       this.updateHud();
       return;
     }
-    if (this.mode === 'guard') {
+    if (this.interaction.mode === 'guard') {
       const focus = createGuardZonePreviewView(state, tile);
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
@@ -348,36 +382,36 @@ class GameScene extends Phaser.Scene {
       this.updateHud();
       return;
     }
-    if (this.mode === 'rat') {
+    if (this.interaction.mode === 'rat') {
       const focus = createRatStationPreviewView(state, tile);
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
-    if (this.mode === 'dig') {
+    if (this.interaction.mode === 'dig') {
       const focus = createPlacementAffordanceView(state, { type: 'dig', row: tile.row, col: tile.col });
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
-    if (this.mode === 'seal') {
+    if (this.interaction.mode === 'seal') {
       const focus = createPlacementAffordanceView(state, { type: 'seal', row: tile.row, col: tile.col });
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
-    if (this.mode === 'trap') {
+    if (this.interaction.mode === 'trap') {
       const focus = createPlacementAffordanceView(state, createPlayerPlacementCommand(state, 'trap', tile));
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
       return;
     }
-    if (this.mode === 'treasury' || this.mode === 'lair') {
-      const focus = createPlacementAffordanceView(state, { type: 'place-room', row: tile.row, col: tile.col, room: this.mode });
+    if (this.interaction.mode === 'treasury' || this.interaction.mode === 'lair') {
+      const focus = createPlacementAffordanceView(state, { type: 'place-room', row: tile.row, col: tile.col, room: this.interaction.mode });
       this.message = this.contextualTileMessage(state, tile, focus.message);
       this.drawTileFocus(tile, focus.highlightColor);
       this.updateHud();
@@ -397,7 +431,7 @@ class GameScene extends Phaser.Scene {
   private currentUnlockedActions(): MissionUnlockedAction[] | undefined {
     const mission = this.currentMission();
     if (!mission) return undefined;
-    return resolveMissionUnlockedActions(mission, this.wave);
+    return resolveRunUnlockedActions(mission, { stats: this.stats });
   }
 
   private currentMission(): MissionDefinition | null {
@@ -422,36 +456,36 @@ class GameScene extends Phaser.Scene {
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
-    if (!this.panPointer) {
-      this.panPointer = { x: pointer.x, y: pointer.y };
+    if (!this.interaction.panPointer) {
+      this.interaction.panPointer = { x: pointer.x, y: pointer.y };
       this.message = 'Pan mode: drag the map. Mouse wheel or pinch to zoom.';
       return;
     }
 
     const next = applyCameraPan(
       { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
-      { dx: pointer.x - this.panPointer.x, dy: pointer.y - this.panPointer.y },
+      { dx: pointer.x - this.interaction.panPointer.x, dy: pointer.y - this.interaction.panPointer.y },
       this.cameras.main.zoom,
     );
     this.cameras.main.setScroll(next.scrollX, next.scrollY);
-    this.panPointer = { x: pointer.x, y: pointer.y };
+    this.interaction.panPointer = { x: pointer.x, y: pointer.y };
   }
 
   private requestStartWave() {
-    this.resetConfirmationPending = false;
+    this.interaction.resetConfirmationPending = false;
     if (!shouldRequestWaveConfirmation(this.phase)) {
       this.startWave();
       return;
     }
-    if (!this.waveStartConfirmationPending) {
-      this.waveStartConfirmationPending = true;
+    if (!this.interaction.waveStartConfirmationPending) {
+      this.interaction.waveStartConfirmationPending = true;
       this.message = createWaveConfirmationPrompt({ compact: this.isCompact() });
       this.updateHud();
       return;
     }
-    this.waveStartConfirmationPending = false;
+    this.interaction.waveStartConfirmationPending = false;
     const nextWave = this.wave + 1;
-    if (shouldShowMechanicIntro(nextWave, this.shownMechanicIntroWaves)) {
+    if (shouldShowMechanicIntro(nextWave, this.interaction.shownMechanicIntroWaves, this.currentMission())) {
       this.showMechanicIntroOverlay(nextWave);
       return;
     }
@@ -459,18 +493,18 @@ class GameScene extends Phaser.Scene {
   }
 
   private requestResetScene() {
-    this.waveStartConfirmationPending = false;
+    this.interaction.waveStartConfirmationPending = false;
     if (!shouldRequestResetConfirmation(this.phase)) {
       this.scene.restart();
       return;
     }
-    if (!this.resetConfirmationPending) {
-      this.resetConfirmationPending = true;
+    if (!this.interaction.resetConfirmationPending) {
+      this.interaction.resetConfirmationPending = true;
       this.message = createResetConfirmationPrompt({ compact: this.isCompact() });
       this.updateHud();
       return;
     }
-    this.resetConfirmationPending = false;
+    this.interaction.resetConfirmationPending = false;
     this.scene.restart();
   }
 
@@ -488,22 +522,14 @@ class GameScene extends Phaser.Scene {
       return;
     }
 
-    this.wave += 1;
+    const state = this.toSimulationState();
+    const plan = startRuntimeWave(state, this.runtimeClock, this.currentMission());
+    if (!plan) return;
+    this.wave = state.wave;
+    this.phase = state.phase;
+    this.heroesScheduled = state.heroesScheduled;
+    this.heroesSpawnedThisWave = state.heroesSpawnedThisWave;
     this.playAudioCue(resolveAudioCue({ type: 'action', action: 'wave-start' }, this.audioSettings));
-    const roomRumor = calculateRoomWaveRumor(this.rooms);
-    if (roomRumor > 0) this.resources.rumor += roomRumor;
-    this.phase = 'wave-active';
-    this.heroesSpawnedThisWave = 0;
-    const pressure = createWaveTargetPressure(this.toSimulationState());
-    const activeMission = getMission(this.activeMissionId);
-    const plan = activeMission
-      ? createMissionWavePlan(activeMission, this.wave)
-        ?? createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount)
-      : createWavePlan(this.wave, this.resources.rumor, pressure.reachableTreasuryCount, pressure.reachableArmedTrapCount, pressure.reachableEvidenceCount);
-    this.heroesScheduled = plan.heroesToSpawn;
-    for (let i = 0; i < plan.heroesToSpawn; i += 1) {
-      this.time.delayedCall(i * balance.wave.spawnIntervalMs, () => this.spawnHero(true, plan.heroKinds[i]));
-    }
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
     const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
     const inspectorCount = plan.heroKinds.filter(kind => kind === 'inspector').length;
@@ -513,37 +539,20 @@ class GameScene extends Phaser.Scene {
       inspectorCount > 0 ? `${inspectorCount} ${inspectorCount === 1 ? 'inspector' : 'inspectors'}` : '',
     ].filter(Boolean).join(' and ');
     this.message = specialistSummary
-      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including ${specialistSummary}. Rumor is drawing specialists.`
+      ? `Wave ${this.wave}: ${plan.heroesToSpawn} heroes, including ${specialistSummary}. The village has sent specialists.`
       : `Wave ${this.wave}: ${plan.heroesToSpawn} heroes heard the cellar contains the First Turnip.`;
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
     if (this.phase === 'game-over' || this.phase === 'run-won') return;
-    const objective = this.getHeroObjective(kind);
-    const path = findPath(this.tiles, HERO_ENTRY.row, HERO_ENTRY.col, objective.row, objective.col);
-    if (path.length === 0) {
-      this.resources.rumor += 1;
-      this.message = kind === 'thief'
-        ? 'No known route to the Treasury. The thief spreads rumors about impossible wealth anyway.'
-        : kind === 'scout'
-          ? 'No known route to an armed trap. The scout reports suspicious cellar engineering anyway.'
-          : kind === 'inspector'
-            ? 'No known route to suspicious evidence. The inspector writes a memo anyway.'
-            : 'No known route to the turnip box. The heroes argue outside; rumor still rises.';
-      if (fromWave) this.heroesScheduled = this.heroesSpawnedThisWave;
-      return;
-    }
-    if (fromWave) this.heroesSpawnedThisWave += 1;
-    const definition = heroDefinitions[kind];
-    const hero: Hero = {
-      id: `hero-${this.nextHeroId}`,
-      kind,
-      row: HERO_ENTRY.row,
-      col: HERO_ENTRY.col,
-      hp: definition.hp + this.wave * definition.hpPerWave,
-      progress: 0,
-      objective,
-    };
+    const state = this.toSimulationState();
+    const hero = spawnRuntimeHero(state, this.runtimeClock, kind, fromWave);
+    this.heroesSpawnedThisWave = state.heroesSpawnedThisWave;
+    this.createHeroPresentation(hero);
+  }
+
+  private createHeroPresentation(hero: Hero) {
+    if (this.heroSprites.get(hero.id)) return;
     const presentation = createHeroPresentationSpec(hero);
     const pos = this.tileToScreen(HERO_ENTRY.row, HERO_ENTRY.col);
     const sprite = this.createEntitySprite(pos.x, pos.y + presentation.sprite.yOffset, presentation.sprite);
@@ -557,27 +566,21 @@ class GameScene extends Phaser.Scene {
       strokeThickness: 3,
     }).setOrigin(0.5).setDepth(tileDepth(HERO_ENTRY, presentation.label.depthOffset));
     this.uiCamera.ignore(label);
-    this.heroes.push(hero);
     this.heroSprites.set(hero.id, sprite);
     this.heroLabels.set(hero.id, label);
-    this.nextHeroId += 1;
     this.redrawTiles();
   }
 
-  private getHeroObjective(kind: HeroKind): GridPoint {
-    return resolveSpawnObjective(this.toSimulationState(), kind);
-  }
-
   private executePlayerPlacementCommand(mode: PlayerPlacementMode, tile: GridPoint) {
-    this.waveStartConfirmationPending = false;
-    this.resetConfirmationPending = false;
+    this.interaction.waveStartConfirmationPending = false;
+    this.interaction.resetConfirmationPending = false;
     if (this.phase === 'game-over' || this.phase === 'run-won') return;
     const state = this.toSimulationState();
     const command = createPlayerPlacementCommand(state, mode, tile);
     const options = command.type === 'place-creature'
       ? { entityId: `rat-${this.nextRatId}` }
       : undefined;
-    const result = applyGameCommand(state, command, options);
+    const result = applyPlayerPlacementCommand(state, command, this.currentUnlockedActions(), options);
     this.message = describePlayerPlacementResult(state, command, result);
 
     if (!result.ok) return;
@@ -623,7 +626,10 @@ class GameScene extends Phaser.Scene {
   private applySimulationEvents(events: SimEvent[]) {
     for (const event of events) {
       this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
-      if (event.type === 'creature-moved') {
+      if (event.type === 'hero-spawned') {
+        const hero = this.heroes.find(candidate => candidate.id === event.heroId);
+        if (hero) this.createHeroPresentation(hero);
+      } else if (event.type === 'creature-moved') {
         const sprite = this.ratSprites.get(event.creatureId);
         if (sprite) {
           this.tweenEntityToTile(sprite, event.to.row, event.to.col, 'creature');
@@ -698,6 +704,9 @@ class GameScene extends Phaser.Scene {
           : `SWARM: rats surrounded a hero for +${event.damageBonus} bite damage.`;
       } else if (event.type === 'heart-damaged') {
         this.cameras.main.shake(80, 0.004);
+      } else if (event.type === 'wave-complete') {
+        this.updateTouchButtons();
+        this.redrawTiles();
       } else if (event.type === 'run-won') {
         this.message = 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
         this.showTitleOverlay('reset');
@@ -716,9 +725,10 @@ class GameScene extends Phaser.Scene {
     this.clearTileSprites();
     const overlayPlan = createTileOverlayRenderPlan({
       state: this.toSimulationState(),
-      mode: this.mode,
-      focusedTile: this.focusedTile,
+      mode: this.interaction.mode,
+      focusedTile: this.interaction.focusedTile,
       showPrepRiskLabels: this.shouldShowPrepRiskLabels(),
+      mission: this.currentMission(),
     });
     for (let row = 0; row < ROWS; row += 1) {
       for (let col = 0; col < COLS; col += 1) {
@@ -811,8 +821,8 @@ class GameScene extends Phaser.Scene {
       }
     }
     this.drawPathPreview();
-    if (this.focusedTile && overlayPlan.focus) {
-      this.drawTileFocus(this.focusedTile, overlayPlan.focus.highlightColor);
+    if (this.interaction.focusedTile && overlayPlan.focus) {
+      this.drawTileFocus(this.interaction.focusedTile, overlayPlan.focus.highlightColor);
       if (overlayPlan.focus.coveredTiles.length > 0) {
         this.drawGuardZoneCoveragePreview(overlayPlan.focus.coveredTiles);
       }
@@ -870,10 +880,38 @@ class GameScene extends Phaser.Scene {
   }
 
   private configureCamera() {
+    const layout = createViewportLayout(this.scale.width, this.scale.height);
     const camera = this.cameras.main;
-    const initialZoom = this.isCompact() ? 0.72 : 0.95;
-    camera.setZoom(initialZoom);
-    camera.centerOn(this.scale.width / 2, this.scale.height / 2 + 160);
+    camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
+    camera.setZoom(layout.defaultZoom);
+    camera.centerOn(0, 250);
+  }
+
+  private relayoutViewport(preserveCamera = false) {
+    const camera = this.cameras.main;
+    const center = camera.getWorldPoint(camera.x + camera.width / 2, camera.y + camera.height / 2);
+    const layout = createViewportLayout(this.scale.width, this.scale.height);
+    camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
+    if (preserveCamera) camera.centerOn(center.x, center.y);
+    this.uiCamera.setViewport(0, 0, layout.width, layout.height);
+    const fontSize = layout.compact ? 12 : 14;
+    for (const text of [this.hud, this.banner, this.dialogue]) {
+      text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - 20);
+    }
+    this.hud.setMaxLines(0);
+    this.banner.setMaxLines(layout.short ? 3 : layout.compact ? 4 : 0);
+    this.dialogue.setMaxLines(layout.short ? 1 : 0);
+    this.touchButtons.forEach(button => button.destroy());
+    this.touchButtons = [];
+    this.touchHelper?.destroy();
+    this.touchHelper = undefined;
+    if (layout.compact) this.rebuildTouchControls();
+    this.interaction.panPointer = undefined;
+    this.interaction.previousPinchDistance = 0;
+    this.interaction.previousPinchCenter = undefined;
+    this.redrawTiles();
+    this.updateHud();
+    this.setBackgroundHudVisible(!this.interaction.titleOverlayVisible);
   }
 
   private handlePinch() {
@@ -884,52 +922,49 @@ class GameScene extends Phaser.Scene {
     const distance = Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y);
     const center = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
 
-    if (this.previousPinchDistance > 0) {
-      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.previousPinchDistance, distance));
+    if (this.interaction.previousPinchDistance > 0) {
+      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.interaction.previousPinchDistance, distance));
     }
 
-    if (this.previousPinchCenter) {
+    if (this.interaction.previousPinchCenter) {
       const next = applyCameraPan(
         { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
-        { dx: center.x - this.previousPinchCenter.x, dy: center.y - this.previousPinchCenter.y },
+        { dx: center.x - this.interaction.previousPinchCenter.x, dy: center.y - this.interaction.previousPinchCenter.y },
         this.cameras.main.zoom,
       );
       this.cameras.main.setScroll(next.scrollX, next.scrollY);
     }
 
-    this.previousPinchDistance = distance;
-    this.previousPinchCenter = center;
+    this.interaction.previousPinchDistance = distance;
+    this.interaction.previousPinchCenter = center;
     this.message = 'Pinch zoom / two-finger pan active.';
     return true;
   }
 
   private zoomAt(screenX: number, screenY: number, zoom: number) {
     const camera = this.cameras.main;
-    const before = camera.getWorldPoint(screenX, screenY);
-    camera.setZoom(clampCameraZoom(zoom));
-    const after = camera.getWorldPoint(screenX, screenY);
-    camera.scrollX += before.x - after.x;
-    camera.scrollY += before.y - after.y;
+    const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom);
+    camera.setZoom(next.zoom).setScroll(next.scrollX, next.scrollY);
   }
 
   private updateHud() {
     const compact = this.isCompact();
     const state = this.toSimulationState();
-    this.hud.setText(createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings, mission: this.currentMission() }));
+    this.hud.setText(createHudLines({ state, mode: this.interaction.mode, compact, condensed: true, short: this.scale.height < 500, audioSettings: this.audioSettings, mission: this.currentMission() }));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     this.banner.setText(createBannerMessageView(this.message, { compact }));
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
-    this.commandLegend.setVisible(!compact && !this.titleOverlayVisible);
+    this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
     const dialogueKey = `${state.phase}:${state.wave}`;
-    if (dialogueKey !== this.postWaveDialogueKey) {
-      this.postWaveDialogueKey = dialogueKey;
-      this.postWaveDialogueCollapsed = false;
+    if (dialogueKey !== this.interaction.postWaveDialogueKey) {
+      this.interaction.postWaveDialogueKey = dialogueKey;
+      this.interaction.postWaveDialogueCollapsed = this.scale.height < 500;
     }
-    const dialogueLines = createPostWaveDialogueLines(state, { compact, collapsed: this.postWaveDialogueCollapsed });
+    const dialogueLines = createPostWaveDialogueLines(state, { compact, collapsed: this.interaction.postWaveDialogueCollapsed, mission: this.currentMission() });
     this.dialogue.setY(this.banner.y + (this.banner.text ? this.banner.height + (compact ? 8 : 12) : 0));
     this.dialogue.setText(dialogueLines.join('\n'));
-    this.dialogue.setVisible(dialogueLines.length > 0 && !this.titleOverlayVisible);
+    this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
   }
 
   private toggleAudio() {
@@ -943,33 +978,29 @@ class GameScene extends Phaser.Scene {
   private setMode(mode: Mode) {
     const unlockedActions = this.currentUnlockedActions();
     if (!isModeUnlocked(mode, unlockedActions)) {
-      this.waveStartConfirmationPending = false;
-      this.resetConfirmationPending = false;
+      this.interaction.waveStartConfirmationPending = false;
+      this.interaction.resetConfirmationPending = false;
       this.message = 'That tool is still locked. Survive the next lesson to explain it to Jan.';
       this.updateTouchButtons();
       this.updateHud();
       return;
     }
-    this.waveStartConfirmationPending = false;
-    this.resetConfirmationPending = false;
-    this.mode = mode;
-    this.activeTouchCategory = inferMobileCommandCategory(mode);
-    this.panPointer = undefined;
+    this.interaction.waveStartConfirmationPending = false;
+    this.interaction.resetConfirmationPending = false;
+    this.interaction.mode = mode;
+    this.interaction.activeTouchCategory = inferMobileCommandCategory(mode);
+    this.interaction.panPointer = undefined;
     if (this.phase !== 'run-won' && this.phase !== 'game-over') {
       this.message = createModeMessage(mode, createModeMessageContext(this.rooms, this.rats.length));
     }
     this.updateTouchButtons();
-    if (this.focusedTile) {
-      const focused = this.focusedTile;
-      this.focusedTile = undefined;
+    if (this.interaction.focusedTile) {
+      const focused = this.interaction.focusedTile;
+      this.interaction.focusedTile = undefined;
       this.focusTile(focused);
     } else {
       this.updateHud();
     }
-  }
-
-  private createTouchControls() {
-    this.rebuildTouchControls();
   }
 
   private rebuildTouchControls() {
@@ -979,12 +1010,12 @@ class GameScene extends Phaser.Scene {
     this.touchHelper = undefined;
 
     const unlockedActions = this.currentUnlockedActions();
-    const tray = createMobileCommandTrayView({ mode: this.mode, activeCategory: this.activeTouchCategory, unlockedActions });
-    const controls = createTouchControlView(this.mode, this.activeTouchCategory, unlockedActions);
+    const tray = createMobileCommandTrayView({ mode: this.interaction.mode, activeCategory: this.interaction.activeTouchCategory, unlockedActions });
+    const controls = createTouchControlView(this.interaction.mode, this.interaction.activeTouchCategory, unlockedActions);
     const actionCount = tray.actions.length;
     const actionButtonWidth = Math.floor((this.uiWidth() - 20) / Math.max(1, actionCount));
     const tabButtonWidth = Math.floor((this.uiWidth() - 20) / tray.tabs.length);
-    this.touchHelper = this.add.text(10, this.scale.height - 112, tray.helper, {
+    this.touchHelper = this.add.text(10, this.scale.height - 122, tray.helper, {
       fontFamily: 'monospace',
       fontSize: '10px',
       color: '#dbc392',
@@ -999,24 +1030,26 @@ class GameScene extends Phaser.Scene {
       const actionRow = index < actionCount;
       const rowIndex = actionRow ? index : index - actionCount;
       const buttonWidth = actionRow ? actionButtonWidth : tabButtonWidth;
-      const y = actionRow ? this.scale.height - 84 : this.scale.height - 46;
+      const y = actionRow ? this.scale.height - 94 : this.scale.height - 48;
       const button = this.add.text(10 + rowIndex * buttonWidth, y, control.label, {
         fontFamily: 'monospace',
         fontSize: control.label.length > 5 ? '10px' : '12px',
         color: '#f5e6c8',
         backgroundColor: control.active ? '#6b4d35ee' : '#352735dd',
-        padding: { x: 4, y: 8 },
+        padding: { x: 4, y: 12 },
         align: 'center',
         fixedWidth: buttonWidth - 4,
       }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
       this.cameras.main.ignore(button);
-      button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-        pointer.event.stopPropagation();
+      button.on('pointerdown', (pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
+        this.synchronizeRunAt(this.inputTime(pointer.event.timeStamp), true);
+        this.consumeUiPointer(event);
+        if (this.interaction.titleOverlayVisible) return;
         const action = resolveTouchControlAction(control.id);
         if (action.type === 'category') {
-          this.waveStartConfirmationPending = false;
-          this.resetConfirmationPending = false;
-          this.activeTouchCategory = action.category;
+          this.interaction.waveStartConfirmationPending = false;
+          this.interaction.resetConfirmationPending = false;
+          this.interaction.activeTouchCategory = action.category;
           this.updateTouchButtons();
         } else if (action.type === 'mode') this.setMode(action.mode);
         else if (action.type === 'wave') this.requestStartWave();
@@ -1033,151 +1066,37 @@ class GameScene extends Phaser.Scene {
     if (!view) return;
 
     this.clearTitleOverlay();
-    const compact = this.isCompact();
-    this.titleOverlayAction = view.terminal ? 'reset' : 'start-wave';
-    this.titleOverlayVisible = true;
+    this.interaction.titleOverlayAction = view.terminal ? 'reset' : 'prepare-wave';
+    this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
 
-    const width = compact ? this.uiWidth() - 28 : Math.min(600, this.uiWidth() - 80);
-    const x = this.scale.width / 2;
-    const y = compact ? 72 : 110;
-    const cardHeight = compact ? 360 : 400;
-    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
-      .setScrollFactor(0).setDepth(20_000).setInteractive();
-    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.95)
-      .setStrokeStyle(2, 0xffd08a, 0.9).setScrollFactor(0).setDepth(20_001);
-    const eyebrow = this.add.text(x, y + 18, view.eyebrow, {
-      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#dbc392', align: 'center', fixedWidth: width - 36,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const title = this.add.text(x, y + (compact ? 44 : 48), view.title, {
-      fontFamily: 'monospace', fontSize: compact ? '21px' : '30px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
-      wordWrap: { width: width - 32 },
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const subtitle = this.add.text(x, y + (compact ? 92 : 106), view.subtitle, {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 44,
-      wordWrap: { width: width - 44 },
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const body = this.add.text(x, y + (compact ? 144 : 162), view.body.join('\n\n'), {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 56,
-      wordWrap: { width: width - 56 },
-      lineSpacing: compact ? 4 : 6,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const button = this.add.text(x, y + cardHeight - 64, view.buttonLabel, {
-      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
-      align: 'center', fixedWidth: width - 74,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
-    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      pointer.event.stopPropagation();
-      this.activateTitleOverlayAction();
-    });
-    this.titleOverlay = [backdrop, card, eyebrow, title, subtitle, body, button];
-    this.cameras.main.ignore(this.titleOverlay);
+    this.presentModal(view);
   }
 
   private showMechanicIntroOverlay(wave: number) {
+    const view = createMechanicIntroView(wave, { compact: this.isCompact(), mission: this.currentMission() });
+    if (!view) { this.startWave(); return; }
     this.clearTitleOverlay();
-    const compact = this.isCompact();
-    const view = createMechanicIntroView(wave, { compact });
-    if (!view) {
-      this.startWave();
-      return;
-    }
-    this.shownMechanicIntroWaves.add(wave);
-    this.titleOverlayAction = 'start-wave';
-    this.titleOverlayVisible = true;
+    this.interaction.shownMechanicIntroWaves.add(wave);
+    this.interaction.titleOverlayAction = 'start-wave';
+    this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
-
-    const width = compact ? this.uiWidth() - 28 : Math.min(620, this.uiWidth() - 80);
-    const x = this.scale.width / 2;
-    const y = compact ? 62 : 92;
-    const cardHeight = compact ? 430 : 460;
-    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
-      .setScrollFactor(0).setDepth(20_000).setInteractive();
-    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.95)
-      .setStrokeStyle(2, 0xc77dff, 0.9).setScrollFactor(0).setDepth(20_001);
-    const eyebrow = this.add.text(x, y + 20, view.eyebrow, {
-      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#dbc392', align: 'center', fixedWidth: width - 36,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const title = this.add.text(x, y + (compact ? 44 : 48), view.title, {
-      fontFamily: 'monospace', fontSize: compact ? '21px' : '30px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
-      wordWrap: { width: width - 32 },
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const subtitle = this.add.text(x, y + (compact ? 94 : 105), view.subtitle, {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 44,
-      wordWrap: { width: width - 44 },
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const body = this.add.text(x, y + (compact ? 150 : 168), view.body.join('\n\n'), {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 56,
-      wordWrap: { width: width - 56 },
-      lineSpacing: compact ? 4 : 6,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const button = this.add.text(x, y + cardHeight - 66, view.buttonLabel, {
-      fontFamily: 'monospace', fontSize: compact ? '11px' : '13px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
-      align: 'center', fixedWidth: width - 74,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
-    button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      pointer.event.stopPropagation();
-      this.activateTitleOverlayAction();
-    });
-    this.titleOverlay = [backdrop, card, eyebrow, title, subtitle, body, button];
-    this.cameras.main.ignore(this.titleOverlay);
+    this.presentModal(view);
   }
 
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
-    const compact = this.isCompact();
-    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact, missions: playableMissionDefinitions(), mission: this.currentMission() });
-    this.titleOverlayAction = view.action;
-    this.titleOverlayVisible = true;
+    const view = createTitleOverlayView({ phase: this.phase, started: action === 'reset', compact: this.isCompact(), missions: playableMissionDefinitions(), mission: this.currentMission() });
+    this.interaction.titleOverlayAction = view.action;
+    this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
+    this.presentModal(view);
+  }
 
-    const width = compact ? this.uiWidth() - 28 : Math.min(560, this.uiWidth() - 80);
-    const x = this.scale.width / 2;
-    const y = compact ? 84 : 120;
-    const cardHeight = compact ? 430 : 480;
-    const backdrop = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, 0x08050a, view.backdropAlpha)
-      .setScrollFactor(0).setDepth(20_000).setInteractive();
-    const card = this.add.rectangle(x, y + cardHeight / 2, width, cardHeight, 0x241a20, 0.94)
-      .setStrokeStyle(2, 0xffd08a, 0.86).setScrollFactor(0).setDepth(20_001);
-    const title = this.add.text(x, y + 22, view.title, {
-      fontFamily: 'monospace', fontSize: compact ? '24px' : '34px', color: '#ffd08a', align: 'center', fixedWidth: width - 32,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const subtitle = this.add.text(x, y + (compact ? 62 : 78), view.subtitle, {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '15px', color: '#f5e6c8', align: 'center', fixedWidth: width - 42,
-      wordWrap: { width: width - 42 },
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const body = this.add.text(x, y + (compact ? 100 : 145), view.body.join('\n'), {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392', align: 'left', fixedWidth: width - 54,
-      wordWrap: { width: width - 54 },
-      lineSpacing: compact ? 5 : 8,
-    }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_002);
-    const buttonViews = view.missionButtons ?? [];
-    const missionButtonSpacing = compact ? 34 : 40;
-    const missionButtonTop = y + cardHeight - 58 - Math.max(0, buttonViews.length - 1) * missionButtonSpacing;
-    const buttons = buttonViews.length > 0
-      ? buttonViews.map((buttonView, index) => {
-          const button = this.add.text(x, missionButtonTop + index * missionButtonSpacing, buttonView.label, {
-            fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: buttonView.primary ? '#ffd08a' : '#dbc392', padding: { x: 14, y: 8 },
-            align: 'center', fixedWidth: width - 70,
-          }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true });
-          button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-            pointer.event.stopPropagation();
-            this.startSelectedMission(buttonView.missionId);
-          });
-          return button;
-        })
-      : [this.add.text(x, y + cardHeight - 70, view.buttonLabel, {
-          fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#151018', backgroundColor: '#ffd08a', padding: { x: 14, y: 10 },
-          align: 'center', fixedWidth: width - 70,
-        }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20_003).setInteractive({ useHandCursor: true })];
-    if (buttonViews.length === 0) {
-      buttons[0].on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-        pointer.event.stopPropagation();
-        this.activateTitleOverlayAction();
-      });
-    }
-    this.titleOverlay = [backdrop, card, title, subtitle, body, ...buttons];
-    this.cameras.main.ignore(this.titleOverlay);
+  private presentModal(view: ModalView) {
+    this.titleOverlay = mountModal(document.getElementById('game')!, view,
+      () => { this.synchronizeRunAt(performance.now(), true); this.activateTitleOverlayAction(); },
+      id => { this.synchronizeRunAt(performance.now(), true); this.startSelectedMission(id); });
   }
 
   private startSelectedMission(missionId: string) {
@@ -1207,11 +1126,17 @@ class GameScene extends Phaser.Scene {
 
   private activateTitleOverlayAction() {
     this.ensureAudioUnlocked();
-    if (this.titleOverlayAction === 'reset') {
+    if (this.interaction.titleOverlayAction === 'reset') {
       this.scene.restart();
       return;
     }
-    if (this.titleOverlayAction === 'start-wave') {
+    if (this.interaction.titleOverlayAction === 'prepare-wave') {
+      this.clearTitleOverlay();
+      this.message = 'Maintenance planning: replace defenders and rearm traps, then confirm WAVE when ready.';
+      this.updateHud();
+      return;
+    }
+    if (this.interaction.titleOverlayAction === 'start-wave') {
       this.clearTitleOverlay();
       this.startWave();
       return;
@@ -1222,9 +1147,9 @@ class GameScene extends Phaser.Scene {
   }
 
   private clearTitleOverlay() {
-    this.titleOverlay.forEach(object => object.destroy());
-    this.titleOverlay = [];
-    this.titleOverlayVisible = false;
+    this.titleOverlay?.destroy();
+    this.titleOverlay = undefined;
+    this.interaction.titleOverlayVisible = false;
     this.setBackgroundHudVisible(true);
   }
 
@@ -1267,8 +1192,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private uiWidth() {
-    const measured = document.documentElement.clientWidth || window.innerWidth || this.scale.width;
-    return this.isCompact() ? Math.min(measured, 390) : measured;
+    return this.scale.width;
   }
 
   private isCompact() {
@@ -1351,13 +1275,14 @@ class GameScene extends Phaser.Scene {
   }
 
   private isoConfig(): IsoConfig {
-    return { tileWidth: TILE_W, tileHeight: TILE_H, originX: this.scale.width / 2, originY: 88 };
+    return { tileWidth: TILE_W, tileHeight: TILE_H, originX: 0, originY: 88 };
   }
 
   private tweenEntityToTile(sprite: Phaser.GameObjects.Graphics, row: number, col: number, target: MovePresentationTarget) {
     const presentation = createMovePresentationSpec(target);
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.tweens.killTweensOf(sprite);
     this.tweens.add({ targets: sprite, x: pos.x, y: pos.y + presentation.yOffset, duration: presentation.durationMs, ease: 'Sine.easeOut' });
   }
 
@@ -1365,6 +1290,7 @@ class GameScene extends Phaser.Scene {
     const presentation = createMovePresentationSpec('hero-label');
     const pos = this.tileToScreen(row, col);
     label.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.tweens.killTweensOf(label);
     this.tweens.add({ targets: label, x: pos.x, y: pos.y + presentation.yOffset, duration: presentation.durationMs, ease: 'Sine.easeOut' });
   }
 
@@ -1402,6 +1328,8 @@ const config: Phaser.Types.Core.GameConfig = {
   height: window.innerHeight,
   parent: 'game',
   backgroundColor: '#151018',
+  // Phaser otherwise caps/smooths long deltas before the fixed-step accumulator sees them.
+  fps: { smoothStep: false },
   scene: [GameScene],
   scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH },
 };

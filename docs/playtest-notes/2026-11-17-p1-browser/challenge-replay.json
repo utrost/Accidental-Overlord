@@ -1,0 +1,162 @@
+[
+  {
+    "heartHp": 20,
+    "loot": 17,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 21,
+    "wave": 1
+  },
+  {
+    "heartHp": 20,
+    "loot": 19,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 25,
+    "wave": 2
+  },
+  {
+    "heartHp": 20,
+    "loot": 23,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 30,
+    "wave": 3
+  },
+  {
+    "heartHp": 20,
+    "loot": 28,
+    "materials": 5,
+    "phase": "wave-complete",
+    "rumor": 40,
+    "wave": 4
+  },
+  {
+    "heartHp": 20,
+    "loot": 31,
+    "materials": 4,
+    "phase": "wave-complete",
+    "rumor": 50,
+    "wave": 5
+  },
+  {
+    "heartHp": 20,
+    "loot": 37,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 56,
+    "wave": 6
+  },
+  {
+    "heartHp": 20,
+    "loot": 32,
+    "materials": 4,
+    "phase": "wave-complete",
+    "rumor": 65,
+    "wave": 7
+  },
+  {
+    "heartHp": 20,
+    "loot": 35,
+    "materials": 3,
+    "phase": "wave-complete",
+    "rumor": 72,
+    "wave": 8
+  },
+  {
+    "heartHp": 20,
+    "loot": 36,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 80,
+    "wave": 9
+  },
+  {
+    "heartHp": 20,
+    "loot": 39,
+    "materials": 3,
+    "phase": "wave-complete",
+    "rumor": 91,
+    "wave": 10
+  },
+  {
+    "heartHp": 20,
+    "loot": 37,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 101,
+    "wave": 11
+  },
+  {
+    "heartHp": 20,
+    "loot": 33,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 108,
+    "wave": 12
+  },
+  {
+    "heartHp": 20,
+    "loot": 28,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 117,
+    "wave": 13
+  },
+  {
+    "heartHp": 20,
+    "loot": 24,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 125,
+    "wave": 14
+  },
+  {
+    "heartHp": 20,
+    "loot": 19,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 136,
+    "wave": 15
+  },
+  {
+    "heartHp": 20,
+    "loot": 21,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 143,
+    "wave": 16
+  },
+  {
+    "heartHp": 20,
+    "loot": 19,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 149,
+    "wave": 17
+  },
+  {
+    "heartHp": 20,
+    "loot": 25,
+    "materials": 2,
+    "phase": "wave-complete",
+    "rumor": 157,
+    "wave": 18
+  },
+  {
+    "heartHp": 20,
+    "loot": 21,
+    "materials": 1,
+    "phase": "wave-complete",
+    "rumor": 162,
+    "wave": 19
+  },
+  {
+    "heartHp": 20,
+    "loot": 20,
+    "materials": 3,
+    "phase": "run-won",
+    "rumor": 174,
+    "wave": 20
+  }
+]

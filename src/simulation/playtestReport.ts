@@ -1,9 +1,14 @@
 import type { HeroContentId } from '../content/heroes';
+import { applyUnlockedGameCommand } from './commands';
+import type { PlacementCommand } from './placement';
 import type { CommandResult } from './commands';
-import { createGameStateForMission, getMission, rootCellarAllegedlyMission, type MissionDefinition } from './missions';
+import { createGameStateForMission, getMission, rootCellarAllegedlyMission, resolveRunUnlockedActions, type MissionDefinition } from './missions';
+import { advanceRuntime, createRuntimeClock, runtimeOptionsForMission } from './runtime';
 import { runPlaytestWave, type PlaytestWaveSummary } from './playtestHarness';
 import { playtestRecipes, type PlaytestRecipe } from './playtestRecipes';
 import { createInitialGameState, type GameState } from './state';
+
+export const PLAYTEST_SETTLE_SECONDS = 3;
 
 export type PlaytestRecipeRun = {
   recipe: PlaytestRecipe;
@@ -13,12 +18,13 @@ export type PlaytestRecipeRun = {
   summaries: PlaytestWaveSummary[];
   finalPhase: GameState['phase'] | 'planned';
   skippedReason?: string;
+  commands: { wave: number; command: PlacementCommand; result: CommandResult }[];
 };
 
-export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7): PlaytestRecipeRun {
+export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7, frameSeconds = 0.35): PlaytestRecipeRun {
   const mission = recipe.missionId ? getMission(recipe.missionId) : rootCellarAllegedlyMission;
   if (!mission) throw new Error(`Unknown playtest mission ${recipe.missionId}`);
-  const state = createPlaytestState(recipe, mission);
+  const state = createPlaytestState(recipe);
   if (!state) {
     return {
       recipe,
@@ -27,36 +33,52 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
       afterWaveResults: {},
       summaries: [],
       finalPhase: 'planned',
+      commands: [],
       skippedReason: `${mission.id} remains planned/non-playable until deterministic recipes are proven`,
     };
   }
-  const setupResults = recipe.setup(state);
+  const commands: PlaytestRecipeRun['commands'] = [];
+  let nextCreatureId = 1;
+  const execute = (command: PlacementCommand) => {
+    const result = applyUnlockedGameCommand(state, command, resolveRunUnlockedActions(mission, state), { entityId: `recipe-rat-${nextCreatureId++}` });
+    commands.push({ wave: state.wave, command: structuredClone(command), result: structuredClone(result) });
+    if (result.ok) advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    return result;
+  };
+  const setupResults = recipe.setup(state, execute);
   const afterWaveResults: Record<number, CommandResult[]> = {};
   const summaries: PlaytestWaveSummary[] = [];
 
-  for (let index = 0; index < maxWaves && state.phase !== 'game-over' && state.phase !== 'run-won'; index += 1) {
-    const summary = runPlaytestWave(state, 160, mission ?? undefined);
+  for (let index = 0; index < Math.min(maxWaves, mission.winCondition.wavesRequired) && state.phase !== 'game-over' && state.phase !== 'run-won'; index += 1) {
+    // Let cooldowns settle and assigned defenders return home before each wave.
+    advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    const summary = runPlaytestWave(state, Math.ceil(56 / frameSeconds), mission, frameSeconds);
     summaries.push(summary);
-    if (isTerminalPhase(summary.phase)) break;
-    const results = recipe.afterWave?.(state, summary.wave) ?? [];
+    if (isTerminalPhase(summary.phase) || summary.phase === 'wave-active') break;
+    advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    const results = recipe.afterWave?.(state, summary.wave, execute) ?? [];
     if (results.length > 0) afterWaveResults[summary.wave] = results;
   }
 
-  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase };
+  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase, commands };
 }
 
 export function runDefaultPlaytestRecipes(maxWaves?: number): PlaytestRecipeRun[] {
   return playtestRecipes.map(recipe => runPlaytestRecipe(recipe, maxWaves ?? recipe.maxWaves));
 }
 
-export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes()): string {
-  const generated = new Date().toISOString().slice(0, 10);
+export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(), metadata: { revision?: string; generatedAt?: string } = {}): string {
+  const generated = metadata.generatedAt ?? new Date().toISOString().slice(0, 10);
   const lines = [
     '# Playtest Balance Report',
     '',
-    `Generated: ${generated}`,
+    `Generated: ${generated}${metadata.revision ? ` · Source revision: ${metadata.revision}` : ''}`,
     '',
-    'This report is deterministic simulation output, not a substitute for human feel. Use it to compare recipe envelopes before spending time on manual tuning.',
+    'Evidence: **player-replay**. All runs start from the selected mission’s normal resources, map, and wave 1. Every command uses the same unlock and placement gates as player input. No resources, HP, wave numbers, or trap states are injected.',
+    '',
+    'Timing: shared fixed 1/60-second simulation, configured 650 ms spawn cadence, and the actual mission victory threshold. Preparation includes 3 simulated seconds before each maintenance stage, after every successful command, and before starting a wave, to settle cooldowns and home movement. Regression tests compare complete outcomes and command transcripts at 30, 60, and 120 FPS; long-frame recovery is tested separately.',
+    '',
+    'These deterministic runs prove reproducibility, not fresh-player understanding or real-phone performance. Historical dogfood query states are injected UI fixtures and are excluded from this report.',
     '',
   ];
 
@@ -100,25 +122,27 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes())
       }
     }
 
-    lines.push('');
+    lines.push('', '### Command transcripts', '');
+    for (const run of missionRuns) {
+      lines.push('<details>', `<summary>Command transcript: ${run.recipe.label} (${run.commands.length} attempts)</summary>`, '', '| After wave | Command | Result |', '|---:|---|---|');
+      for (const entry of run.commands) {
+        lines.push(`| ${entry.wave} | ${formatCommand(entry.command)} | ${entry.result.ok ? 'OK' : `REJECTED: ${escapeCell(entry.result.message)}`} |`);
+      }
+      lines.push('', '</details>', '');
+    }
   }
 
   lines.push(
     '## Reading the table',
     '',
-    '- Each mission section lists only recipes run against that mission state and wave plan, so Mission 1 prologue tuning no longer mixes with Mission 2 Treasury evidence.',
-    '- **Undefended baseline** should fail quickly. If it does not, heroes are too weak or Turnip Box pressure is broken.',
-    '- **First-wave recipe only** now survives the full seven-lesson prologue because the tutorial arc uses smaller staged waves; keep the undefended control to catch pressure regressions.',
-    '- **Staged defense** is the current solo-tuning baseline carried forward from the old five-wave hold. It is intentionally overbuilt for the smaller seven-lesson prologue while balance work catches up to the new teaching order.',
-    '- Post-wave guidance now follows the seven-lesson prologue order: digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, and Inspector paperwork.',
-    '- Inspector citations appear as `evidence-inspected×n`; escaping Inspectors remain separate `hero-escaped×n` aftermath events.',
-    '- **Trap-heavy** and **Treasury-heavy** are comparison recipes: one tests defensive redundancy, the other tests greedy pressure and thief targeting.',
-    '- Mission 2 proves visible wealth can become bait: the undefended Treasury recipe should show a thief escape, while the guarded Treasury recipe should survive the four-wave incident.',
-    '- Mission 3 proves Spike Trap lessons separately: the success recipe should fire and rearm traps, while the ignored-rearm recipe should expose Scout disarm pressure.',
-    '- Mission 4 proves Inspector pressure separately: the success recipe should show evidence citations while surviving the incident, while the control recipe should show an Inspector escape.',
-    '- Mission 5 proves Doors as delay valves: the success recipe should show a Door opening event while still surviving, while the no-Door control should expose raw route pressure.',
-    '- Mission 6 proves the Chapter 1 finale separately: the success recipe should survive mixed economy, trap, Door, and paperwork pressure, while the neglected-paperwork control should show an understandable failure.',
-    '- The staged proof now reaches wave 20 with HP remaining, while the neglected control fails immediately; the challenge is now startable through the save-free selector with Rumor Recap cards every five waves.',
+    '- Success recipes must reach their mission’s final wave with the Box alive. Every attempted command, including a rejection, appears above; a rejected command fails the regression gate.',
+    '- The undefended prologue and challenge controls fail on wave 1. Mission 2’s control can protect the Box while still losing Loot to escaping Thieves; survival alone is not proof of good Treasury defense.',
+    '- Mission 3’s ignored-rearm control reaches Scout disarm pressure through actual play. Mission 4’s control shows citation and escape events, without skipping the first wave.',
+    '- The Door success and weak no-Door control differ in defender placement and maintenance. They exercise Door behavior and failure pressure; they do not isolate the quantitative benefit of a Door.',
+    '- Challenge maintenance replaces casualties, pays for rearming, and digs adjacent rock when more Materials are needed. Coordinates and costs follow the same public rules as ordinary play.',
+    '- Box HP alone hides escaped Thieves, Scouts, morale-broken Fighters, and Inspectors. Read Loot, Rumor, casualties, and escape/citation events alongside survival.',
+    '- Fixed mission rosters currently ignore Rumor when choosing party composition. Rumor consequences remain separate gameplay work; these runs do not prove an adaptive-pressure system.',
+    '- Human/device evidence and the longer intended mission durations remain unproven by accelerated simulation. Follow the browser smoke checklist and record real-session evidence separately.',
     '',
   );
 
@@ -129,13 +153,13 @@ function isTerminalPhase(phase: GameState['phase']): boolean {
   return phase === 'game-over' || phase === 'run-won';
 }
 
-function createPlaytestState(recipe: PlaytestRecipe, mission: MissionDefinition): GameState | null {
-  const state = recipe.missionId ? createGameStateForMission(recipe.missionId) : createInitialGameState();
-  if (state) return state;
-  if (!recipe.runWhilePlanned) return null;
-  const plannedState = createInitialGameState();
-  plannedState.resources = { ...mission.startingResources };
-  return plannedState;
+function createPlaytestState(recipe: PlaytestRecipe): GameState | null {
+  return recipe.missionId ? createGameStateForMission(recipe.missionId) : createInitialGameState();
+}
+
+function formatCommand(command: PlacementCommand): string {
+  const detail = command.type === 'place-room' ? ` ${command.room}` : command.type === 'place-creature' ? ` ${command.creature}` : '';
+  return `${command.type}${detail} (${command.row},${command.col})`;
 }
 
 function reportSectionHeading(mission: MissionDefinition, missionIndex: number): string {

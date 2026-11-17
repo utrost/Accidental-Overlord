@@ -34,12 +34,13 @@ export function createDefenseGuidanceView(state: GameState, mission?: MissionDef
   if (mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorGuidance(state.wave);
   if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);
   if (mission?.id === 'door-with-aspirations') return createDoorAspirationsGuidance(state.wave);
+  if (mission?.id === 'hold-20') return 'Hint: Challenge maintenance — replace defenders, rearm fired traps, inspect open Doors, and guard evidence and escape routes before the next wave.';
   if (mission?.id === 'known-nuisance') return createKnownNuisanceGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
 }
 
 function createVisibleWealthGuidance(completedWave: number): string {
-  if (completedWave === 1) return 'Hint: Next theft lesson — visible Treasury Loot attracts Thieves. Keep the bait reachable but guarded before wave 2.';
+  if (completedWave === 1) return 'Hint: Next theft lesson — the next wave sends a Thief toward reachable Treasury Loot. Keep the bait reachable but guarded before wave 2.';
   if (completedWave === 2) return 'Hint: Thieves escape with stories. Put the rat where stolen Loot must pass on the way out.';
   if (completedWave === 3) return 'Hint: Last Mission 2 wave mixes Fighter pressure with two Thieves. Guard the Treasury route before you press WAVE.';
   return '';
@@ -67,7 +68,7 @@ function createDoorAspirationsGuidance(completedWave: number): string {
 }
 
 function createKnownNuisanceGuidance(completedWave: number): string {
-  if (completedWave === 1) return 'Hint: Finale economy — visible Treasury invites Thieves, so keep budget bait reachable but inside rat coverage.';
+  if (completedWave === 1) return 'Hint: Finale economy — the mission sends Thieves toward reachable Treasury, so keep budget bait reachable but inside rat coverage.';
   if (completedWave === 2) return 'Hint: Finale floor — Scouts erase unattended traps. Rearm fired spikes and guard the square that makes paperwork interesting.';
   if (completedWave === 3) return 'Hint: Finale paperwork — Inspectors add Rumor when they cite evidence, then worse Rumor if they escape. Guard the exit route.';
   if (completedWave === 4) return 'Hint: Last Chapter 1 wave mixes every misunderstanding. Doors buy time, traps buy damage, rats buy Jan one more morning.';

@@ -39,7 +39,7 @@ describe('defense guidance view', () => {
     state.wave = 1;
 
     expect(createDefenseGuidanceView(state, visibleWealthWasAMistakeMission))
-      .toBe('Hint: Next theft lesson — visible Treasury Loot attracts Thieves. Keep the bait reachable but guarded before wave 2.');
+      .toBe('Hint: Next theft lesson — the next wave sends a Thief toward reachable Treasury Loot. Keep the bait reachable but guarded before wave 2.');
   });
 
   it('uses Mission 3 post-wave guidance for trap firing, rearming, and Scout counterplay', () => {
@@ -87,7 +87,7 @@ describe('defense guidance view', () => {
 
     state.wave = 1;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))
-      .toBe('Hint: Finale economy — visible Treasury invites Thieves, so keep budget bait reachable but inside rat coverage.');
+      .toBe('Hint: Finale economy — the mission sends Thieves toward reachable Treasury, so keep budget bait reachable but inside rat coverage.');
 
     state.wave = 2;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))

@@ -1,15 +1,15 @@
 # Accidental Overlord — Project Vision & Technical Specification
 
 **Repo/project slug:** accidental-overlord
-**Platform:** Web browser (desktop-first, mobile-friendly stretch goal)
+**Platform:** Web browser (mobile-first, desktop supported)
 **Genre:** Isometric dungeon-builder / reverse tower defense
 **Stack:** Phaser 3 + TypeScript + Vite
 
 ## Play the current greybox prototype
 
-The current hosted build is at [simiono.com/overlord](https://simiono.com/overlord/).
+Public hosting remains at [simiono.com/overlord](https://simiono.com/overlord/). The P1 hardening build is currently **local-only for testing**; public parity has not been verified or deployed. See [Local Release Testing](docs/local-release-testing.md) for the tested artifact, revision marker, cache verification, and rollback workflow.
 
-The current greybox is a **save-free Chapter 1 playtest selector**. It does not write runs or mission progress to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. All six implemented Chapter 1 greybox missions are selectable directly until explicit progress persistence is approved; see the [Persistence Decision](docs/persistence-decision.md). For late-wave mobile dogfood only, cache-busted URLs can still start from deterministic staged states: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
+The current greybox is a **save-free Chapter 1 playtest selector**. It does not write runs or mission progress to `localStorage`, `sessionStorage`, IndexedDB, or a backend. Reloading the page or pressing reset discards the current dungeon/run state. All six implemented Chapter 1 greybox missions and the optional Hold 20 challenge are selectable directly until explicit progress persistence is approved; see the [Persistence Decision](docs/persistence-decision.md). For late-wave mobile dogfood only, cache-busted URLs can still start from deterministic staged states: `?dogfood=route-screen` opens after wave 3, and `?dogfood=final-hold` opens after wave 4.
 
 For local development:
 
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL, usually `http://localhost:5173/`.
+Open the Vite URL, usually `http://localhost:5173/overlord/`.
 
 New players should start with the [Player Guide](docs/player-guide.md). It explains the current save-free Chapter 1 selector, six playable greybox missions, resources, structures, hero roles, and how to diagnose failed waves.
 
@@ -31,19 +31,28 @@ Controls:
 - `T` — Treasury mode; build loot-storage rooms on dug tiles.
 - `L` — Lair mode; build rat-capacity rooms on dug tiles.
 - `P` — pan mode; drag the map. Mouse wheel or `+`/`-` zooms.
-- `SPACE` — start a rumor-scaled wave; press again to confirm during prep states.
+- `B` — Door mode; build a route-safe Door that capable visitors can open.
+- `SPACE` — start the selected mission’s planned wave; press again to confirm during prep states.
 - `H` — spawn one hero for quick testing.
 - `C` — reset the prototype; press again to confirm while a run is in progress.
 - On compact/mobile screens, use the grouped bottom command tray: `BUILD`, `MON`, `INFO`, `WAVE`, and `RESET`, with direct chips such as `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, `LAIR`, `RAT`, and `PAN` under the relevant tabs.
 - Focused/tapped tiles add a `Tile actions:` banner summary that proposes only currently valid contextual choices, such as `DIG` on adjacent rock, `SEAL` on redundant plain corridors, build/monster choices on affordable dug tiles, `REARM` on fired traps, or `INSPECT` on existing rooms/traps/guard zones.
 
-Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good starter corridor, visible hero path preview, pointer tile focus hints for corridor engagement/readability and danger readability, Guard/Rat mode territory text for placement, station-assignment, and advisory capacity readability, prep-risk HUD/overlay cues for Treasury Loot risk, trap rearm needs, and armed-trap route cost, monster-attraction HUD text explaining passive rat/goblin arrivals from Lair/Treasury/Guard appeal, next-wave HUD preview/bark explaining upcoming fighter/thief/scout composition before wave start, contiguous click-digging from existing corridors/rooms, seal-mode corridor closing for redundant plain dug tiles with a tested Turnip-route reachability guard, hero pathfinding through dug tiles via renderer-free grid pathfinding with role-specific trap costs for Scouts and Thieves, rat defenders with narrow-corridor engagement limits, Guard Zones, Treasury/Lair room overlays with Treasury cluster/risk placement text and a connected-Lair footprint capacity bonus, passive free rat/goblin attraction after waves when attraction, capacity, and Lair beds are open, content-defined passive creature abilities for rat swarm bite and guarded-goblin ambush with `SWARM`/`AMBUSH` feedback alerts, one tested morale rule where badly hurt fighters flee and can raise Rumor if they escape, Spike Traps with labeled armed/fired/readability markers and Scout counterplay, rat capacity, camera pan/zoom, simple melee combat, Rumor-threshold wave compositions with extra thief/scout pressure when matching reachable dungeon targets exist, a historical five-wave scenario contract plus the active seven-lesson prologue wave plan, a tested `run-won` ending after surviving wave 7 plus separate Turnip Box loss text, Treasury-targeting thieves and trap-targeting scouts with centralized nearest-reachable objective resolution, orange escape-route preview, and tested role-specific escape aftermath text, hero role labels/threat summary, loot/materials/rumor/wave counters plus contextual farmer-story intro, tutorial hints, and selected-action placement affordances built from tested HUD/trap/hero-intent/tile-focus/placement/prep-risk/wave-preview/monster-attraction/onboarding/run-ending view models, prototype CC0 OpenGameArt sprites for feel-testing, Phaser-side sprite registries and tested input/entity presentation seams, and an Inspector/Bureaucrat role documented as planned/deferred rather than current behavior.
+Current implementation:
+
+- Six Chapter 1 missions and an optional 20-wave challenge, with mission-specific unlocks, rosters, previews, introductions, and maintenance guidance. All playable rosters are fixed plans; Rumor currently changes the counter, not those parties.
+- A renderer-independent simulation and spawn scheduler at fixed 1/60-second steps, shared with legal balance replays. Completed runs stop at their own mission threshold.
+- Digging, rooms, defenders, traps/rearming, Guard Zones, and route-safe Doors/Seal edits. Specialist objectives and risk labels use role-aware Door reachability. New passive creatures honor Guard Zone capacity.
+- Responsive selector/modal cards, pinned HUD and shallow compact command groups, protected UI input, and resize-aware camera/tile picking. Challenge recaps return to maintenance before the ordinary wave confirmation.
+- Prototype CC0 OpenGameArt assets and procedural fallbacks remain temporary. The rural visual pass is still outstanding.
+
+See [P1 Hardening Validation](docs/playtest-notes/2026-11-17-p1-local-validation.md), [Current Mechanics Reference](docs/current-mechanics-reference.md), and the generated [Balance Report](docs/playtest-notes/latest-balance-report.md). Historical dogfood query states bypass some unlocks and inject UI fixtures; they are not legal balance proofs.
 
 ## Playtest-ready additions
 
 - Title/start card names Jan Janssen, explains the root-cellar misunderstanding before map clicks are active; `SPACE` or the card button starts play, and terminal win/loss cards offer one-button reset with Jan-specific copy.
 - Tiny generated WebAudio cues now cover dig, wave start, trap/disarm, steal, and ending moments after the title card is dismissed; `M` toggles cue playback, cue resolution has an optional enabled/volume setting, and there are no imported audio assets or audio licenses.
-- Post-wave HUD hints now follow the seven-lesson prologue instead of the older five-wave dogfood route: after completed waves 1-6 the player gets one short nudge toward the next lesson (digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, Inspector paperwork), followed by concrete `Next prep:` steps with desktop keys or compact touch labels.
+- Prologue post-wave HUD hints follow the seven-lesson prologue instead of the older five-wave dogfood route: after completed waves 1-6 the player gets one short nudge toward the next lesson (digging Materials, Treasury/Thief bait, Lair support, Trap/Scout counterplay, Door delay, Inspector paperwork), followed by concrete `Next prep:` steps with desktop keys or compact touch labels.
 - Dogfood launch URLs (`?dogfood=route-screen` and `?dogfood=final-hold`) start from deterministic staged wave-complete states so phone checks can focus on late Planning-window and `Tile actions:` readability without replaying the whole opening every time.
 - The first low-poly visual spike adds generated tile facets for rock, dug earth, and the Turnip Box while keeping procedural fallbacks and path overlays readable; entity presentation specs now expose tested low-poly silhouette IDs for later Phaser drawing/custom sprite replacement.
 
@@ -91,7 +100,7 @@ Current slice: a 20×20 isometric rock grid, a Turnip Box Heart, known-good star
 
 ## CI and Alice Tailscale preview
 
-GitHub Actions runs `npm ci` and `npm run check` on pushes and PRs. The check script runs docs/process gates, Markdown link validation, Vitest, the TypeScript compiler, and the production build.
+GitHub Actions runs `npm ci` and `npm run check` on pushes and PRs. The check script runs docs/process gates, Markdown link validation, release-tool tests, Vitest, the TypeScript compiler, and the production build. The current implementation is kept local for testing; the public and Alice targets have not been updated.
 
 To deploy a private preview server on Alice over Tailscale:
 

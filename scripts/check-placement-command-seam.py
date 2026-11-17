@@ -12,9 +12,9 @@ def main() -> int:
     errors: list[str] = []
     main_text = MAIN.read_text(encoding="utf-8")
 
-    apply_calls = len(re.findall(r"\bapplyGameCommand\(", main_text))
+    apply_calls = len(re.findall(r"\bapplyPlayerPlacementCommand\(", main_text))
     if apply_calls != 1:
-        errors.append(f"src/main.ts should call applyGameCommand exactly once through the player placement wrapper; found {apply_calls}")
+        errors.append(f"src/main.ts should call applyPlayerPlacementCommand exactly once through the player placement wrapper; found {apply_calls}")
 
     for method in ["digAt", "placeRat", "placeGuardZoneAt", "placeTrapAt", "placeRoomAt"]:
         if re.search(rf"private\s+{method}\b", main_text):

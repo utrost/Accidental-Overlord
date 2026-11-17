@@ -1,3 +1,4 @@
+import type { MissionUnlockedAction } from './missions';
 import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
@@ -21,6 +22,19 @@ export type CommandOptions = {
 export type CommandResult =
   | { ok: true; message: string; events: SimEvent[]; placedCreature?: CreatureState }
   | { ok: false; reason: PlacementFailureReason; message: string; events: SimEvent[] };
+
+export function requiredPlacementAction(command: PlacementCommand): MissionUnlockedAction {
+  if (command.type === 'place-room') return command.room === 'treasury' ? 'place-treasury' : 'place-lair';
+  return command.type;
+}
+
+export function applyUnlockedGameCommand(state: GameState, command: PlacementCommand, unlockedActions?: readonly MissionUnlockedAction[], options?: CommandOptions): CommandResult {
+  if (unlockedActions && !unlockedActions.includes(requiredPlacementAction(command))) {
+    const message = 'That tool is not available in this mission yet.';
+    return { ok: false, reason: 'locked-action', message, events: [{ type: 'message', text: message }] };
+  }
+  return applyGameCommand(state, command, options);
+}
 
 export function applyGameCommand(state: GameState, command: PlacementCommand, options?: CommandOptions): CommandResult;
 export function applyGameCommand(state: GameState, command: GameCommand, options?: CommandOptions): CommandResult {

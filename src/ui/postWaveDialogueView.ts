@@ -1,3 +1,4 @@
+import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
@@ -7,16 +8,17 @@ import { createWavePreviewView } from './wavePreviewView';
 export type PostWaveDialogueOptions = {
   compact: boolean;
   collapsed?: boolean;
+  mission?: MissionDefinition | null;
 };
 
-export function createPostWaveDialogueLines(state: GameState, { compact, collapsed = false }: PostWaveDialogueOptions): string[] {
+export function createPostWaveDialogueLines(state: GameState, { compact, collapsed = false, mission }: PostWaveDialogueOptions): string[] {
   if (!compact || state.phase !== 'wave-complete') return [];
   if (collapsed) return ['Planning hidden — tap to show'];
 
-  const guidance = createDefenseGuidanceView(state);
-  const microTutorial = createMicroTutorialView(state, { compact: true });
-  const prepRisk = createPrepRiskView(state, { compact: true }).summary;
-  const nextWave = createWavePreviewView(state).summary;
+  const guidance = createDefenseGuidanceView(state, mission);
+  const microTutorial = createMicroTutorialView(state, { compact: true, mission });
+  const prepRisk = createPrepRiskView(state, { compact: true, mission }).summary;
+  const nextWave = createWavePreviewView(state, mission).summary;
 
   const lines = [
     'Planning window  [tap to hide]',

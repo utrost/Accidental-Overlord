@@ -27,7 +27,7 @@ Playable missions:
 
 Optional challenge:
 
-- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with **Rumor Recap** cards after waves 5, 10, 15, and 20. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
+- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with **Rumor Recap** cards after waves 5, 10, 15, and 20. The first three return to maintenance planning; start the next wave explicitly after repairs and rearming. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
 
 ## Start the prototype locally
 
@@ -39,7 +39,7 @@ npm run dev
 Open the Vite URL, usually:
 
 ```text
-http://localhost:5173/
+http://localhost:5173/overlord/
 ```
 
 For smoke-testing a built artifact instead of using Vite's file watcher, run:
@@ -52,7 +52,7 @@ npm run preview -- --host 127.0.0.1 --port 4191 --strictPort
 Private Alice preview, when deployed:
 
 ```text
-http://100.123.149.120:5174/
+http://100.123.149.120:5174/overlord/
 ```
 
 Tester-only dogfood URLs still exist for focused late-prologue checks:
@@ -146,7 +146,7 @@ Gain them from:
 
 Rumor is pressure. It is not spendable.
 
-It rises when you dig, defeat heroes, build risky wealth, or let heroes and specialists escape. Treasury tiles add wave-start Rumor pressure, and connected Treasury footprints add a small extra vault pressure bonus. Higher Rumor increases future hero counts and can add more specialist pressure when matching reachable Treasury, trap, or evidence targets exist.
+It rises when you dig, defeat heroes, build risky wealth, or let heroes and specialists escape. Treasury tiles add wave-start Rumor pressure, and connected Treasury footprints add a small extra vault pressure bonus. All currently selectable missions and Hold 20 use fixed authored parties: higher Rumor does not change their next wave. The freeform planner used by low-level tests has Rumor thresholds, but it is not the current mission mode.
 
 ## Mission 1 first-wave recipe
 
@@ -158,10 +158,12 @@ A safe first wave:
 2. Place one rat on the already dug starter corridor, a few tiles away from the entry.
 3. Choose `D` / `BUILD` → `DIG`.
 4. Dig one or two connected rock tiles near the route if you want extra Materials. Digging costs Loot, produces Materials, and raises Rumor.
-5. Press `SPACE` / tap `WAVE`, then confirm when the prompt appears.
+5. Press `SPACE` / tap `WAVE`, confirm when prompted, then acknowledge the first mechanic card to release the wave.
 6. Watch the first confused Fighter path toward the Turnip Box and see where the rat engages.
 
 If the Turnip Box is damaged, place the rat closer to the path or make the route easier for the rat to intercept. If you are short on Materials later, dig a little more during prep, but remember that every dig raises Rumor.
+
+The deterministic baseline uses rats at grid `(0,4)` and `(1,5)`, with adjacent digs at `(1,4)` and `(1,5)`. It uses no Guard Zone before that tool unlocks. See the [Balance Report](playtest-notes/latest-balance-report.md) for complete legal command transcripts.
 
 After early waves, the prologue unlocks the broader kit and in-game hints point to the next lesson: Treasury/Thief bait, Lair capacity, Trap/Scout counterplay, Door delay, and Inspector paperwork.
 

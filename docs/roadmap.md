@@ -1,5 +1,7 @@
 # Roadmap
 
+Current hardening status (2026-11-17): see the [P1 local validation record](playtest-notes/2026-11-17-p1-local-validation.md) and [tracking backlog](https://github.com/utrost/Accidental-Overlord/issues/1). The P1 implementation is being tested locally; public release is deferred. The older slice narratives below are historical context and have not been reconciled into one active issue-linked roadmap yet.
+
 ## Current state
 
 The repo has a first playable greybox prototype:

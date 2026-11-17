@@ -4,7 +4,7 @@ import {
   applyPostWaveDefenseUpgrade,
   applySecondPostWaveDefenseUpgrade,
   applyThirdPostWaveDefenseUpgrade,
-} from './playtestRecipes';
+} from './dogfoodFixtures';
 import { createInitialGameState, type GameState } from './state';
 
 export type DogfoodScenarioId = 'route-screen' | 'final-hold';

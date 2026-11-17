@@ -11,9 +11,9 @@ describe('mechanic intro splash view model', () => {
       buttonLabel: 'START THE PAPERWORK INCIDENT',
     });
     expect(view?.body.join('\n')).toContain('portable clipboard tribunal');
-    expect(view?.body.join('\n')).toContain('rooms, traps, Doors, and Guard Zones');
+    expect(view?.body.join('\n')).toContain('rooms, traps, and Guard Zones');
     expect(view?.body.join('\n')).toContain('Rumor now, then escape');
-    expect(view?.body.join('\n')).toContain('Intercept the square purple nerd');
+    expect(view?.body.join('\n')).toContain('Intercept the clipboard carrier');
   });
 
   it('uses touch-specific copy on compact mechanic intros', () => {
