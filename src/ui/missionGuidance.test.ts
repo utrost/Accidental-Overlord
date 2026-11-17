@@ -73,6 +73,14 @@ describe('selected mission guidance', () => {
     expect(view.body.join(' ')).toContain('reopened route');
   });
 
+  it.each([true, false])('introduces both first-wave finale roles (compact=%s)', compact => {
+    const view = createMechanicIntroView(1, { compact, mission: knownNuisanceMission })!;
+    expect(view.body.join(' ')).toContain('Fighter');
+    expect(view.body.join(' ')).toContain('Thief');
+    expect(view.body.join(' ')).toContain('Treasury');
+    expect(shouldShowMechanicIntro(1, new Set(), knownNuisanceMission)).toBe(true);
+  });
+
   it('only adds specialist route-cost labels where that upcoming role can pass Doors', () => {
     const state = createGameStateForMission(knownNuisanceMission.id)!;
     state.tiles[1][3].kind = 'dug';

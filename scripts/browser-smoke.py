@@ -154,7 +154,7 @@ def run(args):
                 assert browser.js('return [s.activeMissionId,s.phase,s.interaction.mode]') == [mission, 'preparing', 'dig']
             record(f'{width}x{height}: all seven mission actions reachable; modal content does not overlap')
 
-        intro_cases = [('root-cellar-allegedly', 1), ('root-cellar-allegedly', 7), ('visible-wealth-was-a-mistake', 2), ('suspicious-floor-technology', 2), ('municipal-dungeon-rating', 2), ('door-with-aspirations', 1), ('door-with-aspirations', 2), ('hold-20', 4)]
+        intro_cases = [('root-cellar-allegedly', 1), ('root-cellar-allegedly', 7), ('visible-wealth-was-a-mistake', 2), ('suspicious-floor-technology', 2), ('municipal-dungeon-rating', 2), ('door-with-aspirations', 1), ('door-with-aspirations', 2), ('known-nuisance', 1), ('hold-20', 4)]
         for width, height in [(320, 568), (844, 390), (1440, 900)]:
             resize(width, height)
             for mission, wave in intro_cases:

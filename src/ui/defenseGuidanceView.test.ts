@@ -52,7 +52,7 @@ describe('defense guidance view', () => {
 
     state.wave = 2;
     expect(createDefenseGuidanceView(state, suspiciousFloorTechnologyMission))
-      .toBe('Hint: Scout lesson — Scouts disarm armed traps, so keep a rat close enough to punish the clipboard triangle after it steps onto danger.');
+      .toBe('Hint: Scout lesson — Scouts disarm armed traps. Keep a rat close enough to intercept the Scout before it disarms a trap and escapes.');
   });
 
   it('uses Mission 4 post-wave guidance for evidence citations and paperwork escape risk', () => {
@@ -74,7 +74,7 @@ describe('defense guidance view', () => {
 
     state.wave = 1;
     expect(createDefenseGuidanceView(state, doorWithAspirationsMission))
-      .toBe('Hint: Door lesson — one closed Door should delay or redirect ordinary Fighters, not seal the only Turnip Box route.');
+      .toBe('Hint: Next Door lesson — the next wave sends a Thief that can open Doors. Station rats where the reopened route leads.');
 
     state.wave = 2;
     expect(createDefenseGuidanceView(state, doorWithAspirationsMission))
@@ -87,15 +87,15 @@ describe('defense guidance view', () => {
 
     state.wave = 1;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))
-      .toBe('Hint: Finale economy — the mission sends Thieves toward reachable Treasury, so keep budget bait reachable but inside rat coverage.');
+      .toBe('Hint: Finale floor — the next wave brings a Scout. Rearm fired traps and keep a defender close enough to intercept it.');
 
     state.wave = 2;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))
-      .toBe('Hint: Finale floor — Scouts erase unattended traps. Rearm fired spikes and guard the square that makes paperwork interesting.');
+      .toBe('Hint: Finale paperwork — the next wave brings an Inspector and a Thief. Guard evidence, Treasury Loot, and their escape routes.');
 
     state.wave = 3;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))
-      .toBe('Hint: Finale paperwork — Inspectors add Rumor when they cite evidence, then worse Rumor if they escape. Guard the exit route.');
+      .toBe('Hint: Finale maintenance — the next wave combines Scout disarming and Inspector citations. Rearm fired traps and guard evidence and escape routes.');
 
     state.wave = 4;
     expect(createDefenseGuidanceView(state, knownNuisanceMission))

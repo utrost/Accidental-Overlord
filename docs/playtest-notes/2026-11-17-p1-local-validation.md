@@ -24,7 +24,7 @@ The [#13](https://github.com/utrost/Accidental-Overlord/issues/13) prerequisite 
 
 ## Automated evidence
 
-The current automated gate passes **467 Vitest tests across 67 files**, **8 Python release tests**, documentation checks, TypeScript, and the production build. Consecutive production builds from unchanged source produced byte-identical files.
+The current automated gate passes **469 Vitest tests across 67 files**, **8 Python release tests**, documentation checks, TypeScript, and the production build. Consecutive production builds from unchanged source produced byte-identical files.
 
 Run `npm run check` for documentation contracts, local release tests, Vitest, TypeScript, and the production build. Run `npm run playtest:report -- .tmp/balance.md --json .tmp/playtest-replays.json` to regenerate legal command and wave evidence. The checked-in [Balance Report](latest-balance-report.md) records the normal mission resources and every command; rejected commands fail report generation.
 

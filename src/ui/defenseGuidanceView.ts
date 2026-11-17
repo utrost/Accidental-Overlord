@@ -48,7 +48,7 @@ function createVisibleWealthGuidance(completedWave: number): string {
 
 function createSuspiciousFloorGuidance(completedWave: number): string {
   if (completedWave === 1) return 'Hint: Rearm lesson — a fired Spike Trap is only a threatening floor rumor until you spend Materials to arm it again before Scouts arrive.';
-  if (completedWave === 2) return 'Hint: Scout lesson — Scouts disarm armed traps, so keep a rat close enough to punish the clipboard triangle after it steps onto danger.';
+  if (completedWave === 2) return 'Hint: Scout lesson — Scouts disarm armed traps. Keep a rat close enough to intercept the Scout before it disarms a trap and escapes.';
   if (completedWave === 3) return 'Hint: Last Mission 3 wave sends two Scouts around one Fighter. Rearm fired traps and keep the route defended before WAVE.';
   return '';
 }
@@ -61,16 +61,16 @@ function createMunicipalRatingGuidance(completedWave: number): string {
 }
 
 function createDoorAspirationsGuidance(completedWave: number): string {
-  if (completedWave === 1) return 'Hint: Door lesson — one closed Door should delay or redirect ordinary Fighters, not seal the only Turnip Box route.';
+  if (completedWave === 1) return 'Hint: Next Door lesson — the next wave sends a Thief that can open Doors. Station rats where the reopened route leads.';
   if (completedWave === 2) return 'Hint: Opener lesson — Thieves and wave-4 veteran Fighters can open Doors, so use the delay to let rats arrive.';
   if (completedWave === 3) return 'Hint: Last Mission 5 wave brings capable openers. Treat the Door as bought time, then station rats where the reopened route leads.';
   return '';
 }
 
 function createKnownNuisanceGuidance(completedWave: number): string {
-  if (completedWave === 1) return 'Hint: Finale economy — the mission sends Thieves toward reachable Treasury, so keep budget bait reachable but inside rat coverage.';
-  if (completedWave === 2) return 'Hint: Finale floor — Scouts erase unattended traps. Rearm fired spikes and guard the square that makes paperwork interesting.';
-  if (completedWave === 3) return 'Hint: Finale paperwork — Inspectors add Rumor when they cite evidence, then worse Rumor if they escape. Guard the exit route.';
+  if (completedWave === 1) return 'Hint: Finale floor — the next wave brings a Scout. Rearm fired traps and keep a defender close enough to intercept it.';
+  if (completedWave === 2) return 'Hint: Finale paperwork — the next wave brings an Inspector and a Thief. Guard evidence, Treasury Loot, and their escape routes.';
+  if (completedWave === 3) return 'Hint: Finale maintenance — the next wave combines Scout disarming and Inspector citations. Rearm fired traps and guard evidence and escape routes.';
   if (completedWave === 4) return 'Hint: Last Chapter 1 wave mixes every misunderstanding. Doors buy time, traps buy damage, rats buy Jan one more morning.';
   return '';
 }

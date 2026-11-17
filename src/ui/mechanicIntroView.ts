@@ -109,9 +109,23 @@ const doorOpenerIntro = {
   buttonLabel: 'TEST THE HINGE POLICY',
 };
 
+const finaleOpeningIntro = {
+  eyebrow: 'Finale / Two kinds of trouble',
+  title: 'FIRST WAVE: FIGHTER AND THIEF',
+  subtitle: 'One wants the turnips. The other has a business plan.',
+  body: [
+    'A Fighter heads for the Turnip Box while a Thief prefers reachable Treasury Loot, then tries to escape with it.',
+    'Guard the Box route and the Treasury escape route. Without reachable Treasury, the Thief also heads for the Box.',
+    'All Chapter 1 tools are available: use budget bait, defended traps, route-safe Doors, and Lair capacity together.',
+  ],
+  buttonLabel: 'START THE COMBINED MISUNDERSTANDING',
+};
+
 export function createMechanicIntroView(wave: number, { compact, mission }: MechanicIntroOptions): MechanicIntroView | null {
   const lessonWave = introLessonForMission(wave, mission);
-  const copy = mission?.wavePlan.kind === 'door-delay' && wave === 2 ? doorOpenerIntro : lessonWave ? introCopy[lessonWave] : null;
+  const copy = mission?.wavePlan.kind === 'door-delay' && wave === 2 ? doorOpenerIntro
+    : mission?.wavePlan.kind === 'known-nuisance' && wave === 1 ? finaleOpeningIntro
+      : lessonWave ? introCopy[lessonWave] : null;
   if (!copy) return null;
   const inputHint = compact ? 'tap WAVE again' : 'press SPACE again';
   const body = compact
