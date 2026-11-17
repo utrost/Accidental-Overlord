@@ -1,0 +1,35 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "7ccc04474954b774be971a063caa518db71a6edd",
+    "sourceDate": "2026-11-17T18:21:36.000Z"
+  },
+  "fileCount": 11,
+  "identical": true,
+  "firstBuild": {
+    "assets/index-EbVPZmSV.css": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+    "assets/index-QM-Gfm69.js": "693b1a2575c798cfe8cbfcee8a2201614b7ffb49521c5cf660854c75d023a4c3",
+    "assets/oga/CREDITS.md": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+    "assets/oga/cave-extras/hole01.png": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+    "assets/oga/dark-ruins/ruin-corner-10.png": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+    "assets/oga/iso-parts/boxes01.png": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+    "assets/oga/iso-parts/chest01.png": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+    "assets/oga/iso-parts/mushroom01.png": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+    "assets/oga/iso-parts/rocks01.png": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+    "index.html": "3ec944f5525af685dbc50e305f8f1da2de7f11eeea33be01630976b58b418c53",
+    "version.json": "8381491738c088ef179485f98e7d77fe8c090b99319c7a8a7645ab3123f24f0d"
+  },
+  "secondBuild": {
+    "assets/index-EbVPZmSV.css": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+    "assets/index-QM-Gfm69.js": "693b1a2575c798cfe8cbfcee8a2201614b7ffb49521c5cf660854c75d023a4c3",
+    "assets/oga/CREDITS.md": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+    "assets/oga/cave-extras/hole01.png": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+    "assets/oga/dark-ruins/ruin-corner-10.png": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+    "assets/oga/iso-parts/boxes01.png": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+    "assets/oga/iso-parts/chest01.png": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+    "assets/oga/iso-parts/mushroom01.png": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+    "assets/oga/iso-parts/rocks01.png": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+    "index.html": "3ec944f5525af685dbc50e305f8f1da2de7f11eeea33be01630976b58b418c53",
+    "version.json": "8381491738c088ef179485f98e7d77fe8c090b99319c7a8a7645ab3123f24f0d"
+  }
+}

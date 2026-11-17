@@ -2,6 +2,12 @@
 
 The audit backlog is [tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1). This record covers the P1 implementation and its local evidence. Public deployment is deferred at the user's explicit request; no public or Alice service is updated by this work.
 
+## Tested local build
+
+The clean implementation revision is `7ccc04474954b774be971a063caa518db71a6edd`, on local branch `fix/p1-hardening-local`. The retained artifact is `.tmp/releases/p1-7ccc044`, served at `http://127.0.0.1:5194/overlord/`. Evidence/report updates do not rebuild or replace that tested artifact. Nothing was pushed and no GitHub issue was closed.
+
+The [browser result](2026-11-17-p1-browser/results.json) records its complete artifact identifier, clean build identity, matching replay revision, Firefox version, and **30 passing checks**. [Served-file verification](2026-11-17-p1-browser/served-files.json) compares every file and cache-busted URL with the manifest: **24 matching responses**. [Repeated build hashes](2026-11-17-p1-browser/build-reproducibility.json) show **11 byte-identical files** from two clean builds. [Rollback evidence](2026-11-17-p1-browser/rollback.json) records switching to the retained clean `8de294c` artifact and restoring `7ccc044`: 24 verified responses in each direction, retained hashed assets, and an unchanged unrelated local root fixture. This is a local rollback exercise, not a public-host test.
+
 ## Implementation status
 
 | Issue | Local implementation | Verification |
@@ -13,7 +19,7 @@ The audit backlog is [tracking issue #1](https://github.com/utrost/Accidental-Ov
 | [#6](https://github.com/utrost/Accidental-Overlord/issues/6) | HUD, Planning, controls, and modals consume input; gesture shielding lasts until all pointers end | Native Planning click, command-tray replay, outside-release and gesture-state checks |
 | [#7](https://github.com/utrost/Accidental-Overlord/issues/7) | Fresh run interaction state and raw pointers; bounded pointer pool; execution gates use completed lessons | Native reset/cancellation, mission switch, locked execution, active-wave unlock timing |
 | [#8](https://github.com/utrost/Accidental-Overlord/issues/8) | Runtime and preview share the selected mission plan; risk warnings and labels use its roles | Every wave of all seven scenarios checked against runtime composition |
-| [#9](https://github.com/utrost/Accidental-Overlord/issues/9) | Mission-specific introductions and maintenance; focused missions do not replay prologue unlock advice | Trap mission locked-tool check, Door opener lesson, challenge maintenance guidance |
+| [#9](https://github.com/utrost/Accidental-Overlord/issues/9) | Mission-specific introductions and maintenance; focused missions do not replay prologue unlock advice | Trap mission locked-tool check, Door opener lesson, mixed-role finale opening, upcoming-role maintenance, challenge guidance |
 | [#10](https://github.com/utrost/Accidental-Overlord/issues/10) | Waves 5/10/15 recaps return to preparation; ordinary wave confirmation follows later | Three recap lifecycle checks and the complete native challenge replay |
 | [#11](https://github.com/utrost/Accidental-Overlord/issues/11) | Stable world coordinates, resize-aware world/UI cameras, rebuilt compact controls, focal zoom | Portrait → landscape → desktop → portrait, native tile picking and resource spending |
 | [#12](https://github.com/utrost/Accidental-Overlord/issues/12) | Scrollable HTML modal flow, responsive mission actions, keyboard focus and 44px modal buttons | All seven mission actions at 320×568, 390×844, 844×390, and 1440×900 |
@@ -33,6 +39,8 @@ The browser runner is [`scripts/browser-smoke.py`](../../scripts/browser-smoke.p
 ## Browser evidence and limits
 
 Headless Firefox uses exact iframe dimensions to avoid the browser window's minimum width. Layout/lifecycle checks use explicit fixtures. The complete challenge replays the legal transcript through native tray/map clicks, advancing time through Phaser's ordinary update path; the resource totals match the renderer-independent harness at every wave. Both paths wait three simulated seconds before maintenance, after each successful command, and before starting a wave, allowing defenders to return home and cooldowns to settle. Mid-wave input is tested separately at a fixed 620 ms timestamp across render rates.
+
+Visual review covered the [desktop selector](2026-11-17-p1-browser/selector-1440x900.png), [small-phone selector](2026-11-17-p1-browser/selector-320x568.png), [phone play view](2026-11-17-p1-browser/play-390x844.png), [landscape maintenance card](2026-11-17-p1-browser/planning-844x390.png), and [challenge victory](2026-11-17-p1-browser/challenge-victory.png). Placeholder artwork remains visible and is separate P2 work.
 
 This does not establish real-device touch ergonomics, GPU performance, audio feel, fresh-player comprehension, or a 20–35 minute human session. Those remain [#34](https://github.com/utrost/Accidental-Overlord/issues/34). Runtime error capture begins once the game is ready; required textures and served artifact bytes are checked separately. Historical device notes retain their original build/date and are not evidence for the new local build.
 
