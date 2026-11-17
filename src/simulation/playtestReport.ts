@@ -1,4 +1,5 @@
 import type { HeroContentId } from '../content/heroes';
+import { createLessonGoalView, type LessonGoalView } from './lessonGoals';
 import { applyUnlockedGameCommand } from './commands';
 import type { PlacementCommand } from './placement';
 import type { CommandResult } from './commands';
@@ -19,6 +20,7 @@ export type PlaytestRecipeRun = {
   finalPhase: GameState['phase'] | 'planned';
   skippedReason?: string;
   commands: { wave: number; command: PlacementCommand; result: CommandResult }[];
+  lesson?: LessonGoalView;
 };
 
 export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7, frameSeconds = 0.35): PlaytestRecipeRun {
@@ -60,7 +62,7 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
     if (results.length > 0) afterWaveResults[summary.wave] = results;
   }
 
-  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase, commands };
+  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase, commands, lesson: createLessonGoalView(state, mission) };
 }
 
 export function runDefaultPlaytestRecipes(maxWaves?: number): PlaytestRecipeRun[] {
@@ -95,7 +97,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(),
       '',
       '### Wave summaries',
       '',
-      '| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Rats lost | Notable events |',
+      '| Mission | Recipe | Wave | Heroes | Result | Box HP | Loot | Materials | Rumor | Defeated | Escaped | Defenders lost | Notable events |',
       '|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
     );
 
@@ -124,6 +126,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(),
 
     lines.push('', '### Command transcripts', '');
     for (const run of missionRuns) {
+      lines.push(`Lesson evaluation — ${run.recipe.label}: ${run.lesson?.achieved ? 'demonstrated' : 'not yet demonstrated'} (${run.lesson?.progress ?? 'not run'}). ${run.lesson?.requiredForCompletion ? 'Survival goal required.' : 'Optional mastery; Box survival determines completion.'}`, '');
       lines.push('<details>', `<summary>Command transcript: ${run.recipe.label} (${run.commands.length} attempts)</summary>`, '', '| After wave | Command | Result |', '|---:|---|---|');
       for (const entry of run.commands) {
         lines.push(`| ${entry.wave} | ${formatCommand(entry.command)} | ${entry.result.ok ? 'OK' : `REJECTED: ${escapeCell(entry.result.message)}`} |`);
@@ -141,7 +144,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(),
     '- The Door success and weak no-Door control differ in defender placement and maintenance. They exercise Door behavior and failure pressure; they do not isolate the quantitative benefit of a Door.',
     '- Challenge maintenance replaces casualties, pays for rearming, and digs adjacent rock when more Materials are needed. Coordinates and costs follow the same public rules as ordinary play.',
     '- Box HP alone hides escaped Thieves, Scouts, morale-broken Fighters, and Inspectors. Read Loot, Rumor, casualties, and escape/citation events alongside survival.',
-    '- Fixed mission rosters currently ignore Rumor when choosing party composition. Rumor consequences remain separate gameplay work; these runs do not prove an adaptive-pressure system.',
+    '- Missions 1–5 retain fixed teaching parties. Known Nuisance from wave 3 and Hold 20 from wave 6 add at most one pressure visitor: a Fighter at effective Rumor 40, replaced by an Inspector at 80 when evidence is reachable. Previews use the same rule.',
     '- Human/device evidence and the longer intended mission durations remain unproven by accelerated simulation. Follow the browser smoke checklist and record real-session evidence separately.',
     '',
   );

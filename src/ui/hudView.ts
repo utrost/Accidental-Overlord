@@ -12,8 +12,9 @@ import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
 import type { MissionDefinition } from '../simulation/missions';
+import { lessonGoalSummary } from '../simulation/lessonGoals';
 
-export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;
@@ -32,7 +33,7 @@ export type CommandLegendInput = {
 export function createCommandLegendLines({ audioSettings = { enabled: true, volume: 1 } }: CommandLegendInput = {}): string[] {
   const audio = createAudioSettingsView(audioSettings);
   return [
-    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   PAN P',
+    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P',
     `WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
   ];
 }
@@ -54,7 +55,7 @@ export function createHudLines({ state, mode, compact, condensed = false, short 
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state, { compact, mission }).summary : '';
-  const wavePreview = shouldShowWavePreview(state) ? createWavePreviewView(state, mission) : { summary: '', bark: '', reason: '' };
+  const wavePreview = shouldShowWavePreview(state) ? createWavePreviewView(state, mission) : { summary: '', compactSummary: '', bark: '', reason: '' };
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode, { compact, mission });
   const guidance = createDefenseGuidanceView(state, mission);
@@ -70,10 +71,11 @@ export function createHudLines({ state, mode, compact, condensed = false, short 
 
   if (compact && condensed) {
     return [
-      `AO ${phase} ${mode.toUpperCase()} L:${state.resources.loot} M:${state.resources.materials} R:${state.resources.rumor} Box:${state.heartHp} W:${state.wave} ${audio.label.replace(' ', '')}`,
-      ...(short ? [] : [roomSummary, summary]),
+      `${phase} · WAVE ${state.wave}/${mission?.winCondition.wavesRequired ?? 7} · ${mode.toUpperCase()}`,
+      `Loot ${state.resources.loot}   Materials ${state.resources.materials}   Box ${state.heartHp}`,
+      `Rumor ${state.resources.rumor}   Defenders ${state.creatures.length}/${ratCapacity}   Audio ${audioSettings.enabled ? 'ON' : 'OFF'}`,
       ...(state.heroes.length ? [threatSummary] : []),
-      wavePreview.summary,
+      ...(short ? [] : [wavePreview.compactSummary]),
     ].filter(Boolean);
   }
 
@@ -90,6 +92,7 @@ export function createHudLines({ state, mode, compact, condensed = false, short 
         `${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
         `${roomSummary}   ${summary}`,
         `Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
+        ...(mission ? [lessonGoalSummary(state, mission)] : []),
         threatSummary,
         ...(ending ? ['', '━━ ENDING ━━', ending.title, ending.summary, ending.prompt] : []),
         ...(tutorial.intro || tutorial.line || guidance || microTutorial.title

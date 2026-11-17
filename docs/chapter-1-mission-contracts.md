@@ -1,6 +1,6 @@
 # Chapter 1 Mission Contracts — Root Cellar Accident
 
-These contracts turn the product vision's Chapter 1 arc into small buildable mission targets. They are not final level scripts; they are the reference shape for implementation slices before adding mission breadth.
+Current local contracts, reconciled 2026-11-18. All six incidents are implemented; the optional Hold 20 challenge reuses the same infrastructure. Survival is required completion; focused lesson mastery is visible optional evaluation. See [P2 decisions](p2-design-decisions.md), [exact rules](current-mechanics-reference.md), and the [active roadmap](roadmap.md).
 
 Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding. Each mission should be short, mobile-readable, and focused on one primary lesson. New mechanics may appear in copy before they become buttons, but the player should not be asked to operate a tool before the mission has taught it.
 
@@ -20,13 +20,13 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Visible Wealth Was A Mistake
 
 - **Mission id:** `visible-wealth-was-a-mistake`
-- **Status:** playable renderer-free greybox foundation
+- **Status:** playable local mission
 - **Target duration:** 10–14 minutes
 - **Starting situation:** Jan has learned to survive basic trespass and now tries storing valuables near turnips because apparently chests are comforting.
-- **Unlocked / foregrounded actions:** Treasury is foregrounded early; Dig, Rat, Wave remain available; Lair can appear late only if the level needs capacity contrast.
-- **Wave/event shape:** Small Fighter probes escalate into Thieves once reachable Treasury value is visible, with at least one wave that tempts overbuilding wealth before enough defense exists.
+- **Unlocked / foregrounded actions:** Treasury, Dig, Rat, and Wave. Other structures remain locked in this focused incident.
+- **Wave/event shape:** Four authored teaching parties introduce Fighters and Thieves. Treasury availability changes objectives, not the fixed roster. The map contains a vault alcove.
 - **Primary lesson:** Loot rooms help the economy but create pressure; visible wealth changes who comes and what they target.
-- **Win condition:** Survive the planned theft incident while keeping at least one Treasury tile or enough Loot reserve to prove the economy loop.
+- **Win condition:** Survive four waves with the Box intact. Optional mastery: build Treasury and finish with at least the starting 20 Loot reserve.
 - **Loss/failure joke:** The village concludes Jan's root cellar has “liquidity,” which is inaccurate, flattering, and bad.
 - **Non-goals:** Do not introduce traps, inspectors, taxation, or broad room economies yet; keep the lesson about Treasury risk/reward and Thief routes.
 
@@ -36,10 +36,10 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Status:** playable Trap/Scout greybox
 - **Target duration:** 10–16 minutes
 - **Starting situation:** The Treasury incident made Jan rich enough to buy pointy boards. The cellar now has obvious flooring decisions and not enough shame.
-- **Unlocked / foregrounded actions:** Spike Trap and Rearm are primary; Treasury remains available as bait; Scout appears as the specialist counter-pressure.
+- **Unlocked / foregrounded actions:** Dig, Rat, Spike Trap, Rearm, and Wave. Treasury is locked; Scouts provide specialist counter-pressure.
 - **Wave/event shape:** Early Fighters demonstrate trap damage, then Scouts route toward armed traps to disarm evidence, with at least one safe-route vs trap-route layout question.
 - **Primary lesson:** Traps are burst damage and routing tools, but they need placement, rearming, and protection from Scouts.
-- **Win condition:** Survive the planned trap/scout waves with the Turnip Box intact and at least one trap having fired or been rearmed during the mission.
+- **Win condition:** Survive four waves with the Box intact. Optional mastery: trigger a trap and pay to rearm a fired trap.
 - **Loss/failure joke:** Jan's “floor improvements” are cited as either illegal carpentry, attempted hero composting, or both.
 - **Non-goals:** Do not make Scouts a full investigation system yet; do not add new trap types or complex trap combos before Spike Trap readability is solid.
 
@@ -52,7 +52,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Unlocked / foregrounded actions:** Dig, Rat, Guard Zone, Spike Trap, and Wave. Inspector counterplay is evidence awareness plus route interception; Doors stay unavailable until Mission 5.
 - **Wave/event shape:** Mixed low-pressure waves create reachable evidence, then Inspectors attempt to visit and escape with citations while other intruders distract defenders.
 - **Primary lesson:** Some enemies do not need to destroy the Turnip Box to hurt the run; evidence and escape routes are strategic pressure.
-- **Win condition:** Survive the inspection while preventing at least one major evidence escape, or keep Rumor under a mission-specific threshold after planned waves.
+- **Win condition:** Survive four waves with the Box intact. Optional mastery: build evidence and intercept an Inspector before escape; preventing its citation also counts. There is no hidden Rumor victory threshold.
 - **Loss/failure joke:** Jan receives a municipal dungeon rating despite submitting no application, business hours, or dungeon.
 - **Non-goals:** Do not build full bureaucracy/tax systems yet; keep Inspector behavior readable as evidence + escape rather than a large civic simulation.
 
@@ -65,7 +65,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Unlocked / foregrounded actions:** Dig, Seal, Door, Guard Zone, Rat, and Wave. Route preview and placement warnings stay obvious; earlier room/trap systems stay out of this slice so Door timing is the lesson.
 - **Wave/event shape:** Short waves compare ordinary Fighters who route around a closed Door with Thieves and veteran Fighters who can open it; the no-Door control proves raw route pressure is worse.
 - **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable. See [Door Lesson Decision](door-lesson-decision.md).
-- **Win condition:** Survive planned breach waves while keeping a valid route and using at least one Door or seal to change path timing.
+- **Win condition:** Survive four waves with the Box intact. Optional mastery: build a legal Door and observe a capable opener. The authored map starts with a redundant bypass.
 - **Loss/failure joke:** The Door achieves civic personhood before Jan achieves sleep, then fails to explain itself to a Fighter.
 - **Non-goals:** Do not add lock/key systems, door ownership, or procedural breach teams yet; decide only the first readable Door rule.
 
@@ -78,14 +78,29 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Unlocked / foregrounded actions:** All Chapter 1 tools: Dig, Seal, Door, Rat, Guard Zone, Trap, Rearm, Treasury, Lair, Wave, and route/evidence inspection.
 - **Wave/event shape:** Five finale waves mix Fighters, Thieves, Scouts, and Inspectors. The deterministic success recipe combines Treasury bait, route-safe Door delay, Spike Traps with maintenance, Lair-supported rats, and guarded evidence/exit routes.
 - **Primary lesson:** A compact dungeon plan can balance greed, delay, damage, and evidence control; Jan can survive classification only by combining previous lessons.
-- **Win condition:** Survive the finale waves with the Turnip Box intact and without letting the combined pressure spiral beyond the mission threshold.
+- **Win condition:** Survive five waves with the Box intact. Optional mastery: build Treasury, Lair, and Door, trigger a trap, and pay to rearm. From wave 3, effective Rumor 40 adds one Fighter; 80 with reachable evidence substitutes an Inspector in that extra slot. There is no additional hidden failure threshold.
 - **Loss/failure joke:** The authorities upgrade Jan from “confused farmer” to “known nuisance,” which he considers libel with better stationery.
 - **Non-goals:** Do not introduce Chapter 2 roles, rival overlords, save/load, or endless pacing; this is the culmination of Chapter 1 tools, not the start of survival mode.
 
 ## Implementation notes
 
 - Keep every mission data-first: id, status, duration, starting situation, unlocked actions, wave/event shape, win/loss, and copy keys should be expressible without Phaser.
-- Implement only one mission at a time. A locked contract may describe a future mechanic, but it should not imply that mechanic is already playable.
-- Favor tiny maps and short incidents over large open-ended layouts until Chapter 1 proves that each lesson is readable on phone.
+- All six incidents are currently playable. Future contract changes must explicitly distinguish implementation from intent and required completion from optional mastery.
+- Each declared starting-layout key selects an actual distinct authored map. Phone/fresh-player lesson readability remains unverified this pass; [study #34](chapter-1-device-study.md).
 - If a mission requires a new system, first add the narrow renderer-free seam and a deterministic test, then wire the Phaser scene.
 - Mission failures should teach one adjustment. If the failure explanation needs three paragraphs, the mission is doing too much.
+
+## Hold Twenty, Unfortunately
+
+- **Mission id:** `hold-20`
+- **Status:** playable optional challenge, no saves
+- **Target duration:** 20–35 minutes is a design target, not a measured human result
+- **Starting situation:** 24 Loot, 12 Materials, 14 Rumor, own maintenance-pocket layout
+- **Unlocked / foregrounded actions:** all Chapter 1 tools
+- **Wave/event shape:** 20 authored base parties; first five fixed, later bounded Rumor visitors; recaps after 5/10/15/20
+- **Primary lesson:** replace defenders, rearm, and adapt the layout through repeated maintenance
+- **Win condition:** survive 20 waves with the Box intact; no extra optional tool gate
+- **Loss/failure joke:** Jan's maintained agricultural facility receives unsolicited public review
+- **Non-goals:** persistence, leaderboard, daily seed, 100-wave mode, or a parallel survival engine
+
+Duration ranges throughout this document remain design targets. Legal automated replays accelerate simulation and cannot validate session length or comprehension.

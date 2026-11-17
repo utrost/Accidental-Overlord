@@ -4,16 +4,13 @@ Status: implemented as **Inspector v1** in the current greybox.
 
 ## Objective
 
-The Inspector is a comic specialist who does not attack the Turnip Box directly. Their objective is to reach an evidence tile — any reachable built dungeon signal such as a Treasury, Lair, Guard Zone center, or Spike Trap tile — then leave with paperwork proving that the farmer's cellar is definitely, technically, a dungeon.
+The Inspector is a comic specialist who targets evidence when reachable and otherwise falls back to the Turnip Box. Their objective is to reach an evidence tile — any reachable built dungeon signal such as a Treasury, Lair, Guard Zone center, or Spike Trap tile — then leave with paperwork proving that the farmer's cellar is definitely, technically, a dungeon.
 
 ## Spawn condition
 
-Current v1 trigger:
+Selectable missions use authored base parties: the prologue introduces Inspectors in wave 7, Municipal Rating and the combined scenarios use their own teaching schedules. They do not depend on the old generic freeform threshold. From Known Nuisance wave 3 / Hold 20 wave 6, effective Rumor 80 plus reachable evidence changes the single extra pressure visitor from Fighter to Inspector. See [current rules](current-mechanics-reference.md).
 
-- Earliest wave: wave 4.
-- Requires Rumor 12+.
-- Requires at least one reachable evidence tile.
-- Adds at most one Inspector to the planned wave composition and replaces one Fighter slot rather than increasing the total hero count.
+The separate lower-level freeform planner can replace one Fighter slot at wave 4+, Rumor 12+, with reachable evidence. That is not the selectable mission spawn contract.
 
 ## Consequence
 
@@ -43,4 +40,4 @@ The player counters Inspectors with already-readable systems:
 ## Deferred follow-ups
 
 - Bureaucrat naming/skin remains flavor-only; the implemented role is called Inspector.
-- Compliance panic modifiers, fake permits, or decoy rooms remain future work until playtests show the current five-wave climax needs another counterplay layer.
+- Compliance panic modifiers, fake permits, or decoy rooms remain future work until playtests show the current mission/challenge playtests needs another counterplay layer.

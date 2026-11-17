@@ -71,9 +71,9 @@ describe('Door and Seal route safety', () => {
     state.stats.wavesSurvived = nextWave - 1;
     state.stats.lastRewardedWave = nextWave - 1;
     for (const command of [
-      { type: 'dig', row: 1, col: 5 },
-      { type: 'dig', row: 2, col: 5 },
-      { type: 'place-trap', row: 2, col: 5, trap: 'spike-trap' },
+      { type: 'dig', row: 1, col: 8 },
+      { type: 'dig', row: 2, col: 8 },
+      { type: 'place-trap', row: 2, col: 8, trap: 'spike-trap' },
     ] as const) expect(applyGameCommand(state, command).ok).toBe(true);
     const clock = createRuntimeClock();
     startRuntimeWave(state, clock, knownNuisanceMission);
@@ -82,8 +82,8 @@ describe('Door and Seal route safety', () => {
       events.push(...advanceRuntime(state, clock, 1 / 60, runtimeOptionsForMission(knownNuisanceMission)));
     }
     const specialist = state.heroes.find(hero => hero.kind === kind)!;
-    expect(specialist.objective).toEqual({ row: 2, col: 5 });
-    expect(applyGameCommand(state, { type: 'place-door', row: 1, col: 5 }).ok).toBe(true);
+    expect(specialist.objective).toEqual({ row: 2, col: 8 });
+    expect(applyGameCommand(state, { type: 'place-door', row: 1, col: 8 }).ok).toBe(true);
     for (let frame = 0; state.phase === 'wave-active' && frame < 240; frame += 1) {
       events.push(...advanceRuntime(state, clock, 0.35, runtimeOptionsForMission(knownNuisanceMission)));
     }

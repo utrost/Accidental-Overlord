@@ -23,7 +23,7 @@ describe('scene mission flow contracts', () => {
     const state = createGameStateForMission(mission.id)!;
     const hud = createHudLines({ state, mission, mode: 'dig', compact: true, condensed: true }).join('\n');
     const plan = startRuntimeWave(state, createRuntimeClock(), mission)!;
-    expect(hud).toContain('2 heroes — 1 fighter, 1 thief');
+    expect(hud).toContain('Next wave 2: F1 T1');
     expect(plan.heroKinds).toEqual(['fighter', 'thief']);
   });
 

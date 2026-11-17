@@ -12,6 +12,7 @@ describe('legal player balance replays', () => {
     for (const mission of playableMissionDefinitions()) {
       const successes = runs.filter(run => run.mission.id === mission.id && run.recipe.expected === 'win');
       expect(successes.length, mission.id).toBeGreaterThan(0);
+      expect(successes.some(run => run.lesson?.achieved), mission.id + ' lesson mastery').toBe(true);
       for (const run of successes) {
         expect(run.finalPhase, run.recipe.id).toBe('run-won');
         expect(run.summaries.at(-1)?.wave).toBe(mission.winCondition.wavesRequired);

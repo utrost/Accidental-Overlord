@@ -1,6 +1,6 @@
 # Local Release Testing
 
-Public uploads are deferred while the P1 hardening build is tested locally. The existing public target is `https://simiono.com/overlord/`; its older deployment is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
+Public uploads are deferred while the hardening and P2 builds are tested locally. The existing public target is `https://simiono.com/overlord/`; its older deployment is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
 
 ## Build identity
 
@@ -62,7 +62,7 @@ python3 scripts/browser-smoke.py \
 
 Optional arguments are `--browser-binary /absolute/path/to/firefox` and `--webdriver-url http://127.0.0.1:4447`. The output includes screenshots, browser/version metadata, explicit checks, and the full challenge's wave/resource results.
 
-Layout and lifecycle cases use scene fixtures. The complete challenge uses native command-tray and map clicks from the generated legal transcript; it accelerates time through Phaser's normal update path. Its preparation waits match the harness: three simulated seconds before maintenance, after each successful command, and before a wave. Tests cover all seven selector actions at 320×568, 390×844, 844×390, and 1440×900, orientation transitions, tile picking, Planning clicks, recap maintenance, reset/unlocks, keyboard isolation, six-second frame recovery, timestamped mid-wave input, and hidden-tab resume. This is headless browser evidence, not a real-phone or fresh-player study. The remaining manual gate is the [Browser Smoke Checklist](browser-smoke-checklist.md).
+Layout and lifecycle cases use scene fixtures. The complete challenge uses native command-tray and map clicks from the generated legal transcript; it accelerates time through Phaser's normal update path. Its preparation waits match the harness: three simulated seconds before maintenance, after each successful command, and before a wave. Tests cover all seven selector actions at 320×568, 390×844, 844×390, and 1440×900, orientation transitions, tile picking, Planning clicks, recap maintenance, reset/unlocks, keyboard isolation, six-second frame recovery, timestamped mid-wave input, and hidden-tab resume, minimum touch targets, live unit inspection, actual mission results, state identity, bed occupancy, and repeated renderer teardown. This is headless browser evidence, not a real-phone or fresh-player study. The remaining manual gate is the [Browser Smoke Checklist](browser-smoke-checklist.md).
 
 ## Future public release
 

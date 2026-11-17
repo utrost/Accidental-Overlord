@@ -1,98 +1,48 @@
 import { describe, expect, it } from 'vitest';
-import { chapterMissionDefinitions } from './missions';
-import contracts from '../../docs/chapter-1-mission-contracts.md?raw';
-import doorDecision from '../../docs/door-lesson-decision.md?raw';
-import persistenceDecision from '../../docs/persistence-decision.md?raw';
-import challengeSurvivalSpike from '../../docs/challenge-survival-spike.md?raw';
-import chapterOneReadabilityDogfood from '../../docs/playtest-notes/2026-09-05-chapter-1-readability-dogfood.md?raw';
-import playerGuide from '../../docs/player-guide.md?raw';
+import { calculateRoomWaveRumor, HEART, HERO_ENTRY, findPath } from '../gameLogic';
+import { createGameStateForMission, playableMissionDefinitions } from './missions';
+import { createNextWavePlan } from './wavePlanning';
+import { advanceRuntime, createRuntimeClock, runtimeOptionsForMission, startRuntimeWave } from './runtime';
+import { createLessonGoalView } from './lessonGoals';
+import { createWavePreviewView } from '../ui/wavePreviewView';
 
-const requiredContractFields = [
-  '- **Target duration:**',
-  '- **Starting situation:**',
-  '- **Unlocked / foregrounded actions:**',
-  '- **Wave/event shape:**',
-  '- **Primary lesson:**',
-  '- **Win condition:**',
-  '- **Loss/failure joke:**',
-  '- **Non-goals:**',
-];
-
-describe('Chapter 1 mission contract document', () => {
-  it('documents every Chapter 1 mission placeholder in registry order', () => {
-    const positions = chapterMissionDefinitions(1).map(mission => {
-      const heading = `## ${mission.title}`;
-      const position = contracts.indexOf(heading);
-      expect(position, heading).toBeGreaterThanOrEqual(0);
-      return position;
-    });
-
-    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+describe('playable mission behavior contracts', () => {
+  it.each(playableMissionDefinitions())('$id allocates independent playable state and exposes its actual completion target', mission => {
+    const first = createGameStateForMission(mission.id)!;
+    const second = createGameStateForMission(mission.id)!;
+    expect(first.resources).toEqual(mission.startingResources);
+    expect(first.resources).not.toBe(second.resources);
+    expect(first.lessonProgress).not.toBe(second.lessonProgress);
+    expect(findPath(first.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col).length).toBeGreaterThan(0);
+    expect(createLessonGoalView(first, mission).requiredForCompletion).toBe(mission.id === 'root-cellar-allegedly' || mission.chapter === 'challenge');
+    first.phase = 'wave-active'; first.wave = mission.winCondition.wavesRequired;
+    first.heroesScheduled = 0; first.heroesSpawnedThisWave = 0;
+    const events = advanceRuntime(first, createRuntimeClock(), 1 / 60, runtimeOptionsForMission(mission));
+    expect(first.phase).toBe('run-won');
+    expect(events.filter(event => event.type === 'run-won')).toHaveLength(1);
+    expect(advanceRuntime(first, createRuntimeClock(), 1, runtimeOptionsForMission(mission))).toEqual([]);
   });
 
-  it('gives every mission the concrete fields needed before gameplay breadth', () => {
-    for (const mission of chapterMissionDefinitions(1)) {
-      const start = contracts.indexOf(`## ${mission.title}`);
-      const next = contracts.indexOf('\n## ', start + 1);
-      const section = contracts.slice(start, next === -1 ? undefined : next);
-
-      for (const field of requiredContractFields) {
-        expect(section, `${mission.title} missing ${field}`).toContain(field);
+  it.each(playableMissionDefinitions())('$id previews the same party the scheduler actually spawns at every wave and pressure boundary', mission => {
+    for (let wave = 1; wave <= mission.winCondition.wavesRequired; wave++) {
+      for (const rumor of [0, 39, 40, 79, 80, 10000]) {
+        const state = createGameStateForMission(mission.id)!;
+        state.wave = wave - 1; state.resources.rumor = rumor;
+        // Explicit reachable-evidence fixture also exercises upcoming room pressure.
+        state.rooms[0][2] = 'treasury';
+        const roomRumor = calculateRoomWaveRumor(state.rooms);
+        const plan = createNextWavePlan(state, mission);
+        expect(createWavePreviewView(state, mission).summary).toContain(`${plan.heroesToSpawn} `);
+        const clock = createRuntimeClock();
+        expect(startRuntimeWave(state, clock, mission)?.heroKinds).toEqual(plan.heroKinds);
+        expect(state.resources.rumor).toBe(rumor + roomRumor);
+        expect(state.heroes[0].kind).toBe(plan.heroKinds[0]);
+        for (let index = 1; index < plan.heroKinds.length; index++) {
+          advanceRuntime(state, clock, .65, runtimeOptionsForMission(mission));
+          expect(state.heroes.find(hero => hero.id === `hero-${index + 1}`)?.kind).toBe(plan.heroKinds[index]);
+        }
+        expect(state.heroesSpawnedThisWave).toBe(plan.heroesToSpawn);
       }
     }
-  });
-
-  it('keeps the contracts aligned with the mission registry ids', () => {
-    for (const mission of chapterMissionDefinitions(1)) {
-      expect(contracts).toContain(`- **Mission id:** \`${mission.id}\``);
-    }
-  });
-
-  it('records the first Door lesson decision before Mission 4 broadens the chapter', () => {
-    expect(doorDecision).toContain('# Door Lesson Decision');
-    expect(doorDecision).toContain('- **Decision:** Doors are delay valves, not specialist blockers or magic walls.');
-    expect(doorDecision).toContain('- **Mission placement:** Door teaching remains Mission 5 (`door-with-aspirations`); Mission 4 should teach Inspectors first.');
-    expect(doorDecision).toContain('- **First implementation rule:** closed Doors cost Materials, preserve a valid route, delay most early Fighters, and can be opened by Thieves or veteran Fighters.');
-    expect(doorDecision).toContain('- **Explicit deferrals:** no keys, locks, ownership, repair workers, breach squads, or reinforced-door upgrade trees yet.');
-  });
-
-  it('records the Chapter 1 persistence decision before progress code exists', () => {
-    expect(persistenceDecision).toContain('# Persistence Decision');
-    expect(persistenceDecision).toContain('- **Decision:** defer save/progress persistence for Chapter 1 greybox builds.');
-    expect(persistenceDecision).toContain('- **Smallest safe form if revisited:** a versioned localStorage record containing only completed mission ids and a schema version.');
-    expect(persistenceDecision).toContain('- **Current mission-select behavior:** all implemented Chapter 1 missions remain selectable for playtest builds.');
-    expect(persistenceDecision).toContain('- **Explicit non-goals:** no saved dungeons, mid-wave resume, campaign economy, cloud accounts, or cross-device sync in the current prototype.');
-  });
-
-  it('records the optional challenge/survival shape without forking mission infrastructure', () => {
-    expect(challengeSurvivalSpike).toContain('# Challenge / Survival Spike');
-    expect(challengeSurvivalSpike).toContain('- **Proposal:** `hold-20` is the first optional challenge shape.');
-    expect(challengeSurvivalSpike).toContain('- **Infrastructure rule:** reuse mission/scenario contracts; do not create a parallel survival run system.');
-    expect(challengeSurvivalSpike).toContain('- **Pacing rule:** no 100 manual button presses; use milestone screens every 5 waves if the mode grows longer.');
-    expect(challengeSurvivalSpike).toContain('- **Explicit deferrals:** no daily seed, leaderboard, meta-progression, save/resume, procedural event deck, or 100-wave chronicle in this slice.');
-  });
-
-  it('records the Chapter 1 readability dogfood pass across selectable missions', () => {
-    expect(chapterOneReadabilityDogfood).toContain('# Chapter 1 Readability Dogfood — 2026-09-05');
-    expect(chapterOneReadabilityDogfood).toContain('## Target and build');
-    expect(chapterOneReadabilityDogfood).toContain('## Mission selector smoke');
-    expect(chapterOneReadabilityDogfood).toContain('## First-move readability by mission');
-    expect(chapterOneReadabilityDogfood).toContain('## Findings');
-    expect(chapterOneReadabilityDogfood).toContain('## Suggested next slice');
-    for (const mission of chapterMissionDefinitions(1)) {
-      expect(chapterOneReadabilityDogfood).toContain(`- ${mission.title}:`);
-    }
-  });
-
-  it('keeps the player guide aligned with selectable Chapter 1 missions and the optional challenge', () => {
-    expect(playerGuide).toContain('# Player Guide');
-    expect(playerGuide).toContain('## Pick a mission');
-    expect(playerGuide).toContain('save-free Chapter 1 + Challenge selector');
-    for (const mission of chapterMissionDefinitions(1)) {
-      expect(playerGuide).toContain(`**${mission.title}**`);
-    }
-    expect(playerGuide).toContain('**Hold Twenty, Unfortunately** — `hold-20`');
-    expect(playerGuide).toContain('playable now through `START HOLD 20`');
-    expect(playerGuide).toContain('no save games or persistent mission unlocks');
   });
 });

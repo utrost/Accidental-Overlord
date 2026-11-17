@@ -1,4 +1,5 @@
 import type { MissionDefinition } from '../simulation/missions';
+import { lessonGoalSummary } from '../simulation/lessonGoals';
 import type { GameState } from '../simulation/state';
 import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
@@ -23,10 +24,12 @@ export function createPostWaveDialogueLines(state: GameState, { compact, collaps
   const lines = [
     'Planning window  [tap to hide]',
     guidance,
+    ...(mission ? [lessonGoalSummary(state, mission)] : []),
     microTutorial.title,
     ...microTutorial.steps,
     prepRisk,
     nextWave,
+    ...(mission ? [createWavePreviewView(state, mission).reason] : []),
   ].filter(Boolean);
 
   return lines.length > 1 ? lines : [];

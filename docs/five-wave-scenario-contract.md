@@ -1,6 +1,6 @@
 # Five-Wave Scenario Contract
 
-Status: current planning contract, not a win/loss implementation yet.
+Status: historical pre-prologue five-wave design/fixture contract. It is superseded by the [current mission rules](current-mechanics-reference.md) and is not evidence for the November build.
 
 This contract defines what a complete short run should feel like before title screens, ending screens, bosses, or richer art are added. It is backed by `src/simulation/fiveWaveContract.ts` and `src/simulation/fiveWaveContract.test.ts`.
 

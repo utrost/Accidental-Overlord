@@ -1,5 +1,6 @@
 # Challenge / Survival Spike
 
+Status: the optional Hold 20 challenge is implemented locally. This document preserves its original proposal; current roster/pressure, recap maintenance, and evidence rules live in the [mechanics reference](current-mechanics-reference.md), [P2 decisions](p2-design-decisions.md), and [active roadmap](roadmap.md). Human duration and real-phone completion remain unverified this pass.
 Date: 2026-09-05
 
 ## Decision

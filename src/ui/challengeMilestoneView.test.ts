@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createGameStateForMission } from '../simulation/missions';
 import { createChallengeMilestoneOverlayView } from './challengeMilestoneView';
 
 describe('challenge milestone overlay view model', () => {
@@ -52,6 +53,14 @@ describe('challenge milestone overlay view model', () => {
       buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
       terminal: true,
     });
+  });
+
+  it('includes actual final challenge results instead of hiding them behind story prose', () => {
+    const state = createGameStateForMission('hold-20')!;
+    state.phase = 'run-won'; state.wave = 20; state.stats.wavesSurvived = 20;
+    state.heartHp = 7; state.stats.heroesDefeated = 31; state.stats.ratsLost = 4;
+    const view = createChallengeMilestoneOverlayView({ missionId: 'hold-20', completedWave: 20, compact: true, state });
+    expect(view?.body.join(' ')).toContain('20/20 waves held · Box 7 HP · 31 heroes defeated · 4 defenders lost');
   });
 
   it('returns null for non-challenge waves and unknown missions', () => {

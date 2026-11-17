@@ -1,4 +1,5 @@
 import { balance } from '../content/balance';
+import { createLessonProgress, type LessonProgress } from './lessonGoals';
 import type { CreatureContentId } from '../content/creatures';
 import {
   createInitialGuardZones,
@@ -47,6 +48,7 @@ export type HeroState = {
 };
 
 export type GameState = {
+  lessonProgress: LessonProgress;
   tiles: Tile[][];
   rooms: RoomGrid;
   traps: TrapGrid;
@@ -65,6 +67,7 @@ export type GameState = {
 
 export function createInitialGameState(): GameState {
   return {
+    lessonProgress: createLessonProgress(),
     tiles: createInitialTiles(),
     rooms: createInitialRooms(),
     traps: createInitialTraps(),

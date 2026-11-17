@@ -1,4 +1,4 @@
-import { balance } from '../content/balance';
+import { recordLessonEvents } from './lessonGoals';
 import { creatureDefinitions } from '../content/creatures';
 import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
@@ -24,6 +24,7 @@ export function updateSimulation(state: GameState, dt: number, options: Simulati
   updateCreatures(state, dt, events);
   updateHeroes(state, dt, events);
   completeWaveIfReady(state, events, options);
+  recordLessonEvents(state, events);
   return events;
 }
 
@@ -302,6 +303,7 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
 
 function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2) {
   hero.hp -= amount;
+  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp) });
   if (hero.hp > 0) {
     triggerMoraleFleeIfNeeded(hero, events);
     return;
@@ -311,7 +313,7 @@ function damageHero(state: GameState, hero: HeroState, amount: number, cause: st
   markHeroDefeated(state.stats, lootReward);
   state.resources.loot += lootReward;
   state.resources.rumor += rumorReward;
-  events.push({ type: 'hero-defeated', heroId: hero.id, cause });
+  events.push({ type: 'hero-defeated', heroId: hero.id, cause, heroKind: hero.kind, wasEscaping: Boolean(hero.escaping) });
 }
 
 function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
@@ -328,10 +330,11 @@ function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
 
 function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[]) {
   creature.hp -= amount;
+  events.push({ type: 'creature-damaged', creatureId: creature.id, at: { row: creature.row, col: creature.col }, amount, hp: Math.max(0, creature.hp) });
   if (creature.hp > 0) return;
 
   state.creatures = state.creatures.filter(item => item !== creature);
-  if (creature.kind === 'rat') markRatLost(state.stats);
+  markRatLost(state.stats);
   events.push({ type: 'creature-lost', creatureId: creature.id });
 }
 

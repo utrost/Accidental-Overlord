@@ -1,7 +1,10 @@
 import type { GamePhase } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
+import { createGameStateForMission } from '../simulation/missions';
+import type { GameState } from '../simulation/state';
+import { createRunEndingView } from './runEndingView';
 
-export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave';
+export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss';
 
 export type TitleOverlayView = {
   title: string;
@@ -26,16 +29,18 @@ export type TitleOverlayInput = {
   compact: boolean;
   missions?: readonly MissionDefinition[];
   mission?: MissionDefinition | null;
+  state?: GameState;
 };
 
-export function createTitleOverlayView({ phase, compact, missions, mission }: TitleOverlayInput): TitleOverlayView {
-  if (mission?.id === 'hold-20' && (phase === 'run-won' || phase === 'game-over')) {
-    return createHoldTwentyTerminalCard(phase);
+export function createTitleOverlayView({ phase, compact, missions, mission, state }: TitleOverlayInput): TitleOverlayView {
+  if (mission && (phase === 'run-won' || phase === 'game-over')) {
+    const ending = createRunEndingView(state ?? { ...createGameStateForMission(mission.id)!, phase }, mission);
+    return {
+      title: ending.title, subtitle: phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
+      body: [ending.summary, ending.prompt], buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
+      action: 'reset', backdropAlpha: 0.82, suppressBackgroundHud: true,
+    };
   }
-  if (mission?.id === 'visible-wealth-was-a-mistake' && (phase === 'run-won' || phase === 'game-over')) {
-    return createVisibleWealthTerminalCard(phase);
-  }
-
   if (phase === 'run-won') {
     return {
       title: 'Run survived',
@@ -96,65 +101,6 @@ export function createTitleOverlayView({ phase, compact, missions, mission }: Ti
         ],
     buttonLabel: 'START CELLAR DEFENSE',
     action: 'start',
-    backdropAlpha: 0.82,
-    suppressBackgroundHud: true,
-  };
-}
-
-function createVisibleWealthTerminalCard(phase: GamePhase): TitleOverlayView {
-  if (phase === 'run-won') {
-    return {
-      title: 'Visible Wealth survived',
-      subtitle: 'The Treasury was both budget and bait, and Jan survived the accounting lesson.',
-      body: [
-        'The thieves learned that accounting is easier when rats object in person.',
-        'Reset to try another cellar incident before anyone invents invoices.',
-      ],
-      buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
-      action: 'reset',
-      backdropAlpha: 0.82,
-      suppressBackgroundHud: true,
-    };
-  }
-
-  return {
-    title: 'Visible Wealth lost',
-    subtitle: 'The thieves have opinions about visible wealth. Jan has a smashed Turnip Box.',
-    body: [
-      'A Treasury without enough teeth is just an invitation with a lid.',
-      'Reset, guard the shiny mistake, and make the route less charitable.',
-    ],
-    buttonLabel: 'RESET AND TRY AGAIN',
-    action: 'reset',
-    backdropAlpha: 0.82,
-    suppressBackgroundHud: true,
-  };
-}
-
-function createHoldTwentyTerminalCard(phase: GamePhase): TitleOverlayView {
-  if (phase === 'run-won') {
-    return {
-      title: 'Twenty held, unfortunately',
-      subtitle: 'Hold Twenty survived without becoming a chronicle.',
-      body: [
-        'The cellar held twenty waves. Jan remains legally confused.',
-        'Reset for another incident before someone suggests wave 100.',
-      ],
-      buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
-      action: 'reset',
-      backdropAlpha: 0.82,
-      suppressBackgroundHud: true,
-    };
-  }
-
-  return {
-    title: 'Hold Twenty lost',
-    subtitle: 'The long test found a weak seam in the cellar paperwork.',
-    body: [
-      'Reset and try a sturdier route, more Lair capacity, and better trap maintenance.',
-    ],
-    buttonLabel: 'RESET AND TRY AGAIN',
-    action: 'reset',
     backdropAlpha: 0.82,
     suppressBackgroundHud: true,
   };

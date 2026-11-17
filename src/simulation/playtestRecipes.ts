@@ -59,10 +59,10 @@ export const playtestRecipes: PlaytestRecipe[] = [
     afterWave: (state, _wave, execute) => rearmFired(state, execute),
   },
   recipe('suspicious-floor-ignored-rearm', 'Mission 3 ignored rearm control', 'The first Fighter consumes the route trap; the side trap remains exposed to Scouts. No wave or trap-state injection.', [trap(0, 2), dig(1, 2), trap(1, 2), rat(10, 9)], 'control', 'suspicious-floor-technology'),
-  recipe('municipal-rating-intercepted', 'Mission 4 evidence-defense success', 'Survive the incident with evidence and defended corridors; the event table also exposes paperwork that escapes.', [trap(0, 2), trap(0, 4), guard(0, 5), rat(0, 5), rat(0, 6)], 'win', 'municipal-dungeon-rating'),
+  recipe('municipal-rating-intercepted', 'Mission 4 evidence-defense success', 'Defend entry-side evidence with two rats at a widened junction; stop Inspectors before paperwork escapes.', [trap(0, 1), dig(1, 1), rat(0, 2), rat(1, 1)], 'win', 'municipal-dungeon-rating'),
   recipe('municipal-rating-paperwork-escaped', 'Mission 4 paperwork escape control', 'Defend the Box while leaving entry-side evidence unguarded.', [guard(0, 2), rat(10, 9)], 'control', 'municipal-dungeon-rating'),
   {
-    ...recipe('door-delay-success', 'Mission 5 Door delay success', 'Build a legal bypass and Door, then replace lost defenders between waves.', [...doorBypass, rat(0, 4), rat(0, 5)], 'win', 'door-with-aspirations'),
+    ...recipe('door-delay-success', 'Mission 5 Door delay success', 'Build a legal bypass and Door, then replace lost defenders between waves.', [door(0, 1), rat(0, 4), rat(0, 5)], 'win', 'door-with-aspirations'),
     afterWave: (state, _wave, execute) => replaceDefenders(state, execute, [[0, 4], [0, 5], [0, 6], [0, 7]]),
   },
   recipe('door-delay-no-door-control', 'Mission 5 no-Door control', 'One rat and no Door expose unmaintained route pressure; this is a weak-defense control, not an isolated Door efficacy comparison.', [guard(0, 5), rat(0, 5)], 'control', 'door-with-aspirations'),

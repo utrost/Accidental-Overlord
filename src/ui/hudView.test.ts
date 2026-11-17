@@ -24,7 +24,7 @@ describe('hud view model', () => {
     const legend = createCommandLegendLines({ audioSettings: { enabled: false, volume: 0.6 } });
 
     expect(legend).toEqual([
-      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   PAN P',
+      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P',
       'WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
     ]);
   });
@@ -205,7 +205,7 @@ describe('hud view model', () => {
 
     expect(desktop).toContain('Mission survived: Visible Wealth Was A Mistake');
     expect(desktop).not.toContain('Run survived: seven lessons held');
-    expect(compact[1]).toContain('The Turnip Box survived mission wave 4/4 with 8 HP.');
+    expect(compact[1]).toContain('4/4 waves held · Box 8 HP');
   });
 
   it('shows Mission 2 first-step guidance in HUD copy', () => {

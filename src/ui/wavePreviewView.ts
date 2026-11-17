@@ -7,12 +7,13 @@ import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 
 export type WavePreviewView = {
   summary: string;
+  compactSummary: string;
   bark: string;
   reason: string;
 };
 
 export function createWavePreviewView(state: GameState, mission?: MissionDefinition | null): WavePreviewView {
-  if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return { summary: '', bark: '', reason: '' };
+  if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return { summary: '', compactSummary: '', bark: '', reason: '' };
 
   const pressure = createWaveTargetPressure(state);
   const nextWave = state.wave + 1;
@@ -30,20 +31,23 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
     formatCount(scoutCount, 'scout', 'scouts'),
     formatCount(inspectorCount, 'inspector', 'inspectors'),
   ].filter(Boolean).join(', ');
+  const compactSummary = `Next wave ${plan.heroesToSpawn}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}`;
   const rumorText = roomRumor > 0
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
     : `Rumor ${effectiveRumor}`;
 
   if (tutorialPlan) {
     return {
-      summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.`,
+      compactSummary,
+      summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.${plan.pressure?.addedRole ? ' Rumor +1 visitor.' : ''}`,
       bark: createTutorialBark(tutorialPlan),
       reason: createTutorialReason(tutorialPlan),
     };
   }
 
   return {
-    summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.`,
+    compactSummary,
+    summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.${plan.pressure?.addedRole ? ' Rumor +1 visitor.' : ''}`,
     bark: createWaveBark({
       fighterCount,
       thiefCount,
@@ -53,7 +57,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: mission ? `Why: ${mission.title}, fixed wave ${nextWave}. Rumor and room evidence do not change this mission roster.` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
+    reason: mission ? `Why: ${mission.title}, wave ${nextWave}. ${plan.pressure?.summary ?? 'Fixed mission party.'} Counterplay: guard escape routes and limit unnecessary digging and exposed wealth.` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
 }
 

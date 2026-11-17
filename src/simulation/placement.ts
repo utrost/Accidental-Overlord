@@ -77,6 +77,28 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
 export const SEAL_MATERIAL_COST = 2;
 export const DOOR_MATERIAL_COST = 2;
 
+export type TileOverlay = 'door' | 'room' | 'trap' | 'guard-zone';
+/** Rooms, traps and territory may overlap; a Door owns a plain corridor. */
+export const overlayCompatibility: Record<TileOverlay, readonly TileOverlay[]> = {
+  door: [], room: ['trap', 'guard-zone'], trap: ['room', 'guard-zone'], 'guard-zone': ['room', 'trap'],
+};
+
+function validateOverlayCompatibility(state: GameState, command: PlacementCommand): PlacementResult {
+  const candidate: TileOverlay | null = command.type === 'place-door' ? 'door'
+    : command.type === 'place-room' ? 'room' : command.type === 'place-trap' ? 'trap'
+      : command.type === 'place-guard-zone' ? 'guard-zone' : null;
+  if (!candidate) return { ok: true };
+  const { row, col } = command;
+  const occupied: [TileOverlay, boolean, PlacementFailureReason][] = [
+    ['door', Boolean(state.doors[row][col]), 'door-already-present'],
+    ['room', Boolean(state.rooms[row][col]), 'room-already-present'],
+    ['trap', Boolean(state.traps[row][col]), 'trap-already-present'],
+    ['guard-zone', Boolean(state.guardZones[row][col]), 'guard-zone-already-present'],
+  ];
+  const conflict = occupied.find(([kind, present]) => present && !overlayCompatibility[candidate].includes(kind));
+  return conflict ? fail(conflict[2]) : { ok: true };
+}
+
 export function describePlacementFailure(reason: PlacementFailureReason): string {
   return placementFailureMessages[reason];
 }
@@ -102,6 +124,8 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
   if (command.type === 'place-creature') return validateCreatureTerrainAndCost(state, command.row, command.col, command.creature);
   if (state.tiles[command.row][command.col].kind === 'heart') return fail('heart-tile');
   if (state.tiles[command.row][command.col].kind !== 'dug') return fail('not-dug');
+  const compatibility = validateOverlayCompatibility(state, command);
+  if (!compatibility.ok) return compatibility;
 
   if (command.type === 'place-room') return validateRoom(state, command.row, command.col, command.room);
   if (command.type === 'place-guard-zone') return validateGuardZone(state, command.row, command.col);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import re
-import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -12,7 +12,7 @@ def is_external(target: str) -> bool:
 
 
 def markdown_files() -> list[Path]:
-    return [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+    return [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]
 
 
 def main() -> int:
@@ -22,10 +22,10 @@ def main() -> int:
             continue
         text = md_file.read_text(encoding="utf-8")
         for match in LINK_RE.finditer(text):
-            target = match.group(1).strip()
+            target = match.group(1).strip().strip("<>")
             if not target or is_external(target):
                 continue
-            path_part = target.split("#", 1)[0]
+            path_part = unquote(target.split("#", 1)[0].split("?", 1)[0])
             if not path_part:
                 continue
             resolved = (md_file.parent / path_part).resolve()

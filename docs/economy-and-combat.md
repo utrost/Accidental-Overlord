@@ -1,6 +1,6 @@
 # Economy and Combat Design
 
-This is a broader design-direction document, not the exact current implementation. For the live greybox rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The current prototype only implements Loot, Materials, Rumor, Lair-derived creature capacity, Treasury/Lair rooms, Guard Zones, Spike Traps, passive rat/goblin attraction, rats, Goblin Stabbers, fighters, thieves, and scouts.
+This is a broader design-direction document, not the exact current implementation. For the live greybox rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The current prototype only implements Loot, Materials, Rumor, Lair-derived creature capacity, Treasury/Lair rooms, Guard Zones, Spike Traps, passive rat/goblin attraction, rats, Goblin Stabbers, Fighters, Thieves, Scouts, and Inspectors, plus Doors, Seals, authored mission maps, bounded late Rumor pressure, and optional lesson evaluation.
 
 ## Design intent
 
