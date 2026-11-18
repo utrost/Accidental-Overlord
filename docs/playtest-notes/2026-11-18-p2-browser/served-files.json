@@ -1,0 +1,151 @@
+{
+  "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "dirty": false,
+  "artifactId": "9b128efe17a5fca20f95462eb4b668f36cfd963b78dbf60458ed05d8531c36c7",
+  "verified": [
+    {
+      "path": "version.json",
+      "cacheBusted": false,
+      "sha256": "cb10e35dbd3ccb82a2d07d5933950cc574aa679096bfb7ca455883fb5d371c13",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": false,
+      "sha256": "184dccc410c99b61d45b891fd0aed2fcb1ba726bca70dd67d98a7bb914f98e33",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-EbVPZmSV.css",
+      "cacheBusted": false,
+      "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-XaR-B8p7.js",
+      "cacheBusted": false,
+      "sha256": "e4794693f1f875329d096776500ec45862e52365c09bfefe3fe2cb15f5e4d317",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": false,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": false,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": false,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": false,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": false,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": false,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": false,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": false,
+      "sha256": "30f2538eeaad52affa28764ecdb4b4ec1403d357d3211c600a04a4d77ef02059",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "version.json",
+      "cacheBusted": true,
+      "sha256": "cb10e35dbd3ccb82a2d07d5933950cc574aa679096bfb7ca455883fb5d371c13",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": true,
+      "sha256": "184dccc410c99b61d45b891fd0aed2fcb1ba726bca70dd67d98a7bb914f98e33",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-EbVPZmSV.css",
+      "cacheBusted": true,
+      "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-XaR-B8p7.js",
+      "cacheBusted": true,
+      "sha256": "e4794693f1f875329d096776500ec45862e52365c09bfefe3fe2cb15f5e4d317",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": true,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": true,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": true,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": true,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": true,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": true,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": true,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": true,
+      "sha256": "30f2538eeaad52affa28764ecdb4b4ec1403d357d3211c600a04a4d77ef02059",
+      "cacheControl": "no-store"
+    }
+  ]
+}

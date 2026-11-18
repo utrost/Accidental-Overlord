@@ -107,7 +107,7 @@ If a new feature adds more than one of the following to `src/main.ts`, consider 
 
 ### Do not duplicate placement checks
 
-Room, guard-zone, trap, rat, and future door placement should not each invent their own checks in UI code. Centralize validation and return reasons.
+Room, guard-zone, trap, rat, and Door placement should not each invent their own checks in UI code. Centralize validation and return reasons.
 
 Preferred shape:
 

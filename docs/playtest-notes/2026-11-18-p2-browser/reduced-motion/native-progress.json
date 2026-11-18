@@ -1,0 +1,17 @@
+{
+  "missionId": "hold-20",
+  "completedWave": 1,
+  "elapsedSeconds": 0.28663335903547704,
+  "summary": {
+    "defeated": 0,
+    "escaped": 0,
+    "heartHp": 0,
+    "loot": 24,
+    "materials": 12,
+    "phase": "game-over",
+    "ratsLost": 0,
+    "rumor": 14,
+    "spawned": 2,
+    "wave": 1
+  }
+}

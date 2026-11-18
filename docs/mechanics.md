@@ -164,7 +164,7 @@ Armored tank; slow but hard to kill.
 
 ### Bureaucrat / Inspector
 
-Implemented late-wave comic specialist. Inspectors appear from wave 4 when Rumor 12+ and reachable evidence exists. They path to rooms, Spike Trap tiles, or Guard Zone centers; reaching evidence files a citation for immediate Rumor +1 and sends them escaping to the entry. If they escape, Rumor rises by another +2 with zoning-violation aftermath copy; see [Inspector/Bureaucrat Design Spike](inspector-bureaucrat-spike.md).
+Implemented comic specialist. Selectable missions use their authored teaching parties; later Known Nuisance/Hold 20 waves can also add the bounded high-Rumor Inspector visitor. The wave-4/Rumor-12 threshold belongs only to the lower-level freeform planner, not the mission selector. Inspectors path to reachable rooms, Spike Trap tiles, or Guard Zone centers, with a reachable Box fallback. Reaching evidence files a citation for immediate Rumor +1 and sends them escaping to the entry. If they escape, Rumor rises by another +2; see [current rules](current-mechanics-reference.md) and the [Inspector/Bureaucrat Design Spike](inspector-bureaucrat-spike.md).
 
 ## Combat model
 
@@ -187,7 +187,7 @@ Possible later rules:
 
 ## Prologue contract
 
-The immediate vertical-slice target is now a seven-lesson prologue: one confused Fighter, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door breach, and Inspector evidence. The active contract is backed by renderer-free tests in `src/simulation/tutorialWavePlan.ts` and now ends in `run-won` when wave 7 is survived. The older [Five-Wave Scenario Contract](five-wave-scenario-contract.md) remains historical comparison data for the pre-prologue pressure curve. Bosses and elites should stay deferred until the ended prologue proves it needs another climax.
+The implemented seven-lesson prologue teaches one confused Fighter, digging/Materials, Thief/Treasury, Lair support, Trap/Scout, Door breach, and Inspector evidence. It ends in `run-won` when wave 7 is survived. Five focused/finale missions and Hold 20 now accompany it; their current contracts are in [Chapter 1 Mission Contracts](chapter-1-mission-contracts.md). The older [Five-Wave Scenario Contract](five-wave-scenario-contract.md) remains historical comparison data for the pre-prologue pressure curve. Bosses and elites remain deferred.
 
 ## MVP mechanics target
 

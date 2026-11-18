@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-11-18T01:18:18.988596+00:00",
+  "appUrl": "http://127.0.0.1:5194/overlord/",
+  "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "evidenceType": "automated staged presentation fixtures and untouched starting layouts",
+  "deviceEvidence": false,
+  "captures": [
+    {
+      "file": "family-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "grayscale": false,
+      "zoom": 0.7190569744597249
+    },
+    {
+      "file": "family-390x844-grayscale.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "grayscale": true,
+      "zoom": 0.7190569744597249
+    },
+    {
+      "file": "starting-layout-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "zoom": 0.85
+    },
+    {
+      "file": "family-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "grayscale": false,
+      "zoom": 0.95
+    },
+    {
+      "file": "family-1440x900-grayscale.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "grayscale": true,
+      "zoom": 0.95
+    },
+    {
+      "file": "starting-layout-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "fixture": false,
+      "zoom": 0.95
+    },
+    {
+      "file": "family-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "grayscale": false,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "family-844x390-grayscale.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "grayscale": true,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "starting-layout-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "fixture": false,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "family-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "grayscale": false,
+      "zoom": 0.55
+    },
+    {
+      "file": "family-320x568-grayscale.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "grayscale": true,
+      "zoom": 0.55
+    },
+    {
+      "file": "starting-layout-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "fixture": false,
+      "zoom": 0.55
+    }
+  ]
+}

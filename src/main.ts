@@ -693,7 +693,11 @@ class GameScene extends Phaser.Scene {
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
       : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact }) : this.state.message;
-    this.banner.setText(createBannerMessageView(bannerMessage, { compact }));
+    const bannerText = createBannerMessageView(bannerMessage, { compact });
+    const bannerLines = this.banner.getWrappedText(bannerText);
+    this.banner.setText(compact && bannerLines.length > 3
+      ? [...bannerLines.slice(0, 2), `${bannerLines[2].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
+      : bannerText);
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
