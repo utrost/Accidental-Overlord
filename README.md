@@ -4,7 +4,9 @@ A browser dungeon-defense game about Jan Janssen, his root cellar, and heroes wh
 
 The local prototype has **six selectable Chapter 1 missions and the optional Hold 20 challenge**. Every scenario has an authored map, mission-aware tools and teaching, actual next-wave previews, and its own results. There are no saves or persistent unlocks. The game uses Phaser 3, TypeScript, and Vite; simulation rules run without a renderer.
 
-The November 2026 local pass adds an illustrated cellar benchmark with painted units, warm terrain and a structured resource HUD, readable unit health/inspection, 44-pixel compact controls with accessible mute, bounded Rumor consequences, and visible optional lesson goals. See [current state and evidence limits](docs/current-prototype.md). Automated browser checks are not physical-phone or fresh-player evidence. No person/device is available during this pass, so [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open. Public and Alice deployments are deferred under the local-only testing instruction.
+The November 2026 local pass adds an illustrated cellar benchmark and complete six-character painted family, warm terrain and a structured resource HUD, readable unit health/inspection, 44-pixel compact controls with accessible mute, bounded Rumor consequences, and visible optional lesson goals. See [current state and evidence limits](docs/current-prototype.md). Automated browser checks are not physical-phone or fresh-player evidence. No person/device is available during this pass, so [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open. Public and Alice deployments are deferred under the local-only testing instruction.
+
+The [character-family validation](docs/playtest-notes/2026-11-18-character-family.md) pins the latest local art build, six-role size/grayscale review, small served textures, and unchanged campaign outcomes.
 
 ## Run locally
 

@@ -19,7 +19,7 @@ smoke = module('smoke', 'browser-smoke.py')
 visuals = module('visuals', 'capture-visual-proof.py')
 
 CROWD = """
-s.entities.clear();s.state.heroes=[];s.state.creatures=[];
+s.entities.clear();s.state.heroes=[];s.state.creatures=[];window.characterCombatEvents=[];
 for(const [index,kind] of ['fighter','thief','scout','inspector'].entries()){
  const h={id:'crowd-'+kind,kind,row:2,col:4+index,hp:4,progress:0,objective:{row:10,col:10}};
  s.state.heroes.push(h);s.entities.createHeroPresentation(h);
@@ -29,7 +29,8 @@ for(const [index,kind] of ['rat','goblin'].entries()){
  s.state.creatures.push(c);s.entities.createCreaturePresentation(c.id,kind,c.row,c.col);
 }
 s.state.message='Crowded art fixture: adjacent roles and live HP. Not a player replay.';
-s.configureCamera();s.entities.sync();s.updateHud();s.game.step(performance.now(),0);
+s.configureCamera();s.entities.sync();s.updateHud();
+s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;s.game.step(performance.now(),0);
 """
 
 SNAPSHOT = """return {
@@ -40,7 +41,7 @@ SNAPSHOT = """return {
  return {id:e.id,kind:e.kind,type:body.type,key:body.texture?.key,frame:[body.displayWidth,body.displayHeight],origin:[body.originX,body.originY],ground:[body.x,body.y],depth:body.depth};}),
  bars:[...s.entities.bars.entries()].map(([key,bar])=>({key,x:bar.x,y:bar.y,depth:bar.depth,visible:bar.visible})),
  labels:[...s.entities.heroLabels.values()].map(label=>({text:label.text,visible:label.visible,x:label.x,y:label.y})),
- effects:s.entities.effects.size,entityObjects:s.entities.objectCount
+ effects:s.entities.effects.size,entityObjects:s.entities.objectCount,events:window.characterCombatEvents||[]
 }"""
 
 def main():
@@ -64,9 +65,12 @@ def main():
         build=browser.js("return fetch('release-manifest.json').then(r=>r.json())")
         assert not build['build']['dirty']
         assert browser.js("return document.querySelector('meta[name=overlord-revision]').content")==build['build']['revision']
+        browser.js('window.characterCombatEvents=[];window.originalCharacterEvents=s.applySimulationEvents.bind(s);s.applySimulationEvents=events=>{characterCombatEvents.push(...events);originalCharacterEvents(events)}')
 
         def paint():
-            browser.js('s.runtimeClock.lastUpdatedAtMs=performance.now();s.game.step(s.runtimeClock.lastUpdatedAtMs,0)')
+            # Native input also synchronizes elapsed time. Freeze that shared clock
+            # explicitly while inspecting injected enemies during preparation.
+            browser.js('s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;s.game.step(performance.now(),0)')
 
         def capture(name,width,height):
             state=browser.js(SNAPSHOT);browser.frame()
@@ -101,13 +105,20 @@ def main():
                 assert actual['tile']=={'row':entity['row'],'col':entity['col']},(body,actual)
                 assert body['kind'].capitalize() in actual['message'] and ' HP ' in actual['message'],actual
                 assert actual['resources']==resources,actual
-                inspection.append({'viewport':[width,height],'kind':body['kind'],'nativeClick':True,**actual})
-            browser.js('s.configureCamera()');paint();capture('crowded-inspected',width,height)
+                browser.call('/actions',{'actions':[{'type':'pointer','id':'character-finger','parameters':{'pointerType':'touch'},'actions':[
+                    {'type':'pointerMove','duration':0,'origin':'viewport','x':round(point['x']),'y':round(point['y'])},
+                    {'type':'pointerDown','button':0},{'type':'pointerUp','button':0}]}]});paint()
+                assert browser.js('return s.interaction.focusedTile')==actual['tile']
+                assert browser.js('return s.state.resources')==resources
+                inspection.append({'viewport':[width,height],'kind':body['kind'],'nativeClick':True,'emulatedNativeTouch':True,**actual})
+            browser.js('s.configureCamera()');paint();inspected=capture('crowded-inspected',width,height)
+            assert inspected['heroes']==state['heroes'] and inspected['creatures']==state['creatures']
             # Advance the real combat/event path once, then freeze the rules while
             # presentation effects expire on the ordinary browser clock.
-            browser.js("s.state.phase='wave-active';s.state.wave=4;s.state.heroesScheduled=4;s.state.heroesSpawnedThisWave=4;s.runtimeClock.wave=4;s.runtimeClock.heroKinds=[];s.runtimeClock.pendingEvents=[];window.characterTime=performance.now();s.runtimeClock.lastUpdatedAtMs=characterTime;characterTime+=17;s.game.step(characterTime,17)")
+            browser.js("characterCombatEvents=[];s.state.phase='wave-active';s.state.wave=4;s.state.heroesScheduled=4;s.state.heroesSpawnedThisWave=4;s.runtimeClock.wave=4;s.runtimeClock.accumulator=0;s.runtimeClock.heroKinds=[];s.runtimeClock.pendingEvents=[];window.characterTime=performance.now();s.runtimeClock.lastUpdatedAtMs=characterTime;characterTime+=17;s.game.step(characterTime,17)")
             combat=capture('crowded-combat',width,height)
-            assert combat['effects']>0 and sum(c['hp'] for c in combat['creatures'])<12,combat
+            assert combat['effects']>0 and any(event['type']=='hero-damaged' for event in combat['events']),combat
+            assert sum(hero['hp'] for hero in combat['heroes'])<16,combat
             browser.js("s.state.phase='run-won';s.game.loop.wake()");time.sleep(.8);browser.js('s.game.loop.sleep()');paint()
             assert browser.js('return s.entities.effects.size')==0
             # Repeated creation + clearing includes all six image types and bars.

@@ -36,6 +36,10 @@ const report = { tool: version, operation: 'Lanczos resample, RGBA PNG32, metada
   sourceBytes: exports.reduce((sum, asset) => sum + asset.sourceBytes, 0),
   gameBytes: exports.reduce((sum, asset) => sum + asset.bytes, 0),
   decodedRgbaBytes: exports.reduce((sum, asset) => sum + asset.dimensions[0] * asset.dimensions[1] * 4, 0) };
-if (!check) await writeFile('docs/art-sources/game-exports.json', JSON.stringify(report, null, 2) + '\n');
-if (!check) await writeFile('public/art/character-frames.json', JSON.stringify(manifest, null, 2) + '\n');
+for (const [path, value] of [['docs/art-sources/game-exports.json', report], ['public/art/character-frames.json', manifest]]) {
+  const expected = JSON.stringify(value, null, 2) + '\n';
+  if (check) {
+    if (await readFile(path, 'utf8') !== expected) throw new Error(`Stale export record: ${path}. Run npm run art:export.`);
+  } else await writeFile(path, expected);
+}
 console.log(`${check ? 'Verified' : 'Exported'} ${exports.length} textures: ${report.gameBytes} bytes; originals ${report.sourceBytes} bytes.`);

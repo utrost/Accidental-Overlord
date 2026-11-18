@@ -67,7 +67,7 @@ def main():
             browser.js(FIXTURE)
             for grayscale, labels in [(False,True),(True,True),(False,False),(True,False)]:
                 browser.js("document.querySelector('canvas').style.filter=arguments[0]?'grayscale(1)':''",grayscale)
-                browser.js('for(const label of s.entities.heroLabels.values())label.setVisible(arguments[0]);s.game.step(performance.now(),0)',labels)
+                browser.js('for(const label of s.entities.heroLabels.values())label.setVisible(arguments[0]);s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;s.game.step(performance.now(),0)',labels)
                 time.sleep(.05)
                 browser.frame()
                 name=f"family-{width}x{height}{'-no-letters' if not labels else ''}{'-grayscale' if grayscale else ''}.png"

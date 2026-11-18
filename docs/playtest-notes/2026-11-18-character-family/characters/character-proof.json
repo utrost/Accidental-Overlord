@@ -1,0 +1,5157 @@
+{
+  "capturedAt": "2026-11-18T10:34:14.673165+00:00",
+  "appUrl": "http://127.0.0.1:5196/overlord/",
+  "revision": "bf95a578400bfad9906ebf75e032565085023d59",
+  "artifactId": "2b371724e635d86172d5f0faa19b516bbe1ba0a5794f4e631a609fd6e4d4a1b1",
+  "dirty": false,
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "evidenceType": "Injected six-role presentation fixtures; native inspection; real combat/event path; repeated renderer resets",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "balanceEvidence": false,
+  "captures": [
+    {
+      "file": "crowded-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.00147802550902,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.002503068403776,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.7190569744597249
+      }
+    },
+    {
+      "file": "crowded-no-letters-grayscale-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.013776090177934,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.0232481547598,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": false,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": false,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": false,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": false,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.7190569744597249
+      }
+    },
+    {
+      "file": "crowded-inspected-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.82827377836029,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.94272820813885,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.7190569744597249
+      }
+    },
+    {
+      "file": "crowded-combat-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.882998340206505,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.95,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0.8,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 4,
+        "entityObjects": 20,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 5,
+              "row": 2
+            },
+            "heroId": "crowd-thief",
+            "hp": 1,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 3,
+            "at": {
+              "col": 6,
+              "row": 2
+            },
+            "heroId": "crowd-scout",
+            "hp": 1,
+            "type": "hero-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.027499999999999997,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 1,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 1,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.024166666666666663,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.7190569744597249
+      }
+    },
+    {
+      "file": "crowded-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.00857812501511,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.01449781929421,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 1.3
+      }
+    },
+    {
+      "file": "crowded-no-letters-grayscale-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.065135801944194,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.10827558671195,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": false,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": false,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": false,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": false,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 1.3
+      }
+    },
+    {
+      "file": "crowded-inspected-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.87939204339929,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.94996532540641,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 1.3
+      }
+    },
+    {
+      "file": "crowded-combat-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              44.00062567373732,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.95,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0.8,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 4,
+        "entityObjects": 20,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 5,
+              "row": 2
+            },
+            "heroId": "crowd-thief",
+            "hp": 1,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 3,
+            "at": {
+              "col": 6,
+              "row": 2
+            },
+            "heroId": "crowd-scout",
+            "hp": 1,
+            "type": "hero-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.027499999999999997,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 1,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 1,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.024166666666666663,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 1.3
+      }
+    },
+    {
+      "file": "crowded-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.00061899226434,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.00104853322841,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "crowded-no-letters-grayscale-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.01485116778625,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.02505467610752,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": false,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": false,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": false,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": false,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "crowded-inspected-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.8438732598955,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.946182204766856,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "crowded-combat-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.93378656853544,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.95,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0.8,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 4,
+        "entityObjects": 20,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 5,
+              "row": 2
+            },
+            "heroId": "crowd-thief",
+            "hp": 1,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 3,
+            "at": {
+              "col": 6,
+              "row": 2
+            },
+            "heroId": "crowd-scout",
+            "hp": 1,
+            "type": "hero-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.027499999999999997,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 1,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 1,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.024166666666666663,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "crowded-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.000414393020606,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.00070199608318,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.5552825552825553
+      }
+    },
+    {
+      "file": "crowded-no-letters-grayscale-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.00987538889688,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.01668411216181,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": false,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": false,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": false,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": false,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.5552825552825553
+      }
+    },
+    {
+      "file": "crowded-inspected-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.69015824777835,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.87543952411142,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 0,
+        "entityObjects": 16,
+        "events": [],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 4,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 4,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "preparing",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.5552825552825553
+      }
+    },
+    {
+      "file": "crowded-combat-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "bars": [
+          {
+            "depth": 2007,
+            "key": "hero:crowd-fighter",
+            "visible": true,
+            "x": 58,
+            "y": 121
+          },
+          {
+            "depth": 2008,
+            "key": "hero:crowd-thief",
+            "visible": true,
+            "x": 87,
+            "y": 136
+          },
+          {
+            "depth": 2009,
+            "key": "hero:crowd-scout",
+            "visible": true,
+            "x": 116,
+            "y": 151
+          },
+          {
+            "depth": 2010,
+            "key": "hero:crowd-inspector",
+            "visible": true,
+            "x": 145,
+            "y": 166
+          },
+          {
+            "depth": 2509,
+            "key": "creature:crowd-rat",
+            "visible": true,
+            "x": 58,
+            "y": 181
+          },
+          {
+            "depth": 2510,
+            "key": "creature:crowd-goblin",
+            "visible": true,
+            "x": 87,
+            "y": 180
+          }
+        ],
+        "bodies": [
+          {
+            "depth": 2006,
+            "frame": [
+              72,
+              48
+            ],
+            "ground": [
+              58,
+              178
+            ],
+            "id": "crowd-fighter",
+            "key": "storybook-fighter-game-v1",
+            "kind": "fighter",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2007,
+            "frame": [
+              96,
+              48
+            ],
+            "ground": [
+              87,
+              193
+            ],
+            "id": "crowd-thief",
+            "key": "storybook-thief-game-v1",
+            "kind": "thief",
+            "origin": [
+              0.5,
+              0.96
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2008,
+            "frame": [
+              52,
+              52
+            ],
+            "ground": [
+              116,
+              208
+            ],
+            "id": "crowd-scout",
+            "key": "storybook-scout-game-v1",
+            "kind": "scout",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2009,
+            "frame": [
+              50,
+              50
+            ],
+            "ground": [
+              145,
+              223
+            ],
+            "id": "crowd-inspector",
+            "key": "storybook-inspector-game-v1",
+            "kind": "inspector",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2508,
+            "frame": [
+              43.79603146329416,
+              22.6
+            ],
+            "ground": [
+              58,
+              208
+            ],
+            "id": "crowd-rat",
+            "key": "storybook-rat-game-v1",
+            "kind": "rat",
+            "origin": [
+              0.52,
+              0.91
+            ],
+            "type": "Image"
+          },
+          {
+            "depth": 2509,
+            "frame": [
+              38.932553630497566,
+              38
+            ],
+            "ground": [
+              87,
+              223
+            ],
+            "id": "crowd-goblin",
+            "key": "storybook-goblin-game-v1",
+            "kind": "goblin",
+            "origin": [
+              0.5,
+              0.985
+            ],
+            "type": "Image"
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "crowd-rat",
+            "kind": "rat",
+            "row": 3
+          },
+          {
+            "col": 6,
+            "cooldown": 0.8,
+            "hp": 4,
+            "id": "crowd-goblin",
+            "kind": "goblin",
+            "row": 3
+          }
+        ],
+        "effects": 4,
+        "entityObjects": 20,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 5,
+              "row": 2
+            },
+            "heroId": "crowd-thief",
+            "hp": 1,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 3,
+            "at": {
+              "col": 6,
+              "row": 2
+            },
+            "heroId": "crowd-scout",
+            "hp": 1,
+            "type": "hero-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 4,
+            "id": "crowd-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.027499999999999997,
+            "row": 2
+          },
+          {
+            "col": 5,
+            "hp": 1,
+            "id": "crowd-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 6,
+            "hp": 1,
+            "id": "crowd-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.016666666666666666,
+            "row": 2
+          },
+          {
+            "col": 7,
+            "hp": 4,
+            "id": "crowd-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.024166666666666663,
+            "row": 2
+          }
+        ],
+        "labels": [
+          {
+            "text": "F",
+            "visible": true,
+            "x": 58,
+            "y": 113
+          },
+          {
+            "text": "T",
+            "visible": true,
+            "x": 87,
+            "y": 128
+          },
+          {
+            "text": "S",
+            "visible": true,
+            "x": 116,
+            "y": 143
+          },
+          {
+            "text": "I",
+            "visible": true,
+            "x": 145,
+            "y": 158
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "zoom": 0.5552825552825553
+      }
+    }
+  ],
+  "nativeInspection": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "fighter",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Fighter \u00b7 4/6 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 4,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "thief",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Thief \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "scout",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Scout \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "inspector",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Inspector \u00b7 4/5 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 7,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "rat",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Rat \u00b7 8/8 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "kind": "goblin",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Goblin Stabber \u00b7 4/4 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "fighter",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Fighter \u00b7 4/6 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 4,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "thief",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Thief \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "scout",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Scout \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "inspector",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Inspector \u00b7 4/5 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 7,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "rat",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Rat \u00b7 8/8 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "kind": "goblin",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Goblin Stabber \u00b7 4/4 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "fighter",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Fighter \u00b7 4/6 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 4,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "thief",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Thief \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "scout",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Scout \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "inspector",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Inspector \u00b7 4/5 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 7,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "rat",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Rat \u00b7 8/8 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "kind": "goblin",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Goblin Stabber \u00b7 4/4 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "fighter",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Fighter \u00b7 4/6 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 4,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "thief",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Thief \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "scout",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Scout \u00b7 4/4 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "inspector",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Inspector \u00b7 4/5 HP \u00b7 Heading for Turnip Box.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 7,
+        "row": 2
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "rat",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Rat \u00b7 8/8 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 5,
+        "row": 3
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "kind": "goblin",
+      "nativeClick": true,
+      "emulatedNativeTouch": true,
+      "message": "Goblin Stabber \u00b7 4/4 HP \u00b7 Engaging an intruder.\nDug corridor: wider junction off the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+      "resources": {
+        "loot": 999,
+        "materials": 999,
+        "rumor": 80
+      },
+      "tile": {
+        "col": 6,
+        "row": 3
+      }
+    }
+  ],
+  "resetSamples": [
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    },
+    {
+      "heroLabels": 0,
+      "objects": 0,
+      "textures": [
+        "storybook-fighter-game-v1",
+        "storybook-goblin-game-v1",
+        "storybook-inspector-game-v1",
+        "storybook-rat-game-v1",
+        "storybook-scout-game-v1",
+        "storybook-thief-game-v1",
+        "storybook-turnip-crate-game-v1"
+      ],
+      "tweens": 0
+    }
+  ],
+  "reference": {
+    "cards": 6,
+    "horizontalOverflow": false,
+    "images": 24
+  },
+  "runtimeErrors": []
+}

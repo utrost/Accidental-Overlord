@@ -1,0 +1,1306 @@
+[
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 88,
+      "maxObjects": 2,
+      "maxUnits": 1,
+      "previous": 23760
+    },
+    "elapsedSeconds": 0.3517895080149174,
+    "missionId": "root-cellar-allegedly",
+    "recipeId": "undefended",
+    "commands": 0,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 0,
+        "heartHp": 0,
+        "loot": 18,
+        "materials": 0,
+        "phase": "game-over",
+        "ratsLost": 0,
+        "rumor": 0,
+        "spawned": 1,
+        "wave": 1
+      }
+    ],
+    "ending": "0/7 waves held \u00b7 Box 0 HP \u00b7 0 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 18 \u00b7 Rumor 0.Protect the Box while learning each unlocked tool. Goal: Protect the Box through all seven teaching waves. Not demonstrated \u00b7 0/7 waves. Reset and try a different defense."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 178,
+      "maxObjects": 21,
+      "maxUnits": 4,
+      "previous": 26155
+    },
+    "elapsedSeconds": 2.2257583120372146,
+    "missionId": "root-cellar-allegedly",
+    "recipeId": "first-wave-recipe",
+    "commands": 4,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 3,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 14,
+        "materials": 6,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 4,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 6,
+        "spawned": 1,
+        "wave": 3
+      },
+      {
+        "defeated": 0,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 8,
+        "spawned": 2,
+        "wave": 4
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 9,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 10,
+        "spawned": 1,
+        "wave": 5
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 10,
+        "phase": "wave-complete",
+        "ratsLost": 1,
+        "rumor": 12,
+        "spawned": 1,
+        "wave": 6
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 11,
+        "phase": "run-won",
+        "ratsLost": 1,
+        "rumor": 14,
+        "spawned": 1,
+        "wave": 7
+      }
+    ],
+    "ending": "7/7 waves held \u00b7 Box 20 HP \u00b7 4 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 31 \u00b7 Rumor 14.Protect the Box while learning each unlocked tool. Goal: Protect the Box through all seven teaching waves. Demonstrated \u00b7 7/7 waves. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 268,
+      "maxObjects": 25,
+      "maxUnits": 6,
+      "previous": 30034
+    },
+    "elapsedSeconds": 3.687374230939895,
+    "missionId": "root-cellar-allegedly",
+    "recipeId": "staged-defense",
+    "commands": 21,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 3,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 5,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 8,
+        "spawned": 1,
+        "wave": 3
+      },
+      {
+        "defeated": 0,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 13,
+        "spawned": 2,
+        "wave": 4
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 3,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 16,
+        "spawned": 1,
+        "wave": 5
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 10,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 21,
+        "spawned": 1,
+        "wave": 6
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 11,
+        "materials": 7,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 25,
+        "spawned": 1,
+        "wave": 7
+      }
+    ],
+    "ending": "7/7 waves held \u00b7 Box 20 HP \u00b7 1 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 11 \u00b7 Rumor 25.Protect the Box while learning each unlocked tool. Goal: Protect the Box through all seven teaching waves. Demonstrated \u00b7 7/7 waves. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 191,
+      "maxObjects": 22,
+      "maxUnits": 4,
+      "previous": 32421
+    },
+    "elapsedSeconds": 2.1913982979021966,
+    "missionId": "root-cellar-allegedly",
+    "recipeId": "trap-heavy",
+    "commands": 8,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 3,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 14,
+        "materials": 6,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 4,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 6,
+        "spawned": 1,
+        "wave": 3
+      },
+      {
+        "defeated": 0,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 8,
+        "spawned": 2,
+        "wave": 4
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 5
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 10,
+        "spawned": 1,
+        "wave": 6
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 5,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 13,
+        "spawned": 1,
+        "wave": 7
+      }
+    ],
+    "ending": "7/7 waves held \u00b7 Box 20 HP \u00b7 1 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 22 \u00b7 Rumor 13.Protect the Box while learning each unlocked tool. Goal: Protect the Box through all seven teaching waves. Demonstrated \u00b7 7/7 waves. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 195,
+      "maxObjects": 21,
+      "maxUnits": 4,
+      "previous": 35024
+    },
+    "elapsedSeconds": 2.406100010033697,
+    "missionId": "root-cellar-allegedly",
+    "recipeId": "treasury-heavy",
+    "commands": 7,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 3,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 5,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 10,
+        "spawned": 1,
+        "wave": 3
+      },
+      {
+        "defeated": 0,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 15,
+        "spawned": 2,
+        "wave": 4
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 3,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 20,
+        "spawned": 1,
+        "wave": 5
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 1,
+        "rumor": 25,
+        "spawned": 1,
+        "wave": 6
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 5,
+        "phase": "run-won",
+        "ratsLost": 1,
+        "rumor": 30,
+        "spawned": 1,
+        "wave": 7
+      }
+    ],
+    "ending": "7/7 waves held \u00b7 Box 20 HP \u00b7 4 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 30 \u00b7 Rumor 30.Protect the Box while learning each unlocked tool. Goal: Protect the Box through all seven teaching waves. Demonstrated \u00b7 7/7 waves. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 185,
+      "maxObjects": 19,
+      "maxUnits": 4,
+      "previous": 36432
+    },
+    "elapsedSeconds": 1.2431122071575373,
+    "missionId": "visible-wealth-was-a-mistake",
+    "recipeId": "visible-wealth-undefended",
+    "commands": 2,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 7,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 3,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 13,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 4,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 18,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 3 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 19 \u00b7 Rumor 18.Treasury is budget and bait: protect the valuables and the escape route. Lesson (optional): Build Treasury and finish with at least the starting Loot reserve. Not demonstrated \u00b7 1 Treasury built \u00b7 reserve 19/20 Loot. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 116,
+      "maxObjects": 24,
+      "maxUnits": 5,
+      "previous": 37487
+    },
+    "elapsedSeconds": 0.8743774220347404,
+    "missionId": "visible-wealth-was-a-mistake",
+    "recipeId": "visible-wealth-guarded",
+    "commands": 3,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 6,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 2,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 14,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 2,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 6,
+        "phase": "run-won",
+        "ratsLost": 1,
+        "rumor": 20,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 5 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 37 \u00b7 Rumor 20.Treasury is budget and bait: protect the valuables and the escape route. Lesson (optional): Build Treasury and finish with at least the starting Loot reserve. Demonstrated \u00b7 1 Treasury built \u00b7 reserve 37/20 Loot. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 113,
+      "maxObjects": 25,
+      "maxUnits": 5,
+      "previous": 38936
+    },
+    "elapsedSeconds": 1.241415604017675,
+    "missionId": "suspicious-floor-technology",
+    "recipeId": "suspicious-floor-success",
+    "commands": 7,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 15,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 7,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 10,
+        "spawned": 2,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 14,
+        "spawned": 3,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 4,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 18,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 3 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 27 \u00b7 Rumor 18.Fire and rearm traps; intercept Scouts before they disarm the floor. Lesson (optional): Trigger a trap and pay to rearm it. Demonstrated \u00b7 3 fired \u00b7 3 rearmed. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 189,
+      "maxObjects": 22,
+      "maxUnits": 4,
+      "previous": 40482
+    },
+    "elapsedSeconds": 1.3302598290611058,
+    "missionId": "suspicious-floor-technology",
+    "recipeId": "suspicious-floor-ignored-rearm",
+    "commands": 4,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 6,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 12,
+        "spawned": 2,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 0,
+        "loot": 26,
+        "materials": 7,
+        "phase": "game-over",
+        "ratsLost": 1,
+        "rumor": 14,
+        "spawned": 3,
+        "wave": 3
+      }
+    ],
+    "ending": "2/4 waves held \u00b7 Box 0 HP \u00b7 3 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 26 \u00b7 Rumor 14.Fire and rearm traps; intercept Scouts before they disarm the floor. Lesson (optional): Trigger a trap and pay to rearm it. Not demonstrated \u00b7 1 fired \u00b7 0 rearmed. Reset and try a different defense."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 71,
+      "maxObjects": 24,
+      "maxUnits": 5,
+      "previous": 41549
+    },
+    "elapsedSeconds": 0.8926157490350306,
+    "missionId": "municipal-dungeon-rating",
+    "recipeId": "municipal-rating-intercepted",
+    "commands": 4,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 9,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 14,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 10,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 16,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 11,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 19,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 3,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 14,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 25,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 6 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 37 \u00b7 Rumor 25.Guard suspicious evidence and intercept Inspectors before paperwork escapes. Lesson (optional): Build evidence and intercept an Inspector before it escapes. Demonstrated \u00b7 4 Inspectors intercepted. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 176,
+      "maxObjects": 21,
+      "maxUnits": 4,
+      "previous": 43040
+    },
+    "elapsedSeconds": 1.291875489987433,
+    "missionId": "municipal-dungeon-rating",
+    "recipeId": "municipal-rating-paperwork-escaped",
+    "commands": 2,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 13,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 16,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 9,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 21,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 10,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 29,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 3 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 29 \u00b7 Rumor 29.Guard suspicious evidence and intercept Inspectors before paperwork escapes. Lesson (optional): Build evidence and intercept an Inspector before it escapes. Not demonstrated \u00b7 0 Inspectors intercepted. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 122,
+      "maxObjects": 25,
+      "maxUnits": 5,
+      "previous": 44233
+    },
+    "elapsedSeconds": 1.010631683981046,
+    "missionId": "door-with-aspirations",
+    "recipeId": "door-delay-success",
+    "commands": 3,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 15,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 11,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 2,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 10,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 15,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 11,
+        "phase": "run-won",
+        "ratsLost": 1,
+        "rumor": 19,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 4 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 31 \u00b7 Rumor 19.Doors buy time on a redundant route; defend the route after an opener passes. Lesson (optional): Build a route-safe Door and observe an opener. Demonstrated \u00b7 1 Doors built \u00b7 2 openings. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 120,
+      "maxObjects": 20,
+      "maxUnits": 3,
+      "previous": 45293
+    },
+    "elapsedSeconds": 0.859878116985783,
+    "missionId": "door-with-aspirations",
+    "recipeId": "door-delay-no-door-control",
+    "commands": 2,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 9,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 11,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 0,
+        "escaped": 0,
+        "heartHp": 0,
+        "loot": 21,
+        "materials": 8,
+        "phase": "game-over",
+        "ratsLost": 1,
+        "rumor": 11,
+        "spawned": 2,
+        "wave": 3
+      }
+    ],
+    "ending": "2/4 waves held \u00b7 Box 0 HP \u00b7 1 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 21 \u00b7 Rumor 11.Doors buy time on a redundant route; defend the route after an opener passes. Lesson (optional): Build a route-safe Door and observe an opener. Not demonstrated \u00b7 0 Doors built \u00b7 0 openings. Reset and try a different defense."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 250,
+      "maxObjects": 32,
+      "maxUnits": 8,
+      "previous": 48802
+    },
+    "elapsedSeconds": 3.3048354098573327,
+    "missionId": "known-nuisance",
+    "recipeId": "known-nuisance-success",
+    "commands": 20,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 21,
+        "spawned": 2,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 25,
+        "spawned": 2,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 1,
+        "rumor": 32,
+        "spawned": 3,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 1,
+        "rumor": 37,
+        "spawned": 3,
+        "wave": 4
+      },
+      {
+        "defeated": 3,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 3,
+        "phase": "run-won",
+        "ratsLost": 3,
+        "rumor": 47,
+        "spawned": 4,
+        "wave": 5
+      }
+    ],
+    "ending": "5/5 waves held \u00b7 Box 20 HP \u00b7 7 heroes defeated \u00b7 3 defenders lost \u00b7 Loot 37 \u00b7 Rumor 47.Combine guarded bait, traps, Doors, and replacement defenders. Lesson (optional): Combine Treasury, Lair, Door, and maintained traps. Demonstrated \u00b7 1 Treasury \u00b7 2 Lair \u00b7 1 Door \u00b7 6 fired/4 rearmed. Reset to try another incident."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 98,
+      "maxObjects": 7,
+      "maxUnits": 2,
+      "previous": 49604
+    },
+    "elapsedSeconds": 0.5753191320691258,
+    "missionId": "known-nuisance",
+    "recipeId": "known-nuisance-neglected-paperwork",
+    "commands": 2,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 0,
+        "loot": 21,
+        "materials": 6,
+        "phase": "game-over",
+        "ratsLost": 0,
+        "rumor": 16,
+        "spawned": 2,
+        "wave": 1
+      }
+    ],
+    "ending": "0/5 waves held \u00b7 Box 0 HP \u00b7 0 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 21 \u00b7 Rumor 16.Combine guarded bait, traps, Doors, and replacement defenders. Lesson (optional): Combine Treasury, Lair, Door, and maintained traps. Not demonstrated \u00b7 1 Treasury \u00b7 0 Lair \u00b7 0 Door \u00b7 0 fired/0 rearmed. Reset and try a different defense."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 1354,
+      "maxObjects": 48,
+      "maxUnits": 15,
+      "previous": 67437
+    },
+    "elapsedSeconds": 17.64917075703852,
+    "missionId": "hold-20",
+    "recipeId": "hold-20-staged-proof",
+    "commands": 98,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 21,
+        "spawned": 2,
+        "wave": 1
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 25,
+        "spawned": 2,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 1,
+        "rumor": 30,
+        "spawned": 3,
+        "wave": 3
+      },
+      {
+        "defeated": 3,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 28,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 2,
+        "rumor": 40,
+        "spawned": 3,
+        "wave": 4
+      },
+      {
+        "defeated": 2,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 4,
+        "phase": "wave-complete",
+        "ratsLost": 3,
+        "rumor": 50,
+        "spawned": 4,
+        "wave": 5
+      },
+      {
+        "defeated": 2,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 5,
+        "rumor": 57,
+        "spawned": 4,
+        "wave": 6
+      },
+      {
+        "defeated": 2,
+        "escaped": 3,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 5,
+        "phase": "wave-complete",
+        "ratsLost": 8,
+        "rumor": 68,
+        "spawned": 5,
+        "wave": 7
+      },
+      {
+        "defeated": 2,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 38,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 9,
+        "rumor": 75,
+        "spawned": 4,
+        "wave": 8
+      },
+      {
+        "defeated": 2,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 39,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 11,
+        "rumor": 86,
+        "spawned": 4,
+        "wave": 9
+      },
+      {
+        "defeated": 2,
+        "escaped": 4,
+        "heartHp": 20,
+        "loot": 45,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 13,
+        "rumor": 99,
+        "spawned": 6,
+        "wave": 10
+      },
+      {
+        "defeated": 1,
+        "escaped": 4,
+        "heartHp": 20,
+        "loot": 45,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 14,
+        "rumor": 112,
+        "spawned": 5,
+        "wave": 11
+      },
+      {
+        "defeated": 0,
+        "escaped": 5,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 16,
+        "rumor": 123,
+        "spawned": 5,
+        "wave": 12
+      },
+      {
+        "defeated": 0,
+        "escaped": 6,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 18,
+        "rumor": 134,
+        "spawned": 6,
+        "wave": 13
+      },
+      {
+        "defeated": 1,
+        "escaped": 5,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 20,
+        "rumor": 147,
+        "spawned": 6,
+        "wave": 14
+      },
+      {
+        "defeated": 0,
+        "escaped": 6,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 22,
+        "rumor": 160,
+        "spawned": 6,
+        "wave": 15
+      },
+      {
+        "defeated": 1,
+        "escaped": 3,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 23,
+        "rumor": 171,
+        "spawned": 4,
+        "wave": 16
+      },
+      {
+        "defeated": 1,
+        "escaped": 3,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 1,
+        "phase": "wave-complete",
+        "ratsLost": 25,
+        "rumor": 179,
+        "spawned": 4,
+        "wave": 17
+      },
+      {
+        "defeated": 2,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 35,
+        "materials": 3,
+        "phase": "wave-complete",
+        "ratsLost": 27,
+        "rumor": 191,
+        "spawned": 4,
+        "wave": 18
+      },
+      {
+        "defeated": 0,
+        "escaped": 5,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 2,
+        "phase": "wave-complete",
+        "ratsLost": 29,
+        "rumor": 199,
+        "spawned": 5,
+        "wave": 19
+      },
+      {
+        "defeated": 1,
+        "escaped": 6,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 1,
+        "phase": "run-won",
+        "ratsLost": 31,
+        "rumor": 212,
+        "spawned": 7,
+        "wave": 20
+      }
+    ],
+    "ending": "World: the cellar is officially a known nuisance.Jan: The turnips are safe. Jan is legally confused.Next: 20 waves held; no 100-wave chronicle today.20/20 waves held \u00b7 Box 20 HP \u00b7 25 heroes defeated \u00b7 31 defenders lost \u00b7 Loot 27 \u00b7 Rumor 212."
+  },
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 67,
+      "maxObjects": 4,
+      "maxUnits": 2,
+      "previous": 68030
+    },
+    "elapsedSeconds": 0.39828884904272854,
+    "missionId": "hold-20",
+    "recipeId": "hold-20-neglected-control",
+    "commands": 0,
+    "summaries": [
+      {
+        "defeated": 0,
+        "escaped": 0,
+        "heartHp": 0,
+        "loot": 24,
+        "materials": 12,
+        "phase": "game-over",
+        "ratsLost": 0,
+        "rumor": 14,
+        "spawned": 2,
+        "wave": 1
+      }
+    ],
+    "ending": "0/20 waves held \u00b7 Box 0 HP \u00b7 0 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 24 \u00b7 Rumor 14.Twenty waves require paid maintenance. Challenge survival is separate from lesson evaluation. Goal: Hold all 20 challenge waves. Not demonstrated \u00b7 0/20 waves. Reset and try a different defense."
+  }
+]
