@@ -3,6 +3,7 @@ import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 import type { HudMode } from '../ui/hudView';
 import { createCellarHudView } from '../ui/cellarHudView';
+import { interfaceTheme } from '../ui/interfaceTheme';
 
 /** A bounded UI container; its complete panel bounds consume map input. */
 export class CellarHud extends Phaser.GameObjects.Container {
@@ -23,17 +24,17 @@ export class CellarHud extends Phaser.GameObjects.Container {
     this.setScrollFactor(0).setDepth(10_000);
     this.panel = scene.add.graphics();
     const label = (size: number, color: string, serif = false) => scene.add.text(0, 0, '', {
-      fontFamily: serif ? 'Georgia, serif' : 'Arial, sans-serif', fontSize: size, color,
+      fontFamily: serif ? interfaceTheme.fonts.heading : interfaceTheme.fonts.body, fontSize: size, color,
     });
-    this.title = label(20, '#f4e6c9', true);
-    this.mission = label(10, '#b7b49a');
-    this.progress = label(10, '#c0d3ac').setOrigin(1, 0);
-    this.detail = label(10, '#d3c6ac');
-    this.goal = label(13, '#cbd1b6');
+    this.title = label(20, interfaceTheme.colors.ink, true);
+    this.mission = label(10, interfaceTheme.colors.muted);
+    this.progress = label(10, interfaceTheme.colors.paper).setOrigin(1, 0);
+    this.detail = label(10, interfaceTheme.colors.muted);
+    this.goal = label(13, interfaceTheme.colors.ink);
     this.add([this.panel, this.title, this.mission, this.progress, this.detail, this.goal]);
     for (let index = 0; index < 4; index++) {
-      this.labels.push(label(10, '#d2c5a9'));
-      this.values.push(label(22, '#fff0ce', true));
+      this.labels.push(label(10, interfaceTheme.colors.muted));
+      this.values.push(label(22, interfaceTheme.colors.ink, true));
     }
     this.add([...this.labels, ...this.values]);
   }
@@ -56,27 +57,31 @@ export class CellarHud extends Phaser.GameObjects.Container {
     this.text = [view.title, view.mission, view.progress, ...view.resources.map(resource => `${resource.label} ${resource.value}`), view.detail, ...(!compact ? [view.goal] : [])].join('\n');
     const g = this.panel.clear();
     g.fillStyle(0x080f0c, .4).fillRoundedRect(0, 3, width, height, 12);
-    g.fillStyle(0x23352b, .98).fillRoundedRect(0, 0, width, height, 12);
+    g.fillStyle(0x22372b, .98).fillRoundedRect(0, 0, width, height, 12);
     g.lineStyle(1, 0x9b865d, .7).strokeRoundedRect(.5, .5, width - 1, height - 1, 12);
     g.lineStyle(1, 0xe4c98b, .2).lineBetween(14, 2, width - 14, 2);
     if (!compact) g.lineStyle(1, 0x9b865d, .3).lineBetween(12, baseHeight + 1, width - 12, baseHeight + 1);
     this.title.setPosition(12, dense ? 7 : 12).setFontSize(dense ? narrow ? 16 : 18 : 25).setText(view.title);
-    this.mission.setPosition(12, dense ? 29 : 43).setFontSize(dense ? 9 : 10).setText(this.fit(view.mission, width - 26, this.mission));
-    this.progress.setPosition(width - 12, dense ? 12 : 21).setFontSize(dense ? 9 : 11).setText(view.progress);
+    this.mission.setPosition(12, dense ? 28 : 43).setFontSize(dense ? 10 : 12).setText(this.fit(view.mission, width - 26, this.mission));
+    this.progress.setPosition(width - 12, dense ? 12 : 21).setFontSize(dense ? 9 : 11).setText(view.progress.replace(' · ', ' · Wave '));
+    this.title.setText(this.fit(view.title, width - 36 - this.progress.width, this.title));
     const gap = dense ? 5 : 8, left = 8;
     const cardWidth = (width - left * 2 - gap * 3) / 4;
-    const top = dense ? narrow ? 39 : 43 : 65, cardHeight = dense ? narrow ? 33 : 38 : 47;
+    const top = dense ? narrow ? 39 : 43 : 65, cardHeight = dense ? narrow ? 36 : 38 : 47;
     for (const [index, resource] of view.resources.entries()) {
       const x = left + index * (cardWidth + gap);
       g.fillStyle(0x14251d, .85).fillRoundedRect(x, top, cardWidth, cardHeight, 6);
       g.lineStyle(1, resource.color, .25).strokeRoundedRect(x, top, cardWidth, cardHeight, 6);
-      this.labels[index].setFontSize(dense ? 9 : 11).setPosition(x + 7, top + 4).setText(resource.label);
-      const value = this.values[index].setScale(1).setFontSize(resource.value.length > 4 ? 16 : dense ? narrow ? 16 : 19 : 25)
-        .setPosition(x + 26, top + (dense ? 14 : 17)).setText(resource.value);
+      this.labels[index].setFontSize(dense ? 10 : 11).setPosition(x + 7, top + 3).setText(resource.label);
+      const value = this.values[index].setScale(1).setFontSize(resource.value.length > 4 ? 16 : dense ? narrow ? 16 : 18 : 25)
+        .setPosition(x + 26, top + (dense ? 16 : 17)).setText(resource.value);
       value.setScale(Math.min(1, Math.max(1, cardWidth - 31) / value.width));
       this.drawIcon(g, resource.id, x + 14, top + (dense ? narrow ? 25 : 27 : 33), resource.color);
     }
     this.detail.setPosition(12, dense ? narrow ? 78 : 87 : 119).setFontSize(dense ? 10 : 11).setText(this.fit(view.detail, width - 24, this.detail));
+    const waves = mission?.winCondition.wavesRequired ?? 7;
+    g.fillStyle(0x15281f).fillRoundedRect(12, height - 4, width - 24, 2, 1);
+    if (state.wave > 0) g.fillStyle(0xd4b476).fillRoundedRect(12, height - 4, (width - 24) * Math.min(1, state.wave / waves), 2, 1);
   }
 
   private fit(value: string, width: number, text: Phaser.GameObjects.Text) {

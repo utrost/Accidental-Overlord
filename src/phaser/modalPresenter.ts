@@ -2,9 +2,11 @@ import { buildInfo, buildLabel } from '../buildInfo';
 
 /** HTML flow keeps long cards and all mission actions reachable on short screens. */
 export type ModalView = {
+  kind?: 'selector' | 'planning' | 'view' | 'intro' | 'recap' | 'result';
   title: string;
   subtitle: string;
   body: string[];
+  sections?: { title: string; lines: string[] }[];
   eyebrow?: string;
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
@@ -19,28 +21,51 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   backdrop.className = 'game-modal-backdrop';
   const card = document.createElement('section');
   card.className = 'game-modal';
+  card.dataset.variant = view.kind ?? 'intro';
   card.role = 'dialog';
   card.setAttribute('aria-modal', 'true');
   card.setAttribute('aria-labelledby', 'game-modal-title');
-  if (view.eyebrow) {
+  card.setAttribute('aria-describedby', 'game-modal-subtitle');
+  const eyebrows = { selector: 'Jan Janssen · Root cellar', planning: 'The cellar ledger', view: 'Survey the cellar', intro: 'A note from the village', recap: 'Word from the village', result: 'Incident report' };
+  const heading = view.eyebrow ?? eyebrows[view.kind ?? 'intro'];
+  if (heading) {
     const eyebrow = document.createElement('p');
     eyebrow.className = 'game-modal-eyebrow';
-    eyebrow.textContent = view.eyebrow;
+    eyebrow.textContent = heading;
     card.append(eyebrow);
   }
   const title = document.createElement('h1');
   title.id = 'game-modal-title';
   title.textContent = view.title;
   const subtitle = document.createElement('p');
+  subtitle.id = 'game-modal-subtitle';
   subtitle.className = 'game-modal-subtitle';
   subtitle.textContent = view.subtitle;
   card.append(title, subtitle);
   const body = document.createElement('div');
   body.className = 'game-modal-body';
-  for (const line of view.body) {
+  const appendLine = (parent: HTMLElement, line: string) => {
     const paragraph = document.createElement('p');
-    paragraph.textContent = line;
-    body.append(paragraph);
+    const labelled = /^(Completion|World|Jan|Next|Budget|Maintenance|Build costs|Supplies):\s*(.*)$/.exec(line);
+    if (labelled) {
+      const label = document.createElement('strong');
+      label.textContent = `${labelled[1]}: `;
+      paragraph.append(label, document.createTextNode(labelled[2]));
+    } else paragraph.textContent = line;
+    parent.append(paragraph);
+  };
+  if (view.sections?.length) {
+    for (const section of view.sections) {
+      const group = document.createElement('section');
+      group.className = 'game-modal-section';
+      const label = document.createElement('h2');
+      label.textContent = section.title;
+      group.append(label);
+      section.lines.forEach(line => appendLine(group, line));
+      body.append(group);
+    }
+  } else {
+    view.body.forEach(line => appendLine(body, line));
   }
   card.append(body);
   const actions = document.createElement('div');
@@ -52,6 +77,16 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     button.textContent = action.label;
     button.className = action.primary ? 'primary' : '';
     if (action.missionId) button.dataset.missionId = action.missionId;
+    if (action.missionId) {
+      const stamp = document.createElement('span');
+      stamp.className = 'game-mission-stamp';
+      stamp.setAttribute('aria-hidden', 'true');
+      const index = buttons.indexOf(action);
+      stamp.textContent = action.missionId === 'hold-20' ? '20' : String(index + 1).padStart(2, '0');
+      const name = document.createElement('span');
+      name.textContent = action.label;
+      button.replaceChildren(stamp, name);
+    }
     button.addEventListener('click', event => {
       event.stopPropagation();
       if (action.missionId) onMission(action.missionId);
@@ -91,6 +126,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     }
   };
   backdrop.addEventListener('keydown', onKeyDown);
+  for (const event of ['pointerdown', 'pointerup', 'click', 'wheel']) backdrop.addEventListener(event, e => e.stopPropagation());
   parent.append(backdrop);
   // Focus the card rather than the bottom action, keeping the introduction in view.
   card.tabIndex = -1;
