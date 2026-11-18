@@ -23,6 +23,7 @@ describe('survival planning and offers', () => {
     expect(survivalPlanningLines(s).join(' ')).toContain('Fungus Tender: 5 Loot / 9 maximum HP');
   });
   it('makes seed entry explicit and never offers a final upgrade', () => {
+    expect(createSurvivalSetupView('abc').primaryAction).toBe('survival:start');
     expect(createSurvivalSetupView('abc').inputs?.[0]).toMatchObject({
       id: 'survival-seed',
       value: 'abc',

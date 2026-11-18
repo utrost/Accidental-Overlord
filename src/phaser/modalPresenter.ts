@@ -13,6 +13,7 @@ export type ModalView = {
   actions?: { id: string; label: string; description?: string; disabled?: boolean }[];
   inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean }[];
   submitAction?: string;
+  primaryAction?: string;
 };
 
 export type ModalHandle = { destroy(): void };
@@ -85,7 +86,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = action.label;
-    button.className = action.primary ? 'primary' : '';
+    button.className = action.primary && !view.primaryAction ? 'primary' : '';
     if (action.missionId) button.dataset.missionId = action.missionId;
     if (action.missionId) {
       const stamp = document.createElement('span');
@@ -107,6 +108,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   for (const action of view.actions ?? []) {
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = action.label;
+    if (action.id === view.primaryAction) button.classList.add('primary');
     button.dataset.actionId = action.id; button.disabled = Boolean(action.disabled);
     if (action.description) {
       const name=document.createElement('strong');name.textContent=action.label;

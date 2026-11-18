@@ -32,6 +32,7 @@ export function createSurvivalSetupView(seed = 'turnips'): ModalView {
     ],
     buttonLabel: 'BACK TO INCIDENTS',
     submitAction: 'survival:start',
+    primaryAction: 'survival:start',
     actions: [{ id: 'survival:start', label: 'START SEEDED RUN' }],
   };
 }

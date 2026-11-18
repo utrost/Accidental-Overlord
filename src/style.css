@@ -132,8 +132,8 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
   font: 18px/1 var(--ui-heading-font);
   opacity: .85;
 }
-.game-modal-actions:has([data-action-id]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.game-modal-actions:has([data-action-id]) button:first-child { grid-column: 1 / -1; }
+.game-modal:not([data-variant="selector"]) .game-modal-actions:has([data-action-id]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.game-modal:not([data-variant="selector"]) .game-modal-actions:has([data-action-id]) button:first-child { grid-column: 1 / -1; }
 @media (min-width: 560px) {
   .game-modal-actions:has([data-mission-id]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .game-modal-actions button:first-child:last-child { grid-column: 1 / -1; }
@@ -154,3 +154,6 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 .game-modal input:focus-visible { outline:3px solid var(--ui-forest); outline-offset:3px; }
 .game-modal button.game-choice { text-align:left; text-transform:none; letter-spacing:0; }
 .game-action-description { display:block; margin-top:7px; font:400 13px/1.4 var(--ui-body-font); }
+
+.game-modal-actions button[data-action-id="survival:start"],
+.game-modal[data-variant="selector"] .game-modal-actions button[data-action-id] { grid-column: 1 / -1; }
