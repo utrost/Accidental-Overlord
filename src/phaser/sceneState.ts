@@ -1,5 +1,6 @@
 import { createGameStateForMission } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
+import { createSurvivalRun, survivalMission } from '../simulation/survivalRun';
 
 export type SceneRunState = GameState & {
   missionId: string;
@@ -27,4 +28,8 @@ export function createSceneRunStateForMission(id: string): SceneRunState | null 
     nextCreatureId: 1,
     message: missionMessages[id] ?? 'Dig a path, place Rats, then confirm the wave.',
   };
+}
+
+export function createSceneRunStateForSurvival(seed:string):SceneRunState {
+  return {...createSurvivalRun(seed),missionId:survivalMission.id,nextCreatureId:1,message:'Rumor Economy: build a defense, inspect the next party, then confirm WAVE twice. PLAN explains your seed and upgrade tradeoffs.'};
 }

@@ -5,6 +5,7 @@ import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
 import { getProspectiveRoomGroupSize, getRoomGroupBonus } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
+import { effectiveCreature, effectiveRoomCost, effectiveTrap } from '../simulation/effectiveRules';
 
 export type PlacementAffordanceView = {
   message: string;
@@ -28,24 +29,22 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
     return view(`Door preview: tap to build for ${DOOR_MATERIAL_COST} Materials. Blocks most heroes until a thief or wave-4 veteran fighter opens it.`, 0x7fd17f);
   }
   if (command.type === 'place-room') {
-    const definition = roomDefinitions[command.room];
-    return view(createRoomPlacementPreview(state, command.row, command.col, command.room, definition.materialCost), 0x7fd17f);
+    return view(createRoomPlacementPreview(state, command.row, command.col, command.room, effectiveRoomCost(state,command.room)), 0x7fd17f);
   }
   if (command.type === 'place-guard-zone') {
     return view(`Guard preview: tap to build for ${GUARD_ZONE_MATERIAL_COST} ${materialWord(GUARD_ZONE_MATERIAL_COST)}.`, 0x7fd17f);
   }
   if (command.type === 'place-trap') {
-    const definition = trapDefinitions[command.trap];
+    const definition = effectiveTrap(state);
     return view(`${definition.label} preview: tap to arm for ${definition.materialCost} ${materialWord(definition.materialCost)}.`, 0x7fd17f);
   }
   if (command.type === 'rearm-trap') {
-    const trap = state.traps[command.row][command.col];
-    const definition = trap ? trapDefinitions[trap.kind] : trapDefinitions['spike-trap'];
+    const definition = effectiveTrap(state);
     const cost = definition.resetCost?.materials ?? 0;
     return view(`${definition.label} preview: tap to rearm for ${cost} ${materialWord(cost)}.`, 0x7fd17f);
   }
   if (command.type === 'place-creature') {
-    const definition = creatureDefinitions[command.creature];
+    const definition = effectiveCreature(state,command.creature);
     const cost = definition.cost.loot ?? 0;
     return view(`${definition.label} preview: tap to station for ${cost} Loot.`, 0x7fd17f);
   }

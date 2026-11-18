@@ -1,5 +1,5 @@
-import { creatureDefinitions } from '../content/creatures';
-import { getGuardZoneForPoint, getRatCapacity, type GridPoint } from '../gameLogic';
+import { effectiveCapacity, effectiveCreature } from './effectiveRules';
+import { getGuardZoneForPoint, type GridPoint } from '../gameLogic';
 import { getConnectedRoomFootprintBonus } from './roomGroups';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import type { SimEvent } from './events';
@@ -62,7 +62,7 @@ export function attractMonstersAfterWave(state: GameState, options: MonsterAttra
   const score = visibleAttractionScore(factors);
   const arrivalKinds = createPotentialArrivalKinds(state, factors, score);
   const freeLairTiles = getFreeLairTiles(state);
-  const openCapacity = Math.max(0, getRatCapacity(state.rooms) - state.creatures.length);
+  const openCapacity = Math.max(0, effectiveCapacity(state) - state.creatures.length);
   const events: SimEvent[] = [];
   const arrivedKinds: CreatureKind[] = [];
 
@@ -104,7 +104,7 @@ function createPotentialArrivalKinds(state: GameState, factors: AttractionFactor
 }
 
 function createAvailablePotentialArrivalKinds(state: GameState, factors: AttractionFactors, score: number): CreatureKind[] {
-  const openCapacity = Math.max(0, getRatCapacity(state.rooms) - state.creatures.length);
+  const openCapacity = Math.max(0, effectiveCapacity(state) - state.creatures.length);
   const freeLairTiles = getFreeLairTiles(state);
   const available: CreatureKind[] = [];
   const previewState = { ...state, creatures: [...state.creatures] };
@@ -147,7 +147,7 @@ function calculateAttractionFactors(state: GameState): AttractionFactors {
 }
 
 function createAttractedCreature(state: GameState, kind: CreatureKind, at: GridPoint, idPrefix: string): CreatureState {
-  const definition = creatureDefinitions[kind];
+  const definition = effectiveCreature(state,kind);
   const home = chooseAssignableGuardZone(state, at).zone ?? undefined;
   return {
     id: `${idPrefix}-${state.creatures.length + 1}`,
@@ -197,7 +197,7 @@ function formatCreatureCounts(kinds: CreatureKind[]): string {
   const counts = kinds.reduce<Record<CreatureKind, number>>((result, kind) => {
     result[kind] += 1;
     return result;
-  }, { goblin: 0, rat: 0 });
+  }, { goblin: 0, rat: 0, fungus: 0 });
   const parts = [
     counts.goblin > 0 ? `${counts.goblin} ${pluralize('goblin', counts.goblin)}` : '',
     counts.rat > 0 ? `${counts.rat} ${pluralize('rat', counts.rat)}` : '',

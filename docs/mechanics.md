@@ -202,3 +202,7 @@ The current playtest phase should prove this loop:
 7. Box destruction ends in `game-over`; surviving the selected mission's wave count ends in `run-won` (seven for the prologue, twenty for Hold 20).
 
 Everything else is optional until that loop creates interesting choices.
+
+## Optional seeded prototype update — 2026-11-18
+
+[Rumor Economy](rumor-economy.md) now scopes twelve seeded raids, six run-local tradeoffs and a finite stationary Fungus Tender to an optional save-free mode. Existing Chapter 1/Hold 20 statistics remain unchanged. Longer runs, other proposed monsters, expansion and persistent progression remain future work; see the active [roadmap](roadmap.md).

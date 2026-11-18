@@ -150,9 +150,30 @@
         0.5,
         0.9
       ]
+    },
+    {
+      "kind": "fungus",
+      "sourcePath": "docs/art-sources/originals/fungus-v1.png",
+      "sourceSha256": "2ebeeca77f84adbabbf9188d44a198054cd7b43348369a3e660ea6a6c2bef65c",
+      "sourceBytes": 1808388,
+      "path": "public/assets/storybook/fungus-game-v1.png",
+      "dimensions": [
+        132,
+        132
+      ],
+      "bytes": 28987,
+      "sha256": "b5a280300db1b5c613cea78796370c04ad2fcfebdecf81096ba0c999590ffeff",
+      "worldFrame": [
+        44,
+        44
+      ],
+      "anchor": [
+        0.5,
+        0.97
+      ]
     }
   ],
-  "sourceBytes": 11986851,
-  "gameBytes": 261294,
-  "decodedRgbaBytes": 691728
+  "sourceBytes": 13795239,
+  "gameBytes": 290281,
+  "decodedRgbaBytes": 761424
 }

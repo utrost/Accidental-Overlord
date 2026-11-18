@@ -15,6 +15,7 @@ export type GameCommand =
   | { type: 'reset' };
 
 export type SimEvent =
+  | { type: 'creature-healed'; healerId: EntityId; creatureId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
   | { type: 'message'; text: string }
   | { type: 'hero-spawned'; heroId: EntityId }
   | { type: 'hero-moved'; heroId: EntityId; to: GridPoint }

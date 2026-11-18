@@ -4,9 +4,11 @@ import type { GameState } from './state';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
 import { createWaveTargetPressure } from './waveTargetPressure';
 import { createRumorPressure, type RumorPressure } from './rumorPressure';
+import { createSurvivalRaidPlan } from './survivalPlanner';
 
 /** Preview and execution resolve the same upcoming wave before spending room Rumor. */
 export function createNextWavePlan(state: GameState, mission?: MissionDefinition | null): (WavePlan | TutorialWavePlan) & { pressure?: RumorPressure } {
+  if (state.survival) return createSurvivalRaidPlan(state);
   const wave = state.wave + 1;
   const scripted = mission ? createMissionWavePlan(mission, wave) : createTutorialWavePlan(wave);
   if (scripted) {

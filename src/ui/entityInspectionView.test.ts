@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createSurvivalRun } from '../simulation/survivalRun';
 import { HEART } from '../gameLogic';
 import { createInitialGameState } from '../simulation/state';
 import { createEntityInspectionLines, creatureActivity } from './entityInspectionView';
@@ -37,4 +38,12 @@ describe('inspectable entities', () => {
     expect(createEntityInspectionLines(state, rat).join(' ')).toContain('Home route blocked; ready to defend here');
   });
 
+  it('shows actual support intent and finite depletion without a melee claim',()=>{
+    const s=createSurvivalRun('inspect-support');s.phase='wave-active';s.tiles[1][2].kind='dug';
+    const f={id:'f',kind:'fungus' as const,row:1,col:2,hp:6,cooldown:0,supportRemaining:4};
+    s.creatures=[f,{id:'r',kind:'rat',row:0,col:2,hp:3,cooldown:0}];
+    expect(createEntityInspectionLines(s,f)[0]).toContain('4/6 healing left this raid · Tending Rat at 0,2');
+    f.supportRemaining=0;expect(createEntityInspectionLines(s,f)[0]).toContain('Depleted until next raid');
+    s.phase='wave-complete';expect(createEntityInspectionLines(s,f)[0]).toContain('Resting; refills at raid start');
+  });
 });

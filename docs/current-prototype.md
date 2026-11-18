@@ -6,6 +6,8 @@ The [five-improvement pass](playability-pass.md) adds close encounter framing wi
 
 ## Playable now
 
+The optional [Rumor Economy](rumor-economy.md) mode adds a seed-selected authored layout, twelve bounded raids, three deterministic upgrade decisions and six core tradeoffs. A mode-only Fungus Tender provides finite stationary healing. RESET restarts the same seed; results also offer another seed or incident. It has no save/resume. Existing mission/Hold 20 rules and budgets remain unchanged.
+
 All six Chapter 1 incidents and **Hold Twenty, Unfortunately** are directly selectable, with no stored progress. They use different deterministic starting maps and mission-specific resources, unlocks, rosters, introductions, planning, and win/loss cards. Survival through the selected wave count with the Box intact completes the incident. Focused mission mastery is visible and optional; see [mission contracts](chapter-1-mission-contracts.md).
 
 The core loop is Dig → build/defend → confirm a wave → observe autonomous combat → maintain. Digging exchanges Loot for Materials and Rumor. Treasury is bait/room pressure, Lair supplies capacity and attraction, Guard Zones assign bounded territory, Spike Traps need paid rearming, and Doors delay capable or ordinary intruders differently while preserving an ordinary route. Rats can be stationed directly; Rats and Goblins can arrive passively into available Lair beds.
@@ -18,7 +20,7 @@ The [illustrated cellar benchmark](illustrated-cellar-benchmark.md) combines pai
 
 The compact HUD separates resources/status from the shallow `BUILD`, `MON`, `INFO`, `WAVE`, `RESET` tray. Action targets are at least 44×44 pixels, including the two-row layout on 320-pixel screens. `INFO` provides `LOOK`, `PAN`, `VIEW`, `MUTE/UNMUTE`, and `GOAL`. Inspecting an occupant shows live HP and actual intent; tapping a visible unit body selects that occupant. Planning can collapse; short landscapes open a scrollable maintenance card. The [rural interface family](rural-interface.md) unifies HUD, checked tool selection, confirmation notices, disabled controls and parchment dialogs, with grouped planning sections, visible focus and scrolling. All mission-selector and terminal actions remain reachable in tested browser viewports.
 
-Desktop keys: D Dig, V Seal, B Door, R Rat, S Trap/rearm, G Guard, T Treasury, L Lair, I Inspect, O Objectives, F View, P Pan, M Audio, +/- or wheel zoom, SPACE confirm wave, C confirm reset. The debug H spawn is not part of legal balance recipes.
+Desktop keys: D Dig, V Seal, B Door, R Rat, S Trap/rearm, G Guard, T Treasury, L Lair, I Inspect, O Objectives, F View, P Pan, M Audio, +/- or wheel zoom, SPACE confirm wave, C confirm reset; U plants a Fungus Tender in Rumor Economy. The debug H spawn is not part of legal balance recipes.
 
 ## Runtime and implementation
 

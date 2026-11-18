@@ -1,3 +1,4 @@
+import { fungusSupportTiles } from '../simulation/fungusTender';
 import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { MissionDefinition } from '../simulation/missions';
@@ -62,6 +63,8 @@ function createFocusPlan(state: GameState, mode: HudMode, focusedTile: GridPoint
     const focus = createGuardZonePreviewView(state, focusedTile);
     return withActions(focus, focus.coveredTiles);
   }
+  if (mode === 'fungus') return withActions(createPlacementAffordanceView(state,{type:'place-creature',creature:'fungus',...focusedTile}),fungusSupportTiles(state,focusedTile));
+  if (mode === 'inspect' && state.creatures.some(c=>c.kind==='fungus'&&c.row===focusedTile.row&&c.col===focusedTile.col)) return withActions(createTileFocusView(state,focusedTile),fungusSupportTiles(state,focusedTile));
   if (mode === 'rat') {
     return withActions(createRatStationPreviewView(state, focusedTile));
   }

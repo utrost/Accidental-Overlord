@@ -9,6 +9,8 @@ import { createTutorialView } from './tutorialView';
 import { createWavePreviewView } from './wavePreviewView';
 import { createPreparationPlan } from './preparationPlan';
 import { supplyPlansForMission } from '../simulation/supplyPlans';
+import { survivalPlanningLines } from './survivalView';
+import { needsSurvivalChoice } from '../simulation/survivalUpgrades';
 
 /** Full guidance has a scrollable home instead of overflowing the status HUD. */
 export function createObjectivesView(state: GameState, mission: MissionDefinition, compact: boolean) {
@@ -22,6 +24,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   const choices = supplyPlansForMission(mission.id);
   const canChoose = state.phase === 'preparing' && state.wave === 0 && !state.supplyPlanId && choices.length > 0;
   const sections = [
+    { title: 'Run charter', lines: survivalPlanningLines(state) },
     { title: 'Incident goal', lines: [
       `Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`,
       lessonGoalSummary(state, mission),
@@ -40,6 +43,8 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     body: sections.flatMap(section => section.lines),
     buttonLabel: 'RETURN TO THE CELLAR',
     actions: [...(preparing ? [{ id:'show-routes',label:'SHOW NEXT-WAVE ROUTES' }] : []),
+      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'}]:[]),
+      ...(needsSurvivalChoice(state)?[{id:'survival:choices',label:'CHOOSE UPGRADE'}]:[]),
       ...(canChoose ? [...choices.map(plan=>({ id:`supply:${plan.id}`,label:plan.label.toUpperCase(),disabled:state.resources.loot+plan.delta.loot<0||state.resources.materials+plan.delta.materials<0 })),{ id:'supply:keep-stores',label:'KEEP CURRENT STORES' }] : [])],
   };
 }

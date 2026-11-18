@@ -4,6 +4,8 @@ Implemented local rules reviewed 2026-11-18. This is the current rulebook; [mech
 
 ## Scenarios and completion
 
+The optional [Rumor Economy rulebook](rumor-economy.md) specifies its twelve seeded raids, seed/version contract, six upgrade tradeoffs, effective-rule caps and finite Fungus support. The ordinary incident rules below remain their baseline; run modifiers are scoped to the optional mode.
+
 The save-free selector exposes every implemented incident. Each map is deterministic, newly allocated on reset, and different from the others. All use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
 
 | Scenario | Waves | Starting Loot / Materials / Rumor | Starting tools beyond Dig, Rat, Wave | Layout |
@@ -15,6 +17,7 @@ The save-free selector exposes every implemented incident. Each map is determini
 | Door With Aspirations | 4 | 18 / 8 / 8 | Seal, Door, Guard Zone | Pre-dug redundant bypass |
 | Known Nuisance | 5 | 24 / 12 / 14 | All Chapter 1 tools | Bait/habitat pockets |
 | Hold Twenty, Unfortunately | 20 | 24 / 12 / 14 | All Chapter 1 tools | Maintenance pocket |
+| Rumor Economy | 12 | 26 / 18 / 0 | All Chapter 1 tools and Fungus | Seed selects one of three authored maps |
 
 Prologue unlocks follow **completed** lessons: Treasury after wave 2, Lair/Guard after 3, Trap/Rearm after 4, Door/Seal after 5. A locked action is rejected at command execution even if stale UI somehow selects it. Focused mission tools remain intentionally limited; for example Mission 3 has no Treasury.
 

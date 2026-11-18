@@ -5,7 +5,6 @@ import {
   HEART,
   HERO_ENTRY,
   GUARD_ZONE_MATERIAL_COST,
-  canPlaceRat,
   inBounds,
   type RoomKind,
   type TrapKind,
@@ -14,6 +13,7 @@ import type { GameCommand } from './events';
 import type { CreatureKind, GameState } from './state';
 import { findGridPath } from './pathfinding';
 import { findHeroPath } from './entityRules';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from './effectiveRules';
 
 export type PlacementCommand = Extract<
   GameCommand,
@@ -38,6 +38,7 @@ export type PlacementFailureReason =
   | 'heart-tile'
   | 'insufficient-loot'
   | 'insufficient-materials'
+  | 'needs-lair'
   | 'unsupported-creature'
   | 'rat-capacity-full'
   | 'creature-already-present'
@@ -62,6 +63,7 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
   'heart-tile': 'Cannot build on the Turnip Box.',
   'insufficient-loot': 'Not enough Loot.',
   'insufficient-materials': 'Not enough Materials.',
+  'needs-lair': 'Fungus Tenders need a Lair tile and an open path within two tiles of their patients.',
   'unsupported-creature': 'That creature cannot be directly stationed yet.',
   'rat-capacity-full': 'Need more lair space before stationing another rat.',
   'creature-already-present': 'A creature is already stationed there.',
@@ -109,7 +111,7 @@ export function describePlacementCommandFailure(
   reason: PlacementFailureReason,
 ): string {
   if (reason === 'insufficient-materials') return describeMaterialShortage(state, command);
-  if (reason === 'insufficient-loot') return describeLootShortage(command);
+  if (reason === 'insufficient-loot') return describeLootShortage(state,command);
   if (reason === 'not-dug') return describeDugTerrainRequirement(command);
   return describePlacementFailure(reason);
 }
@@ -187,7 +189,7 @@ function isAdjacentToDungeon(state: GameState, row: number, col: number): boolea
 
 function validateRoom(state: GameState, row: number, col: number, room: RoomKind): PlacementResult {
   if (state.rooms[row][col] !== null) return fail('room-already-present');
-  if (state.resources.materials < roomDefinitions[room].materialCost) return fail('insufficient-materials');
+  if (state.resources.materials < effectiveRoomCost(state,room)) return fail('insufficient-materials');
   return { ok: true };
 }
 
@@ -212,14 +214,14 @@ function validateDoor(state: GameState, row: number, col: number): PlacementResu
 
 function validateTrap(state: GameState, row: number, col: number, trap: TrapKind): PlacementResult {
   if (state.traps[row][col] !== null) return fail('trap-already-present');
-  if (state.resources.materials < trapDefinitions[trap].materialCost) return fail('insufficient-materials');
+  if (state.resources.materials < effectiveTrap(state).materialCost) return fail('insufficient-materials');
   return { ok: true };
 }
 
 function validateTrapRearm(state: GameState, row: number, col: number): PlacementResult {
   const trap = state.traps[row][col];
   if (!trap) return fail('no-trap-present');
-  const definition = trapDefinitions[trap.kind];
+  const definition = effectiveTrap(state);
   if (trap.usesRemaining >= definition.usesPerWave) return fail('trap-already-armed');
   const materialCost = definition.resetCost?.materials ?? 0;
   if (state.resources.materials < materialCost) return fail('insufficient-materials');
@@ -227,11 +229,13 @@ function validateTrapRearm(state: GameState, row: number, col: number): Placemen
 }
 
 function validateCreatureTerrainAndCost(state: GameState, row: number, col: number, creature: CreatureKind): PlacementResult {
-  if (creature !== 'rat') return fail('unsupported-creature');
+  if (creature !== 'rat' && !(creature === 'fungus' && state.survival)) return fail('unsupported-creature');
+  if (creature === 'fungus' && state.phase !== 'preparing' && state.phase !== 'wave-complete') return fail('not-prep-phase');
+  if (creature === 'fungus' && state.rooms[row][col] !== 'lair') return fail('needs-lair');
   if (state.tiles[row][col].kind === 'rock') return fail('not-dug');
   if (state.creatures.some(item => item.row === row && item.col === col)) return fail('creature-already-present');
-  if (creature === 'rat' && !canPlaceRat(state.creatures.length, state.rooms)) return fail('rat-capacity-full');
-  const definition = creatureDefinitions[creature];
+  if (state.creatures.length >= effectiveCapacity(state)) return fail('rat-capacity-full');
+  const definition = effectiveCreature(state,creature);
   if (state.resources.loot < (definition.cost.loot ?? 0)) return fail('insufficient-loot');
   return { ok: true };
 }
@@ -244,20 +248,20 @@ function describeMaterialShortage(state: GameState, command: PlacementCommand): 
 function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
   if (command.type === 'seal') return SEAL_MATERIAL_COST;
   if (command.type === 'place-door') return DOOR_MATERIAL_COST;
-  if (command.type === 'place-room') return roomDefinitions[command.room].materialCost;
+  if (command.type === 'place-room') return effectiveRoomCost(state,command.room);
   if (command.type === 'place-guard-zone') return GUARD_ZONE_MATERIAL_COST;
-  if (command.type === 'place-trap') return trapDefinitions[command.trap].materialCost;
+  if (command.type === 'place-trap') return effectiveTrap(state).materialCost;
   if (command.type === 'rearm-trap') {
     const trap = state.traps[command.row][command.col];
-    return trap ? trapDefinitions[trap.kind].resetCost?.materials ?? 0 : undefined;
+    return trap ? effectiveTrap(state).resetCost.materials : undefined;
   }
   return undefined;
 }
 
-function describeLootShortage(command: PlacementCommand): string {
+function describeLootShortage(state:GameState,command: PlacementCommand): string {
   if (command.type === 'dig') return 'Not enough Loot: need 1.';
   if (command.type === 'place-creature') {
-    const required = creatureDefinitions[command.creature].cost.loot ?? 0;
+    const required = effectiveCreature(state,command.creature).cost.loot ?? 0;
     return `Not enough Loot: need ${required}.`;
   }
   return 'Not enough Loot.';

@@ -70,3 +70,9 @@ The current automated results establish reproducible strategies and responsive b
 Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to fit the playable map, find the Entrance or Turnip Box, or follow combat. Following is optional; pan, zoom, inspect a tile or choose a building tool to take control again. Reduced motion uses a single focus action.
 
 PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. SHOW NEXT-WAVE ROUTES opens inspection. Coverage is guidance, not a guarantee that defenders survive. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md).
+
+## Rumor Economy
+
+Choose RUMOR ECONOMY in the selector and enter a seed. Hold twelve raids and choose one permanent tradeoff after raids 3, 6 and 9. Review the cellar first if needed; WAVE reopens the same offers until you choose. Then confirm the next raid normally. PLAN / GOAL shows active upgrades, actual costs/party/routes and a copyable seed. RESET restarts that seed; results also offer another seed or incident. There is no save/resume.
+
+MON → FUNGUS (desktop U) plants a stationary Tender on a Lair between raids for 4 Loot before modifiers. It heals living defenders along open paths within two tiles, at most 6 HP each raid, then waits for the next raid to refill. It cannot fight, heal itself/other Tenders, or heal between raids. Put melee defenders ahead of it; inspect its tile and `N/6 MEND` label. [Exact run and upgrade rules](rumor-economy.md).

@@ -1,4 +1,5 @@
-import { creatureDefinitions } from '../content/creatures';
+import { chooseFungusTarget } from '../simulation/fungusTender';
+import { effectiveCreature } from '../simulation/effectiveRules';
 import { heroDefinitions } from '../content/heroes';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { getNextCreatureStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from '../simulation/entityRules';
@@ -25,7 +26,12 @@ export function createEntityInspectionLines(state: GameState, point: GridPoint):
     return `${label} · ${Math.max(0, hero.hp)}/${heroHealthMaximum(state, hero)} HP · ${intent}.`;
   });
   const creatures = state.creatures.filter(c => manhattanDistance(c, point) === 0).map(c => {
-    const def = creatureDefinitions[c.kind], activity = creatureActivity(state, c);
+    const def = effectiveCreature(state,c.kind), activity = creatureActivity(state, c);
+    if (c.kind === 'fungus') {
+      const target=chooseFungusTarget(state,c);
+      const intent=state.phase!=='wave-active'?'Resting; refills at raid start':!c.supportRemaining?'Depleted until next raid':target?`Tending ${effectiveCreature(state,target.kind).label} at ${target.row},${target.col}`:'Waiting for an injured reachable defender';
+      return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Stationary healer, range 2 along open paths · ${c.supportRemaining ?? 0}/6 healing left this raid · ${intent}.`;
+    }
     return `${def.label} · ${Math.max(0, c.hp)}/${def.hp} HP · ${activity === 'engaged' ? 'Engaging an intruder' : activity === 'returning' ? 'Returning to guard post' : activity === 'blocked' ? 'Home route blocked; ready to defend here' : c.home ? 'Holding guard territory' : 'Idle; defends nearby tiles'}.`;
   });
   return [...heroes, ...creatures];

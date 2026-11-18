@@ -16,6 +16,7 @@ const keyboardActions: Record<string, KeyboardAction> = {
   'keydown-D': { type: 'set-mode', mode: 'dig' },
   'keydown-V': { type: 'set-mode', mode: 'seal' },
   'keydown-B': { type: 'set-mode', mode: 'door' },
+  'keydown-U': { type: 'set-mode', mode: 'fungus' },
   'keydown-R': { type: 'set-mode', mode: 'rat' },
   'keydown-P': { type: 'set-mode', mode: 'pan' },
   'keydown-O': { type: 'show-objectives' },

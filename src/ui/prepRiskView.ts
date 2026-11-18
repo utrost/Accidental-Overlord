@@ -1,9 +1,9 @@
+import { effectiveTrap } from '../simulation/effectiveRules';
 import { HERO_ENTRY, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import { createNextWavePlan } from '../simulation/wavePlanning';
 import type { MissionDefinition } from '../simulation/missions';
 import type { HeroKind } from '../gameLogic';
-import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
 import { createLairBedAssignmentView } from './lairBedView';
@@ -34,7 +34,7 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
   const firedTrapCount = firedTraps.length;
   const materialsToRearm = firedTraps.reduce((total, trap) => {
     if (!trap) return total;
-    return total + (trapDefinitions[trap.kind].resetCost?.materials ?? 0);
+    return total + (effectiveTrap(state).resetCost.materials);
   }, 0);
 
   const parts: string[] = [];
@@ -118,7 +118,7 @@ function createTileLabels(state: GameState, roster: HeroKind[]): PrepRiskTileLab
       }
       const trap = state.traps[row]?.[col];
       if (trap && trap.usesRemaining <= 0) {
-        const resetCost = trapDefinitions[trap.kind].resetCost?.materials ?? 0;
+        const resetCost = effectiveTrap(state).resetCost.materials;
         labels.push({ row, col, text: `REARM ${resetCost}M`, color: '#b8b1ff' });
       } else if (trap && trap.usesRemaining > 0 && roster.some(kind => (kind === 'thief' || kind === 'scout') && findHeroPath({ ...state, wave: state.wave + 1 }, { kind }, HERO_ENTRY, { row, col }).length > 0)) {
         labels.push({ row, col, text: 'PATH +', color: '#ff8f70' });

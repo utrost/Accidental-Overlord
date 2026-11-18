@@ -47,7 +47,7 @@ export function createLessonGoalView(state: GameState, mission: MissionDefinitio
       achieved = p.treasuryBuilt > 0 && p.lairsBuilt > 0 && p.doorsBuilt > 0 && p.trapsFired > 0 && p.trapsRearmed > 0;
       progress = `${p.treasuryBuilt} Treasury · ${p.lairsBuilt} Lair · ${p.doorsBuilt} Door · ${p.trapsFired} fired/${p.trapsRearmed} rearmed`; break;
     default:
-      title = mission.chapter === 'challenge' ? 'Hold all 20 challenge waves' : 'Protect the Box through all seven teaching waves';
+      title = mission.id==='rumor-economy' ? 'Hold all 12 seeded raids' : mission.chapter === 'challenge' ? 'Hold all 20 challenge waves' : 'Protect the Box through all seven teaching waves';
       achieved = state.stats.wavesSurvived >= mission.winCondition.wavesRequired && state.heartHp > 0;
       progress = `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves`;
   }

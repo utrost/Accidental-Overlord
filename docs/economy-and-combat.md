@@ -693,3 +693,7 @@ Original recommendation: do Candidate C first, then Candidate A/B:
 3. Materials counter from digging.
 
 This keeps the game testable before adding more systems.
+
+## Optional seeded prototype update — 2026-11-18
+
+[Rumor Economy](rumor-economy.md) now scopes twelve seeded raids, six run-local tradeoffs and a finite stationary Fungus Tender to an optional save-free mode. Existing Chapter 1/Hold 20 statistics remain unchanged. Longer runs, other proposed monsters, expansion and persistent progression remain future work; see the active [roadmap](roadmap.md).

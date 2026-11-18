@@ -1,6 +1,7 @@
 import { balance } from '../content/balance';
 import { createLessonProgress, type LessonProgress } from './lessonGoals';
 import type { CreatureContentId } from '../content/creatures';
+import type { SurvivalRun } from './survivalTypes';
 import {
   createInitialGuardZones,
   createInitialResources,
@@ -33,6 +34,7 @@ export type CreatureState = {
   hp: number;
   cooldown: number;
   home?: GuardZone;
+  supportRemaining?: number;
 };
 
 export type HeroState = {
@@ -48,6 +50,7 @@ export type HeroState = {
 };
 
 export type GameState = {
+  survival?: SurvivalRun;
   supplyPlanId?: string;
   lessonProgress: LessonProgress;
   tiles: Tile[][];

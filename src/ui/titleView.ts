@@ -4,7 +4,7 @@ import { createGameStateForMission } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import { createRunEndingView } from './runEndingView';
 
-export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss';
+export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss' | 'back-to-selector';
 
 export type TitleOverlayView = {
   title: string;
@@ -12,6 +12,7 @@ export type TitleOverlayView = {
   body: string[];
   buttonLabel: string;
   missionButtons?: TitleMissionButton[];
+  actions?: {id:string;label:string}[];
   action: TitleOverlayAction;
   backdropAlpha: number;
   suppressBackgroundHud: boolean;
@@ -37,7 +38,8 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
     const ending = createRunEndingView(state ?? { ...createGameStateForMission(mission.id)!, phase }, mission);
     return {
       title: ending.title, subtitle: phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
-      body: [ending.summary, ending.prompt], buttonLabel: 'RESET AND TRY ANOTHER INCIDENT',
+      body: [ending.summary, ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
+      ...(state?.survival ? {actions:[{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]} : {}),
       action: 'reset', backdropAlpha: 0.82, suppressBackgroundHud: true,
     };
   }
@@ -78,6 +80,7 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
       body: createMissionStartBody(missions, compact),
       buttonLabel: 'START PROLOGUE',
       missionButtons: createMissionButtons(missions),
+      actions: [{id:'survival:setup',label:'RUMOR ECONOMY · SEEDED 12-RAID RUN'}],
       action: 'start',
       backdropAlpha: 0.82,
       suppressBackgroundHud: true,

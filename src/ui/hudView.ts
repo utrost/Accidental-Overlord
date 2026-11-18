@@ -1,4 +1,5 @@
-import { getRatCapacity, getRoomCounts, resourceLabels } from '../gameLogic';
+import { effectiveCapacity } from '../simulation/effectiveRules';
+import { getRoomCounts, resourceLabels } from '../gameLogic';
 import type { GamePhase, GameState } from '../simulation/state';
 import { createThreatSummary } from './heroIntentView';
 import { createGuardZoneSummaryView } from './guardZoneView';
@@ -14,7 +15,7 @@ import type { AudioSettings } from '../phaser/audioPresenter';
 import type { MissionDefinition } from '../simulation/missions';
 import { lessonGoalSummary } from '../simulation/lessonGoals';
 
-export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;
@@ -39,7 +40,7 @@ export function createCommandLegendLines({ audioSettings = { enabled: true, volu
 }
 
 export function createHudLines({ state, mode, compact, condensed = false, short = false, audioSettings = { enabled: true, volume: 1 }, mission }: HudViewInput): string[] {
-  const ratCapacity = getRatCapacity(state.rooms);
+  const ratCapacity = effectiveCapacity(state);
   const phase = compactPhase(state.phase);
   const threatSummary = createThreatSummary(state.heroes);
   const wavePreview = shouldShowWavePreview(state) && !(compact && condensed && short) ? createWavePreviewView(state, mission) : { summary: '', compactSummary: '', bark: '', reason: '' };

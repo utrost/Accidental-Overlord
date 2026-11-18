@@ -1,4 +1,5 @@
-import { getRatCapacity, type GridPoint } from '../gameLogic';
+import { effectiveCapacity, shelteredDamageBonus } from '../simulation/effectiveRules';
+import { type GridPoint } from '../gameLogic';
 import { roomDefinitions } from '../content/rooms';
 import { getConnectedRoomGroup, getRoomGroupBonus } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
@@ -28,7 +29,7 @@ export function createRoomIdentityFocusView(state: GameState, point: GridPoint):
   const baseCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
   const connectedBonus = getRoomGroupBonus(group.size);
   return {
-    message: `Lair burrow: ${group.size} connected ${pluralize('tile', group.size)}, ${entranceText}; beds ${occupiedBeds} occupied / ${openBeds} open; +${baseCapacity} base rat capacity +${connectedBonus} connected-burrow bonus; total rat capacity ${getRatCapacity(state.rooms)}. Rats and goblins treat this footprint as one habitat.`,
+    message: `Lair burrow: ${group.size} connected ${pluralize('tile', group.size)}, ${entranceText}; beds ${occupiedBeds} occupied / ${openBeds} open; +${baseCapacity} base rat capacity +${connectedBonus} connected-burrow bonus; total rat capacity ${effectiveCapacity(state)}. Rats and goblins treat this footprint as one habitat.${shelteredDamageBonus(state,point) ? ' Shelter active: defenders on this connected Lair deal +1 damage.' : ''}`,
     highlightColor: 0x9bd78e,
   };
 }

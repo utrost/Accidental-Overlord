@@ -1,21 +1,17 @@
 import type { MissionUnlockedAction } from './missions';
 import { recordLessonCommand } from './lessonGoals';
 import { getConnectedRoomGroup, getRoomGroupBonus } from './roomGroups';
-import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
-import { trapDefinitions } from '../content/traps';
 import {
   GUARD_ZONE_MATERIAL_COST,
   digTile,
-  getRatCapacity,
   placeGuardZone,
-  placeRoom,
-  placeTrap,
 } from '../gameLogic';
 import type { GameCommand, SimEvent } from './events';
-import type { CreatureState, EntityId, GameState } from './state';
+import type { CreatureKind, CreatureState, EntityId, GameState } from './state';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from './effectiveRules';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -26,6 +22,7 @@ export type CommandResult =
   | { ok: false; reason: PlacementFailureReason; message: string; events: SimEvent[] };
 
 export function requiredPlacementAction(command: PlacementCommand): MissionUnlockedAction {
+  if (command.type === 'place-creature' && command.creature === 'fungus') return 'place-support';
   if (command.type === 'place-room') return command.room === 'treasury' ? 'place-treasury' : 'place-lair';
   return command.type;
 }
@@ -63,9 +60,10 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
   }
 
   if (command.type === 'place-room') {
-    placeRoom(state.rooms, state.tiles, state.resources, command.row, command.col, command.room);
-    const definition = roomDefinitions[command.room];
-    return success(createRoomBuiltMessage(state, command.row, command.col, command.room, definition.materialCost));
+    const materialCost=effectiveRoomCost(state,command.room);
+    state.rooms[command.row][command.col]=command.room;
+    state.resources.materials-=materialCost;
+    return success(createRoomBuiltMessage(state, command.row, command.col, command.room, materialCost));
   }
 
   if (command.type === 'place-guard-zone') {
@@ -74,8 +72,9 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
   }
 
   if (command.type === 'place-trap') {
-    placeTrap(state.traps, state.tiles, state.resources, command.row, command.col, command.trap);
-    const definition = trapDefinitions[command.trap];
+    const definition = effectiveTrap(state);
+    state.traps[command.row][command.col]={kind:command.trap,usesRemaining:definition.usesPerWave};
+    state.resources.materials-=definition.materialCost;
     return success(`${definition.label} armed. -${definition.materialCost} materials. Triggers once, then can be manually rearmed for ${definition.resetCost?.materials ?? 0} materials after firing.`);
   }
 
@@ -87,7 +86,7 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
 
   if (command.type === 'rearm-trap') {
     const trap = state.traps[command.row][command.col]!;
-    const definition = trapDefinitions[trap.kind];
+    const definition = effectiveTrap(state);
     const materialCost = definition.resetCost?.materials ?? 0;
     state.resources.materials -= materialCost;
     trap.usesRemaining = definition.usesPerWave;
@@ -95,7 +94,7 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
   }
 
   if (command.type === 'place-creature') {
-    const placement = placeCreature(state, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
+    const placement = placeCreature(state, command.creature, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
     const message = createCreaturePlacedMessage(placement.placedCreature, placement.assignmentReason);
     return success(message, placement.placedCreature);
   }
@@ -103,17 +102,18 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
   return failure('out-of-bounds', 'Unsupported command for placement executor.');
 }
 
-function placeCreature(state: GameState, row: number, col: number, id: EntityId): { placedCreature: CreatureState; assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none' } {
-  const ratDefinition = creatureDefinitions.rat;
+function placeCreature(state: GameState, kind: CreatureKind, row: number, col: number, id: EntityId): { placedCreature: CreatureState; assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none' } {
+  const ratDefinition = effectiveCreature(state,kind);
   const assignment = chooseAssignableGuardZone(state, { row, col });
   const placedCreature: CreatureState = {
     id,
-    kind: 'rat',
+    kind,
     row,
     col,
     hp: ratDefinition.hp,
     cooldown: 0,
-    home: assignment.zone ?? undefined,
+    home: kind === 'fungus' ? undefined : assignment.zone ?? undefined,
+    ...(kind === 'fungus' ? { supportRemaining: 0 } : {}),
   };
   state.creatures.push(placedCreature);
   state.resources.loot -= ratDefinition.cost.loot ?? 0;
@@ -121,6 +121,7 @@ function placeCreature(state: GameState, row: number, col: number, id: EntityId)
 }
 
 function createCreaturePlacedMessage(creature: CreatureState, assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none'): string {
+  if (creature.kind === 'fungus') return 'Fungus Tender planted. Stationary support: heals living defenders through open paths within 2 tiles, up to 6 HP each raid. No healing between raids.';
   if (creature.home && assignmentReason === 'rerouted-open') {
     return `Rat stationed for guard zone ${creature.home.row},${creature.home.col} because closer zones are full. It will walk home and respond inside that territory.`;
   }
@@ -139,7 +140,7 @@ function createRoomBuiltMessage(state: GameState, row: number, col: number, room
   const footprintBonus = getRoomGroupBonus(clusterSize);
   if (room === 'lair') {
     const clusterText = footprintBonus > 0 ? ` Connected Lair footprint: ${clusterSize} tiles; +${footprintBonus} capacity bonus.` : ' Connect Lairs for a +1 footprint capacity bonus.';
-    return `${definition.label} tile built. -${materialCost} materials. Rat capacity now ${getRatCapacity(state.rooms)}.${clusterText}`;
+    return `${definition.label} tile built. -${materialCost} materials. Rat capacity now ${effectiveCapacity(state)}.${clusterText}`;
   }
   if (room !== 'treasury') return `${definition.label} tile built. -${materialCost} materials.`;
 

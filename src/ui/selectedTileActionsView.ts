@@ -1,5 +1,4 @@
-import { roomDefinitions } from '../content/rooms';
-import { trapDefinitions } from '../content/traps';
+import { effectiveRoomCost, effectiveTrap } from '../simulation/effectiveRules';
 import type { GridPoint } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, validatePlacement, type PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
@@ -66,10 +65,10 @@ function createActions(
     placementAction('dig', 'DIG', 'dig', { type: 'dig', row: tile.row, col: tile.col }, compact, 'carve rock'),
     placementAction('seal', 'SEAL', 'seal', { type: 'seal', row: tile.row, col: tile.col }, compact, `close corridor for ${SEAL_MATERIAL_COST} Materials`),
     placementAction('door', 'DOOR', 'door', { type: 'place-door', row: tile.row, col: tile.col }, compact, `build Door for ${DOOR_MATERIAL_COST} Materials`),
-    placementAction('trap', 'TRAP', 'trap', { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' }, compact, `arm for ${trapDefinitions['spike-trap'].materialCost} Materials`),
+    placementAction('trap', 'TRAP', 'trap', { type: 'place-trap', row: tile.row, col: tile.col, trap: 'spike-trap' }, compact, `arm for ${effectiveTrap(state).materialCost} Materials`),
     placementAction('guard', 'GUARD', 'guard', { type: 'place-guard-zone', row: tile.row, col: tile.col }, compact, 'mark rat territory'),
-    placementAction('treasury', 'TRES', 'treasury', { type: 'place-room', row: tile.row, col: tile.col, room: 'treasury' }, compact, `build Treasury for ${roomDefinitions.treasury.materialCost} Materials`),
-    placementAction('lair', 'LAIR', 'lair', { type: 'place-room', row: tile.row, col: tile.col, room: 'lair' }, compact, `build Lair for ${roomDefinitions.lair.materialCost} Materials`),
+    placementAction('treasury', 'TRES', 'treasury', { type: 'place-room', row: tile.row, col: tile.col, room: 'treasury' }, compact, `build Treasury for ${effectiveRoomCost(state,'treasury')} Materials`),
+    placementAction('lair', 'LAIR', 'lair', { type: 'place-room', row: tile.row, col: tile.col, room: 'lair' }, compact, `build Lair for ${effectiveRoomCost(state,'lair')} Materials`),
     placementAction('rat', 'RAT', 'rat', { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' }, compact, 'station a rat'),
   ];
 
