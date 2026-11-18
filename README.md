@@ -4,7 +4,7 @@ A browser dungeon-defense game about Jan Janssen, his root cellar, and heroes wh
 
 The local prototype has **six selectable Chapter 1 missions and the optional Hold 20 challenge**. Every scenario has an authored map, mission-aware tools and teaching, actual next-wave previews, and its own results. There are no saves or persistent unlocks. The game uses Phaser 3, TypeScript, and Vite; simulation rules run without a renderer.
 
-The November 2026 local pass adds a coherent rural vector-art family, readable unit health/inspection, 44-pixel compact controls with accessible mute, bounded Rumor consequences, and visible optional lesson goals. See [current state and evidence limits](docs/current-prototype.md). Automated browser checks are not physical-phone or fresh-player evidence. No person/device is available during this pass, so [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open. Public and Alice deployments are deferred under the local-only testing instruction.
+The November 2026 local pass adds an illustrated cellar benchmark with painted units, warm terrain and a structured resource HUD, readable unit health/inspection, 44-pixel compact controls with accessible mute, bounded Rumor consequences, and visible optional lesson goals. See [current state and evidence limits](docs/current-prototype.md). Automated browser checks are not physical-phone or fresh-player evidence. No person/device is available during this pass, so [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open. Public and Alice deployments are deferred under the local-only testing instruction.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ npm run playtest:report -- .tmp/balance.md --json .tmp/replays.json
 | Exact implemented rules | [Mechanics reference](docs/current-mechanics-reference.md) |
 | Mission completion versus optional mastery | [Mission contracts](docs/chapter-1-mission-contracts.md), [P2 decisions](docs/p2-design-decisions.md) |
 | State, renderer, runtime, and validation boundaries | [Architecture](docs/architecture.md), [development guidelines](docs/development-guidelines.md) |
-| Visual specification and provenance | [Rural visual specification](docs/p2-visual-style.md), [art direction](docs/art-direction.md) |
+| Visual specification and provenance | [Illustrated benchmark](docs/illustrated-cellar-benchmark.md), [art direction](docs/art-direction.md) |
 | Actual person/device study | [Study protocol](docs/chapter-1-device-study.md) |
 | Longer-term product intent | [Product vision](docs/product-vision.md), [story](docs/story.md), [mechanics direction](docs/mechanics.md) |
 

@@ -3,11 +3,11 @@ export function createViewportLayout(width: number, height: number) {
   const sidebar = width >= 700;
   const hudWidth = sidebar ? Math.min(compact ? 310 : 500, Math.floor(width * 0.38)) : width - 20;
   const mapX = sidebar ? hudWidth + 20 : 0;
-  const mapY = sidebar ? 0 : Math.min(width < 356 ? 156 : 164, height * 0.3);
+  const mapY = sidebar ? 0 : Math.min(width < 356 ? 156 : 180, height * 0.3);
   const controlsHeight = compact ? (width < 356 ? 188 : 140) : 66;
   return {
     compact, sidebar, short: height < 500, width, height, hudWidth,
     map: { x: mapX, y: mapY, width: Math.max(1, width - mapX), height: Math.max(1, height - mapY - controlsHeight) },
-    defaultZoom: compact ? 0.85 : 0.95,
+    defaultZoom: compact ? 1.1 : 1.3,
   };
 }

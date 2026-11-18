@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
-import { drawCellarTile, drawTurnipCrate, drawVillageEntry, drawTreasury, drawLair, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
-import { COLS, ROWS, HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
+import { drawCellarTile, drawCellarWall, drawTurnipCrate, drawVillageEntry, drawTreasury, drawLair, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
+import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 import type { RunInteractionState } from '../ui/runInteraction';
 import { tileDepth, tileToScreen, type IsoConfig } from '../iso/coordinates';
 import { createTileOverlayRenderPlan } from './tileOverlayRenderer';
+import { createCellarTerrainPlan } from './cellarTerrainPlan';
+import { storybookAssets } from './storybookAssets';
 const TILE_W = 58, TILE_H = 30;
 
 /** Owns every world layer and transient tile object; gameplay state stays external. */
@@ -40,74 +42,80 @@ export class DungeonRenderer {
       state: this.state,
       mode: this.context.mode,
       focusedTile: this.context.focusedTile,
-      showPrepRiskLabels: (this.state.phase === 'preparing' || this.state.phase === 'wave-complete'),
+      showPrepRiskLabels: (this.state.phase === 'preparing' || this.state.phase === 'wave-complete') && ['inspect', 'trap', 'door', 'guard'].includes(this.context.mode),
       mission: this.getMission(),
     });
-    const floor = this.state.tiles.flat().filter(tile => tile.kind !== 'rock');
-    const maxRow = Math.min(ROWS, Math.max(...floor.map(tile => tile.row)) + 3);
-    const maxCol = Math.min(COLS, Math.max(...floor.map(tile => tile.col)) + 3);
-    for (let row = 0; row < maxRow; row += 1) {
-      for (let col = 0; col < maxCol; col += 1) {
-        const tile = this.state.tiles[row][col];
-        const pos = this.tileToScreen(row, col);
-        drawCellarTile(this.tileGraphics, pos.x, pos.y, tile.kind, row * 7 + col * 11);
-        if (tile.kind === 'heart') {
-          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
-          drawTurnipCrate(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
-        }
-        if (row === HERO_ENTRY.row && col === HERO_ENTRY.col) {
-          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
-          drawVillageEntry(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
-        }
+    const terrain = createCellarTerrainPlan(this.state.tiles);
+    for (const { tile, variation } of terrain) {
+      const pos = this.tileToScreen(tile.row, tile.col);
+      drawCellarTile(this.tileGraphics, pos.x, pos.y, tile.kind, variation);
+    }
+    for (const { tile, northWall, westWall, variation } of terrain) {
+      const row = tile.row, col = tile.col;
+      const pos = this.tileToScreen(row, col);
+      if (northWall) drawCellarWall(this.tileGraphics, pos.x, pos.y, 'north', variation);
+      if (westWall) drawCellarWall(this.tileGraphics, pos.x, pos.y, 'west', variation);
+      if (tile.kind === 'heart') {
+        const asset = storybookAssets.crate;
+        const prop = this.scene.textures.exists(asset.key)
+          ? this.scene.add.image(pos.x, pos.y, asset.key).setOrigin(asset.originX, asset.originY).setDisplaySize(asset.width, asset.height)
+          : this.scene.add.graphics();
+        if (prop instanceof Phaser.GameObjects.Graphics) drawTurnipCrate(prop, pos.x, pos.y);
+        prop.setDepth(tileDepth({ row, col }, 180));
+        this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+      }
+      if (row === HERO_ENTRY.row && col === HERO_ENTRY.col) {
+        const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
+        drawVillageEntry(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+      }
 
-        const room = this.state.rooms[row]?.[col];
-        const door = this.state.doors[row]?.[col];
-        const trap = this.state.traps[row]?.[col];
-        const guardZone = this.state.guardZones[row]?.[col];
-        if (room || door || trap || guardZone) {
-          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
-          this.uiCamera.ignore(prop); this.tileSprites.push(prop);
-          if (room) {
-            this.drawDiamond(this.tileGraphics.fillStyle(room === 'treasury' ? 0x9b783d : 0x7f7650, .6).lineStyle(0, 0, 0), pos.x, pos.y, 54, 27);
-            this.drawRoomBoundary(prop, row, col, room);
-            if (room === 'treasury') drawTreasury(prop, pos.x, pos.y);
-            else {
-              const occupied = this.state.creatures.some(c => c.row === row && c.col === col);
-              const bed = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 181));
-              drawLair(bed, pos.x, pos.y, occupied);
-              this.uiCamera.ignore(bed); this.tileSprites.push(bed);
-              this.beds.set(`${row},${col}`, { prop: bed, occupied });
-            }
+      const room = this.state.rooms[row]?.[col];
+      const door = this.state.doors[row]?.[col];
+      const trap = this.state.traps[row]?.[col];
+      const guardZone = this.state.guardZones[row]?.[col];
+      if (room || door || trap || guardZone) {
+        const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
+        this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+        if (room) {
+          this.drawDiamond(this.tileGraphics.fillStyle(room === 'treasury' ? 0x9b783d : 0x7f7650, .6).lineStyle(0, 0, 0), pos.x, pos.y, 54, 27);
+          this.drawRoomBoundary(prop, row, col, room);
+          if (room === 'treasury') drawTreasury(prop, pos.x, pos.y);
+          else {
+            const occupied = this.state.creatures.some(c => c.row === row && c.col === col);
+            const bed = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 181));
+            drawLair(bed, pos.x, pos.y, occupied);
+            this.uiCamera.ignore(bed); this.tileSprites.push(bed);
+            this.beds.set(`${row},${col}`, { prop: bed, occupied });
           }
-          if (guardZone) {
-            drawGuardNotice(prop, pos.x - 13, pos.y - 2);
-          }
-          if (door) drawDoor(prop, pos.x, pos.y, door.state === 'open');
-          if (trap && room) {
-            // Shared room/trap tiles keep the bed or valuables visible behind the defense.
-            const defense = this.scene.add.graphics({ x: pos.x + 13, y: pos.y + 7 })
-              .setScale(.7).setDepth(tileDepth({ row, col }, 182));
-            drawTrap(defense, 0, 0, trap.usesRemaining > 0);
-            this.uiCamera.ignore(defense); this.tileSprites.push(defense);
-          } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
         }
+        if (guardZone) {
+          drawGuardNotice(prop, pos.x - 13, pos.y - 2);
+        }
+        if (door) drawDoor(prop, pos.x, pos.y, door.state === 'open');
+        if (trap && room) {
+          // Shared room/trap tiles keep the bed or valuables visible behind the defense.
+          const defense = this.scene.add.graphics({ x: pos.x + 13, y: pos.y + 7 })
+            .setScale(.7).setDepth(tileDepth({ row, col }, 182));
+          drawTrap(defense, 0, 0, trap.usesRemaining > 0);
+          this.uiCamera.ignore(defense); this.tileSprites.push(defense);
+        } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
+      }
 
-        const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);
-        if (prepRiskLabel) {
-          const label = this.scene.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
-            fontFamily: 'monospace',
-            fontSize: '9px',
-            color: prepRiskLabel.color,
-            stroke: '#241a20',
-            strokeThickness: 3,
-          }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 320));
-          this.uiCamera.ignore(label);
-          this.tileSprites.push(label);
-        }
+      const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);
+      if (prepRiskLabel) {
+        const label = this.scene.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
+          fontFamily: 'Arial, sans-serif',
+          fontSize: '9px',
+          color: prepRiskLabel.color,
+          stroke: '#241a20',
+          strokeThickness: 3,
+        }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 320));
+        this.uiCamera.ignore(label);
+        this.tileSprites.push(label);
       }
     }
     // Territory comes after all terrain so later cells cannot paint over its edges.
-    for (let row = 0; row < maxRow; row++) for (let col = 0; col < maxCol; col++) {
+    for (const { tile: { row, col } } of terrain) {
       const zone = this.state.guardZones[row]?.[col];
       if (zone) this.drawGuardTerritory(row, col, zone.radius);
     }
