@@ -2,6 +2,8 @@
 
 Reviewed locally on 2026-11-18. This page owns the implementation summary; the [mechanics reference](current-mechanics-reference.md) owns exact rules and the [roadmap](roadmap.md) owns remaining work. Public/Alice hosting is not updated during this local-only pass.
 
+The [five-improvement pass](playability-pass.md) adds close encounter framing with explicit Fit/landmark/follow controls, event-attributed procedural combat motion, connected furnished rooms, a consolidated preparation/route board, and optional finite supply trades before wave one in missions 4–6. Original no-trade strategies retain their rules and budgets; six additional legal recipes cover the supply branches.
+
 ## Playable now
 
 All six Chapter 1 incidents and **Hold Twenty, Unfortunately** are directly selectable, with no stored progress. They use different deterministic starting maps and mission-specific resources, unlocks, rosters, introductions, planning, and win/loss cards. Survival through the selected wave count with the Box intact completes the incident. Focused mission mastery is visible and optional; see [mission contracts](chapter-1-mission-contracts.md).

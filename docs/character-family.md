@@ -31,7 +31,9 @@ No new persistent selection glow, attack flash, animation time or simulation sta
 
 ## Animation handoff for #45
 
-The current single image per role is an expressive ready pose, not an animation sheet. [#45](https://github.com/utrost/Accidental-Overlord/issues/45) should produce the following presentation frames/poses with the same frame sizes and anchors:
+The later [playability pass](playability-pass.md) implements an event-driven procedural motion vocabulary using these ready images. It adds steps, bites/jabs/strikes, recoil, specialist work, defeat and escape/home feedback without a new raster atlas. The pose/frame list below remains the extension guide for more detailed painted limb animation, not a claim that a multi-frame atlas has been supplied.
+
+The single image per role is an expressive ready pose, not an animation sheet. Further art may use the following presentation frames/poses with the same frame sizes and anchors:
 
 | Family | Required follow-up poses |
 |---|---|

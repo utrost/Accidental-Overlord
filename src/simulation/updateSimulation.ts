@@ -9,7 +9,7 @@ import { getRatEngagementLimitAt } from './corridorRules';
 import { attractMonstersAfterWave } from './monsterAttraction';
 import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
-import type { CreatureState, GameState, HeroState } from './state';
+import type { CreatureState, EntityId, GameState, HeroState } from './state';
 import { TUTORIAL_RUN_WIN_WAVE } from './tutorialWavePlan';
 
 export type SimulationRuntimeOptions = {
@@ -42,7 +42,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       const attack = resolveCreatureAttack(state, creature, target);
       if (attack.abilityFeedback) events.push(attack.abilityFeedback);
-      damageHero(state, target, attack.damage, attack.cause, events);
+      damageHero(state, target, attack.damage, attack.cause, events, 3, 2, creature.id);
       ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
       creature.cooldown = definition.attackCooldown;
     } else if (target && creature.cooldown === 0) {
@@ -131,7 +131,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       const definition = heroDefinitions[hero.kind];
       if (hero.progress >= definition.attackInterval) {
         hero.progress = 0;
-        damageCreature(state, nearbyCreature, definition.attackDamage, events);
+        damageCreature(state, nearbyCreature, definition.attackDamage, events, hero.id);
       }
       continue;
     }
@@ -299,9 +299,9 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
   return true;
 }
 
-function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2) {
+function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2, attackerId?: EntityId) {
   hero.hp -= amount;
-  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp) });
+  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}) });
   if (hero.hp > 0) {
     triggerMoraleFleeIfNeeded(hero, events);
     return;
@@ -326,9 +326,9 @@ function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
   events.push({ type: 'message', text: `${heroDefinitions[hero.kind].label} morale broke — they are fleeing toward the entry.` });
 }
 
-function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[]) {
+function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[], attackerId: EntityId) {
   creature.hp -= amount;
-  events.push({ type: 'creature-damaged', creatureId: creature.id, at: { row: creature.row, col: creature.col }, amount, hp: Math.max(0, creature.hp) });
+  events.push({ type: 'creature-damaged', creatureId: creature.id, at: { row: creature.row, col: creature.col }, amount, hp: Math.max(0, creature.hp), attackerId });
   if (creature.hp > 0) return;
 
   state.creatures = state.creatures.filter(item => item !== creature);

@@ -8,6 +8,8 @@ The November 2026 local pass adds an illustrated cellar benchmark and complete s
 
 The [character-family validation](docs/playtest-notes/2026-11-18-character-family.md) pins the latest local art build, six-role size/grayscale review, small served textures, and unchanged campaign outcomes.
 
+The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. Use PLAN/O for routes and budgets, VIEW/F to find the Box or fit the map, and INFO for compact-screen access.
+
 ## Run locally
 
 Use the Node version in `.node-version` and the checked-in dependency lock.

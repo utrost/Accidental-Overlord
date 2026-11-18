@@ -48,6 +48,7 @@ export type HeroState = {
 };
 
 export type GameState = {
+  supplyPlanId?: string;
   lessonProgress: LessonProgress;
   tiles: Tile[][];
   rooms: RoomGrid;

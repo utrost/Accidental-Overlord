@@ -36,7 +36,7 @@ for(const [kind,row,col,home] of [['rat',2,4,undefined],['goblin',4,7,s.state.gu
   s.state.creatures.push(creature);s.entities.createCreaturePresentation(creature.id,kind,row,col);
 }
 s.state.message='Visual fixture: roles, rooms, beds, Doors and trap states. Not a player replay.';
-s.configureCamera();s.redrawTiles();s.entities.sync();s.updateHud();
+s.fitCamera();s.redrawTiles();s.entities.sync();s.updateHud();
 // Preserve body positions and avoid advancing any combat while painting the fixture.
 s.runtimeClock.lastUpdatedAtMs=performance.now();s.game.step(s.runtimeClock.lastUpdatedAtMs,0);
 """

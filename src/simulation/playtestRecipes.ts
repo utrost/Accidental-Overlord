@@ -14,6 +14,7 @@ export type PlaytestRecipe = {
   setup: (state: GameState, execute: RecipeExecutor) => CommandResult[];
   afterWave?: (state: GameState, wave: number, execute: RecipeExecutor) => CommandResult[];
   maxWaves?: number;
+  supplyPlanId?: string;
 };
 
 const rat = (row: number, col: number): PlacementCommand => ({ type: 'place-creature', row, col, creature: 'rat' });
@@ -28,7 +29,7 @@ const firstWave = [rat(0, 4), dig(1, 4), dig(1, 5), rat(1, 5)];
 const doorBypass = [dig(1, 0), dig(1, 1), dig(1, 2), door(0, 1)];
 const finaleSetup = [...doorBypass, trap(0, 2), trap(0, 4), guard(0, 5), room(0, 6, 'treasury'), room(0, 7, 'lair'), room(0, 8, 'lair'), rat(0, 5), rat(0, 6), rat(0, 7), rat(0, 8)];
 
-export const playtestRecipes: PlaytestRecipe[] = [
+const baselineRecipes: PlaytestRecipe[] = [
   recipe('undefended', 'Undefended baseline', 'No defense: the first Fighter must destroy the Box.', [], 'control'),
   recipe('first-wave-recipe', 'First-wave recipe only', 'Legal onboarding: two rats and two adjacent digs, with no locked Guard Zone.', firstWave),
   {
@@ -80,6 +81,15 @@ export const playtestRecipes: PlaytestRecipe[] = [
   },
   { ...recipe('hold-20-neglected-control', 'Hold 20 neglected control', 'No setup or injected resources: the exposed Box must fail.', [], 'control', 'hold-20'), maxWaves: 20 },
 ];
+
+// Each supply branch is a real selected-mission run from the normal budget.
+export const playtestRecipes: PlaytestRecipe[] = baselineRecipes.flatMap(base => {
+  const branches: Record<string,string[]>={ 'municipal-rating-intercepted':['hire-defenders','bring-tools'], 'door-delay-success':['hire-defenders','bring-tools'], 'known-nuisance-success':['supply-cart','quiet-cellar'] };
+  return [base,...(branches[base.id]??[]).map(supplyPlanId=>({ ...base,id:`${base.id}-${supplyPlanId}`,label:`${base.label} · ${supplyPlanId}`,supplyPlanId,
+    purpose:`${base.purpose} Chosen supply trade: ${supplyPlanId}.`,
+    ...(supplyPlanId==='quiet-cellar'?{setup:(_state:GameState,execute:RecipeExecutor)=>executeAll(execute,[...doorBypass,dig(2,0),dig(2,1),...finaleSetup.slice(doorBypass.length)])}:{}),
+  }))];
+});
 
 function recipe(id: string, label: string, purpose: string, commands: PlacementCommand[], expected: 'win' | 'control' = 'win', missionId?: string): PlaytestRecipe {
   return { id, label, purpose, missionId, expected, evidenceKind: 'player-replay', setup: (_state, execute) => executeAll(execute, commands) };

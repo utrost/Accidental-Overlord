@@ -52,7 +52,7 @@ Digging requires orthogonal adjacency to passable dungeon terrain. Room/trap/Gua
 
 Orthogonally connected same-type room tiles form a footprint. Each footprint of at least two Treasury tiles adds +1 extra wave-start Rumor. Each footprint of at least two Lair tiles adds +1 extra capacity. Thus total creature capacity is `2 + Lair tiles + connected Lair bonus` (the historical API calls it rat capacity, but it bounds both kinds).
 
-Treasury is not a periodic Loot generator. Loot comes from combat/rewards; Treasury provides bait/attraction and wave-start pressure. Rumor is never spendable.
+Treasury is not a periodic Loot generator. Loot comes from combat/rewards; Treasury provides bait/attraction and wave-start pressure. Rumor is never a direct payment. The optional quieter finale supply trade lowers it as a pressure consequence.
 
 ## Guard assignment and attraction
 
@@ -114,3 +114,7 @@ Damage events drive bounded brief numbers/rings; damaged, engaged, or inspected 
 Nonterminal wave completion pays rewards, closes Doors, checks passive attraction once, and returns to planning. Hold 20 recaps after 5/10/15 return to maintenance; the ordinary wave confirmation follows separately. At the selected final wave, victory pays the terminal reward, skips attraction, and shows actual results. The wave-20 recap retains actual run statistics. Reset creates fresh simulation, progress, mode/focus/confirmation/intro state, and renderer lifetimes.
 
 Generated WebAudio cues require a user gesture and can be muted with M or INFO. There are no imported audio assets. Human pacing, comprehension, and physical-phone ergonomics remain unmeasured in this pass; [study protocol](chapter-1-device-study.md).
+
+## Later-mission supply choices
+
+Before wave one of missions 4–6, PLAN/O offers one optional resource trade. Missions 4/5 exchange 3 Materials for 4 Loot or 4 Loot for 3 Materials. The finale supply cart costs 6 Loot for 4 Materials and +8 Rumor; quieter work trades 4 Materials for 6 Loot and −8 Rumor (minimum zero). Keeping stores, or taking no trade, preserves the original budget. One choice per run; execution rejects invalid, late or unaffordable trades without changes. [Tradeoffs, camera, planning and presentation](playability-pass.md).

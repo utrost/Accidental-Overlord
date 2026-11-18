@@ -29,7 +29,7 @@ for(const [index,kind] of ['rat','goblin'].entries()){
  s.state.creatures.push(c);s.entities.createCreaturePresentation(c.id,kind,c.row,c.col);
 }
 s.state.message='Crowded art fixture: adjacent roles and live HP. Not a player replay.';
-s.configureCamera();s.entities.sync();s.updateHud();
+s.fitCamera();s.entities.sync();s.updateHud();
 s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;s.game.step(performance.now(),0);
 """
 
@@ -111,7 +111,7 @@ def main():
                 assert browser.js('return s.interaction.focusedTile')==actual['tile']
                 assert browser.js('return s.state.resources')==resources
                 inspection.append({'viewport':[width,height],'kind':body['kind'],'nativeClick':True,'emulatedNativeTouch':True,**actual})
-            browser.js('s.configureCamera()');paint();inspected=capture('crowded-inspected',width,height)
+            browser.js('s.fitCamera()');paint();inspected=capture('crowded-inspected',width,height)
             assert inspected['heroes']==state['heroes'] and inspected['creatures']==state['creatures']
             # Advance the real combat/event path once, then freeze the rules while
             # presentation effects expire on the ordinary browser clock.

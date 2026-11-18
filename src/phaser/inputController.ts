@@ -4,6 +4,7 @@ export type KeyboardAction =
   | { type: 'set-mode'; mode: Mode }
   | { type: 'spawn-hero' }
   | { type: 'show-objectives' }
+  | { type: 'show-camera' }
   | { type: 'toggle-audio' }
   | { type: 'zoom-in' }
   | { type: 'zoom-out' }
@@ -18,6 +19,7 @@ const keyboardActions: Record<string, KeyboardAction> = {
   'keydown-R': { type: 'set-mode', mode: 'rat' },
   'keydown-P': { type: 'set-mode', mode: 'pan' },
   'keydown-O': { type: 'show-objectives' },
+  'keydown-F': { type: 'show-camera' },
   'keydown-I': { type: 'set-mode', mode: 'inspect' },
   'keydown-T': { type: 'set-mode', mode: 'treasury' },
   'keydown-L': { type: 'set-mode', mode: 'lair' },

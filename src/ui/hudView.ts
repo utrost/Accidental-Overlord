@@ -33,7 +33,7 @@ export type CommandLegendInput = {
 export function createCommandLegendLines({ audioSettings = { enabled: true, volume: 1 } }: CommandLegendInput = {}): string[] {
   const audio = createAudioSettingsView(audioSettings);
   return [
-    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   INFO O',
+    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   PLAN O   VIEW F',
     `WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
   ];
 }

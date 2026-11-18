@@ -61,6 +61,9 @@ canvas {
 .game-modal button:hover { background: #486147; }
 .game-modal button.primary:hover { background: #edcf91; }
 .game-modal button:focus-visible { outline: 3px solid #e9d8a7; outline-offset: 3px; }
+.game-modal button:disabled { opacity: .5; cursor: default; }
+.game-modal-actions:has([data-action-id]) { grid-template-columns: 1fr 1fr; }
+.game-modal-actions:has([data-action-id]) button:first-child { grid-column: 1 / -1; }
 @media (min-width: 560px) {
   .game-modal-actions:has([data-mission-id]) { grid-template-columns: 1fr 1fr; }
   .game-modal-actions button:first-child:last-child { grid-column: 1 / -1; }
