@@ -37,3 +37,12 @@ describe('expanded-cellar overview',()=>{
   expect((f.bounds.bottom-f.bounds.top)*f.zoom).toBeLessThanOrEqual(viewport.map.height-20);
  });
 });
+
+it.each([[320,568],[390,844],[844,390],[1440,900]])('frames the announced opposite entrance after survival resume at %sx%s',async(width,height)=>{
+ const {createSurvivalRun}=await import('../simulation/survivalRun');const {expandCellar}=await import('../simulation/cellarExpansion');const {previewEntry}=await import('../simulation/survivalPlanner');
+ const state=createSurvivalRun('turnips');state.wave=4;state.phase='wave-complete';expandCellar(state,'east-store');state.survival!.nextEvent={raid:5,id:'organized-raid',tier:2,entryId:'east'};
+ const viewport=createViewportLayout(width,height);const f=createStartFraming(state,viewport.defaultZoom,viewport.map);const point=tileToScreen(previewEntry(state),{tileWidth:58,tileHeight:30,originX:0,originY:88});
+ expect(viewport.map.width/2+(point.x-31-f.center.x)*f.zoom).toBeGreaterThanOrEqual(8);
+ expect(viewport.map.width/2+(point.x+31-f.center.x)*f.zoom).toBeLessThanOrEqual(viewport.map.width-8);
+ expect(viewport.map.height/2+(point.y-54-f.center.y)*f.zoom).toBeGreaterThanOrEqual(60);
+});

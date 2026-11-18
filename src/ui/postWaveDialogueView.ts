@@ -14,6 +14,7 @@ export type PostWaveDialogueOptions = {
 
 export function createPostWaveDialogueLines(state: GameState, { compact, collapsed = false, mission }: PostWaveDialogueOptions): string[] {
   if (!compact || state.phase !== 'wave-complete') return [];
+  if(state.survival)return ['Planning & next raid — tap or PLAN'];
   if (collapsed) return ['Planning hidden — tap to show'];
 
   const guidance = createDefenseGuidanceView(state, mission);

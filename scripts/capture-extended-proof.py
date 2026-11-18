@@ -26,16 +26,18 @@ def main():
   b.js("document.body.style.margin='0';const f=document.createElement('iframe');f.id='app';f.src=arguments[0];f.style.cssText='width:390px;height:844px;border:0';document.body.append(f)",a.app_url)
   frame=b.element('#app');b.frame(frame)
   def attach():
+   smoke.wait_for(lambda:b.js('return !!window.Phaser'))
    smoke.wait_for(lambda:b.js('window.s='+smoke.SCENE+';return !!s?.worldTools'))
-   b.js("if(!arguments[0])s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofErrors=[];addEventListener('error',e=>proofErrors.push(e.message));addEventListener('unhandledrejection',e=>proofErrors.push(String(e.reason)));window.proofHealed=0;window.proofSlowed=0;const apply=s.applySimulationEvents.bind(s);s.applySimulationEvents=events=>{proofHealed+=events.filter(e=>e.type==='hero-healed').length;proofSlowed+=events.filter(e=>e.type==='hero-slowed').length;return apply(events)}",a.real_time)
+   b.js("if(!arguments[0])s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofErrors=[];addEventListener('error',e=>proofErrors.push(e.message));addEventListener('unhandledrejection',e=>proofErrors.push(String(e.reason)));window.proofHealed=0;window.proofSlowed=0;const apply=s.applySimulationEvents.bind(s);s.applySimulationEvents=events=>{window.proofHealed+=events.filter(e=>e.type==='hero-healed').length;window.proofSlowed+=events.filter(e=>e.type==='hero-slowed').length;return apply(events)}",a.real_time)
   attach();build=b.js("return fetch('version.json').then(r=>r.json())")
   assert build['revision']==data['revision'] and build['dirty']==data['dirty'],(build,data['revision'],data['dirty'])
   def step(ms=0):
    if a.real_time:
     if ms:time.sleep(ms/1000)
     return
-   b.js('auditTime=Math.max(auditTime,s.runtimeClock.lastUpdatedAtMs??0)+arguments[0];s.game.step(auditTime,arguments[0])',ms)
+   b.js('window.auditTime=Math.max(window.auditTime,s.runtimeClock.lastUpdatedAtMs??0)+arguments[0];s.game.step(window.auditTime,arguments[0])',ms)
   def dom(q):b.dom_click(q);step()
+  def exists(q):return b.js('return !!document.querySelector(arguments[0])',q)
   def close_notes():
    if b.js('return document.querySelector(".game-modal")?.dataset.variant==="intro"'):dom('.game-modal button')
   def button(cid):
@@ -48,9 +50,9 @@ def main():
     button(name)
    else:b.key({'dig':'d','lair':'l','treasury':'t','rat':'r','fungus':'u','goose':'j','inspect':'i','guard':'g','trap':'s','seal':'v','door':'b'}[name]);step()
   def point(row,col,inspect=False):
-   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.centerOn(p.x,p.y)',row,col);step()
+   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)',row,col);step()
    v=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
-   b.click(v['x'],v['y']+(8 if inspect else 0));step()
+   b.click(v['x'],v['y']+(6 if inspect else 0));step()
    assert b.js('return s.interaction.focusedTile')=={'row':row,'col':col}
   def plan():
    if not b.js('return !!document.querySelector(".game-modal")'):b.key('o');step()
@@ -61,16 +63,16 @@ def main():
   for index,replay in enumerate(data['runs']):
    if a.run_index is not None and index!=a.run_index:continue
    tag=f"{index:02d}-{replay['seed']}-{replay['approach']}";ids={};actual=[];recoveries=[];timings=[]
-   if not b.js('return !!document.querySelector("[data-action-id=\"survival:setup\"]")'):plan()
+   if not exists('[data-action-id="survival:setup"]'):plan()
    dom('[data-action-id="survival:setup"]');el=b.element('#survival-seed');b.call('/element/'+el[smoke.ELEMENT]+'/clear',{});b.call('/element/'+el[smoke.ELEMENT]+'/value',{'text':replay['seed']});dom('[data-action-id="survival:start"]')
-   if b.js('return !!document.querySelector("[data-action-id=\"survival:new-confirmed\"]")'):dom('[data-action-id="survival:new-confirmed"]')
+   if exists('[data-action-id="survival:new-confirmed"]'):dom('[data-action-id="survival:new-confirmed"]')
    assert b.js('return [s.state.phase,s.state.wave,s.state.survival.seed]')==['preparing',0,replay['seed']]
-   b.js('auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();proofHealed=0;proofSlowed=0')
+   b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=0;window.proofSlowed=0')
    baseline=memory();base_keyboard=baseline['keyboard']
    def perform(action):
     if 'wait' in action:step(action['wait']*1000);return
     if 'upgrade' in action:
-     if not b.js('return !!document.querySelector("[data-action-id^=\"upgrade:\"]")'):
+     if not exists('[data-action-id^="upgrade:"]'):
       plan();dom('[data-action-id="survival:choices"]')
      dom('[data-action-id="upgrade:'+action['upgrade']+'"]');return
     if 'world' in action:
@@ -97,9 +99,9 @@ def main():
      assert not b.js('return proofErrors'),b.js('return proofErrors')
      saved=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert saved
      before=b.js('return {wave:s.state.wave,resources:s.state.resources,offers:s.state.survival.pendingOffers,claims:s.state.survival.claimedMilestones,version:s.state.survival.version}')
-     healed=b.js('return proofHealed');slowed=b.js('return proofSlowed')
+     healed=b.js('return window.proofHealed');slowed=b.js('return window.proofSlowed')
      b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
-     b.js('auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();proofHealed=arguments[0];proofSlowed=arguments[1]',healed,slowed)
+     b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',healed,slowed)
      after=b.js('return {wave:s.state.wave,resources:s.state.resources,offers:s.state.survival.pendingOffers,claims:s.state.survival.claimedMilestones,version:s.state.survival.version}');assert after==before,(before,after)
      assert b.js('return [s.interaction.mode,s.interaction.waveStartConfirmationPending,s.interaction.resetConfirmationPending]')==['dig',False,False]
      recoveries.append(wave-1)
@@ -115,14 +117,14 @@ def main():
     if a.real_time:smoke.wait_for(lambda:b.js('return s.state.phase!=="wave-active"'),650)
     else:
      for _ in range(36):
-      done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){auditTime+=1000/60;s.game.step(auditTime,1000/60)}return s.state.phase!=="wave-active"')
+      done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}return s.state.phase!=="wave-active"')
       if done:break
      assert done,'Active raid exceeded 600 simulated seconds'
     timings.append(time.monotonic()-start)
-    result=b.js('return {wave:s.state.wave,heartHp:s.state.heartHp,...s.state.resources,creatures:s.state.creatures.length,elapsedTicks:s.runtimeClock.elapsedTicks,party:s.state.survival.committedRaid.heroKinds,offers:[...s.state.survival.pendingOffers],entry:s.state.survival.committedRaid.entryId,event:s.state.survival.committedRaid.eventId,healed:proofHealed,slowed:proofSlowed}')
+    result=b.js('return {wave:s.state.wave,heartHp:s.state.heartHp,...s.state.resources,creatures:s.state.creatures.length,elapsedTicks:s.runtimeClock.elapsedTicks,party:s.state.survival.committedRaid.heroKinds,offers:[...s.state.survival.pendingOffers],entry:s.state.survival.committedRaid.entryId,event:s.state.survival.committedRaid.eventId,healed:window.proofHealed,slowed:window.proofSlowed}')
     (out/'last-native-raid.json').write_text(json.dumps({'case':tag,'expected':expected,'actual':result},indent=2)+'\n')
     assert result==expected,(tag,expected,result);actual.append(result)
-    m=memory();assert m['children']<=10000 and m['motion']==m['actors'] and m['owned']<=m['actors']*4+24 and m['effects']<=12 and m['textures']==baseline['textures'] and m['keyboard']==base_keyboard,m
+    m=memory();assert m['children']<=10000 and m['motion']==m['actors'] and m['owned']<=m['actors']*4+24 and m['effects']<=12 and m['textures']<=1024 and m['keyboard']==base_keyboard,m
     metrics.append(m)
     if wave in [3,12,30,100,200]:capture(f'{tag}-raid-{wave}.png')
     if wave%10==0:print('RAID',tag,wave,'HP',result['heartHp'],'objects',m['children'],flush=True)

@@ -25,3 +25,11 @@ describe('legal extended survival and role counterplay', () => {
     for (const frame of [1 / 30, 1 / 120, 5]) expect(runSurvivalRecipe('seed-13', 'guard-investment', frame, true, 'normal', options)).toEqual(baseline);
   }, 30000);
 });
+
+it('allocates exactly the same creature IDs as the scene for the same legal commands',()=>{
+ const run=runSurvivalRecipe('turnips','supported-defenders');
+ const hires=run.actions.filter(a=>'command' in a&&a.command.type==='place-creature');
+ const checkpoint=JSON.parse(run.finalCheckpoint!);
+ expect(checkpoint.nextCreatureId).toBe(hires.length+1);
+ expect(hires.map(a=>'createdId' in a?a.createdId:undefined)).toEqual(hires.map((_,i)=>`rat-${i+1}`));
+});

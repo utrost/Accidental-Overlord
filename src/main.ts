@@ -149,7 +149,7 @@ class GameScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.worldTools?.destroy(); this.worldTools = undefined; });
     this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
       this.consumeUiPointer(event);
-      if (!this.isCompact()) { this.showLessonGoal(); return; }
+      if (!this.isCompact()||this.state.survival) { this.showLessonGoal(); return; }
       if (this.state.phase !== 'wave-complete') return;
       if (this.scale.height < 500) {
         const body = createPostWaveDialogueLines(this.toSimulationState(), { compact: true, mission: this.currentMission() }).slice(1);
@@ -202,7 +202,7 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointerupoutside', onPointerUp);
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
       if (this.isPointerOverUi(pointer)) return;
-      this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy,this.state.survival?.sectors.length?.15:.55));
+      this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy,this.cameraMinimumZoom()));
     });
     for (const eventName of keyboardActionEvents) {
       this.input.keyboard?.on(eventName, (event: KeyboardEvent) => this.applyKeyboardAction(eventName, event.timeStamp));
@@ -231,6 +231,7 @@ class GameScene extends Phaser.Scene {
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips') {
     this.interaction = createRunInteractionState();
+    this.pendingSeed=undefined;this.pendingImport=undefined;
     this.input.resetPointers();
     const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed):createSceneRunStateForMission(missionId);
     if (!state) throw new Error(`Missing active mission: ${missionId}`);
@@ -476,7 +477,7 @@ class GameScene extends Phaser.Scene {
       { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
       { dx: pointer.x - this.interaction.panPointer.x, dy: pointer.y - this.interaction.panPointer.y },
       this.cameras.main.zoom,
-      this.state.survival?.sectors.length ? .15 : .55,
+      this.cameraMinimumZoom(),
     );
     this.cameras.main.setScroll(next.scrollX, next.scrollY);
     this.interaction.panPointer = { x: pointer.x, y: pointer.y };
@@ -705,7 +706,7 @@ class GameScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     const framing = this.interaction.cameraMode === 'overview'
-      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom,this.state.survival?.sectors.length?.15:.55)
+      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom,this.cameraMinimumZoom())
       : createStartFraming(this.state, layout.defaultZoom,layout.map);
     camera.setZoom(framing.zoom);
     camera.centerOn(framing.center.x, framing.center.y);
@@ -778,7 +779,7 @@ class GameScene extends Phaser.Scene {
     const center = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
 
     if (this.interaction.previousPinchDistance > 0) {
-      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.interaction.previousPinchDistance, distance,this.state.survival?.sectors.length?.15:.55));
+      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.interaction.previousPinchDistance, distance,this.cameraMinimumZoom()));
     }
 
     if (this.interaction.previousPinchCenter) {
@@ -786,6 +787,7 @@ class GameScene extends Phaser.Scene {
         { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
         { dx: center.x - this.interaction.previousPinchCenter.x, dy: center.y - this.interaction.previousPinchCenter.y },
         this.cameras.main.zoom,
+        this.cameraMinimumZoom(),
       );
       this.cameras.main.setScroll(next.scrollX, next.scrollY);
     }
@@ -796,10 +798,14 @@ class GameScene extends Phaser.Scene {
     return true;
   }
 
+  private cameraMinimumZoom() {
+    return this.state.tiles.length > 20 || this.state.tiles[0].length > 20 ? 0.15 : 0.55;
+  }
+
   private zoomAt(screenX: number, screenY: number, zoom: number) {
     this.interaction.cameraMode = 'manual';
     const camera = this.cameras.main;
-    const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom,this.state.survival?.sectors.length?.15:.55);
+    const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom,this.cameraMinimumZoom());
     camera.setZoom(next.zoom).setScroll(next.scrollX, next.scrollY);
   }
 
@@ -831,7 +837,7 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
-    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes,{box:boxPoint(this.state),entries:boardForState(this.state).entries});
+    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),createViewportLayout(this.scale.width,this.scale.height).sidebar?0:Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes,{box:boxPoint(this.state),entries:boardForState(this.state).entries});
     for (const button of this.touchButtons) {
       const id = button.getData('controlId');
       const pending = id === 'wave' && this.interaction.waveStartConfirmationPending || id === 'reset' && this.interaction.resetConfirmationPending;
@@ -1137,7 +1143,7 @@ class GameScene extends Phaser.Scene {
   }
   private restoreSurvivalCheckpoint(text:string) {
     const restored=restoreCheckpoint(text);if(!restored.ok){this.showSavedRun(restored.message);return;}
-    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();
+    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.pendingSeed=undefined;this.pendingImport=undefined;
     this.state={...restored.state,missionId:'rumor-economy',nextCreatureId:restored.nextCreatureId,message:'Checkpoint restored. Interrupted raids restart from preparation. Inspect the same offers and party before WAVE.'};
     this.runtimeClock=restored.clock;this.runtimeClock.lastUpdatedAtMs=performance.now();
     for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);

@@ -1,4 +1,5 @@
-import { boxPoint, primaryEntry } from '../simulation/board';
+import { previewEntry } from '../simulation/survivalPlanner';
+import { boxPoint } from '../simulation/board';
 import type { Tile } from '../gameLogic';
 import { clampCameraZoom } from '../gameLogic';
 import { tileToScreen } from '../iso/coordinates';
@@ -7,12 +8,12 @@ import type { GameState } from '../simulation/state';
 
 /** Start close to the first encounter; explicit Fit remains a full playable-map overview. */
 export function createStartFraming(state: GameState, preferredZoom: number, viewport:{width:number;height:number}) {
-  const route = findHeroPath({ ...state, wave:state.wave+1 },{kind:'fighter'},primaryEntry(state),boxPoint(state));
-  const point = route[Math.min(4,Math.max(0,route.length-1))] ?? primaryEntry(state);
+  const route = findHeroPath({ ...state, wave:state.wave+1 },{kind:'fighter'},previewEntry(state),boxPoint(state));
+  const point = route[Math.min(4,Math.max(0,route.length-1))] ?? previewEntry(state);
   const center = tileToScreen(point,{tileWidth:58,tileHeight:30,originX:0,originY:88});
-  const entry=tileToScreen(primaryEntry(state),{tileWidth:58,tileHeight:30,originX:0,originY:88});
+  const entry=tileToScreen(previewEntry(state),{tileWidth:58,tileHeight:30,originX:0,originY:88});
   return { center:{
-    x:Math.min(center.x,entry.x+viewport.width/(2*preferredZoom)-48),
+    x:Math.max(entry.x-viewport.width/(2*preferredZoom)+48,Math.min(center.x,entry.x+viewport.width/(2*preferredZoom)-48)),
     y:Math.min(center.y+25,entry.y-54+(viewport.height/2-64)/preferredZoom),
   },zoom:preferredZoom };
 }

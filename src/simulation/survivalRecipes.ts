@@ -55,9 +55,10 @@ export function runSurvivalRecipe(
   const execute = (command: PlacementCommand) => {
     if (!validatePlacement(state, command).ok) return false;
     const result = applyUnlockedGameCommand(state, command, survivalMission.initialUnlockedActions, {
-      entityId: `survival-${nextId++}`,
+      entityId: `rat-${nextId}`,
     });
     if (!result.ok) throw new Error(result.message);
+    if(result.placedCreature)nextId++;
     actions.push({ wave: state.wave, command,...(result.placedCreature?{createdId:result.placedCreature.id}:{}) });
     settle();
     return true;

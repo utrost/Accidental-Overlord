@@ -54,3 +54,8 @@ describe('post-wave dialogue view model', () => {
     expect(inspectorLines).toContain('2. Tap RAT or GUARD on the exit route, because filed paperwork still must escape.');
   });
 });
+
+it('keeps extended survival planning to a small handle instead of covering the compact map',async()=>{
+ const {createSurvivalRun}=await import('../simulation/survivalRun');const state=createSurvivalRun('turnips');state.phase='wave-complete';state.wave=30;state.survival!.extended=true;
+ const lines=createPostWaveDialogueLines(state,{compact:true});expect(lines).toHaveLength(1);expect(lines[0]).toContain('PLAN');
+});
