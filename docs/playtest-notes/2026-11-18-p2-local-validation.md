@@ -2,6 +2,10 @@
 
 The four-hour local pass implements the available P2 work from [tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1). [The issue status table](../p2-implementation-status.md) maps 19 locally implemented items, including the retained #13 capacity prerequisite, to behavior and verification. [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains **unfulfilled**: the user confirmed that no physical phone or fresh player is available. Its [protocol and evidence form](../chapter-1-device-study.md) are ready. No public/Alice upload, push, or GitHub issue closure occurred.
 
+## Repository handoff
+
+After the local pass, the user authorized documenting, committing, pushing, and merging the complete P1/P2 stack into `main`. The integration includes the P1 runtime fixes and P2 implementation, tests, tooling, and retained evidence. The no-push statement above describes the completed local pass; this later authorization covers repository publication. Public/Alice deployment remains deferred, and neither the physical-phone/fresh-player study (#34) nor the public-host release (#15) is claimed complete. The retained local preview continues to serve the exact tested artifact below; merging the source does not replace or deploy it.
+
 ## Tested build
 
 The clean code revision is `bae54fe6176308b63a79a61a000443dba4b66797` on local branch `feat/p2-local-pass`. The retained artifact is `.tmp/releases/p2-release`, served on loopback at `http://127.0.0.1:5194/overlord/`. Its [manifest](2026-11-18-p2-browser/release-manifest.json) identifies artifact `8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d`. Later documentation/evidence/tooling commits do not replace these tested bytes.
