@@ -1,0 +1,211 @@
+{
+  "revision": "0274b01e06a6340a628c96bee78322c6288706e8",
+  "dirty": false,
+  "artifactId": "48748b4d6e3e1c44624512bbd60b12d822befb4a20321ce889dd3bf28d9df57d",
+  "verified": [
+    {
+      "path": "version.json",
+      "cacheBusted": false,
+      "sha256": "3cebdd8c8ee87c55578024648cdfda53478d8656a4b89e87c682f9a912b50dba",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": false,
+      "sha256": "32e73f788a38e5c168976b9721c1d08c2d2b76510ea494abe2ce992b18a14b33",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/reference.html",
+      "cacheBusted": false,
+      "sha256": "2153c1e64eba8388732ff206137be5b5acc2c7af9cb2b085b97ba3659b0dec5a",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-C6vFWGgF.js",
+      "cacheBusted": false,
+      "sha256": "63546e10510a5965b5e1be4fe6bb6e0533daf1a07363e9de92264a0ffa79476e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-_L8um-sk.css",
+      "cacheBusted": false,
+      "sha256": "44f350c211bf4db6ad941537711c1da38c27a0a2b851f65be4ddd5ef6b217743",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": false,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": false,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": false,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": false,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": false,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": false,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": false,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fighter-v1.png",
+      "cacheBusted": false,
+      "sha256": "3d5b975c710568fb33f9d0a06d1a316b1edadbeab0bee33c85ff1f696232ec76",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/rat-v1.png",
+      "cacheBusted": false,
+      "sha256": "13afe7c4c9f6004a10aa8b19f58d0e8cc53d696626077e7dfff0553858e8c1fe",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/thief-v1.png",
+      "cacheBusted": false,
+      "sha256": "55c5fc231fa58568ae83762d00e6a49a0cf6bed6da900d6fdaaab2bed5a5c517",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/turnip-crate-v1.png",
+      "cacheBusted": false,
+      "sha256": "b675d5b1449fa74ad3ac736824b5a9932ecc2b84bab416bf25e2b8355aeaa8c2",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": false,
+      "sha256": "8fa1934bdbe95288aa10ad7927f69e4a087467ec769f6da9acca82961ab3a58c",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "version.json",
+      "cacheBusted": true,
+      "sha256": "3cebdd8c8ee87c55578024648cdfda53478d8656a4b89e87c682f9a912b50dba",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": true,
+      "sha256": "32e73f788a38e5c168976b9721c1d08c2d2b76510ea494abe2ce992b18a14b33",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/reference.html",
+      "cacheBusted": true,
+      "sha256": "2153c1e64eba8388732ff206137be5b5acc2c7af9cb2b085b97ba3659b0dec5a",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-C6vFWGgF.js",
+      "cacheBusted": true,
+      "sha256": "63546e10510a5965b5e1be4fe6bb6e0533daf1a07363e9de92264a0ffa79476e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-_L8um-sk.css",
+      "cacheBusted": true,
+      "sha256": "44f350c211bf4db6ad941537711c1da38c27a0a2b851f65be4ddd5ef6b217743",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": true,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": true,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": true,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": true,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": true,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": true,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": true,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fighter-v1.png",
+      "cacheBusted": true,
+      "sha256": "3d5b975c710568fb33f9d0a06d1a316b1edadbeab0bee33c85ff1f696232ec76",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/rat-v1.png",
+      "cacheBusted": true,
+      "sha256": "13afe7c4c9f6004a10aa8b19f58d0e8cc53d696626077e7dfff0553858e8c1fe",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/thief-v1.png",
+      "cacheBusted": true,
+      "sha256": "55c5fc231fa58568ae83762d00e6a49a0cf6bed6da900d6fdaaab2bed5a5c517",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/turnip-crate-v1.png",
+      "cacheBusted": true,
+      "sha256": "b675d5b1449fa74ad3ac736824b5a9932ecc2b84bab416bf25e2b8355aeaa8c2",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": true,
+      "sha256": "8fa1934bdbe95288aa10ad7927f69e4a087467ec769f6da9acca82961ab3a58c",
+      "cacheControl": "no-store"
+    }
+  ]
+}

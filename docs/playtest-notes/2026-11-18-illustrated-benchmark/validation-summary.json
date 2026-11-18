@@ -1,0 +1,20 @@
+{
+  "revision": "0274b01e06a6340a628c96bee78322c6288706e8",
+  "dirty": false,
+  "artifactId": "48748b4d6e3e1c44624512bbd60b12d822befb4a20321ce889dd3bf28d9df57d",
+  "vitestTests": 568,
+  "vitestFiles": 82,
+  "releaseTests": 8,
+  "normalBrowserChecks": 59,
+  "reducedMotionChecks": 42,
+  "nativeRecipes": 17,
+  "nativeCommands": 187,
+  "nativeWaves": 86,
+  "servedResponses": 34,
+  "benchmarkViews": 8,
+  "visualViews": 19,
+  "hudLayouts": 9,
+  "physicalDevice": false,
+  "humanEvidence": false,
+  "deployment": "loopback only"
+}

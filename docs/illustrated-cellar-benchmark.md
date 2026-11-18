@@ -10,6 +10,8 @@ The fixture starts with Hold 20's actual budget and pays for every dig, room, Gu
 
 Open `/overlord/art/reference.html` for the [compact reference sheet](../public/art/reference.html). The sheet includes the four cutouts, world-frame sizes, palette, grounding, and interface targets. [Sources, exact prompts, anchors, and provenance](art-sources/README.md) are retained in the repository.
 
+[Validation and before/after captures](playtest-notes/2026-11-18-illustrated-benchmark.md) pin the clean artifact, ordinary campaign replay, and evidence limits.
+
 ## Selected treatment
 
 - **Shapes and materials:** chunky silhouettes, warm worn soil, moss-grey stone, rough timber, pale leafy turnips, teal village clothing, and plum inhabitants. The entrance gains a roof, small lantern, and restrained warm glow. Straw beds use rounded nests and occupancy blankets.

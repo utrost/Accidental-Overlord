@@ -1,0 +1,1246 @@
+{
+  "capturedAt": "2026-11-18T09:16:06.808908+00:00",
+  "appUrl": "http://127.0.0.1:5196/overlord/",
+  "revision": "0274b01e06a6340a628c96bee78322c6288706e8",
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "evidenceType": "automated staged presentation fixtures and untouched starting layouts",
+  "deviceEvidence": false,
+  "captures": [
+    {
+      "file": "family-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "grayscale": false,
+      "zoom": 0.7190569744597249
+    },
+    {
+      "file": "family-390x844-grayscale.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "grayscale": true,
+      "zoom": 0.7190569744597249
+    },
+    {
+      "file": "starting-layout-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "family-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "grayscale": false,
+      "zoom": 1.3
+    },
+    {
+      "file": "family-1440x900-grayscale.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "grayscale": true,
+      "zoom": 1.3
+    },
+    {
+      "file": "starting-layout-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "fixture": false,
+      "zoom": 1.3
+    },
+    {
+      "file": "family-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "grayscale": false,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "family-844x390-grayscale.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "grayscale": true,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "starting-layout-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "fixture": false,
+      "zoom": 0.587012987012987
+    },
+    {
+      "file": "family-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "grayscale": false,
+      "zoom": 0.55
+    },
+    {
+      "file": "family-320x568-grayscale.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "grayscale": true,
+      "zoom": 0.55
+    },
+    {
+      "file": "starting-layout-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "fixture": false,
+      "zoom": 0.55
+    },
+    {
+      "file": "layout-root-cellar-allegedly-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "root-cellar-allegedly",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-visible-wealth-was-a-mistake-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "visible-wealth-was-a-mistake",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-suspicious-floor-technology-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "suspicious-floor-technology",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-municipal-dungeon-rating-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "municipal-dungeon-rating",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-door-with-aspirations-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "door-with-aspirations",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-known-nuisance-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "known-nuisance",
+      "zoom": 0.8672985781990521
+    },
+    {
+      "file": "layout-hold-20-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "fixture": false,
+      "missionId": "hold-20",
+      "zoom": 0.811529933481153
+    }
+  ],
+  "nativeSelectedStartingLayouts": [
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "root-cellar-allegedly",
+      "phase": "preparing",
+      "resources": {
+        "loot": 18,
+        "materials": 0,
+        "rumor": 0
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "visible-wealth-was-a-mistake",
+      "phase": "preparing",
+      "resources": {
+        "loot": 20,
+        "materials": 4,
+        "rumor": 4
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "suspicious-floor-technology",
+      "phase": "preparing",
+      "resources": {
+        "loot": 18,
+        "materials": 7,
+        "rumor": 6
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "municipal-dungeon-rating",
+      "phase": "preparing",
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 11
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "door-with-aspirations",
+      "phase": "preparing",
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 8
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 11,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 11,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "known-nuisance",
+      "phase": "preparing",
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "wave": 0
+    },
+    {
+      "creatures": 0,
+      "floor": [
+        {
+          "col": 0,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 1,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 2,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 3,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 4,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 5,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 6,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 7,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 0
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 11,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 12,
+          "kind": "dug",
+          "row": 1
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 12,
+          "kind": "dug",
+          "row": 2
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 11,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 12,
+          "kind": "dug",
+          "row": 3
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 4
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 5
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 6
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 7
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 8
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 9
+        },
+        {
+          "col": 8,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 9,
+          "kind": "dug",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "heart",
+          "row": 10
+        },
+        {
+          "col": 10,
+          "kind": "dug",
+          "row": 11
+        }
+      ],
+      "heartHp": 20,
+      "heroes": 0,
+      "missionId": "hold-20",
+      "phase": "preparing",
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "wave": 0
+    }
+  ]
+}

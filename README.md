@@ -29,7 +29,7 @@ npm run playtest:report -- .tmp/balance.md --json .tmp/replays.json
 | Need | Current document |
 |---|---|
 | Implementation status and limits | [Current prototype](docs/current-prototype.md) |
-| Tested local build, screenshots, and evidence | [P2 validation record](docs/playtest-notes/2026-11-18-p2-local-validation.md) |
+| Tested local build, screenshots, and evidence | [Illustrated benchmark validation](docs/playtest-notes/2026-11-18-illustrated-benchmark.md) |
 | Work sequence and remaining exit criteria | [Roadmap](docs/roadmap.md) |
 | How to play | [Player guide](docs/player-guide.md) |
 | Exact implemented rules | [Mechanics reference](docs/current-mechanics-reference.md) |

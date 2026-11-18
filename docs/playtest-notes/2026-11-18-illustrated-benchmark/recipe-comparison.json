@@ -1,0 +1,29 @@
+{
+  "baselineRevision": "624e947fe8477dc9829a34c60616c12b8047a331",
+  "baselineDirty": true,
+  "finalRevision": "0274b01e06a6340a628c96bee78322c6288706e8",
+  "finalDirty": false,
+  "comparedField": "runs (full recipe transcripts, no omitted fields)",
+  "equal": true,
+  "baselineSha256": "c946481ae6ba0ce764fb525be023b3dae725b49dd71891c30b04aee5fba934e4",
+  "finalSha256": "c946481ae6ba0ce764fb525be023b3dae725b49dd71891c30b04aee5fba934e4",
+  "recipeIds": [
+    "undefended",
+    "first-wave-recipe",
+    "staged-defense",
+    "trap-heavy",
+    "treasury-heavy",
+    "visible-wealth-undefended",
+    "visible-wealth-guarded",
+    "suspicious-floor-success",
+    "suspicious-floor-ignored-rearm",
+    "municipal-rating-intercepted",
+    "municipal-rating-paperwork-escaped",
+    "door-delay-success",
+    "door-delay-no-door-control",
+    "known-nuisance-success",
+    "known-nuisance-neglected-paperwork",
+    "hold-20-staged-proof",
+    "hold-20-neglected-control"
+  ]
+}
