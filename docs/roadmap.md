@@ -1,6 +1,6 @@
 # Active Roadmap
 
-Updated 2026-11-18. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its issue checkboxes are external status and have not been changed during this local implementation pass. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
+Updated 2026-11-18. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its checklists now reflect merged implementation, with physical-phone/player evidence #34 and public release #15 remaining. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
 
 ## 1. Retain the runtime hardening
 
@@ -21,9 +21,9 @@ Exit: keep legal command replay identical at 30/60/120 FPS and after recoverable
 
 Local automated exit met: full quality gate, updated legal balance/control report, all 17 native recipes including normal-clock Hold 20, bounded reset lifecycle, phone-size/desktop/short-landscape visual proof, clean retained artifact, and actual local rollback. The [P2 validation record](playtest-notes/2026-11-18-p2-local-validation.md) pins these checks. This establishes local implementation/automation; the next human/device exit below remains unfulfilled.
 
-## 3. Expand the illustrated graphics benchmark
+## 3. Retain the integrated illustrated family
 
-[Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) completes #39; the [six-character family](character-family.md) completes #42 with a size/silhouette sheet and small game exports. The [five-improvement pass](playability-pass.md) implements terrain/room detailing (#40/#43), close framing and optional follow (#41), procedural motion (#45), consolidated planning (#48) and later-mission supplies (#49). Retain these with clean local browser/timed-motion evidence and all 23 legal recipes. Full interface treatment #44 remains separate work.
+[Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) completes #39; the [six-character family](character-family.md) completes #42 with a size/silhouette sheet and small game exports. The [five-improvement pass](playability-pass.md) implements terrain/room detailing (#40/#43), close framing and optional follow (#41), procedural motion (#45), consolidated planning (#48) and later-mission supplies (#49). The [rural interface family](rural-interface.md) implements #44 across HUD, controls, inspection, planning, selection, introductions, recaps and results. Retain the integrated family with clean local viewport/focus/input/lifecycle proof and all 23 legal recipes. Human/device observations remain the next unfulfilled exit.
 
 ## 4. Obtain unavailable player/device evidence
 

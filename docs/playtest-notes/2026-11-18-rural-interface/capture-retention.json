@@ -1,0 +1,94 @@
+{
+  "note": "Raw proof JSON is unchanged. Only the listed screenshots are checked in; all generated captures remain in .tmp/interface-44 and can be regenerated with the documented script. Unlisted capture names in raw proofs do not identify checked-in images.",
+  "proofs": {
+    "before": {
+      "generatedCaptures": 60,
+      "retainedCaptures": [
+        "maintenance-320x568.png",
+        "combat-320x568.png",
+        "maintenance-390x844.png",
+        "combat-390x844.png",
+        "maintenance-844x390.png",
+        "combat-844x390.png",
+        "maintenance-1440x900.png",
+        "combat-1440x900.png",
+        "maintenance-700x720.png",
+        "combat-700x720.png",
+        "maintenance-1024x768.png",
+        "combat-1024x768.png",
+        "maintenance-1280x600.png",
+        "combat-1280x600.png",
+        "selector-390x844.png",
+        "selector-1440x900.png"
+      ],
+      "rawProofSha256": "8c3c9910f4325a9f08eb5e86d274aec6d4317b18d2898dbf44557204cda18456"
+    },
+    "after": {
+      "generatedCaptures": 76,
+      "retainedCaptures": [
+        "maintenance-320x568.png",
+        "combat-320x568.png",
+        "maintenance-390x844.png",
+        "combat-390x844.png",
+        "maintenance-844x390.png",
+        "combat-844x390.png",
+        "maintenance-1440x900.png",
+        "combat-1440x900.png",
+        "maintenance-700x720.png",
+        "combat-700x720.png",
+        "maintenance-1024x768.png",
+        "combat-1024x768.png",
+        "maintenance-1280x600.png",
+        "combat-1280x600.png",
+        "selector-390x844.png",
+        "selector-1440x900.png",
+        "planning-390x844.png",
+        "planning-1440x900.png",
+        "inspection-390x844.png",
+        "inspection-1440x900.png",
+        "recap-390x844.png",
+        "recap-1440x900.png",
+        "result-390x844.png",
+        "result-1440x900.png",
+        "planning-focus-390x844.png",
+        "confirmation-320x568.png",
+        "confirmation-390x844.png",
+        "info-audio-390x844.png",
+        "supplies-390x844.png",
+        "supplies-844x390.png",
+        "supplies-disabled-focus-390x844.png",
+        "reset-confirmation-390x844.png",
+        "selected-hover-390x844.png",
+        "narrow-sidebar-large-values-700x720.png"
+      ],
+      "rawProofSha256": "136c6db7ecc70502aca758703297ed098415c60b17e26ea6a78a2801b4752018"
+    },
+    "reduced-interface": {
+      "generatedCaptures": 76,
+      "retainedCaptures": [
+        "maintenance-320x568.png",
+        "combat-844x390.png",
+        "planning-focus-390x844.png",
+        "supplies-disabled-focus-390x844.png"
+      ],
+      "rawProofSha256": "e90a65f40fbb2050ae692014e90d50d9c2f369e20d581cb54a3c1dd37ec74940"
+    },
+    "integration": {
+      "generatedCaptures": 62,
+      "retainedCaptures": [
+        "start-root-cellar-allegedly-390x844.png",
+        "start-visible-wealth-was-a-mistake-390x844.png",
+        "start-suspicious-floor-technology-390x844.png",
+        "start-municipal-dungeon-rating-390x844.png",
+        "start-door-with-aspirations-390x844.png",
+        "start-known-nuisance-390x844.png",
+        "start-hold-20-390x844.png",
+        "developed-focus-390x844.png",
+        "room-compositions-390x844.png",
+        "room-joined-390x844.png",
+        "room-compositions-1440x900.png"
+      ],
+      "rawProofSha256": "9e6261e02beb3e2f7e5c60716c0c6f97a318c4f20838def0c70bfffe12a6dfc2"
+    }
+  }
+}

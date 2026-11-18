@@ -21,18 +21,23 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   const canAttract = resolveRunUnlockedActions(mission, state).includes('place-lair');
   const choices = supplyPlansForMission(mission.id);
   const canChoose = state.phase === 'preparing' && state.wave === 0 && !state.supplyPlanId && choices.length > 0;
-  return {
-    title: 'Cellar objectives', subtitle: mission.title,
-    body: [
+  const sections = [
+    { title: 'Incident goal', lines: [
       `Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`,
       lessonGoalSummary(state, mission),
       goal.requiredForCompletion ? 'This survival goal completes the incident.' : 'Lesson mastery is optional and evaluated separately from survival.',
-      ...(preparing ? createPreparationPlan(state, mission).lines : []),
-      ...(canChoose ? ['Before wave one, choose supplies once or keep the current stores. Survival remains the goal; no choice is required.', ...choices.map(plan=>`${plan.label}: ${plan.tradeoff}`)] : state.supplyPlanId ? [`Supplies: ${choices.find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}. Locked for this run.`] : []),
-      ...(preparing ? [tutorial.line, createDefenseGuidanceView(state, mission), micro.title, ...micro.steps,
+    ] },
+    { title: 'Next wave & coverage', lines: preparing ? createPreparationPlan(state, mission).lines : [] },
+    { title: 'Supplies', lines: canChoose ? ['Before wave one, choose supplies once or keep the current stores. Survival remains the goal; no choice is required.', ...choices.map(plan=>`${plan.label}: ${plan.tradeoff}`)] : state.supplyPlanId ? [`Supplies: ${choices.find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}. Locked for this run.`] : [] },
+    { title: 'Field notes', lines: preparing ? [tutorial.line, createDefenseGuidanceView(state, mission), micro.title, ...micro.steps,
         createPrepRiskView(state, { compact, mission }).summary, ...(canAttract ? [attraction.summary, attraction.detail] : []),
-        preview.summary, preview.reason] : []),
-    ].filter(Boolean),
+        preview.summary, preview.reason] : [] },
+  ].map(section => ({ ...section, lines: section.lines.filter(Boolean) })).filter(section => section.lines.length);
+  return {
+    kind: 'planning' as const,
+    title: 'Cellar objectives', subtitle: mission.title,
+    sections,
+    body: sections.flatMap(section => section.lines),
     buttonLabel: 'RETURN TO THE CELLAR',
     actions: [...(preparing ? [{ id:'show-routes',label:'SHOW NEXT-WAVE ROUTES' }] : []),
       ...(canChoose ? [...choices.map(plan=>({ id:`supply:${plan.id}`,label:plan.label.toUpperCase(),disabled:state.resources.loot+plan.delta.loot<0||state.resources.materials+plan.delta.materials<0 })),{ id:'supply:keep-stores',label:'KEEP CURRENT STORES' }] : [])],

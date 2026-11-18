@@ -30,3 +30,4 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 - Tutorial-wave roles/mechanics get one-time absurd-humor splash cards before the wave starts; those cards must explain the concrete objective/consequence/counterplay, not just vibe.
 - Desktop HUD keeps concise status, lesson progress, and the actual next party above a separate shortcut legend. Full guidance/objectives open from Planning or O in a scrollable card; they are not permanently expanded blocks.
 - Compact post-wave planning text lives in a collapsible `Planning window`, separate from the HUD and aftermath banner.
+- The [rural interface family](rural-interface.md) owns shared forest/brass/parchment colors, serif headings, resource cards, rounded controls, checked selections, explicit confirmations and readable unavailable states. HTML cards group planning content and share focus/scroll behavior; canvas decorations stay within the protected UI bounds.

@@ -2,18 +2,20 @@ import Phaser from 'phaser';
 import { HEART, HERO_ENTRY } from '../gameLogic';
 import { tileToScreen, type IsoConfig } from '../iso/coordinates';
 import type { RunInteractionState } from '../ui/runInteraction';
+import type { InterfaceChrome } from './interfaceChrome';
+import { interfaceTheme } from '../ui/interfaceTheme';
 
 /** Fixed 44px controls; one owner, explicit teardown, no simulation responsibilities. */
 export class WorldTools {
   readonly plan: Phaser.GameObjects.Text;
   readonly view: Phaser.GameObjects.Text;
   constructor(scene: Phaser.Scene, onPlan: () => void, onView: () => void,
-    consume: (event: Phaser.Types.Input.EventData) => void) {
+    consume: (event: Phaser.Types.Input.EventData) => void, chrome: InterfaceChrome) {
     const button = (label: string, width: number, action: () => void) => {
-      const text = scene.add.text(0,0,label,{ fontFamily:'Arial',fontStyle:'bold',fontSize:'11px',color:'#f4e6c9',backgroundColor:'#24392bf2',align:'center',fixedWidth:width,fixedHeight:44,padding:{x:5,y:14} })
+      const text = scene.add.text(0,0,label,{ fontFamily:interfaceTheme.fonts.body,fontStyle:'bold',fontSize:'11px',color:interfaceTheme.colors.ink,align:'center',fixedWidth:width,fixedHeight:44,padding:{x:5,y:14} })
         .setScrollFactor(0).setDepth(10_002).setInteractive({ useHandCursor:true });
       text.on('pointerdown',(_p: Phaser.Input.Pointer,_x: number,_y: number,event: Phaser.Types.Input.EventData)=>{ consume(event);action(); });
-      scene.cameras.main.ignore(text);return text;
+      scene.cameras.main.ignore(text);chrome.track(text,'button');return text;
     };
     this.plan=button('PLAN',70,onPlan);this.view=button('VIEW',148,onView);
   }

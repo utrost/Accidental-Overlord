@@ -52,6 +52,8 @@ import { WorldTools } from './phaser/worldTools';
 import { applySupplyPlan } from './simulation/supplyPlans';
 import { EntityRenderer } from './phaser/entityRenderer';
 import { CellarHud } from './phaser/cellarHud';
+import { InterfaceChrome } from './phaser/interfaceChrome';
+import { installInterfaceTheme, interfaceTheme } from './ui/interfaceTheme';
 import { storybookAssets } from './phaser/storybookAssets';
 import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { createTouchTrayLayout } from './ui/touchTrayLayout';
@@ -70,6 +72,7 @@ class GameScene extends Phaser.Scene {
   private state = createSceneRunStateForMission(ACTIVE_MISSION_ID)!;
   private interaction = createRunInteractionState();
   private hud!: CellarHud;
+  private interfaceChrome!: InterfaceChrome;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
   private commandLegend!: Phaser.GameObjects.Text;
@@ -106,24 +109,28 @@ class GameScene extends Phaser.Scene {
 
     const compact = this.isCompact();
     this.hud = new CellarHud(this);
+    this.interfaceChrome = new InterfaceChrome(this);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
-      fontFamily: 'Arial, sans-serif', fontSize: compact ? '12px' : '14px', color: '#dbc392',
-      backgroundColor: '#1c2b24ee', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
+      fontFamily: interfaceTheme.fonts.body, fontSize: compact ? '12px' : '14px', color: interfaceTheme.colors.ink,
+      padding: { x: compact ? 10 : 14, y: compact ? 7 : 9 },
       wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
     }).setScrollFactor(0).setDepth(10_000);
     this.dialogue = this.add.text(10, compact ? 140 : 180, '', {
-      fontFamily: 'Arial, sans-serif', fontSize: compact ? '12px' : '14px', color: '#f5e6c8',
-      backgroundColor: '#344538ee', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
+      fontFamily: interfaceTheme.fonts.body, fontSize: compact ? '12px' : '14px', color: interfaceTheme.colors.ink,
+      padding: { x: compact ? 10 : 14, y: compact ? 8 : 10 },
       wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
       lineSpacing: compact ? 4 : 6,
     }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
     this.commandLegend = this.add.text(10, this.scale.height - 54, '', {
-      fontFamily: 'monospace', fontSize: '12px', color: '#f5e6c8',
-      backgroundColor: '#1d151ccc', padding: { x: 10, y: 7 },
+      fontFamily: interfaceTheme.fonts.body, fontSize: '12px', color: interfaceTheme.colors.muted,
+      padding: { x: 12, y: 8 },
       wordWrap: { width: this.uiWidth() - 20 },
       lineSpacing: 3,
     }).setScrollFactor(0).setDepth(10_000);
-    this.worldTools = new WorldTools(this, () => this.showLessonGoal(), () => this.showCameraControls(), event => this.consumeUiPointer(event));
+    this.interfaceChrome.track(this.banner, 'notice');
+    this.interfaceChrome.track(this.dialogue, 'planning');
+    this.interfaceChrome.track(this.commandLegend, 'legend');
+    this.worldTools = new WorldTools(this, () => this.showLessonGoal(), () => this.showCameraControls(), event => this.consumeUiPointer(event), this.interfaceChrome);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.worldTools?.destroy(); this.worldTools = undefined; });
     this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
       this.consumeUiPointer(event);
@@ -134,7 +141,7 @@ class GameScene extends Phaser.Scene {
         this.clearTitleOverlay();
         this.interaction.titleOverlayVisible = true;
         this.interaction.titleOverlayAction = 'prepare-wave';
-        this.presentModal({ title: 'Maintenance planning', subtitle: 'Prepare before starting the next wave.', body, buttonLabel: 'RETURN TO THE CELLAR' });
+        this.presentModal({ kind: 'planning', title: 'Maintenance planning', subtitle: 'Prepare before starting the next wave.', body, buttonLabel: 'RETURN TO THE CELLAR' });
         return;
       }
       this.interaction.postWaveDialogueCollapsed = !this.interaction.postWaveDialogueCollapsed;
@@ -677,7 +684,7 @@ class GameScene extends Phaser.Scene {
   private showCameraControls() {
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal({ title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
+    this.presentModal({ kind:'view',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
         this.reducedMotion ? 'Reduced motion: Focus fight recenters once without automatic movement.' : 'Follow fight is optional. Pan, zoom, inspection taps or choosing a construction tool stops following so the camera stays under your control.'],
       buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'}] });
@@ -693,7 +700,7 @@ class GameScene extends Phaser.Scene {
     this.uiCamera.setViewport(0, 0, layout.width, layout.height);
     const fontSize = layout.compact ? 12 : 14;
     for (const text of [this.banner, this.dialogue]) {
-      text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - 20);
+      text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - (layout.compact ? 20 : 28));
     }
     this.commandLegend.setWordWrapWidth(layout.width - 40);
     this.banner.setMaxLines(layout.compact ? layout.width < 356 ? 2 : 3 : 0);
@@ -776,6 +783,17 @@ class GameScene extends Phaser.Scene {
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
     this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes);
+    for (const button of this.touchButtons) {
+      const id = button.getData('controlId');
+      const pending = id === 'wave' && this.interaction.waveStartConfirmationPending || id === 'reset' && this.interaction.resetConfirmationPending;
+      const disabled = id === 'wave' && state.phase !== 'preparing' && state.phase !== 'wave-complete';
+      button.setData('interfaceState', pending ? 'pending' : disabled ? 'disabled' : button.getData('interfaceSelected') ? 'selected' : 'default');
+      if (button.input) button.input.enabled = !disabled;
+    }
+    this.banner.setData('interfaceState', this.interaction.waveStartConfirmationPending || this.interaction.resetConfirmationPending ? 'pending' : 'default');
+    this.touchHelper?.setText(this.interaction.resetConfirmationPending ? 'CONFIRM RESET · Tap RESET again to discard this cellar.'
+      : this.interaction.waveStartConfirmationPending ? 'CONFIRM WAVE · Tap WAVE again to welcome the visitors.' : this.touchHelper.getData('helperText'));
+    this.interfaceChrome.render();
   }
 
   private toggleAudio() {
@@ -829,15 +847,16 @@ class GameScene extends Phaser.Scene {
     const actionCount = tray.actions.length;
     const layout = createTouchTrayLayout(this.uiWidth(), this.scale.height, actionCount, tray.tabs.length);
     this.touchHelper = this.add.text(10, layout.helperY, tray.helper, {
-      fontFamily: 'Arial, sans-serif',
+      fontFamily: interfaceTheme.fonts.body,
       fontSize: '11px',
-      color: '#dbc392',
-      backgroundColor: '#24362dee',
-      padding: { x: 6, y: 4 },
+      color: interfaceTheme.colors.ink,
+      padding: { x: 9, y: 4 },
       fixedWidth: this.uiWidth() - 20,
       wordWrap: { width: this.uiWidth() - 32 },
     }).setScrollFactor(0).setDepth(10_001);
     this.touchHelper.setMaxLines(2);
+    this.touchHelper.setData('helperText', tray.helper);
+    this.interfaceChrome.track(this.touchHelper, 'helper');
     this.cameras.main.ignore(this.touchHelper);
 
     controls.forEach((control, index) => {
@@ -846,17 +865,18 @@ class GameScene extends Phaser.Scene {
       const bounds = actionRow ? layout.actions[rowIndex] : layout.tabs[rowIndex];
       const label = control.id === 'audio' ? (this.audioSettings.enabled ? 'MUTE' : 'UNMUTE') : control.label;
       const button = this.add.text(bounds.x, bounds.y, label, {
-        fontFamily: 'Arial, sans-serif',
+        fontFamily: interfaceTheme.fonts.body,
         fontStyle: 'bold',
         fontSize: control.label.length > 5 ? '10px' : '12px',
-        color: control.active ? '#1b2a20' : '#f4e7cb',
-        backgroundColor: control.active ? '#c4a46a' : '#314438',
+        color: interfaceTheme.colors.ink,
         padding: { x: 4, y: 12 },
         align: 'center',
         fixedWidth: bounds.width,
         fixedHeight: bounds.height,
       }).setScrollFactor(0).setDepth(10_001).setInteractive({ useHandCursor: true });
       button.setData('controlId', control.id);
+      button.setData('interfaceSelected', control.active);
+      this.interfaceChrome.track(button, 'button');
       this.cameras.main.ignore(button);
       button.on('pointerdown', (pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
         this.synchronizeRunAt(this.inputTime(pointer.event.timeStamp), true);
@@ -889,7 +909,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
 
-    this.presentModal(view);
+    this.presentModal({ ...view, kind: 'recap' });
   }
 
   private showMechanicIntroOverlay(wave: number) {
@@ -900,7 +920,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.titleOverlayAction = 'start-wave';
     this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
-    this.presentModal(view);
+    this.presentModal({ ...view, kind: 'intro' });
   }
 
   private showTitleOverlay(action: TitleOverlayAction) {
@@ -909,7 +929,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.titleOverlayAction = view.action;
     this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
-    this.presentModal(view);
+    this.presentModal({ ...view, kind: this.state.phase === 'run-won' || this.state.phase === 'game-over' ? 'result' : 'selector' });
   }
 
   private showLessonGoal() {
@@ -1002,6 +1022,7 @@ class GameScene extends Phaser.Scene {
     this.commandLegend?.setVisible(visible && !this.isCompact());
     this.touchButtons.forEach(button => button.setVisible(visible));
     this.touchHelper?.setVisible(visible);
+    this.interfaceChrome?.render();
   }
 
   private ensureAudioUnlocked() {
@@ -1071,4 +1092,9 @@ const config: Phaser.Types.Core.GameConfig = {
   scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH },
 };
 
-new Phaser.Game(config);
+installInterfaceTheme(document.documentElement);
+const game = new Phaser.Game(config);
+game.events.once(Phaser.Core.Events.READY, () => {
+  game.canvas.tabIndex = 0;
+  game.canvas.setAttribute('aria-label', 'Accidental Overlord cellar. D dig, R rat, I inspect, O planning, F view, M audio, Space confirm wave, C confirm reset.');
+});
