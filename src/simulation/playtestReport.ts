@@ -8,6 +8,7 @@ import { advanceRuntime, createRuntimeClock, runtimeOptionsForMission } from './
 import { runPlaytestWave, type PlaytestWaveSummary } from './playtestHarness';
 import { playtestRecipes, type PlaytestRecipe } from './playtestRecipes';
 import { createInitialGameState, type GameState } from './state';
+import { applySupplyPlan, type SupplyPlanResult } from './supplyPlans';
 
 export const PLAYTEST_SETTLE_SECONDS = 3;
 
@@ -21,6 +22,7 @@ export type PlaytestRecipeRun = {
   skippedReason?: string;
   commands: { wave: number; command: PlacementCommand; result: CommandResult }[];
   lesson?: LessonGoalView;
+  supplyChoice?: SupplyPlanResult;
 };
 
 export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7, frameSeconds = 0.35, settleSeconds = PLAYTEST_SETTLE_SECONDS): PlaytestRecipeRun {
@@ -39,6 +41,8 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
       skippedReason: `${mission.id} remains planned/non-playable until deterministic recipes are proven`,
     };
   }
+  const supplyChoice = recipe.supplyPlanId ? applySupplyPlan(state,mission.id,recipe.supplyPlanId) : undefined;
+  if(supplyChoice&&!supplyChoice.ok)throw new Error(`Rejected supply choice: ${recipe.id}: ${supplyChoice.message}`);
   const commands: PlaytestRecipeRun['commands'] = [];
   let nextCreatureId = 1;
   const execute = (command: PlacementCommand) => {
@@ -62,7 +66,7 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
     if (results.length > 0) afterWaveResults[summary.wave] = results;
   }
 
-  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase, commands, lesson: createLessonGoalView(state, mission) };
+  return { recipe, mission, setupResults, afterWaveResults, summaries, finalPhase: state.phase, commands, lesson: createLessonGoalView(state, mission),...(supplyChoice?{supplyChoice}: {}) };
 }
 
 export function runDefaultPlaytestRecipes(maxWaves?: number): PlaytestRecipeRun[] {
@@ -126,6 +130,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(),
 
     lines.push('', '### Command transcripts', '');
     for (const run of missionRuns) {
+      if(run.supplyChoice)lines.push(`Supply choice — ${run.supplyChoice.message}`,'');
       lines.push(`Lesson evaluation — ${run.recipe.label}: ${run.lesson?.achieved ? 'demonstrated' : 'not yet demonstrated'} (${run.lesson?.progress ?? 'not run'}). ${run.lesson?.requiredForCompletion ? 'Survival goal required.' : 'Optional mastery; Box survival determines completion.'}`, '');
       lines.push('<details>', `<summary>Command transcript: ${run.recipe.label} (${run.commands.length} attempts)</summary>`, '', '| After wave | Command | Result |', '|---:|---|---|');
       for (const entry of run.commands) {

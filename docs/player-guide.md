@@ -64,3 +64,9 @@ Check the actual ending and inspect the weak route. Replace lost defenders, avoi
 Hold 20 pauses for recaps after 5, 10, and 15. Returning from the card returns to maintenance; it does not automatically start combat. Twenty held is the endpoint. No campaign save, endless wave 100, or Chapter 2 is hidden behind the selector.
 
 The current automated results establish reproducible strategies and responsive browser layout. They do not establish how a new player understands the game or how it feels on a physical phone. [That study remains pending](chapter-1-device-study.md).
+
+## See the fight and plan ahead
+
+Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to fit the playable map, find the Entrance or Turnip Box, or follow combat. Following is optional; pan, zoom, inspect a tile or choose a building tool to take control again. Reduced motion uses a single focus action.
+
+PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. SHOW NEXT-WAVE ROUTES opens inspection. Coverage is guidance, not a guarantee that defenders survive. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md).

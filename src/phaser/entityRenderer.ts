@@ -4,6 +4,7 @@ type EntityBody = Phaser.GameObjects.Graphics | Phaser.GameObjects.Image;
 import { drawFighter, drawRat, drawThief, drawScout, drawInspector, drawGoblin } from './ruralArt';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { creatureDefinitions } from '../content/creatures';
+import { heroDefinitions } from '../content/heroes';
 import { createHeroIntentView } from '../ui/heroIntentView';
 import { creatureActivity, heroHealthMaximum } from '../ui/entityInspectionView';
 import type { CreatureKind, GameState, HeroState } from '../simulation/state';
@@ -11,6 +12,8 @@ import { tileDepth, tileToScreen, type IsoConfig } from '../iso/coordinates';
 import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './entityPresentation';
 import { pickInspectionTile, type InspectionHitTarget } from '../ui/entityHitTesting';
 import { SpriteRegistry } from './spriteRegistry';
+import { EntityMotion, type MotionAction } from './entityMotion';
+import type { SimEvent } from '../simulation/events';
 
 /** Bounded unit, movement, label and effect lifetime, independent of run ownership. */
 export class EntityRenderer {
@@ -21,6 +24,7 @@ export class EntityRenderer {
   private activityLabels = new Map<string, Phaser.GameObjects.Text>();
   private effects = new Set<Phaser.GameObjects.GameObject>();
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  readonly motion = new EntityMotion(this.reducedMotion);
   private owned = new Set<Phaser.GameObjects.GameObject>();
   constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
     private getState: () => GameState, private iso: IsoConfig) {}
@@ -49,6 +53,7 @@ export class EntityRenderer {
     return pickInspectionTile(point, targets, touchZoom ? 44 / touchZoom : 0);
   }
   clear() {
+    this.motion.clear();
     for (const tween of this.scene.tweens.getTweensOf([...this.owned])) {
       this.scene.tweens.remove(tween);
       tween.destroy();
@@ -68,6 +73,7 @@ export class EntityRenderer {
     const presentation = createHeroPresentationSpec(hero);
     const pos = this.tileToScreen(hero.row, hero.col);
     const sprite = this.createEntitySprite(pos.x, pos.y + presentation.sprite.yOffset, presentation.sprite);
+    sprite.setData('role',hero.kind);this.motion.register(sprite,hero.kind);
     sprite.setDepth(tileDepth(hero, presentation.sprite.depthOffset));
     this.uiCamera.ignore(sprite);
     const label = this.scene.add.text(pos.x, pos.y + presentation.label.yOffset, presentation.label.text, {
@@ -88,7 +94,7 @@ export class EntityRenderer {
     const pos = this.tileToScreen(row, col);
     const sprite = this.createEntitySprite(pos.x, pos.y + presentation.yOffset, presentation);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
-    if (!this.reducedMotion) this.scene.tweens.add({ targets: sprite, scaleX: sprite.scaleX * presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    sprite.setData('role',kind);this.motion.register(sprite,kind);
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
   }
@@ -114,6 +120,7 @@ export class EntityRenderer {
   }
 
   tweenEntityToTile(sprite: EntityBody, row: number, col: number, target: MovePresentationTarget) {
+    this.motion.move(sprite,this.scene.time.now);
     const presentation = createMovePresentationSpec(target);
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
@@ -151,6 +158,35 @@ export class EntityRenderer {
     g.lineStyle(2, 0xe3d7bb, .8).lineBetween(-6, -3, 6, 3);
     this.uiCamera.ignore(g);
     this.scene.tweens.add({ targets: g, alpha: 0, duration: this.reducedMotion ? 240 : 600, onComplete: () => g.destroy() });
+    if(sprite instanceof Phaser.GameObjects.Image && this.effects.size<12) {
+      const ghost=this.trackEffect(this.scene.add.image(sprite.x,sprite.y,sprite.texture.key)
+        .setOrigin(sprite.originX,sprite.originY).setDisplaySize(sprite.displayWidth,sprite.displayHeight).setDepth(sprite.depth).setAlpha(.65));
+      this.uiCamera.ignore(ghost);
+      this.scene.tweens.add({targets:ghost,alpha:0,angle:this.reducedMotion?0:25,duration:this.reducedMotion?160:280,onComplete:()=>ghost.destroy()});
+    }
+  }
+  act(id:string,action:MotionAction) {
+    const body=this.heroSprites.get(id)??this.ratSprites.get(id);
+    if(body)this.motion.play(body,action,this.scene.time.now);
+  }
+  damage(event:Extract<SimEvent,{type:'hero-damaged'|'creature-damaged'}>) {
+    const victim='heroId' in event?this.heroSprites.get(event.heroId):this.ratSprites.get(event.creatureId);
+    const attacker=event.attackerId?(this.heroSprites.get(event.attackerId)??this.ratSprites.get(event.attackerId)):undefined;
+    if(victim)this.motion.play(victim,'hurt',this.scene.time.now);
+    if(attacker) {
+      this.motion.play(attacker,'attack',this.scene.time.now);
+      if(this.effects.size<8) {
+        const to=victim??this.tileToScreen(event.at.row,event.at.col),role=attacker.getData('role');
+        const g=this.trackEffect(this.scene.add.graphics().setDepth(5500));this.uiCamera.ignore(g);
+        const x=(attacker.x+to.x)/2,y=(attacker.y+to.y)/2-15;
+        g.lineStyle(2,role==='rat'||role==='goblin'?0xd7bce9:0xffe3aa,.9);
+        if(role==='rat') {g.strokeEllipse(to.x,to.y-8,11,7);g.lineBetween(to.x-3,to.y-11,to.x-2,to.y-7);g.lineBetween(to.x+3,to.y-11,to.x+2,to.y-7);}
+        else if(role==='goblin') {g.lineBetween(attacker.x,attacker.y-12,to.x,to.y-12);g.strokeEllipse(to.x,to.y-12,8,5);}
+        else {g.beginPath().arc(x,y,13,-1.2,1.2,false).strokePath();g.lineBetween(x-7,y+6,x+8,y-8);}
+        this.scene.tweens.add({targets:g,alpha:0,duration:this.reducedMotion?90:180,onComplete:()=>g.destroy()});
+      }
+    }
+    this.hit(event.at.row,event.at.col,event.amount);
   }
   hit(row: number, col: number, amount: number) {
     if (this.effects.size >= 10) return;
@@ -171,6 +207,7 @@ export class EntityRenderer {
       const label = this.heroLabels.get(hero.id);
       label?.setText(hero.escaping ? `${marker.label} ↩` : marker.label);
       const combat = this.state.creatures.some(c => manhattanDistance(c, hero) <= 1);
+      sprite.setData('attackReadiness',combat&&!hero.escaping?Math.min(1,hero.progress/heroDefinitions[hero.kind].attackInterval):0);
       this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -57, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
       alive.add(`hero:${hero.id}`);
     }
@@ -180,6 +217,7 @@ export class EntityRenderer {
       if (!sprite) continue;
       const activity = creatureActivity(this.state, creature);
       sprite.setData('activity', activity);
+      sprite.setData('attackReadiness',this.state.heroes.some(hero=>manhattanDistance(hero,creature)<=1)?Math.max(0,1-creature.cooldown/creatureDefinitions[creature.kind].attackCooldown):0);
       this.healthBar(`creature:${creature.id}`, sprite, creature.hp, creatureDefinitions[creature.kind].hp,
         creature.kind === 'rat' ? -27 : -43, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
@@ -192,6 +230,7 @@ export class EntityRenderer {
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }
+    this.motion.update(this.scene.time.now);
   }
   private healthBar(key: string, sprite: EntityBody, hp: number, max: number, offset: number, highlighted: boolean) {
     let bar = this.bars.get(key);

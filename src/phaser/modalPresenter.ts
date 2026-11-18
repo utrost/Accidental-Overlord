@@ -8,11 +8,12 @@ export type ModalView = {
   eyebrow?: string;
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
+  actions?: { id: string; label: string; disabled?: boolean }[];
 };
 
 export type ModalHandle = { destroy(): void };
 
-export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () => void, onMission: (id: string) => void): ModalHandle {
+export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () => void, onMission: (id: string) => void, onAction?: (id: string) => void): ModalHandle {
   const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const backdrop = document.createElement('div');
   backdrop.className = 'game-modal-backdrop';
@@ -58,6 +59,13 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     });
     actions.append(button);
   }
+  for (const action of view.actions ?? []) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = action.label;
+    button.dataset.actionId = action.id; button.disabled = Boolean(action.disabled);
+    button.addEventListener('click', event => { event.stopPropagation(); onAction?.(action.id); });
+    actions.append(button);
+  }
   card.append(actions);
   const marker = document.createElement('small');
   marker.className = 'game-build-marker';
@@ -75,7 +83,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
       onActivate();
     }
     if (event.key === 'Tab') {
-      const focusable = [...actions.querySelectorAll('button')];
+      const focusable = [...actions.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) { event.preventDefault(); last?.focus(); }

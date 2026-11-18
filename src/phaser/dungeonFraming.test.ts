@@ -1,9 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { playableMissionDefinitions, createGameStateForMission } from '../simulation/missions';
 import { createViewportLayout } from '../ui/viewportLayout';
-import { createDungeonFraming } from './dungeonFraming';
+import { createDungeonFraming, createStartFraming } from './dungeonFraming';
+import { tileToScreen } from '../iso/coordinates';
+import { HERO_ENTRY } from '../gameLogic';
 
 describe('initial dungeon framing', () => {
+  it.each([[320,568],[390,844],[844,390],[1440,900]])('close start keeps the entry clear of map controls at %sx%s',(width,height)=>{
+    const layout=createViewportLayout(width,height);
+    const state=createGameStateForMission('known-nuisance')!;
+    const frame=createStartFraming(state,layout.defaultZoom,layout.map);
+    const entry=tileToScreen(HERO_ENTRY,{tileWidth:58,tileHeight:30,originX:0,originY:88});
+    expect(layout.map.width/2+(entry.x-31-frame.center.x)*frame.zoom).toBeGreaterThanOrEqual(8);
+    expect(layout.map.height/2+(entry.y-54-frame.center.y)*frame.zoom).toBeGreaterThanOrEqual(60);
+  });
   it.each([[320, 568], [390, 844], [844, 390], [1440, 900]])('shows every starting floor and its props at %sx%s', (width, height) => {
     const viewport = createViewportLayout(width, height);
     for (const mission of playableMissionDefinitions()) {

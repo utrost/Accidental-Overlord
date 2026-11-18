@@ -1,0 +1,15 @@
+{
+  "before": {
+    "revision": "bf95a578400bfad9906ebf75e032565085023d59",
+    "dirty": false
+  },
+  "after": {
+    "revision": "b77dce6134ccfe4b9f058a48072542efee83fe9b",
+    "dirty": false
+  },
+  "originalRecipes": 17,
+  "originalFullTranscriptsIdentical": true,
+  "newSupplyStrategies": 6,
+  "totalRecipes": 23,
+  "beforeAfterMotionActorHpIdentical": true
+}

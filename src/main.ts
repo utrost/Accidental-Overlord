@@ -46,7 +46,10 @@ import { createResetConfirmationPrompt, shouldRequestResetConfirmation } from '.
 import { createPostWaveDialogueLines } from './ui/postWaveDialogueView';
 import { createRunEndingView } from './ui/runEndingView';
 import { DungeonRenderer } from './phaser/dungeonRenderer';
-import { createDungeonFraming } from './phaser/dungeonFraming';
+import { createDungeonFraming, createStartFraming } from './phaser/dungeonFraming';
+import { chooseCameraFocus } from './phaser/cameraFocus';
+import { WorldTools } from './phaser/worldTools';
+import { applySupplyPlan } from './simulation/supplyPlans';
 import { EntityRenderer } from './phaser/entityRenderer';
 import { CellarHud } from './phaser/cellarHud';
 import { storybookAssets } from './phaser/storybookAssets';
@@ -73,6 +76,7 @@ class GameScene extends Phaser.Scene {
   private titleOverlay?: ModalHandle;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
   private touchButtons: Phaser.GameObjects.Text[] = [];
+  private worldTools?: WorldTools;
   private touchHelper?: Phaser.GameObjects.Text;
   private runtimeClock = createRuntimeClock();
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,6 +123,8 @@ class GameScene extends Phaser.Scene {
       wordWrap: { width: this.uiWidth() - 20 },
       lineSpacing: 3,
     }).setScrollFactor(0).setDepth(10_000);
+    this.worldTools = new WorldTools(this, () => this.showLessonGoal(), () => this.showCameraControls(), event => this.consumeUiPointer(event));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.worldTools?.destroy(); this.worldTools = undefined; });
     this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
       this.consumeUiPointer(event);
       if (!this.isCompact()) { this.showLessonGoal(); return; }
@@ -224,6 +230,7 @@ class GameScene extends Phaser.Scene {
 
   update(timeMs: number) {
     this.synchronizeRunAt(timeMs);
+    this.updateCameraFollow();
   }
 
   private synchronizeRunAt(timeMs: number, beforeInput = false) {
@@ -252,7 +259,7 @@ class GameScene extends Phaser.Scene {
 
   private isPointerOverUi(pointer: { x: number; y: number }): boolean {
     if (this.interaction.titleOverlayVisible) return true;
-    const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, ...this.touchButtons];
+    const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, this.worldTools?.plan, this.worldTools?.view, ...this.touchButtons];
     const regions = controls.filter((control): control is Phaser.GameObjects.Text | CellarHud => Boolean(control?.visible && control.text))
       .map(control => control.getBounds());
     return shouldBlockMapPointer(pointer, regions, this.interaction.pointerGestureConsumed);
@@ -300,6 +307,7 @@ class GameScene extends Phaser.Scene {
     }
 
     if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(point.x, point.y)) return;
+    if (this.interaction.mode === 'inspect') this.interaction.cameraMode = 'manual';
     const world = this.cameras.main.getWorldPoint(point.x, point.y);
     const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world, pointer.wasTouch ? this.cameras.main.zoom : undefined) : undefined) ?? this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
@@ -326,6 +334,7 @@ class GameScene extends Phaser.Scene {
     if (action.type === 'set-mode') this.setMode(action.mode);
     else if (action.type === 'spawn-hero') this.spawnHero();
     else if (action.type === 'show-objectives') this.showLessonGoal();
+    else if (action.type === 'show-camera') this.showCameraControls();
     else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom - 0.1);
@@ -420,6 +429,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
+    this.interaction.cameraMode = 'manual';
     cancelRunConfirmations(this.interaction);
     if (!this.interaction.panPointer) {
       this.interaction.panPointer = { x: pointer.x, y: pointer.y };
@@ -541,7 +551,7 @@ class GameScene extends Phaser.Scene {
     for (const event of events) {
       this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
       if (event.type === 'hero-damaged' || event.type === 'creature-damaged') {
-        this.entities.hit(event.at.row, event.at.col, event.amount);
+        this.entities.damage(event);
       } else if (event.type === 'hero-spawned') {
         const hero = this.state.heroes.find(candidate => candidate.id === event.heroId);
         if (hero) this.entities.createHeroPresentation(hero);
@@ -562,6 +572,7 @@ class GameScene extends Phaser.Scene {
           ? `Hero defeated by ${event.cause}. No loot recovered from the trap.`
           : `Hero defeated by ${event.cause}. +3 loot, +2 rumor.`;
       } else if (event.type === 'hero-fleeing') {
+        this.entities.act(event.heroId,'flee');
         this.entities.showAlert(event.at.row, event.at.col, 'FLEE');
         this.state.message = 'A badly hurt fighter is fleeing. Stop them before panic becomes rumor.';
       } else if (event.type === 'trap-triggered') {
@@ -575,15 +586,18 @@ class GameScene extends Phaser.Scene {
         this.redrawTiles();
         this.drawPathPreview();
       } else if (event.type === 'trap-disarmed') {
+        this.entities.act(event.heroId,'disarm');
         this.entities.showAlert(event.at.row, event.at.col, 'DISARM');
         this.state.message = 'Scout disarmed a Spike Trap and is running back to spread the story.';
         this.redrawTiles();
         this.drawPathPreview();
       } else if (event.type === 'evidence-inspected') {
+        this.entities.act(event.heroId,'file');
         this.entities.showAlert(event.at.row, event.at.col, 'FILED');
         this.state.message = `Inspector filed a citation. Rumor +${event.rumorDelta} now; stop the escape before it becomes official.`;
         this.drawPathPreview();
       } else if (event.type === 'loot-stolen') {
+        this.entities.act(event.heroId,'steal');
         if (event.amount > 0) this.entities.showAlert(event.from.row, event.from.col, 'STEAL');
         else this.entities.showAlert(event.from.row, event.from.col, '0');
         this.state.message = event.amount > 0
@@ -634,9 +648,39 @@ class GameScene extends Phaser.Scene {
     const layout = createViewportLayout(this.scale.width, this.scale.height);
     const camera = this.cameras.main;
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
-    const framing = createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom);
+    const framing = this.interaction.cameraMode === 'overview'
+      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom)
+      : createStartFraming(this.state, layout.defaultZoom,layout.map);
     camera.setZoom(framing.zoom);
     camera.centerOn(framing.center.x, framing.center.y);
+  }
+
+  private fitCamera() {
+    this.interaction.cameraMode = 'overview';
+    this.configureCamera();
+  }
+
+  private updateCameraFollow() {
+    if (this.interaction.cameraMode !== 'follow' || this.state.phase !== 'wave-active' || !this.state.heroes.length || this.interaction.titleOverlayVisible || this.input.manager.pointers.some(pointer=>pointer.isDown)) return;
+    const target = chooseCameraFocus(this.state, this.interaction.cameraFocusId);
+    if (!target) return;
+    this.interaction.cameraFocusId = target.id;
+    const sprite = this.entities.heroSprites.get(target.id) ?? this.entities.ratSprites.get(target.id);
+    const pos = sprite ?? this.tileToScreen(target.row,target.col);
+    const camera = this.cameras.main;
+    const center = camera.getWorldPoint(camera.x+camera.width/2,camera.y+camera.height/2);
+    // Time-based easing is presentation only; never alter or await simulation work.
+    const amount = 1-Math.exp(-Math.min(this.game.loop.delta,100)/180);
+    camera.centerOn(center.x+(pos.x-center.x)*amount,center.y+(pos.y-25-center.y)*amount);
+  }
+
+  private showCameraControls() {
+    cancelRunConfirmations(this.interaction);
+    this.clearTitleOverlay(); this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal({ title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
+      body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
+        this.reducedMotion ? 'Reduced motion: Focus fight recenters once without automatic movement.' : 'Follow fight is optional. Pan, zoom, inspection taps or choosing a construction tool stops following so the camera stays under your control.'],
+      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'}] });
   }
 
   private relayoutViewport(preserveCamera = false) {
@@ -645,6 +689,7 @@ class GameScene extends Phaser.Scene {
     const layout = createViewportLayout(this.scale.width, this.scale.height);
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     if (preserveCamera) camera.centerOn(center.x, center.y);
+    if (this.interaction.cameraMode === 'overview') this.configureCamera();
     this.uiCamera.setViewport(0, 0, layout.width, layout.height);
     const fontSize = layout.compact ? 12 : 14;
     for (const text of [this.banner, this.dialogue]) {
@@ -670,6 +715,7 @@ class GameScene extends Phaser.Scene {
     const p1 = this.input.pointer1;
     const p2 = this.input.pointer2;
     if (!p1?.isDown || !p2?.isDown) return false;
+    this.interaction.cameraMode = 'manual';
     cancelRunConfirmations(this.interaction);
 
     const distance = Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y);
@@ -695,6 +741,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private zoomAt(screenX: number, screenY: number, zoom: number) {
+    this.interaction.cameraMode = 'manual';
     const camera = this.cameras.main;
     const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom);
     camera.setZoom(next.zoom).setScroll(next.scrollX, next.scrollY);
@@ -728,6 +775,7 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
+    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes);
   }
 
   private toggleAudio() {
@@ -741,6 +789,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private setMode(mode: Mode) {
+    this.interaction.cameraMode = 'manual';
     if (this.touchPointersDown() > 0) cancelTouchMapGesture(this.interaction.touchGesture);
     const unlockedActions = this.currentUnlockedActions();
     if (!isModeUnlocked(mode, unlockedActions)) {
@@ -823,6 +872,7 @@ class GameScene extends Phaser.Scene {
         else if (action.type === 'reset') this.requestResetScene();
         else if (action.type === 'audio') this.toggleAudio();
         else if (action.type === 'goal') this.showLessonGoal();
+        else if (action.type === 'view') this.showCameraControls();
       });
       this.touchButtons.push(button);
     });
@@ -879,6 +929,27 @@ class GameScene extends Phaser.Scene {
       id => {
         this.synchronizeRunAt(performance.now(), true);
         if (this.titleOverlay === handle) this.startSelectedMission(id);
+      },
+      id => {
+        this.synchronizeRunAt(performance.now(),true);
+        if (this.titleOverlay !== handle) return;
+        if (id.startsWith('supply:')) {
+          const result=applySupplyPlan(this.state,this.state.missionId,id.slice(7));
+          this.state.message=result.message;
+          this.showLessonGoal();this.redrawTiles();this.updateHud();return;
+        }
+        this.clearTitleOverlay();
+        if (id === 'show-routes') this.setMode('inspect');
+        else if (id === 'camera:fit') this.fitCamera();
+        else if (id.startsWith('camera:')) {
+          this.setMode('inspect');
+          const target=id==='camera:entry'?HERO_ENTRY:id==='camera:box'?HEART:chooseCameraFocus(this.state) ?? HERO_ENTRY;
+          const pos=this.tileToScreen(target.row,target.col);
+          this.cameras.main.setZoom(this.isCompact()?1.25:1.55).centerOn(pos.x,pos.y-20);
+          this.interaction.cameraMode=id==='camera:follow'&&!this.reducedMotion?'follow':'manual';
+          this.interaction.cameraFocusId='id' in target && typeof target.id === 'string' ? target.id : undefined;
+        }
+        this.updateHud();
       });
     this.titleOverlay = handle;
   }
@@ -924,6 +995,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private setBackgroundHudVisible(visible: boolean) {
+    this.worldTools?.setVisible(visible);
     this.hud?.setVisible(visible);
     this.banner?.setVisible(visible);
     this.dialogue?.setVisible(visible && Boolean(this.dialogue.text));

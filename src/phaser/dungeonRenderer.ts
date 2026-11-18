@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
-import { drawCellarTile, drawCellarWall, drawTurnipCrate, drawVillageEntry, drawTreasury, drawLair, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
+import { drawCellarTile, drawCellarWall, drawTurnipCrate, drawVillageEntry, drawLair, drawRoomFloor, drawRoomFurniture, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
+import { createRoomComposition } from './roomComposition';
+import { createPreparationPlan } from '../ui/preparationPlan';
 import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { GameState } from '../simulation/state';
@@ -16,7 +18,8 @@ export class DungeonRenderer {
   readonly tileGraphics: Phaser.GameObjects.Graphics;
   readonly pathGraphics: Phaser.GameObjects.Graphics;
   readonly focusGraphics: Phaser.GameObjects.Graphics;
-  private beds = new Map<string, { prop: Phaser.GameObjects.Graphics; occupied: boolean }>();
+  private beds = new Map<string, { prop: Phaser.GameObjects.Graphics; occupied: boolean; variation:number }>();
+  private routeLabels: Phaser.GameObjects.Text[] = [];
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
     private getState: () => GameState, private getContext: () => RunInteractionState,
@@ -31,6 +34,7 @@ export class DungeonRenderer {
   private tileToScreen(row: number, col: number) { return tileToScreen({ row, col }, this.iso); }
   destroy() {
     this.clearTileSprites();
+    this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy();
   }
   redrawTiles() {
@@ -46,6 +50,7 @@ export class DungeonRenderer {
       mission: this.getMission(),
     });
     const terrain = createCellarTerrainPlan(this.state.tiles);
+    const furnishings = new Map(createRoomComposition(this.state.rooms).map(tile=>[`${tile.row},${tile.col}`,tile]));
     for (const { tile, variation } of terrain) {
       const pos = this.tileToScreen(tile.row, tile.col);
       drawCellarTile(this.tileGraphics, pos.x, pos.y, tile.kind, variation);
@@ -77,15 +82,16 @@ export class DungeonRenderer {
         const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
         this.uiCamera.ignore(prop); this.tileSprites.push(prop);
         if (room) {
-          this.drawDiamond(this.tileGraphics.fillStyle(room === 'treasury' ? 0x9b783d : 0x7f7650, .6).lineStyle(0, 0, 0), pos.x, pos.y, 54, 27);
+          const furnishing=furnishings.get(`${row},${col}`)!;
+          drawRoomFloor(this.tileGraphics,pos.x,pos.y,room,furnishing.variation);
           this.drawRoomBoundary(prop, row, col, room);
-          if (room === 'treasury') drawTreasury(prop, pos.x, pos.y);
-          else {
+          drawRoomFurniture(prop,pos.x,pos.y,furnishing.feature,furnishing.communal,furnishing.variation);
+          if (room === 'lair') {
             const occupied = this.state.creatures.some(c => c.row === row && c.col === col);
             const bed = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 181));
-            drawLair(bed, pos.x, pos.y, occupied);
+            drawLair(bed, pos.x, pos.y, occupied,furnishing.variation);
             this.uiCamera.ignore(bed); this.tileSprites.push(bed);
-            this.beds.set(`${row},${col}`, { prop: bed, occupied });
+            this.beds.set(`${row},${col}`, { prop: bed, occupied,variation:furnishing.variation });
           }
         }
         if (guardZone) {
@@ -166,7 +172,7 @@ export class DungeonRenderer {
       if (occupied === bed.occupied) continue;
       const [row, col] = key.split(',').map(Number);
       const pos = this.tileToScreen(row, col);
-      drawLair(bed.prop.clear(), pos.x, pos.y, occupied);
+      drawLair(bed.prop.clear(), pos.x, pos.y, occupied,bed.variation);
       bed.occupied = occupied;
     }
   }
@@ -179,6 +185,22 @@ export class DungeonRenderer {
 
   drawPathPreview() {
     this.pathGraphics.clear();
+    this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
+    const mission=this.getMission();
+    if(mission&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
+      const colors={fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
+      const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
+      for(const route of createPreparationPlan(this.state,mission).routes) {
+        if(route.path.length>1)this.drawPathLine(route.path,colors[route.kind],.7,-3-Object.keys(colors).indexOf(route.kind)*3,1.5+Object.keys(colors).indexOf(route.kind)*.5);
+        const key=`${route.target.row},${route.target.col}`,endpoint=endpoints.get(key)??{...route.target,roles:[],objective:route.objective};
+        endpoint.roles.push(route.kind.toUpperCase());endpoints.set(key,endpoint);
+      }
+      for(const endpoint of endpoints.values()) {
+        const pos=this.tileToScreen(endpoint.row,endpoint.col);
+        const label=this.scene.add.text(pos.x,pos.y-35,`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',align:'center',wordWrap:{width:110,useAdvancedWrap:true},padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
+        this.uiCamera.ignore(label);this.routeLabels.push(label);
+      }
+    }
     const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, HERO_ENTRY, HEART);
     if (path.length >= 2) {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);

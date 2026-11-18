@@ -18,7 +18,12 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] Open Vite's printed URL (normally `http://localhost:5173/overlord/`) or the retained loopback artifact at `http://127.0.0.1:5194/overlord/`.
 - [ ] All seven selector actions remain reachable; content scrolls without overlapping buttons. Record the build marker.
 - [ ] Dismiss with a native button or Space. That activation does not also start a wave or modify the map.
-- [ ] Entry, starting route, Box, and authored pockets are visible at initial framing. Pan/zoom remains available for expansion.
+- [ ] Start close to the first encounter. VIEW/F finds Entrance and Box; Fit shows all playable terrain. Follow is opt-in and stops after manual input; rotation preserves deliberate pan/zoom. INFO → VIEW remains reachable when the planning panel fills the map.
+
+- [ ] PLAN/O shows actual next-wave routes, coverage gaps, resource budget and rearming costs; SHOW ROUTES enters inspection without spending.
+- [ ] Missions 4–6 supply trades pay their stated costs once before wave one, reject late/unaffordable choices, reset cleanly and agree with pressure previews/results. Current stores remain valid.
+- [ ] Connected Treasury/Lair single cells, strips, L shapes and joining tiles recompose deterministically; actual occupied beds and shared trap/Guard states remain readable.
+- [ ] Timed locomotion/attack/recoil/specialist/death sequences remain bounded; reduced motion preserves information and has no automatic camera following.
 
 ## Mission contracts
 

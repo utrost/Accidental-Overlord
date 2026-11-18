@@ -57,6 +57,18 @@ export function drawCellarWall(g: G, x: number, y: number, side: 'north' | 'west
   const a: ArtPoint = side === 'north' ? [x, y - 14] : [x - 28, y];
   const b: ArtPoint = side === 'north' ? [x + 28, y] : [x, y - 14];
   const h = 15 + variation % 3;
+  if (variation % 5 === 0) {
+    // Sparse back-edge supports and warm static light; never occupy navigable ground.
+    const bx=(a[0]+b[0])/2,by=(a[1]+b[1])/2;
+    timber(g,bx-2,by-28,5,24);
+    for(let ring=3;ring>0;ring--)g.fillStyle(0xe4b85d,.025).fillEllipse(bx,by-17,ring*15,ring*10);
+    g.fillStyle(0xf7d98b).fillRoundedRect(bx-2,by-20,4,6,1);
+  }
+  if (variation % 4 === 1) {
+    const rx=a[0]+5,ry=a[1]-h;
+    line(g,[[rx,ry-4],[rx+4,ry+3],[rx+1,ry+8]],0x6c4c32,1.5);
+    line(g,[[rx+4,ry+3],[rx+9,ry+6]],0x9b7850,1);
+  }
   polygon(g, [a, b, [b[0], b[1] - h], [a[0], a[1] - h]], side === 'north' ? 0x5c614a : 0x74755a);
   line(g, [[a[0], a[1] - h], [b[0], b[1] - h]], 0xa39c73, 3, .8);
   line(g, [[a[0], a[1] - h * .45], [b[0], b[1] - h * .45]], 0x373f31, 1, .7);
@@ -221,7 +233,7 @@ export function drawTreasury(g: G, x: number, y: number) {
   g.fillStyle(0xf2c84b).fillEllipse(x - 1, y + 1, 9, 4).fillEllipse(x + 4, y + 4, 8, 4).fillEllipse(x - 3, y - 1, 7, 4);
   line(g, [[x - 4, y - 2], [x + 1, y - 2]], 0xffe5a1, 1);
 }
-export function drawLair(g: G, x: number, y: number, occupied: boolean) {
+export function drawLair(g: G, x: number, y: number, occupied: boolean, variation = 0) {
   const p = cellarPalette;
   g.fillStyle(0x302b20, .5).fillEllipse(x, y + 4, 45, 20);
   g.fillStyle(0x98783d).fillEllipse(x, y, 43, 22);
@@ -232,11 +244,55 @@ export function drawLair(g: G, x: number, y: number, occupied: boolean) {
     line(g, [[x + Math.cos(angle) * 15, y - 2 + Math.sin(angle) * 6], [x + Math.cos(angle + .2) * 21, y - 2 + Math.sin(angle + .2) * 9]], p.strawLight, 1.5, .8);
   }
   if (occupied) {
-    polygon(g, [[x - 13, y - 4], [x + 1, y - 9], [x + 14, y - 2], [x + 1, y + 5]], 0x796382);
+    polygon(g, [[x - 13, y - 4], [x + 1, y - 9], [x + 14, y - 2], [x + 1, y + 5]], variation%2 ? 0x65755b : 0x796382);
     line(g, [[x - 8, y - 3], [x + 3, y + 2], [x + 10, y - 1]], 0xb29bb5, 2);
   } else {
     g.fillStyle(0xf0e3c5).fillEllipse(x - 7, y - 5, 12, 6);
     line(g, [[x - 11, y - 6], [x - 4, y - 3]], 0xcfbc98, 1);
+  }
+}
+
+/** Low furnishings leave the middle of the tile and all unit silhouettes readable. */
+export function drawRoomFloor(g: G,x:number,y:number,room:'treasury'|'lair',variation:number) {
+  diamond(g,x,y,56,28,room==='treasury'?0xa47b41:0x9b8b54,.75);
+  if(room==='treasury') {
+    for(const offset of [-12,-4,4,12])line(g,[[x-16+offset/2,y+8+offset/4],[x+8+offset/2,y-4+offset/4]],0x6f4d2e,1,.45);
+  } else {
+    for(let n=0;n<7;n++) {
+      const dx=((n*11+variation*3)%35)-17,dy=((n*5+variation)%11)-5;
+      line(g,[[x+dx,y+dy],[x+dx+4,y+dy-1]],cellarPalette.strawLight,1,.6);
+    }
+  }
+}
+
+export function drawRoomFurniture(g:G,x:number,y:number,feature:'storage'|'sacks'|'basket'|'bed',communal:boolean,variation:number) {
+  const p=cellarPalette;
+  if(feature==='storage') {
+    drawTreasury(g,x-2,y-2);
+    // A shared storage chest at the back, rather than the same complete prop on every tile.
+    polygon(g,[[x-13,y-16],[x-3,y-21],[x+9,y-16],[x-1,y-11]],p.woodLight);
+    polygon(g,[[x-13,y-16],[x-1,y-11],[x-1,y-4],[x-13,y-9]],p.woodDark);
+    polygon(g,[[x-1,y-11],[x+9,y-16],[x+9,y-9],[x-1,y-4]],p.wood);
+    line(g,[[x-7,y-18],[x+5,y-13],[x+5,y-7]],0xc4b083,2);
+  } else if(feature==='sacks') {
+    for(const dx of [-9,4]) {
+      g.fillStyle(0x382a20,.25).fillEllipse(x+dx,y-1,15,7);
+      g.fillStyle(variation%2?0xb49b6d:0xc2aa7f).fillEllipse(x+dx,y-8,15,19);
+      g.fillStyle(p.woodDark).fillEllipse(x+dx,y-17,8,3);
+      line(g,[[x+dx-3,y-16],[x+dx+3,y-16]],p.strawLight,2);
+    }
+  } else if(feature==='basket') {
+    g.fillStyle(p.woodDark).fillEllipse(x-5,y-3,25,14);
+    g.fillStyle(0xa87e47).fillEllipse(x-5,y-7,24,12);
+    g.lineStyle(2,p.woodLight).strokeEllipse(x-5,y-12,16,15);
+    for(const dx of [-10,-4,2])g.fillStyle(0xe7c35d).fillEllipse(x+dx,y-11,7,4);
+    line(g,[[x-15,y-3],[x+4,y-3]],p.woodLight,1);
+  }
+  if(communal && feature==='bed') {
+    g.fillStyle(0x302620,.3).fillEllipse(x-18,y+2,12,6);
+    g.fillStyle(0xb88658).fillEllipse(x-18,y-1,12,7);
+    g.fillStyle(0x6e8b89).fillEllipse(x-18,y-2,8,3);
+    line(g,[[x+17,y-10],[x+20,y-13],[x+22,y-10]],p.woodLight,2);
   }
 }
 export function drawDoor(g: G, x: number, y: number, open: boolean) {

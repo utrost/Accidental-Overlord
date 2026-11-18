@@ -404,6 +404,9 @@ def run(args):
                 resize(width, height)
                 browser.js("s.startSelectedMission('known-nuisance')")
                 step()
+                assert browser.js('return s.cameras.main.zoom>=1.1&&s.worldTools.view.visible')
+                browser.key('f');step()
+                dom_button('[data-action-id="camera:fit"]')
                 framing = browser.js("""
                     const c=s.cameras.main, topLeft=c.getWorldPoint(c.x,c.y), bottomRight=c.getWorldPoint(c.x+c.width,c.y+c.height);
                     return {visible:s.state.tiles.flat().filter(t=>t.kind!=='rock').every(t=>{const p=s.tileToScreen(t.row,t.col);return p.x-30>=topLeft.x&&p.x+44<=bottomRight.x&&p.y-54>=topLeft.y&&p.y+16<=bottomRight.y}),hudBottom:s.banner.y+s.banner.height,mapTop:c.y,hudRight:Math.max(s.hud.x+s.hud.width,s.banner.x+s.banner.width),mapLeft:c.x};
@@ -659,6 +662,11 @@ def run(args):
                 browser.dom_click('[data-mission-id="' + mission_id + '"]')
                 native_real_time = args.real_time
                 browser.js('s.audioSettings.enabled=false;window.auditTime=performance.now();if(!arguments[0])s.game.loop.sleep()', native_real_time)
+                if replay['recipe'].get('supplyPlanId'):
+                    browser.key('o');step()
+                    browser.dom_click('[data-action-id="supply:'+replay['recipe']['supplyPlanId']+'"]');step()
+                    assert browser.js('return s.state.supplyPlanId')==replay['recipe']['supplyPlanId']
+                    browser.dom_click('.game-modal button');step()
                 browser.js("""
                   window.nativeProfile={frames:0,frameMs:[],maxObjects:0,maxUnits:0,boundFailures:0,previous:performance.now()};
                   window.captureNativeProfile=()=>{const p=nativeProfile,now=performance.now();p.frames++;

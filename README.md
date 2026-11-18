@@ -6,7 +6,9 @@ The local prototype has **six selectable Chapter 1 missions and the optional Hol
 
 The November 2026 local pass adds an illustrated cellar benchmark and complete six-character painted family, warm terrain and a structured resource HUD, readable unit health/inspection, 44-pixel compact controls with accessible mute, bounded Rumor consequences, and visible optional lesson goals. See [current state and evidence limits](docs/current-prototype.md). Automated browser checks are not physical-phone or fresh-player evidence. No person/device is available during this pass, so [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open. Public and Alice deployments are deferred under the local-only testing instruction.
 
-The [character-family validation](docs/playtest-notes/2026-11-18-character-family.md) pins the latest local art build, six-role size/grayscale review, small served textures, and unchanged campaign outcomes.
+The [five-improvement validation](docs/playtest-notes/2026-11-18-five-improvements.md) pins the current local build, camera/room/motion evidence, supply branches and all 23 legal native strategies. The [preceding character-family validation](docs/playtest-notes/2026-11-18-character-family.md) records the six-role art and small texture exports.
+
+The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. Use PLAN/O for routes and budgets, VIEW/F to find the Box or fit the map, and INFO for compact-screen access.
 
 ## Run locally
 

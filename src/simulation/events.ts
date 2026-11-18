@@ -19,8 +19,8 @@ export type SimEvent =
   | { type: 'hero-spawned'; heroId: EntityId }
   | { type: 'hero-moved'; heroId: EntityId; to: GridPoint }
   | { type: 'hero-defeated'; heroId: EntityId; cause: string; heroKind?: HeroKind; wasEscaping?: boolean }
-  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number }
-  | { type: 'creature-damaged'; creatureId: EntityId; at: GridPoint; amount: number; hp: number }
+  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId }
+  | { type: 'creature-damaged'; creatureId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId }
   | { type: 'hero-fleeing'; heroId: EntityId; heroKind: HeroKind; at: GridPoint; hp: number }
   | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number }
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }

@@ -6,6 +6,8 @@ The game uses Phaser 3 for browser input/presentation and plain TypeScript for r
 
 `simulation/state.ts` defines `GameState`: grids, resources, entities, wave phase, counters, and lesson progress. `phaser/sceneState.ts` allocates one mission state plus scene-facing message/id metadata. `GameScene.state` is that object. `toSimulationState()` returns it by identity; there is no per-frame hydration or scalar copy-back. New mission/reset allocates a fresh run and fresh interaction state.
 
+`supplyPlans.ts` owns optional one-run preparation trades and their phase/affordability checks. UI and legal playtest recipes invoke that same function; the chosen id belongs to the run and resets with it. `preparationPlan.ts` derives actual next-wave specialist routes, current coverage and construction/maintenance budget without predicting damage. `roomComposition.ts` consumes shared connected-room groups for deterministic focal/supporting props. `EntityMotion` owns bounded per-body pose transforms; damage metadata identifies the actual attacker without altering damage or cooldowns. `WorldTools` owns fixed map controls; camera follow is opt-in and yields to manual input. [Contracts and tradeoffs](playability-pass.md).
+
 The scene separately owns UI interaction, the monotonic runtime clock, cameras, and audio. These are presentation/scheduling concerns, not duplicated game facts. `runInteraction.ts` owns mode, focus, confirmations, introduction history, and pointer-consumption state. Hero-id allocation lives only in the runtime clock; scene creature-id allocation is run-local metadata.
 
 ## Commands and simulation

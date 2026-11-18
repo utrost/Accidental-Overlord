@@ -4,6 +4,8 @@ import type { Mode, MobileCommandCategory } from './modeView';
 import type { TitleOverlayAction } from './titleView';
 
 export type RunInteractionState = {
+  cameraMode: 'start' | 'overview' | 'follow' | 'manual';
+  cameraFocusId?: string;
   mode: Mode;
   activeTouchCategory: MobileCommandCategory;
   focusedTile?: GridPoint;
@@ -25,6 +27,7 @@ export type RunInteractionState = {
 /** Run-local input state is recreated independently of persistent audio preferences. */
 export function createRunInteractionState(): RunInteractionState {
   return {
+    cameraMode: 'start',
     mode: 'dig', activeTouchCategory: 'build', lastDugKey: '',
     waveStartConfirmationPending: false, resetConfirmationPending: false,
     postWaveDialogueCollapsed: false, postWaveDialogueKey: '',
