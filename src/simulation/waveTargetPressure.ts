@@ -1,4 +1,5 @@
-import { HERO_ENTRY, getTreasuryTargets, type GridPoint, type HeroKind } from '../gameLogic';
+import { primaryEntry } from './board';
+import { getTreasuryTargets, type GridPoint, type HeroKind } from '../gameLogic';
 import { countReachableInspectorEvidenceTargets } from './objectives';
 import { findHeroPath, type HeroNavigationState } from './entityRules';
 import type { GameState } from './state';
@@ -38,5 +39,5 @@ function getArmedTrapTargets(state: Pick<GameState, 'traps'>): GridPoint[] {
 }
 
 function isReachable(state: HeroNavigationState, target: GridPoint, kind: HeroKind): boolean {
-  return findHeroPath(state, { kind }, HERO_ENTRY, target).length > 0;
+  return findHeroPath(state, { kind }, primaryEntry(state), target).length > 0;
 }

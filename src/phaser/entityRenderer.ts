@@ -207,7 +207,7 @@ export class EntityRenderer {
       if (!sprite) continue;
       const marker = createHeroIntentView(hero);
       const label = this.heroLabels.get(hero.id);
-      label?.setText(hero.escaping ? `${marker.label} ↩` : marker.label);
+      label?.setText(hero.kind==='priest'?`P ${hero.supportRemaining??0}/6 MEND`:(hero.slowRemaining??0)>0?`${marker.label} SLOWED`:hero.escaping ? `${marker.label} ↩` : marker.label);
       const combat = this.state.creatures.some(c => manhattanDistance(c, hero) <= 1);
       sprite.setData('attackReadiness',combat&&!hero.escaping?Math.min(1,hero.progress/heroDefinitions[hero.kind].attackInterval):0);
       this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -57, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
@@ -224,11 +224,11 @@ export class EntityRenderer {
         creature.kind === 'rat' ? -27 : -43, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
       let label = this.activityLabels.get(creature.id);
-      if ((creature.kind === 'fungus' || activity === 'returning' || activity === 'blocked') && !label) {
+      if ((creature.kind === 'fungus' || creature.kind==='goose' || activity === 'returning' || activity === 'blocked') && !label) {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setText(creature.kind === 'fungus' ? `${creature.supportRemaining ?? 0}/6 MEND` : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || activity === 'returning' || activity === 'blocked');
+      label?.setText(creature.kind==='goose'?`${creature.supportRemaining??0}/4 HONK`:creature.kind === 'fungus' ? `${creature.supportRemaining ?? 0}/6 MEND` : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || creature.kind==='goose' || activity === 'returning' || activity === 'blocked');
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }

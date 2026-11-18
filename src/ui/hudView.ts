@@ -15,7 +15,7 @@ import type { AudioSettings } from '../phaser/audioPresenter';
 import type { MissionDefinition } from '../simulation/missions';
 import { lessonGoalSummary } from '../simulation/lessonGoals';
 
-export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;

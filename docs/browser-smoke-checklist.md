@@ -107,3 +107,13 @@ Public and Alice uploads are deferred under the current local-only instruction. 
 - [ ] Replay the legal seed pack with `scripts/capture-survival-proof.py`; compare every party, offer, resource/HP count and ending against the matching clean revision.
 - [ ] Review and reopen all three milestone choices; no reroll, premature wave or raid-12 offer.
 - [ ] Inspect the Fungus range, live healing and depleted label; verify reduced motion and same-seed resets clear units/offers/state without accumulating renderer objects.
+
+## Extended survival
+
+- [ ] Goose range/depletion and Priest interruption/finite healing match actual party previews; role cards return to preparation.
+- [ ] Expansion preview/confirmation preserves cells, resources on rejection and ordinary routes from every entry; picking/Fit/landmarks work after resize.
+- [ ] Seeded complaints, inspections and organized entries match runtime; repeated previews do not reroll.
+- [ ] Resume reloads preparation, pending offers, expanded boards and terminal results without duplicate rewards; no combat-time resume claim.
+- [ ] Export/import/delete/new-run confirmations preserve valid progress on invalid data or denied/quota storage; textarea typing never reaches map controls.
+- [ ] Repost/dismiss preserve health/budgets and obey preparation, habitat, destination and entry reservations.
+- [ ] At raid 12, finish/continue works once; later choices, retirement and 240-raid bound remain usable with bounded summaries and presentation.

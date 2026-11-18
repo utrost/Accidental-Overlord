@@ -1,3 +1,4 @@
+import { heroWaveLevel } from '../simulation/extendedSurvival';
 import { chooseFungusTarget } from '../simulation/fungusTender';
 import { effectiveCreature } from '../simulation/effectiveRules';
 import { heroDefinitions } from '../content/heroes';
@@ -13,20 +14,23 @@ export function creatureActivity(state: GameState, creature: CreatureState): 'en
 }
 export function heroHealthMaximum(state: GameState, hero: HeroState): number {
   const definition = heroDefinitions[hero.kind];
-  return definition.hp + state.wave * definition.hpPerWave;
+  return definition.hp + heroWaveLevel(state) * definition.hpPerWave;
 }
 export function createEntityInspectionLines(state: GameState, point: GridPoint): string[] {
   const heroes = state.heroes.filter(hero => manhattanDistance(hero, point) === 0).map(hero => {
+    const status=(hero.slowRemaining??0)>0?` · Slowed ${hero.slowRemaining!.toFixed(1)}s`:(hero.slowImmunity??0)>0?` · Honk immunity ${hero.slowImmunity!.toFixed(1)}s`:'';
     const label = heroDefinitions[hero.kind].label;
     const intent = hero.escaping ? hero.kind === 'fighter' ? 'Fleeing to the entrance'
       : hero.kind === 'thief' ? `Escaping with ${hero.stolenLoot ?? 0} Loot`
         : hero.kind === 'inspector' ? 'Escaping with filed paperwork' : 'Escaping with trap notes'
-      : state.creatures.some(creature => manhattanDistance(creature, hero) <= 1) ? `Fighting a defender; next ${createHeroIntentView(hero).intent}`
-        : `Heading for ${createHeroIntentView(hero).intent}`;
-    return `${label} · ${Math.max(0, hero.hp)}/${heroHealthMaximum(state, hero)} HP · ${intent}.`;
+      : state.creatures.some(creature => manhattanDistance(creature, hero) <= 1) ? `Fighting a defender; next ${createHeroIntentView(hero,state).intent}`
+        : `Heading for ${createHeroIntentView(hero,state).intent}`;
+    if(hero.kind==='priest') return `${label} · ${Math.max(0,hero.hp)}/${heroHealthMaximum(state,hero)} HP${status} · ${hero.supportRemaining??0}/6 healing left · range 2, interrupted by adjacent defenders; cannot heal priests. Advances to the Box when no patient is available.`;
+    return `${label} · ${Math.max(0, hero.hp)}/${heroHealthMaximum(state, hero)} HP${status} · ${intent}.`;
   });
   const creatures = state.creatures.filter(c => manhattanDistance(c, point) === 0).map(c => {
     const def = effectiveCreature(state,c.kind), activity = creatureActivity(state, c);
+    if(c.kind==='goose') return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Fixed territory, open-path range 2 · ${c.supportRemaining??0}/4 honks left · 1s half movement, 2s immunity; no melee. ${state.phase!=='wave-active'?'Refills at raid start.':!c.supportRemaining?'Depleted until next raid.':'Pair with damage defenders at this crossing.'}`;
     if (c.kind === 'fungus') {
       const target=chooseFungusTarget(state,c);
       const intent=state.phase!=='wave-active'?'Resting; refills at raid start':!c.supportRemaining?'Depleted until next raid':target?`Tending ${effectiveCreature(state,target.kind).label} at ${target.row},${target.col}`:'Waiting for an injured reachable defender';

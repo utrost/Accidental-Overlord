@@ -4,9 +4,9 @@ Implemented local rules reviewed 2026-11-18. This is the current rulebook; [mech
 
 ## Scenarios and completion
 
-The optional [Rumor Economy rulebook](rumor-economy.md) specifies its twelve seeded raids, seed/version contract, six upgrade tradeoffs, effective-rule caps and finite Fungus support. The ordinary incident rules below remain their baseline; run modifiers are scoped to the optional mode.
+The optional [Rumor Economy rulebook](rumor-economy.md) specifies its twelve initial raids, deliberate continuation up to 240, local checkpoints, authored expansion/events, six upgrade tradeoffs and finite Fungus/Goose/Priest roles. The ordinary incident rules below remain their baseline; run modifiers are scoped to the optional mode.
 
-The save-free selector exposes every implemented incident. The seven authored incident/challenge maps are deterministic, newly allocated on reset, and distinct. Rumor Economy reuses three of those layouts rather than adding a procedural map generator. All use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
+The save-free selector exposes every implemented incident. The seven authored incident/challenge maps are deterministic, newly allocated on reset, and distinct. Rumor Economy reuses three of those layouts rather than adding a procedural map generator. The original incidents use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
 
 | Scenario | Waves | Starting Loot / Materials / Rumor | Starting tools beyond Dig, Rat, Wave | Layout |
 |---|---:|---|---|---|
@@ -17,7 +17,7 @@ The save-free selector exposes every implemented incident. The seven authored in
 | Door With Aspirations | 4 | 18 / 8 / 8 | Seal, Door, Guard Zone | Pre-dug redundant bypass |
 | Known Nuisance | 5 | 24 / 12 / 14 | All Chapter 1 tools | Bait/habitat pockets |
 | Hold Twenty, Unfortunately | 20 | 24 / 12 / 14 | All Chapter 1 tools | Maintenance pocket |
-| Rumor Economy | 12 | 26 / 18 / 0 | All Chapter 1 tools and Fungus | Seed selects one of three authored maps |
+| Rumor Economy | 12, optional continuation to 240 | 26 / 18 / 0 | All Chapter 1 tools, Fungus and Goose | Seed selects one of three authored maps |
 
 Prologue unlocks follow **completed** lessons: Treasury after wave 2, Lair/Guard after 3, Trap/Rearm after 4, Door/Seal after 5. A locked action is rejected at command execution even if stale UI somehow selects it. Focused mission tools remain intentionally limited; for example Mission 3 has no Treasury.
 
@@ -31,9 +31,9 @@ Browser and balance harness share fixed 1/60-second updates and 650 ms hero spaw
 
 ## Controls and map inspection
 
-Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. H is a debug spawn, excluded from legal player/balance evidence.
+Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. U plants Fungus and J stations Goose in survival; MON → POSTS manages defenders. H is a debug spawn in original incidents only, excluded from legal player/balance evidence.
 
-Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.85/0.95 (minimum 0.55).
+Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Expanded survival overview permits 0.15–1.8; original-map zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.85/0.95 (minimum 0.55).
 
 Planning collapses without spending resources. Short landscape planning is a dismissible scrollable card. Dialogs/HUD/tray consume input before map commands. `LOOK` or I selects visible unit bodies or floor tiles without spending and shows live occupant HP and actual intent. Unit inspection expands touch targets to at least 44 screen pixels and prefers a visible body or the nearest expanded target. The objectives card distinguishes required survival from optional mastery and shows pressure reasons in preparation.
 

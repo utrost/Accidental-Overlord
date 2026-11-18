@@ -1,3 +1,4 @@
+import { boardForState } from './board';
 import type { MissionDefinition } from './missions';
 import { createInitialGameState, type GameState } from './state';
 import { createScenarioTiles } from './scenarioLayouts';
@@ -44,10 +45,16 @@ export function createSurvivalRun(seed: string): GameState {
   const layout = layouts[Math.floor(seededNumber(seedHash(prefix + 'layout'), 0) * layouts.length)];
   const state = createInitialGameState();
   state.tiles = createScenarioTiles(layout);
+  state.board=boardForState(state);
   state.resources = { ...survivalMission.startingResources };
   state.survival = {
     version: SURVIVAL_VERSION,
     seed: canonical,
+    extended:false,
+    retired:false,
+    taughtRoles:[],
+    sectors:[],
+    eventHistory:[],
     layout,
     streams: {
       parties: seedHash(prefix + 'parties'),

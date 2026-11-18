@@ -1,19 +1,20 @@
-import { HEART, HERO_ENTRY, getTreasuryTargets, manhattanDistance, type GridPoint, type HeroKind, type TrapGrid, type Tile } from '../gameLogic';
+import { boxPoint, escapeEntry, primaryEntry } from './board';
+import { HERO_ENTRY, getTreasuryTargets, manhattanDistance, type GridPoint, type HeroKind, type TrapGrid, type Tile } from '../gameLogic';
 import { findHeroPath, type HeroNavigationState } from './entityRules';
 import type { GameState, HeroState } from './state';
 
 type ObjectiveState = Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'> & HeroNavigationState;
 
-export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind, start: GridPoint = HERO_ENTRY): GridPoint {
+export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind, start: GridPoint = primaryEntry(state)): GridPoint {
   const targets = heroKind === 'thief' ? getTreasuryTargets(state.rooms)
     : heroKind === 'scout' ? getArmedTrapTargets(state.traps)
       : heroKind === 'inspector' ? getInspectorEvidenceTargets(state) : [];
-  if (targets.length > 0) return nearestReachableTarget(state, heroKind, start, targets) ?? HEART;
-  return HEART;
+  if (targets.length > 0) return nearestReachableTarget(state, heroKind, start, targets) ?? boxPoint(state);
+  return boxPoint(state);
 }
 
 export function resolveActiveHeroObjective(state: GameState, hero: HeroState): GridPoint {
-  if (hero.escaping) return HERO_ENTRY;
+  if (hero.escaping) return escapeEntry(state,hero);
   if (findHeroPath(state, hero, hero, hero.objective).length === 0) {
     hero.objective = resolveSpawnObjective(state, hero.kind, hero);
   }
@@ -36,13 +37,13 @@ export function getNearestReachableArmedTrapTarget(tiles: Tile[][], traps: TrapG
 }
 
 export function getNearestReachableInspectorEvidenceTarget(state: ObjectiveState): GridPoint | null {
-  return nearestReachableTarget(state, 'inspector', HERO_ENTRY, getInspectorEvidenceTargets(state));
+  return nearestReachableTarget(state, 'inspector', primaryEntry(state), getInspectorEvidenceTargets(state));
 }
 
 export function countReachableInspectorEvidenceTargets(state: ObjectiveState): { reachable: number; total: number } {
   const targets = getInspectorEvidenceTargets(state);
   return {
-    reachable: targets.filter(target => findHeroPath(state, { kind: 'inspector' }, HERO_ENTRY, target).length > 0).length,
+    reachable: targets.filter(target => findHeroPath(state, { kind: 'inspector' }, primaryEntry(state), target).length > 0).length,
     total: targets.length,
   };
 }

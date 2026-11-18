@@ -1,11 +1,9 @@
+import { activeEntries, boxPoint, escapeEntry, gridContains } from './board';
 import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import {
-  HEART,
-  HERO_ENTRY,
   GUARD_ZONE_MATERIAL_COST,
-  inBounds,
   type RoomKind,
   type TrapKind,
 } from '../gameLogic';
@@ -28,6 +26,7 @@ export type PlacementCommand = Extract<
 >;
 
 export type PlacementFailureReason =
+  | 'reserved-entry'
   | 'locked-action'
   | 'terminal-phase'
   | 'not-prep-phase'
@@ -53,6 +52,7 @@ export type PlacementFailureReason =
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
 
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
+  'reserved-entry':'Entrances are reserved for arriving and escaping intruders. Build beside the entrance.',
   'locked-action': 'That tool is not available in this mission yet.',
   'terminal-phase': 'The run is over. Press C or RESET before changing the cellar.',
   'not-prep-phase': 'Can only seal corridors between waves.',
@@ -118,7 +118,8 @@ export function describePlacementCommandFailure(
 
 export function validatePlacement(state: GameState, command: PlacementCommand): PlacementResult {
   if (state.phase === 'run-won' || state.phase === 'game-over') return fail('terminal-phase');
-  if (!inBounds(command.row, command.col)) return fail('out-of-bounds');
+  if (!gridContains(state.tiles, command.row, command.col)) return fail('out-of-bounds');
+  if(state.survival&&command.type!=='dig'&&activeEntries(state,Number.MAX_SAFE_INTEGER).some(e=>e.row===command.row&&e.col===command.col))return fail('reserved-entry');
 
   if (command.type === 'dig') return validateDig(state, command.row, command.col);
   if (command.type === 'seal') return validateSeal(state, command.row, command.col);
@@ -164,13 +165,13 @@ function turnipRouteRemainsOpen(state: GameState, row: number, col: number, edit
   if (edit === 'seal') tiles[row][col].kind = 'rock';
   else doors[row][col] = { state: 'closed' };
   // The permanent ordinary route must survive every Door closing at wave end.
-  const hasPermanentRoute = findGridPath({
-    start: HERO_ENTRY, goal: HEART, rows: tiles.length, cols: tiles[0].length,
+  const hasPermanentRoute = activeEntries(state,Number.MAX_SAFE_INTEGER).every(entry=>findGridPath({
+    start: entry, goal: boxPoint(state), rows: tiles.length, cols: tiles[0].length,
     isPassable: point => tiles[point.row][point.col].kind !== 'rock' && !doors[point.row]?.[point.col],
-  }).length > 0;
+  }).length > 0);
   // Active heroes use the actual open/closed states and their own opener ability.
   // Doors only close after all heroes have left, so an open crossing is safe now.
-  return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, HERO_ENTRY).length > 0);
+  return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, escapeEntry(state,hero)).length > 0);
 }
 
 function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
@@ -182,7 +183,7 @@ function isAdjacentToDungeon(state: GameState, row: number, col: number): boolea
   ];
 
   return neighbors.some(point => (
-    inBounds(point.row, point.col)
+    gridContains(state.tiles, point.row, point.col)
     && state.tiles[point.row][point.col].kind !== 'rock'
   ));
 }
@@ -229,8 +230,8 @@ function validateTrapRearm(state: GameState, row: number, col: number): Placemen
 }
 
 function validateCreatureTerrainAndCost(state: GameState, row: number, col: number, creature: CreatureKind): PlacementResult {
-  if (creature !== 'rat' && !(creature === 'fungus' && state.survival)) return fail('unsupported-creature');
-  if (creature === 'fungus' && state.phase !== 'preparing' && state.phase !== 'wave-complete') return fail('not-prep-phase');
+  if (creature !== 'rat' && !((creature === 'fungus' || creature === 'goose') && state.survival)) return fail('unsupported-creature');
+  if ((creature === 'fungus' || creature === 'goose') && state.phase !== 'preparing' && state.phase !== 'wave-complete') return fail('not-prep-phase');
   if (creature === 'fungus' && state.rooms[row][col] !== 'lair') return fail('needs-lair');
   if (state.tiles[row][col].kind === 'rock') return fail('not-dug');
   if (state.creatures.some(item => item.row === row && item.col === col)) return fail('creature-already-present');

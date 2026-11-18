@@ -13,7 +13,7 @@ export function createCellarHudView(state: GameState, mission: MissionDefinition
   return {
     title: state.survival ? 'Rumor Economy' : 'Accidental Overlord',
     mission: [outlook, mission?.title ?? 'Jan’s root cellar'].filter(Boolean).join(' · '),
-    progress: `${phase} · ${state.wave}/${mission?.winCondition.wavesRequired ?? 7}`,
+    progress: `${phase} · ${state.wave}${state.survival?.extended?' · extended':`/${mission?.winCondition.wavesRequired ?? 7}`}`,
     resources: [
       { id: 'loot', label: 'Loot', value: String(state.resources.loot), color: 0xe5be64 },
       { id: 'materials', label: 'Materials', value: String(state.resources.materials), color: 0xc49a70 },

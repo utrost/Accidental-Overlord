@@ -1,0 +1,20 @@
+{
+  "generator": "Built-in image_gen",
+  "generatedAt": "2026-11-18",
+  "transparentBackground": true,
+  "sourceFile": "originals/priest-v1.png",
+  "inputImages": [
+    "iterations/priest-halo-v0.png"
+  ],
+  "prompt": "Create one game sprite asset, truly transparent background. A village Priest intruder for a cozy rural dungeon game. Full body isolated centered with generous transparent margins. Warm hand-painted storybook gouache texture, honey rim light upper left, ochre and muted moss greens with soft plum shadow, visible painterly brush strokes, strong outlined silhouette like a rustic illustrated children's book. 3/4 front view looking slightly right. Stout kindly but determined middle-aged village priest in cream robe with a wide dusty blue stole showing the blue intruder faction, broad rounded straw travel hat, dark eyebrows, one hand holding a small open rustic prayer book, the other lifting a modest wooden staff with round finial. No armor, no blade. Readable robe and book silhouette distinct from warriors, scouts and inspectors. No text, no ground or scenery, no cast shadow backdrop. Simple readable at 64 pixels tall, one single ready pose. Entire staff and feet visible.",
+  "processing": "Generated source retained; deterministic alpha-preserving Lanczos game export only",
+  "worldFrame": [
+    48,
+    56
+  ],
+  "groundAnchor": [
+    0.5,
+    0.97
+  ],
+  "editPrompt": "Remove only the entire gray/beige halo, haze, fuzzy outline and backdrop around this Priest. Isolate the character with clean transparent pixels immediately outside the character contour, including around staff, hat and feet. Keep the character, painted style, colors, clothes, pose and staff identical. Do not add ground, shadows or any background. This must be a clean game sprite with alpha zero outside the character."
+}

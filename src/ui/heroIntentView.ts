@@ -1,11 +1,12 @@
 import { heroDefinitions } from '../content/heroes';
 import { HEART, type HeroKind } from '../gameLogic';
 import type { SimEvent } from '../simulation/events';
-import type { HeroState } from '../simulation/state';
+import { boxPoint } from '../simulation/board';
+import type { GameState, HeroState } from '../simulation/state';
 
 export type HeroIntentView = {
-  label: 'F' | 'T' | 'S' | 'I';
-  intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Evidence' | 'Escape';
+  label: 'F' | 'T' | 'S' | 'I' | 'P';
+  intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Evidence' | 'Escape' | 'Party support';
   labelColor: string;
 };
 
@@ -14,16 +15,17 @@ export type EscapeAftermathView = {
 };
 
 const labels: Record<HeroKind, HeroIntentView['label']> = {
+  priest:'P',
   fighter: 'F',
   thief: 'T',
   scout: 'S',
   inspector: 'I',
 };
 
-export function createHeroIntentView(hero: HeroState): HeroIntentView {
+export function createHeroIntentView(hero: HeroState,state?:GameState): HeroIntentView {
   return {
     label: labels[hero.kind],
-    intent: getIntent(hero),
+    intent: getIntent(hero,state),
     labelColor: `#${heroDefinitions[hero.kind].presentation.strokeColor.toString(16).padStart(6, '0')}`,
   };
 }
@@ -31,7 +33,7 @@ export function createHeroIntentView(hero: HeroState): HeroIntentView {
 export function createThreatSummary(heroes: HeroState[]): string {
   if (heroes.length === 0) return 'Threats: none';
 
-  const counts: Record<HeroKind, number> = { fighter: 0, thief: 0, scout: 0, inspector: 0 };
+  const counts: Record<HeroKind, number> = { fighter: 0, thief: 0, scout: 0, inspector: 0, priest:0 };
   let escaping = 0;
   for (const hero of heroes) {
     counts[hero.kind] += 1;
@@ -39,6 +41,7 @@ export function createThreatSummary(heroes: HeroState[]): string {
   }
 
   const parts = [
+    counts.priest > 0 ? `P:${counts.priest}` : '',
     counts.fighter > 0 ? `F:${counts.fighter}` : '',
     counts.thief > 0 ? `T:${counts.thief}` : '',
     counts.scout > 0 ? `S:${counts.scout}` : '',
@@ -66,9 +69,11 @@ export function createEscapeAftermathView(event: Extract<SimEvent, { type: 'hero
   return { message: `Thief escaped empty-handed. ${rumorText}: even a failed robbery becomes a tavern story.` };
 }
 
-function getIntent(hero: HeroState): HeroIntentView['intent'] {
+function getIntent(hero: HeroState,state?:GameState): HeroIntentView['intent'] {
   if (hero.escaping) return 'Escape';
-  if (hero.objective.row === HEART.row && hero.objective.col === HEART.col) return 'Turnip Box';
+  if (hero.kind==='priest' && (hero.supportRemaining??0)>0) return 'Party support';
+  const box=state?boxPoint(state):HEART;
+  if (hero.objective.row === box.row && hero.objective.col === box.col) return 'Turnip Box';
   if (hero.kind === 'thief') return 'Treasury';
   if (hero.kind === 'scout') return 'Trap';
   if (hero.kind === 'inspector') return 'Evidence';

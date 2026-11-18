@@ -1,16 +1,16 @@
+import { boxPoint, primaryEntry } from '../simulation/board';
 import type { Tile } from '../gameLogic';
 import { clampCameraZoom } from '../gameLogic';
 import { tileToScreen } from '../iso/coordinates';
-import { HEART, HERO_ENTRY } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { GameState } from '../simulation/state';
 
 /** Start close to the first encounter; explicit Fit remains a full playable-map overview. */
 export function createStartFraming(state: GameState, preferredZoom: number, viewport:{width:number;height:number}) {
-  const route = findHeroPath({ ...state, wave:state.wave+1 },{kind:'fighter'},HERO_ENTRY,HEART);
-  const point = route[Math.min(4,Math.max(0,route.length-1))] ?? HERO_ENTRY;
+  const route = findHeroPath({ ...state, wave:state.wave+1 },{kind:'fighter'},primaryEntry(state),boxPoint(state));
+  const point = route[Math.min(4,Math.max(0,route.length-1))] ?? primaryEntry(state);
   const center = tileToScreen(point,{tileWidth:58,tileHeight:30,originX:0,originY:88});
-  const entry=tileToScreen(HERO_ENTRY,{tileWidth:58,tileHeight:30,originX:0,originY:88});
+  const entry=tileToScreen(primaryEntry(state),{tileWidth:58,tileHeight:30,originX:0,originY:88});
   return { center:{
     x:Math.min(center.x,entry.x+viewport.width/(2*preferredZoom)-48),
     y:Math.min(center.y+25,entry.y-54+(viewport.height/2-64)/preferredZoom),
@@ -18,7 +18,7 @@ export function createStartFraming(state: GameState, preferredZoom: number, view
 }
 
 /** Frame playable terrain and tall props, not the surrounding unexcavated grid. */
-export function createDungeonFraming(tiles: Tile[][], viewport: { width: number; height: number }, preferredZoom: number) {
+export function createDungeonFraming(tiles: Tile[][], viewport: { width: number; height: number }, preferredZoom: number,minimumZoom=.55) {
   const points = tiles.flat().filter(tile => tile.kind !== 'rock')
     .map(tile => tileToScreen(tile, { tileWidth: 58, tileHeight: 30, originX: 0, originY: 88 }));
   const bounds = {
@@ -32,6 +32,6 @@ export function createDungeonFraming(tiles: Tile[][], viewport: { width: number;
     center: { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 },
     zoom: clampCameraZoom(Math.min(preferredZoom,
       (viewport.width - 24) / (bounds.right - bounds.left),
-      (viewport.height - 24) / (bounds.bottom - bounds.top))),
+      (viewport.height - 24) / (bounds.bottom - bounds.top)),minimumZoom),
   };
 }

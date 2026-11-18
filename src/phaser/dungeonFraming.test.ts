@@ -28,3 +28,12 @@ describe('initial dungeon framing', () => {
     }
   });
 });
+
+describe('expanded-cellar overview',()=>{
+ it.each([[320,568],[390,844],[844,390],[1440,900]])('fits both exposed edges at %sx%s',(width,height)=>{
+  const tiles=Array.from({length:24},(_,row)=>Array.from({length:24},(_,col)=>({row,col,kind:'dug' as const})));
+  const viewport=createViewportLayout(width,height);const f=createDungeonFraming(tiles,viewport.map,viewport.defaultZoom,.15);
+  expect((f.bounds.right-f.bounds.left)*f.zoom).toBeLessThanOrEqual(viewport.map.width-20);
+  expect((f.bounds.bottom-f.bounds.top)*f.zoom).toBeLessThanOrEqual(viewport.map.height-20);
+ });
+});

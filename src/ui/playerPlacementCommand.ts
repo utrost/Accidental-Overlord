@@ -7,7 +7,7 @@ import type { MissionUnlockedAction } from '../simulation/missions';
 import type { PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
 
-export type PlayerPlacementMode = 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'guard' | 'trap' | RoomKind;
+export type PlayerPlacementMode = 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'guard' | 'trap' | RoomKind;
 
 export function applyPlayerPlacementCommand(state: GameState, command: PlacementCommand, unlockedActions?: readonly MissionUnlockedAction[], options?: CommandOptions): CommandResult {
   return applyUnlockedGameCommand(state, command, unlockedActions, options);
@@ -21,6 +21,7 @@ export function createPlayerPlacementCommand(
   if (mode === 'dig') return { type: 'dig', row: tile.row, col: tile.col };
   if (mode === 'seal') return { type: 'seal', row: tile.row, col: tile.col };
   if (mode === 'door') return { type: 'place-door', row: tile.row, col: tile.col };
+  if (mode === 'goose') return {type:'place-creature',row:tile.row,col:tile.col,creature:'goose'};
   if (mode === 'fungus') return { type: 'place-creature', row: tile.row, col: tile.col, creature: 'fungus' };
   if (mode === 'rat') return { type: 'place-creature', row: tile.row, col: tile.col, creature: 'rat' };
   if (mode === 'guard') return { type: 'place-guard-zone', row: tile.row, col: tile.col };

@@ -1,0 +1,9 @@
+import { describe, it, expect } from 'vitest';
+import { createSurvivalRun } from './survivalRun';
+import { applyDefenderManagement } from './defenderManagement';
+import { applyGameCommand } from './commands';
+describe('preparation defender management', () => {
+  it('reposts a defender without healing, refilling support or changing resources', () => { const s = createSurvivalRun('turnips'); applyGameCommand(s, { type: 'place-creature', creature: 'goose', row: 0, col: 2 }, { entityId: 'rat-1' }); const c = s.creatures[0]; c.hp = 3; c.supportRemaining = 1; c.cooldown = 1; const before = { ...s.resources }; expect(applyDefenderManagement(s, { type: 'repost', id: c.id, to: { row: 0, col: 4 } }).ok).toBe(true); expect(c).toMatchObject({ row: 0, col: 4, hp: 3, supportRemaining: 1, cooldown: 1, home: { row: 0, col: 4, radius: 2 } }); expect(s.resources).toEqual(before); });
+  it('rejects combat, occupied, blocked and invalid habitat destinations atomically', () => { const s = createSurvivalRun('turnips'); s.rooms[0][2] = 'lair'; applyGameCommand(s, { type: 'place-creature', creature: 'fungus', row: 0, col: 2 }, { entityId: 'rat-1' }); for (const to of [{ row: 0, col: 3 }, { row: 1, col: 3 }, { row: 30, col: 0 }]) { const before = structuredClone(s); expect(applyDefenderManagement(s, { type: 'repost', id: 'rat-1', to }).ok).toBe(false); expect(s).toEqual(before); } s.phase = 'wave-active'; const before = structuredClone(s); expect(applyDefenderManagement(s, { type: 'dismiss', id: 'rat-1' }).ok).toBe(false); expect(s).toEqual(before); });
+  it('can dismiss an unwanted defender between raids with no refund', () => { const s = createSurvivalRun('turnips'); applyGameCommand(s, { type: 'place-creature', creature: 'rat', row: 0, col: 2 }, { entityId: 'rat-1' }); const before = { ...s.resources }; expect(applyDefenderManagement(s, { type: 'dismiss', id: 'rat-1' }).ok).toBe(true); expect(s.creatures).toEqual([]); expect(s.resources).toEqual(before); });
+});

@@ -1,5 +1,8 @@
+import { previewEntry } from '../simulation/survivalPlanner';
+import { gooseTerritory } from '../simulation/territorialSupport';
+import { boxPoint } from '../simulation/board';
 import { fungusSupportTiles } from '../simulation/fungusTender';
-import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
+import { type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
@@ -39,7 +42,7 @@ export function createTileOverlayRenderPlan({
   showPrepRiskLabels,
   mission,
 }: TileOverlayRenderPlanInput): TileOverlayRenderPlan {
-  const previewPath = findHeroPath({ ...state, wave: state.phase === 'wave-active' ? state.wave : state.wave + 1 }, { kind: 'fighter' }, HERO_ENTRY, HEART);
+  const previewPath = findHeroPath({ ...state, wave: state.phase === 'wave-active' ? state.wave : state.wave + 1 }, { kind: 'fighter' }, previewEntry(state), boxPoint(state));
   const prepRiskLabels = showPrepRiskLabels
     ? new Map(createPrepRiskView(state, { mission }).tileLabels.map(label => [`${label.row},${label.col}`, { text: label.text, color: label.color }]))
     : new Map<string, { text: string; color: string }>();
@@ -63,6 +66,8 @@ function createFocusPlan(state: GameState, mode: HudMode, focusedTile: GridPoint
     const focus = createGuardZonePreviewView(state, focusedTile);
     return withActions(focus, focus.coveredTiles);
   }
+  if(mode==='goose')return withActions(createPlacementAffordanceView(state,{type:'place-creature',creature:'goose',...focusedTile}),gooseTerritory(state,focusedTile));
+  if(mode==='inspect'&&state.creatures.some(c=>c.kind==='goose'&&c.row===focusedTile.row&&c.col===focusedTile.col))return withActions(createTileFocusView(state,focusedTile),gooseTerritory(state,focusedTile));
   if (mode === 'fungus') return withActions(createPlacementAffordanceView(state,{type:'place-creature',creature:'fungus',...focusedTile}),fungusSupportTiles(state,focusedTile));
   if (mode === 'inspect' && state.creatures.some(c=>c.kind==='fungus'&&c.row===focusedTile.row&&c.col===focusedTile.col)) return withActions(createTileFocusView(state,focusedTile),fungusSupportTiles(state,focusedTile));
   if (mode === 'rat') {

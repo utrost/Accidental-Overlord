@@ -6,7 +6,7 @@ import {
   type SurvivalUpgradeEffects,
 } from '../content/survivalUpgrades';
 import type { GameState } from './state';
-import { SURVIVAL_MILESTONES } from './survivalTypes';
+
 import { seededNumber } from './seededRandom';
 import { effectiveCreature } from './effectiveRules';
 
@@ -14,7 +14,7 @@ export function needsSurvivalChoice(state: GameState): boolean {
   return Boolean(
     state.survival &&
       state.phase === 'wave-complete' &&
-      (SURVIVAL_MILESTONES as readonly number[]).includes(state.wave) &&
+      (state.wave>0 && state.wave%3===0 && (state.wave<12 || state.survival.extended)) &&
       !state.survival.claimedMilestones.includes(state.wave),
   );
 }

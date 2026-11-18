@@ -210,8 +210,9 @@ function formatHeroMix(kinds: HeroContentId[]): string {
   const counts = kinds.reduce<Record<HeroContentId, number>>((acc, kind) => {
     acc[kind] += 1;
     return acc;
-  }, { fighter: 0, thief: 0, scout: 0, inspector: 0 });
+  }, { fighter: 0, thief: 0, scout: 0, inspector: 0, priest:0 });
   return [
+    counts.priest > 0 ? `P${counts.priest}` : '',
     counts.fighter > 0 ? `F${counts.fighter}` : '',
     counts.thief > 0 ? `T${counts.thief}` : '',
     counts.scout > 0 ? `S${counts.scout}` : '',

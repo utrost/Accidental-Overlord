@@ -197,7 +197,7 @@ function formatCreatureCounts(kinds: CreatureKind[]): string {
   const counts = kinds.reduce<Record<CreatureKind, number>>((result, kind) => {
     result[kind] += 1;
     return result;
-  }, { goblin: 0, rat: 0, fungus: 0 });
+  }, { goblin: 0, rat: 0, fungus: 0, goose:0 });
   const parts = [
     counts.goblin > 0 ? `${counts.goblin} ${pluralize('goblin', counts.goblin)}` : '',
     counts.rat > 0 ? `${counts.rat} ${pluralize('rat', counts.rat)}` : '',

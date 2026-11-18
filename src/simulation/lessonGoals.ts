@@ -26,6 +26,7 @@ export type LessonGoalView = { title: string; progress: string; achieved: boolea
 
 /** Focused lessons evaluate mastery separately from the explicit Box-survival win. */
 export function createLessonGoalView(state: GameState, mission: MissionDefinition): LessonGoalView {
+  if(state.survival?.extended)return {title:'Survive and retire with the turnips intact',progress:`${state.stats.wavesSurvived} raids held · session limit 240`,achieved:state.phase==='run-won'&&state.heartHp>0,requiredForCompletion:true};
   const p = state.lessonProgress;
   let title: string, achieved: boolean, progress: string;
   switch (mission.id) {

@@ -11,7 +11,7 @@ export type ModalView = {
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
   actions?: { id: string; label: string; description?: string; disabled?: boolean }[];
-  inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean }[];
+  inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean; multiline?:boolean }[];
   submitAction?: string;
   primaryAction?: string;
 };
@@ -73,10 +73,10 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   card.append(body);
   for (const field of view.inputs??[]) {
     const label=document.createElement('label');label.className='game-modal-field';label.htmlFor=field.id;label.textContent=field.label;
-    const input=document.createElement('input');input.id=field.id;input.name=field.id;input.type='text';input.value=field.value;
+    const input=field.multiline?document.createElement('textarea'):document.createElement('input');input.id=field.id;input.name=field.id;if(input instanceof HTMLInputElement)input.type='text';input.value=field.value;
     input.maxLength=field.maxLength;input.required=true;input.readOnly=Boolean(field.readOnly);
     input.autocomplete='off';input.spellcheck=false;
-    if(field.pattern)input.pattern=field.pattern;
+    if(field.pattern && input instanceof HTMLInputElement)input.pattern=field.pattern;
     card.append(label,input);
   }
   const actions = document.createElement('div');
@@ -133,13 +133,13 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     if (event.target instanceof HTMLInputElement && event.key==='Enter' && view.submitAction) {
       event.preventDefault();onAction?.(view.submitAction);return;
     }
-    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement)) {
+    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
       event.preventDefault();
       if (view.primaryAction) onAction?.(view.primaryAction);
       else onActivate();
     }
     if (event.key === 'Tab') {
-      const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), button:not(:disabled)')];
+      const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), textarea:not(:disabled), button:not(:disabled)')];
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) { event.preventDefault(); last?.focus(); }

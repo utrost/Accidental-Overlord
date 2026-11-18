@@ -15,6 +15,8 @@ export type GameCommand =
   | { type: 'reset' };
 
 export type SimEvent =
+  | { type: 'hero-slowed'; heroId: EntityId; creatureId: EntityId; at: GridPoint; duration: number; remaining: number }
+  | { type: 'hero-healed'; healerId: EntityId; heroId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
   | { type: 'creature-healed'; healerId: EntityId; creatureId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
   | { type: 'message'; text: string }
   | { type: 'hero-spawned'; heroId: EntityId }
@@ -27,7 +29,7 @@ export type SimEvent =
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }
   | { type: 'door-opened'; heroId: EntityId; heroKind: HeroKind; at: GridPoint }
   | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number }
-  | { type: 'hero-escaped'; heroId: EntityId; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
+  | { type: 'hero-escaped'; at?:GridPoint; heroId: EntityId; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: EntityId }
   | { type: 'creature-attracted'; creatureId: EntityId; creature: CreatureKind; at: GridPoint }

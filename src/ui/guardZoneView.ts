@@ -37,13 +37,13 @@ export function createGuardZonePreviewView(state: GameState, point: GridPoint): 
   const existingZone = state.guardZones[point.row]?.[point.col];
   if (existingZone) {
     const inspection = createGuardZoneInspectionView(state, existingZone);
-    return view(inspection.message, inspection.highlightColor, getGuardZoneCoveredTiles(point, existingZone.radius));
+    return view(inspection.message, inspection.highlightColor, getGuardZoneCoveredTiles(point, existingZone.radius,state.tiles.length,state.tiles[0].length));
   }
   if (state.resources.materials < GUARD_ZONE_MATERIAL_COST) {
     return view(`Guard preview: needs ${GUARD_ZONE_MATERIAL_COST} Materials to build.`, 0x8f8a96, []);
   }
 
-  const coveredTiles = getGuardZoneCoveredTiles(point, GUARD_ZONE_RADIUS);
+  const coveredTiles = getGuardZoneCoveredTiles(point, GUARD_ZONE_RADIUS,state.tiles.length,state.tiles[0].length);
   return view(
     `Guard preview: covers ${coveredTiles.length} tiles in radius ${GUARD_ZONE_RADIUS}; tap to build for ${GUARD_ZONE_MATERIAL_COST} Materials.`,
     0xb8b1ff,
@@ -110,10 +110,10 @@ export function createRatStationPreviewView(state: GameState, point: GridPoint):
   return ratView('Rat preview: no Guard Zone yet; this rat will only fight nearby.', 0xc6d1dd);
 }
 
-export function getGuardZoneCoveredTiles(center: GridPoint, radius: number): GridPoint[] {
+export function getGuardZoneCoveredTiles(center: GridPoint, radius: number,rows=ROWS,cols=COLS): GridPoint[] {
   const points: GridPoint[] = [];
-  for (let row = 0; row < ROWS; row += 1) {
-    for (let col = 0; col < COLS; col += 1) {
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
       const point = { row, col };
       if (manhattanDistance(center, point) <= radius) points.push(point);
     }

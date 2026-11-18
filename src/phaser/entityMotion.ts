@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 type Body=Phaser.GameObjects.Image|Phaser.GameObjects.Graphics;
-export type MotionAction='attack'|'hurt'|'steal'|'disarm'|'file'|'flee'|'mend';
+export type MotionAction='attack'|'hurt'|'steal'|'disarm'|'file'|'flee'|'mend'|'honk';
 type Motion={ baseScaleX:number;baseScaleY:number;originX:number;originY:number;movingUntil:number;action?:{kind:MotionAction;started:number;duration:number};role:string };
 
 /** Transform existing painted poses; logical ground coordinates and rule clocks stay untouched. */
@@ -34,6 +34,7 @@ export class EntityMotion {
           if(m.action.kind==='hurt') {angle=-8*pulse;stretch=1-.06*pulse;}
           else if(m.action.kind==='attack') {angle=9*pulse;hop=2*pulse;stretch=1+.035*pulse;}
           else if(m.action.kind==='disarm') {angle=7*pulse;hop=-3*pulse;}
+          else if(m.action.kind==='honk') {angle=-6*pulse;stretch=1+.06*pulse;}
           else if(m.action.kind==='mend') {stretch=1+.045*pulse;hop=1.5*pulse;}
           else if(m.action.kind==='file')angle=Math.sin(t*Math.PI*4)*4;
           else if(m.action.kind==='steal') {angle=-9*pulse;hop=-2*pulse;}

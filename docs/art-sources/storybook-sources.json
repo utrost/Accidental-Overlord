@@ -114,6 +114,34 @@
         0,
         255
       ]
+    },
+    {
+      "path": "docs/art-sources/originals/goose-v1.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "bytes": 1737495,
+      "sha256": "70d0375258f1dd66e0262b73029ca17f26cbdb9c47bed3f0a5d75bf8b5d78cf3",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "docs/art-sources/originals/priest-v1.png",
+      "dimensions": [
+        1182,
+        1330
+      ],
+      "mode": "RGBA",
+      "bytes": 1654123,
+      "sha256": "126008fb07f083bc5a62e2eeadf5bdadf8c8d835355410e0f255001844300ade",
+      "alphaExtrema": [
+        0,
+        255
+      ]
     }
   ]
 }

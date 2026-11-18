@@ -1,3 +1,4 @@
+import { SURVIVAL_DEFENDER_CAP } from './extendedSurvival';
 import { creatureDefinitions } from '../content/creatures';
 import type { CreatureDefinition } from '../content/schema';
 import { roomDefinitions } from '../content/rooms';
@@ -30,7 +31,7 @@ export function effectiveCreature(state: GameState, kind: CreatureKind): Creatur
   };
 }
 export function effectiveCapacity(state: GameState): number {
-  return Math.max(1, getRatCapacity(state.rooms) + runUpgradeEffect(state, 'capacity'));
+  return Math.min(state.survival?SURVIVAL_DEFENDER_CAP:Infinity,Math.max(1, getRatCapacity(state.rooms) + runUpgradeEffect(state, 'capacity')));
 }
 export function effectiveRoomCost(state: GameState, room: RoomKind): number {
   return Math.max(
