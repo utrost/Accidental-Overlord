@@ -16,7 +16,7 @@ Original rural vector artwork covers terrain, entry, turnip crate, connected Tre
 
 The compact HUD separates resources/status from the shallow `BUILD`, `MON`, `INFO`, `WAVE`, `RESET` tray. Action targets are at least 44×44 pixels, including the two-row layout on 320-pixel screens. `INFO` provides `LOOK`, `PAN`, `MUTE/UNMUTE`, and `GOAL`. Inspecting an occupant shows live HP and actual intent; tapping a visible unit body selects that occupant. Planning can collapse; short landscapes open a scrollable maintenance card. All mission-selector and terminal actions remain reachable in tested browser viewports.
 
-Desktop keys: D Dig, V Seal, B Door, R Rat, S Trap/rearm, G Guard, T Treasury, L Lair, I Inspect, P Pan, M Audio, +/- or wheel zoom, SPACE confirm wave, C confirm reset. The debug H spawn is not part of legal balance recipes.
+Desktop keys: D Dig, V Seal, B Door, R Rat, S Trap/rearm, G Guard, T Treasury, L Lair, I Inspect, O Objectives, P Pan, M Audio, +/- or wheel zoom, SPACE confirm wave, C confirm reset. The debug H spawn is not part of legal balance recipes.
 
 ## Runtime and implementation
 

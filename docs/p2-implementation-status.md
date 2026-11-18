@@ -1,6 +1,6 @@
 # P2 Local Implementation Status
 
-Local pass started 2026-11-18 (Europe/Berlin). Scope is the published P2 backlog, with no public/Alice upload, push, or GitHub issue closure. “Implemented locally” describes source behavior; it does not assert device/player approval or remote deployment. The [active roadmap](roadmap.md) owns implementation order and remaining exits.
+Overnight local pass, 2026-11-17/18 (Europe/Berlin). Scope is the published P2 backlog, with no public/Alice upload, push, or GitHub issue closure. “Implemented locally” describes source behavior; it does not assert device/player approval or remote deployment. The [active roadmap](roadmap.md) owns implementation order and remaining exits.
 
 | Issue | Local implementation | Verification / limit |
 |---|---|---|

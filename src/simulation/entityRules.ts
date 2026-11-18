@@ -17,6 +17,13 @@ export function getNextStepToward(tiles: Tile[][], start: GridPoint, target: Gri
   return path.length > 1 ? path[1] : null;
 }
 
+/** Defender occupancy blocks a step; a failed move must leave attack readiness intact. */
+export function getNextCreatureStepToward(state: Pick<GameState, 'tiles' | 'creatures'>, creature: CreatureState, target: GridPoint): GridPoint | null {
+  const next = getNextStepToward(state.tiles, creature, target);
+  if (!next || state.creatures.some(other => other !== creature && other.row === next.row && other.col === next.col)) return null;
+  return next;
+}
+
 export function getNextHeroStepToward(state: Pick<GameState, 'tiles' | 'traps' | 'doors' | 'wave'>, hero: HeroState, target: GridPoint): GridPoint | null {
   const path = findHeroPath(state, hero, hero, target);
   return path.length > 1 ? path[1] : null;

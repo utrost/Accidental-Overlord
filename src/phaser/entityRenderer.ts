@@ -177,11 +177,11 @@ export class EntityRenderer {
         creature.kind === 'rat' ? -23 : -39, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
       let label = this.activityLabels.get(creature.id);
-      if (activity === 'returning' && !label) {
+      if ((activity === 'returning' || activity === 'blocked') && !label) {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setPosition(sprite.x, sprite.y - 29).setDepth(sprite.depth + 1).setVisible(activity === 'returning');
+      label?.setText(activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 32 : 45)).setDepth(sprite.depth + 1).setVisible(activity === 'returning' || activity === 'blocked');
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }

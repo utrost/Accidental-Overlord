@@ -57,7 +57,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: mission ? `Why: ${mission.title}, wave ${nextWave}. ${plan.pressure?.summary ?? 'Fixed mission party.'} Counterplay: guard escape routes and limit unnecessary digging and exposed wealth.` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
+    reason: mission ? `Why: ${mission.title}, wave ${nextWave}. ${plan.pressure?.summary ?? 'Fixed mission party.'} ${plan.pressure?.active ? 'Counterplay: guard escape routes and limit unnecessary digging and exposed wealth.' : 'Prepare for the shown party using this mission’s unlocked tools.'}` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
 }
 

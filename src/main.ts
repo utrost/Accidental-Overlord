@@ -34,6 +34,7 @@ import { createSelectedTileActionsView } from './ui/selectedTileActionsView';
 import { applyPlayerPlacementCommand, createPlayerPlacementCommand, describePlayerPlacementResult, type PlayerPlacementMode } from './ui/playerPlacementCommand';
 import { createViewportLayout } from './ui/viewportLayout';
 import { mountModal, type ModalHandle, type ModalView } from './phaser/modalPresenter';
+import { beginTouchMapGesture, cancelTouchMapGesture, endTouchMapGesture, moveTouchMapGesture } from './ui/touchMapGesture';
 import { createRunInteractionState, finishPointerGesture } from './ui/runInteraction';
 import { shouldBlockMapPointer } from './ui/inputProtection';
 import { createTileFocusView } from './ui/tileFocusView';
@@ -48,8 +49,7 @@ import { DungeonRenderer } from './phaser/dungeonRenderer';
 import { createDungeonFraming } from './phaser/dungeonFraming';
 import { EntityRenderer } from './phaser/entityRenderer';
 import { createTouchTrayLayout } from './ui/touchTrayLayout';
-import { createLessonGoalView, lessonGoalSummary } from './simulation/lessonGoals';
-import { createWavePreviewView } from './ui/wavePreviewView';
+import { createObjectivesView } from './ui/objectivesView';
 import { createEntityInspectionLines } from './ui/entityInspectionView';
 import './style.css';
 
@@ -115,7 +115,8 @@ class GameScene extends Phaser.Scene {
     }).setScrollFactor(0).setDepth(10_000);
     this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
       this.consumeUiPointer(event);
-      if (this.state.phase !== 'wave-complete' || !this.isCompact()) return;
+      if (!this.isCompact()) { this.showLessonGoal(); return; }
+      if (this.state.phase !== 'wave-complete') return;
       if (this.scale.height < 500) {
         const body = createPostWaveDialogueLines(this.toSimulationState(), { compact: true, mission: this.currentMission() }).slice(1);
         this.clearTitleOverlay();
@@ -144,8 +145,9 @@ class GameScene extends Phaser.Scene {
     });
     this.game.events.on(Phaser.Core.Events.BLUR, onBlur);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, onBlur));
-    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.handlePointer(pointer));
+    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => pointer.wasTouch ? this.handleTouchDown(pointer) : this.handlePointer(pointer));
     this.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
+      if (pointer.wasTouch && pointer.isDown) { this.handleTouchMove(pointer); return; }
       if (this.isPointerOverUi(pointer)) {
         if (pointer.isDown) this.interaction.pointerGestureConsumed = true;
         return;
@@ -154,7 +156,14 @@ class GameScene extends Phaser.Scene {
       if (pointer.isDown) this.handlePointer(pointer);
       else this.updateTileFocus(pointer);
     });
-    const onPointerUp = () => finishPointerGesture(this.interaction, this.input.manager.pointers.filter(pointer => pointer.isDown).length);
+    const onPointerUp = (pointer: Phaser.Input.Pointer) => {
+      if (pointer.wasTouch) {
+        if (pointer.event.type.includes('cancel')) cancelTouchMapGesture(this.interaction.touchGesture);
+        const action = endTouchMapGesture(this.interaction.touchGesture, pointer.id, this.touchPointersDown());
+        if (action === 'tap') this.handlePointer(pointer);
+      }
+      finishPointerGesture(this.interaction, this.input.manager.pointers.filter(candidate => candidate.isDown).length);
+    };
     this.input.on('pointerup', onPointerUp);
     this.input.on('pointerupoutside', onPointerUp);
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
@@ -226,7 +235,7 @@ class GameScene extends Phaser.Scene {
     event.stopPropagation();
   }
 
-  private isPointerOverUi(pointer: Phaser.Input.Pointer): boolean {
+  private isPointerOverUi(pointer: { x: number; y: number }): boolean {
     if (this.interaction.titleOverlayVisible) return true;
     const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, ...this.touchButtons];
     const regions = controls.filter((control): control is Phaser.GameObjects.Text => Boolean(control?.visible && control.text))
@@ -234,9 +243,39 @@ class GameScene extends Phaser.Scene {
     return shouldBlockMapPointer(pointer, regions, this.interaction.pointerGestureConsumed);
   }
 
-  private handlePointer(pointer: Phaser.Input.Pointer) {
-    this.synchronizeRunAt(this.inputTime(pointer.event.timeStamp), true);
+  private touchPointersDown() {
+    return this.input.manager.pointers.filter(pointer => pointer.wasTouch && pointer.isDown).length;
+  }
+
+  private handleTouchDown(pointer: Phaser.Input.Pointer) {
     if (this.isPointerOverUi(pointer)) {
+      this.interaction.pointerGestureConsumed = true;
+      cancelTouchMapGesture(this.interaction.touchGesture);
+      return;
+    }
+    const count = this.touchPointersDown();
+    beginTouchMapGesture(this.interaction.touchGesture, pointer.id, pointer, count);
+    if (count > 1) { this.interaction.panPointer = undefined; this.handlePinch(); return; }
+    if (this.interaction.mode === 'pan') this.panCamera(pointer);
+    else this.updateTileFocus(pointer);
+  }
+
+  private handleTouchMove(pointer: Phaser.Input.Pointer) {
+    if (this.isPointerOverUi(pointer)) {
+      this.interaction.pointerGestureConsumed = true;
+      cancelTouchMapGesture(this.interaction.touchGesture);
+      return;
+    }
+    const action = moveTouchMapGesture(this.interaction.touchGesture, pointer.id, pointer, this.touchPointersDown());
+    if (action.type === 'pinch') { this.handlePinch(); return; }
+    if (action.type !== 'drag') return;
+    if (action.start && this.interaction.mode !== 'pan') this.handlePointer(pointer, action.start);
+    this.handlePointer(pointer);
+  }
+
+  private handlePointer(pointer: Phaser.Input.Pointer, point: { x: number; y: number } = pointer) {
+    this.synchronizeRunAt(this.inputTime(pointer.event.timeStamp), true);
+    if (this.isPointerOverUi(point)) {
       this.interaction.pointerGestureConsumed = true;
       return;
     }
@@ -245,8 +284,8 @@ class GameScene extends Phaser.Scene {
       return;
     }
 
-    if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(pointer.x, pointer.y)) return;
-    const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+    if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(point.x, point.y)) return;
+    const world = this.cameras.main.getWorldPoint(point.x, point.y);
     const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world) : undefined) ?? this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
     this.focusTile(tile);
@@ -270,6 +309,7 @@ class GameScene extends Phaser.Scene {
     }
     if (action.type === 'set-mode') this.setMode(action.mode);
     else if (action.type === 'spawn-hero') this.spawnHero();
+    else if (action.type === 'show-objectives') this.showLessonGoal();
     else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom - 0.1);
@@ -594,6 +634,7 @@ class GameScene extends Phaser.Scene {
     for (const text of [this.hud, this.banner, this.dialogue]) {
       text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - 20);
     }
+    this.commandLegend.setWordWrapWidth(layout.width - 40);
     this.hud.setMaxLines(0);
     this.banner.setMaxLines(layout.compact ? 3 : 0);
     this.dialogue.setMaxLines(layout.short ? 1 : 0);
@@ -657,9 +698,12 @@ class GameScene extends Phaser.Scene {
       this.interaction.postWaveDialogueKey = dialogueKey;
       this.interaction.postWaveDialogueCollapsed = this.scale.height < 500;
     }
-    const dialogueLines = createPostWaveDialogueLines(state, { compact, collapsed: this.interaction.postWaveDialogueCollapsed, mission: this.currentMission() });
+    const dialogueLines = !compact && (state.phase === 'preparing' || state.phase === 'wave-complete')
+      ? ['Planning & objectives — click or press O']
+      : createPostWaveDialogueLines(state, { compact, collapsed: this.interaction.postWaveDialogueCollapsed, mission: this.currentMission() });
     this.dialogue.setY(this.banner.y + (this.banner.text ? this.banner.height + (compact ? 8 : 12) : 0));
-    this.dialogue.setText(dialogueLines.join('\n'));
+    this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
+    if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
   }
 
@@ -672,6 +716,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private setMode(mode: Mode) {
+    if (this.touchPointersDown() > 0) cancelTouchMapGesture(this.interaction.touchGesture);
     const unlockedActions = this.currentUnlockedActions();
     if (!isModeUnlocked(mode, unlockedActions)) {
       this.interaction.waveStartConfirmationPending = false;
@@ -796,13 +841,8 @@ class GameScene extends Phaser.Scene {
   private showLessonGoal() {
     const mission = this.currentMission();
     if (!mission) return;
-    const goal = createLessonGoalView(this.state, mission);
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible = true; this.interaction.titleOverlayAction = 'dismiss';
-    const preview = createWavePreviewView(this.state, mission);
-    this.presentModal({ title: 'Cellar objectives', subtitle: mission.title,
-      body: [`Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`, lessonGoalSummary(this.state, mission),
-        goal.requiredForCompletion ? 'This survival goal completes the incident.' : 'Lesson mastery is optional and evaluated separately from survival.', preview.reason].filter(Boolean),
-      buttonLabel: 'RETURN TO THE CELLAR' });
+    this.presentModal(createObjectivesView(this.state, mission, this.isCompact()));
   }
 
   private presentModal(view: ModalView) {

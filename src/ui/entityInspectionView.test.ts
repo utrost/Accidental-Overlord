@@ -29,4 +29,12 @@ describe('inspectable entities', () => {
     expect(creatureActivity(state, rat)).toBe('engaged');
     expect(createEntityInspectionLines(state, { row: 9, col: 9 })).toEqual([]);
   });
+  it('explains a blocked home route instead of claiming the defender is moving', () => {
+    const state = createInitialGameState();
+    const rat = { id: 'home-rat', kind: 'rat' as const, row: 0, col: 1, hp: 8, cooldown: 0, home: { row: 0, col: 3, radius: 3, capacity: 1 } };
+    state.creatures.push(rat, { id: 'blocker', kind: 'rat', row: 0, col: 2, hp: 8, cooldown: 0 });
+    expect(creatureActivity(state, rat)).toBe('blocked');
+    expect(createEntityInspectionLines(state, rat).join(' ')).toContain('Home route blocked; ready to defend here');
+  });
+
 });

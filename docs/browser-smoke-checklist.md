@@ -33,7 +33,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 
 ## Desktop keyboard
 
-- [ ] Known Nuisance: D/V/B/R/S/G/T/L/I/P select correct tools; wheel/+/- zoom preserves the pointed world position.
+- [ ] Known Nuisance: D/V/B/R/S/G/T/L/I/P/O select correct tools; wheel/+/- zoom preserves the pointed world position.
 - [ ] M changes audio. SPACE twice starts a wave; changing mode cancels confirmation. C twice resets an active run.
 - [ ] Focused HTML dialogs consume Space exactly once. Modal keyboard navigation and visible focus work.
 - [ ] H is a debug spawn and is excluded from legal strategy evidence.
@@ -60,11 +60,11 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 
 ## Compact controls and touch
 
-- [ ] BUILD/MON/INFO/WAVE/RESET remain shallow and reachable after rotation; every command target is >=44×44 pixels, including the 320-pixel two-row action tray.
+- [ ] BUILD/MON/INFO/WAVE/RESET remain shallow and reachable after rotation; every command target and Planning collapse surface is >=44 pixels high, including the 320-pixel two-row action tray; action targets are also >=44 pixels wide.
 - [ ] BUILD exposes only unlocked DIG/SEAL/DOOR/TRAP/GUARD/TRES/LAIR; MON exposes RAT; INFO exposes LOOK/PAN/MUTE or UNMUTE/GOAL.
 - [ ] Native mute/unmute changes setting and label without spending or changing wave state. Objectives return to the same prep/combat phase.
 - [ ] Planning collapses; short landscape uses a scrollable returnable card. Guidance never traps required actions off-screen.
-- [ ] Pinch/two-finger pan and ordinary one-finger actions do not interfere. Record physical-device observations separately when available.
+- [ ] Pinch/two-finger pan must not build or spend. Single-finger tap/drag still builds once per intended tile; UI-started gestures and mode changes cancel pending touch edits. Record physical-device observations separately when available.
 
 ## Visual and combat readability
 
@@ -76,7 +76,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 ## Balance and challenge replay
 
 - [ ] Regenerate legal success/control report with source identity; all commands pass actual mission unlocks and resources.
-- [ ] Use `--replay-file` against the exact retained artifact: 99 native commands and all 20 waves match HP/resources/phase. Record current command count if the recipe changes.
+- [ ] Use `--replay-file` against the exact retained artifact: the generated native commands and all 20 waves match HP/resources/phase. Record the current generated command count.
 - [ ] Compare 30/60/120 FPS, long-frame recovery, timestamped input, and visibility resume; do not label injected fixtures a player strategy.
 
 ## Console inspection

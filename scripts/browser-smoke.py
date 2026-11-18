@@ -11,6 +11,7 @@ import base64
 from datetime import datetime, timezone
 import json
 import struct
+import statistics
 from pathlib import Path
 import time
 from urllib.error import HTTPError
@@ -21,10 +22,13 @@ SCENE = 'Phaser.Display.Canvas.CanvasPool.pool.find(x=>x.parent?.scene?.loadActi
 
 
 class Browser:
-    def __init__(self, endpoint, binary=None, reduced_motion=False):
+    def __init__(self, endpoint, binary=None, reduced_motion=False, touch_input=False):
         self.endpoint = endpoint.rstrip('/')
         self.session = ''
         options = {'args': ['-headless'], 'env': {'MOZ_DISABLE_CONTENT_SANDBOX': '1'}, 'prefs': {'browser.shell.checkDefaultBrowser': False, 'security.sandbox.content.level': 0, 'ui.prefersReducedMotion': 1 if reduced_motion else 0}}
+        if touch_input:
+            # Firefox's testing override exercises real TouchEvents without claiming a device.
+            options['prefs'].update({'dom.w3c_touch_events.enabled':1, 'dom.w3c_touch_events.legacy_apis.enabled':True, 'dom.maxtouchpoints.testing.value':5})
         if binary:
             options['binary'] = binary
         result = self.call('/session', {'capabilities': {'alwaysMatch': {'browserName': 'firefox', 'moz:firefoxOptions': options}}}, session=False)
@@ -81,12 +85,13 @@ def wait_for(predicate, timeout=20):
 def run(args):
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    browser = Browser(args.webdriver_url, args.browser_binary, args.reduced_motion)
+    browser = Browser(args.webdriver_url, args.browser_binary, args.reduced_motion, args.touch_input)
     results = []
     started = datetime.now(timezone.utc).isoformat()
     frame = None
     artifact = None
     replay_source = None
+    native_real_time = False
 
     def record(message):
         results.append(message)
@@ -121,6 +126,9 @@ def run(args):
         assert all(height >= 44 for height in metrics['buttons']), metrics
 
     def step(delta=0):
+        if native_real_time:
+            time.sleep(delta / 1000 if delta > 0 else .05)
+            return
         browser.js('window.auditTime=Math.max(window.auditTime||performance.now(),s.runtimeClock.lastUpdatedAtMs||0)+arguments[0];s.game.step(auditTime,arguments[0])', delta)
 
     def button(label):
@@ -217,7 +225,7 @@ def run(args):
         browser.js("s.state.phase='wave-complete';s.state.wave=2;s.interaction.postWaveDialogueKey='';s.updateHud()")
         point = browser.js('return {x:s.dialogue.x+30,y:s.dialogue.y+15,loot:s.state.resources.loot}')
         browser.click(point['x'], point['y'])
-        assert browser.js('return s.interaction.postWaveDialogueCollapsed')
+        assert browser.js('return s.interaction.postWaveDialogueCollapsed&&s.dialogue.height>=44')
         assert browser.js('return s.state.resources.loot') == point['loot']
         record('Planning tap collapses the panel without spending Loot')
         browser.js("s.startSelectedMission('known-nuisance');s.state.phase='wave-complete';s.state.wave=2;s.updateHud()")
@@ -427,6 +435,100 @@ def run(args):
             assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayVisible]') == ['wave-active', 3, False]
             record('Objectives opened during combat return to the same active wave')
 
+            for width, height in [(1366, 768), (1440, 720), (1440, 900)]:
+                resize(width, height)
+                browser.js("s.startSelectedMission('hold-20');s.state.phase='wave-complete';s.state.wave=10;s.state.stats.wavesSurvived=10;s.state.resources={loot:50,materials:20,rumor:80};for(const col of [2,3,4,5,6,7])s.state.rooms[0][col]=col<4?'treasury':'lair';s.state.message='Maintain the cellar before the next wave.';s.updateHud()")
+                step()
+                bounds=browser.js('return {hudBottom:s.hud.y+s.hud.height,bannerBottom:s.banner.y+s.banner.height,dialogueBottom:s.dialogue.y+s.dialogue.height,dialogueHeight:s.dialogue.height,legendTop:s.commandLegend.y,legendHeight:s.commandLegend.height}')
+                assert max(bounds['hudBottom'],bounds['bannerBottom'],bounds['dialogueBottom']) < bounds['legendTop'],bounds
+                assert bounds['dialogueHeight']>=44 and bounds['legendHeight']<=66,bounds
+                browser.key('o');step();modal_fits(width,height)
+                assert browser.js("return document.querySelector('#game-modal-title').textContent")=='Cellar objectives'
+                dom_button()
+                assert browser.js('return s.state.phase')=='wave-complete'
+                screenshot(f'maintenance-{width}x{height}.png')
+                record(f'{width}x{height}: concise desktop maintenance stays above the legend; O opens full scrollable guidance')
+            resize(390,844)
+
+            if args.touch_input:
+                assert browser.js('return !!s.input.manager.touch?.enabled&&navigator.maxTouchPoints>=2')
+                touch_results=[]
+                def touch_source(identifier, actions):
+                    return {'type':'pointer','id':identifier,'parameters':{'pointerType':'touch'},'actions':actions}
+                def touch_point(x,y,duration=0):
+                    return {'type':'pointerMove','origin':'viewport','duration':duration,'x':round(x),'y':round(y)}
+                def prepare_touch():
+                    browser.call('/actions',method='DELETE')
+                    browser.js("s.startSelectedMission('known-nuisance');const p=s.tileToScreen(1,4);s.cameras.main.centerOn(p.x,p.y)")
+                    step()
+                    return browser.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2,loot:s.state.resources.loot,zoom:c.zoom}')
+                def touch_tap(x,y):
+                    browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(x,y),{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}])]})
+                    step()
+
+                point=prepare_touch()
+                touch_tap(point['x'],point['y'])
+                assert browser.js('return [s.state.tiles[1][4].kind,s.state.resources.loot]')==['dug',point['loot']-1]
+                touch_results.append('single-finger tap builds exactly once')
+
+                point=prepare_touch()
+                browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0},{'type':'pause','duration':60},touch_point(point['x']+19,point['y']+10,150),{'type':'pointerUp','button':0}])]})
+                step()
+                assert browser.js('return [s.state.tiles[1][4].kind,s.state.tiles[1][5].kind,s.state.resources.loot]')==['dug','dug',point['loot']-2]
+                touch_results.append('single-finger drag includes its first tile and adjacent tile exactly once')
+
+                point=prepare_touch()
+                browser.call('/actions',{'actions':[
+                    touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0}]),
+                    touch_source('finger1',[touch_point(point['x']+60,point['y']),{'type':'pointerDown','button':0}]),
+                ]})
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                browser.call('/actions',{'actions':[
+                    touch_source('finger0',[touch_point(point['x']-30,point['y'],180),{'type':'pointerUp','button':0}]),
+                    touch_source('finger1',[touch_point(point['x']+90,point['y'],180),{'type':'pause','duration':30},touch_point(point['x']+95,point['y'],50),{'type':'pointerUp','button':0}]),
+                ]})
+                step()
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                assert browser.js('return s.cameras.main.zoom')>point['zoom']
+                assert browser.js('return !s.interaction.pointerGestureConsumed&&!s.interaction.touchGesture.multi')
+                touch_results.append('pinch zoom and the remaining finger spend nothing; all gesture state clears')
+
+                point=prepare_touch()
+                browser.call('/actions',{'actions':[
+                    touch_source('finger0',[touch_point(20,20),{'type':'pointerDown','button':0},touch_point(point['x'],point['y'],100),{'type':'pointerUp','button':0}]),
+                    touch_source('finger1',[touch_point(point['x']+60,point['y']),{'type':'pointerDown','button':0},touch_point(point['x']+90,point['y'],100),{'type':'pointerUp','button':0}]),
+                ]})
+                step()
+                assert browser.js('return [s.state.resources.loot,s.cameras.main.zoom]')==[point['loot'],point['zoom']]
+                touch_tap(point['x'],point['y'])
+                assert browser.js('return s.state.resources.loot')==point['loot']-1
+                touch_results.append('UI-started multi-touch stays blocked and releases into a usable next gesture')
+
+                point=prepare_touch()
+                browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0}])]})
+                browser.key('r')
+                browser.call('/actions',{'actions':[touch_source('finger0',[{'type':'pointerUp','button':0}])]})
+                step()
+                assert browser.js('return [s.state.resources.loot,s.state.creatures.length]')==[point['loot'],0]
+                touch_tap(point['x'],point['y'])
+                # The original rock was never dug, so the new Rat tap is rejected without cost.
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                browser.key('d');touch_tap(point['x'],point['y'])
+                assert browser.js('return s.state.resources.loot')==point['loot']-1
+                touch_results.append('mode changes cancel pending touch edits and the next gesture remains usable')
+
+                point=prepare_touch()
+                for label in ['MON','RAT']:
+                    position=browser.js('const p=s.touchButtons.find(b=>b.text===arguments[0]);return {x:p.x+p.width/2,y:p.y+p.height/2}',label)
+                    touch_tap(position['x'],position['y'])
+                browser.js('const p=s.tileToScreen(0,4);s.cameras.main.centerOn(p.x,p.y)');step()
+                touch_tap(point['x'],point['y'])
+                assert browser.js('return [s.state.creatures.length,s.state.resources.loot]')==[1,point['loot']-2]
+                touch_results.append('native touch tray actions release cleanly into the next map tap')
+                browser.call('/actions',method='DELETE')
+                (output/'touch-gestures.json').write_text(json.dumps({'deviceEvidence':False,'results':touch_results},indent=2)+'\n')
+                record('Emulated native TouchEvents: tap, drag, pinch, remaining finger, mode cancellation, and tray/map handoff pass')
+
             browser.js("s.startSelectedMission('known-nuisance');s.spawnHero();s.setMode('inspect');const h=s.state.heroes[0];h.hp=4;s.entities.sync();const p=s.entities.heroSprites.get(h.id);s.cameras.main.centerOn(p.x,p.y-25)")
             step()
             point = browser.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
@@ -500,7 +602,18 @@ def run(args):
                 browser.js('s.game.loop.wake();s.scene.restart()')
                 wait_for(lambda: browser.js('return s.interaction.titleOverlayVisible&&s.state.wave===0'))
                 browser.dom_click('[data-mission-id="' + mission_id + '"]')
-                browser.js('s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=performance.now()')
+                native_real_time = args.real_time
+                browser.js('s.audioSettings.enabled=false;window.auditTime=performance.now();if(!arguments[0])s.game.loop.sleep()', native_real_time)
+                browser.js("""
+                  window.nativeProfile={frames:0,frameMs:[],maxObjects:0,maxUnits:0,boundFailures:0,previous:performance.now()};
+                  window.captureNativeProfile=()=>{const p=nativeProfile,now=performance.now();p.frames++;
+                    if(p.frames%5===0)p.frameMs.push(now-p.previous);p.previous=now;
+                    const units=s.state.heroes.length+s.state.creatures.length;
+                    p.maxUnits=Math.max(p.maxUnits,units);p.maxObjects=Math.max(p.maxObjects,s.entities.objectCount);
+                    if(s.entities.objectCount>3*units+12)p.boundFailures++};
+                  s.game.events.on(Phaser.Core.Events.POST_STEP,captureNativeProfile);
+                """)
+                native_started = time.monotonic()
                 summary = []
                 try:
                     for wave in range(1, len(replay['summaries']) + 1):
@@ -536,14 +649,26 @@ def run(args):
                         assert browser.js('return [s.state.phase,s.state.wave]') == ['wave-active', wave]
                         if mission_id == 'hold-20' and wave in [1, 10, 20]:
                             step(350); screenshot(f'challenge-combat-wave-{wave}.png')
-                        result = browser.js('let frames=0;while(s.state.phase==="wave-active"&&frames++<160){auditTime+=350;s.game.step(auditTime,350);if(s.entities.objectCount>3*(s.state.heroes.length+s.state.creatures.length)+12)throw Error("Unbounded entity presentation objects")}const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated,ratsLost:s.state.stats.ratsLost}')
+                        if native_real_time:
+                            wait_for(lambda: browser.js('return s.state.phase!=="wave-active"'), timeout=100)
+                        else:
+                            browser.js('let frames=0;while(s.state.phase==="wave-active"&&frames++<160){auditTime+=350;s.game.step(auditTime,350)}')
+                        result = browser.js('const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated,ratsLost:s.state.stats.ratsLost}')
                         expected = replay['summaries'][wave - 1]
                         for key in result:
                             assert result[key] == expected[key], (mission_id, wave, key, result, expected)
                         summary.append(result)
+                        (output / 'native-progress.json').write_text(json.dumps({'missionId':mission_id,'completedWave':wave,'elapsedSeconds':time.monotonic()-native_started,'summary':result},indent=2)+'\n')
+                        if native_real_time:
+                            print(f'PASS normal-clock {mission_id} wave {wave}: {result["phase"]}',flush=True)
                     ending = browser.js('return document.querySelector(".game-modal-body").textContent')
                     assert ('20/20 waves held' if mission_id == 'hold-20' else 'Demonstrated') in ending, (mission_id, ending)
-                    native_runs.append({'missionId':mission_id,'recipeId':replay['recipe']['id'],'commands':len(replay['commands']),'summaries':summary,'ending':ending})
+                    profile = browser.js('s.game.events.off(Phaser.Core.Events.POST_STEP,captureNativeProfile);return nativeProfile')
+                    assert profile['boundFailures'] == 0, profile
+                    frames = sorted(profile.pop('frameMs'))
+                    if native_real_time and frames:
+                        profile['frameIntervalsMs'] = {'sampleCount':len(frames),'median':statistics.median(frames),'p95':frames[min(len(frames)-1,int(len(frames)*.95))],'max':max(frames)}
+                    native_runs.append({'profile':profile,'elapsedSeconds':time.monotonic()-native_started,'missionId':mission_id,'recipeId':replay['recipe']['id'],'commands':len(replay['commands']),'summaries':summary,'ending':ending})
                     if mission_id == 'hold-20':
                         (output / 'challenge-replay.json').write_text(json.dumps(summary, indent=2) + '\n')
                         screenshot('challenge-victory.png')
@@ -551,7 +676,8 @@ def run(args):
                         screenshot(mission_id+'-victory.png')
                     record(f"{mission_id}: {len(replay['commands'])} native commands / {len(summary)} waves match HP, resources, spawns, defeats, escapes, and defender losses; mastery shown")
                 finally:
-                    browser.js('s.game.loop.wake()')
+                    native_real_time = False
+                    browser.js('if(window.captureNativeProfile)s.game.events.off(Phaser.Core.Events.POST_STEP,captureNativeProfile);s.game.loop.wake()')
             (output / 'native-replays.json').write_text(json.dumps(native_runs, indent=2)+'\n')
         else:
             results.append('NOT RUN: full challenge replay (--replay-file was not provided)')
@@ -562,7 +688,7 @@ def run(args):
             assert artifact['build']['revision'] == revision
             with urlopen(args.app_url.rstrip('/') + '/release-manifest.json', timeout=10) as response:
                 assert json.load(response)['artifactId'] == artifact['artifactId'], 'Release changed during browser validation'
-        report = {'startedAt': started, 'finishedAt': datetime.now(timezone.utc).isoformat(), 'appUrl': args.app_url, 'browser': browser.capabilities['browserName'], 'browserVersion': browser.capabilities['browserVersion'], 'revision': revision, 'build': artifact['build'] if artifact else None, 'artifactId': artifact['artifactId'] if artifact else None, 'replaySource': replay_source, 'deviceEvidence': False, 'reducedMotion': args.reduced_motion, 'results': results}
+        report = {'startedAt': started, 'finishedAt': datetime.now(timezone.utc).isoformat(), 'appUrl': args.app_url, 'browser': browser.capabilities['browserName'], 'browserVersion': browser.capabilities['browserVersion'], 'revision': revision, 'build': artifact['build'] if artifact else None, 'artifactId': artifact['artifactId'] if artifact else None, 'replaySource': replay_source, 'deviceEvidence': False, 'reducedMotion': args.reduced_motion, 'realTimeNativeReplay': args.real_time, 'touchInputEmulated': args.touch_input, 'humanEvidence': False, 'renderer': browser.js("return s.game.renderer.type===Phaser.WEBGL?'webgl':'canvas'"), 'results': results}
         (output / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
     except Exception:
         if frame is not None:
@@ -584,6 +710,8 @@ def main():
     parser.add_argument('--browser-binary')
     parser.add_argument('--replay-file')
     parser.add_argument('--reduced-motion', action='store_true')
+    parser.add_argument('--touch-input', action='store_true', help='Enable Firefox testing touch capabilities and native single/multi-finger gesture cases')
+    parser.add_argument('--real-time', action='store_true', help='Replay native strategies with normal browser time; never advances the replay clock manually')
     parser.add_argument('--output', default='.tmp/browser-smoke')
     run(parser.parse_args())
 

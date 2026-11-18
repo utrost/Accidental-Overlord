@@ -19,7 +19,8 @@ export function createPostWaveDialogueLines(state: GameState, { compact, collaps
   const guidance = createDefenseGuidanceView(state, mission);
   const microTutorial = createMicroTutorialView(state, { compact: true, mission });
   const prepRisk = createPrepRiskView(state, { compact: true, mission }).summary;
-  const nextWave = createWavePreviewView(state, mission).summary;
+  const preview = createWavePreviewView(state, mission);
+  const nextWave = preview.summary;
 
   const lines = [
     'Planning window  [tap to hide]',
@@ -29,7 +30,7 @@ export function createPostWaveDialogueLines(state: GameState, { compact, collaps
     ...microTutorial.steps,
     prepRisk,
     nextWave,
-    ...(mission ? [createWavePreviewView(state, mission).reason] : []),
+    ...(mission ? [preview.reason] : []),
   ].filter(Boolean);
 
   return lines.length > 1 ? lines : [];

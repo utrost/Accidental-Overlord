@@ -1,3 +1,4 @@
+import { createTouchMapGesture, type TouchMapGesture } from './touchMapGesture';
 import type { GridPoint } from '../gameLogic';
 import type { Mode, MobileCommandCategory } from './modeView';
 import type { TitleOverlayAction } from './titleView';
@@ -18,6 +19,7 @@ export type RunInteractionState = {
   previousPinchDistance: number;
   previousPinchCenter?: { x: number; y: number };
   pointerGestureConsumed: boolean;
+  touchGesture: TouchMapGesture;
 };
 
 /** Run-local input state is recreated independently of persistent audio preferences. */
@@ -28,7 +30,7 @@ export function createRunInteractionState(): RunInteractionState {
     postWaveDialogueCollapsed: false, postWaveDialogueKey: '',
     titleOverlayAction: 'start', titleOverlayVisible: false,
     shownMechanicIntroWaves: new Set(), previousPinchDistance: 0,
-    pointerGestureConsumed: false,
+    pointerGestureConsumed: false, touchGesture: createTouchMapGesture(),
   };
 }
 
@@ -36,6 +38,7 @@ export function createRunInteractionState(): RunInteractionState {
 export function finishPointerGesture(state: RunInteractionState, pointersStillDown: number): void {
   if (pointersStillDown > 0) return;
   state.pointerGestureConsumed = false;
+  state.touchGesture = createTouchMapGesture();
   state.lastDugKey = '';
   state.panPointer = undefined;
   state.previousPinchDistance = 0;

@@ -24,7 +24,7 @@ describe('hud view model', () => {
     const legend = createCommandLegendLines({ audioSettings: { enabled: false, volume: 0.6 } });
 
     expect(legend).toEqual([
-      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P',
+      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   INFO O',
       'WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
     ]);
   });
@@ -65,8 +65,8 @@ describe('hud view model', () => {
     expect(resourceLine).toContain('Materials: 5');
     expect(resourceLine).toContain('Rumor: 2');
     expect(resourceLine).toContain(`${balance.heartHp - 7}`);
-    expect(roomLine).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Rats:1/3 Guarded:0 Unguarded:1');
-    expect(roomLine).toContain('Def:2 Rats:1 Surv:2');
+    expect(roomLine).toContain('T:1 Lair:1 G:1 Spike:1 armed / 1 fired Defenders:1/3 Guarded:0 Unguarded:1');
+    expect(roomLine).toContain('Def:2 Lost:1 Surv:2');
     expect(gainLine).toContain('Loot gained: 9');
     expect(gainLine).toContain('Materials gained: 4');
     expect(lines).toContain('Threats: F:1 S:1 Esc:1');

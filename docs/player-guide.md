@@ -26,20 +26,20 @@ Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks fo
 
 ## Controls
 
-Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, and `GOAL` shows completion and lesson progress. Pinch zooms; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, and `GOAL` shows completion and lesson progress. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
 | Keyboard | Action |
 |---|---|
 | D / V / B | Dig / Seal / Door |
 | R / S / G | Rat / Trap (also rearm) / Guard Zone |
 | T / L | Treasury / Lair |
-| I / P | Inspect / Pan |
+| I / P / O | Inspect / Pan / objectives |
 | M | Mute or unmute |
 | Wheel or +/- | Zoom |
 | SPACE twice | Confirm next wave |
 | C twice | Confirm discarding an active run |
 
-Clicking a HUD, tray, or dialog action consumes that click. LOOK spends nothing. Tap an actual unit body to read its current HP and intent; role letters F/T/S/I support the equipment silhouettes. Damaged/fighting units show health bars; exit arrows mean escape, HOME means returning to territory. Status and aftermath are distinct from the optional Planning window.
+Clicking a HUD, tray, or dialog action consumes that click. LOOK spends nothing. Tap an actual unit body to read its current HP and intent; role letters F/T/S/I support the equipment silhouettes. Damaged/fighting units show health bars; exit arrows mean escape, HOME means returning to territory, and WAIT means another defender blocks the home route. Status and aftermath are distinct from the optional Planning window.
 
 ## Build a defense
 

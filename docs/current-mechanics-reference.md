@@ -28,9 +28,9 @@ Browser and balance harness share fixed 1/60-second updates and 650 ms hero spaw
 
 ## Controls and map inspection
 
-Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. H is a debug spawn, excluded from legal player/balance evidence.
+Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. H is a debug spawn, excluded from legal player/balance evidence.
 
-Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Drag in PAN; pinch zooms, with two-finger pan. Zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.65/0.95 (minimum 0.55).
+Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.65/0.95 (minimum 0.55).
 
 Planning collapses without spending resources. Short landscape planning is a dismissible scrollable card. Dialogs/HUD/tray consume input before map commands. `LOOK` or I selects visible unit bodies or floor tiles without spending and shows live occupant HP and actual intent. The objectives card distinguishes required survival from optional mastery and shows pressure reasons in preparation.
 
@@ -103,7 +103,7 @@ Pathfinding is orthogonal. Thieves prefer safer paths around armed traps; Scouts
 | Rat | 8 | 3 | 0.45s | 0.7s | +1 Swarm Bite when supported by another nearby Rat |
 | Goblin Stabber | 4 | 3 | 0.35s | 0.8s | +2 Guard Ambush in guarded territory |
 
-Creatures update before heroes. Melee range is Manhattan <=1, including the same tile. Narrow tiles with at most two passable orthogonal neighbors allow one creature engager per tick; wider junctions allow two. Defenders move/attack on cooldown; guarded defenders return toward their assigned center. Heroes attack adjacent defenders before proceeding to their objective. No direct attack targeting or unit steering is implemented.
+Creatures update before heroes. Melee range is Manhattan <=1, including the same tile. Narrow tiles with at most two passable orthogonal neighbors allow one creature engager per tick; wider junctions allow two. Defenders move/attack on cooldown; guarded defenders return toward their assigned center. Other defenders can block a movement step. A failed move consumes no attack cooldown, so waiting in preparation does not periodically exhaust readiness. Blocked home routes show WAIT and inspection explains that the defender is holding ready. Heroes attack adjacent defenders before proceeding to their objective. No direct attack targeting or unit steering is implemented.
 
 Trap entry triggers 2 damage and spends its use. Fired traps remain until manually rearmed; no free wave-start reset exists. Trap kills count in defeated stats but grant no immediate Loot/Rumor. Creature combat kills grant +3 Loot and +2 Rumor. Defender death increments the historical `ratsLost` counter for either kind. Once a wave resolves, newly defeated heroes yield `max(1, newly defeated)` Loot and Materials, paid once.
 
