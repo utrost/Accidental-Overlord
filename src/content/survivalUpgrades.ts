@@ -1,52 +1,92 @@
+/** Content and rule version: bump when seeded outcomes or offer meanings change. */
+export const SURVIVAL_CONTENT_VERSION = 'rumor-economy-v1';
+export type SurvivalUpgradeEffects = {
+  trapDamage?: number;
+  trapMaterialCost?: number;
+  trapRearmCost?: number;
+  defenderHp?: number;
+  defenderLootCost?: number;
+  capacity?: number;
+  lairMaterialCost?: number;
+  treasuryMaterialCost?: number;
+  shelteredDamage?: number;
+  beforeRaidRumor?: number;
+  lootGrant?: number;
+  materialsGrant?: number;
+  rumorGrant?: number;
+};
+type UpgradeDefinition = {
+  label: string;
+  description: string;
+  repeatable: boolean;
+  effects: Readonly<SurvivalUpgradeEffects>;
+};
+const sharp = { trapDamage: 2, beforeRaidRumor: 2 } as const;
+const springs = { trapMaterialCost: -1, trapRearmCost: 1 } as const;
+const stout = { defenderHp: 3, capacity: -1 } as const;
+const bedding = { lairMaterialCost: -1, defenderLootCost: 1 } as const;
+const shelter = { shelteredDamage: 1, treasuryMaterialCost: 2 } as const;
+const quiet = { beforeRaidRumor: -2, trapDamage: -1 } as const;
+const credit = { lootGrant: 3, rumorGrant: 3 } as const;
+const delivery = { materialsGrant: 4, rumorGrant: 4 } as const;
+const change = { lootGrant: 1, materialsGrant: 1, rumorGrant: 2 } as const;
+
 export const survivalUpgradeDefinitions = {
   'sharp-scrap': {
     label: 'Sharpened scrap',
-    description: 'Traps deal +2 damage. Cellar engineering adds +2 Rumor before every raid.',
+    effects: sharp,
+    description: `Traps deal +${sharp.trapDamage} damage. Cellar engineering adds +${sharp.beforeRaidRumor} Rumor before every raid.`,
     repeatable: false,
   },
   'salvaged-springs': {
     label: 'Salvaged springs',
-    description: 'New traps cost 1 fewer Material. Each rearm costs 1 extra Material.',
+    effects: springs,
+    description: `New traps cost ${-springs.trapMaterialCost} fewer Material. Each rearm costs ${springs.trapRearmCost} extra Material.`,
     repeatable: false,
   },
   'stout-defenders': {
     label: 'Stout defenders',
-    description: 'Defenders gain +3 maximum and current HP. Capacity falls by 1; existing occupants keep their beds.',
+    effects: stout,
+    description: `Defenders gain +${stout.defenderHp} maximum and current HP. Capacity falls by ${-stout.capacity}; existing occupants keep their beds.`,
     repeatable: false,
   },
   'dry-bedding': {
     label: 'Dry bedding',
-    description: 'Lair tiles cost 1 fewer Material. Hiring each defender costs 1 extra Loot.',
+    effects: bedding,
+    description: `Lair tiles cost ${-bedding.lairMaterialCost} fewer Material. Hiring each defender costs ${bedding.defenderLootCost} extra Loot.`,
     repeatable: false,
   },
   'guarded-burrow': {
     label: 'Sheltered burrow',
-    description:
-      'Defenders standing on a connected Lair of at least 2 tiles deal +1 damage. Treasury tiles cost 2 extra Materials.',
+    effects: shelter,
+    description: `Defenders standing on a connected Lair of at least 2 tiles deal +${shelter.shelteredDamage} damage. Treasury tiles cost ${shelter.treasuryMaterialCost} extra Materials.`,
     repeatable: false,
   },
   'quiet-ledger': {
     label: 'Quiet ledger',
-    description:
-      'Reduce pre-raid Rumor by 2, including room pressure, to a minimum of zero. Traps deal 1 less damage (minimum 1).',
+    effects: quiet,
+    description: `Reduce pre-raid Rumor by ${-quiet.beforeRaidRumor}, including room pressure, to a minimum of zero. Traps deal ${-quiet.trapDamage} less damage (minimum 1).`,
     repeatable: false,
   },
   'village-credit': {
     label: 'Village credit',
-    description: 'Take 3 Loot now and gain 3 Rumor. Emergency repeatable supplies.',
+    effects: credit,
+    description: `Take ${credit.lootGrant} Loot now and gain ${credit.rumorGrant} Rumor. Emergency repeatable supplies.`,
     repeatable: true,
   },
   'scrap-delivery': {
     label: 'Scrap delivery',
-    description: 'Take 4 Materials now and gain 4 Rumor. Emergency repeatable supplies.',
+    effects: delivery,
+    description: `Take ${delivery.materialsGrant} Materials now and gain ${delivery.rumorGrant} Rumor. Emergency repeatable supplies.`,
     repeatable: true,
   },
   'loose-change': {
     label: 'Loose change',
-    description: 'Take 1 Loot and 1 Material now and gain 2 Rumor. Emergency repeatable supplies.',
+    effects: change,
+    description: `Take ${change.lootGrant} Loot and ${change.materialsGrant} Material now and gain ${change.rumorGrant} Rumor. Emergency repeatable supplies.`,
     repeatable: true,
   },
-} as const;
+} as const satisfies Record<string, UpgradeDefinition>;
 export type SurvivalUpgradeId = keyof typeof survivalUpgradeDefinitions;
 export const coreSurvivalUpgradeIds: SurvivalUpgradeId[] = [
   'sharp-scrap',

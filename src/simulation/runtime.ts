@@ -1,3 +1,4 @@
+import { FUNGUS_SUPPORT } from './fungusTender';
 import { balance } from '../content/balance';
 import { heroDefinitions } from '../content/heroes';
 import { calculateRoomWaveRumor, HERO_ENTRY, type HeroKind, type WavePlan } from '../gameLogic';
@@ -46,7 +47,7 @@ export function startRuntimeWave(state: GameState, clock: RuntimeClock, mission?
   if (state.survival) state.survival.committedRaid=createSurvivalRaidPlan(state);
   state.wave = plan.wave;
   state.resources.rumor = Math.max(0,state.resources.rumor+(state.survival?effectiveWaveRumor(state):calculateRoomWaveRumor(state.rooms)));
-  for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = 6; creature.cooldown = 0; }
+  for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = FUNGUS_SUPPORT.budget; creature.cooldown = 0; }
   state.phase = 'wave-active';
   state.heroesScheduled = plan.heroesToSpawn;
   state.heroesSpawnedThisWave = 0;

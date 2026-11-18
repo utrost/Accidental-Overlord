@@ -1,7 +1,7 @@
 import type { HeroKind } from '../gameLogic';
-import type { SurvivalUpgradeId } from '../content/survivalUpgrades';
+import { SURVIVAL_CONTENT_VERSION, type SurvivalUpgradeId } from '../content/survivalUpgrades';
 
-export const SURVIVAL_VERSION = 'rumor-economy-v1';
+export const SURVIVAL_VERSION = SURVIVAL_CONTENT_VERSION;
 export const SURVIVAL_RAIDS = 12;
 export const SURVIVAL_MILESTONES = [3, 6, 9] as const;
 export type SurvivalLayout = 'maintenance-cellar' | 'chapter-one-finale-cellar' | 'treasury-temptation-cellar';

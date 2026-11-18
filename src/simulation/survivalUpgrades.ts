@@ -3,6 +3,7 @@ import {
   fallbackSurvivalUpgradeIds,
   survivalUpgradeDefinitions,
   type SurvivalUpgradeId,
+  type SurvivalUpgradeEffects,
 } from '../content/survivalUpgrades';
 import type { GameState } from './state';
 import { SURVIVAL_MILESTONES } from './survivalTypes';
@@ -43,19 +44,10 @@ export function chooseSurvivalUpgrade(state: GameState, id: string): { ok: boole
   state.creatures.forEach((creature, index) => {
     creature.hp += Math.max(0, effectiveCreature(state, creature.kind).hp - maxima[index]);
   });
-  if (upgrade === 'village-credit') {
-    state.resources.loot += 3;
-    state.resources.rumor += 3;
-  }
-  if (upgrade === 'scrap-delivery') {
-    state.resources.materials += 4;
-    state.resources.rumor += 4;
-  }
-  if (upgrade === 'loose-change') {
-    state.resources.loot++;
-    state.resources.materials++;
-    state.resources.rumor += 2;
-  }
+  const effects: Readonly<SurvivalUpgradeEffects> = definition.effects;
+  state.resources.loot += effects.lootGrant ?? 0;
+  state.resources.materials += effects.materialsGrant ?? 0;
+  state.resources.rumor += effects.rumorGrant ?? 0;
   run.claimedMilestones.push(state.wave);
   run.pendingOffers = [];
   return { ok: true, message: `${definition.label} chosen. ${definition.description}` };
