@@ -2,6 +2,8 @@
 
 These snapshots were archived on 2026-11-18 to separate current behavior from accumulated design/slice narratives. The archive date is not a claim about when every paragraph was written. They retain old metrics and intentions as historical context; use the [current prototype](../current-prototype.md), [implemented rulebook](../current-mechanics-reference.md), and sole [active roadmap](../roadmap.md) for current work.
 
+- [September save-free Chapter 1 decision](2026-09-05-persistence-decision.md)
+- [First Rumor Economy rules, v1](2026-11-18-rumor-economy-v1.md)
 - [Original README and target architecture](archived-2026-11-18-readme.md)
 - [Earlier broad roadmap](archived-2026-11-18-roadmap.md)
 - [Completed/superseded mission slices](archived-2026-11-18-mission-implementation-roadmap.md)

@@ -1,3 +1,4 @@
+import type { Board } from './board';
 import { balance } from '../content/balance';
 import { createLessonProgress, type LessonProgress } from './lessonGoals';
 import type { CreatureContentId } from '../content/creatures';
@@ -45,11 +46,17 @@ export type HeroState = {
   hp: number;
   progress: number;
   objective: GridPoint;
+  supportRemaining?: number;
+  entryId?: string;
+  supportCooldown?: number;
+  slowRemaining?: number;
+  slowImmunity?: number;
   stolenLoot?: number;
   escaping?: boolean;
 };
 
 export type GameState = {
+  board?: Board;
   survival?: SurvivalRun;
   supplyPlanId?: string;
   lessonProgress: LessonProgress;

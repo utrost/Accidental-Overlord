@@ -1,70 +1,91 @@
-# Rumor Economy prototype
+# Rumor Economy
 
-Optional work for [#53](https://github.com/utrost/Accidental-Overlord/issues/53) and [#54](https://github.com/utrost/Accidental-Overlord/issues/54), with the first support defender from [#55](https://github.com/utrost/Accidental-Overlord/issues/55). This is a short, save-free prototype, not the later endless/persistent game. Existing Chapter 1 and Hold 20 rules remain unchanged.
+The optional seeded mode adds territorial/support roles, authored cellar expansion, announced world responses, local checkpoints and deliberate extended survival. It implements the roster/world/session sequence in [#52](https://github.com/utrost/Accidental-Overlord/issues/52). The seven original Chapter 1/Hold 20 scenarios retain their authored maps, rules and save-free behavior. The [historical v1 contract](history/2026-11-18-rumor-economy-v1.md) and [first-milestone evidence](playtest-notes/2026-11-18-rumor-economy.md) describe the earlier build, not current seed outcomes.
 
-## Run contract
+## Start, finish and continue
 
-Choose **RUMOR ECONOMY** in the incident selector. Enter 1–32 ASCII letters, digits, underscores or hyphens; case and surrounding whitespace normalize. The canonical seed is visible in planning, choices and results. PLAN / GOAL → COPY / VIEW SEED exposes a selectable field. RESET restarts that seed with fresh entities, interaction state, offers and resources. Results also offer another seed or the original incidents.
+Choose **RUMOR ECONOMY** in the selector. Seeds accept 1–32 ASCII letters, digits, `_` or `-`; surrounding whitespace/case normalize. PLAN → COPY / VIEW SEED exposes selectable text. `rumor-economy-v2` identifies the seed algorithm, content and tuning. Reproduction requires the same version, seed, legal actions and timing, not just the seed.
 
-Version `rumor-economy-v1` owns the seed hash, integer random mixer, content/tuning and ordering. A seed selects one of three existing authored layouts: Maintenance, Chapter 1 Finale, or Treasury Temptation. It does not procedurally excavate new terrain. Starting stores are **26 Loot, 18 Materials, 0 Rumor**; the Box has 20 HP. All Chapter 1 tools and Fungus hiring are available. Ordinary placement, capacity, costs and route checks still apply.
+A seed selects Maintenance, Finale or Treasury Temptation terrain. Starting stores are **26 Loot / 18 Materials / 0 Rumor**, Box **20 HP**. All Chapter 1 tools, Fungus and Goose are available. There is no procedural map generator or persistent mission unlock.
 
-A run ends after **12 completed raids**, or when the Box reaches zero HP. Terminal transitions/rewards happen once. After raids **3, 6 and 9**, preparation pauses for one of three upgrades. There is no raid-12 offer. Review the cellar without choosing, then use WAVE or PLAN → CHOOSE UPGRADE to reopen the same offers. Choosing does not start combat; the ordinary two-step WAVE confirmation follows.
+Hold twelve raids, choosing one of three fixed offers after **3, 6 and 9**. A choice returns to preparation; WAVE still needs its ordinary confirmation. At raid **12**, finish with the turnips safe or explicitly continue. Continuing applies no second payout and requires a raid-12 choice before raid 13. Later choices occur every three raids. PLAN → RETIRE ends a completed extended raid without another reward. No forced preparation timer or automatic raid start is added.
 
-The descriptor contains independent `parties`, `upgrades` and reserved `events` seed domains. Draws are keyed by ordinal instead of consuming a shared mutable generator. Inspecting, resizing or reopening a card cannot reroll anything. The complete party is committed at raid start. Reproduction requires the same **version, seed and command/choice schedule**; seed alone does not fix a player's build, timing or outcome. There is no save/resume or cross-version migration in this milestone.
+An extended session ends by defeat, voluntary retirement, or the explicit **240-raid limit**. This is bounded extended survival, not a claim of unlimited content or balanced endless play. The party remains at most five, defender capacity at most 24, and HP scaling stops at raid level 18. The six core modifiers apply once each; later supplies are finite immediate grants. Event history retains the last sixteen special responses; summaries show recent/distinct upgrades rather than printing an ever-growing ledger.
 
-A future checkpoint must retain the owned map/overlays, resources, phase/wave, hero spawn counters, live units with HP/cooldowns/support budgets, lesson/stat progress, descriptor seed/version/layout/domain seeds, chosen/claimed/pending upgrades and committed party. It must also retain the fixed runtime accumulator/ticks, remaining spawn sequence, entity-ID counters and pending rule events. Resume establishes a fresh wall-clock origin. Phaser objects, DOM focus, gestures and camera animation are presentation, not a checkpoint. Unknown content versions require explicit rejection or a tested migration; seed alone cannot restore an interrupted raid.
+## Parties, entrances and Rumor
 
-## Party budget and counterplay
+Domain-separated stateless keyed draws own parties, upgrades and events. Previewing, resizing or reopening a card does not advance a generator. At raid start the planner commits the exact party and entrance shown in preparation. Party size is:
 
-Before raid `w`, compute current Rumor plus connected Treasury pressure and active upgrade pressure, clamped at zero. Party size is capped at **5**:
+`min(5, 1 + floor((raid - 1) / 3) + seeded extra + Rumor extra)`
 
-`min(5, 1 + floor((w - 1) / 3) + seeded extra + Rumor extra)`
+After raid 3, the keyed extra has probability 0.4 and effective Rumor **60+** adds one slot, still within five. The role pool starts with Fighter; reachable Treasury admits Thief from raid 2, armed traps admit Scout from 3, evidence admits Inspector from 5, and Priest is eligible from 7 with at most one Priest in a normal party. Multi-unit parties retain a Fighter lead. Old authored teaching parties never receive these additions. H debug spawning is disabled in seeded runs.
 
-The seeded extra is one slot after raid 3 when its independent keyed draw is below 0.4. The Rumor extra is one slot after raid 3 at effective Rumor **60+**. No unbounded health/reward multiplier is added. Existing hero HP scaling and spawn cadence apply.
+Each party uses one announced entrance. Every active entrance must retain an ordinary route to the Box with all Doors closed. Door/Seal combinations validate all entries before spending. Specialists/fleeing Fighters return to their own spawn entrance; inaccessible objectives use the shared reachable-target/Box fallback. Entry floors are reserved for intruders, and occupied arrivals queue at the normal 650 ms cadence until the entry clears. Survival defenders route around occupants and avoid entry floors, including when returning home.
 
-The role pool always contains Fighter. Thief becomes eligible from raid 2 with reachable Treasury; Scout from raid 3 with a reachable armed trap; Inspector from raid 5 with reachable evidence. Multi-unit parties retain a Fighter lead; a one-unit early party may be a specialist. Other roles are seeded draws from this eligible pool. Existing objective retarget/fallback rules prevent inaccessible targets from stranding a raid. The actual next party and route risks use this same planner. Previewing is read-only.
+Special events are committed once during aftermath, before subsequent building or upgrades. Rumor tiers are **12 / 30 / 60**; special responses begin at raid 5 and have a minimum three-raid interval. Reopening or changing Rumor later in that preparation cannot reroll a committed response. Consequences are bounded:
 
-Counterplay includes watching the actual party, guarding specialist escape paths, limiting exposed evidence and unnecessary Rumor, budgeting rearm costs, and buying extra beds/defenders before late raids. The raid budget, seed and version are shown in the planning reason; the mode does not borrow fixed teaching-wave pressure descriptions.
+| Response | Consequence | Concrete counterplay |
+|---|---|---|
+| Fence complaint | At most 1 Loot lost at the next raid start | Accept the small levy, or PLAN → MEND FENCE for 2 Materials and −4 Rumor |
+| Inspection | One existing party slot becomes a reachable Inspector, or a Fighter fallback; no extra party slot | Guard evidence and its escape path; observe the actual role preview |
+| Organized raid | Chooses an exposed secondary entrance without adding party slots | Prepare the announced approach or repost defenders before WAVE |
 
-## Upgrade pool
+Inspections/organized raids need tier 2+ and an eligible evidence target/secondary entrance. The deck avoids repeating the last special family when alternatives exist. No event closes a route, silently opens an entrance, changes global hero stats, or adds surprise combat-time penalties.
 
-All six core upgrades are eligible at each milestone until chosen. Each can be chosen **once per run**. Choices have no immediate purchase price; their listed drawbacks change subsequent rules. Typed numeric effects and the card text share the same content tuning. Effects combine additively through shared effective-rule queries; they never mutate global content. Discounts and damage have a minimum of one; capacity has a minimum of one. Existing occupants remain when capacity falls, but no hiring or arrivals may exceed the new limit. Durability grants its current-HP increase once, and new recruits/arrivals use the effective maximum.
+## Authored expansion and saturated layouts
+
+PLAN → EXPAND opens the same two seed-ordered offers after raid 3. Preview shows the affected coordinates and exposure before explicit confirmation. There are at most two sectors and a **24 × 24** board. Existing coordinates, rooms, overlays, inhabitants and Box are preserved. The previewed corridor footprint uncovers rock, including its connection inside the old bounds; existing dug cells stay dug. Failure spends nothing. Board metadata supplies dimensions, Box and entries to rules, picking, overlays and framing. Historical scenarios use a compatibility adapter without modifying their grids.
+
+| Pocket | Cost and discovery | Exposure |
+|---|---|---|
+| Eastern root store | 8 Materials, +6 Rumor; Treasury at 2,22 and +6 Loot | Extends to column 23, entry 0,23; joins the original route at 0,10 |
+| Southern mushroom stores | 6 Materials, +3 Rumor; connected Lairs at 21,11 and 22,11 | Extends to row 23, entry 23,10, thirteen steps from the Box |
+
+A new entry is announced during preparation and becomes eligible for the next explicit WAVE. Declining expansion remains legal and has a long-run recipe. Fit uses a wider overview zoom range **0.15–1.8** on expanded boards; ordinary maps retain **0.55–1.8**. Landmarks, panning and inspection restore a useful close view.
+
+LOOK at a destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Choose a defender and confirm its new post, or explicitly dismiss it. Management is preparation-only. Reposting has no resource cost and needs an open route of at most 48 steps plus a free dug destination; Fungus needs a Lair, entrances/Doors cannot be occupied. It preserves HP, cooldown and remaining support. A Rat/Goblin uses an available nearby Guard Zone, otherwise holds locally; a Goose's fixed territory follows its post. Dismissal gives no refund. This handles finite beds and the 24-defender cap without free healing or a selling loop.
+
+## Support and territorial roles
+
+All support paths measure actual open corridor steps; rock and closed Doors block them. Teaching cards explain the first Goose hire and first previewed Priest party, then return to preparation. Their labels, inspection and bounded event feedback remain available with reduced motion.
+
+| Role | Hiring/stats before modifiers | Rule and limits | Counterplay |
+|---|---|---|---|
+| Fungus Tender | 4 Loot, 6 HP, one bed; Lair, preparation only | Stationary, no melee/home; heal living damaged non-Fungus defenders within 2 steps; 2 HP / 1.2 s, **6 HP total each raid**; lowest HP ratio then stable ID | Protect its post and put patients within open-path range; no self/other-Tender healing or resurrection |
+| Angry Goose | 4 Loot, 7 HP, one shared slot; dug post, preparation only | Stationary, no melee; radius/path range 2; **4 honks each raid**; halve movement for 1 s, then 2 s immunity; cooldown 1.6 s; nearest eligible target then stable ID | Pair it with damaging defenders on a mandatory crossing; it does not slow attacks or refresh/stack control |
+| Priest intruder | 5 HP + capped raid level, 1 damage / 0.9 s, move rate 1.45 | Advances toward Box; heal living damaged non-Priest/non-escaping intruders within 2 steps; 2 HP / 1.5 s, **6 HP total**; lowest ratio then stable ID | An adjacent defender interrupts healing while Priest fights; ordinary traps still damage it; no self/other-Priest healing or chasing patients indefinitely |
+
+Support budgets refill only at the next raid start. Waiting or reposting cannot refill them. Dead/escaped actors leave targeting; support does not resurrect or alter paths. Two Priests cannot sustain one another. Goose can slow Priest movement, but interrupting its healing requires an adjacent defender.
+
+## Upgrades
+
+The six core choices apply once per run through shared effective rules; global content remains immutable. Current-HP durability is granted once; new recruits/arrivals use the effective maximum. Discounts/damage/capacity have minimum one, and reduced capacity retains existing occupants while rejecting additional hires/arrivals.
 
 | Upgrade | Benefit | Drawback |
 |---|---|---|
-| Sharpened scrap | Traps deal +2 damage | +2 Rumor before every raid |
-| Salvaged springs | New traps cost 1 fewer Material | Every rearm costs 1 extra Material |
-| Stout defenders | +3 maximum/current defender HP | Capacity decreases by 1 |
-| Dry bedding | Lair tiles cost 1 fewer Material | Hiring any defender costs 1 extra Loot |
-| Sheltered burrow | +1 defender damage while standing on a connected Lair of at least 2 tiles | Treasury tiles cost 2 extra Materials |
-| Quiet ledger | −2 pre-raid Rumor, including room pressure, total minimum zero | Traps deal 1 less damage, minimum 1 |
+| Sharpened scrap | +2 trap damage | +2 pre-raid Rumor |
+| Salvaged springs | −1 Material for new traps | +1 Material each rearm |
+| Stout defenders | +3 maximum/current defender HP | −1 shared capacity |
+| Dry bedding | −1 Material per Lair | +1 Loot per hired defender |
+| Sheltered burrow | +1 damage while standing on a connected Lair of at least two tiles | +2 Materials per Treasury |
+| Quiet ledger | −2 pre-raid Rumor, final minimum zero | −1 trap damage, minimum one |
 
-Shelter uses the same orthogonal connected-room calculation as ordinary capacity and inspection. Inspect a qualifying Lair to see **Shelter active**. It does not grant damage merely for owning beds elsewhere. Fungus does not attack, so it gains no damage from Shelter. Costs, trap damage/rearm, defender HP/capacity, and pre-raid pressure are visible in the run charter and normal placement previews.
+If fewer than three unchosen core offers remain, the pool includes repeatable emergency supplies: Village credit (+3 Loot/+3 Rumor), Scrap delivery (+4 Materials/+4 Rumor), Loose change (+1 Loot/+1 Material/+2 Rumor). Each milestone still accepts exactly one choice. There are no repeated permanent-stat grants. Supplies support continued maintenance rather than unbounded power growth. Springs has Materials break-even `rearms − new traps`; it favors disposable new floor over repeated rearming.
 
-Three deterministic emergency supplies prevent an empty chooser if an imported/diagnostic state exhausts the core pool: Village credit (+3 Loot/+3 Rumor), Scrap delivery (+4 Materials/+4 Rumor), Loose change (+1 Loot/+1 Material/+2 Rumor). They can repeat across milestones but cannot bypass the once-per-milestone claim. There are still only three finite decisions, with no selling/refunding/resource conversion loop. Normal fresh runs have enough core offers without needing these fallbacks.
+## Checkpoints and recovery
 
-These are tradeoffs, not an assertion of competitive balance. The fixed legal seed pack covers all six selected upgrades and three approaches. Cheap construction can become expensive maintenance; durability reduces simultaneous hiring; quiet pressure weakens trap damage; Shelter requires actual posts and makes bait expensive. The paired controls record failures when late construction/material supply is skipped. No upgrade was required by every winning approach. Broader domination/choice-quality conclusions need human play and a larger tuning sample.
+Survival saves locally after accepted preparation construction/management/choices, at stable aftermath/results, and immediately before WAVE. Reopening a tab starts at the selector: **RESUME / MANAGE SAVED RUN** resumes the stored checkpoint. A raid interrupted by reload restarts from its last preparation checkpoint, including pre-raid resources and committed choices. It is not an exact mid-combat resume. Mid-raid purchases are rolled back with that interrupted raid. Ordinary incidents remain save-free.
 
-The construction/rearm break-even is explicit: Salvaged Springs changes Materials by `rearms − new traps` after selection. In the maintained trap recipes it costs **4, 6 and 7 extra Materials** on `turnips`, `quiet-cellar` and `seed-13`; it is a poor fit for heavily reused floor. A separate legal `quiet-cellar` one-use policy builds **15** discounted traps, never rearms, and wins raid 12 with 20 Box HP, saving **15 Materials** in construction. This establishes a viable niche rather than making every pick equally useful in every setup. The nine main successes have an empty intersection of selected upgrade IDs: no individual upgrade appears in every win. These are finite recipe observations, not proof of global balance.
+Checkpoint **schema 1 / content `rumor-economy-v2`** stores only domain state: grids/board/entries, seed and all keyed-domain seeds, resources, units/HP/cooldowns/support, allocators, wave/reward/lesson flags, upgrades/claims/offers, event history/current response and committed party. Stable checkpoints have no active spawn sequence, pending combat events or accumulated real time. Restoration creates a fresh runtime clock and interaction state; no Phaser objects, pointer gestures, confirmations, DOM focus or wall-clock timestamp is serialized.
 
-## Fungus Tender role contract
+The loader validates size, versions, dimensions/cells, seed-domain identity, content IDs, finite values, entrance routes, sector consistency, units and reward counters before exposing a cloned state. It rejects active-raid/corrupt/incompatible data without mutating a run. There is no silent migration from v1 or across future content versions: keep the original export and use its matching build, or start fresh.
 
-Fungus is available **only in Rumor Economy**: MON → FUNGUS on compact controls, **U** on desktop. It costs **4 Loot** before modifiers, has **6 HP**, consumes one shared capacity slot and must be planted on a Lair **between raids**. It never arrives passively in Chapter 1. Failed hiring spends nothing. Ordinary Rats/Goblins retain their statistics.
+The store keeps one current and one previous valid checkpoint. Atomic per-key writes preserve known-good stored progress on quota/denied-storage failure; the latest valid snapshot remains exportable in the current tab. PLAN → SAVED RUN exposes selectable export text and a validated, confirmed import. Replacing a valid saved checkpoint with another seed, and deleting both local slots, require named confirmation. Invalid import preserves saved/current progress. Deletion leaves the current cellar open; later preparation actions can save it again. Checkpoints are local to this browser and origin, not cloud synchronization.
 
-A Tender stays on its tile, has no Guard territory, movement, attack or melee-coverage contribution. It heals another living, damaged, non-Fungus defender along an **open dug path of at most two steps**; rock and closed Doors block support. Target priority is lowest current/effective-maximum HP ratio, then stable entity ID. Each action heals at most **2 HP**, capped at the effective maximum, with a **1.2-second cooldown**. Each Tender has an independent **6-HP total per raid**, refilled only when the next raid starts. It cannot heal during preparation, heal itself/another Tender, resurrect, or replenish its budget by waiting. Raid end freezes support; reset allocates fresh state. Multiple Tenders cannot sustain each other.
+## Evidence and limits
 
-Heroes can kill a Tender. Place melee defenders ahead of it and inspect actual paths rather than measuring through walls. The placement range overlay marks reachable tiles; role inspection states HP, range and remaining healing. Its persistent `N/6 MEND` label, bounded `+N HP` feedback and gentle mend pose expose support and depletion without relying solely on color. Reduced motion retains the text and HP feedback and suppresses the transform.
+Use `npm run check`, `node scripts/generate-survival-report.mjs`, `node scripts/generate-extended-report.mjs`, and `python3 scripts/capture-extended-proof.py` against the matching local artifact. Replays record legal commands, exact preparation waits and choices; injected fixtures are labeled separately. The [extended validation record](playtest-notes/2026-11-18-extended-cellar.md) records the tested revision, retained recipes, browser metrics and remaining limits.
 
-The isolated placement control on seed `seed-0` digs the same three cells, builds the same two Lairs, hires the same three Rats and buys the same Tender. Only its Lair position changes. Near `(1,3)` wins twelve raids; rear `(1,10)` heals nobody and loses at raid 10. Both choose the same three upgrades and make no paid replacements. This establishes a legal placement-dependent effect, not a claim that healing is mandatory.
+Initial legal 200-raid successes cover staying in the original cellar, eastern expansion and southern expansion, each compared with repeated restoration. The combined three-entry policy has an explicit loss control. These automated recipes establish reproducibility and bounded behavior; a solved policy can remain stable after the pressure cap. They do not establish enjoyable long-run pacing, human difficulty or unlimited replay value.
 
-The generated painted sprite, retained original and exact prompt are documented in [art provenance](art-sources/README.md). Terrain, state art and UI remain code-native.
-
-## Validation and next observations
-
-Generate the legal evidence pack with `node scripts/generate-survival-report.mjs .tmp/rumor-economy/survival-recipes.json`. It records every accepted player command/choice, raid costs/stores/party/offer/outcome, arrivals, healing and losses. Rejected affordability/occupancy candidates are not issued as player commands. No budget, terrain, health, wave or entity fixtures are injected.
-
-The pack includes `turnips`, `quiet-cellar`, `seed-13`, their neglected controls, three omitted-adaptation controls, and the equal-map near/rear `seed-0` pair. Main approaches are supported defenders, maintained traps, and territory/room investment. Paid midpoint adaptations are necessary for supported defenders on `quiet-cellar`, traps on `turnips`, and guards on `seed-13`. Pure frame-rate tests compare full results/events at 30/60/120 FPS and five-second frames.
-
-[Build-pinned validation](playtest-notes/2026-11-18-rumor-economy.md) records the completed checks. The original 23 transcripts must remain identical, and native browser replays must agree with the exact clean artifact. Browser automation is not human/device evidence. No phone or player is available this pass; [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains separate. Public/Alice deployments remain deferred under [#15](https://github.com/utrost/Accidental-Overlord/issues/15).
-
-Future player questions: Can the player predict an upgrade's drawback before choosing? Does reviewing the cellar help? Can they explain why healing stopped or why a late party became larger? Can they identify the failed defense from inspection and the result? Record assistance, observed duration and difficulty before asserting a 15–30-minute session, good balance or replay value. Goose, Priest, expansion/frontier mechanics, persistence and longer runs remain later epics in [#52](https://github.com/utrost/Accidental-Overlord/issues/52).
+No physical phone or fresh player was available. [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open for real observations. Public/Alice deployment remains deferred under [#15](https://github.com/utrost/Accidental-Overlord/issues/15). Generated Goose/Priest art and exact prompts are retained in [art provenance](art-sources/README.md).

@@ -1,9 +1,13 @@
+import { SURVIVAL_LIMIT } from './extendedSurvival';
+import { prepareWorldEvent } from './worldEvents';
+import { boxPoint, escapeEntry } from './board';
+import { updateGoose, updatePriest, GOOSE_CONTROL } from './territorialSupport';
 import { updateFungusTender } from './fungusTender';
 import { recordLessonEvents } from './lessonGoals';
 import { creatureDefinitions } from '../content/creatures';
 import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
-import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
+import { finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { canHeroOpenDoor, getNextHeroStepToward, getNextCreatureStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { getRatEngagementLimitAt } from './corridorRules';
 import { attractMonstersAfterWave } from './monsterAttraction';
@@ -36,6 +40,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
   for (const creature of [...state.creatures]) {
     if (!state.creatures.includes(creature)) continue;
 
+    if (creature.kind === 'goose') { updateGoose(state, creature, dt, events); continue; }
     if (creature.kind === 'fungus') { updateFungusTender(state, creature, dt, events); continue; }
     const definition = effectiveCreature(state,creature.kind);
     creature.cooldown = Math.max(0, creature.cooldown - dt);
@@ -127,6 +132,10 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     if (state.phase === 'game-over') break;
     if (!state.heroes.includes(hero)) continue;
 
+    const wasSlowed = (hero.slowRemaining ?? 0) > 0;
+    if (hero.slowRemaining !== undefined) hero.slowRemaining = Math.max(0, hero.slowRemaining - dt);
+    if (hero.slowImmunity !== undefined) hero.slowImmunity = Math.max(0, hero.slowImmunity - dt);
+    if (hero.kind === 'priest') updatePriest(state, hero, dt, events);
     if (processHeroEscape(state, hero, events)) continue;
 
     const nearbyCreature = hero.escaping ? undefined : state.creatures.find(creature => manhattanDistance(creature, hero) <= 1);
@@ -144,7 +153,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     if (processScoutObjective(state, hero, events)) continue;
     if (processInspectorObjective(state, hero, events)) continue;
 
-    if (hero.row === HEART.row && hero.col === HEART.col) {
+    if (hero.row === boxPoint(state).row && hero.col === boxPoint(state).col) {
       hero.progress += dt;
       const definition = heroDefinitions[hero.kind];
       if (hero.progress >= definition.attackInterval) {
@@ -154,7 +163,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       continue;
     }
 
-    hero.progress += dt * heroDefinitions[hero.kind].moveRate;
+    hero.progress += dt * heroDefinitions[hero.kind].moveRate * (wasSlowed ? GOOSE_CONTROL.movementFactor : 1);
     if (hero.progress >= 1) {
       hero.progress = 0;
       const objective = resolveActiveHeroObjective(state, hero);
@@ -180,13 +189,13 @@ function openDoorIfHeroCan(state: GameState, hero: HeroState, events: SimEvent[]
 }
 
 function processHeroEscape(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
-  if (!hero.escaping || hero.row !== HERO_ENTRY.row || hero.col !== HERO_ENTRY.col) return false;
+  if (!hero.escaping || hero.row !== escapeEntry(state,hero).row || hero.col !== escapeEntry(state,hero).col) return false;
 
   state.heroes = state.heroes.filter(item => item !== hero);
   const definition = heroDefinitions[hero.kind];
   const rumorDelta = definition.escapeRumor ?? 0;
   state.resources.rumor += rumorDelta;
-  events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: hero.kind, stolenLoot: hero.stolenLoot ?? 0, rumorDelta });
+  events.push({ type: 'hero-escaped', heroId: hero.id, heroKind: hero.kind, stolenLoot: hero.stolenLoot ?? 0, rumorDelta,...(state.survival?{at:{row:hero.row,col:hero.col}}:{}) });
   return true;
 }
 
@@ -205,7 +214,7 @@ function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEve
 function processThiefObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
   if (hero.kind !== 'thief') return false;
 
-  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+  if (hero.escaping && hero.row === escapeEntry(state,hero).row && hero.col === escapeEntry(state,hero).col) {
     state.heroes = state.heroes.filter(item => item !== hero);
     const rumorDelta = heroDefinitions.thief.escapeRumor ?? 0;
     state.resources.rumor += rumorDelta;
@@ -218,7 +227,7 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
     state.resources.loot -= stolenLoot;
     hero.stolenLoot = stolenLoot;
     hero.escaping = true;
-    hero.objective = HERO_ENTRY;
+    hero.objective = escapeEntry(state,hero);
     hero.progress = 0;
     events.push({ type: 'loot-stolen', heroId: hero.id, amount: stolenLoot, from: { row: hero.row, col: hero.col } });
     events.push({ type: 'message', text: stolenLoot > 0
@@ -233,7 +242,7 @@ function processThiefObjective(state: GameState, hero: HeroState, events: SimEve
 function processScoutObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
   if (hero.kind !== 'scout') return false;
 
-  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+  if (hero.escaping && hero.row === escapeEntry(state,hero).row && hero.col === escapeEntry(state,hero).col) {
     state.heroes = state.heroes.filter(item => item !== hero);
     const rumorDelta = heroDefinitions.scout.escapeRumor ?? 0;
     state.resources.rumor += rumorDelta;
@@ -250,7 +259,7 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
   if (trap.usesRemaining <= 0) {
     if (!reachedObjective) return false;
     hero.escaping = true;
-    hero.objective = HERO_ENTRY;
+    hero.objective = escapeEntry(state,hero);
     hero.progress = 0;
     events.push({ type: 'message', text: 'Scout found the Spike Trap already fired and is running back to report the cellar engineering.' });
     return true;
@@ -258,7 +267,7 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
 
   trap.usesRemaining = 0;
   hero.escaping = true;
-  hero.objective = HERO_ENTRY;
+  hero.objective = escapeEntry(state,hero);
   hero.progress = 0;
   events.push({ type: 'trap-disarmed', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col } });
   events.push({ type: 'message', text: 'Scout disarmed a Spike Trap and is running back to spread the story.' });
@@ -268,7 +277,7 @@ function processScoutObjective(state: GameState, hero: HeroState, events: SimEve
 function processInspectorObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
   if (hero.kind !== 'inspector') return false;
 
-  if (hero.escaping && hero.row === HERO_ENTRY.row && hero.col === HERO_ENTRY.col) {
+  if (hero.escaping && hero.row === escapeEntry(state,hero).row && hero.col === escapeEntry(state,hero).col) {
     state.heroes = state.heroes.filter(item => item !== hero);
     const rumorDelta = heroDefinitions.inspector.escapeRumor ?? 0;
     state.resources.rumor += rumorDelta;
@@ -280,7 +289,7 @@ function processInspectorObjective(state: GameState, hero: HeroState, events: Si
   if (!isInspectorEvidenceTile(state, hero)) return false;
 
   hero.escaping = true;
-  hero.objective = HERO_ENTRY;
+  hero.objective = escapeEntry(state,hero);
   hero.progress = 0;
   const rumorDelta = 1;
   state.resources.rumor += rumorDelta;
@@ -307,7 +316,7 @@ function damageHero(state: GameState, hero: HeroState, amount: number, cause: st
   hero.hp -= amount;
   events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}) });
   if (hero.hp > 0) {
-    triggerMoraleFleeIfNeeded(hero, events);
+    triggerMoraleFleeIfNeeded(state,hero, events);
     return;
   }
 
@@ -318,13 +327,13 @@ function damageHero(state: GameState, hero: HeroState, amount: number, cause: st
   events.push({ type: 'hero-defeated', heroId: hero.id, cause, heroKind: hero.kind, wasEscaping: Boolean(hero.escaping) });
 }
 
-function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
+function triggerMoraleFleeIfNeeded(state: GameState,hero: HeroState, events: SimEvent[]): void {
   const definition: HeroDefinition = heroDefinitions[hero.kind];
   const fleeHp = definition.moraleFleeHp;
   if (!fleeHp || hero.escaping || hero.hp > fleeHp) return;
 
   hero.escaping = true;
-  hero.objective = HERO_ENTRY;
+  hero.objective = escapeEntry(state,hero);
   hero.progress = 0;
   events.push({ type: 'hero-fleeing', heroId: hero.id, heroKind: hero.kind, at: { row: hero.row, col: hero.col }, hp: hero.hp });
   events.push({ type: 'message', text: `${heroDefinitions[hero.kind].label} morale broke — they are fleeing toward the entry.` });
@@ -359,9 +368,10 @@ function completeWaveIfReady(state: GameState, events: SimEvent[], options: Simu
 
   closeAllDoors(state);
 
-  const winWave = state.survival?SURVIVAL_RAIDS:options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
+  const winWave = state.survival?(state.survival.extended?SURVIVAL_LIMIT:SURVIVAL_RAIDS):options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
   state.phase = state.wave >= winWave ? 'run-won' : 'wave-complete';
   prepareSurvivalChoice(state);
+  if(state.phase!=='run-won')prepareWorldEvent(state);
   const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
   if (state.phase === 'run-won') {

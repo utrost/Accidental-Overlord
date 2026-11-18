@@ -171,9 +171,51 @@
         0.5,
         0.97
       ]
+    },
+    {
+      "kind": "goose",
+      "sourcePath": "docs/art-sources/originals/goose-v1.png",
+      "sourceSha256": "70d0375258f1dd66e0262b73029ca17f26cbdb9c47bed3f0a5d75bf8b5d78cf3",
+      "sourceBytes": 1737495,
+      "path": "public/assets/storybook/goose-game-v1.png",
+      "dimensions": [
+        132,
+        132
+      ],
+      "bytes": 31443,
+      "sha256": "d141e98cd9ae0984e7069d29db3c5c9aa69c1280a97e74f8cd4dccd2950c7d6e",
+      "worldFrame": [
+        44,
+        44
+      ],
+      "anchor": [
+        0.5,
+        0.97
+      ]
+    },
+    {
+      "kind": "priest",
+      "sourcePath": "docs/art-sources/originals/priest-v1.png",
+      "sourceSha256": "126008fb07f083bc5a62e2eeadf5bdadf8c8d835355410e0f255001844300ade",
+      "sourceBytes": 1654123,
+      "path": "public/assets/storybook/priest-game-v1.png",
+      "dimensions": [
+        144,
+        168
+      ],
+      "bytes": 41597,
+      "sha256": "db58c0f5945835d34c6aa7afd2896be642ffd688adc3e5c33b10640c7f855d28",
+      "worldFrame": [
+        48,
+        56
+      ],
+      "anchor": [
+        0.5,
+        0.97
+      ]
     }
   ],
-  "sourceBytes": 13795239,
-  "gameBytes": 290281,
-  "decodedRgbaBytes": 761424
+  "sourceBytes": 17186857,
+  "gameBytes": 363321,
+  "decodedRgbaBytes": 927888
 }

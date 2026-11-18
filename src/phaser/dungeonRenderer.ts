@@ -1,8 +1,10 @@
+import { previewEntry } from '../simulation/survivalPlanner';
+import { boxPoint, activeEntries, escapeEntry } from '../simulation/board';
 import Phaser from 'phaser';
 import { drawCellarTile, drawCellarWall, drawTurnipCrate, drawVillageEntry, drawLair, drawRoomFloor, drawRoomFurniture, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
 import { createRoomComposition } from './roomComposition';
 import { createPreparationPlan } from '../ui/preparationPlan';
-import { HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
+import { type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
@@ -69,7 +71,7 @@ export class DungeonRenderer {
         prop.setDepth(tileDepth({ row, col }, 180));
         this.uiCamera.ignore(prop); this.tileSprites.push(prop);
       }
-      if (row === HERO_ENTRY.row && col === HERO_ENTRY.col) {
+      if (activeEntries(this.state,Number.MAX_SAFE_INTEGER).some(entry=>row===entry.row&&col===entry.col)) {
         const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
         drawVillageEntry(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
       }
@@ -188,7 +190,7 @@ export class DungeonRenderer {
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     const mission=this.getMission();
     if(mission&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
-      const colors={fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
+      const colors={priest:0xf4d5a3,fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
       const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
       for(const route of createPreparationPlan(this.state,mission).routes) {
         if(route.path.length>1)this.drawPathLine(route.path,colors[route.kind],.7,-3-Object.keys(colors).indexOf(route.kind)*3,1.5+Object.keys(colors).indexOf(route.kind)*.5);
@@ -201,14 +203,14 @@ export class DungeonRenderer {
         this.uiCamera.ignore(label);this.routeLabels.push(label);
       }
     }
-    const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, HERO_ENTRY, HEART);
+    const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, previewEntry(this.state), boxPoint(this.state));
     if (path.length >= 2) {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);
     }
 
     const escapingHeroes = this.state.heroes.filter(hero => hero.escaping);
     for (const hero of escapingHeroes) {
-      const escapePath = findHeroPath(this.state, hero, hero, HERO_ENTRY);
+      const escapePath = findHeroPath(this.state, hero, hero, escapeEntry(this.state,hero));
       if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
     }
   }

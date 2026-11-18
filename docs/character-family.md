@@ -1,10 +1,10 @@
 # Illustrated character family
 
-Implementation of [#42](https://github.com/utrost/Accidental-Overlord/issues/42), following the [playable cellar benchmark](illustrated-cellar-benchmark.md). All six current roles use transparent painted sprites in the same warm storybook family. Simulation content, statistics, entity coordinates, routes, cooldowns and command costs are unchanged.
+Implementation of [#42](https://github.com/utrost/Accidental-Overlord/issues/42), following the [playable cellar benchmark](illustrated-cellar-benchmark.md). The original six roles use transparent painted sprites in the same warm storybook family. That original visual pass did not change simulation content or costs. Optional Rumor Economy subsequently adds Fungus Tender, Angry Goose and Priest, with separately documented [rules](rumor-economy.md), [provenance](art-sources/README.md) and [current validation](playtest-notes/2026-11-18-extended-cellar.md); the shared sheet now shows all nine roles.
 
 ## Size and role cues
 
-Open `/overlord/art/characters.html` for the [equipment and silhouette sheet](../public/art/characters.html). The phone samples use the measured mixed-scene zoom 0.719056974 at 390×844; desktop uses 1.3 at 1440×900. These are CSS-pixel samples of the actual game exports. Fit varies with the authored map and viewport; the preferred compact zoom is 1.1 and the minimum is 0.55. Narrow/short-landscape scenes therefore require pan/zoom or inspection for detail. Do not infer that fine features are legible at every fit scale.
+Open `/overlord/art/characters.html` for the [equipment and silhouette sheet](../public/art/characters.html). The phone samples use the measured mixed-scene zoom 0.719056974 at 390×844; desktop uses 1.3 at 1440×900. These are CSS-pixel samples of the actual game exports. Fit varies with the authored map and viewport; the preferred compact zoom is 1.1 and the minimum for original maps is 0.55. Expanded seeded boards permit an overview down to 0.15. Narrow/short-landscape scenes therefore require pan/zoom or inspection for detail. Do not infer that fine features are legible at every fit scale.
 
 | Role | Large shape and equipment | Neutral/action-ready pose | Grayscale distinction to assess |
 |---|---|---|---|
@@ -19,15 +19,15 @@ Village clothing is teal/cream/brown. Inhabitants use plum fur or plum clothing,
 
 ## Presentation contracts
 
-The [shared frame manifest](../src/phaser/storybookAssets.json) owns display frame, anchor, export path and source name. Human frames are 48–52 world pixels high; Rat is 22.6 and Goblin 38. Transparent frame widths are not hitbox widths. Feet/paws share the tile's ground anchor; images do not move the logical occupied tile. Source frames are uncropped. Same upper-left light, front three-quarter view, restrained outlines and textured cloth/wood apply throughout the family.
+The [shared frame manifest](../src/phaser/storybookAssets.json) owns display frame, anchor, export path and source name. Human frames are 48–56 world pixels high; Rat is 22.6, Goblin 38, and Fungus/Goose 44. Transparent frame widths are not hitbox widths. Feet/paws share the tile's ground anchor; images do not move the logical occupied tile. Source frames are uncropped. Same upper-left light, front three-quarter view, restrained outlines and textured cloth/wood apply throughout the family.
 
 `EntityRenderer` owns image creation, movement, labels, HP and effects; the UI camera ignores world sprites. Existing isometric depth conventions and transient effect limits remain. Images reuse a shared texture per kind. Hero label anchors move to −65 and HP to −57 world pixels, clear of the Scout's feather and Inspector's hat; Rat/Goblin bars also sit above their bodies. Initial framing reserves 76 pixels above the highest floor for these labels. Visible body height informs inspection, with the existing 44-screen-pixel minimum on touch. When occupants coincide, one body may cover another; tile inspection lists every occupant and HP/intent at that tile.
 
-No new persistent selection glow, attack flash, animation time or simulation state is introduced. Reduced motion retains the existing behavior. The old vector drawings remain explicit missing-texture fallbacks. Resets destroy image instances, bars, labels, effects and tweens while retaining the seven shared game textures.
+No new persistent selection glow, attack flash, animation time or simulation state is introduced. Reduced motion retains the existing behavior. The old vector drawings remain explicit missing-texture fallbacks. Resets destroy image instances, bars, labels, effects and tweens while retaining shared game textures. The original six-role pass used seven textures including the Box; the current nine-role family uses ten.
 
 ## Sources and exports
 
-[Source record](art-sources/README.md) retains unmodified originals, exact prompts/style references, hashes and anchors. The source workflow is flattened PNG + prompt + metadata; layered painting or a skeletal rig is not claimed. The separate ImageMagick export command reduces and encodes RGBA PNGs without cropping or retouching originals. Seven served files total 261,294 bytes; the former four high-resolution game-loaded sources totaled 6,665,660. The reference sheet loads the same small exports. This measures encoded asset size and theoretical decoded RGBA size, not device performance.
+[Source record](art-sources/README.md) retains unmodified originals, exact prompts/style references, hashes and anchors. The source workflow is flattened PNG + prompt + metadata; layered painting or a skeletal rig is not claimed. The separate ImageMagick export command reduces and encodes RGBA PNGs without cropping or retouching originals. At the six-role baseline, seven served files totaled 261,294 bytes; the former four high-resolution game-loaded sources totaled 6,665,660. The current ten exports total 363,321 bytes. The reference sheet loads the same small exports. This measures encoded asset size and theoretical decoded RGBA size, not device performance.
 
 ## Animation handoff for #45
 

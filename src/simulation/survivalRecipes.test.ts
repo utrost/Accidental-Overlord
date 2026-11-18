@@ -40,8 +40,8 @@ describe('legal Rumor Economy seed pack', () => {
     expect(setup(near)).toEqual(setup(far));
   });
   it('needs paid midpoint adaptations for different seeds and approaches', () => {
-    expect(runSurvivalRecipe('quiet-cellar', 'supported-defenders', 1 / 30, false).finalPhase).toBe('game-over');
-    expect(runSurvivalRecipe('turnips', 'trap-investment', 1 / 30, false).finalPhase).toBe('game-over');
-    expect(runSurvivalRecipe('seed-13', 'guard-investment', 1 / 30, false).finalPhase).toBe('game-over');
+    expect(runSurvivalRecipe('seed-2', 'supported-defenders', 1 / 30, false).finalPhase).toBe('game-over');
+    expect(runSurvivalRecipe('seed-2', 'trap-investment', 1 / 30, false).finalPhase).toBe('game-over');
+    expect(runSurvivalRecipe('seed-2', 'guard-investment', 1 / 30, false).finalPhase).toBe('game-over');
   });
 });

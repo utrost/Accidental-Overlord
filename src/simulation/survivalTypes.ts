@@ -1,4 +1,5 @@
-import type { HeroKind } from '../gameLogic';
+import type { WorldEvent } from './worldEvents';
+import type { GridPoint, HeroKind } from '../gameLogic';
 import { SURVIVAL_CONTENT_VERSION, type SurvivalUpgradeId } from '../content/survivalUpgrades';
 
 export const SURVIVAL_VERSION = SURVIVAL_CONTENT_VERSION;
@@ -7,6 +8,9 @@ export const SURVIVAL_MILESTONES = [3, 6, 9] as const;
 export type SurvivalLayout = 'maintenance-cellar' | 'chapter-one-finale-cellar' | 'treasury-temptation-cellar';
 export type SurvivalRaidPlan = {
   wave: number;
+  eventId:string;
+  entryId:string;
+  entry:GridPoint;
   heroKinds: HeroKind[];
   heroesToSpawn: number;
   budget: number;
@@ -15,6 +19,12 @@ export type SurvivalRaidPlan = {
 export type SurvivalRun = {
   version: typeof SURVIVAL_VERSION;
   seed: string;
+  extended:boolean;
+  retired:boolean;
+  taughtRoles:('goose'|'priest')[];
+  nextEvent?:WorldEvent;
+  eventHistory:WorldEvent[];
+  sectors:('east-store'|'south-burrow')[];
   layout: SurvivalLayout;
   streams: { parties: number; upgrades: number; events: number };
   upgrades: SurvivalUpgradeId[];

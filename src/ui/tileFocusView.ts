@@ -1,5 +1,7 @@
+import { previewEntry } from '../simulation/survivalPlanner';
+import { boxPoint } from '../simulation/board';
 import { effectiveTrap } from '../simulation/effectiveRules';
-import { HEART, HERO_ENTRY, ROWS, COLS, type GridPoint } from '../gameLogic';
+import { type GridPoint } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
 import { createGuardZoneInspectionView } from './guardZoneView';
@@ -60,10 +62,10 @@ function view(message: string, highlightColor: number): TileFocusView {
 
 function isOnHeroRoute(state: GameState, point: GridPoint): boolean {
   const path = findGridPath({
-    start: HERO_ENTRY,
-    goal: HEART,
-    rows: ROWS,
-    cols: COLS,
+    start: previewEntry(state),
+    goal: boxPoint(state),
+    rows: state.tiles.length,
+    cols: state.tiles[0].length,
     isPassable: ({ row, col }) => state.tiles[row]?.[col]?.kind !== 'rock',
   });
   return path.some(pathPoint => pathPoint.row === point.row && pathPoint.col === point.col);

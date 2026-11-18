@@ -18,8 +18,8 @@ describe('content registries', () => {
   });
 
   it('defines the current hero, creature, room, tile, and trap ids in standard registries', () => {
-    expect(contentIds(heroDefinitions)).toEqual(['fighter', 'inspector', 'scout', 'thief']);
-    expect(contentIds(creatureDefinitions)).toEqual(['fungus', 'goblin', 'rat']);
+    expect(contentIds(heroDefinitions)).toEqual(['fighter', 'inspector', 'priest', 'scout', 'thief']);
+    expect(contentIds(creatureDefinitions)).toEqual(['fungus', 'goblin', 'goose', 'rat']);
     expect(contentIds(roomDefinitions)).toEqual(['lair', 'treasury']);
     expect(contentIds(tileDefinitions)).toEqual(['dug', 'heart', 'rock']);
     expect(contentIds(trapDefinitions)).toEqual(['spike-trap']);

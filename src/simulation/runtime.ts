@@ -1,7 +1,11 @@
+import { heroWaveLevel } from './extendedSurvival';
+import { prepareWorldEvent, applyWorldEvent } from './worldEvents';
+import { boardForState, primaryEntry } from './board';
+import { GOOSE_CONTROL, PRIEST_SUPPORT } from './territorialSupport';
 import { FUNGUS_SUPPORT } from './fungusTender';
 import { balance } from '../content/balance';
 import { heroDefinitions } from '../content/heroes';
-import { calculateRoomWaveRumor, HERO_ENTRY, type HeroKind, type WavePlan } from '../gameLogic';
+import { calculateRoomWaveRumor, type HeroKind, type WavePlan } from '../gameLogic';
 import type { SimEvent } from './events';
 import type { MissionDefinition } from './missions';
 import { resolveSpawnObjective } from './objectives';
@@ -43,11 +47,14 @@ export function runtimeOptionsForMission(mission?: MissionDefinition | null): Si
 export function startRuntimeWave(state: GameState, clock: RuntimeClock, mission?: MissionDefinition | null): WavePlan | null {
   if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return null;
   if (needsSurvivalChoice(state)) return null;
+  if(state.survival)prepareWorldEvent(state);
   const plan = createNextWavePlan(state, mission);
   if (state.survival) state.survival.committedRaid=createSurvivalRaidPlan(state);
+  applyWorldEvent(state);
   state.wave = plan.wave;
   state.resources.rumor = Math.max(0,state.resources.rumor+(state.survival?effectiveWaveRumor(state):calculateRoomWaveRumor(state.rooms)));
   for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = FUNGUS_SUPPORT.budget; creature.cooldown = 0; }
+  for (const creature of state.creatures) if (creature.kind === 'goose') { creature.supportRemaining = GOOSE_CONTROL.budget; creature.cooldown = 0; }
   state.phase = 'wave-active';
   state.heroesScheduled = plan.heroesToSpawn;
   state.heroesSpawnedThisWave = 0;
@@ -62,13 +69,16 @@ export function startRuntimeWave(state: GameState, clock: RuntimeClock, mission?
 
 export function spawnRuntimeHero(state: GameState, clock: RuntimeClock, kind: HeroKind, fromWave = false): HeroState {
   const definition = heroDefinitions[kind];
+  const entry=state.survival?.committedRaid?boardForState(state).entries.find(e=>e.id===state.survival!.committedRaid!.entryId)??primaryEntry(state):primaryEntry(state);
   const hero: HeroState = {
     id: `hero-${clock.nextHeroId++}`,
     kind,
-    ...HERO_ENTRY,
-    hp: definition.hp + state.wave * definition.hpPerWave,
+    row:entry.row,col:entry.col,
+    hp: definition.hp + heroWaveLevel(state) * definition.hpPerWave,
+    ...(kind === 'priest' ? { supportRemaining: PRIEST_SUPPORT.budget, supportCooldown: 0 } : {}),
     progress: 0,
-    objective: resolveSpawnObjective(state, kind),
+    ...(state.survival?{entryId:entry.id}:{}),
+    objective: resolveSpawnObjective(state, kind,entry),
   };
   state.heroes.push(hero);
   if (fromWave) state.heroesSpawnedThisWave += 1;
@@ -122,6 +132,7 @@ function spawnDueHeroes(state: GameState, clock: RuntimeClock, events: SimEvent[
   const elapsed = clock.elapsedTicks * SIMULATION_STEP_SECONDS;
   while (state.heroesSpawnedThisWave < clock.heroKinds.length
     && elapsed + CLOCK_EPSILON >= state.heroesSpawnedThisWave * balance.wave.spawnIntervalMs / 1000) {
+    if(state.survival){const entry=state.survival.committedRaid!.entry;if(state.heroes.some(h=>h.row===entry.row&&h.col===entry.col)||state.creatures.some(c=>c.row===entry.row&&c.col===entry.col))break;}
     const hero = spawnRuntimeHero(state, clock, clock.heroKinds[state.heroesSpawnedThisWave], true);
     events.push({ type: 'hero-spawned', heroId: hero.id });
   }

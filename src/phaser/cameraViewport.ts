@@ -6,8 +6,8 @@ export type CameraViewport = {
 };
 
 /** Uniform, unrotated camera zoom around a screen point, including viewport offsets. */
-export function zoomCameraAt(camera: CameraViewport, point: { x: number; y: number }, requestedZoom: number) {
-  const zoom = clampCameraZoom(requestedZoom);
+export function zoomCameraAt(camera: CameraViewport, point: { x: number; y: number }, requestedZoom: number,minimumZoom=.55) {
+  const zoom = clampCameraZoom(requestedZoom,minimumZoom);
   const offsetX = point.x - camera.x - camera.width / 2;
   const offsetY = point.y - camera.y - camera.height / 2;
   return {

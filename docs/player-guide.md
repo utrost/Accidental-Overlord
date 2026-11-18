@@ -4,7 +4,7 @@ Jan wanted turnips and quiet. Build a cellar that can survive the visitors witho
 
 ## Pick a mission
 
-All incidents are directly selectable. There are no save games or persistent mission unlocks: resetting discards the current dungeon, and reloading starts fresh.
+All incidents are directly selectable. Chapter 1 and Hold 20 have no saves or persistent mission unlocks. Optional Rumor Economy has local preparation checkpoints; choose RESUME / MANAGE SAVED RUN from the selector. An interrupted raid restarts from its last preparation checkpoint.
 
 | Incident | Required completion | Optional lesson to try |
 |---|---|---|
@@ -76,3 +76,16 @@ PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps
 Choose RUMOR ECONOMY in the selector and enter a seed. Hold twelve raids and choose one permanent tradeoff after raids 3, 6 and 9. Review the cellar first if needed; WAVE reopens the same offers until you choose. Then confirm the next raid normally. PLAN / GOAL shows active upgrades, actual costs/party/routes and a copyable seed. RESET restarts that seed; results also offer another seed or incident. There is no save/resume.
 
 MON → FUNGUS (desktop U) plants a stationary Tender on a Lair between raids for 4 Loot before modifiers. It heals living defenders along open paths within two tiles, at most 6 HP each raid, then waits for the next raid to refill. It cannot fight, heal itself/other Tenders, or heal between raids. Put melee defenders ahead of it; inspect its tile and `N/6 MEND` label. [Exact run and upgrade rules](rumor-economy.md).
+
+
+## Seeded survival and longer sessions
+
+Choose Rumor Economy and enter a seed. Hold twelve raids with upgrade choices after 3, 6 and 9, then finish or explicitly continue. Extended play offers another choice every three raids and retirement from PLAN, with a 240-raid session limit. No timer forces the next raid.
+
+MON → FUNGUS (U) plants a Lair healer with six healing HP per raid. MON → GOOSE (J) stations a territorial defender with four brief slowing honks; put damaging defenders beside its crossing. A Priest (P) heals its party up to six HP; put a defender beside it to interrupt healing. Inspect remaining budgets and open-path ranges.
+
+After raid 3, PLAN → EXPAND previews optional eastern storage or southern Lairs. Review costs and the new entrance before confirmation. The next-wave preview names the actual approach and special world response. Defend that approach, guard inspection evidence, or choose whether a complaint is worth two Materials. Staying in the original cellar is legal.
+
+To reuse beds and defenders, LOOK at an open destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Reposting works between raids and preserves HP/support; dismissal gives no refund. Fungus still needs a Lair, and entries must stay clear.
+
+PLAN → SAVED RUN exposes selectable export text and validated import, plus explicit deletion. Keep an export before changing builds or browsers. Storage failure leaves a valid checkpoint available in this tab and preserves previous stored progress. See the [run and recovery contract](rumor-economy.md) for exact limits.

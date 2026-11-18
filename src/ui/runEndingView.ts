@@ -1,3 +1,4 @@
+import { SURVIVAL_LIMIT } from '../simulation/extendedSurvival';
 import { survivalUpgradeDefinitions } from '../content/survivalUpgrades';
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
@@ -11,13 +12,14 @@ export type RunEndingView = {
 };
 
 export function createRunEndingView(state: GameState, mission?: MissionDefinition | null): RunEndingView {
+  if(state.survival){const run=state.survival;return {title:run.retired?'Jan retired with the turnips safe':state.phase==='game-over'?'Rumor Economy overrun':state.wave===12&&!run.extended?'Twelve raids held':'Extended cellar held',summary:`${state.stats.wavesSurvived} raids held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} intruders defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,prompt:`Seed ${run.seed} · ${run.version}. ${run.upgrades.length} improvements chosen: ${run.upgrades.slice(-6).map(id=>survivalUpgradeDefinitions[id].label).join(', ')||'none'}. ${state.wave===12&&!run.extended&&!run.retired&&state.phase==='run-won'?`Finish here or explicitly continue; later improvements every three raids, retirement between raids, session limit ${SURVIVAL_LIMIT}.`:'Resume/export a checkpoint or start another seed.'}`};}
   if (mission) {
     const won = state.phase === 'run-won';
     const kind = mission.chapter === 'challenge' ? 'Challenge' : 'Mission';
     return {
       title: `${kind} ${won ? 'survived' : 'lost'}: ${mission.title}`,
       summary: `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} heroes defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
-      prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)}${state.survival?` Seed ${state.survival.seed} · ${state.survival.version}. Upgrades: ${state.survival.upgrades.map(id=>survivalUpgradeDefinitions[id].label).join(', ')||'none'}.`:''}${state.supplyPlanId ? ` Supplies: ${supplyPlansForMission(mission.id).find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}.` : ''} ${state.survival ? 'Reset to restart the same seed, or choose another seed or incident.' : won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
+      prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)}${state.supplyPlanId ? ` Supplies: ${supplyPlansForMission(mission.id).find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}.` : ''} ${state.survival ? 'Reset to restart the same seed, or choose another seed or incident.' : won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
     };
   }
 

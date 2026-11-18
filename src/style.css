@@ -157,3 +157,5 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 
 .game-modal-actions button[data-action-id="survival:start"],
 .game-modal[data-variant="selector"] .game-modal-actions button[data-action-id] { grid-column: 1 / -1; }
+
+.game-modal textarea { box-sizing:border-box; width:100%; min-height:100px; max-height:200px; padding:10px; border:1px solid #8c7357; border-radius:6px; background:#f9edd1; color:#30251f; font:12px monospace; resize:vertical; overflow-wrap:anywhere; }

@@ -89,7 +89,7 @@ describe('title overlay view model', () => {
     });
 
     expect(view.body).toHaveLength(2);
-    expect(view.body.join('\n')).toContain('No saves');
+    expect(view.body.join('\n')).toContain('Incidents: no saves');
     expect(view.body.join('\n')).toContain('▶ Prologue');
     expect(view.body.join('\n')).toContain('5 more');
     expect(view.body.join('\n')).toContain('Finale');

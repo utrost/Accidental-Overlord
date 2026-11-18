@@ -26,7 +26,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   const sections = [
     { title: 'Run charter', lines: survivalPlanningLines(state) },
     { title: 'Incident goal', lines: [
-      `Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`,
+      state.survival?.extended?'Completion: retire between raids with the Box intact, or reach the 240-raid session limit.':`Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`,
       lessonGoalSummary(state, mission),
       goal.requiredForCompletion ? 'This survival goal completes the incident.' : 'Lesson mastery is optional and evaluated separately from survival.',
     ] },
@@ -43,7 +43,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     body: sections.flatMap(section => section.lines),
     buttonLabel: 'RETURN TO THE CELLAR',
     actions: [...(preparing ? [{ id:'show-routes',label:'SHOW NEXT-WAVE ROUTES' }] : []),
-      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'}]:[]),
+      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'},{id:'survival:saved',label:'SAVED RUN / EXPORT / IMPORT'},...(preparing?[{id:'survival:expand',label:'EXPAND THE CELLAR'},{id:'survival:posts',label:'MOVE / DISMISS DEFENDERS'},...(state.survival?.nextEvent?.id==='complaint'&&!state.survival.nextEvent.resolved?[{id:'survival:respond',label:'MEND FENCE · 2 MATERIALS'}]:[])]:[]),...(preparing&&state.wave>=12?[{id:'survival:retire',label:'RETIRE WITH THE TURNIPS'}]:[])]:[]),
       ...(needsSurvivalChoice(state)?[{id:'survival:choices',label:'CHOOSE UPGRADE'}]:[]),
       ...(canChoose ? [...choices.map(plan=>({ id:`supply:${plan.id}`,label:plan.label.toUpperCase(),disabled:state.resources.loot+plan.delta.loot<0||state.resources.materials+plan.delta.materials<0 })),{ id:'supply:keep-stores',label:'KEEP CURRENT STORES' }] : [])],
   };

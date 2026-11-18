@@ -22,7 +22,7 @@ export type CommandResult =
   | { ok: false; reason: PlacementFailureReason; message: string; events: SimEvent[] };
 
 export function requiredPlacementAction(command: PlacementCommand): MissionUnlockedAction {
-  if (command.type === 'place-creature' && command.creature === 'fungus') return 'place-support';
+  if (command.type === 'place-creature' && (command.creature === 'fungus' || command.creature === 'goose')) return 'place-support';
   if (command.type === 'place-room') return command.room === 'treasury' ? 'place-treasury' : 'place-lair';
   return command.type;
 }
@@ -112,8 +112,8 @@ function placeCreature(state: GameState, kind: CreatureKind, row: number, col: n
     col,
     hp: ratDefinition.hp,
     cooldown: 0,
-    home: kind === 'fungus' ? undefined : assignment.zone ?? undefined,
-    ...(kind === 'fungus' ? { supportRemaining: 0 } : {}),
+    home: kind === 'fungus' ? undefined : kind === 'goose' ? {row,col,radius:2,capacity:1} : assignment.zone ?? undefined,
+    ...((kind === 'fungus' || kind === 'goose') ? { supportRemaining: 0 } : {}),
   };
   state.creatures.push(placedCreature);
   state.resources.loot -= ratDefinition.cost.loot ?? 0;
@@ -121,6 +121,7 @@ function placeCreature(state: GameState, kind: CreatureKind, row: number, col: n
 }
 
 function createCreaturePlacedMessage(creature: CreatureState, assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none'): string {
+  if (creature.kind === 'goose') return 'Angry Goose stationed. Fixed territory: range 2 along open paths. Four honks per raid halve movement for 1 second; targets then resist for 2 seconds. No melee. Put allies beside its crossing.';
   if (creature.kind === 'fungus') return 'Fungus Tender planted. Stationary support: heals living defenders through open paths within 2 tiles, up to 6 HP each raid. No healing between raids.';
   if (creature.home && assignmentReason === 'rerouted-open') {
     return `Rat stationed for guard zone ${creature.home.row},${creature.home.col} because closer zones are full. It will walk home and respond inside that territory.`;

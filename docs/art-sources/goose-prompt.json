@@ -1,0 +1,17 @@
+{
+  "generator": "Built-in image_gen",
+  "generatedAt": "2026-11-18",
+  "transparentBackground": true,
+  "sourceFile": "originals/goose-v1.png",
+  "inputImages": [],
+  "prompt": "Create one game sprite asset, truly transparent background. An Angry Goose territorial defender for a cozy rural dungeon game. Full body isolated centered with generous transparent margins. Warm hand-painted storybook gouache texture, honey rim light upper left, ochre and muted moss greens with soft plum shadow, visible painterly brush strokes, strong outlined silhouette like a rustic illustrated children's book. 3/4 front view looking slightly right. A stout white farm goose with orange beak wide open honking, angry dark eyes, wings half raised, orange webbed feet and a tiny patched moss green neckerchief. Compact recognizable long neck silhouette. No weapon, no text, no ground or scenery, no cast shadow backdrop. Simple readable at 44 pixels tall, one single ready pose. Entire wings and feet visible.",
+  "processing": "Generated source retained; deterministic alpha-preserving Lanczos game export only",
+  "worldFrame": [
+    44,
+    44
+  ],
+  "groundAnchor": [
+    0.5,
+    0.97
+  ]
+}

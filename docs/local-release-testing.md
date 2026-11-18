@@ -70,6 +70,22 @@ Use `--recipe-id municipal-rating-paperwork-escaped` to diagnose one named trans
 
 `python3 scripts/capture-visual-proof.py --app-url http://127.0.0.1:5194/overlord/ --all-layouts` captures full-size mixed-family/grayscale fixtures, untouched starting layouts, and all seven maps through native selector actions. `python3 scripts/capture-feedback-proof.py` captures theft, disarming, citations, combat health, death, and home return from injected states advanced through the real simulation/event path. It also verifies transient effects expire and twelve completed scene restarts retain the same object/camera/pointer/global-handler counts. Add `--reduced-motion` to the feedback tool to repeat with that preference. These tools require a running WebDriver, support `--webdriver-url`/`--browser-binary`/`--output`, and label injected fixtures separately from untouched starts; neither establishes player/balance/device evidence.
 
+## Current seeded and extended survival
+
+From the clean artifact source, generate current v2 transcripts with exact preparation waits:
+
+```bash
+node scripts/generate-survival-report.mjs .tmp/short-seeded.json
+node scripts/generate-role-world-report.mjs .tmp/role-world.json
+node scripts/generate-extended-report.mjs .tmp/extended.json
+python3 scripts/capture-extended-proof.py --app-url http://127.0.0.1:5194/overlord/ \
+  --replay-file .tmp/role-world.json --capture-roles --output .tmp/role-native
+```
+
+Use `--recover-every 3 --reduced-motion` to exercise actual page reloads and equality of the complete checkpoint domain state, including pending choices, expanded grids, depleted support and allocators. `--interrupt-every 30` abandons active combat, restores the saved preparation and repeats the same committed party; `--restore-results` reloads defeat/retirement cards before reset. Compressed `.json.gz` transcripts are accepted. `--run-index` selects a case; `--real-time` uses normal browser time and never manually advances the replay clock. Camera framing is diagnostic presentation setup; gameplay commands use native canvas/DOM input. The runner selects visible floor edges when a foreground painted defender obscures a destination's center.
+
+`capture-expanded-presentation.py` checks four viewport sizes, role/choice/sector dialogs, native expansion, Fit and picking, import/delete/denied storage. Its smaller-board renderer fixture is explicitly separated from legal balance evidence. `--late-replay-file` restores validated final checkpoints from the legal extended pack through the import UI, then checks retirement/defeat cards, focus, scrolling, action reachability and reset at all four viewports. `capture-storage-recovery.py` separately injects quota/corrupt/incompatible storage faults while using native construction and recovery controls. It checks preserved stored slots, latest in-memory export, fresh-page resume and previous-valid recovery. These fault fixtures are not balance evidence. All tools accept local application/driver URLs and record the actual build. `capture-survival-proof.py` is the historical v1 runner; current v2 transcripts also contain wait, world and defender-management actions and require the extended runner.
+
 ## Future public release
 
 When FTPS access is available and a public deployment is requested, use the same tested artifact rather than rebuilding different source. Upload to the existing `/overlord/` application directory, retain the old artifact and hashed assets, upload assets before the new HTML entry point, and apply equivalent cache rules using the host's supported configuration. Verify the public URL with `release.py verify`, inspect all seven selector actions in a fresh browser, and record the served revision. Restore the retained artifact if verification fails. Confirm the unrelated domain root remains intact.

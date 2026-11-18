@@ -10,7 +10,7 @@ Run `npm run dev` and open `/overlord/?art-benchmark=1`. The explicit query sele
 
 The fixture starts with Hold 20's actual budget and pays for every dig, room, Guard Zone, Rat, and trap through `applyUnlockedGameCommand`. It leaves 18 Loot and 2 Materials. Its compact map is deliberately staged: this is an art/control benchmark, not an eighth campaign mission or a legal balance recipe. Ordinary missions are unchanged by the query's existence.
 
-Open `/overlord/art/reference.html` for the [compact reference sheet](../public/art/reference.html). The sheet includes the benchmark cutouts, world-frame sizes, palette, grounding, and interface targets. The subsequent [six-character sheet](../public/art/characters.html) records the complete [character family](character-family.md). [Sources, exact prompts, anchors, and provenance](art-sources/README.md) are retained in the repository.
+Open `/overlord/art/reference.html` for the [compact reference sheet](../public/art/reference.html). The sheet includes the benchmark cutouts, world-frame sizes, palette, grounding, and interface targets. The expanded [role sheet](../public/art/characters.html) records the complete [character family](character-family.md). [Sources, exact prompts, anchors, and provenance](art-sources/README.md) are retained in the repository.
 
 [Validation and before/after captures](playtest-notes/2026-11-18-illustrated-benchmark.md) pin the clean artifact, ordinary campaign replay, and evidence limits.
 

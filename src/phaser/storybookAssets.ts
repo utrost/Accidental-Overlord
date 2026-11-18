@@ -12,6 +12,8 @@ const characterAssets: Record<EntitySilhouette, keyof typeof storybookAssets> = 
   'low-slung-rat': 'rat',
   'pointed-goblin': 'goblin',
   'round-fungus': 'fungus',
+  'long-neck-goose':'goose',
+  'robed-priest':'priest',
 };
 
 export function storybookAssetFor(silhouette: EntitySilhouette) {

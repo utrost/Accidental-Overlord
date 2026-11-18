@@ -70,5 +70,23 @@
     "height": 44,
     "originX": 0.5,
     "originY": 0.97
+  },
+  "goose": {
+    "key": "storybook-goose-game-v1",
+    "path": "assets/storybook/goose-game-v1.png",
+    "source": "goose-v1.png",
+    "width": 44,
+    "height": 44,
+    "originX": 0.5,
+    "originY": 0.97
+  },
+  "priest": {
+    "key": "storybook-priest-game-v1",
+    "path": "assets/storybook/priest-game-v1.png",
+    "source": "priest-v1.png",
+    "width": 48,
+    "height": 56,
+    "originX": 0.5,
+    "originY": 0.97
   }
 }

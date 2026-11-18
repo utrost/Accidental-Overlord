@@ -18,7 +18,7 @@ export type ModeMessageContext = {
 };
 
 export type MobileCommandCategory = 'build' | 'monsters' | 'info';
-export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'posts' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view';
 
 export type TouchControlAction =
   | { type: 'category'; category: MobileCommandCategory }
@@ -27,7 +27,8 @@ export type TouchControlAction =
   | { type: 'reset' }
   | { type: 'audio' }
   | { type: 'goal' }
-  | { type: 'view' };
+  | { type: 'view' }
+  | {type:'posts'};
 
 export type TouchControlView = {
   id: TouchControlId;
@@ -42,7 +43,7 @@ export type MobileCommandTrayView = {
   helper: string;
 };
 
-const placementModes = new Set<Mode>(['dig', 'seal', 'door', 'rat', 'fungus', 'guard', 'trap', 'treasury', 'lair']);
+const placementModes = new Set<Mode>(['dig', 'seal', 'door', 'rat', 'fungus', 'goose', 'guard', 'trap', 'treasury', 'lair']);
 
 export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
   return placementModes.has(mode) ? mode as PlayerPlacementMode : undefined;
@@ -55,6 +56,7 @@ export function isModeUnlocked(mode: Mode, unlockedActions?: readonly MissionUnl
 }
 
 export function createModeMessage(mode: Mode, context: ModeMessageContext): string {
+  if (mode === 'goose') return `Angry Goose: station for ${context.state ? effectiveCreature(context.state,'goose').cost.loot : 4} Loot during preparation. Fixed territory 2, four honks per raid; halves movement for 1s, then 2s immunity. No melee; pair with defenders.`;
   if (mode === 'fungus') return `Fungus Tender: plant on a Lair (${context.state ? effectiveCreature(context.state, 'fungus').cost.loot : 4} Loot). Stationary, range 2 through open paths, 6 healing per raid, no attack.`;
   if (mode === 'dig') return 'Dig mode: tap/drag rock to carve corridors.';
   if (mode === 'seal') return `Seal mode: tap redundant plain corridors to close them (${SEAL_MATERIAL_COST} materials). Turnip route must stay open.`;
@@ -77,7 +79,7 @@ export function createModeMessageContext(rooms: RoomGrid, creatureCount: number,
 }
 
 export function inferMobileCommandCategory(mode: Mode): MobileCommandCategory {
-  if (mode === 'rat' || mode === 'fungus') return 'monsters';
+  if (mode === 'rat' || mode === 'fungus' || mode === 'goose') return 'monsters';
   if (mode === 'pan' || mode === 'inspect') return 'info';
   return 'build';
 }
@@ -117,12 +119,13 @@ export function resolveTouchControlAction(controlId: TouchControlId): TouchContr
   if (controlId === 'reset') return { type: 'reset' };
   if (controlId === 'audio') return { type: 'audio' };
   if (controlId === 'goal') return { type: 'goal' };
+  if(controlId==='posts')return {type:'posts'};
   if (controlId === 'view') return { type: 'view' };
   return { type: 'mode', mode: controlId };
 }
 
 function createCategoryActions(category: MobileCommandCategory, mode: Mode): TouchControlView[] {
-  if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }, { id: 'fungus', label: 'FUNGUS', active: mode === 'fungus', nextMode: 'fungus' }];
+  if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }, { id: 'fungus', label: 'FUNGUS', active: mode === 'fungus', nextMode: 'fungus' }, { id:'goose',label:'GOOSE',active:mode==='goose',nextMode:'goose' },{id:'posts',label:'POSTS',active:false}];
   if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'view', label: 'VIEW', active: false }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
@@ -152,7 +155,8 @@ function createCategoryHelper(category: MobileCommandCategory, actionCount = 1, 
 }
 
 function isTouchActionUnlocked(action: TouchControlView, unlockedActions?: readonly MissionUnlockedAction[]): boolean {
-  if (!unlockedActions) return action.nextMode !== 'fungus';
+  if(action.id==='posts')return Boolean(unlockedActions?.includes('place-support'));
+  if (!unlockedActions) return action.nextMode !== 'fungus' && action.nextMode !== 'goose';
   if (!action.nextMode) return true;
   return actionForMode(action.nextMode, unlockedActions);
 }
@@ -162,7 +166,7 @@ function actionForMode(mode: Mode, unlockedActions: readonly MissionUnlockedActi
   if (mode === 'dig') return unlocked.has('dig');
   if (mode === 'seal') return unlocked.has('seal');
   if (mode === 'door') return unlocked.has('place-door');
-  if (mode === 'fungus') return unlocked.has('place-support');
+  if (mode === 'fungus' || mode === 'goose') return unlocked.has('place-support');
   if (mode === 'rat') return unlocked.has('place-creature');
   if (mode === 'trap') return unlocked.has('place-trap');
   if (mode === 'guard') return unlocked.has('place-guard-zone');

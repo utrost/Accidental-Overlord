@@ -20,7 +20,7 @@ export class WorldTools {
     this.plan=button('PLAN',70,onPlan);this.view=button('VIEW',148,onView);
   }
   private fits=true;
-  update(camera: Phaser.Cameras.Scene2D.Camera, interaction: RunInteractionState, iso: IsoConfig, blockedBottom=0, threats:readonly {row:number;col:number}[]=[]) {
+  update(camera: Phaser.Cameras.Scene2D.Camera, interaction: RunInteractionState, iso: IsoConfig, blockedBottom=0, threats:readonly {row:number;col:number}[]=[],landmarks?:{box:{row:number;col:number};entries:readonly {row:number;col:number}[]}) {
     const y=Math.max(camera.y+5,blockedBottom+6);
     this.fits=y+44<=camera.y+camera.height-5;
     this.plan.setPosition(camera.x+8,y);
@@ -36,7 +36,7 @@ export class WorldTools {
       const dx=p.x-(tl.x+br.x)/2,dy=p.y-(tl.y+br.y)/2;
       return Math.abs(dx)>Math.abs(dy) ? dx>0?'→':'←' : dy>0?'↓':'↑';
     };
-    const box=outside(HEART),entry=outside(HERO_ENTRY);
+    const box=outside(landmarks?.box??HEART),entry=(landmarks?.entries??[HERO_ENTRY]).map(outside).find(Boolean);
     const threat=threats.map(outside).find(Boolean);
     this.view.setText(`VIEW${threat?` · FIGHT ${threat}`:box?` · BOX ${box}`:entry?` · ENTRY ${entry}`:interaction.cameraMode==='follow'?' · FOLLOW':' · MAP'}`);
     this.setVisible(!interaction.titleOverlayVisible);

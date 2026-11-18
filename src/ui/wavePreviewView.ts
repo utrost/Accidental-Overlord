@@ -1,3 +1,5 @@
+import { createSurvivalRaidPlan } from '../simulation/survivalPlanner';
+import { eventDescription } from '../simulation/worldEvents';
 import { effectiveWaveRumor } from '../simulation/effectiveRules';
 import { createNextWavePlan } from '../simulation/wavePlanning';
 import type { MissionDefinition } from '../simulation/missions';
@@ -21,17 +23,19 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
   const effectiveRumor = Math.max(0,state.resources.rumor + roomRumor);
   const plan = createNextWavePlan(state, mission);
   const tutorialPlan = 'lesson' in plan ? plan : null;
+  const priestCount = plan.heroKinds.filter(kind=>kind==='priest').length;
   const fighterCount = plan.heroKinds.filter(kind => kind === 'fighter').length;
   const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
   const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
   const inspectorCount = plan.heroKinds.filter(kind => kind === 'inspector').length;
   const composition = [
+    formatCount(priestCount,'priest','priests'),
     formatCount(fighterCount, 'fighter', 'fighters'),
     formatCount(thiefCount, 'thief', 'thieves'),
     formatCount(scoutCount, 'scout', 'scouts'),
     formatCount(inspectorCount, 'inspector', 'inspectors'),
   ].filter(Boolean).join(', ');
-  const compactSummary = `Next wave ${plan.heroesToSpawn}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}`;
+  const compactSummary = `Next wave ${plan.heroesToSpawn}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount], ['P',priestCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}${state.survival?` · ${createSurvivalRaidPlan(state).entryId} entry`:''}`;
   const rumorText = roomRumor > 0
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
     : `Rumor ${effectiveRumor}`;
@@ -48,7 +52,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
   return {
     compactSummary,
     summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.${plan.pressure?.addedRole ? ' Rumor +1 visitor.' : ''}`,
-    bark: createWaveBark({
+    bark: priestCount>0 ? 'Bark: A Priest can mend 6 HP across the party, range 2 through open paths. Intercept beside the Priest to interrupt healing; it cannot heal itself.' : createWaveBark({
       fighterCount,
       thiefCount,
       scoutCount,
@@ -57,7 +61,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
       reachableTreasuryCount: pressure.reachableTreasuryCount,
       reachableArmedTrapCount: pressure.reachableArmedTrapCount,
     }),
-    reason: state.survival ? `Why: seed ${state.survival.seed} · ${state.survival.version}; raid ${nextWave}; effective Rumor ${effectiveRumor}; capped party budget ${plan.heroesToSpawn}. Defend specialist targets and the Box. Reopening this preview cannot reroll it.` : mission ? `Why: ${mission.title}, wave ${nextWave}. ${plan.pressure?.summary ?? 'Fixed mission party.'} ${plan.pressure?.active ? 'Counterplay: guard escape routes and limit unnecessary digging and exposed wealth.' : 'Prepare for the shown party using this mission’s unlocked tools.'}` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
+    reason: state.survival ? `${eventDescription(state)} Entry: ${createSurvivalRaidPlan(state).entryId} (${createSurvivalRaidPlan(state).entry.row},${createSurvivalRaidPlan(state).entry.col}). Why: seed ${state.survival.seed} · ${state.survival.version}; raid ${nextWave}; effective Rumor ${effectiveRumor}; capped party budget ${plan.heroesToSpawn}. Defend specialist targets and the Box. Reopening this preview cannot reroll it.` : mission ? `Why: ${mission.title}, wave ${nextWave}. ${plan.pressure?.summary ?? 'Fixed mission party.'} ${plan.pressure?.active ? 'Counterplay: guard escape routes and limit unnecessary digging and exposed wealth.' : 'Prepare for the shown party using this mission’s unlocked tools.'}` : `Why: Wave ${nextWave}, ${rumorText}, ${formatReachableTargetCount(pressure.reachableTreasuryCount, pressure.totalTreasuryCount, 'Treasury', 'Treasuries')}, ${formatReachableTargetCount(pressure.reachableArmedTrapCount, pressure.totalArmedTrapCount, 'armed trap', 'armed traps')}, ${formatReachableTargetCount(pressure.reachableEvidenceCount, pressure.totalEvidenceCount, 'evidence tile', 'evidence tiles')}${inspectorCount > 0 ? '; Inspector evidence can file Rumor +1 before escape' : ''}.`,
   };
 }
 

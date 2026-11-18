@@ -1,10 +1,19 @@
+import { applyDefenderManagement } from './simulation/defenderManagement';
+import { createDefenderManagementView } from './ui/defenderManagementView';
+import { createSurvivalRoleLesson } from './ui/survivalRoleLesson';
+import { createSurvivalRaidPlan, previewEntry } from './simulation/survivalPlanner';
+import { SurvivalStore } from './persistence/survivalStore';
+import { createCheckpoint, restoreCheckpoint } from './simulation/survivalCheckpoint';
+import { continueSurvival, retireSurvival } from './simulation/extendedSurvival';
+import { expansionOffers, expandCellar } from './simulation/cellarExpansion';
+import { respondToWorldEvent } from './simulation/worldEvents';
+import { createExpansionView } from './ui/cellarExpansionView';
+import { createSavedRunView } from './ui/savedRunView';
+import { boxPoint, primaryEntry, gridContains, boardForState } from './simulation/board';
 import Phaser from 'phaser';
+import { gooseTerritory } from './simulation/territorialSupport';
 import { fungusSupportTiles } from './simulation/fungusTender';
 import {
-  COLS,
-  HEART,
-  HERO_ENTRY,
-  ROWS,
   applyCameraPan,
   findPath,
   nextCameraZoomFromPinch,
@@ -86,6 +95,8 @@ class GameScene extends Phaser.Scene {
   private worldTools?: WorldTools;
   private touchHelper?: Phaser.GameObjects.Text;
   private runtimeClock = createRuntimeClock();
+  private survivalStore=new SurvivalStore();
+  private pendingSeed?:string;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private audioContext?: AudioContext;
   private audioEnabled = false;
@@ -138,7 +149,7 @@ class GameScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.worldTools?.destroy(); this.worldTools = undefined; });
     this.dialogue.on('pointerdown', (_pointer: Phaser.Input.Pointer, _localX: number, _localY: number, event: Phaser.Types.Input.EventData) => {
       this.consumeUiPointer(event);
-      if (!this.isCompact()) { this.showLessonGoal(); return; }
+      if (!this.isCompact()||this.state.survival) { this.showLessonGoal(); return; }
       if (this.state.phase !== 'wave-complete') return;
       if (this.scale.height < 500) {
         const body = createPostWaveDialogueLines(this.toSimulationState(), { compact: true, mission: this.currentMission() }).slice(1);
@@ -191,7 +202,7 @@ class GameScene extends Phaser.Scene {
     this.input.on('pointerupoutside', onPointerUp);
     this.input.on('wheel', (pointer: Phaser.Input.Pointer, _gameObjects: unknown, _dx: number, dy: number) => {
       if (this.isPointerOverUi(pointer)) return;
-      this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy));
+      this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy,this.cameraMinimumZoom()));
     });
     for (const eventName of keyboardActionEvents) {
       this.input.keyboard?.on(eventName, (event: KeyboardEvent) => this.applyKeyboardAction(eventName, event.timeStamp));
@@ -220,6 +231,7 @@ class GameScene extends Phaser.Scene {
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips') {
     this.interaction = createRunInteractionState();
+    this.pendingSeed=undefined;this.pendingImport=undefined;
     this.input.resetPointers();
     const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed):createSceneRunStateForMission(missionId);
     if (!state) throw new Error(`Missing active mission: ${missionId}`);
@@ -227,6 +239,7 @@ class GameScene extends Phaser.Scene {
     this.entities?.clear();
     this.state = state;
     this.runtimeClock = createRuntimeClock(1, performance.now());
+    if(this.hud&&state.survival)this.saveSurvivalCheckpoint();
   }
 
   private applyDogfoodScenario(id: DogfoodScenarioId) {
@@ -249,6 +262,7 @@ class GameScene extends Phaser.Scene {
     const events = advanceRuntimeToTime(state, this.runtimeClock, timeMs, runtimeOptionsForMission(this.currentMission()), beforeInput);
 
     this.applySimulationEvents(events);
+    if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.saveSurvivalCheckpoint();
     this.entities.sync(this.interaction.focusedTile);
     this.dungeon.syncBeds();
     if (this.interaction.mode === 'inspect' && this.interaction.focusedTile && !this.interaction.titleOverlayVisible) {
@@ -383,6 +397,10 @@ class GameScene extends Phaser.Scene {
       this.updateHud();
       return;
     }
+    if (this.interaction.mode === 'goose') {
+      const focus=createPlacementAffordanceView(state,{type:'place-creature',creature:'goose',...tile});
+      this.state.message=focus.message;this.drawGuardZoneCoveragePreview(gooseTerritory(state,tile));this.updateHud();return;
+    }
     if (this.interaction.mode === 'fungus') {
       const focus=createPlacementAffordanceView(state,{type:'place-creature',creature:'fungus',...tile});
       this.state.message=this.contextualTileMessage(state,tile,focus.message);this.drawTileFocus(tile,focus.highlightColor);
@@ -426,6 +444,7 @@ class GameScene extends Phaser.Scene {
     const focus = createTileFocusView(state, tile);
     this.state.message = this.contextualTileMessage(state, tile, focus.message);
     this.drawTileFocus(tile, focus.highlightColor);
+    if (state.creatures.some(c=>c.kind==='goose'&&c.row===tile.row&&c.col===tile.col)) this.drawGuardZoneCoveragePreview(gooseTerritory(state,tile));
     if (state.creatures.some(c=>c.kind==='fungus'&&c.row===tile.row&&c.col===tile.col)) this.drawGuardZoneCoveragePreview(fungusSupportTiles(state,tile));
     this.updateHud();
   }
@@ -458,6 +477,7 @@ class GameScene extends Phaser.Scene {
       { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
       { dx: pointer.x - this.interaction.panPointer.x, dy: pointer.y - this.interaction.panPointer.y },
       this.cameras.main.zoom,
+      this.cameraMinimumZoom(),
     );
     this.cameras.main.setScroll(next.scrollX, next.scrollY);
     this.interaction.panPointer = { x: pointer.x, y: pointer.y };
@@ -465,6 +485,7 @@ class GameScene extends Phaser.Scene {
 
   private requestStartWave() {
     if (needsSurvivalChoice(this.state)) {this.showSurvivalChoice();return;}
+    if(this.state.survival&&!this.state.survival.taughtRoles.includes('priest')&&createSurvivalRaidPlan(this.state).heroKinds.includes('priest')){this.showSurvivalRoleLesson('priest');return;}
     this.interaction.resetConfirmationPending = false;
     if (!shouldRequestWaveConfirmation(this.state.phase)) {
       this.startWave();
@@ -513,7 +534,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
 
-    const path = findPath(this.state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col);
+    const path = findPath(this.state.tiles, primaryEntry(this.state).row, primaryEntry(this.state).col, boxPoint(this.state).row, boxPoint(this.state).col);
     if (path.length === 0) {
       this.state.resources.rumor += 1;
       this.state.message = 'No known route to the turnip box. Heroes argue outside; rumor still rises by 1.';
@@ -521,6 +542,7 @@ class GameScene extends Phaser.Scene {
     }
 
     const state = this.toSimulationState();
+    this.saveSurvivalCheckpoint();
     const plan = startRuntimeWave(state, this.runtimeClock, this.currentMission());
     if (!plan) return;
     this.redrawTiles();
@@ -539,6 +561,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private spawnHero(fromWave = false, kind: HeroKind = 'fighter') {
+    if(this.state.survival&&!fromWave){this.state.message='Seeded parties are planned. Use WAVE to start the previewed raid.';return;}
     if (this.state.phase === 'game-over' || this.state.phase === 'run-won') return;
     const state = this.toSimulationState();
     const hero = spawnRuntimeHero(state, this.runtimeClock, kind, fromWave);
@@ -561,9 +584,12 @@ class GameScene extends Phaser.Scene {
     if (result.placedCreature) {
       this.entities.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
       this.state.nextCreatureId += 1;
+      this.saveSurvivalCheckpoint();
+      if(result.placedCreature.kind==='goose'&&!this.state.survival?.taughtRoles.includes('goose'))this.showSurvivalRoleLesson('goose');
       return;
     }
     this.redrawTiles();
+    this.saveSurvivalCheckpoint();
   }
 
   private toSimulationState(): GameState {
@@ -575,6 +601,10 @@ class GameScene extends Phaser.Scene {
       this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
       if (event.type === 'hero-damaged' || event.type === 'creature-damaged') {
         this.entities.damage(event);
+      } else if (event.type === 'hero-slowed') {
+        this.entities.act(event.creatureId,'honk');this.entities.showAlert(event.at.row,event.at.col,'SLOWED');
+      } else if (event.type === 'hero-healed') {
+        this.entities.act(event.healerId,'mend');this.entities.showAlert(event.at.row,event.at.col,`+${event.amount} MEND`);
       } else if (event.type === 'creature-healed') {
         this.entities.act(event.healerId,'mend');
         this.entities.showAlert(event.at.row,event.at.col,`+${event.amount} HP`);
@@ -632,7 +662,7 @@ class GameScene extends Phaser.Scene {
           : 'Thief found no Loot, but still runs back to spread the story.';
         this.drawPathPreview();
       } else if (event.type === 'hero-escaped') {
-        this.entities.showAlert(HERO_ENTRY.row, HERO_ENTRY.col, 'ESCAPE');
+        this.entities.showAlert((event.at??primaryEntry(this.state)).row, (event.at??primaryEntry(this.state)).col, 'ESCAPE');
         this.entities.destroyHeroPresentation(event.heroId, 'escape');
         this.state.message = createEscapeAftermathView(event).message;
       } else if (event.type === 'creature-lost') {
@@ -676,7 +706,7 @@ class GameScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     const framing = this.interaction.cameraMode === 'overview'
-      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom)
+      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom,this.cameraMinimumZoom())
       : createStartFraming(this.state, layout.defaultZoom,layout.map);
     camera.setZoom(framing.zoom);
     camera.centerOn(framing.center.x, framing.center.y);
@@ -749,7 +779,7 @@ class GameScene extends Phaser.Scene {
     const center = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
 
     if (this.interaction.previousPinchDistance > 0) {
-      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.interaction.previousPinchDistance, distance));
+      this.zoomAt(center.x, center.y, nextCameraZoomFromPinch(this.cameras.main.zoom, this.interaction.previousPinchDistance, distance,this.cameraMinimumZoom()));
     }
 
     if (this.interaction.previousPinchCenter) {
@@ -757,6 +787,7 @@ class GameScene extends Phaser.Scene {
         { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY },
         { dx: center.x - this.interaction.previousPinchCenter.x, dy: center.y - this.interaction.previousPinchCenter.y },
         this.cameras.main.zoom,
+        this.cameraMinimumZoom(),
       );
       this.cameras.main.setScroll(next.scrollX, next.scrollY);
     }
@@ -767,10 +798,14 @@ class GameScene extends Phaser.Scene {
     return true;
   }
 
+  private cameraMinimumZoom() {
+    return this.state.tiles.length > 20 || this.state.tiles[0].length > 20 ? 0.15 : 0.55;
+  }
+
   private zoomAt(screenX: number, screenY: number, zoom: number) {
     this.interaction.cameraMode = 'manual';
     const camera = this.cameras.main;
-    const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom);
+    const next = zoomCameraAt(camera, { x: screenX, y: screenY }, zoom,this.cameraMinimumZoom());
     camera.setZoom(next.zoom).setScroll(next.scrollX, next.scrollY);
   }
 
@@ -787,7 +822,7 @@ class GameScene extends Phaser.Scene {
     this.banner.setText(compact && bannerLines.length > limit
       ? [...bannerLines.slice(0, limit - 1), `${bannerLines[limit - 1].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
       : bannerText);
-    this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }).map((line,index)=>index===0&&this.state.survival?`${line}   FUNGUS U`:line));
+    this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }).map((line,index)=>index===0&&this.state.survival?`${line.replace('HERO H   ','')}   FUNGUS U   GOOSE J`:line));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
     const dialogueKey = `${state.phase}:${state.wave}`;
@@ -802,7 +837,7 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
-    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes);
+    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),createViewportLayout(this.scale.width,this.scale.height).sidebar?0:Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes,{box:boxPoint(this.state),entries:boardForState(this.state).entries});
     for (const button of this.touchButtons) {
       const id = button.getData('controlId');
       const pending = id === 'wave' && this.interaction.waveStartConfirmationPending || id === 'reset' && this.interaction.resetConfirmationPending;
@@ -912,6 +947,7 @@ class GameScene extends Phaser.Scene {
         else if (action.type === 'reset') this.requestResetScene();
         else if (action.type === 'audio') this.toggleAudio();
         else if (action.type === 'goal') this.showLessonGoal();
+        else if(action.type==='posts'){this.showDefenderPosts();return;}
         else if (action.type === 'view') this.showCameraControls();
       });
       this.touchButtons.push(button);
@@ -982,13 +1018,32 @@ class GameScene extends Phaser.Scene {
           input.value=input.value.trim();
           if (!input.reportValidity())return;
           const seed=normalizeSurvivalSeed(input.value);if(!seed)return;
+          if(this.survivalStore.read().checkpoint){this.pendingSeed=seed;this.showNewSurvivalConfirmation();return;}
           this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
         }
+        if(id==='survival:new-confirmed'){const seed=this.pendingSeed;if(!seed)return;this.pendingSeed=undefined;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;}
+        if(id==='survival:saved'){this.showSavedRun();return;}
+        if(id==='survival:resume'){const text=this.survivalStore.read().checkpoint;if(text)this.restoreSurvivalCheckpoint(text);return;}
+        if(id==='survival:import'){const input=document.getElementById('checkpoint-import') as HTMLTextAreaElement|null;if(!input)return;const text=input.value;const r=restoreCheckpoint(text);if(!r.ok){this.showSavedRun(r.message);return;}this.pendingImport=text;this.showImportConfirmation();return;}
+        if(id==='survival:import-confirmed'){const text=this.pendingImport;if(!text)return;const saved=this.survivalStore.write(text);if(!saved.ok){this.showSavedRun(saved.message);return;}this.pendingImport=undefined;this.restoreSurvivalCheckpoint(text);return;}
+        if(id==='survival:delete'){this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal({kind:'planning',title:'Delete the saved survival run?',subtitle:'Your current cellar stays open.',body:['This deletes both the current and previous local checkpoint. Export first if you want to keep a recovery copy.'],buttonLabel:'KEEP SAVED RUN',actions:[{id:'survival:delete-confirmed',label:'DELETE BOTH LOCAL CHECKPOINTS'}]});return;}
+        if(id==='survival:delete-confirmed'){this.showSavedRun(this.survivalStore.clear().message);return;}
+        if(id==='survival:continue'){const r=continueSurvival(this.state);this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.saveSurvivalCheckpoint();this.showSurvivalChoice();}this.updateHud();return;}
+        if(id==='survival:retire'){const r=retireSurvival(this.state);this.state.message=r.message;if(r.ok){this.saveSurvivalCheckpoint();this.showTitleOverlay('reset');}else{this.showLessonGoal();}return;}
+        if(id==='survival:respond'){this.state.message=respondToWorldEvent(this.state).message;this.saveSurvivalCheckpoint();this.showLessonGoal();return;}
+        if(id==='survival:expand'){this.showExpansion();return;}
+        if(id.startsWith('sector:preview:')){this.showExpansion(id.slice(15));return;}
+        if(id.startsWith('sector:confirm:')){const r=expandCellar(this.state,id.slice(15));this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.redrawTiles();this.fitCamera();this.saveSurvivalCheckpoint();}this.updateHud();return;}
+        if(id==='survival:posts'){this.showDefenderPosts();return;}
+        if(id.startsWith('defender:select:')){this.showDefenderPosts(id.slice(16));return;}
+        if(id.startsWith('defender:repost:')){const [, ,creatureId,row,col]=id.split(':');const r=applyDefenderManagement(this.state,{type:'repost',id:creatureId,to:{row:Number(row),col:Number(col)}});this.refreshDefenderPresentation();this.saveSurvivalCheckpoint();this.showDefenderPosts(creatureId,r.message);return;}
+        if(id.startsWith('defender:dismiss:')){const creatureId=id.slice(17);this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal({kind:'planning',title:'Dismiss this defender?',subtitle:'No refund or healing',body:['The defender leaves the run. Open Lairs can attract another inhabitant after a raid.'],buttonLabel:'KEEP THIS DEFENDER',actions:[{id:`defender:confirmed:${creatureId}`,label:'DISMISS DEFENDER WITHOUT REFUND'}]});return;}
+        if(id.startsWith('defender:confirmed:')){const r=applyDefenderManagement(this.state,{type:'dismiss',id:id.slice(19)});this.refreshDefenderPresentation();this.saveSurvivalCheckpoint();this.showDefenderPosts(undefined,r.message);return;}
         if(id==='survival:choices') {this.showSurvivalChoice();return;}
         if(id==='survival:copy-seed') {this.showSurvivalSeed();return;}
         if(id.startsWith('upgrade:')) {
           const result=chooseSurvivalUpgrade(this.state,id.slice(8));
-          if(result.ok) {this.clearTitleOverlay();this.state.message=result.message;this.redrawTiles();this.updateTouchButtons();this.updateHud();}
+          if(result.ok) {this.clearTitleOverlay();this.state.message=result.message;this.saveSurvivalCheckpoint();this.redrawTiles();this.updateTouchButtons();this.updateHud();}
           return;
         }
         if (id.startsWith('supply:')) {
@@ -1001,7 +1056,7 @@ class GameScene extends Phaser.Scene {
         else if (id === 'camera:fit') this.fitCamera();
         else if (id.startsWith('camera:')) {
           this.setMode('inspect');
-          const target=id==='camera:entry'?HERO_ENTRY:id==='camera:box'?HEART:chooseCameraFocus(this.state) ?? HERO_ENTRY;
+          const target=id==='camera:entry'?previewEntry(this.state):id==='camera:box'?boxPoint(this.state):chooseCameraFocus(this.state) ?? primaryEntry(this.state);
           const pos=this.tileToScreen(target.row,target.col);
           this.cameras.main.setZoom(this.isCompact()?1.25:1.55).centerOn(pos.x,pos.y-20);
           this.interaction.cameraMode=id==='camera:follow'&&!this.reducedMotion?'follow':'manual';
@@ -1029,7 +1084,7 @@ class GameScene extends Phaser.Scene {
       this.restartCurrentRun();
       return;
     }
-    if (this.interaction.titleOverlayAction === 'dismiss') { this.clearTitleOverlay(); this.updateHud(); return; }
+    if (this.interaction.titleOverlayAction === 'dismiss') { this.clearTitleOverlay(); this.redrawTiles(); this.updateHud(); return; }
     if (this.interaction.titleOverlayAction === 'prepare-wave') {
       this.clearTitleOverlay();
       this.state.message = 'Maintenance planning: replace defenders and rearm traps, then confirm WAVE when ready.';
@@ -1066,6 +1121,52 @@ class GameScene extends Phaser.Scene {
     cancelRunConfirmations(this.interaction);prepareSurvivalChoice(this.state);
     const view=createSurvivalChoiceView(this.state);if(!view)return;
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(view);
+  }
+
+  private showSurvivalRoleLesson(role:'goose'|'priest') {
+    if(!this.state.survival)return;this.state.survival.taughtRoles.push(role);this.saveSurvivalCheckpoint();cancelRunConfirmations(this.interaction);
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(createSurvivalRoleLesson(role));
+  }
+  private refreshDefenderPresentation() {
+    this.entities.clear();for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);for(const h of this.state.heroes)this.entities.createHeroPresentation(h);this.redrawTiles();this.updateHud();
+  }
+  private showDefenderPosts(id?:string,message?:string) {
+    const view=createDefenderManagementView(this.state,this.interaction.focusedTile,id);if(message)view.body.unshift(message);
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(view);
+  }
+  private pendingImport?:string;
+  private saveSurvivalCheckpoint() {
+    const text=createCheckpoint(this.state,this.runtimeClock,this.state.nextCreatureId);
+    if(!text)return;
+    const saved=this.survivalStore.write(text);
+    if(!saved.ok)this.state.message=saved.message;
+  }
+  private restoreSurvivalCheckpoint(text:string) {
+    const restored=restoreCheckpoint(text);if(!restored.ok){this.showSavedRun(restored.message);return;}
+    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.pendingSeed=undefined;this.pendingImport=undefined;
+    this.state={...restored.state,missionId:'rumor-economy',nextCreatureId:restored.nextCreatureId,message:'Checkpoint restored. Interrupted raids restart from preparation. Inspect the same offers and party before WAVE.'};
+    this.runtimeClock=restored.clock;this.runtimeClock.lastUpdatedAtMs=performance.now();
+    for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);
+    for(const h of this.state.heroes)this.entities.createHeroPresentation(h);
+    this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();
+    if(this.state.phase==='run-won'||this.state.phase==='game-over')this.showTitleOverlay('reset');else if(needsSurvivalChoice(this.state))this.showSurvivalChoice();
+  }
+  private showSavedRun(message?:string) {
+    const saved=this.survivalStore.read();this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createSavedRunView(saved.checkpoint,message??saved.message));
+  }
+  private showNewSurvivalConfirmation() {
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal({kind:'planning',title:'Start a new seeded run?',subtitle:`Seed ${this.pendingSeed}`,body:['The new run replaces the current local checkpoint. The previous valid checkpoint is retained for recovery. Export your saved run first if you want to keep it.'],buttonLabel:'KEEP THE CURRENT RUN',actions:[{id:'survival:new-confirmed',label:'START NEW RUN AND SAVE IT'}]});
+  }
+  private showImportConfirmation() {
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal({kind:'planning',title:'Replace with the imported checkpoint?',subtitle:'The checkpoint passed validation.',body:['This replaces the saved and current survival run. The previous valid local checkpoint is retained. Export it first to keep a separate copy.'],buttonLabel:'KEEP THE CURRENT RUN',actions:[{id:'survival:import-confirmed',label:'REPLACE AND RESUME IMPORTED RUN'}]});
+  }
+  private showExpansion(id?:string) {
+    cancelRunConfirmations(this.interaction);const offer=expansionOffers(this.state).find(o=>o.id===id);
+    this.clearTitleOverlay();this.redrawTiles();if(offer){this.drawGuardZoneCoveragePreview(offer.footprint);const p=this.tileToScreen(offer.attachment.row,offer.attachment.col);this.cameras.main.centerOn(p.x,p.y);}
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(createExpansionView(this.state,id));
   }
 
   private showSurvivalSeed() {
@@ -1137,7 +1238,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private inBounds(row: number, col: number) {
-    return row >= 0 && row < ROWS && col >= 0 && col < COLS;
+    return gridContains(this.state.tiles,row,col);
   }
 }
 

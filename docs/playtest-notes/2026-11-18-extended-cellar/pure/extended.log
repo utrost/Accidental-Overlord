@@ -1,0 +1,8 @@
+turnips supported-defenders [] 0 run-won 200 HP 20 actions 171 recoveries 0 19043ms
+turnips supported-defenders [] 3 run-won 200 HP 20 actions 171 recoveries 66 22074ms
+quiet-cellar trap-investment [ 'east-store' ] 0 run-won 200 HP 20 actions 690 recoveries 0 33355ms
+quiet-cellar trap-investment [ 'east-store' ] 3 run-won 200 HP 20 actions 690 recoveries 66 39685ms
+seed-13 guard-investment [ 'south-burrow' ] 0 run-won 200 HP 20 actions 740 recoveries 0 40166ms
+seed-13 guard-investment [ 'south-burrow' ] 3 run-won 200 HP 20 actions 740 recoveries 66 46965ms
+turnips supported-defenders [ 'east-store', 'south-burrow' ] 0 game-over 100 HP 0 actions 683 recoveries 0 16368ms
+turnips supported-defenders [ 'east-store', 'south-burrow' ] 3 game-over 100 HP 0 actions 683 recoveries 33 17207ms

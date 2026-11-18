@@ -69,26 +69,27 @@ export function createInitialResources(): Resources {
   return { ...balance.initialResources };
 }
 
-export function clampCameraZoom(zoom: number): number {
-  return Math.min(MAX_CAMERA_ZOOM, Math.max(MIN_CAMERA_ZOOM, zoom));
+export function clampCameraZoom(zoom: number,minimumZoom=MIN_CAMERA_ZOOM): number {
+  return Math.min(MAX_CAMERA_ZOOM, Math.max(minimumZoom, zoom));
 }
 
-export function nextCameraZoomFromWheel(currentZoom: number, deltaY: number): number {
+export function nextCameraZoomFromWheel(currentZoom: number, deltaY: number, minimumZoom=MIN_CAMERA_ZOOM): number {
   const direction = deltaY > 0 ? -1 : 1;
-  return clampCameraZoom(currentZoom + direction * 0.1);
+  return clampCameraZoom(currentZoom + direction * 0.1,minimumZoom);
 }
 
-export function nextCameraZoomFromPinch(currentZoom: number, previousDistance: number, currentDistance: number): number {
+export function nextCameraZoomFromPinch(currentZoom: number, previousDistance: number, currentDistance: number,minimumZoom=MIN_CAMERA_ZOOM): number {
   if (previousDistance <= 0 || currentDistance <= 0) return currentZoom;
-  return clampCameraZoom(currentZoom * (currentDistance / previousDistance));
+  return clampCameraZoom(currentZoom * (currentDistance / previousDistance),minimumZoom);
 }
 
 export function applyCameraPan(
   camera: { scrollX: number; scrollY: number },
   drag: { dx: number; dy: number },
   zoom: number,
+  minimumZoom=MIN_CAMERA_ZOOM,
 ): { scrollX: number; scrollY: number } {
-  const safeZoom = Math.max(zoom, MIN_CAMERA_ZOOM);
+  const safeZoom = Math.max(zoom, minimumZoom);
   return {
     scrollX: camera.scrollX - drag.dx / safeZoom,
     scrollY: camera.scrollY - drag.dy / safeZoom,
@@ -173,7 +174,7 @@ export function createInitialGuardZones(): GuardZoneGrid {
 }
 
 export function canPlaceGuardZone(guardZones: GuardZoneGrid, row: number, col: number): boolean {
-  return inBounds(row, col) && guardZones[row][col] === null;
+  return inBounds(row, col, guardZones.length, guardZones[0]?.length??0) && guardZones[row][col] === null;
 }
 
 export function placeGuardZone(
@@ -262,7 +263,7 @@ export function placeRoom(
   col: number,
   kind: RoomKind,
 ): boolean {
-  if (!inBounds(row, col)) return false;
+  if (!inBounds(row, col, tiles.length, tiles[0]?.length??0)) return false;
   if (tiles[row][col].kind !== 'dug') return false;
   if (rooms[row][col] !== null) return false;
   const cost = ROOM_MATERIAL_COST[kind];
@@ -281,7 +282,7 @@ export function placeTrap(
   col: number,
   kind: TrapKind,
 ): boolean {
-  if (!inBounds(row, col)) return false;
+  if (!inBounds(row, col, tiles.length, tiles[0]?.length??0)) return false;
   if (tiles[row][col].kind !== 'dug') return false;
   if (traps[row][col] !== null) return false;
   const definition = trapDefinitions[kind];
@@ -308,7 +309,7 @@ export function createInitialTiles(): Tile[][] {
 }
 
 export function digTile(tiles: Tile[][], resources: Resources, row: number, col: number, free = false): boolean {
-  if (!inBounds(row, col)) return false;
+  if (!inBounds(row, col, tiles.length, tiles[0]?.length??0)) return false;
   const tile = tiles[row][col];
   if (tile.kind !== 'rock') return false;
   if (!free && !isAdjacentToPassableTile(tiles, row, col)) return false;
@@ -332,7 +333,7 @@ function isAdjacentToPassableTile(tiles: Tile[][], row: number, col: number): bo
   ];
 
   return neighbors.some(point => (
-    inBounds(point.row, point.col)
+    inBounds(point.row, point.col, tiles.length, tiles[0]?.length??0)
     && tiles[point.row]?.[point.col]?.kind !== 'rock'
   ));
 }
@@ -347,6 +348,6 @@ export function findPath(tiles: Tile[][], startRow: number, startCol: number, go
   });
 }
 
-export function inBounds(row: number, col: number): boolean {
-  return row >= 0 && row < ROWS && col >= 0 && col < COLS;
+export function inBounds(row: number, col: number, rows=ROWS, cols=COLS): boolean {
+  return Number.isInteger(row) && Number.isInteger(col) && row >= 0 && row < rows && col >= 0 && col < cols;
 }

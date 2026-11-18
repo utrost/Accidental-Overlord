@@ -39,7 +39,7 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
     return {
       title: ending.title, subtitle: phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
       body: [ending.summary, ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
-      ...(state?.survival ? {actions:[{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]} : {}),
+      ...(state?.survival ? {actions:[...(state.phase==='run-won'&&state.wave===12&&!state.survival.extended&&!state.survival.retired?[{id:'survival:continue',label:'CONTINUE INTO EXTENDED SURVIVAL'},{id:'survival:retire',label:'FINISH WITH THE TURNIPS SAFE'}]:[]),{id:'survival:saved',label:'SAVED RUN / EXPORT'},{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]} : {}),
       action: 'reset', backdropAlpha: 0.82, suppressBackgroundHud: true,
     };
   }
@@ -80,7 +80,7 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
       body: createMissionStartBody(missions, compact),
       buttonLabel: 'START PROLOGUE',
       missionButtons: createMissionButtons(missions),
-      actions: [{id:'survival:setup',label:'RUMOR ECONOMY · SEEDED 12-RAID RUN'}],
+      actions: [{id:'survival:setup',label:'RUMOR ECONOMY · SEEDED RUN'},{id:'survival:saved',label:'RESUME / MANAGE SAVED RUN'}],
       action: 'start',
       backdropAlpha: 0.82,
       suppressBackgroundHud: true,
@@ -140,7 +140,7 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   if (compact) {
     if (nextPlayableMissions.length >= 5 && locked.length === 0) {
       return [
-        'No saves. Jan\'s Turnip Box: still turnips.',
+        'Incidents: no saves. Seeded survival: local checkpoints.',
         '▶ Prologue · 5 more · Finale',
         ...(playableChallenges.length > 0 ? ['Challenge: Hold 20'] : []),
       ];

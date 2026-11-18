@@ -1,5 +1,6 @@
+import { primaryEntry } from '../simulation/board';
 import { effectiveTrap } from '../simulation/effectiveRules';
-import { HERO_ENTRY, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
+import { findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import { createNextWavePlan } from '../simulation/wavePlanning';
 import type { MissionDefinition } from '../simulation/missions';
@@ -120,7 +121,7 @@ function createTileLabels(state: GameState, roster: HeroKind[]): PrepRiskTileLab
       if (trap && trap.usesRemaining <= 0) {
         const resetCost = effectiveTrap(state).resetCost.materials;
         labels.push({ row, col, text: `REARM ${resetCost}M`, color: '#b8b1ff' });
-      } else if (trap && trap.usesRemaining > 0 && roster.some(kind => (kind === 'thief' || kind === 'scout') && findHeroPath({ ...state, wave: state.wave + 1 }, { kind }, HERO_ENTRY, { row, col }).length > 0)) {
+      } else if (trap && trap.usesRemaining > 0 && roster.some(kind => (kind === 'thief' || kind === 'scout') && findHeroPath({ ...state, wave: state.wave + 1 }, { kind }, primaryEntry(state), { row, col }).length > 0)) {
         labels.push({ row, col, text: 'PATH +', color: '#ff8f70' });
       }
     }
@@ -144,7 +145,7 @@ function doorOpeners(state: GameState, roster: HeroKind[]): boolean {
 }
 
 function isReachable(state: GameState, point: GridPoint): boolean {
-  return findPath(state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, point.row, point.col).length > 0;
+  return findPath(state.tiles, primaryEntry(state).row, primaryEntry(state).col, point.row, point.col).length > 0;
 }
 
 function pluralize(word: string, count: number): string {
