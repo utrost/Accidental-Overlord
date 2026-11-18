@@ -49,3 +49,15 @@ Copy this form into a dated playtest note **only when the session happens**. Lea
 ## Completion criteria
 
 #34 requires actual build-pinned fresh-player and physical-phone observations across Chapter 1, rotation, and a complete Hold 20 session, with candid failures/comprehension/maintenance evidence. It remains open until those observations exist. Automated layout, timing, and native replay results stay in their separate browser/balance evidence records.
+
+## Optional extended-cellar follow-up
+
+When a tester/device is available, record a separate seeded-mode session against the current [extended-cellar contract](rumor-economy.md). This does not substitute for the Chapter 1/Hold 20 observations above.
+
+1. Record the seed and content version, then observe whether the player can explain Goose territory, finite honks, Priest healing and interception after the teaching cards. Preserve their explanation before giving help.
+2. At an eligible preparation boundary, ask them to compare both expansion previews and the no-expansion option. Record the chosen cost/exposure tradeoff, announced entrance, complaint response and their explanation of any loss.
+3. After raid 12, observe the finish/continue decision, later improvement choice and discovery of repost/dismiss/retirement. Record actual duration, breaks, repetitive maintenance and reasons to stop; automated 200-raid success does not establish pacing or enjoyment.
+4. Export a checkpoint, reload during preparation and once during combat, and ask what they expect to be restored. Record whether returning to preparation, including rolled-back combat purchases, is understood. Test import/deletion/new-run confirmations without risking their only export.
+5. Repeat normal-zoom inspection, rotation and touch on the expanded map. Record mis-taps, role recognition, overlapping labels, device stutter/thermal behavior and assistance. Link each actionable finding to a follow-up issue and retest it on the device.
+
+No such human/device session was available on 2026-11-18. Keep its results unobserved until it occurs.

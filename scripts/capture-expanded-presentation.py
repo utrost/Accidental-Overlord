@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Native expanded-cellar UI/recovery proof plus an explicitly injected smaller-board renderer fixture."""
-import argparse,base64,importlib.util,json,time
+import argparse,base64,gzip,importlib.util,json,time
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('smoke',Path(__file__).with_name('browser-smoke.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app-url',default='http://127.0.0.1:5198/overlord/');p.add_argument('--webdriver-url',default='http://127.0.0.1:4449');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--reduced-motion',action='store_true');p.add_argument('--output',required=True);a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app-url',default='http://127.0.0.1:5198/overlord/');p.add_argument('--webdriver-url',default='http://127.0.0.1:4449');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--reduced-motion',action='store_true');p.add_argument('--late-replay-file');p.add_argument('--output',required=True);a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
 b=m.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);checks=[];captures=[];states=[]
 try:
  b.call('/window/rect',{'width':1600,'height':1200});b.call('/url',{'url':'about:blank'});b.js("document.body.style.margin='0';const f=document.createElement('iframe');f.id='app';f.src=arguments[0];f.style.cssText='width:390px;height:844px;border:0';document.body.append(f)",a.app_url);frame=b.element('#app');b.frame(frame)
@@ -77,6 +77,23 @@ try:
  b.js("Object.defineProperty(window,'localStorage',{configurable:true,value:window.realStorage});s.clearTitleOverlay();s.loadActiveMissionState();const rows=8,cols=12,box={row:4,col:6};s.state.tiles=Array.from({length:rows},(_,row)=>Array.from({length:cols},(_,col)=>({row,col,kind:row===0&&col<=6||col===6&&row<=4?'dug':'rock'})));s.state.tiles[4][6].kind='heart';for(const k of ['rooms','traps','doors','guardZones'])s.state[k]=Array.from({length:rows},()=>Array(cols).fill(null));s.state.board={rows,cols,box,entries:[{id:'front',row:0,col:0,opensAfter:0}]};s.configureCamera();s.redrawTiles();s.updateHud()")
  for w,h in [(320,568),(390,844),(844,390),(1440,900)]:resize(w,h);mode('f');dom('[data-action-id="camera:fit"]');mode('i');point(4,6,True);capture(f'small-board-fixture-{w}x{h}.png')
  assert not b.js('return window.errors'),b.js('return window.errors')
- report={'build':build,'reducedMotion':a.reduced_motion,'humanEvidence':False,'deviceEvidence':False,'states':states,'checks':['Native Goose teaching fits and returns to preparation','Pending choice survives real reload with unchanged offers/resources','Both sectors apply exact costs/discovery and preserve existing state','No automatic combat after exposure','Expanded overview/picking works at four viewports','Modal fields protect Space and trap Tab','Corrupt import leaves current/stored state intact','Validated import requires explicit confirmation','Deletion is explicit and clears both local slots','Denied storage keeps latest valid checkpoint exportable','Renderer-only 8x12 board fixture fits and picks actual Box'],'captures':captures}
+ late_results=[]
+ if a.late_replay_file:
+  replay_path=Path(a.late_replay_file);late=json.loads(gzip.decompress(replay_path.read_bytes()) if replay_path.suffix=='.gz' else replay_path.read_text())
+  assert late['revision']==build['revision'] and late['dirty']==build['dirty']
+  b.js('location.reload()');time.sleep(.1);attach()
+  for index,replay in enumerate(late['runs']):
+   # These are final checkpoints from ordinary legal transcripts, restored through the import UI.
+   plan();dom('[data-action-id="survival:saved"]');b.js('document.querySelector("#checkpoint-import").value=arguments[0]',replay['finalCheckpoint']);dom('[data-action-id="survival:import"]');dom('[data-action-id="survival:import-confirmed"]')
+   assert b.js('return [s.state.phase,s.state.wave,s.state.heartHp,s.state.stats.wavesSurvived]')==[replay['finalPhase'],replay['raids'][-1]['wave'],replay['heartHp'],replay['stats']['wavesSurvived']]
+   for w,h in [(320,568),(390,844),(844,390),(1440,900)]:
+    resize(w,h);fits(w,h);assert exists('.game-modal[data-variant="result"]');b.js('document.querySelector(".game-modal").scrollTop=0');capture(f'late-result-{index}-{w}x{h}.png')
+    # Every action can be scrolled into view; scrolling remains inside the modal.
+    assert b.js('const buttons=[...document.querySelectorAll(".game-modal-actions button")];return buttons.every(button=>{button.scrollIntoView({block:"nearest"});const r=button.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})')
+    if w in [320,844]:capture(f'late-actions-{index}-{w}x{h}.png')
+    late_results.append({'case':index,'seed':replay['seed'],'viewport':[w,h],'wave':replay['raids'][-1]['wave'],'phase':replay['finalPhase'],'focus':True,'actionsReachable':True})
+   dom('.game-modal button');assert b.js('return [s.state.wave,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,'dig']
+   assert not b.js('return window.errors'),b.js('return window.errors')
+ report={'build':build,'reducedMotion':a.reduced_motion,'humanEvidence':False,'deviceEvidence':False,'states':states,'lateResults':late_results,'checks':['Native Goose teaching fits and returns to preparation','Pending choice survives real reload with unchanged offers/resources','Both sectors apply exact costs/discovery and preserve existing state','No automatic combat after exposure','Expanded overview/picking works at four viewports','Modal fields protect Space and trap Tab','Corrupt import leaves current/stored state intact','Validated import requires explicit confirmation','Deletion is explicit and clears both local slots','Denied storage keeps latest valid checkpoint exportable','Renderer-only 8x12 board fixture fits and picks actual Box'],'captures':captures}
  (out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print('PASS',json.dumps(report['checks']),flush=True)
 finally:b.close()

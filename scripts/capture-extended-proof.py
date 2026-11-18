@@ -4,7 +4,7 @@
 A wait trace preserves preparation timing. Combat advances at actual 60 Hz rule frames.
 No game state, resource, entity or upgrade injection is used by this replay.
 """
-import argparse,base64,importlib.util,json,time
+import argparse,base64,gzip,importlib.util,json,time
 from datetime import datetime,timezone
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('smoke',Path(__file__).with_name('browser-smoke.py'))
@@ -18,8 +18,8 @@ def main():
  p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox')
  p.add_argument('--replay-file',required=True);p.add_argument('--output',required=True)
  p.add_argument('--run-index',type=int);p.add_argument('--reduced-motion',action='store_true')
- p.add_argument('--recover-every',type=int,default=0);p.add_argument('--real-time',action='store_true')
- a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);data=json.loads(Path(a.replay_file).read_text())
+ p.add_argument('--restore-results',action='store_true');p.add_argument('--capture-roles',action='store_true');p.add_argument('--interrupt-every',type=int,default=0);p.add_argument('--recover-every',type=int,default=0);p.add_argument('--real-time',action='store_true')
+ a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);replay_path=Path(a.replay_file);data=json.loads(gzip.decompress(replay_path.read_bytes()) if replay_path.suffix=='.gz' else replay_path.read_text())
  b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);runs=[];captures=[];metrics=[];checks=[]
  try:
   b.call('/window/rect',{'width':1600,'height':1200});b.call('/url',{'url':'about:blank'})
@@ -28,7 +28,7 @@ def main():
   def attach():
    smoke.wait_for(lambda:b.js('return !!window.Phaser'))
    smoke.wait_for(lambda:b.js('window.s='+smoke.SCENE+';return !!s?.worldTools'))
-   b.js("if(!arguments[0])s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofErrors=[];addEventListener('error',e=>proofErrors.push(e.message));addEventListener('unhandledrejection',e=>proofErrors.push(String(e.reason)));window.proofHealed=0;window.proofSlowed=0;const apply=s.applySimulationEvents.bind(s);s.applySimulationEvents=events=>{window.proofHealed+=events.filter(e=>e.type==='hero-healed').length;window.proofSlowed+=events.filter(e=>e.type==='hero-slowed').length;return apply(events)}",a.real_time)
+   b.js("if(!arguments[0])s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofErrors=[];addEventListener('error',e=>proofErrors.push(e.message));addEventListener('unhandledrejection',e=>proofErrors.push(String(e.reason)));window.proofHealed=0;window.proofSlowed=0;window.roleCaptureDone={};window.captureMarker=null;const apply=s.applySimulationEvents.bind(s);s.applySimulationEvents=events=>{window.proofHealed+=events.filter(e=>e.type==='hero-healed').length;window.proofSlowed+=events.filter(e=>e.type==='hero-slowed').length;const result=apply(events);for(const e of events){const kind=e.type==='hero-healed'?'priest':e.type==='hero-slowed'?'goose':null;if(kind&&!window.roleCaptureDone[kind]&&!window.captureMarker)window.captureMarker={kind,id:kind==='priest'?e.healerId:e.creatureId};}return result}",a.real_time)
   attach();build=b.js("return fetch('version.json').then(r=>r.json())")
   assert build['revision']==data['revision'] and build['dirty']==data['dirty'],(build,data['revision'],data['dirty'])
   def step(ms=0):
@@ -52,8 +52,13 @@ def main():
   def point(row,col,inspect=False):
    b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)',row,col);step()
    v=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
-   b.click(v['x'],v['y']+(6 if inspect else 0));step()
-   assert b.js('return s.interaction.focusedTile')=={'row':row,'col':col}
+   zoom=b.js('return s.cameras.main.zoom')
+   # Floor corners remain reachable when a foreground painted body covers its center.
+   samples=[(0,-13.5),(26,0),(-26,0),(0,13.5),(0,0)] if inspect else [(0,0)]
+   for dx,dy in samples:
+    b.click(v['x']+dx*zoom,v['y']+dy*zoom);step()
+    if b.js('return s.interaction.focusedTile')=={'row':row,'col':col}:return
+   raise AssertionError({'wanted':[row,col],'focused':b.js('return s.interaction.focusedTile'),'mode':b.js('return s.interaction.mode'),'message':b.js('return s.state.message')})
   def plan():
    if not b.js('return !!document.querySelector(".game-modal")'):b.key('o');step()
   def capture(name):
@@ -62,7 +67,7 @@ def main():
    return b.js('return {wave:s.state.wave,children:s.children.list.length,owned:s.entities.objectCount,motion:s.entities.motion.count,effects:s.entities.effects.size,actors:s.state.heroes.length+s.state.creatures.length,textures:s.textures.getTextureKeys().length,keyboard:s.input.keyboard.eventNames().map(e=>[String(e),s.input.keyboard.listenerCount(e)]),board:[s.state.tiles.length,s.state.tiles[0].length]}')
   for index,replay in enumerate(data['runs']):
    if a.run_index is not None and index!=a.run_index:continue
-   tag=f"{index:02d}-{replay['seed']}-{replay['approach']}";ids={};actual=[];recoveries=[];timings=[]
+   tag=f"{index:02d}-{replay['seed']}-{replay['approach']}";ids={};actual=[];recoveries=[];interruptions=[];timings=[]
    if not exists('[data-action-id="survival:setup"]'):plan()
    dom('[data-action-id="survival:setup"]');el=b.element('#survival-seed');b.call('/element/'+el[smoke.ELEMENT]+'/clear',{});b.call('/element/'+el[smoke.ELEMENT]+'/value',{'text':replay['seed']});dom('[data-action-id="survival:start"]')
    if exists('[data-action-id="survival:new-confirmed"]'):dom('[data-action-id="survival:new-confirmed"]')
@@ -78,9 +83,11 @@ def main():
     if 'world' in action:
      what=action['world']
      if what=='continue':dom('[data-action-id="survival:continue"]');return
+     if what=='retire':
+      if exists('.game-modal') and not exists('[data-action-id="survival:retire"]'):dom('.game-modal button')
+      plan();dom('[data-action-id="survival:retire"]');return
      plan()
      if what=='respond':dom('[data-action-id="survival:respond"]');dom('.game-modal button');return
-     if what=='retire':dom('[data-action-id="survival:retire"]');return
      dom('[data-action-id="survival:expand"]');dom('[data-action-id="sector:preview:'+what+'"]');dom('[data-action-id="sector:confirm:'+what+'"]');return
     if 'management' in action:
      c=action['management'];identity=ids.get(c['id'],c['id'])
@@ -98,26 +105,54 @@ def main():
     if a.recover_every and wave>1 and (wave-1)%a.recover_every==0:
      assert not b.js('return proofErrors'),b.js('return proofErrors')
      saved=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert saved
-     before=b.js('return {wave:s.state.wave,resources:s.state.resources,offers:s.state.survival.pendingOffers,claims:s.state.survival.claimedMilestones,version:s.state.survival.version}')
+     before=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})')
      healed=b.js('return window.proofHealed');slowed=b.js('return window.proofSlowed')
      b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
      b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',healed,slowed)
-     after=b.js('return {wave:s.state.wave,resources:s.state.resources,offers:s.state.survival.pendingOffers,claims:s.state.survival.claimedMilestones,version:s.state.survival.version}');assert after==before,(before,after)
+     after=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})');assert after==before,(before,after)
      assert b.js('return [s.interaction.mode,s.interaction.waveStartConfirmationPending,s.interaction.resetConfirmationPending]')==['dig',False,False]
      recoveries.append(wave-1)
     for action in [x for x in replay['actions'] if x['wave']==wave-1]:perform(action)
     if b.js('return !!document.querySelector(".game-modal")'):dom('.game-modal button')
+    prior_healed=b.js('return window.proofHealed');prior_slowed=b.js('return window.proofSlowed')
     for _ in range(6):
      if b.js('return s.state.phase')=='wave-active':break
      if b.js('return !!document.querySelector(".game-modal")'):dom('.game-modal button')
      elif b.js('return s.isCompact()'):button('wave')
      else:b.key(' ');step()
     assert b.js('return [s.state.phase,s.state.wave]')==['wave-active',wave]
+    if a.interrupt_every and wave%a.interrupt_every==0:
+     checkpoint=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert checkpoint
+     party=b.js('return JSON.stringify(s.state.survival.committedRaid)')
+     if a.real_time:time.sleep(.5)
+     else:b.js('for(let n=0;n<30;n++){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}')
+     assert b.js('return s.state.phase')=='wave-active'
+     assert not b.js('return window.proofErrors'),b.js('return window.proofErrors')
+     b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
+     assert b.js('const p=JSON.parse(arguments[0]);const actual=Object.fromEntries(Object.keys(p.state).map(k=>[k,s.state[k]]));return JSON.stringify(actual)===JSON.stringify(p.state)&&s.state.nextCreatureId===p.nextCreatureId&&s.runtimeClock.nextHeroId===p.nextHeroId',checkpoint)
+     b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',prior_healed,prior_slowed)
+     for _ in range(6):
+      if b.js('return s.state.phase')=='wave-active':break
+      if exists('.game-modal'):dom('.game-modal button')
+      elif b.js('return s.isCompact()'):button('wave')
+      else:b.key(' ');step()
+     assert b.js('return [s.state.phase,s.state.wave]')==['wave-active',wave]
+     assert b.js('return JSON.stringify(s.state.survival.committedRaid)')==party
+     interruptions.append(wave)
     start=time.monotonic()
     if a.real_time:smoke.wait_for(lambda:b.js('return s.state.phase!=="wave-active"'),650)
     else:
      for _ in range(36):
-      done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}return s.state.phase!=="wave-active"')
+      done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60);if(arguments[0]&&window.captureMarker)break;}return s.state.phase!=="wave-active"',a.capture_roles)
+      marker=b.js('return window.captureMarker') if a.capture_roles else None
+      if marker and not done:
+       actor=b.js('return (arguments[0]==="priest"?s.state.heroes:s.state.creatures).find(c=>c.id===arguments[1])',marker['kind'],marker['id'])
+       if actor:
+        mode('inspect');point(actor['row'],actor['col'],True)
+        assert marker['kind']=='priest' and 'Priest' in b.js('return s.state.message') or marker['kind']=='goose' and 'Angry Goose' in b.js('return s.state.message')
+        texture=b.js('const r=arguments[0]==="priest"?s.entities.heroSprites:s.entities.ratSprites;return r.get(arguments[1]).texture.key',marker['kind'],marker['id']);assert texture==f'storybook-{marker["kind"]}-game-v1'
+        capture(f'{tag}-live-{marker["kind"]}.png')
+       b.js('window.roleCaptureDone[arguments[0]]=true;window.captureMarker=null',marker['kind'])
       if done:break
      assert done,'Active raid exceeded 600 simulated seconds'
     timings.append(time.monotonic()-start)
@@ -130,9 +165,17 @@ def main():
     if wave%10==0:print('RAID',tag,wave,'HP',result['heartHp'],'objects',m['children'],flush=True)
    for action in [x for x in replay['actions'] if x['wave']==replay['raids'][-1]['wave']]:perform(action)
    assert b.js('return s.state.phase')==replay['finalPhase'];capture(f'{tag}-result.png')
+   if a.restore_results:
+    checkpoint=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert checkpoint
+    assert not b.js('return window.proofErrors'),b.js('return window.proofErrors')
+    b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
+    assert b.js('const p=JSON.parse(arguments[0]);const actual=Object.fromEntries(Object.keys(p.state).map(k=>[k,s.state[k]]));return JSON.stringify(actual)===JSON.stringify(p.state)&&s.state.nextCreatureId===p.nextCreatureId&&s.runtimeClock.nextHeroId===p.nextHeroId',checkpoint)
+    assert b.js('return s.state.phase')==replay['finalPhase'] and exists('.game-modal[data-variant="result"]')
+    capture(f'{tag}-restored-result.png')
    # Actual reset must release all unit/motion/effect state and restore the seed.
    dom('.game-modal button');assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
-   run={'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'waveWallSeconds':timings,'finalPhase':replay['finalPhase']};runs.append(run)
+   reset_metrics=memory();assert reset_metrics['children']==baseline['children'] and reset_metrics['textures']==baseline['textures'] and reset_metrics['keyboard']==base_keyboard,(baseline,reset_metrics)
+   run={'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase']};runs.append(run)
    (out/'native-replays.json').write_text(json.dumps(runs,indent=2)+'\n');print('PASS',tag,len(actual),'raids',flush=True)
   assert not b.js('return proofErrors'),b.js('return proofErrors')
   report={'testedAt':datetime.now(timezone.utc).isoformat(),'build':build,'reducedMotion':a.reduced_motion,'realTime':a.real_time,'deviceEvidence':False,'humanEvidence':False,'nativeRuns':len(runs),'nativeRaids':sum(len(r['raids']) for r in runs),'nativeActions':sum(r['actions'] for r in runs),'metrics':metrics,'checks':checks,'captures':captures}

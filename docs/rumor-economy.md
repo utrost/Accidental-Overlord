@@ -34,7 +34,7 @@ Inspections/organized raids need tier 2+ and an eligible evidence target/seconda
 
 ## Authored expansion and saturated layouts
 
-PLAN → EXPAND opens the same two seed-ordered offers after raid 3. Preview shows the affected coordinates and exposure before explicit confirmation. There are at most two sectors and a **24 × 24** board. Existing cells, rooms, inhabitants and Box are preserved; failure spends nothing. Board metadata supplies dimensions, Box and entries to rules, picking, overlays and framing. Historical scenarios use a compatibility adapter without modifying their grids.
+PLAN → EXPAND opens the same two seed-ordered offers after raid 3. Preview shows the affected coordinates and exposure before explicit confirmation. There are at most two sectors and a **24 × 24** board. Existing coordinates, rooms, overlays, inhabitants and Box are preserved. The previewed corridor footprint uncovers rock, including its connection inside the old bounds; existing dug cells stay dug. Failure spends nothing. Board metadata supplies dimensions, Box and entries to rules, picking, overlays and framing. Historical scenarios use a compatibility adapter without modifying their grids.
 
 | Pocket | Cost and discovery | Exposure |
 |---|---|---|
@@ -43,7 +43,7 @@ PLAN → EXPAND opens the same two seed-ordered offers after raid 3. Preview sho
 
 A new entry is announced during preparation and becomes eligible for the next explicit WAVE. Declining expansion remains legal and has a long-run recipe. Fit uses a wider overview zoom range **0.15–1.8** on expanded boards; ordinary maps retain **0.55–1.8**. Landmarks, panning and inspection restore a useful close view.
 
-LOOK at a destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Choose a defender and confirm its new post, or explicitly dismiss it. Management is preparation-only. Reposting needs an open route and free dug destination; Fungus needs a Lair, entrances/Doors cannot be occupied. It preserves HP, cooldown and remaining support. A Rat/Goblin uses an available nearby Guard Zone, otherwise holds locally; a Goose's fixed territory follows its post. Dismissal gives no refund. This handles finite beds and the 24-defender cap without free healing or a selling loop.
+LOOK at a destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Choose a defender and confirm its new post, or explicitly dismiss it. Management is preparation-only. Reposting has no resource cost and needs an open route of at most 48 steps plus a free dug destination; Fungus needs a Lair, entrances/Doors cannot be occupied. It preserves HP, cooldown and remaining support. A Rat/Goblin uses an available nearby Guard Zone, otherwise holds locally; a Goose's fixed territory follows its post. Dismissal gives no refund. This handles finite beds and the 24-defender cap without free healing or a selling loop.
 
 ## Support and territorial roles
 
@@ -80,7 +80,7 @@ Checkpoint **schema 1 / content `rumor-economy-v2`** stores only domain state: g
 
 The loader validates size, versions, dimensions/cells, seed-domain identity, content IDs, finite values, entrance routes, sector consistency, units and reward counters before exposing a cloned state. It rejects active-raid/corrupt/incompatible data without mutating a run. There is no silent migration from v1 or across future content versions: keep the original export and use its matching build, or start fresh.
 
-The store keeps one current and one previous valid checkpoint. Atomic per-key writes preserve known-good stored progress on quota/denied-storage failure; the latest valid snapshot remains exportable in the current tab. PLAN → SAVED RUN exposes selectable export text and a validated, confirmed import. Starting another seed and deleting both local slots require named confirmation. Invalid import preserves saved/current progress. Deletion leaves the current cellar open; later preparation actions can save it again. Checkpoints are local to this browser and origin, not cloud synchronization.
+The store keeps one current and one previous valid checkpoint. Atomic per-key writes preserve known-good stored progress on quota/denied-storage failure; the latest valid snapshot remains exportable in the current tab. PLAN → SAVED RUN exposes selectable export text and a validated, confirmed import. Replacing a valid saved checkpoint with another seed, and deleting both local slots, require named confirmation. Invalid import preserves saved/current progress. Deletion leaves the current cellar open; later preparation actions can save it again. Checkpoints are local to this browser and origin, not cloud synchronization.
 
 ## Evidence and limits
 

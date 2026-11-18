@@ -104,8 +104,8 @@ Public and Alice uploads are deferred under the current local-only instruction. 
 
 - [ ] Select Rumor Economy, enter a valid seed with native text input, and confirm invalid input cannot start or alter the map.
 - [ ] Check setup/choice/seed/result cards at 320×568, 390×844, 844×390 and 1440×900; verify scrolling, focus and protected UI input.
-- [ ] Replay the legal seed pack with `scripts/capture-survival-proof.py`; compare every party, offer, resource/HP count and ending against the matching clean revision.
-- [ ] Review and reopen all three milestone choices; no reroll, premature wave or raid-12 offer.
+- [ ] Replay the legal seed pack with `scripts/capture-extended-proof.py`; compare every party, offer, resource/HP count and ending against the matching clean revision.
+- [ ] Review and reopen all three milestone choices; no reroll or premature wave. The short run has no raid-12 offer until explicit continuation.
 - [ ] Inspect the Fungus range, live healing and depleted label; verify reduced motion and same-seed resets clear units/offers/state without accumulating renderer objects.
 
 ## Extended survival

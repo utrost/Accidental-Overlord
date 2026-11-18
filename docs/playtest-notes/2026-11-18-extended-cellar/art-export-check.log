@@ -1,0 +1,5 @@
+
+> accidental-overlord@0.1.0 art:export
+> node scripts/export-storybook.mjs --check
+
+Verified 10 textures: 363321 bytes; originals 17186857 bytes.
