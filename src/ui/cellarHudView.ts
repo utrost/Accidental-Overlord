@@ -1,0 +1,26 @@
+import { getRatCapacity } from '../gameLogic';
+import type { MissionDefinition } from '../simulation/missions';
+import type { GameState } from '../simulation/state';
+import type { HudMode } from './hudView';
+import { createWavePreviewView } from './wavePreviewView';
+import { createThreatSummary } from './heroIntentView';
+import { lessonGoalSummary } from '../simulation/lessonGoals';
+
+export function createCellarHudView(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean) {
+  const phase = state.phase === 'wave-active' ? 'Defending' : state.phase === 'run-won' ? 'Held!' : state.phase === 'game-over' ? 'Overrun' : 'Planning';
+  const outlook = state.phase === 'wave-active' ? createThreatSummary(state.heroes)
+    : state.phase === 'preparing' || state.phase === 'wave-complete' ? createWavePreviewView(state, mission).compactSummary : '';
+  return {
+    title: 'Accidental Overlord',
+    mission: [outlook, mission?.title ?? 'Jan’s root cellar'].filter(Boolean).join(' · '),
+    progress: `${phase} · ${state.wave}/${mission?.winCondition.wavesRequired ?? 7}`,
+    resources: [
+      { id: 'loot', label: 'Loot', value: String(state.resources.loot), color: 0xe5be64 },
+      { id: 'materials', label: 'Materials', value: String(state.resources.materials), color: 0xc49a70 },
+      { id: 'rumor', label: 'Rumor', value: String(state.resources.rumor), color: 0xd48a68 },
+      { id: 'box', label: 'Box HP', value: String(state.heartHp), color: 0xb4c98b },
+    ],
+    detail: `${mode.toUpperCase()} · Defenders ${state.creatures.length}/${getRatCapacity(state.rooms)} · Audio ${audio ? 'ON' : 'OFF'}`,
+    goal: mission ? lessonGoalSummary(state, mission) : 'Protect Jan’s last turnips.',
+  };
+}

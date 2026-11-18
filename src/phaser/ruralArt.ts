@@ -1,8 +1,8 @@
 import type Phaser from 'phaser';
 
 export const cellarPalette = {
-  earth: 0x73513b, earthLight: 0x9a7650, earthDark: 0x49342d,
-  rock: 0x49424d, rockLight: 0x69616b, rockDark: 0x302b36,
+  earth: 0x8b6947, earthLight: 0xba9867, earthDark: 0x4d392b,
+  rock: 0x505c4c, rockLight: 0x79826b, rockDark: 0x303e33,
   wood: 0x99633c, woodLight: 0xc3915a, woodDark: 0x573925,
   straw: 0xc9a650, strawLight: 0xefd184, turnip: 0xeee0c3,
   leaf: 0x83a65f, blue: 0x74b9d1, blueLight: 0xd4edf0, blueDark: 0x355264,
@@ -28,21 +28,43 @@ export function timber(g: G, x: number, y: number, w: number, h: number) {
 }
 export function drawCellarTile(g: G, x: number, y: number, kind: 'rock' | 'dug' | 'heart', variation: number) {
   const p = cellarPalette;
+  diamond(g, x, y + 7, 59, 30, 0x101b16, .5);
+  polygon(g, [[x - 28, y], [x, y + 14], [x, y + 22], [x - 28, y + 8]], p.earthDark);
+  polygon(g, [[x, y + 14], [x + 28, y], [x + 28, y + 8], [x, y + 22]], 0x3c3025);
   if (kind === 'rock') {
-    diamond(g, x, y + 3, 58, 30, p.rockDark);
-    diamond(g, x, y - 3, 57, 29, p.rock);
-    polygon(g, [[x - 28, y - 3], [x, y - 17], [x + 10, y - 7], [x - 4, y + 3]], p.rockLight, 0.22);
-    polygon(g, [[x - 4, y + 3], [x + 28, y - 3], [x, y + 11]], p.rockDark, 0.22);
-    if (variation % 11 === 0) {
-      polygon(g, [[x - 11, y - 3], [x - 4, y - 12], [x + 6, y - 9], [x + 11, y - 3], [x, y + 2]], p.rockLight);
-      polygon(g, [[x - 4, y - 12], [x + 6, y - 9], [x, y + 2]], 0x827a7d, 0.6);
+    diamond(g, x, y, 57, 29, p.rockDark);
+    polygon(g, [[x - 28, y - 2], [x - 10, y - 14], [x + 7, y - 15], [x + 27, y - 4], [x + 28, y + 2], [x + 3, y + 13], [x - 11, y + 9]], p.rock);
+    polygon(g, [[x - 28, y - 2], [x - 10, y - 14], [x + 7, y - 15], [x + 12, y - 7], [x - 5, y + 1]], p.rockLight, .45);
+    polygon(g, [[x + 12, y - 7], [x + 27, y - 4], [x + 28, y + 2], [x + 3, y + 13], [x - 5, y + 1]], p.rockDark, .3);
+    line(g, [[x - 18, y - 6], [x - 8, y - 8], [x - 3, y - 5]], 0xa4a783, 1, .3);
+    if (variation % 3 === 0) {
+      g.fillStyle(0x8c9568, .5).fillEllipse(x - 9, y - 5, 12, 4);
+      g.fillStyle(0x273d2a, .5).fillCircle(x - 8, y - 5, 2);
     }
-    if (variation % 17 === 0) line(g, [[x - 12, y - 10], [x - 7, y - 5], [x - 8, y], [x - 3, y + 4]], p.earthDark, 2);
   } else {
-    diamond(g, x, y + 1, 58, 30, p.earthDark);
-    diamond(g, x, y, 56, 28, kind === 'heart' ? 0x8e6745 : p.earth);
-    polygon(g, [[x - 26, y], [x, y - 13], [x + 17, y - 4], [x - 3, y + 4]], p.earthLight, 0.25);
-    if (variation % 7 === 0) line(g, [[x - 12, y + 1], [x - 5, y + 5], [x + 2, y + 2]], 0xb38f64, 1, 0.4);
+    diamond(g, x, y, 57, 29, variation % 3 === 0 ? 0x95734d : p.earth);
+    polygon(g, [[x - 27, y], [x, y - 14], [x + 25, y], [x + 3, y + 6], [x - 14, y + 5]], p.earthLight, .22);
+    line(g, [[x - 20, y + 1], [x - 7, y + 8], [x + 6, y + 3]], 0x715335, 1, .32);
+    const shift = variation % 7 - 3;
+    g.fillStyle(0xddc599, .3).fillEllipse(x + shift - 10, y - 2, 3, 1.3).fillEllipse(x + shift + 13, y, 2, 1);
+    g.fillStyle(0x584532, .35).fillEllipse(x + shift + 3, y + 7, 3, 2);
+    if (kind === 'heart') diamond(g, x, y, 49, 24, 0xb68a4e, .35);
+  }
+}
+
+/** Back faces give depth; front faces stay cut away so occupied tiles remain visible. */
+export function drawCellarWall(g: G, x: number, y: number, side: 'north' | 'west', variation: number) {
+  const a: ArtPoint = side === 'north' ? [x, y - 14] : [x - 28, y];
+  const b: ArtPoint = side === 'north' ? [x + 28, y] : [x, y - 14];
+  const h = 15 + variation % 3;
+  polygon(g, [a, b, [b[0], b[1] - h], [a[0], a[1] - h]], side === 'north' ? 0x5c614a : 0x74755a);
+  line(g, [[a[0], a[1] - h], [b[0], b[1] - h]], 0xa39c73, 3, .8);
+  line(g, [[a[0], a[1] - h * .45], [b[0], b[1] - h * .45]], 0x373f31, 1, .7);
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  line(g, [[mx, my - h], [mx, my - h * .45]], 0x373f31, 1, .7);
+  if (variation % 4 === 0) {
+    timber(g, a[0] + 1, a[1] - h - 4, 4, h + 6);
+    line(g, [[mx + 3, my - h], [mx, my - h + 6], [mx + 4, my - h + 11]], 0xb39c68, 1, .8);
   }
 }
 export function drawTurnipCrate(g: G, x: number, y: number) {
@@ -70,6 +92,15 @@ export function drawVillageEntry(g: G, x: number, y: number) {
   line(g, [[x - 15, y - 5], [x + 2, y + 4], [x + 17, y - 3]], p.blueLight, 3, 0.65);
   timber(g, x - 23, y - 35, 6, 37); timber(g, x + 16, y - 35, 6, 37);
   timber(g, x - 25, y - 39, 50, 7);
+  polygon(g, [[x - 31, y - 39], [x - 1, y - 54], [x + 31, y - 39], [x + 1, y - 25]], 0x6f7449);
+  polygon(g, [[x - 31, y - 39], [x - 1, y - 54], [x + 1, y - 44], [x - 18, y - 33]], 0xa1a071);
+  line(g, [[x - 30, y - 38], [x + 1, y - 24], [x + 31, y - 38]], 0x473e2b, 3);
+  line(g, [[x - 13, y - 46], [x + 17, y - 32]], 0xc0b287, 1, .5);
+  for (let ring = 4; ring > 0; ring--) g.fillStyle(0xe8b965, .025).fillEllipse(x - 19, y - 18, ring * 13, ring * 10);
+  line(g, [[x - 23, y - 30], [x - 29, y - 24]], p.woodDark, 2);
+  g.fillStyle(0xd6b775).fillRoundedRect(x - 31, y - 25, 7, 10, 1);
+  g.fillStyle(0xffe8a5).fillRoundedRect(x - 30, y - 23, 5, 6, 1);
+  line(g, [[x - 31, y - 25], [x - 24, y - 25]], p.woodDark, 2);
   line(g, [[x + 23, y - 36], [x + 23, y - 10]], p.blueDark, 2);
   polygon(g, [[x + 24, y - 35], [x + 42, y - 31], [x + 37, y - 22], [x + 24, y - 24]], p.blue);
   polygon(g, [[x + 28, y - 32], [x + 34, y - 30], [x + 29, y - 26]], p.blueLight);
@@ -192,16 +223,20 @@ export function drawTreasury(g: G, x: number, y: number) {
 }
 export function drawLair(g: G, x: number, y: number, occupied: boolean) {
   const p = cellarPalette;
-  diamond(g, x, y + 1, 43, 22, p.woodDark);
-  diamond(g, x, y - 1, 37, 18, p.straw);
-  diamond(g, x, y - 2, 28, 12, 0x8b713d);
-  for (const [dx, dy] of [[-15, 0], [-8, 4], [8, 3], [13, -2]]) line(g, [[x + dx - 3, y + dy - 3], [x + dx + 3, y + dy + 1]], p.strawLight, 1.5);
+  g.fillStyle(0x302b20, .5).fillEllipse(x, y + 4, 45, 20);
+  g.fillStyle(0x98783d).fillEllipse(x, y, 43, 22);
+  g.fillStyle(0xd7b669).fillEllipse(x, y - 2, 38, 17);
+  g.fillStyle(0x94723a).fillEllipse(x, y - 2, 28, 11);
+  for (let blade = 0; blade < 12; blade++) {
+    const angle = blade * Math.PI / 6;
+    line(g, [[x + Math.cos(angle) * 15, y - 2 + Math.sin(angle) * 6], [x + Math.cos(angle + .2) * 21, y - 2 + Math.sin(angle + .2) * 9]], p.strawLight, 1.5, .8);
+  }
   if (occupied) {
-    polygon(g, [[x - 12, y - 3], [x + 1, y - 9], [x + 14, y - 2], [x + 1, y + 5]], p.purpleDark);
-    line(g, [[x - 6, y - 3], [x + 3, y + 1], [x + 9, y - 2]], p.purple, 2);
+    polygon(g, [[x - 13, y - 4], [x + 1, y - 9], [x + 14, y - 2], [x + 1, y + 5]], 0x796382);
+    line(g, [[x - 8, y - 3], [x + 3, y + 2], [x + 10, y - 1]], 0xb29bb5, 2);
   } else {
-    polygon(g, [[x - 11, y - 5], [x - 3, y - 9], [x + 4, y - 5], [x - 4, y - 1]], p.turnip);
-    line(g, [[x - 4, y + 1], [x + 7, y - 4]], p.strawLight, 1.5);
+    g.fillStyle(0xf0e3c5).fillEllipse(x - 7, y - 5, 12, 6);
+    line(g, [[x - 11, y - 6], [x - 4, y - 3]], 0xcfbc98, 1);
   }
 }
 export function drawDoor(g: G, x: number, y: number, open: boolean) {

@@ -1,5 +1,7 @@
 # Rural cellar visual specification — 2026-11-18
 
+This records the earlier P2 vector-family baseline. The active follow-up is the [illustrated cellar benchmark](illustrated-cellar-benchmark.md), which introduces painted Fighter, Thief, Rat, and crate cutouts alongside native terrain/state geometry and a redesigned HUD. The workflow and palette below describe the earlier pass; current sources and provenance are recorded with the benchmark.
+
 The local style proof for [#18](https://github.com/utrost/Accidental-Overlord/issues/18) uses original code-native vector artwork. Phaser 2D remains the renderer. Broad polygons, solid material planes, and a consistent upper-left light create a tabletop cellar; there is no 3D migration or bitmap-generation pipeline.
 
 ## Palette and scale

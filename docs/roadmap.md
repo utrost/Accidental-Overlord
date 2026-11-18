@@ -21,13 +21,17 @@ Exit: keep legal command replay identical at 30/60/120 FPS and after recoverable
 
 Local automated exit met: full quality gate, updated legal balance/control report, all 17 native recipes including normal-clock Hold 20, bounded reset lifecycle, phone-size/desktop/short-landscape visual proof, clean retained artifact, and actual local rollback. The [P2 validation record](playtest-notes/2026-11-18-p2-local-validation.md) pins these checks. This establishes local implementation/automation; the next human/device exit below remains unfulfilled.
 
-## 3. Obtain unavailable player/device evidence
+## 3. Expand the illustrated graphics benchmark
+
+[Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) for [#39](https://github.com/utrost/Accidental-Overlord/issues/39) introduces four painted cutouts, excavated terrain, closer fit-aware framing, and a structured resource HUD, with source/provenance and a reference sheet. Continue its terrain, framing, full character family, inhabited rooms, interface coverage, and motion work in #40–#45. Those broader production tasks remain open.
+
+## 4. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 4. Release only after separate deployment authorization
+## 5. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

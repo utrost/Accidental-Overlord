@@ -1,0 +1,496 @@
+{
+  "capturedAt": "2026-11-18T08:46:30.601966+00:00",
+  "appUrl": "http://127.0.0.1:5190/overlord/?art-benchmark=1",
+  "revision": "624e947fe8477dc9829a34c60616c12b8047a331",
+  "dirty": true,
+  "sourceHashes": {
+    "src/buildInfo.ts": "57c562e8e6fd5fb576b9f80fcad974164a84a111c6355694c1376459ea49c9d2",
+    "src/content/balance.ts": "c0eee079268f78a7a3dc74d64cd47eb8dfbb282420d25a2a02b19e5f9c4cfd74",
+    "src/content/creatures.ts": "20c0f0e497e9a94c196656d2ccb7fc46df43d049ba8b2557236143e20ad98e54",
+    "src/content/heroes.ts": "9f309f5d75819e259196bcbd6aa8637cbf4c33180939af96703f42dfb51636a4",
+    "src/content/rooms.ts": "aedeed56808df9ad9318bd62575c57ea129ccb4fd28717ec34de400489476131",
+    "src/content/schema.ts": "cb3c4250c6aabe11af17932b02cf7be61a4d75eb4f96d2f63cd277332839e966",
+    "src/content/tiles.ts": "fb54f4179ad894d93b17b28df878e921178d1e8da2b5d2e61e2df0596cc1c070",
+    "src/content/traps.ts": "c8114a186a8931d00235eec6b3d89660802330255cb07fa6fe44fb1b12f8f30e",
+    "src/gameLogic.ts": "28f7f7ad40f705ad1d038f371d1548314ff6269d4bd460aed80b3360e3838ad8",
+    "src/iso/coordinates.ts": "4288c35f92e8ad83148ca5750eedfcda9e30f43ac253d4a9a664f970cbaa5b33",
+    "src/main.ts": "bee1db94b17f748c94107d807c2aa427fbc1fff5b13ca240be2289fb730c5e6e",
+    "src/phaser/assetPaths.ts": "c6f0539b847019ec881bf736d7e91a0aead54a77ae63ce5946c2519b163169bc",
+    "src/phaser/audioPresenter.ts": "142349d6b7498a26632c246941608ced33d16a4c5ea1204fe0b7560d200f7794",
+    "src/phaser/cameraViewport.ts": "e64ab6cc6e65088430016be5f64b5dde9d02fd431e6ffc2242f2be807ca2389b",
+    "src/phaser/cellarTerrainPlan.ts": "15537563f4526840b31fb331c982f017282fe8edbc9ee7ba024bb725b5452bef",
+    "src/phaser/dungeonFraming.ts": "077d8e518c486212898e325b53e753705c53f17d4bb43215e2f5c6053d216dbd",
+    "src/phaser/dungeonRenderer.ts": "7b1e75f0b6eea6a6b57d0d978bf8cdf6328bedac012fd818c4d702c3dd6642c0",
+    "src/phaser/entityPresentation.ts": "f0494b4b3ae5f6babc80d551c11610d8dba2dd4788d0d1a929fa8c7afe33fae3",
+    "src/phaser/entityRenderer.ts": "8bfcdda1eebd99967271660dd08f9de7c66ae7eaa9329598942fd94990783def",
+    "src/phaser/inputController.ts": "8d9e58ab75d5e4f2a7738009628172e2906858138adaf4a3452a062067676886",
+    "src/phaser/modalPresenter.ts": "9a5338e93406a61d9e001a1ba167a717c2234f08694b9c76ede2d47a5e0919fc",
+    "src/phaser/ruralArt.ts": "c623afbba121099b92a1d2991948181ced8f86a3e87ccf2a648cac6720b04e26",
+    "src/phaser/sceneState.ts": "241a752fbadd645f97fc2297c68dc06738af3b96f3e8b4e2b7d67b3e8717a96d",
+    "src/phaser/spriteRegistry.ts": "1f8481c51ca38726ff1bb79a2303bcc6de427eaa3e2ad7410f3bb0930ed6859b",
+    "src/phaser/storybookAssets.ts": "ae74ab895598300e32c07756316cf98957779416ce9586cb7c1912ebb7f513b4",
+    "src/phaser/tileOverlayRenderer.ts": "526527d10d8f33d62aea91c1b21779f025803a40eeee1669f1954a23c7471ffa",
+    "src/simulation/commands.ts": "0f3f617364a7c71110f91e28412627ab939b9015754aa2cdd39d3917322e79a9",
+    "src/simulation/corridorRules.ts": "85e70deafac83f91c9ed29cfefe50923f5c3d967503c3c56ba31105479fd90c9",
+    "src/simulation/dogfoodFixtures.ts": "7150409c03b3472b6e6abf6f49ed7404831e1e3d9fc19338b16b22f496912133",
+    "src/simulation/dogfoodScenarios.ts": "044e2645eb4774843a3aef4fb3b167827e30dfcde3e1f53abeacd1221cb5ea64",
+    "src/simulation/entityRules.ts": "b3b27ad33c3db0e4c2c4f58d5579e745631c1e0b8a8f2d98cd802d24b3e54ebf",
+    "src/simulation/events.ts": "7347eb9ae8caaa59a32628c5fb68a903a366346c31811a7aaed19c434cece856",
+    "src/simulation/firstWaveRecipe.ts": "c91bb07e8fd69583d70fa63b1ed41f18488057fd329ca73bb3538d4be3fa39c6",
+    "src/simulation/fiveWaveContract.ts": "9565dec0be7035678d40730659e074bb0469569df3e2da60f7febe5258c15fa9",
+    "src/simulation/graphicsBenchmark.ts": "cd721fecc0fafd80714a1a3587619e515b6673b4c278b0cd6afc1bb219894452",
+    "src/simulation/guardZoneAssignment.ts": "534241aa65c5efe1192171959dbc8a3516658290e84b099881866864ad69183b",
+    "src/simulation/holdTwentyChallenge.ts": "3407aeb6f95bfd8343e8c4e788376f4306f4320189df762971bfed40f9a63515",
+    "src/simulation/lessonGoals.ts": "05a6c2d2e962265162b62bfa188a19e77c21779c00164b2bce4dcf260c046a94",
+    "src/simulation/missions.ts": "fac84ded1cf16db42bb2b06033bc59642a68f291eeb1b54aed110aa03b9ae82e",
+    "src/simulation/monsterAttraction.ts": "312a6df44e7dafdab5ba98ef180954ce8a9da9e7bde244e33500c2281e1e79ac",
+    "src/simulation/objectives.ts": "a6697cd02bd2fdbc6a966027c61c64027070f2d927ec5d7f1399273646826c26",
+    "src/simulation/pathfinding.ts": "77283bc0548b38fbcbaa9debfbccecd6525a70b6b0d389e94625c4e45ec8ecbf",
+    "src/simulation/placement.ts": "d9e85b404e7d422e37ebaa25e45b1e64b14fdd21f503f46cd4d40d09e17f6507",
+    "src/simulation/playtestHarness.ts": "ad76107e295d609704221b4f5e797cb89ced139e570d52ae9f8f9e75c7217329",
+    "src/simulation/playtestRecipes.ts": "0c2885fa1e1e365eb8f84d6ef6c5cd51d17f27a19a6cb692fffecaa843d72e92",
+    "src/simulation/playtestReport.ts": "1f6c6ae5651189b454fcc9139ab10d8ead02768dad1a51fd090df6c2df2efb67",
+    "src/simulation/roomGroups.ts": "00514e85f2a0368499a2be26cd01c5101e07cc665cefa0ef04e17e3f20551b4c",
+    "src/simulation/rumorPressure.ts": "2bde25c81d9d076087a4f2ac29eb704a3f1343d7c94c322927f4645761647156",
+    "src/simulation/runtime.ts": "48b64d8037a484993f2f0ed13b51bf00f2171ab08f363a2deed5a4377e0bcc42",
+    "src/simulation/scenarioLayouts.ts": "553e49fada52069dd8ff4d55783884f32ec3af0e797099a67e505b34713e73c0",
+    "src/simulation/state.ts": "8c00586d4821727b2d540d5750c20fd48b4076370260819c5a6c4aadd4d9ace0",
+    "src/simulation/tutorialWavePlan.ts": "64a13071f24ae89623bf243e7cc95b443f949d597eedb57660fc9befbc4b6caf",
+    "src/simulation/updateSimulation.ts": "95b8a2ee82e6a8f89692fed1b43d3d61603804f0217e02afc54a565f012ac0ec",
+    "src/simulation/wavePlanning.ts": "64b9cf2b5c543c6d80fbe89f0260a51c3905c1cfb10165f5a556acdae79a483c",
+    "src/simulation/waveTargetPressure.ts": "d129495fb99154a2eac73486256107b0b954a578f1f2ffefac6d08fb1d07714f",
+    "src/ui/audioSettingsView.ts": "d0f9dfdd23f68a1880fc02dc96e556f811c273254045b88f3cc965febc860605",
+    "src/ui/bannerView.ts": "7916fa480bf61bf867e7528cd3b0a257896862ebf1cd2a9f012f0c1c8c81cd04",
+    "src/ui/cellarHudView.ts": "58e5bc863c05391b58a7ce5f95abc372365af1d253c167d3801aede2dd293b0a",
+    "src/ui/challengeMilestoneView.ts": "074b515c833a3a5c8758255a32d007fe4bfedef142a7342a2a1fc0492a3c341f",
+    "src/ui/defenseGuidanceView.ts": "d623d413f9a662b60073de1ae53fca10161b3a0286a32ba5dfe8eeb6639ab95a",
+    "src/ui/entityHitTesting.ts": "1194f88e360c2405475f550bc9073ccabcd3f1852a5ca99cc23e79f790843aac",
+    "src/ui/entityInspectionView.ts": "6aa0562d39a5c88362dd71573546e2657811ff34d4bd6ee760769da5a520b567",
+    "src/ui/guardZoneView.ts": "7a51eda2b08c92942a7ec2c0c4c931a5b96723eae766845eeda20716b8cf6b66",
+    "src/ui/heroIntentView.ts": "8116a4f7a66740d352839d484cf2348c9ed80ac4e2776fb85808e5e73082bb7b",
+    "src/ui/hudView.ts": "85f3d81f36d662f023c5f4c63b2532d23833ef9f9f97f75272f76bdaa81fce07",
+    "src/ui/inputProtection.ts": "7f31286bc72e6e26a2ecde2b9aa2756fa8e9281043dca8754a1e994ebcab15d2",
+    "src/ui/lairBedView.ts": "4a887736d2b2ca0202a2b8a9480e2315da35e5cd6b1cf72a46cfe3e3e1fde7e3",
+    "src/ui/mechanicIntroView.ts": "bcc85b68a65babed579d60a1c5cdac10d28886fcb2d39aba175c2c56f43c513b",
+    "src/ui/microTutorialView.ts": "6faafbe3f02fb0babb8433f6d4157c8237f5349e62e3b66cbcf4ee3570f263f8",
+    "src/ui/modeView.ts": "d87e40a34a7b748e34fab28ed1d614c0e4bc4f81caec557ceb8e71cfcd0fe589",
+    "src/ui/objectivesView.ts": "5a21720f058544eeb73da4eff9bb9c0978880d662ea40ae1bcbebd1d16781652",
+    "src/ui/placementAffordanceView.ts": "559e7fa9d2badef45f05a586755f5a6602c3f5fbd8641704764b777c32569fc5",
+    "src/ui/playerPlacementCommand.ts": "2295f71284435d7dbf887d4f72bb169fdafe756f85aa28f01bbe0770fdb80610",
+    "src/ui/postWaveDialogueView.ts": "fc9d323b60e5444d247b58499a68fc5e14c9c9302a00bc6f6334a96845c75b3d",
+    "src/ui/prepRiskView.ts": "bc86ce4130ee26003939e4900b7362d8cbe20e8d2307d4f107551a495a9b38bb",
+    "src/ui/resetConfirmationView.ts": "2e1f897c67d6f186c84b9688719643b354056abdbb65f9769d7ae58e63f74372",
+    "src/ui/roomIdentityView.ts": "aaefff2844b10f47ade412f6adb6f510cdb06c363332af38431c7b32126da8d3",
+    "src/ui/runEndingView.ts": "5a5d6b3373c0241b9a4b0467d6d5b2f28366d4205841876c7acb04eb2f715e5c",
+    "src/ui/runInteraction.ts": "6149ace382041e719cda21606e6d09fec220ee30b244b054fa676403c023d425",
+    "src/ui/selectedTileActionsView.ts": "618fdad1c78bcb9a0574943af83c1be97ce04163f01b4253e6b0db21a2391bb5",
+    "src/ui/tileFocusView.ts": "850541d4b367a70eab26603baaf1ff6ec6b3c26eef78fe0c5614502bb5455c3e",
+    "src/ui/titleView.ts": "e9b1effdfc31d72c4b31d2c0e772518a5f4273b12a2a06e31b223df08cba5d34",
+    "src/ui/touchMapGesture.ts": "56cc2958a5774f309e97022279a30ed5c79d4d262c609500207f3063cf449d34",
+    "src/ui/touchTrayLayout.ts": "603b2fba597927c944bd62717aadb7822ee96fa0ebd7dc6481b01313805da0a6",
+    "src/ui/trapView.ts": "16ddabd00f7109ecdb4ea6d081c6e14d8166e13d71f4f367fea997c578fedf6b",
+    "src/ui/tutorialView.ts": "a8a50cfc4ed25c073eb731ac933d42bc1481b552f0ddccc46332f4af720cf135",
+    "src/ui/viewportLayout.ts": "66f4f994c7a1fd344aa4bba084cf267192d42af64fb42c80ea2eda7304702f26",
+    "src/ui/waveConfirmationView.ts": "1dc9fe58f026514727f1d991c74d0ceac11a7c5a0f8b5a59b28c2f0922baf70b",
+    "src/ui/wavePreviewView.ts": "da0704892bae12ff2e79198f26f085ed808867836ad289e0244033b17913dd54",
+    "src/vite-env.d.ts": "9f88304c2db7c9b466d3e53b97010b804663686c4b047724c2a6761b7449bcff"
+  },
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "renderer": "canvas",
+  "stagedMap": true,
+  "nativeWaveInput": true,
+  "manuallyAdvancedClock": true,
+  "humanEvidence": false,
+  "physicalDevice": false,
+  "captures": [
+    {
+      "file": "planning-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 8,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 6
+          }
+        ],
+        "heroes": [],
+        "phase": "preparing",
+        "resources": {
+          "loot": 18,
+          "materials": 2,
+          "rumor": 18
+        },
+        "wave": 0,
+        "zoom": 0.85
+      }
+    },
+    {
+      "file": "combat-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.35000000000000003,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 7,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 4
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 7,
+            "id": "hero-1",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.08333333333333333,
+            "row": 4
+          },
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 5,
+            "id": "hero-2",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0.9074999999999992,
+            "row": 4,
+            "stolenLoot": 3
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 15,
+          "materials": 2,
+          "rumor": 21
+        },
+        "wave": 1,
+        "zoom": 0.85
+      }
+    },
+    {
+      "file": "planning-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 8,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 6
+          }
+        ],
+        "heroes": [],
+        "phase": "preparing",
+        "resources": {
+          "loot": 18,
+          "materials": 2,
+          "rumor": 18
+        },
+        "wave": 0,
+        "zoom": 0.95
+      }
+    },
+    {
+      "file": "combat-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.35000000000000003,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 7,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 4
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 7,
+            "id": "hero-1",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.08333333333333333,
+            "row": 4
+          },
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 5,
+            "id": "hero-2",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0.9074999999999992,
+            "row": 4,
+            "stolenLoot": 3
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 15,
+          "materials": 2,
+          "rumor": 21
+        },
+        "wave": 1,
+        "zoom": 0.95
+      }
+    },
+    {
+      "file": "planning-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 8,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 6
+          }
+        ],
+        "heroes": [],
+        "phase": "preparing",
+        "resources": {
+          "loot": 18,
+          "materials": 2,
+          "rumor": 18
+        },
+        "wave": 0,
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "combat-320x568.png",
+      "viewport": [
+        320,
+        568
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.35000000000000003,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 7,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 4
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 7,
+            "id": "hero-1",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.08333333333333333,
+            "row": 4
+          },
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 5,
+            "id": "hero-2",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0.9074999999999992,
+            "row": 4,
+            "stolenLoot": 3
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 15,
+          "materials": 2,
+          "rumor": 21
+        },
+        "wave": 1,
+        "zoom": 0.55
+      }
+    },
+    {
+      "file": "planning-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 8,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 6
+          }
+        ],
+        "heroes": [],
+        "phase": "preparing",
+        "resources": {
+          "loot": 18,
+          "materials": 2,
+          "rumor": 18
+        },
+        "wave": 0,
+        "zoom": 0.6108108108108108
+      }
+    },
+    {
+      "file": "combat-844x390.png",
+      "viewport": [
+        844,
+        390
+      ],
+      "state": {
+        "box": 20,
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.35000000000000003,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 3,
+              "row": 6
+            },
+            "hp": 7,
+            "id": "rat-1",
+            "kind": "rat",
+            "row": 4
+          }
+        ],
+        "heroes": [
+          {
+            "col": 4,
+            "hp": 7,
+            "id": "hero-1",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0.08333333333333333,
+            "row": 4
+          },
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 5,
+            "id": "hero-2",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0.9074999999999992,
+            "row": 4,
+            "stolenLoot": 3
+          }
+        ],
+        "phase": "wave-active",
+        "resources": {
+          "loot": 15,
+          "materials": 2,
+          "rumor": 21
+        },
+        "wave": 1,
+        "zoom": 0.6108108108108108
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/aud
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { zoomCameraAt } from './phaser/cameraViewport';
 import { createSceneRunStateForMission } from './phaser/sceneState';
-import { createCommandLegendLines, createHudLines } from './ui/hudView';
+import { createCommandLegendLines } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
 import { createMechanicIntroView, shouldShowMechanicIntro } from './ui/mechanicIntroView';
@@ -48,9 +48,13 @@ import { createRunEndingView } from './ui/runEndingView';
 import { DungeonRenderer } from './phaser/dungeonRenderer';
 import { createDungeonFraming } from './phaser/dungeonFraming';
 import { EntityRenderer } from './phaser/entityRenderer';
+import { CellarHud } from './phaser/cellarHud';
+import { prepareStorybookTextures, storybookAssets } from './phaser/storybookAssets';
+import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { createTouchTrayLayout } from './ui/touchTrayLayout';
 import { createObjectivesView } from './ui/objectivesView';
 import { createEntityInspectionLines } from './ui/entityInspectionView';
+import { createGraphicsBenchmarkState } from './simulation/graphicsBenchmark';
 import './style.css';
 
 const TILE_W = 58;
@@ -62,7 +66,7 @@ class GameScene extends Phaser.Scene {
   private entities!: EntityRenderer;
   private state = createSceneRunStateForMission(ACTIVE_MISSION_ID)!;
   private interaction = createRunInteractionState();
-  private hud!: Phaser.GameObjects.Text;
+  private hud!: CellarHud;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
   private commandLegend!: Phaser.GameObjects.Text;
@@ -76,8 +80,15 @@ class GameScene extends Phaser.Scene {
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };
 
+  preload() {
+    for (const asset of Object.values(storybookAssets)) {
+      if (!this.textures.exists(asset.key)) this.load.image(`${asset.key}-source`, resolvePublicAssetPath(asset.path));
+    }
+  }
+
   create() {
-    this.cameras.main.setBackgroundColor('#151018');
+    prepareStorybookTextures(this.textures);
+    this.cameras.main.setBackgroundColor('#18231f');
     this.uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height).setScroll(0, 0).setZoom(1);
     this.dungeon = new DungeonRenderer(this, this.uiCamera, () => this.state, () => this.interaction, () => this.currentMission(), this.isoConfig());
     this.entities = new EntityRenderer(this, this.uiCamera, () => this.state, this.isoConfig());
@@ -91,19 +102,15 @@ class GameScene extends Phaser.Scene {
     });
 
     const compact = this.isCompact();
-    this.hud = this.add.text(10, 10, '', {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '16px', color: '#f5e6c8',
-      backgroundColor: '#241a20cc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 10 },
-      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
-    }).setScrollFactor(0).setDepth(10_000);
+    this.hud = new CellarHud(this);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#dbc392',
-      backgroundColor: '#241a20aa', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
+      fontFamily: 'Arial, sans-serif', fontSize: compact ? '12px' : '14px', color: '#dbc392',
+      backgroundColor: '#1c2b24ee', padding: { x: compact ? 8 : 12, y: compact ? 6 : 8 },
       wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
     }).setScrollFactor(0).setDepth(10_000);
     this.dialogue = this.add.text(10, compact ? 140 : 180, '', {
-      fontFamily: 'monospace', fontSize: compact ? '12px' : '14px', color: '#f5e6c8',
-      backgroundColor: '#2d1f2dcc', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
+      fontFamily: 'Arial, sans-serif', fontSize: compact ? '12px' : '14px', color: '#f5e6c8',
+      backgroundColor: '#344538ee', padding: { x: compact ? 8 : 12, y: compact ? 7 : 9 },
       wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
       lineSpacing: compact ? 4 : 6,
     }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
@@ -180,10 +187,19 @@ class GameScene extends Phaser.Scene {
 
     const dogfoodScenarioId = resolveDogfoodScenarioId(window.location.search);
     if (dogfoodScenarioId) this.applyDogfoodScenario(dogfoodScenarioId);
+    const graphicsBenchmark = new URLSearchParams(window.location.search).get('art-benchmark') === '1';
+    if (graphicsBenchmark) {
+      this.loadActiveMissionState('hold-20');
+      Object.assign(this.state, createGraphicsBenchmarkState(), { nextCreatureId: 100 });
+      this.state.message = 'Art benchmark · compact staged map. Real build, inspect, and wave controls.';
+      for (const creature of this.state.creatures) this.entities.createCreaturePresentation(creature.id, creature.kind, creature.row, creature.col);
+      this.configureCamera();
+      this.updateTouchButtons();
+    }
 
     this.redrawTiles();
     this.updateHud();
-    if (!dogfoodScenarioId) this.showTitleOverlay('start');
+    if (!dogfoodScenarioId && !graphicsBenchmark) this.showTitleOverlay('start');
   }
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID) {
@@ -238,7 +254,7 @@ class GameScene extends Phaser.Scene {
   private isPointerOverUi(pointer: { x: number; y: number }): boolean {
     if (this.interaction.titleOverlayVisible) return true;
     const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, ...this.touchButtons];
-    const regions = controls.filter((control): control is Phaser.GameObjects.Text => Boolean(control?.visible && control.text))
+    const regions = controls.filter((control): control is Phaser.GameObjects.Text | CellarHud => Boolean(control?.visible && control.text))
       .map(control => control.getBounds());
     return shouldBlockMapPointer(pointer, regions, this.interaction.pointerGestureConsumed);
   }
@@ -632,12 +648,11 @@ class GameScene extends Phaser.Scene {
     if (preserveCamera) camera.centerOn(center.x, center.y);
     this.uiCamera.setViewport(0, 0, layout.width, layout.height);
     const fontSize = layout.compact ? 12 : 14;
-    for (const text of [this.hud, this.banner, this.dialogue]) {
+    for (const text of [this.banner, this.dialogue]) {
       text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - 20);
     }
     this.commandLegend.setWordWrapWidth(layout.width - 40);
-    this.hud.setMaxLines(0);
-    this.banner.setMaxLines(layout.compact ? 3 : 0);
+    this.banner.setMaxLines(layout.compact ? layout.width < 356 ? 2 : 3 : 0);
     this.dialogue.setMaxLines(layout.short ? 1 : 0);
     this.touchButtons.forEach(button => button.destroy());
     this.touchButtons = [];
@@ -689,14 +704,15 @@ class GameScene extends Phaser.Scene {
   private updateHud() {
     const compact = this.isCompact();
     const state = this.toSimulationState();
-    this.hud.setText(createHudLines({ state, mode: this.interaction.mode, compact, condensed: true, short: this.scale.height < 500, audioSettings: this.audioSettings, mission: this.currentMission() }));
+    this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact);
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
       : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact }) : this.state.message;
     const bannerText = createBannerMessageView(bannerMessage, { compact });
     const bannerLines = this.banner.getWrappedText(bannerText);
-    this.banner.setText(compact && bannerLines.length > 3
-      ? [...bannerLines.slice(0, 2), `${bannerLines[2].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
+    const limit = this.scale.width < 356 ? 2 : 3;
+    this.banner.setText(compact && bannerLines.length > limit
+      ? [...bannerLines.slice(0, limit - 1), `${bannerLines[limit - 1].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
       : bannerText);
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
@@ -742,6 +758,7 @@ class GameScene extends Phaser.Scene {
     if (this.state.phase !== 'run-won' && this.state.phase !== 'game-over') {
       this.state.message = createModeMessage(mode, createModeMessageContext(this.state.rooms, this.state.creatures.length));
     }
+    this.redrawTiles();
     this.updateTouchButtons();
     if (this.interaction.focusedTile) {
       const focused = this.interaction.focusedTile;
@@ -764,10 +781,10 @@ class GameScene extends Phaser.Scene {
     const actionCount = tray.actions.length;
     const layout = createTouchTrayLayout(this.uiWidth(), this.scale.height, actionCount, tray.tabs.length);
     this.touchHelper = this.add.text(10, layout.helperY, tray.helper, {
-      fontFamily: 'monospace',
-      fontSize: '10px',
+      fontFamily: 'Arial, sans-serif',
+      fontSize: '11px',
       color: '#dbc392',
-      backgroundColor: '#241a20cc',
+      backgroundColor: '#24362dee',
       padding: { x: 6, y: 4 },
       fixedWidth: this.uiWidth() - 20,
       wordWrap: { width: this.uiWidth() - 32 },
@@ -781,10 +798,11 @@ class GameScene extends Phaser.Scene {
       const bounds = actionRow ? layout.actions[rowIndex] : layout.tabs[rowIndex];
       const label = control.id === 'audio' ? (this.audioSettings.enabled ? 'MUTE' : 'UNMUTE') : control.label;
       const button = this.add.text(bounds.x, bounds.y, label, {
-        fontFamily: 'monospace',
+        fontFamily: 'Arial, sans-serif',
+        fontStyle: 'bold',
         fontSize: control.label.length > 5 ? '10px' : '12px',
-        color: '#f5e6c8',
-        backgroundColor: control.active ? '#8b683fee' : '#3e342cfa',
+        color: control.active ? '#1b2a20' : '#f4e7cb',
+        backgroundColor: control.active ? '#c4a46a' : '#314438',
         padding: { x: 4, y: 12 },
         align: 'center',
         fixedWidth: bounds.width,
@@ -975,7 +993,7 @@ const config: Phaser.Types.Core.GameConfig = {
   width: window.innerWidth,
   height: window.innerHeight,
   parent: 'game',
-  backgroundColor: '#151018',
+  backgroundColor: '#18231f',
   // Phaser otherwise caps/smooths long deltas before the fixed-step accumulator sees them.
   fps: { smoothStep: false },
   scene: [GameScene],

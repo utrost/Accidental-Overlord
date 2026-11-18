@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { createInitialGameState } from '../simulation/state';
+import { getMission } from '../simulation/missions';
+import { createCellarHudView } from './cellarHudView';
+
+describe('cellar HUD', () => {
+  it('keeps named resources, real mission progress, capacity and audio visible', () => {
+    const state = createInitialGameState();
+    Object.assign(state.resources, { loot: 7, materials: 0, rumor: 81 });
+    state.rooms[0][1] = 'lair';
+    state.rooms[0][2] = 'lair';
+    state.heartHp = 3;
+    state.wave = 12;
+    const view = createCellarHudView(state, getMission('hold-20'), 'trap', false);
+    expect(view.progress).toBe('Planning · 12/20');
+    expect(view.resources.map(({ label, value }) => [label, value])).toEqual([['Loot', '7'], ['Materials', '0'], ['Rumor', '81'], ['Box HP', '3']]);
+    expect(view.detail).toBe('TRAP · Defenders 0/5 · Audio OFF');
+    expect(view.mission).toMatch(/^Next wave/);
+    expect(view.goal).toContain('Hold all 20 challenge waves');
+  });
+
+  it('reflects actual combat and terminal states without changing the run', () => {
+    const state = createInitialGameState();
+    for (const [phase, word] of [['wave-active', 'Defending'], ['run-won', 'Held!'], ['game-over', 'Overrun']] as const) {
+      state.phase = phase;
+      const before = structuredClone(state);
+      expect(createCellarHudView(state, null, 'inspect', true).progress).toContain(word);
+      expect(state).toEqual(before);
+    }
+  });
+});

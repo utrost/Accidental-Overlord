@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { storybookAssetFor } from './storybookAssets';
+type EntityBody = Phaser.GameObjects.Graphics | Phaser.GameObjects.Image;
 import { drawFighter, drawRat, drawThief, drawScout, drawInspector, drawGoblin } from './ruralArt';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { creatureDefinitions } from '../content/creatures';
@@ -12,8 +14,8 @@ import { SpriteRegistry } from './spriteRegistry';
 
 /** Bounded unit, movement, label and effect lifetime, independent of run ownership. */
 export class EntityRenderer {
-  readonly heroSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
-  readonly ratSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
+  readonly heroSprites = new SpriteRegistry<EntityBody>();
+  readonly ratSprites = new SpriteRegistry<EntityBody>();
   readonly heroLabels = new Map<string, Phaser.GameObjects.Text>();
   private bars = new Map<string, Phaser.GameObjects.Graphics>();
   private activityLabels = new Map<string, Phaser.GameObjects.Text>();
@@ -36,7 +38,7 @@ export class EntityRenderer {
     for (const hero of this.state.heroes) {
       const sprite = this.heroSprites.get(hero.id);
       if (sprite) targets.push({ tile: { row: hero.row, col: hero.col }, x: sprite.x, y: sprite.y,
-        halfWidth: 18, height: 46, depth: sprite.depth });
+        halfWidth: sprite instanceof Phaser.GameObjects.Image ? 24 : 18, height: 48, depth: sprite.depth });
     }
     for (const creature of this.state.creatures) {
       const sprite = this.ratSprites.get(creature.id);
@@ -85,12 +87,16 @@ export class EntityRenderer {
     const pos = this.tileToScreen(row, col);
     const sprite = this.createEntitySprite(pos.x, pos.y + presentation.yOffset, presentation);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
-    if (!this.reducedMotion) this.scene.tweens.add({ targets: sprite, scaleX: presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    if (!this.reducedMotion) this.scene.tweens.add({ targets: sprite, scaleX: sprite.scaleX * presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.uiCamera.ignore(sprite);
     this.ratSprites.set(creatureId, sprite);
   }
 
-  createEntitySprite(x: number, y: number, spec: EntitySpriteSpec) {
+  createEntitySprite(x: number, y: number, spec: EntitySpriteSpec): EntityBody {
+    const asset = storybookAssetFor(spec.silhouette);
+    if (asset && this.scene.textures.exists(asset.key)) {
+      return this.track(this.scene.add.image(x, y, asset.key).setOrigin(asset.originX, asset.originY).setDisplaySize(asset.width, asset.height));
+    }
     const sprite = this.track(this.scene.add.graphics({ x, y }));
     this.drawEntitySprite(sprite, spec);
     return sprite;
@@ -106,7 +112,7 @@ export class EntityRenderer {
     if (spec.silhouette === 'pointed-goblin') { drawGoblin(sprite); return; }
   }
 
-  tweenEntityToTile(sprite: Phaser.GameObjects.Graphics, row: number, col: number, target: MovePresentationTarget) {
+  tweenEntityToTile(sprite: EntityBody, row: number, col: number, target: MovePresentationTarget) {
     const presentation = createMovePresentationSpec(target);
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
@@ -137,7 +143,7 @@ export class EntityRenderer {
     object.once(Phaser.GameObjects.Events.DESTROY, () => this.effects.delete(object));
     return object;
   }
-  private deathRemnant(sprite: Phaser.GameObjects.Graphics, hero: boolean) {
+  private deathRemnant(sprite: EntityBody, hero: boolean) {
     if (this.effects.size >= 12) return;
     const g = this.trackEffect(this.scene.add.graphics({ x: sprite.x, y: sprite.y }).setDepth(sprite.depth - 1));
     g.fillStyle(hero ? 0x74b9d1 : 0xa98ac4, .6).fillEllipse(0, 0, 23, 7);
@@ -186,7 +192,7 @@ export class EntityRenderer {
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }
   }
-  private healthBar(key: string, sprite: Phaser.GameObjects.Graphics, hp: number, max: number, offset: number, highlighted: boolean) {
+  private healthBar(key: string, sprite: EntityBody, hp: number, max: number, offset: number, highlighted: boolean) {
     let bar = this.bars.get(key);
     if (!bar && hp >= max && !highlighted) return;
     if (!bar) {

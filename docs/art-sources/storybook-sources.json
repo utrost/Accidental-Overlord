@@ -1,0 +1,63 @@
+{
+  "generator": "Built-in image_gen",
+  "generatedAt": "2026-11-18",
+  "sourcePixelsEdited": false,
+  "sources": [
+    {
+      "path": "public/assets/storybook/fighter-v1.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1972221,
+      "sha256": "3d5b975c710568fb33f9d0a06d1a316b1edadbeab0bee33c85ff1f696232ec76",
+      "alphaExtrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "public/assets/storybook/rat-v1.png",
+      "dimensions": [
+        1730,
+        909
+      ],
+      "mode": "RGBA",
+      "bytes": 1691250,
+      "sha256": "13afe7c4c9f6004a10aa8b19f58d0e8cc53d696626077e7dfff0553858e8c1fe",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "public/assets/storybook/thief-v1.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "bytes": 1308320,
+      "sha256": "55c5fc231fa58568ae83762d00e6a49a0cf6bed6da900d6fdaaab2bed5a5c517",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "public/assets/storybook/turnip-crate-v1.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "bytes": 1693869,
+      "sha256": "b675d5b1449fa74ad3ac736824b5a9932ecc2b84bab416bf25e2b8355aeaa8c2",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    }
+  ]
+}
