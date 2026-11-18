@@ -52,3 +52,7 @@ Keep equipment inside the full frame; use anchor-aligned sibling frames in a fut
 [Clean-build validation and captures](playtest-notes/2026-11-18-character-family.md) pin the actual tested source, artifact, browser, results and limitations.
 
 `scripts/capture-visual-proof.py` records mixed scenes with role letters both present and hidden, in color/grayscale at four viewports, plus the seven untouched authored maps when passed `--all-layouts`. `scripts/capture-character-family.py` checks six Image kinds in adjacent crowd fixtures, native mouse/emulated-touch body inspection with no resource changes, above-body HP placement, real combat/event effects, effect expiry, sixteen full-family create/reset cycles and the reference sheet. Fixtures inject entities/resources and are presentation evidence only. Campaign replay remains a separate legal-command check. Physical-phone performance, fresh-player recognition and human comfort remain [#34](chapter-1-device-study.md).
+
+## Optional seeded prototype update — 2026-11-18
+
+[Rumor Economy](rumor-economy.md) now scopes twelve seeded raids, six run-local tradeoffs and a finite stationary Fungus Tender to an optional save-free mode. Existing Chapter 1/Hold 20 statistics remain unchanged. Longer runs, other proposed monsters, expansion and persistent progression remain future work; see the active [roadmap](roadmap.md).

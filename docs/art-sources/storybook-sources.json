@@ -100,6 +100,20 @@
         0,
         255
       ]
+    },
+    {
+      "path": "docs/art-sources/originals/fungus-v1.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "mode": "RGBA",
+      "bytes": 1808388,
+      "sha256": "2ebeeca77f84adbabbf9188d44a198054cd7b43348369a3e660ea6a6c2bef65c",
+      "alphaExtrema": [
+        0,
+        255
+      ]
     }
   ]
 }

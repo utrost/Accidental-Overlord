@@ -1,8 +1,8 @@
+import { updateFungusTender } from './fungusTender';
 import { recordLessonEvents } from './lessonGoals';
 import { creatureDefinitions } from '../content/creatures';
 import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
-import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
 import { canHeroOpenDoor, getNextHeroStepToward, getNextCreatureStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { getRatEngagementLimitAt } from './corridorRules';
@@ -11,6 +11,9 @@ import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
 import type { CreatureState, EntityId, GameState, HeroState } from './state';
 import { TUTORIAL_RUN_WIN_WAVE } from './tutorialWavePlan';
+import { effectiveCreature, effectiveTrap, shelteredDamageBonus } from './effectiveRules';
+import { SURVIVAL_RAIDS } from './survivalTypes';
+import { prepareSurvivalChoice } from './survivalUpgrades';
 
 export type SimulationRuntimeOptions = {
   winWave?: number;
@@ -33,7 +36,8 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
   for (const creature of [...state.creatures]) {
     if (!state.creatures.includes(creature)) continue;
 
-    const definition = creatureDefinitions[creature.kind];
+    if (creature.kind === 'fungus') { updateFungusTender(state, creature, dt, events); continue; }
+    const definition = effectiveCreature(state,creature.kind);
     creature.cooldown = Math.max(0, creature.cooldown - dt);
     const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
 
@@ -68,8 +72,8 @@ type CreatureAttack = {
 };
 
 function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): CreatureAttack {
-  const definition: CreatureDefinition = creatureDefinitions[creature.kind];
-  let damage = definition.damage;
+  const definition: CreatureDefinition = effectiveCreature(state,creature.kind);
+  let damage = definition.damage+shelteredDamageBonus(state,creature);
   let cause = creatureAttackCause(creature);
   let abilityFeedback: CreatureAttack['abilityFeedback'];
 
@@ -190,7 +194,7 @@ function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEve
   const trap = state.traps[hero.row]?.[hero.col];
   if (!trap || trap.usesRemaining <= 0) return;
 
-  const definition = trapDefinitions[trap.kind];
+  const definition = effectiveTrap(state);
   if (definition.trigger !== 'hero-enters-tile') return;
 
   trap.usesRemaining -= 1;
@@ -355,8 +359,9 @@ function completeWaveIfReady(state: GameState, events: SimEvent[], options: Simu
 
   closeAllDoors(state);
 
-  const winWave = options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
+  const winWave = state.survival?SURVIVAL_RAIDS:options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
   state.phase = state.wave >= winWave ? 'run-won' : 'wave-complete';
+  prepareSurvivalChoice(state);
   const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
   if (state.phase === 'run-won') {

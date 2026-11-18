@@ -1,0 +1,7 @@
+{
+  "baselineSource": "550f92e9eec1d59a794e86e96216d651ee8bd301",
+  "testedSource": "e9b014e3d099692453d00ac59ffaeecf77d6cebd",
+  "fullTranscriptsEqual": true,
+  "runs": 23,
+  "comparison": "entire .runs values, including commands, events, resources, outcomes and lessons"
+}

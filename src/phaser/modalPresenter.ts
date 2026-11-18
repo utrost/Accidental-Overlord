@@ -10,7 +10,10 @@ export type ModalView = {
   eyebrow?: string;
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
-  actions?: { id: string; label: string; disabled?: boolean }[];
+  actions?: { id: string; label: string; description?: string; disabled?: boolean }[];
+  inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean }[];
+  submitAction?: string;
+  primaryAction?: string;
 };
 
 export type ModalHandle = { destroy(): void };
@@ -68,6 +71,14 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     view.body.forEach(line => appendLine(body, line));
   }
   card.append(body);
+  for (const field of view.inputs??[]) {
+    const label=document.createElement('label');label.className='game-modal-field';label.htmlFor=field.id;label.textContent=field.label;
+    const input=document.createElement('input');input.id=field.id;input.name=field.id;input.type='text';input.value=field.value;
+    input.maxLength=field.maxLength;input.required=true;input.readOnly=Boolean(field.readOnly);
+    input.autocomplete='off';input.spellcheck=false;
+    if(field.pattern)input.pattern=field.pattern;
+    card.append(label,input);
+  }
   const actions = document.createElement('div');
   actions.className = 'game-modal-actions';
   const buttons = view.missionButtons?.length ? view.missionButtons : [{ missionId: '', label: view.buttonLabel, primary: true }];
@@ -75,7 +86,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = action.label;
-    button.className = action.primary ? 'primary' : '';
+    button.className = action.primary && !view.primaryAction ? 'primary' : '';
     if (action.missionId) button.dataset.missionId = action.missionId;
     if (action.missionId) {
       const stamp = document.createElement('span');
@@ -97,7 +108,13 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   for (const action of view.actions ?? []) {
     const button = document.createElement('button');
     button.type = 'button'; button.textContent = action.label;
+    if (action.id === view.primaryAction) button.classList.add('primary');
     button.dataset.actionId = action.id; button.disabled = Boolean(action.disabled);
+    if (action.description) {
+      const name=document.createElement('strong');name.textContent=action.label;
+      const detail=document.createElement('span');detail.className='game-action-description';detail.textContent=action.description;
+      button.replaceChildren(name,detail);button.classList.add('game-choice');
+    }
     button.addEventListener('click', event => { event.stopPropagation(); onAction?.(action.id); });
     actions.append(button);
   }
@@ -113,12 +130,16 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   // activate the scene after the focused DOM button has dismissed its modal.
   const onKeyDown = (event: KeyboardEvent) => {
     event.stopPropagation();
-    if (event.code === 'Space' && !(event.target instanceof HTMLButtonElement)) {
+    if (event.target instanceof HTMLInputElement && event.key==='Enter' && view.submitAction) {
+      event.preventDefault();onAction?.(view.submitAction);return;
+    }
+    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement)) {
       event.preventDefault();
-      onActivate();
+      if (view.primaryAction) onAction?.(view.primaryAction);
+      else onActivate();
     }
     if (event.key === 'Tab') {
-      const focusable = [...actions.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+      const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), button:not(:disabled)')];
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) { event.preventDefault(); last?.focus(); }

@@ -1,3 +1,4 @@
+import { effectiveCreature } from '../simulation/effectiveRules';
 import Phaser from 'phaser';
 import { storybookAssetFor } from './storybookAssets';
 type EntityBody = Phaser.GameObjects.Graphics | Phaser.GameObjects.Image;
@@ -111,6 +112,7 @@ export class EntityRenderer {
 
   drawEntitySprite(sprite: Phaser.GameObjects.Graphics, spec: EntitySpriteSpec) {
     sprite.clear();
+    if (spec.silhouette === 'round-fungus') { sprite.fillStyle(0xf0d6a0); sprite.fillRoundedRect(-10,-27,20,27,6); sprite.fillStyle(0xac6a3f); sprite.fillEllipse(0,-28,46,25); sprite.fillStyle(0xf5deab); sprite.fillCircle(-8,-30,3); sprite.fillCircle(9,-34,4); sprite.fillStyle(0x30201d); sprite.fillCircle(-4,-15,2); sprite.fillCircle(4,-15,2); return; }
     if (spec.silhouette === 'shield-kite') { drawFighter(sprite); return; }
     if (spec.silhouette === 'low-slung-rat') { drawRat(sprite); return; }
     if (spec.silhouette === 'hooded-diamond') { drawThief(sprite); return; }
@@ -217,16 +219,16 @@ export class EntityRenderer {
       if (!sprite) continue;
       const activity = creatureActivity(this.state, creature);
       sprite.setData('activity', activity);
-      sprite.setData('attackReadiness',this.state.heroes.some(hero=>manhattanDistance(hero,creature)<=1)?Math.max(0,1-creature.cooldown/creatureDefinitions[creature.kind].attackCooldown):0);
-      this.healthBar(`creature:${creature.id}`, sprite, creature.hp, creatureDefinitions[creature.kind].hp,
+      sprite.setData('attackReadiness',creature.kind!=='fungus'&&this.state.heroes.some(hero=>manhattanDistance(hero,creature)<=1)?Math.max(0,1-creature.cooldown/creatureDefinitions[creature.kind].attackCooldown):0);
+      this.healthBar(`creature:${creature.id}`, sprite, creature.hp, effectiveCreature(this.state,creature.kind).hp,
         creature.kind === 'rat' ? -27 : -43, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
       let label = this.activityLabels.get(creature.id);
-      if ((activity === 'returning' || activity === 'blocked') && !label) {
+      if ((creature.kind === 'fungus' || activity === 'returning' || activity === 'blocked') && !label) {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setText(activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(activity === 'returning' || activity === 'blocked');
+      label?.setText(creature.kind === 'fungus' ? `${creature.supportRemaining ?? 0}/6 MEND` : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || activity === 'returning' || activity === 'blocked');
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }

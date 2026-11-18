@@ -1,6 +1,7 @@
 import type { ContentRegistry, CreatureDefinition } from './schema';
 
 export const creatureDefinitions = {
+  fungus: { id: 'fungus', label: 'Fungus Tender', hp: 6, cost: { loot: 4 }, damage: 0, moveCooldown: 1.2, attackCooldown: 1.2, role: 'stationary-support', abilities: ['spore-mend'], presentation: { color: 0xbc8856, strokeColor: 0xf3d9a0 } },
   rat: {
     id: 'rat',
     label: 'Rat',

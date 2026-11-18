@@ -25,13 +25,17 @@ Local automated exit met: full quality gate, updated legal balance/control repor
 
 [Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) completes #39; the [six-character family](character-family.md) completes #42 with a size/silhouette sheet and small game exports. The [five-improvement pass](playability-pass.md) implements terrain/room detailing (#40/#43), close framing and optional follow (#41), procedural motion (#45), consolidated planning (#48) and later-mission supplies (#49). The [rural interface family](rural-interface.md) implements #44 across HUD, controls, inspection, planning, selection, introductions, recaps and results. Retain the integrated family with clean local viewport/focus/input/lifecycle proof and all 23 legal recipes. Human/device observations remain the next unfulfilled exit.
 
-## 4. Obtain unavailable player/device evidence
+## 4. Validate the seeded Rumor Economy milestone
+
+[Open-ended roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) sequences the optional seeded prototype (#53), upgrades (#54), then roster (#55), world mechanics (#56) and persistence/longer sessions (#57). The [implemented contract](rumor-economy.md) bounds this first milestone to 12 raids, three upgrade choices, six tradeoffs and Fungus support. Keep all 23 original transcripts unchanged and require legal native seed-pack successes/controls, frame-rate parity, responsive choice/reset/inspection and build-pinned local evidence. The [build-pinned local exit](playtest-notes/2026-11-18-rumor-economy.md) is met: eighteen seeded native recipes per motion mode, three paid-adaptation controls, finite support, four-viewport focus/input/lifecycle proof and unchanged 23 legacy transcripts. Remaining Goose/Priest work in #55, expansion in #56 and persistence in #57 remain open.
+
+## 5. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 5. Release only after separate deployment authorization
+## 6. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

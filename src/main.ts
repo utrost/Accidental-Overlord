@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { fungusSupportTiles } from './simulation/fungusTender';
 import {
   COLS,
   HEART,
@@ -22,7 +23,10 @@ import type { GameState } from './simulation/state';
 import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/audioPresenter';
 import { getKeyboardAction, keyboardActionEvents } from './phaser/inputController';
 import { zoomCameraAt } from './phaser/cameraViewport';
-import { createSceneRunStateForMission } from './phaser/sceneState';
+import { createSceneRunStateForMission, createSceneRunStateForSurvival } from './phaser/sceneState';
+import { createSurvivalChoiceView, createSurvivalSetupView } from './ui/survivalView';
+import { chooseSurvivalUpgrade, needsSurvivalChoice, prepareSurvivalChoice } from './simulation/survivalUpgrades';
+import { normalizeSurvivalSeed } from './simulation/survivalRun';
 import { createCommandLegendLines } from './ui/hudView';
 import { createEscapeAftermathView } from './ui/heroIntentView';
 import { createGuardZonePreviewView, createRatStationPreviewView } from './ui/guardZoneView';
@@ -214,10 +218,10 @@ class GameScene extends Phaser.Scene {
     if (!dogfoodScenarioId && !graphicsBenchmark) this.showTitleOverlay('start');
   }
 
-  private loadActiveMissionState(missionId = ACTIVE_MISSION_ID) {
+  private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips') {
     this.interaction = createRunInteractionState();
     this.input.resetPointers();
-    const state = createSceneRunStateForMission(missionId);
+    const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed):createSceneRunStateForMission(missionId);
     if (!state) throw new Error(`Missing active mission: ${missionId}`);
 
     this.entities?.clear();
@@ -379,6 +383,11 @@ class GameScene extends Phaser.Scene {
       this.updateHud();
       return;
     }
+    if (this.interaction.mode === 'fungus') {
+      const focus=createPlacementAffordanceView(state,{type:'place-creature',creature:'fungus',...tile});
+      this.state.message=this.contextualTileMessage(state,tile,focus.message);this.drawTileFocus(tile,focus.highlightColor);
+      this.drawGuardZoneCoveragePreview(fungusSupportTiles(state,tile));this.updateHud();return;
+    }
     if (this.interaction.mode === 'rat') {
       const focus = createRatStationPreviewView(state, tile);
       this.state.message = this.contextualTileMessage(state, tile, focus.message);
@@ -417,6 +426,7 @@ class GameScene extends Phaser.Scene {
     const focus = createTileFocusView(state, tile);
     this.state.message = this.contextualTileMessage(state, tile, focus.message);
     this.drawTileFocus(tile, focus.highlightColor);
+    if (state.creatures.some(c=>c.kind==='fungus'&&c.row===tile.row&&c.col===tile.col)) this.drawGuardZoneCoveragePreview(fungusSupportTiles(state,tile));
     this.updateHud();
   }
 
@@ -454,6 +464,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private requestStartWave() {
+    if (needsSurvivalChoice(this.state)) {this.showSurvivalChoice();return;}
     this.interaction.resetConfirmationPending = false;
     if (!shouldRequestWaveConfirmation(this.state.phase)) {
       this.startWave();
@@ -474,10 +485,15 @@ class GameScene extends Phaser.Scene {
     this.startWave();
   }
 
+  private restartCurrentRun() {
+    if (!this.state.survival) {this.scene.restart();return;}
+    const seed=this.state.survival.seed;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();
+  }
+
   private requestResetScene() {
     this.interaction.waveStartConfirmationPending = false;
     if (!shouldRequestResetConfirmation(this.state.phase)) {
-      this.scene.restart();
+      this.restartCurrentRun();
       return;
     }
     if (!this.interaction.resetConfirmationPending) {
@@ -487,7 +503,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.interaction.resetConfirmationPending = false;
-    this.scene.restart();
+    this.restartCurrentRun();
   }
 
   private startWave() {
@@ -559,6 +575,10 @@ class GameScene extends Phaser.Scene {
       this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
       if (event.type === 'hero-damaged' || event.type === 'creature-damaged') {
         this.entities.damage(event);
+      } else if (event.type === 'creature-healed') {
+        this.entities.act(event.healerId,'mend');
+        this.entities.showAlert(event.at.row,event.at.col,`+${event.amount} HP`);
+        this.state.message=`Fungus Tender healed ${event.amount} HP; ${event.remaining}/6 healing left this raid.`;
       } else if (event.type === 'hero-spawned') {
         const hero = this.state.heroes.find(candidate => candidate.id === event.heroId);
         if (hero) this.entities.createHeroPresentation(hero);
@@ -767,7 +787,7 @@ class GameScene extends Phaser.Scene {
     this.banner.setText(compact && bannerLines.length > limit
       ? [...bannerLines.slice(0, limit - 1), `${bannerLines[limit - 1].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
       : bannerText);
-    this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
+    this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }).map((line,index)=>index===0&&this.state.survival?`${line}   FUNGUS U`:line));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
     const dialogueKey = `${state.phase}:${state.wave}`;
@@ -822,7 +842,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.activeTouchCategory = inferMobileCommandCategory(mode);
     this.interaction.panPointer = undefined;
     if (this.state.phase !== 'run-won' && this.state.phase !== 'game-over') {
-      this.state.message = createModeMessage(mode, createModeMessageContext(this.state.rooms, this.state.creatures.length));
+      this.state.message = createModeMessage(mode, createModeMessageContext(this.state.rooms, this.state.creatures.length, this.state));
     }
     this.redrawTiles();
     this.updateTouchButtons();
@@ -901,6 +921,7 @@ class GameScene extends Phaser.Scene {
   private showChallengeMilestoneOverlayIfReady(events: SimEvent[]) {
     const completed = events.find((event): event is Extract<SimEvent, { type: 'wave-complete' }> => event.type === 'wave-complete');
     if (!completed) return;
+    if (needsSurvivalChoice(this.state)) {this.showSurvivalChoice();return;}
     const view = createChallengeMilestoneOverlayView({ missionId: this.state.missionId, completedWave: completed.wave, compact: this.isCompact(), state: this.state });
     if (!view) return;
 
@@ -953,6 +974,23 @@ class GameScene extends Phaser.Scene {
       id => {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
+        if(id==='survival:incidents') {this.showIncidentSelector();return;}
+        if(id==='survival:setup') {this.showSurvivalSetup();return;}
+        if(id==='survival:start') {
+          const input=document.getElementById('survival-seed') as HTMLInputElement|null;
+          if (!input)return;
+          input.value=input.value.trim();
+          if (!input.reportValidity())return;
+          const seed=normalizeSurvivalSeed(input.value);if(!seed)return;
+          this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
+        }
+        if(id==='survival:choices') {this.showSurvivalChoice();return;}
+        if(id==='survival:copy-seed') {this.showSurvivalSeed();return;}
+        if(id.startsWith('upgrade:')) {
+          const result=chooseSurvivalUpgrade(this.state,id.slice(8));
+          if(result.ok) {this.clearTitleOverlay();this.state.message=result.message;this.redrawTiles();this.updateTouchButtons();this.updateHud();}
+          return;
+        }
         if (id.startsWith('supply:')) {
           const result=applySupplyPlan(this.state,this.state.missionId,id.slice(7));
           this.state.message=result.message;
@@ -986,8 +1024,9 @@ class GameScene extends Phaser.Scene {
 
   private activateTitleOverlayAction() {
     this.ensureAudioUnlocked();
+    if (this.interaction.titleOverlayAction==='back-to-selector') {this.showIncidentSelector();return;}
     if (this.interaction.titleOverlayAction === 'reset') {
-      this.scene.restart();
+      this.restartCurrentRun();
       return;
     }
     if (this.interaction.titleOverlayAction === 'dismiss') { this.clearTitleOverlay(); this.updateHud(); return; }
@@ -1012,6 +1051,28 @@ class GameScene extends Phaser.Scene {
     this.titleOverlay = undefined;
     this.interaction.titleOverlayVisible = false;
     this.setBackgroundHudVisible(true);
+  }
+
+  private showIncidentSelector() {
+    this.clearTitleOverlay();this.loadActiveMissionState();this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();this.showTitleOverlay('start');
+  }
+
+  private showSurvivalSetup() {
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='back-to-selector';
+    this.presentModal(createSurvivalSetupView(this.state.survival?.seed??'turnips'));
+  }
+
+  private showSurvivalChoice() {
+    cancelRunConfirmations(this.interaction);prepareSurvivalChoice(this.state);
+    const view=createSurvivalChoiceView(this.state);if(!view)return;
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(view);
+  }
+
+  private showSurvivalSeed() {
+    if(!this.state.survival)return;
+    const seed=this.state.survival.seed;
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal({kind:'planning',title:'Your run seed',subtitle:this.state.survival.version,body:['Select and copy this seed to reproduce this layout and its offers. Player decisions still affect the party pressure and outcome.'],inputs:[{id:'shared-survival-seed',label:'Copyable seed',value:seed,maxLength:32,readOnly:true}],buttonLabel:'RETURN TO THE CELLAR'});
   }
 
   private setBackgroundHudVisible(visible: boolean) {

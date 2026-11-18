@@ -1,7 +1,7 @@
+import { effectiveTrap } from '../simulation/effectiveRules';
 import { HEART, HERO_ENTRY, ROWS, COLS, type GridPoint } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
-import { trapDefinitions } from '../content/traps';
 import { createGuardZoneInspectionView } from './guardZoneView';
 import { getRatEngagementLimitAt } from '../simulation/corridorRules';
 import { createRoomIdentityFocusView } from './roomIdentityView';
@@ -27,7 +27,7 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   }
 
   if (trap) {
-    const definition = trapDefinitions[trap.kind];
+    const definition = effectiveTrap(state);
     const resetCost = definition.resetCost?.materials ?? 0;
     return trap.usesRemaining > 0
       ? view(`Armed ${definition.label}: hurts heroes; Scouts try to disarm it.`, 0xff6b6b)

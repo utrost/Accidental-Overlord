@@ -8,8 +8,8 @@ export type ResourceCost = {
 
 export type ObjectiveId = 'turnip-box' | 'treasury' | 'trap' | 'evidence' | 'escape';
 export type HeroAbilityId = 'melee-attack' | 'steal-loot' | 'disarm-trap' | 'inspect-evidence' | 'escape';
-export type CreatureRoleId = 'swarm-defender' | 'guard-skirmisher';
-export type CreatureAbilityId = 'swarm-bite' | 'guard-ambush';
+export type CreatureRoleId = 'swarm-defender' | 'guard-skirmisher' | 'stationary-support';
+export type CreatureAbilityId = 'swarm-bite' | 'guard-ambush' | 'spore-mend';
 export type TrapTriggerId = 'hero-enters-tile';
 
 export type PresentationDefinition = {

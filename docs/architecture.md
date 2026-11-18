@@ -41,3 +41,7 @@ The explicit `?art-benchmark=1` query selects a compact staged art fixture throu
 Vitest covers rules, unlocks, timing equivalence, legal success/control recipes, goals, compatibility, and renderer-free UI contracts. `browser-smoke.py` tests real canvas/DOM controls, responsive layout, state identity, renderer cleanup, and a complete legal native Hold 20 transcript. Presentation fixtures are explicitly marked and do not establish balance. Reports include source revision and dirty status; retained artifact browser tests require that exact source identity.
 
 Documentation gates check links/schema, not old prose or source-string counts. Release tools retain byte manifests and verify served content/cache/rollback locally. Physical-phone and fresh-player observation remains [#34](chapter-1-device-study.md). See [development guidelines](development-guidelines.md) for commands.
+
+## Seeded run extension
+
+`survivalRun.ts` allocates an optional versioned descriptor on the same owned state. Domain-separated keyed draws in `seededRandom.ts` feed pure party/offer planning; runtime commits the previewed party. `survivalUpgrades.ts` gates three once-only milestones, and `effectiveRules.ts` supplies shared costs, HP, capacity, damage and pressure without mutating registries. `fungusTender.ts` owns finite path-reachable support. The Phaser scene only presents input, range, choices and events. Existing mission definitions remain separate. [Run contract and tuning](rumor-economy.md).

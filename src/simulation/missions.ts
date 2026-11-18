@@ -4,6 +4,7 @@ import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePla
 import { createHoldTwentyWavePlan, holdTwentyWaveNumbers } from './holdTwentyChallenge';
 import { createInitialGameState, type GameState } from './state';
 import { createScenarioTiles } from './scenarioLayouts';
+import { createSurvivalRun, survivalMission } from './survivalRun';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
 export type MissionChapter = number | 'challenge';
@@ -12,6 +13,7 @@ export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
   | 'place-creature'
+  | 'place-support'
   | 'place-treasury'
   | 'place-lair'
   | 'place-guard-zone'
@@ -43,6 +45,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'known-nuisance';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'seeded-survival';
       waves: readonly number[];
     }
   | {
@@ -254,6 +260,7 @@ export function playableMissionDefinitions(): MissionDefinition[] {
 }
 
 export function getMission(id: string): MissionDefinition | null {
+  if (id===survivalMission.id) return survivalMission;
   return missionDefinitions[id as MissionId] ?? null;
 }
 
@@ -357,6 +364,7 @@ export function resolveRunUnlockedActions(mission: MissionDefinition, state: Pic
 }
 
 export function createGameStateForMission(id: string): GameState | null {
+  if (id===survivalMission.id) return createSurvivalRun('turnips');
   const mission = getMission(id);
   if (!mission || mission.status !== 'playable') return null;
 

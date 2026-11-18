@@ -5,6 +5,7 @@ import type { CreatureState, GameState, HeroState } from './state';
 export type HeroNavigationState = Pick<GameState, 'tiles'> & Partial<Pick<GameState, 'traps' | 'doors' | 'wave'>>;
 
 export function shouldRatEngageHero(rat: CreatureState, hero: HeroState): boolean {
+  if (rat.kind === 'fungus') return false;
   const adjacent = manhattanDistance(rat, hero) <= 1;
   if (!rat.home) return adjacent;
 

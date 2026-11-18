@@ -11,8 +11,9 @@ const characterAssets: Record<EntitySilhouette, keyof typeof storybookAssets> = 
   'inspector-square': 'inspector',
   'low-slung-rat': 'rat',
   'pointed-goblin': 'goblin',
+  'round-fungus': 'fungus',
 };
 
 export function storybookAssetFor(silhouette: EntitySilhouette) {
-  return storybookAssets[characterAssets[silhouette]];
+  const id=characterAssets[silhouette]; return id ? storybookAssets[id] : undefined;
 }

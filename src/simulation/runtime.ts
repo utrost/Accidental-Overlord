@@ -1,3 +1,4 @@
+import { FUNGUS_SUPPORT } from './fungusTender';
 import { balance } from '../content/balance';
 import { heroDefinitions } from '../content/heroes';
 import { calculateRoomWaveRumor, HERO_ENTRY, type HeroKind, type WavePlan } from '../gameLogic';
@@ -7,6 +8,9 @@ import { resolveSpawnObjective } from './objectives';
 import type { GameState, HeroState } from './state';
 import { updateSimulation, type SimulationRuntimeOptions } from './updateSimulation';
 import { createNextWavePlan } from './wavePlanning';
+import { effectiveWaveRumor } from './effectiveRules';
+import { needsSurvivalChoice } from './survivalUpgrades';
+import { createSurvivalRaidPlan } from './survivalPlanner';
 
 export const SIMULATION_STEP_SECONDS = 1 / 60;
 const MAX_STEPS_PER_FRAME = 240;
@@ -38,9 +42,12 @@ export function runtimeOptionsForMission(mission?: MissionDefinition | null): Si
 
 export function startRuntimeWave(state: GameState, clock: RuntimeClock, mission?: MissionDefinition | null): WavePlan | null {
   if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return null;
+  if (needsSurvivalChoice(state)) return null;
   const plan = createNextWavePlan(state, mission);
+  if (state.survival) state.survival.committedRaid=createSurvivalRaidPlan(state);
   state.wave = plan.wave;
-  state.resources.rumor += calculateRoomWaveRumor(state.rooms);
+  state.resources.rumor = Math.max(0,state.resources.rumor+(state.survival?effectiveWaveRumor(state):calculateRoomWaveRumor(state.rooms)));
+  for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = FUNGUS_SUPPORT.budget; creature.cooldown = 0; }
   state.phase = 'wave-active';
   state.heroesScheduled = plan.heroesToSpawn;
   state.heroesSpawnedThisWave = 0;

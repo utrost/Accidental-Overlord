@@ -18,6 +18,7 @@ const NO_TUTORIAL: TutorialView = { intro: '', line: '' };
 export function createTutorialView(state: GameState, _mode: HudMode, options: TutorialOptions = {}): TutorialView {
   if (state.phase !== 'preparing' || state.wave > 0) return NO_TUTORIAL;
 
+  if (state.survival) return {intro:'Rumor Economy: twelve seeded raids.',line:'Build a defense, inspect the actual next party, and maintain between raids. MON/FUNGUS plants a stationary Lair healer; choose an upgrade after raids 3, 6 and 9.'};
   if (options.mission?.id === 'root-cellar-allegedly') return createRootCellarOpeningTutorial(options);
   if (options.mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthOpeningTutorial(options);
   if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);

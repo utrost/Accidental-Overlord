@@ -1,0 +1,12 @@
+{
+  "generator": "Built-in image_gen",
+  "generatedAt": "2026-11-18",
+  "transparentBackground": true,
+  "sourceFile": "originals/fungus-v1.png",
+  "inputImages": [],
+  "referenceRole": "Text description of the established painted family; no third-party reference",
+  "prompt": "Create one game sprite asset, transparent background. A friendly squat mushroom creature called Fungus Tender for a cozy rural dungeon game. Full body isolated centered with generous transparent margins. Warm hand-painted storybook gouache texture, honey rim light upper left, ochre and muted moss greens with soft plum shadow, visible painterly brush strokes, strong outlined silhouette like a rustic illustrated children's book. 3/4 front view looking slightly right, short thick cream stalk body with tiny dark eyes and small feet, huge rounded reddish ochre mushroom cap, patched moss apron, holds a little woven basket with three pale healing mushrooms. No weapon, no text, no ground or scenery, no cast shadow backdrop. Simple readable at 50 pixels tall, one single stationary ready pose. Distinct rounded healer silhouette not humanoid warrior. Entire basket and feet visible.",
+  "processing": "Unmodified source; deterministic alpha-preserving Lanczos game export only",
+  "worldFrame": [44, 44],
+  "groundAnchor": [0.5, 0.97]
+}
