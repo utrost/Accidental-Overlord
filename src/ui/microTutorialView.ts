@@ -1,3 +1,4 @@
+import type { MissionDefinition } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 
 export type MicroTutorialView = {
@@ -7,11 +8,14 @@ export type MicroTutorialView = {
 
 export type MicroTutorialOptions = {
   compact?: boolean;
+  mission?: MissionDefinition | null;
 };
 
 const EMPTY_MICRO_TUTORIAL: MicroTutorialView = { title: '', steps: [] };
 
 export function createMicroTutorialView(state: GameState, options: MicroTutorialOptions = {}): MicroTutorialView {
+  // Focused missions provide their own maintenance guidance; prologue unlock lessons do not apply.
+  if (options.mission && options.mission.wavePlan.kind !== 'tutorial-prologue') return EMPTY_MICRO_TUTORIAL;
   if (state.phase !== 'wave-complete') return EMPTY_MICRO_TUTORIAL;
 
   if (state.wave === 1) return createDiggingMaterialsTutorial(options);

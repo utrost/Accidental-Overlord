@@ -3,10 +3,11 @@ import type { HeroKind, Resources, WavePlan } from '../gameLogic';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
 import { createHoldTwentyWavePlan, holdTwentyWaveNumbers } from './holdTwentyChallenge';
 import { createInitialGameState, type GameState } from './state';
+import { createScenarioTiles } from './scenarioLayouts';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
 export type MissionChapter = number | 'challenge';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'maintenance-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -103,32 +104,6 @@ export const rootCellarAllegedlyMission = {
     failure: 'mission.root-cellar-allegedly.failure.turnip-box',
   },
 } as const satisfies MissionDefinition;
-
-function lockedChapterOneMission(
-  id: string,
-  title: string,
-  summary: string,
-): MissionDefinition {
-  return {
-    id,
-    title,
-    chapter: 1,
-    status: 'locked',
-    summary,
-    targetDurationMinutes: { min: 10, max: 18 },
-    startingLayout: 'planned-chapter-one-layout',
-    startingResources: { ...balance.initialResources },
-    initialUnlockedActions: [],
-    wavePlan: { kind: 'planned-placeholder', waves: [] },
-    winCondition: { kind: 'survive-planned-waves', wavesRequired: 0 },
-    lossCondition: { kind: 'turnip-box-destroyed' },
-    copyKeys: {
-      intro: `mission.${id}.intro`,
-      success: `mission.${id}.success`,
-      failure: `mission.${id}.failure.turnip-box`,
-    },
-  };
-}
 
 export const visibleWealthWasAMistakeMission = {
   id: 'visible-wealth-was-a-mistake',
@@ -237,7 +212,7 @@ export const holdTwentyUnfortunatelyMission = {
   status: 'playable',
   summary: 'An optional longer cellar test that reuses Chapter 1 tools and mission infrastructure before any survival-mode fork exists.',
   targetDurationMinutes: { min: 20, max: 35 },
-  startingLayout: 'chapter-one-finale-cellar',
+  startingLayout: 'maintenance-cellar',
   startingResources: { loot: 24, materials: 12, rumor: 14 },
   initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
   wavePlan: { kind: 'hold-20-escalation', waves: holdTwentyWaveNumbers },
@@ -376,11 +351,17 @@ export function resolveMissionUnlockedActions(mission: MissionDefinition, comple
   return Array.from(actions);
 }
 
+/** Active waves have not earned their lesson unlocks yet. */
+export function resolveRunUnlockedActions(mission: MissionDefinition, state: Pick<GameState, 'stats'>): MissionUnlockedAction[] {
+  return resolveMissionUnlockedActions(mission, state.stats.wavesSurvived);
+}
+
 export function createGameStateForMission(id: string): GameState | null {
   const mission = getMission(id);
   if (!mission || mission.status !== 'playable') return null;
 
   const state = createInitialGameState();
+  state.tiles = createScenarioTiles(mission.startingLayout);
   state.resources = { ...mission.startingResources };
   return state;
 }

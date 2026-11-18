@@ -1,5 +1,6 @@
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
+import { lessonGoalSummary } from '../simulation/lessonGoals';
 
 export type RunEndingView = {
   title: string;
@@ -8,8 +9,15 @@ export type RunEndingView = {
 };
 
 export function createRunEndingView(state: GameState, mission?: MissionDefinition | null): RunEndingView {
-  if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthEndingView(state, mission);
-  if (mission?.id === 'hold-20') return createHoldTwentyEndingView(state, mission);
+  if (mission) {
+    const won = state.phase === 'run-won';
+    const kind = mission.chapter === 'challenge' ? 'Challenge' : 'Mission';
+    return {
+      title: `${kind} ${won ? 'survived' : 'lost'}: ${mission.title}`,
+      summary: `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} heroes defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
+      prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)} ${won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
+    };
+  }
 
   if (state.phase === 'run-won') {
     return {
@@ -26,36 +34,12 @@ export function createRunEndingView(state: GameState, mission?: MissionDefinitio
   };
 }
 
-function createVisibleWealthEndingView(state: GameState, mission: MissionDefinition): RunEndingView {
-  const wavesRequired = mission.winCondition.wavesRequired;
-  if (state.phase === 'run-won') {
-    return {
-      title: `Mission survived: ${mission.title}`,
-      summary: `The Turnip Box survived mission wave ${state.wave}/${wavesRequired} with ${state.heartHp} HP. ${state.stats.heroesDefeated} heroes defeated, ${state.stats.ratsLost} defenders lost, Rumor ${state.resources.rumor}.`,
-      prompt: 'Jan has learned that a Treasury is both budget and bait. Reset to try another cellar incident.',
-    };
-  }
-
-  return {
-    title: `Mission lost: ${mission.title}`,
-    summary: `Jan's Treasury lesson ended after ${state.stats.wavesSurvived}/${wavesRequired} survived waves; the Turnip Box is now a cautionary receipt.`,
-    prompt: 'Try again with the visible wealth guarded before the thieves treat it as public infrastructure.',
-  };
-}
-
-function createHoldTwentyEndingView(state: GameState, mission: MissionDefinition): RunEndingView {
-  const wavesRequired = mission.winCondition.wavesRequired;
-  if (state.phase === 'run-won') {
-    return {
-      title: `Challenge survived: ${mission.title}`,
-      summary: `The Turnip Box survived challenge wave ${state.wave}/${wavesRequired} with ${state.heartHp} HP. ${state.stats.heroesDefeated} heroes defeated, ${state.stats.ratsLost} defenders lost, Rumor ${state.resources.rumor}.`,
-      prompt: 'Twenty waves held. This is a proven challenge envelope, not a 100-wave chronicle. Reset to try another incident.',
-    };
-  }
-
-  return {
-    title: `Challenge lost: ${mission.title}`,
-    summary: `Jan held ${state.stats.wavesSurvived}/${wavesRequired} challenge waves before the Turnip Box became public evidence.`,
-    prompt: 'Reset and try a sturdier twenty-wave maintenance route.',
-  };
-}
+export const missionLessons: Record<string, string> = {
+  'root-cellar-allegedly': 'Protect the Box while learning each unlocked tool.',
+  'visible-wealth-was-a-mistake': 'Treasury is budget and bait: protect the valuables and the escape route.',
+  'suspicious-floor-technology': 'Fire and rearm traps; intercept Scouts before they disarm the floor.',
+  'municipal-dungeon-rating': 'Guard suspicious evidence and intercept Inspectors before paperwork escapes.',
+  'door-with-aspirations': 'Doors buy time on a redundant route; defend the route after an opener passes.',
+  'known-nuisance': 'Combine guarded bait, traps, Doors, and replacement defenders.',
+  'hold-20': 'Twenty waves require paid maintenance. Challenge survival is separate from lesson evaluation.',
+};

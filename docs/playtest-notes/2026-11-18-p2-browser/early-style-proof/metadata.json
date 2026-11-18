@@ -1,0 +1,26 @@
+{
+  "evidenceType": "early local WIP style-proof screenshot; staged presentation fixture",
+  "capturedAt": "2026-11-17T23:10:02Z",
+  "sourceRevision": null,
+  "dirty": true,
+  "sourceDescription": "Uncommitted artwork before the 2a69495 P2 checkpoint; not a reproducible final-build capture",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "captures": [
+    {
+      "file": "proof-390x844.png",
+      "actualPixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "proof-1440x900.png",
+      "actualPixels": [
+        1440,
+        863
+      ],
+      "limit": "The early desktop screenshot was cropped by the browser window; final visual proof has the full 1440x900 viewport."
+    }
+  ]
+}

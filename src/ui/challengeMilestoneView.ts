@@ -1,4 +1,6 @@
 import { holdTwentyMilestoneForCompletedWave } from '../simulation/holdTwentyChallenge';
+import type { GameState } from '../simulation/state';
+import { createRunEndingView } from './runEndingView';
 import { getMission } from '../simulation/missions';
 
 export type ChallengeMilestoneOverlayView = {
@@ -16,6 +18,7 @@ export type ChallengeMilestoneOverlayInput = {
   missionId: string;
   completedWave: number;
   compact: boolean;
+  state?: GameState;
 };
 
 type StoryRecap = {
@@ -75,7 +78,7 @@ const holdTwentyStoryRecaps: Record<5 | 10 | 15 | 20, { full: StoryRecap; compac
   },
 };
 
-export function createChallengeMilestoneOverlayView({ missionId, completedWave, compact }: ChallengeMilestoneOverlayInput): ChallengeMilestoneOverlayView | null {
+export function createChallengeMilestoneOverlayView({ missionId, completedWave, compact, state }: ChallengeMilestoneOverlayInput): ChallengeMilestoneOverlayView | null {
   if (missionId !== 'hold-20') return null;
   const mission = getMission(missionId);
   const milestone = holdTwentyMilestoneForCompletedWave(completedWave);
@@ -91,8 +94,9 @@ export function createChallengeMilestoneOverlayView({ missionId, completedWave, 
       `World: ${recap.world}`,
       `Jan: ${recap.jan}`,
       `Next: ${recap.next}`,
+      ...(milestone.terminal && state ? [createRunEndingView(state, mission).summary] : []),
     ],
-    buttonLabel: milestone.terminal ? 'RESET AND TRY ANOTHER INCIDENT' : `CONTINUE TO WAVE ${nextWave}`,
+    buttonLabel: milestone.terminal ? 'RESET AND TRY ANOTHER INCIDENT' : `PREPARE FOR WAVE ${nextWave}`,
     terminal: milestone.terminal,
     backdropAlpha: 0.76,
     suppressBackgroundHud: true,

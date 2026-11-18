@@ -15,13 +15,15 @@ export type ModeMessageContext = {
 };
 
 export type MobileCommandCategory = 'build' | 'monsters' | 'info';
-export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'wave' | 'reset';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal';
 
 export type TouchControlAction =
   | { type: 'category'; category: MobileCommandCategory }
   | { type: 'mode'; mode: Mode }
   | { type: 'wave' }
-  | { type: 'reset' };
+  | { type: 'reset' }
+  | { type: 'audio' }
+  | { type: 'goal' };
 
 export type TouchControlView = {
   id: TouchControlId;
@@ -44,7 +46,7 @@ export function toPlacementMode(mode: Mode): PlayerPlacementMode | undefined {
 
 export function isModeUnlocked(mode: Mode, unlockedActions?: readonly MissionUnlockedAction[]): boolean {
   if (!unlockedActions) return true;
-  if (mode === 'pan') return true;
+  if (mode === 'pan' || mode === 'inspect') return true;
   return actionForMode(mode, unlockedActions);
 }
 
@@ -56,6 +58,7 @@ export function createModeMessage(mode: Mode, context: ModeMessageContext): stri
     return `Rat mode: tap dug tiles to station rats (${creatureDefinitions.rat.cost.loot ?? 0} loot). Capacity ${context.creatureCount}/${context.creatureCapacity}.`;
   }
   if (mode === 'pan') return 'Pan mode: drag the map. Pinch or mouse wheel to zoom.';
+  if (mode === 'inspect') return 'Inspect mode: tap a tile to read occupants, health, intent, and structures.';
   if (mode === 'trap') {
     return `Spike trap mode: tap dug tiles to arm traps (${trapDefinitions['spike-trap'].materialCost} materials); tap fired traps to rearm (${trapDefinitions['spike-trap'].resetCost?.materials ?? 0} materials).`;
   }
@@ -70,7 +73,7 @@ export function createModeMessageContext(rooms: RoomGrid, creatureCount: number)
 
 export function inferMobileCommandCategory(mode: Mode): MobileCommandCategory {
   if (mode === 'rat') return 'monsters';
-  if (mode === 'pan') return 'info';
+  if (mode === 'pan' || mode === 'inspect') return 'info';
   return 'build';
 }
 
@@ -107,12 +110,14 @@ export function resolveTouchControlAction(controlId: TouchControlId): TouchContr
   if (controlId === 'build' || controlId === 'monsters' || controlId === 'info') return { type: 'category', category: controlId };
   if (controlId === 'wave') return { type: 'wave' };
   if (controlId === 'reset') return { type: 'reset' };
+  if (controlId === 'audio') return { type: 'audio' };
+  if (controlId === 'goal') return { type: 'goal' };
   return { type: 'mode', mode: controlId };
 }
 
 function createCategoryActions(category: MobileCommandCategory, mode: Mode): TouchControlView[] {
   if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }];
-  if (category === 'info') return [{ id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }];
+  if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
     { id: 'seal', label: 'SEAL', active: mode === 'seal', nextMode: 'seal' },

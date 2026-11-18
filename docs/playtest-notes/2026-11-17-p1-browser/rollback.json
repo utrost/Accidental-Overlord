@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-11-17T18:23:07.039375+00:00",
+  "target": "http://127.0.0.1:5194/overlord/",
+  "localOnly": true,
+  "rollbackArtifact": {
+    "artifactId": "ea4815977a8a6ba09038dc22ecf7ca99b11bfce93f8b1d78211c194a27bb17f9",
+    "build": {
+      "dirty": false,
+      "revision": "8de294c60ef51f82682c6c9b43fb2ccb9e441275",
+      "sourceDate": "2026-11-17T18:16:33.000Z"
+    },
+    "verifiedRequests": 24
+  },
+  "restoredArtifact": {
+    "artifactId": "723ee8d56c9dd2aa67bb4fc9df95a7dd333f09b14d7ecf6b294c0bfcef5f618e",
+    "build": {
+      "dirty": false,
+      "revision": "7ccc04474954b774be971a063caa518db71a6edd",
+      "sourceDate": "2026-11-17T18:21:36.000Z"
+    },
+    "verifiedRequests": 24
+  },
+  "candidateAssetsDuringRollback": [
+    {
+      "path": "assets/index-EbVPZmSV.css",
+      "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-QM-Gfm69.js",
+      "sha256": "693b1a2575c798cfe8cbfcee8a2201614b7ffb49521c5cf660854c75d023a4c3",
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ],
+  "oldAssetsAfterRestore": [
+    {
+      "path": "assets/index-Cif2RpGl.js",
+      "sha256": "ad17e0be63dacd46ac9bd16b3a4dc2b67074711cde0e078dfa4caa7dcc496596",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-EbVPZmSV.css",
+      "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ],
+  "unrelatedLocalRoot": {
+    "path": ".tmp/local-site/index.html",
+    "sha256": "7759d24c70a11e35b0fd7ab8eb6c84db1efdabfcfbb1bfd35fe6ad9ef2ed3700",
+    "unchanged": true
+  }
+}

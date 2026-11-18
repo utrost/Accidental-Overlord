@@ -5,7 +5,7 @@ import { createInitialGameState } from '../simulation/state';
 import { createSceneRunStateForMission } from './sceneState';
 
 describe('Phaser scene mission state adapter', () => {
-  it('hydrates the visual run fields from Mission 1 without changing the current prologue baseline', () => {
+  it('allocates the visual run fields from Mission 1 without changing the current prologue baseline', () => {
     const sceneState = createSceneRunStateForMission('root-cellar-allegedly');
     const baseline = createInitialGameState();
 
@@ -25,8 +25,7 @@ describe('Phaser scene mission state adapter', () => {
       heroesSpawnedThisWave: 0,
       heartHp: baseline.heartHp,
       nextCreatureId: 1,
-      nextHeroId: 1,
-      message: 'Mission 1: dig a path, place one rat, then start the first confused Fighter wave.',
+      message: 'Mission 1: station a Rat, then confirm WAVE twice.',
     });
     expect(sceneState?.heroes).toEqual([]);
     expect(sceneState?.creatures).toEqual([]);
@@ -36,7 +35,7 @@ describe('Phaser scene mission state adapter', () => {
   it('keeps Mission 1 identity visible in the first active banner after the selector', () => {
     expect(createSceneRunStateForMission(rootCellarAllegedlyMission.id)).toMatchObject({
       missionId: 'root-cellar-allegedly',
-      message: 'Mission 1: dig a path, place one rat, then start the first confused Fighter wave.',
+      message: 'Mission 1: station a Rat, then confirm WAVE twice.',
     });
   });
 
@@ -44,19 +43,19 @@ describe('Phaser scene mission state adapter', () => {
     expect(createSceneRunStateForMission('missing-mission')).toBeNull();
   });
 
-  it('hydrates a Mission 2 first-step banner about Treasury bait', () => {
+  it('allocates a Mission 2 first-step banner about Treasury bait', () => {
     expect(createSceneRunStateForMission(visibleWealthWasAMistakeMission.id)).toMatchObject({
       missionId: 'visible-wealth-was-a-mistake',
       resources: { loot: 20, materials: 4, rumor: 4 },
-      message: 'Mission 2: build a reachable Treasury, guard the shiny mistake, then start wave 1.',
+      message: 'Mission 2: build Treasury and guard the valuables.',
     });
   });
 
-  it('hydrates a Mission 3 first-step banner about traps and Scouts', () => {
+  it('allocates a Mission 3 first-step banner about traps and Scouts', () => {
     expect(createSceneRunStateForMission(suspiciousFloorTechnologyMission.id)).toMatchObject({
       missionId: 'suspicious-floor-technology',
       resources: { loot: 18, materials: 7, rumor: 6 },
-      message: 'Mission 3: arm a Spike Trap on the route, keep a rat nearby, then rearm after it fires.',
+      message: 'Mission 3: trap the route; rearm after it fires.',
     });
   });
 });

@@ -314,7 +314,7 @@ describe('mission registry', () => {
       chapter: 'challenge',
       status: 'playable',
       targetDurationMinutes: { min: 20, max: 35 },
-      startingLayout: 'chapter-one-finale-cellar',
+      startingLayout: 'maintenance-cellar',
       startingResources: { loot: 24, materials: 12, rumor: 14 },
       initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
       wavePlan: { kind: 'hold-20-escalation', waves: holdTwentyWaveNumbers },

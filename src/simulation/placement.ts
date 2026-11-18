@@ -6,13 +6,14 @@ import {
   HERO_ENTRY,
   GUARD_ZONE_MATERIAL_COST,
   canPlaceRat,
-  findPath,
   inBounds,
   type RoomKind,
   type TrapKind,
 } from '../gameLogic';
 import type { GameCommand } from './events';
 import type { CreatureKind, GameState } from './state';
+import { findGridPath } from './pathfinding';
+import { findHeroPath } from './entityRules';
 
 export type PlacementCommand = Extract<
   GameCommand,
@@ -27,6 +28,7 @@ export type PlacementCommand = Extract<
 >;
 
 export type PlacementFailureReason =
+  | 'locked-action'
   | 'terminal-phase'
   | 'not-prep-phase'
   | 'out-of-bounds'
@@ -50,6 +52,7 @@ export type PlacementFailureReason =
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
 
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
+  'locked-action': 'That tool is not available in this mission yet.',
   'terminal-phase': 'The run is over. Press C or RESET before changing the cellar.',
   'not-prep-phase': 'Can only seal corridors between waves.',
   'out-of-bounds': 'Outside the dungeon grid.',
@@ -73,6 +76,28 @@ export const placementFailureMessages: Record<PlacementFailureReason, string> = 
 
 export const SEAL_MATERIAL_COST = 2;
 export const DOOR_MATERIAL_COST = 2;
+
+export type TileOverlay = 'door' | 'room' | 'trap' | 'guard-zone';
+/** Rooms, traps and territory may overlap; a Door owns a plain corridor. */
+export const overlayCompatibility: Record<TileOverlay, readonly TileOverlay[]> = {
+  door: [], room: ['trap', 'guard-zone'], trap: ['room', 'guard-zone'], 'guard-zone': ['room', 'trap'],
+};
+
+function validateOverlayCompatibility(state: GameState, command: PlacementCommand): PlacementResult {
+  const candidate: TileOverlay | null = command.type === 'place-door' ? 'door'
+    : command.type === 'place-room' ? 'room' : command.type === 'place-trap' ? 'trap'
+      : command.type === 'place-guard-zone' ? 'guard-zone' : null;
+  if (!candidate) return { ok: true };
+  const { row, col } = command;
+  const occupied: [TileOverlay, boolean, PlacementFailureReason][] = [
+    ['door', Boolean(state.doors[row][col]), 'door-already-present'],
+    ['room', Boolean(state.rooms[row][col]), 'room-already-present'],
+    ['trap', Boolean(state.traps[row][col]), 'trap-already-present'],
+    ['guard-zone', Boolean(state.guardZones[row][col]), 'guard-zone-already-present'],
+  ];
+  const conflict = occupied.find(([kind, present]) => present && !overlayCompatibility[candidate].includes(kind));
+  return conflict ? fail(conflict[2]) : { ok: true };
+}
 
 export function describePlacementFailure(reason: PlacementFailureReason): string {
   return placementFailureMessages[reason];
@@ -99,6 +124,8 @@ export function validatePlacement(state: GameState, command: PlacementCommand): 
   if (command.type === 'place-creature') return validateCreatureTerrainAndCost(state, command.row, command.col, command.creature);
   if (state.tiles[command.row][command.col].kind === 'heart') return fail('heart-tile');
   if (state.tiles[command.row][command.col].kind !== 'dug') return fail('not-dug');
+  const compatibility = validateOverlayCompatibility(state, command);
+  if (!compatibility.ok) return compatibility;
 
   if (command.type === 'place-room') return validateRoom(state, command.row, command.col, command.room);
   if (command.type === 'place-guard-zone') return validateGuardZone(state, command.row, command.col);
@@ -125,14 +152,23 @@ function validateSeal(state: GameState, row: number, col: number): PlacementResu
   if (state.creatures.some(creature => creature.row === row && creature.col === col)) return fail('creature-already-present');
   if (state.heroes.some(hero => hero.row === row && hero.col === col)) return fail('creature-already-present');
   if (state.resources.materials < SEAL_MATERIAL_COST) return fail('insufficient-materials');
-  if (!turnipRouteRemainsOpen(state, row, col)) return fail('turnip-route-blocked');
+  if (!turnipRouteRemainsOpen(state, row, col, 'seal')) return fail('turnip-route-blocked');
   return { ok: true };
 }
 
-function turnipRouteRemainsOpen(state: GameState, sealedRow: number, sealedCol: number): boolean {
-  const tiles = state.tiles.map(row => row.map(tile => ({ ...tile })));
-  tiles[sealedRow][sealedCol].kind = 'rock';
-  return findPath(tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col).length > 0;
+function turnipRouteRemainsOpen(state: GameState, row: number, col: number, edit: 'seal' | 'door'): boolean {
+  const tiles = state.tiles.map(line => line.map(tile => ({ ...tile })));
+  const doors = state.doors.map(line => line.map(door => door ? { ...door } : null));
+  if (edit === 'seal') tiles[row][col].kind = 'rock';
+  else doors[row][col] = { state: 'closed' };
+  // The permanent ordinary route must survive every Door closing at wave end.
+  const hasPermanentRoute = findGridPath({
+    start: HERO_ENTRY, goal: HEART, rows: tiles.length, cols: tiles[0].length,
+    isPassable: point => tiles[point.row][point.col].kind !== 'rock' && !doors[point.row]?.[point.col],
+  }).length > 0;
+  // Active heroes use the actual open/closed states and their own opener ability.
+  // Doors only close after all heroes have left, so an open crossing is safe now.
+  return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, HERO_ENTRY).length > 0);
 }
 
 function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
@@ -170,14 +206,8 @@ function validateDoor(state: GameState, row: number, col: number): PlacementResu
   if (state.creatures.some(creature => creature.row === row && creature.col === col)) return fail('creature-already-present');
   if (state.heroes.some(hero => hero.row === row && hero.col === col)) return fail('creature-already-present');
   if (state.resources.materials < DOOR_MATERIAL_COST) return fail('insufficient-materials');
-  if (!turnipRouteRemainsOpenWithDoor(state, row, col)) return fail('turnip-route-blocked');
+  if (!turnipRouteRemainsOpen(state, row, col, 'door')) return fail('turnip-route-blocked');
   return { ok: true };
-}
-
-function turnipRouteRemainsOpenWithDoor(state: GameState, doorRow: number, doorCol: number): boolean {
-  const tiles = state.tiles.map(row => row.map(tile => ({ ...tile })));
-  tiles[doorRow][doorCol].kind = 'rock';
-  return findPath(tiles, HERO_ENTRY.row, HERO_ENTRY.col, HEART.row, HEART.col).length > 0;
 }
 
 function validateTrap(state: GameState, row: number, col: number, trap: TrapKind): PlacementResult {

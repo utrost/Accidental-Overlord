@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../simulation/state';
-import { createPlayerPlacementCommand, describePlayerPlacementResult } from './playerPlacementCommand';
+import { applyPlayerPlacementCommand, createPlayerPlacementCommand, describePlayerPlacementResult } from './playerPlacementCommand';
+import { createGameStateForMission, getMission, resolveMissionUnlockedActions, resolveRunUnlockedActions, rootCellarAllegedlyMission } from '../simulation/missions';
 
 describe('player placement command view-model', () => {
+  it('rejects locked placement and rearming at execution without changing the run', () => {
+    const mission = getMission('visible-wealth-was-a-mistake')!;
+    const state = createGameStateForMission(mission.id)!;
+    state.resources.materials = 20;
+    state.traps[0][3] = { kind: 'spike-trap', usesRemaining: 0 };
+    const before = structuredClone(state);
+    const actions = resolveMissionUnlockedActions(mission, 0);
+    for (const command of [
+      { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' },
+      { type: 'rearm-trap', row: 0, col: 3 },
+      { type: 'place-room', row: 0, col: 5, room: 'lair' },
+    ] as const) {
+      expect(applyPlayerPlacementCommand(state, command, actions)).toMatchObject({ ok: false, reason: 'locked-action' });
+    }
+    expect(state).toEqual(before);
+    expect(applyPlayerPlacementCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }, actions).ok).toBe(true);
+  });
   it('maps every player placement mode to one shared placement command shape', () => {
     const state = createInitialGameState();
     const tile = { row: 0, col: 1 };
@@ -33,4 +51,17 @@ describe('player placement command view-model', () => {
     expect(describePlayerPlacementResult(state, { type: 'place-creature', row: 0, col: 1, creature: 'rat' }, { ok: false, reason: 'rat-capacity-full', message: 'Need more lair space before stationing another rat.', events: [] }))
       .toBe('Need more lair space. Rats: 0/2.');
   });
+  it('keeps Treasury locked during the second lesson until that wave completes', () => {
+    const state = createInitialGameState();
+    state.resources.materials = 20;
+    state.wave = 2;
+    state.phase = 'wave-active';
+    state.stats.wavesSurvived = 1;
+    const command = { type: 'place-room' as const, room: 'treasury' as const, row: 0, col: 3 };
+    expect(applyPlayerPlacementCommand(state, command, resolveRunUnlockedActions(rootCellarAllegedlyMission, state))).toMatchObject({ ok: false, reason: 'locked-action' });
+    state.phase = 'wave-complete';
+    state.stats.wavesSurvived = 2;
+    expect(applyPlayerPlacementCommand(state, command, resolveRunUnlockedActions(rootCellarAllegedlyMission, state))).toMatchObject({ ok: true });
+  });
+
 });

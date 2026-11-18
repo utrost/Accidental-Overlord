@@ -1,0 +1,22 @@
+{
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "dirty": false,
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
+  "filesCompared": 11,
+  "byteIdentical": true,
+  "first": ".tmp/releases/p2-release",
+  "second": ".tmp/releases/p2-release-repeat",
+  "fileHashes": {
+    "assets/index-DxCoEM0D.js": "cccaa6b366f2868d78514a9c9cb27972e5816dced23dfe7e736b7dc057e7c052",
+    "assets/index-EbVPZmSV.css": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
+    "assets/oga/CREDITS.md": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+    "assets/oga/cave-extras/hole01.png": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+    "assets/oga/dark-ruins/ruin-corner-10.png": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+    "assets/oga/iso-parts/boxes01.png": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+    "assets/oga/iso-parts/chest01.png": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+    "assets/oga/iso-parts/mushroom01.png": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+    "assets/oga/iso-parts/rocks01.png": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+    "index.html": "41f124a43dc877d25e58367ce989cc946e940a4ab016fa0a1ad16c1debfa6bef",
+    "version.json": "68f10db476919b292567af487735d53f6d326ef769482b20e919629ddcf05c07"
+  }
+}

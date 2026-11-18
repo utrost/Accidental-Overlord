@@ -67,7 +67,7 @@ describe('updateSimulation', () => {
     expect(state.resources.loot).toBe(balance.initialResources.loot + 3);
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 2);
     expect(state.stats.heroesDefeated).toBe(1);
-    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'rat swarm' });
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'rat swarm', heroKind: 'fighter', wasEscaping: false });
   });
 
   it('uses goblin content stats when a goblin attacks a hero', () => {
@@ -117,7 +117,7 @@ describe('updateSimulation', () => {
     const events = updateSimulation(state, 0);
 
     expect(state.creatures).toEqual([]);
-    expect(state.stats.ratsLost).toBe(0);
+    expect(state.stats.ratsLost).toBe(1);
     expect(events).toContainEqual({ type: 'creature-lost', creatureId: 'goblin-1' });
   });
 
@@ -183,7 +183,7 @@ describe('updateSimulation', () => {
     const events = updateSimulation(state, 1);
 
     expect(state.heroes).toEqual([]);
-    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Goblin Stabber ambush' });
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Goblin Stabber ambush', heroKind: 'fighter', wasEscaping: false });
   });
 
   it('emits a guard-ambush feedback event at the hero tile when the goblin bonus applies', () => {
@@ -285,7 +285,7 @@ describe('updateSimulation', () => {
     expect(state.heroes).toEqual([]);
     expect(state.stats.heroesDefeated).toBe(1);
     expect(state.resources.loot).toBe(balance.initialResources.loot);
-    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Spike Trap' });
+    expect(events).toContainEqual({ type: 'hero-defeated', heroId: 'hero-1', cause: 'Spike Trap', heroKind: 'fighter', wasEscaping: false });
   });
 
   it('lets a thief steal loot from a Treasury tile and switch to escape objective', () => {

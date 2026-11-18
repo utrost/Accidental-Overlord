@@ -1,5 +1,6 @@
 # Next 20 Slices Roadmap
 
+Historical slice sequence; it is not an active parallel roadmap. Use the [active roadmap](roadmap.md) and [current prototype](current-prototype.md) for current implementation and evidence.
 Date: 2026-08-09
 
 This document turns the broad roadmap into roughly twenty small implementation slices. Each slice should be implemented as a focused TDD change, preferably one commit, with docs updated in the same commit when player-facing behavior changes.

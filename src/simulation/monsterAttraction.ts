@@ -1,5 +1,6 @@
 import { creatureDefinitions } from '../content/creatures';
-import { getGuardZoneForPoint, getNearestGuardZone, getRatCapacity, type GridPoint, type RoomGrid, type RoomKind } from '../gameLogic';
+import { getGuardZoneForPoint, getRatCapacity, type GridPoint, type RoomGrid, type RoomKind } from '../gameLogic';
+import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import type { SimEvent } from './events';
 import type { CreatureKind, CreatureState, GameState } from './state';
 
@@ -37,8 +38,10 @@ type AttractionFactors = {
 export function createMonsterAttractionView(state: GameState): MonsterAttractionView {
   const factors = calculateAttractionFactors(state);
   const score = visibleAttractionScore(factors);
-  const potentialKinds = createAvailablePotentialArrivalKinds(state, factors, score);
-  const arrivalText = potentialKinds.length > 0
+  const terminal = state.phase === 'run-won' || state.phase === 'game-over';
+  const forecastState = state.phase === 'preparing' || state.phase === 'wave-complete' ? { ...state, wave: state.wave + 1 } : state;
+  const potentialKinds = terminal ? [] : createAvailablePotentialArrivalKinds(forecastState, factors, score);
+  const arrivalText = terminal ? 'run complete; no further passive arrivals' : potentialKinds.length > 0
     ? `can attract ${formatCreatureCounts(potentialKinds)} after a wave if capacity and Lair space are open`
     : score >= ATTRACTION_PER_RAT
       ? 'no passive arrivals available; open Lair beds, capacity, or guarded Lair space first'
@@ -53,6 +56,7 @@ export function createMonsterAttractionView(state: GameState): MonsterAttraction
 }
 
 export function attractMonstersAfterWave(state: GameState, options: MonsterAttractionOptions = {}): MonsterAttractionResult {
+  if (state.phase === 'run-won' || state.phase === 'game-over') return { attracted: 0, message: 'Run complete; no further passive arrivals.', events: [] };
   const factors = calculateAttractionFactors(state);
   const score = visibleAttractionScore(factors);
   const arrivalKinds = createPotentialArrivalKinds(state, factors, score);
@@ -102,11 +106,15 @@ function createAvailablePotentialArrivalKinds(state: GameState, factors: Attract
   const openCapacity = Math.max(0, getRatCapacity(state.rooms) - state.creatures.length);
   const freeLairTiles = getFreeLairTiles(state);
   const available: CreatureKind[] = [];
+  const previewState = { ...state, creatures: [...state.creatures] };
 
   for (const kind of createPotentialArrivalKinds(state, factors, score)) {
     if (available.length >= openCapacity) break;
     const claimed = claimLairTileFor(kind, state, freeLairTiles);
-    if (claimed) available.push(kind);
+    if (claimed) {
+      previewState.creatures.push(createAttractedCreature(previewState, kind, claimed, 'preview'));
+      available.push(kind);
+    }
   }
 
   return available;
@@ -139,7 +147,7 @@ function calculateAttractionFactors(state: GameState): AttractionFactors {
 
 function createAttractedCreature(state: GameState, kind: CreatureKind, at: GridPoint, idPrefix: string): CreatureState {
   const definition = creatureDefinitions[kind];
-  const home = getGuardZoneForPoint(state.guardZones, at) ?? getNearestGuardZone(state.guardZones, at) ?? undefined;
+  const home = chooseAssignableGuardZone(state, at).zone ?? undefined;
   return {
     id: `${idPrefix}-${state.creatures.length + 1}`,
     kind,

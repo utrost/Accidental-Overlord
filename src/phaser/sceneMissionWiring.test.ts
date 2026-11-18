@@ -1,40 +1,42 @@
 import { describe, expect, it } from 'vitest';
-import mainSource from '../main.ts?raw';
+import { createSceneRunStateForMission } from './sceneState';
+import { createRuntimeClock, startRuntimeWave, runtimeOptionsForMission } from '../simulation/runtime';
+import { createGameStateForMission, getMission } from '../simulation/missions';
+import { createHudLines } from '../ui/hudView';
+import { createChallengeMilestoneOverlayView } from '../ui/challengeMilestoneView';
 
-describe('GameScene mission wiring', () => {
-  it('uses the mission wave-plan adapter instead of hardcoding tutorial waves in the Phaser scene', () => {
-    const main = mainSource;
-
-    expect(main).toContain("from './simulation/missions'");
-    expect(main).toContain('createMissionWavePlan');
-    expect(main).not.toContain("from './simulation/tutorialWavePlan'");
-    expect(main).not.toContain('createTutorialWavePlan(this.wave)');
+describe('scene mission flow contracts', () => {
+  it('selects fresh mission resources and collections after an unrestricted run', () => {
+    const old = createSceneRunStateForMission('known-nuisance')!;
+    old.resources.loot = 0;
+    old.wave = 5;
+    old.doors[0][1] = { state: 'open' };
+    const selected = createSceneRunStateForMission('suspicious-floor-technology')!;
+    expect(selected.missionId).toBe('suspicious-floor-technology');
+    expect(selected.wave).toBe(0);
+    expect(selected.resources).toEqual(getMission(selected.missionId)!.startingResources);
+    expect(selected.doors.flat().some(Boolean)).toBe(false);
   });
 
-  it('starts and waves from the selected active mission instead of the default constant', () => {
-    const main = mainSource;
-
-    expect(main).toContain('private loadActiveMissionState(missionId = ACTIVE_MISSION_ID)');
-    expect(main).toContain('createSceneRunStateForMission(missionId)');
-    expect(main).toContain('private startSelectedMission(missionId: string)');
-    expect(main).toContain('getMission(this.activeMissionId)');
-    expect(main).not.toContain('getMission(ACTIVE_MISSION_ID)');
+  it('shows the selected finale roster before starting that same runtime plan', () => {
+    const mission = getMission('known-nuisance')!;
+    const state = createGameStateForMission(mission.id)!;
+    const hud = createHudLines({ state, mission, mode: 'dig', compact: true, condensed: true }).join('\n');
+    const plan = startRuntimeWave(state, createRuntimeClock(), mission)!;
+    expect(hud).toContain('Next wave 2: F1 T1');
+    expect(plan.heroKinds).toEqual(['fighter', 'thief']);
   });
 
-  it('passes the active mission into renderer-free HUD and terminal-card copy', () => {
-    const main = mainSource;
-
-    expect(main).toContain('createHudLines({ state, mode: this.mode, compact, audioSettings: this.audioSettings, mission: this.currentMission() })');
-    expect(main).toContain('createTitleOverlayView({ phase: this.phase, started: action === \'reset\', compact, missions: playableMissionDefinitions(), mission: this.currentMission() })');
-    expect(main).toContain('private currentMission()');
+  it('sets mission victory thresholds independently of the prologue', () => {
+    expect(runtimeOptionsForMission(getMission('visible-wealth-was-a-mistake'))).toMatchObject({ winWave: 4 });
+    expect(runtimeOptionsForMission(getMission('known-nuisance'))).toMatchObject({ winWave: 5 });
+    expect(runtimeOptionsForMission(getMission('hold-20'))).toMatchObject({ winWave: 20 });
   });
 
-  it('uses mission runtime win waves and challenge milestone overlays in the Phaser scene', () => {
-    const main = mainSource;
-
-    expect(main).toContain('updateSimulation(state, deltaMs / 1000, activeMission ? {');
-    expect(main).toContain('winWave: activeMission.winCondition.wavesRequired');
-    expect(main).toContain('createChallengeMilestoneOverlayView');
-    expect(main).toContain('showChallengeMilestoneOverlayIfReady(events)');
+  it('returns only challenge milestone cards, with preparation before the next wave', () => {
+    const input = { missionId: 'hold-20', completedWave: 5, compact: true };
+    expect(createChallengeMilestoneOverlayView(input)?.buttonLabel).toBe('PREPARE FOR WAVE 6');
+    expect(createChallengeMilestoneOverlayView({ ...input, missionId: 'known-nuisance' })).toBeNull();
+    expect(createChallengeMilestoneOverlayView({ ...input, completedWave: 6 })).toBeNull();
   });
 });

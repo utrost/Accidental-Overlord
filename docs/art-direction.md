@@ -1,85 +1,11 @@
 # Art and Experience Direction
 
-## Visual goal
+The implemented November 2026 family is an original rural tabletop cellar drawn in Phaser vector code. The source of truth for palette, scale, light, shapes, workflow, and provenance is the [rural visual specification](p2-visual-style.md). [Earlier visual ambitions](history/archived-2026-11-18-art-direction.md) are preserved as history.
 
-Readable low-poly isometric toybox first, atmospheric dungeon later.
+The world should read as a farmer's storage space acquiring unwanted infrastructure: warm earth, broad cool rock, rough timber, straw beds, sacks/coins, recognizably leafy turnips, and awkward defenders. Intruders share a cool village identity; inhabitants have purple territory/body accents and distinct animal/green Goblin silhouettes. Humor comes from objects and readable intent, not tiny decorative text.
 
-The project should not chase polished art before the mechanics work. The right early look is a charming low-poly board-game prototype: clean isometric tiles, strong silhouettes, clear colors, and tiny expressive entities.
+Terrain, entry, Box, rooms, all hero roles, Rats/Goblins, Doors/traps/Guard territory now use the same source family. Closed/open Doors and raised/fired spikes differ by geometry; occupancy changes bedding. Connected room boundaries leave corridor openings. Role letters, health bars, and inspection support the silhouettes at phone zoom. Effects stay brief and bounded so occupied tiles and routes remain visible.
 
-See [Low-Poly Aesthetic Design](low-poly-aesthetic.md) for the detailed visual language, palette, shape rules, and first visual spike.
+`ruralArt.ts` contains editable source shapes. `DungeonRenderer` and `EntityRenderer` isolate asset/lifetime changes. No external raster pack is needed, and the active world no longer loads the old OpenGameArt placeholders. Retained third-party files keep their attribution; the new art claims no third-party license. The repository currently has no general LICENSE file, so ownership/provenance is recorded without inventing a redistribution license grant.
 
-Current implemented visual spike: generated low-poly-inspired tile facets for rock, dug earth, and the Turnip Box. This is deliberately not a final asset replacement; it proves broad shaded planes can add toybox depth while keeping route/path overlays readable.
-
-## Style pillars
-
-### Legible chaos
-
-Combat can become busy, but the player must always understand:
-
-- Where the Turnip Box Heart is.
-- Where heroes are going.
-- Which creatures are fighting, idle, fleeing, or dead.
-- Which rooms are active.
-- Why a path is blocked or attractive.
-
-### Rural absurdity
-
-This is not generic hell-lord fantasy. The farmer origin should remain visible:
-
-- Root cellar materials.
-- Turnips, crates, tools, fences, drainage ditches.
-- Repurposed farm structures becoming dungeon infrastructure.
-- Monsters living among practical agricultural clutter.
-
-### Cozy menace
-
-The dungeon should feel weirdly domestic:
-
-- Straw bedding in lairs.
-- Treasury as buried jars, sacks, and hero junk.
-- Warning signs written like farm notices.
-- Monsters treated as difficult livestock.
-
-## Early prototype palette
-
-- Rock: dark purple/charcoal.
-- Dug earth: warm brown.
-- Heart / turnip box: red/orange cellar core with visible pale turnips/crate silhouette.
-- Heroes: bright blue/cyan.
-- Defenders: purple/magenta.
-- Gold/greed: warm yellow.
-
-This palette already works in the greybox because factions are obvious.
-
-## Entity readability
-
-Use shape language before detailed sprites:
-
-- Heroes: blue/cyan role markers; the current greybox uses compact `F`/`T`/`S` labels while art is placeholder.
-- Rats: small purple clusters.
-- Bruisers: large blocky silhouettes.
-- Supports: ring/halo markers.
-- Workers: small neutral shapes carrying tools.
-
-## UI tone
-
-The UI can carry a lot of character without art burden:
-
-- Greed titles: "Suspicious Cellar", "Known Nuisance", "Royal Concern", "Illegitimate Barony".
-- Wave messages as rumor snippets.
-- Tooltips written in farmer logic.
-- End-run summary as official complaint or tavern rumor.
-
-## Audio direction
-
-Current implemented audio spike: `src/phaser/audioPresenter.ts` maps tiny generated WebAudio oscillator cues to dig, wave start, trap/disarm, steal, and ending moments. The decision is **go for generated cues** rather than asset churn: no downloaded sound pack, no license burden, and no ambient loop yet. Audio stays muted until the title card is dismissed so browser autoplay rules are respected, and `M` toggles generated cues after start with HUD `Audio: ON/OFF` feedback.
-
-Later audio direction:
-
-- Muted cellar ambience.
-- Digging as earthy thumps.
-- Rats as comic skittering.
-- Heroes as muffled overconfident barks.
-- Greed threshold as distant rumor/town-bell sounds.
-
-No broader sound design is needed until the loop survives playtesting.
+Proof is checked on phone/desktop browser viewports before family expansion, then revisited in mixed scenes and grayscale. Browser screenshots establish visual layout only. Physical-phone and fresh-player recognition require the [pending study](chapter-1-device-study.md).

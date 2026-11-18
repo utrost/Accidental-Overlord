@@ -1,423 +1,151 @@
-import { applyGameCommand, type CommandResult } from './commands';
-import { applyDocumentedFirstWaveRecipe } from './firstWaveRecipe';
+import { applyGameCommand, type CommandOptions, type CommandResult } from './commands';
+import type { PlacementCommand } from './placement';
 import type { GameState } from './state';
+import { getRatCapacity } from '../gameLogic';
 
-export type PlaytestRecipeId =
-  | 'undefended'
-  | 'first-wave-recipe'
-  | 'staged-defense'
-  | 'trap-heavy'
-  | 'treasury-heavy'
-  | 'visible-wealth-undefended'
-  | 'visible-wealth-guarded'
-  | 'suspicious-floor-success'
-  | 'suspicious-floor-ignored-rearm'
-  | 'municipal-rating-intercepted'
-  | 'municipal-rating-paperwork-escaped'
-  | 'door-delay-success'
-  | 'door-delay-no-door-control'
-  | 'known-nuisance-success'
-  | 'known-nuisance-neglected-paperwork'
-  | 'hold-20-staged-proof'
-  | 'hold-20-neglected-control';
-
+export type RecipeExecutor = (command: PlacementCommand, options?: CommandOptions) => CommandResult;
 export type PlaytestRecipe = {
-  id: PlaytestRecipeId;
+  id: string;
   missionId?: string;
   label: string;
   purpose: string;
-  setup: (state: GameState) => CommandResult[];
-  afterWave?: (state: GameState, wave: number) => CommandResult[];
-  runWhilePlanned?: boolean;
+  evidenceKind: 'player-replay';
+  expected: 'win' | 'control';
+  setup: (state: GameState, execute: RecipeExecutor) => CommandResult[];
+  afterWave?: (state: GameState, wave: number, execute: RecipeExecutor) => CommandResult[];
   maxWaves?: number;
 };
 
+const rat = (row: number, col: number): PlacementCommand => ({ type: 'place-creature', row, col, creature: 'rat' });
+const dig = (row: number, col: number): PlacementCommand => ({ type: 'dig', row, col });
+const trap = (row: number, col: number): PlacementCommand => ({ type: 'place-trap', row, col, trap: 'spike-trap' });
+const room = (row: number, col: number, kind: 'treasury' | 'lair'): PlacementCommand => ({ type: 'place-room', row, col, room: kind });
+const guard = (row: number, col: number): PlacementCommand => ({ type: 'place-guard-zone', row, col });
+const door = (row: number, col: number): PlacementCommand => ({ type: 'place-door', row, col });
+const executeAll = (execute: RecipeExecutor, commands: PlacementCommand[]) => commands.map(command => execute(command));
+
+const firstWave = [rat(0, 4), dig(1, 4), dig(1, 5), rat(1, 5)];
+const doorBypass = [dig(1, 0), dig(1, 1), dig(1, 2), door(0, 1)];
+const finaleSetup = [...doorBypass, trap(0, 2), trap(0, 4), guard(0, 5), room(0, 6, 'treasury'), room(0, 7, 'lair'), room(0, 8, 'lair'), rat(0, 5), rat(0, 6), rat(0, 7), rat(0, 8)];
+
 export const playtestRecipes: PlaytestRecipe[] = [
+  recipe('undefended', 'Undefended baseline', 'No defense: the first Fighter must destroy the Box.', [], 'control'),
+  recipe('first-wave-recipe', 'First-wave recipe only', 'Legal onboarding: two rats and two adjacent digs, with no locked Guard Zone.', firstWave),
   {
-    id: 'undefended',
-    label: 'Undefended baseline',
-    purpose: 'Bad-layout control: proves the harness detects an obvious loss.',
-    setup: () => [],
-  },
-  {
-    id: 'first-wave-recipe',
-    label: 'First-wave recipe only',
-    purpose: 'Onboarding baseline: follows the player-guide recipe and then stops adding help.',
-    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
-  },
-  {
-    id: 'staged-defense',
-    label: 'Staged defense',
-    purpose: 'Solo-tuning baseline: player-guide wave 1, then staged Lair, trap, rat, route-depth, and final-hold reinforcement upgrades.',
-    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
-    afterWave: (state, wave) => {
-      if (wave === 1) return applyPostWaveDefenseUpgrade(state);
-      if (wave === 2) return applySecondPostWaveDefenseUpgrade(state);
-      if (wave === 3) return applyThirdPostWaveDefenseUpgrade(state);
-      if (wave === 4) return applyFourthPostWaveDefenseUpgrade(state);
-      return [];
+    ...recipe('staged-defense', 'Staged defense', 'Add each teaching tool only after its prologue unlock.', firstWave),
+    afterWave: (state, wave, execute) => {
+      const upgrades: Record<number, PlacementCommand[]> = {
+        1: [dig(1, 6)],
+        2: [room(0, 7, 'treasury')],
+        3: [dig(2, 5), dig(2, 6), room(1, 4, 'lair'), room(1, 5, 'lair')],
+        4: [dig(1, 7), trap(0, 2), trap(0, 6)],
+        5: doorBypass,
+      };
+      return [...executeAll(execute, upgrades[wave] ?? []), ...rearmFired(state, execute), ...replaceDefenders(state, execute, [[0, 4], [1, 5], [0, 5], [0, 8]])];
     },
   },
   {
-    id: 'trap-heavy',
-    label: 'Trap-heavy baseline',
-    purpose: 'Alternative tuning recipe: invests the first upgrade into redundant Spike Traps before adding treasure bait.',
-    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
-    afterWave: (state, wave) => (wave === 1 ? applyTrapHeavyUpgrade(state) : []),
+    ...recipe('trap-heavy', 'Trap-heavy baseline', 'Wait for the trap unlock, then maintain two defended route traps.', firstWave),
+    afterWave: (state, wave, execute) => [...executeAll(execute, wave === 4 ? [trap(0, 2), trap(0, 6)] : []), ...(wave >= 4 ? rearmFired(state, execute) : [])],
   },
   {
-    id: 'treasury-heavy',
-    label: 'Treasury-heavy baseline',
-    purpose: 'Greedy tuning recipe: adds reachable Treasury pressure early so thief targeting remains visible in reports.',
-    setup: state => applyDocumentedFirstWaveRecipe(state).steps,
-    afterWave: (state, wave) => (wave === 1 ? applyTreasuryHeavyUpgrade(state) : []),
+    ...recipe('treasury-heavy', 'Treasury-heavy baseline', 'Use legal digging to fund two Treasury tiles after the Treasury unlock.', firstWave),
+    afterWave: (_state, wave, execute) => executeAll(execute, wave === 1 ? [dig(1, 6)] : wave === 2 ? [room(0, 6, 'treasury'), room(0, 7, 'treasury')] : []),
   },
+  recipe('visible-wealth-undefended', 'Mission 2 undefended Treasury', 'Defend the Box but leave the Treasury and escape route exposed.', [room(0, 6, 'treasury'), rat(10, 9)], 'control', 'visible-wealth-was-a-mistake'),
+  recipe('visible-wealth-guarded', 'Mission 2 guarded Treasury', 'Defend reachable Treasury bait with two nearby rats.', [room(0, 6, 'treasury'), rat(0, 5), rat(0, 7)], 'win', 'visible-wealth-was-a-mistake'),
   {
-    id: 'visible-wealth-undefended',
-    missionId: 'visible-wealth-was-a-mistake',
-    label: 'Mission 2 undefended Treasury',
-    purpose: 'Mission 2 bad-layout control: visible wealth draws a Thief who can steal and escape when Jan leaves the chest unguarded.',
-    setup: state => applyVisibleWealthUndefendedSetup(state),
+    ...recipe('suspicious-floor-success', 'Mission 3 trap-and-rearm success', 'Guard two route traps and pay to rearm only fired traps.', [trap(0, 2), trap(0, 4), rat(0, 3), rat(0, 5)], 'win', 'suspicious-floor-technology'),
+    afterWave: (state, _wave, execute) => rearmFired(state, execute),
   },
+  recipe('suspicious-floor-ignored-rearm', 'Mission 3 ignored rearm control', 'The first Fighter consumes the route trap; the side trap remains exposed to Scouts. No wave or trap-state injection.', [trap(0, 2), dig(1, 2), trap(1, 2), rat(10, 9)], 'control', 'suspicious-floor-technology'),
+  recipe('municipal-rating-intercepted', 'Mission 4 evidence-defense success', 'Defend entry-side evidence with two rats at a widened junction; stop Inspectors before paperwork escapes.', [trap(0, 1), dig(1, 1), rat(0, 2), rat(1, 1)], 'win', 'municipal-dungeon-rating'),
+  // Station before creating the distant evidence post, so the Rat remains at the Box.
+  // The reverse order assigns a long home walk whose starting position depends on UI delays.
+  recipe('municipal-rating-paperwork-escaped', 'Mission 4 paperwork escape control', 'Station a Box defender before building distant, unguarded evidence.', [rat(10, 9), guard(0, 2)], 'control', 'municipal-dungeon-rating'),
   {
-    id: 'visible-wealth-guarded',
-    missionId: 'visible-wealth-was-a-mistake',
-    label: 'Mission 2 guarded Treasury',
-    purpose: 'Mission 2 success baseline: place visible wealth with rats on the route and survive the short Treasury incident.',
-    setup: state => applyVisibleWealthGuardedSetup(state),
+    ...recipe('door-delay-success', 'Mission 5 Door delay success', 'Build a legal bypass and Door, then replace lost defenders between waves.', [door(0, 1), rat(0, 4), rat(0, 5)], 'win', 'door-with-aspirations'),
+    afterWave: (state, _wave, execute) => replaceDefenders(state, execute, [[0, 4], [0, 5], [0, 6], [0, 7]]),
   },
+  recipe('door-delay-no-door-control', 'Mission 5 no-Door control', 'One rat and no Door expose unmaintained route pressure; this is a weak-defense control, not an isolated Door efficacy comparison.', [guard(0, 5), rat(0, 5)], 'control', 'door-with-aspirations'),
   {
-    id: 'suspicious-floor-success',
-    missionId: 'suspicious-floor-technology',
-    label: 'Mission 3 trap-and-rearm success',
-    purpose: 'Mission 3 success baseline: place route traps, keep rats close, and rearm fired floor danger before Scout pressure escalates.',
-    setup: state => applySuspiciousFloorSuccessSetup(state),
-    afterWave: (state, wave) => applySuspiciousFloorRearmPlan(state, wave),
+    ...recipe('known-nuisance-success', 'Mission 6 finale success', 'Combine budget bait, a route-safe Door, traps, Lairs, and paid maintenance.', finaleSetup, 'win', 'known-nuisance'),
+    afterWave: (state, _wave, execute) => [...rearmFired(state, execute), ...replaceDefenders(state, execute, [[0, 5], [0, 6], [0, 7], [0, 8], [0, 9]])],
   },
+  recipe('known-nuisance-neglected-paperwork', 'Mission 6 neglected paperwork control', 'Build evidence and bait without defenders; combined pressure must remain dangerous.', [room(0, 6, 'treasury'), guard(0, 2)], 'control', 'known-nuisance'),
   {
-    id: 'suspicious-floor-ignored-rearm',
-    missionId: 'suspicious-floor-technology',
-    label: 'Mission 3 ignored rearm control',
-    purpose: 'Mission 3 control: prove Scouts can disarm the obvious trap when Jan treats one fired spike floor as a complete plan.',
-    setup: state => applySuspiciousFloorIgnoredRearmSetup(state),
-  },
-  {
-    id: 'municipal-rating-intercepted',
-    missionId: 'municipal-dungeon-rating',
-    label: 'Mission 4 inspector-intercept success',
-    purpose: 'Mission 4 success baseline: build clear evidence, then station rats on the exit route so filed citations do not escape as official Rumor.',
-    setup: state => applyMunicipalRatingInterceptedSetup(state),
-  },
-  {
-    id: 'municipal-rating-paperwork-escaped',
-    missionId: 'municipal-dungeon-rating',
-    label: 'Mission 4 paperwork escape control',
-    purpose: 'Mission 4 control: prove an Inspector can inspect evidence and escape with paperwork when Jan builds suspicious things but leaves the exit unguarded.',
-    setup: state => applyMunicipalRatingPaperworkEscapedSetup(state),
-  },
-  {
-    id: 'door-delay-success',
-    missionId: 'door-with-aspirations',
-    label: 'Mission 5 Door delay success',
-    purpose: 'Mission 5 success baseline: build one route-safe Door and use the bought time to let rats cover the reopened corridor.',
-    setup: state => applyDoorDelaySuccessSetup(state),
-  },
-  {
-    id: 'door-delay-no-door-control',
-    missionId: 'door-with-aspirations',
-    label: 'Mission 5 no-Door control',
-    purpose: 'Mission 5 control: leave the corridor open so raw route pressure reaches the Turnip Box without a visible Door delay event.',
-    setup: state => applyDoorDelayNoDoorControlSetup(state),
-  },
-  {
-    id: 'known-nuisance-success',
-    missionId: 'known-nuisance',
-    label: 'Mission 6 finale success',
-    purpose: 'Mission 6 success baseline: combine Treasury bait, route-safe Door delay, rearmed trap damage, and guarded paperwork exits.',
-    setup: state => applyKnownNuisanceSuccessSetup(state),
-    afterWave: (state, wave) => applyKnownNuisanceMaintenancePlan(state, wave),
-  },
-  {
-    id: 'known-nuisance-neglected-paperwork',
-    missionId: 'known-nuisance',
-    label: 'Mission 6 neglected paperwork control',
-    purpose: 'Mission 6 control: build tempting evidence and loot but neglect the exit, proving the finale can fail for an understandable combined-pressure reason.',
-    setup: state => applyKnownNuisanceNeglectedPaperworkSetup(state),
-  },
-  {
-    id: 'hold-20-staged-proof',
-    missionId: 'hold-20',
-    label: 'Hold 20 staged proof',
-    purpose: 'Challenge proof probe: reuse the Chapter 1 finale setup, then add milestone maintenance to prove the exposed no-save 20-wave challenge envelope.',
-    setup: state => applyKnownNuisanceSuccessSetup(state),
-    afterWave: (state, wave) => applyHoldTwentyStagedMaintenancePlan(state, wave),
-    runWhilePlanned: true,
+    ...recipe('hold-20-staged-proof', 'Hold 20 staged proof', 'Maintain the Chapter 1 setup, grow Lair capacity, and replace casualties through twenty real runtime waves.', finaleSetup, 'win', 'hold-20'),
     maxWaves: 20,
+    afterWave: (state, wave, execute) => holdTwentyMaintenance(state, wave, execute),
   },
-  {
-    id: 'hold-20-neglected-control',
-    missionId: 'hold-20',
-    label: 'Hold 20 neglected control',
-    purpose: 'Challenge control: run the all-tools challenge with no setup so the report proves obvious neglect still fails immediately.',
-    setup: () => [],
-    runWhilePlanned: true,
-    maxWaves: 20,
-  },
+  { ...recipe('hold-20-neglected-control', 'Hold 20 neglected control', 'No setup or injected resources: the exposed Box must fail.', [], 'control', 'hold-20'), maxWaves: 20 },
 ];
 
-export function applyPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
-  return [
-    ...digPostWaveSpur(state),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-trap', row: 2, col: 7, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-creature', row: 2, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-3' }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 8, room: 'lair' }),
-  ];
+function recipe(id: string, label: string, purpose: string, commands: PlacementCommand[], expected: 'win' | 'control' = 'win', missionId?: string): PlaytestRecipe {
+  return { id, label, purpose, missionId, expected, evidenceKind: 'player-replay', setup: (_state, execute) => executeAll(execute, commands) };
 }
 
-export function applyTrapHeavyUpgrade(state: GameState): CommandResult[] {
-  return [
-    ...digPostWaveSpur(state),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 6, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 2, col: 6, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 2, col: 7, trap: 'spike-trap' }),
-  ];
-}
-
-export function applySecondPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 3, col: 8 }),
-    applyGameCommand(state, { type: 'place-room', row: 3, col: 8, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-creature', row: 2, col: 7, creature: 'rat' }, { entityId: 'recipe-rat-4' }),
-    applyGameCommand(state, { type: 'place-creature', row: 1, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-5' }),
-  ];
-}
-
-export function applyThirdPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 3, col: 7 }),
-    applyGameCommand(state, { type: 'place-room', row: 3, col: 7, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'recipe-rat-6' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'recipe-rat-7' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 8, creature: 'rat' }, { entityId: 'recipe-rat-8' }),
-  ];
-}
-
-export function applyFourthPostWaveDefenseUpgrade(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 4, col: 7 }),
-    applyGameCommand(state, { type: 'dig', row: 4, col: 8 }),
-    applyGameCommand(state, { type: 'dig', row: 4, col: 9 }),
-    applyGameCommand(state, { type: 'dig', row: 3, col: 9 }),
-    applyGameCommand(state, { type: 'place-room', row: 4, col: 7, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-room', row: 4, col: 8, room: 'lair' }),
-    applyGameCommand(state, { type: 'rearm-trap', row: 1, col: 6 }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 9, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 10, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 10, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-creature', row: 1, col: 10, creature: 'rat' }, { entityId: 'recipe-rat-9' }),
-    applyGameCommand(state, { type: 'place-creature', row: 2, col: 10, creature: 'rat' }, { entityId: 'recipe-rat-10' }),
-    applyGameCommand(state, { type: 'place-creature', row: 3, col: 9, creature: 'rat' }, { entityId: 'recipe-rat-11' }),
-  ];
-}
-
-export function applyTreasuryHeavyUpgrade(state: GameState): CommandResult[] {
-  return [
-    ...digPostWaveSpur(state),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 6, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-room', row: 2, col: 7, room: 'treasury' }),
-  ];
-}
-
-export function applyVisibleWealthUndefendedSetup(state: GameState): CommandResult[] {
-  const results = [applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' })];
-  state.wave = 1;
-  return results;
-}
-
-export function applyVisibleWealthGuardedSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-2-rat-1' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'mission-2-rat-2' }),
-  ];
-}
-
-export function applySuspiciousFloorSuccessSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 3, creature: 'rat' }, { entityId: 'mission-3-rat-1' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-3-rat-2' }),
-  ];
-}
-
-export function applySuspiciousFloorRearmPlan(state: GameState, wave: number): CommandResult[] {
-  if (wave === 1 || wave === 2 || wave === 3) {
-    return [
-      applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 2 }),
-      applyGameCommand(state, { type: 'rearm-trap', row: 0, col: 4 }),
-    ];
+function rearmFired(state: GameState, execute: RecipeExecutor): CommandResult[] {
+  const results: CommandResult[] = [];
+  for (let row = 0; row < state.traps.length; row += 1) {
+    for (let col = 0; col < state.traps[row].length; col += 1) {
+      const current = state.traps[row][col];
+      if (current && current.usesRemaining < 1 && state.resources.materials >= 1) results.push(execute({ type: 'rearm-trap', row, col }));
+    }
   }
-  return [];
-}
-
-export function applySuspiciousFloorIgnoredRearmSetup(state: GameState): CommandResult[] {
-  const results = [
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
-    applyGameCommand(state, { type: 'place-trap', row: 1, col: 2, trap: 'spike-trap' }),
-  ];
-  state.traps[0][2]!.usesRemaining = 0;
-  state.wave = 1;
   return results;
 }
 
-export function applyMunicipalRatingInterceptedSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-4-rat-1' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-4-rat-2' }),
-  ];
-}
-
-export function applyMunicipalRatingPaperworkEscapedSetup(state: GameState): CommandResult[] {
-  const results = [
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 2 }),
-  ];
-  state.wave = 1;
+function replaceDefenders(state: GameState, execute: RecipeExecutor, stations: number[][]): CommandResult[] {
+  const results: CommandResult[] = [];
+  for (const [row, col] of stations) {
+    if (state.creatures.length >= getRatCapacity(state.rooms) || state.resources.loot < 2) break;
+    if (!state.creatures.some(creature => creature.row === row && creature.col === col)) results.push(execute(rat(row, col)));
+  }
   return results;
 }
 
-export function applyDoorDelaySuccessSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 1, col: 0 }),
-    applyGameCommand(state, { type: 'dig', row: 1, col: 1 }),
-    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
-    applyGameCommand(state, { type: 'place-door', row: 0, col: 1 }),
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-5-rat-1' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-5-rat-2' }),
-  ];
+function holdTwentyMaintenance(state: GameState, wave: number, execute: RecipeExecutor): CommandResult[] {
+  const results: CommandResult[] = [];
+  const upgrades: Record<number, PlacementCommand[]> = {
+    3: [dig(1, 7), room(1, 7, 'lair')],
+    4: [dig(1, 8), room(1, 8, 'lair')],
+    5: [guard(0, 9)],
+    6: [dig(1, 9), room(1, 9, 'lair')],
+    7: [room(1, 10, 'lair')],
+    8: [trap(2, 10), trap(4, 10)],
+    10: [trap(6, 10), trap(8, 10)],
+  };
+  const commands = upgrades[wave] ?? [];
+  // Materials are earned through visible adjacent digs, never injected or granted.
+  const materialCost = commands.reduce((total, command) => total + (command.type === 'place-room' ? 3 : command.type === 'place-trap' ? 2 : command.type === 'place-guard-zone' ? 2 : 0), 0);
+  const fired = state.traps.flat().filter(current => current && current.usesRemaining < 1).length;
+  results.push(...digForMaterials(state, execute, materialCost + fired));
+  results.push(...executeAll(execute, commands));
+  results.push(...rearmFired(state, execute));
+  results.push(...replaceDefenders(state, execute, [[0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [1, 7], [1, 8], [1, 9], [1, 10], [2, 10]]));
+  return results;
 }
 
-export function applyDoorDelayNoDoorControlSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-5-control-rat-1' }),
-  ];
+function digForMaterials(state: GameState, execute: RecipeExecutor, required: number): CommandResult[] {
+  const results: CommandResult[] = [];
+  while (state.resources.materials < required && state.resources.loot > 0) {
+    let dug = false;
+    for (let row = 1; row < state.tiles.length && !dug; row += 1) {
+      for (let col = 0; col < Math.min(7, state.tiles[row].length) && !dug; col += 1) {
+        if (state.tiles[row][col].kind !== 'rock') continue;
+        if (![[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]
+          .some(([r, c]) => state.tiles[r]?.[c]?.kind && state.tiles[r][c].kind !== 'rock')) continue;
+        results.push(execute(dig(row, col)));
+        dug = true;
+      }
+    }
+    if (!dug || !results.at(-1)?.ok) break;
+  }
+  return results;
 }
 
+/** Low-level setup fixture retained for runtime cadence tests; reports use the gated executor. */
 export function applyKnownNuisanceSuccessSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 1, col: 0 }),
-    applyGameCommand(state, { type: 'dig', row: 1, col: 1 }),
-    applyGameCommand(state, { type: 'dig', row: 1, col: 2 }),
-    applyGameCommand(state, { type: 'place-door', row: 0, col: 1 }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 2, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-trap', row: 0, col: 4, trap: 'spike-trap' }),
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 5 }),
-    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-room', row: 0, col: 7, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-room', row: 0, col: 8, room: 'lair' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 5, creature: 'rat' }, { entityId: 'mission-6-rat-1' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 6, creature: 'rat' }, { entityId: 'mission-6-rat-2' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 7, creature: 'rat' }, { entityId: 'mission-6-rat-3' }),
-    applyGameCommand(state, { type: 'place-creature', row: 0, col: 8, creature: 'rat' }, { entityId: 'mission-6-rat-4' }),
-  ];
-}
-
-export function applyKnownNuisanceMaintenancePlan(state: GameState, wave: number): CommandResult[] {
-  if (wave < 1 || wave > 4) return [];
-  const results: CommandResult[] = [];
-  for (const [row, col] of [[0, 2], [0, 4]] as const) {
-    const trap = state.traps[row]?.[col];
-    if (trap && trap.usesRemaining < 1 && state.resources.materials >= 1) {
-      results.push(applyGameCommand(state, { type: 'rearm-trap', row, col }));
-    }
-  }
-  return results;
-}
-
-export function applyHoldTwentyStagedMaintenancePlan(state: GameState, wave: number): CommandResult[] {
-  const results = wave <= 4 ? [...applyKnownNuisanceMaintenancePlan(state, wave)] : [];
-  if (wave === 5) {
-    results.push(
-      applyGameCommand(state, { type: 'dig', row: 1, col: 8 }),
-      applyGameCommand(state, { type: 'place-room', row: 1, col: 8, room: 'lair' }),
-      applyGameCommand(state, { type: 'place-creature', row: 1, col: 8, creature: 'rat' }, { entityId: 'hold-20-rat-5' }),
-    );
-  }
-  if (wave === 6) {
-    results.push(
-      applyGameCommand(state, { type: 'dig', row: 1, col: 7 }),
-      applyGameCommand(state, { type: 'place-room', row: 1, col: 7, room: 'lair' }),
-      applyGameCommand(state, { type: 'place-creature', row: 1, col: 7, creature: 'rat' }, { entityId: 'hold-20-rat-6' }),
-    );
-  }
-  if (wave === 7) {
-    results.push(
-      applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 9 }),
-      applyGameCommand(state, { type: 'place-creature', row: 0, col: 9, creature: 'rat' }, { entityId: 'hold-20-rat-7' }),
-    );
-  }
-  if (wave === 8) {
-    results.push(
-      applyGameCommand(state, { type: 'dig', row: 1, col: 9 }),
-      applyGameCommand(state, { type: 'place-trap', row: 1, col: 9, trap: 'spike-trap' }),
-      applyGameCommand(state, { type: 'place-creature', row: 1, col: 9, creature: 'rat' }, { entityId: 'hold-20-rat-8' }),
-    );
-  }
-  if (wave === 15) {
-    results.push(
-      ...applyIfAffordable(state, { type: 'dig', row: 1, col: 10 }),
-      ...applyIfAffordable(state, { type: 'place-room', row: 1, col: 10, room: 'lair' }),
-      ...applyIfAffordable(state, { type: 'place-guard-zone', row: 2, col: 10 }),
-      ...applyIfAffordable(state, { type: 'place-trap', row: 3, col: 10, trap: 'spike-trap' }),
-      ...applyIfAffordable(state, { type: 'place-trap', row: 5, col: 10, trap: 'spike-trap' }),
-      ...applyIfAffordable(state, { type: 'place-trap', row: 7, col: 10, trap: 'spike-trap' }),
-      ...applyIfAffordable(state, { type: 'place-creature', row: 1, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15a' }),
-      ...applyIfAffordable(state, { type: 'place-creature', row: 2, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15b' }),
-      ...applyIfAffordable(state, { type: 'place-creature', row: 3, col: 10, creature: 'rat' }, { entityId: 'hold-20-rat-15c' }),
-    );
-  }
-  if (wave >= 16 && wave <= 19) {
-    results.push(...applyHoldTwentyTrapRearms(state));
-  }
-  return results;
-}
-
-function applyIfAffordable(state: GameState, command: Parameters<typeof applyGameCommand>[1], options?: Parameters<typeof applyGameCommand>[2]): CommandResult[] {
-  const result = applyGameCommand(state, command, options);
-  return result.ok ? [result] : [];
-}
-
-function applyHoldTwentyTrapRearms(state: GameState): CommandResult[] {
-  const results: CommandResult[] = [];
-  for (const [row, col] of [[0, 2], [0, 4], [1, 9], [3, 10], [5, 10], [7, 10]] as const) {
-    const trap = state.traps[row]?.[col];
-    if (trap && trap.usesRemaining < 1 && state.resources.materials >= 1) {
-      results.push(applyGameCommand(state, { type: 'rearm-trap', row, col }));
-    }
-  }
-  return results;
-}
-
-export function applyKnownNuisanceNeglectedPaperworkSetup(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'place-room', row: 0, col: 6, room: 'treasury' }),
-    applyGameCommand(state, { type: 'place-guard-zone', row: 0, col: 2 }),
-  ];
-}
-
-function digPostWaveSpur(state: GameState): CommandResult[] {
-  return [
-    applyGameCommand(state, { type: 'dig', row: 1, col: 6 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 6 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 7 }),
-    applyGameCommand(state, { type: 'dig', row: 2, col: 8 }),
-  ];
+  return executeAll(command => applyGameCommand(state, command), finaleSetup);
 }

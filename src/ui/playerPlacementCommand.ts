@@ -1,11 +1,16 @@
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { getRatCapacity, type GridPoint, type RoomKind } from '../gameLogic';
-import type { CommandResult } from '../simulation/commands';
+import { applyUnlockedGameCommand, type CommandOptions, type CommandResult } from '../simulation/commands';
+import type { MissionUnlockedAction } from '../simulation/missions';
 import type { PlacementCommand } from '../simulation/placement';
 import type { GameState } from '../simulation/state';
 
 export type PlayerPlacementMode = 'dig' | 'seal' | 'door' | 'rat' | 'guard' | 'trap' | RoomKind;
+
+export function applyPlayerPlacementCommand(state: GameState, command: PlacementCommand, unlockedActions?: readonly MissionUnlockedAction[], options?: CommandOptions): CommandResult {
+  return applyUnlockedGameCommand(state, command, unlockedActions, options);
+}
 
 export function createPlayerPlacementCommand(
   state: GameState,

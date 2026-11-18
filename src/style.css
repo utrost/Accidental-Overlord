@@ -11,3 +11,61 @@ html, body, #game {
 canvas {
   display: block;
 }
+
+#game { position: relative; }
+.game-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  background: #08050ad6;
+}
+.game-modal {
+  box-sizing: border-box;
+  width: min(100%, 660px);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 2px solid #ffd08a;
+  border-radius: 8px;
+  background: #241a20;
+  padding: clamp(14px, 3vw, 28px);
+  color: #f5e6c8;
+  line-height: 1.45;
+  scrollbar-color: #a68462 #241a20;
+}
+.game-modal h1 { margin: 0 0 10px; color: #ffd08a; font-size: clamp(22px, 4.8vw, 32px); line-height: 1.15; }
+.game-modal p { margin: 0 0 12px; }
+.game-modal-subtitle { font-size: 15px; }
+.game-modal-body, .game-modal-eyebrow { color: #dbc392; font-size: 14px; }
+.game-modal-eyebrow { text-transform: uppercase; letter-spacing: 1px; }
+.game-modal-actions { display: grid; gap: 8px; margin-top: 18px; }
+.game-modal button {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  padding: 10px 12px;
+  background: #dbc392;
+  color: #151018;
+  font: bold 13px/1.25 monospace;
+  cursor: pointer;
+}
+.game-modal button.primary { background: #ffd08a; }
+.game-modal button:hover { background: #ffdfad; }
+.game-modal button:focus-visible { outline: 3px solid #c77dff; outline-offset: 2px; }
+@media (min-width: 560px) {
+  .game-modal-actions:has([data-mission-id]) { grid-template-columns: 1fr 1fr; }
+  .game-modal-actions button:first-child:last-child { grid-column: 1 / -1; }
+}
+@media (max-height: 500px) {
+  .game-modal { padding: 14px 20px; }
+  .game-modal h1 { font-size: 24px; }
+}
+
+.game-build-marker { display: block; margin-top: 14px; color: #b79e85; font: 11px/1.4 monospace; }

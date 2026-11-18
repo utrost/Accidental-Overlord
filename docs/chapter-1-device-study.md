@@ -1,0 +1,51 @@
+# Chapter 1 and Hold 20 Device Study
+
+**Status: not performed.** The user confirmed on 2026-11-18 that no physical phone or fresh player is available during this pass. This protocol prepares [#34](https://github.com/utrost/Accidental-Overlord/issues/34); it does not satisfy it. Browser screenshots, fixtures, legal automated recipes, and prior-build phone notes must not be submitted as current human/device observations.
+
+## Before the session
+
+Use the retained tested P2 artifact, not a moving development server. Record `version.json` revision/dirty flag and `release-manifest.json` artifact id. Serve it on a host reachable by the phone only when a device session is actually authorized; the current preview binds to loopback and no public/Alice deployment has occurred. Keep deployment credentials out of reports.
+
+Ask for a fresh player who has not seen the recipe. Observe without explaining the controls unless they are blocked; record each intervention and its time. Do not give the legal automated strategy as an onboarding script. Tell the player only: “Protect Jan's turnips. Try the first incident, then choose another incident when you are ready.” Record consent for any screenshots/recording and exclude personal notifications/account details.
+
+## Session steps
+
+1. Record physical device model, OS/browser versions, viewport/orientation, input type, audio setting, revision/artifact, tester familiarity, and start time.
+2. Start **Root Cellar, Allegedly**. Observe first meaningful action, discovery of Rat/Dig/Wave, cost understanding, wave confirmation, and whether result/mastery distinctions make sense. Ask what caused the first damage/loss; record their words before explaining.
+3. Try Visible Wealth and Suspicious Floor. Observe whether the player predicts a Thief route, notices a fired trap, finds rearming, and understands tool locks. Record actual waves/result/duration; do not require winning on first attempt.
+4. Try Municipal Rating and Door Aspirations. Ask the player to describe Inspector intent/citation/escape and Door bypass/opening behavior. Observe whether LOOK, GOAL, preview, and route warnings help without coaching.
+5. Play Known Nuisance. Record optional lesson progress, Rumor threshold awareness, replacement/maintenance choices, failures, recovery, and any confusion about survival versus mastery.
+6. On phone, rotate portrait → landscape → portrait during preparation and combat. Use all tray groups, mute/unmute, inspect a unit, collapse Planning, pan/pinch, and dismiss objectives/recaps. Record mis-taps, hidden actions, text contrast, frame stutter, thermal/audio issues, and screenshots before/after rotation.
+7. Complete a **full Hold 20 session** on the physical phone. Record all wave outcomes, maintenance decisions/costs, replacements, recaps 5/10/15, break/abandonment times, final result, and actual wall-clock duration. A short first-wave sample does not satisfy this step. If failed, retain the failure and repeat with recorded assistance rather than discarding it.
+8. Ask the player to identify all four hero roles, Rat versus Goblin, armed/fired trap, open/closed Door, open/occupied bed, and entry versus Box from the actual map at their normal zoom. Record uncertain/wrong answers and whether labels/inspection rescued recognition.
+9. Capture console/runtime errors if practical, final HP/resources/waves, and one highest-impact proposed correction. Recheck any correction on the same device/build successor, preserving before/after evidence.
+
+## Evidence form
+
+Copy this form into a dated playtest note **only when the session happens**. Leave unavailable fields explicitly unobserved; never invent a completed session.
+
+- Evidence type: physical phone / fresh-player observation / assisted player (choose actual)
+- Revision / dirty flag / artifact id / URL:
+- Date / start / finish / breaks / total active duration:
+- Device / OS / browser / viewport / orientations / normal zoom:
+- Tester familiarity / observer / consent:
+- Missions attempted; wave count, won/lost/abandoned, duration per mission:
+- First action and time to first unassisted wave:
+- First confusion (verbatim) / time / screenshot:
+- Tool/role/state recognition, before and after inspection:
+- Treasury/escape/Inspector/Rumor understanding:
+- Lesson goal understanding / mastery outcomes:
+- Maintenance and replacement decisions; fired traps noticed/rearmed:
+- Failure cause as described by player; recovery attempted:
+- Assistance/interventions (time and exact help):
+- Rotation/touch/mute/map visibility/comfort observations:
+- Performance/audio/thermal/runtime errors:
+- Hold 20 complete result; every wave/recap, replacements and costs:
+- Final waves / Box HP / Loot / Materials / Rumor / losses:
+- Screenshot paths and what each establishes:
+- Highest-impact finding / linked follow-up issue:
+- Retest revision/device/result:
+
+## Completion criteria
+
+#34 requires actual build-pinned fresh-player and physical-phone observations across Chapter 1, rotation, and a complete Hold 20 session, with candid failures/comprehension/maintenance evidence. It remains open until those observations exist. Automated layout, timing, and native replay results stay in their separate browser/balance evidence records.

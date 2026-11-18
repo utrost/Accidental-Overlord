@@ -26,24 +26,24 @@ describe('createPrepRiskView', () => {
     expect(createPrepRiskView(state).summary).toContain('Traps: 1 armed / 2 fired — need 2 Materials to fully rearm');
   });
 
-  it('warns when the next wave can include Scouts because armed traps exist', () => {
+  it('warns when the next wave can include Scouts and reachable armed traps exist', () => {
     const state = createInitialGameState();
-    state.wave = 2;
+    state.wave = 4;
     state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
 
-    expect(createPrepRiskView(state).summary).toContain('Scout risk: armed traps may attract Scouts next wave');
+    expect(createPrepRiskView(state).summary).toContain('Scout risk: Scouts target reachable armed traps next wave');
   });
 
-  it('warns about Inspector citations when late-wave Rumor and reachable evidence align', () => {
+  it('warns about Inspector citations when the roster includes Inspectors and evidence is reachable', () => {
     const state = createInitialGameState();
-    state.wave = 3;
-    state.resources.rumor = 12;
+    state.wave = 6;
+    state.resources.rumor = 0;
     state.rooms[0][1] = 'treasury';
     state.traps[0][2] = { kind: 'spike-trap', usesRemaining: 1 };
     state.guardZones[0][3] = { row: 0, col: 3, radius: 3, capacity: 1 };
 
     expect(createPrepRiskView(state).summary)
-      .toContain('Inspector risk: 3 reachable evidence tiles can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave 4');
+      .toContain('Inspector risk: 3 reachable evidence tiles can file Rumor +1 citations; guard the evidence and exit routes before wave 7');
   });
 
   it('warns when the next wave can include veteran fighters that breach closed Doors', () => {
@@ -53,12 +53,12 @@ describe('createPrepRiskView', () => {
     state.doors[10][8] = { state: 'open' };
 
     expect(createPrepRiskView(state).summary)
-      .toContain('Door risk: 1 closed Door can be breached by veteran fighters next wave');
+      .toContain('Door risk: 1 closed Door can be opened by Thieves or veteran Fighters next wave');
   });
 
   it('keeps Door breach risk quiet before wave 4 and when every Door is already open', () => {
     const early = createInitialGameState();
-    early.wave = 2;
+    early.wave = 1;
     early.doors[0][1] = { state: 'closed' };
 
     const openOnly = createInitialGameState();
@@ -132,7 +132,7 @@ describe('createPrepRiskView', () => {
 
   it('labels armed traps as route-cost tiles when specialists can path around them next wave', () => {
     const state = createInitialGameState();
-    state.wave = 2;
+    state.wave = 4;
     state.traps[0][1] = { kind: 'spike-trap', usesRemaining: 1 };
 
     expect(createPrepRiskView(state).tileLabels).toContainEqual({
@@ -151,14 +151,14 @@ describe('createPrepRiskView', () => {
     expect(createPrepRiskView(state).tileLabels).toContainEqual({
       row: 0,
       col: 1,
-      text: 'VET OPEN',
+      text: 'CAN OPEN',
       color: '#d2b6ff',
     });
   });
 
   it('does not warn or label unreachable armed traps as specialist pressure', () => {
     const state = createInitialGameState();
-    state.wave = 2;
+    state.wave = 4;
     state.tiles[6][6].kind = 'dug';
     state.traps[6][6] = { kind: 'spike-trap', usesRemaining: 1 };
 

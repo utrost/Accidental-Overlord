@@ -90,7 +90,7 @@ describe('current greybox scenario regressions', () => {
 
     const recipe = applyDocumentedFirstWaveRecipe(state);
     expect(recipe.ok).toBe(true);
-    expect(recipe.steps.map(step => step.ok)).toEqual([true, true, true, true, true]);
+    expect(recipe.steps.map(step => step.ok)).toEqual([true, true, true, true]);
 
     state.wave = 1;
     state.phase = 'wave-active';

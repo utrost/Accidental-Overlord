@@ -1,0 +1,47 @@
+{
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
+  "normalBrowserChecks": 59,
+  "reducedMotionBrowserChecks": 59,
+  "recipes": 17,
+  "constructionCommands": 187,
+  "waves": 86,
+  "allNativeWaveOutcomesMatchAcrossModes": true,
+  "presentationBoundFailures": 0,
+  "humanEvidence": false,
+  "physicalPhoneEvidence": false,
+  "normalClockReplay": true,
+  "challenge": {
+    "recipeId": "hold-20-staged-proof",
+    "commands": 98,
+    "elapsedSeconds": 671.5585240139626,
+    "profile": {
+      "boundFailures": 0,
+      "frames": 40294,
+      "maxObjects": 42,
+      "maxUnits": 15,
+      "previous": 1859419,
+      "frameIntervalsMs": {
+        "sampleCount": 8058,
+        "median": 17.0,
+        "p95": 18,
+        "max": 33
+      }
+    }
+  },
+  "qualityGate": {
+    "vitestTests": 544,
+    "vitestFiles": 78,
+    "pythonReleaseTests": 8,
+    "documentationChecks": "passed",
+    "typescript": "passed",
+    "productionBuild": "passed",
+    "log": "quality-gate.txt",
+    "gameSourceMatchesRevision": "bae54fe6176308b63a79a61a000443dba4b66797"
+  },
+  "unfulfilledP2Study": 34,
+  "publicDeploymentPerformed": false,
+  "distinctNativeSelectedMaps": 7,
+  "nativeLayoutResourceBudgetsMatch": true,
+  "standaloneFeedbackDefaultCommandPassed": true
+}

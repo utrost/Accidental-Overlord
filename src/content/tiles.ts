@@ -6,7 +6,7 @@ export const tileDefinitions = {
     label: 'Dug earth',
     passable: true,
     diggable: false,
-    presentation: { color: 0x51402f, strokeColor: 0x7c6447, assetKey: 'oga-dug-hole' },
+    presentation: { color: 0x51402f, strokeColor: 0x7c6447 },
   },
   heart: {
     id: 'heart',
@@ -14,14 +14,14 @@ export const tileDefinitions = {
     passable: true,
     diggable: false,
     objective: 'turnip-box',
-    presentation: { color: 0x7b4a35, strokeColor: 0xffd08a, assetKey: 'oga-turnip-box' },
+    presentation: { color: 0x7b4a35, strokeColor: 0xffd08a },
   },
   rock: {
     id: 'rock',
     label: 'Rock',
     passable: false,
     diggable: true,
-    presentation: { color: 0x24212f, strokeColor: 0x393443, assetKey: 'oga-rocks' },
+    presentation: { color: 0x24212f, strokeColor: 0x393443 },
   },
 } as const satisfies ContentRegistry<TileDefinition>;
 

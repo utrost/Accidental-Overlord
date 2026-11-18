@@ -1,5 +1,6 @@
 # Challenge / Survival Spike
 
+Status: the optional Hold 20 challenge is implemented locally. This document preserves its original proposal; current roster/pressure, recap maintenance, and evidence rules live in the [mechanics reference](current-mechanics-reference.md), [P2 decisions](p2-design-decisions.md), and [active roadmap](roadmap.md). Human duration and real-phone completion remain unverified this pass.
 Date: 2026-09-05
 
 ## Decision
@@ -20,6 +21,8 @@ Daily seeds, weird constraints, and a 100-wave chronicle are tempting, but each 
 ## Mission-shaped contract
 
 The challenge should be represented as mission/scenario data, roughly:
+
+The following is the original proposal shape, retained as design history rather than the current TypeScript schema. The implemented challenge now uses its own `maintenance-cellar` map; duration remains an unverified design target. See [current mission contracts](chapter-1-mission-contracts.md).
 
 ```ts
 {

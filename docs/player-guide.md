@@ -1,331 +1,66 @@
 # Player Guide
 
-This is the player-facing guide for the current greybox prototype. It explains what is playable now, how to start a mission, how to read the HUD, and how to diagnose failed waves. For exact numbers and formulas, see [Current Mechanics Reference](current-mechanics-reference.md). For implementation/testing notes, see [Current Prototype Guide](current-prototype.md).
-
-## Goal
-
-Protect Jan Janssen's **Turnip Box** at the center of the cellar.
-
-The current game is a **save-free Chapter 1 mission plus Challenge selector**, not a persistent campaign. Pick one implemented incident or the optional `hold-20` challenge, build a small dungeon layout, start waves when ready, and survive that run's planned wave count with the Turnip Box intact.
-
-If the Turnip Box reaches 0 HP first, the mission ends in the loss summary. If the final planned wave resolves with the Turnip Box intact, the mission enters its `run-won` summary.
-
-You do not control rats during a wave. Your job is to carve routes, place rooms, station defenders, build traps/doors, read the next-wave warning, then commit with `WAVE`.
+Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
 
 ## Pick a mission
 
-The title card is now a **save-free Chapter 1 + Challenge selector**. It says no progress is stored, lets you start any implemented Chapter 1 incident directly for playtesting, and labels `hold-20` as a separate optional Challenge.
+All incidents are directly selectable. There are no save games or persistent mission unlocks: resetting discards the current dungeon, and reloading starts fresh.
 
-Playable missions:
+| Incident | Required completion | Optional lesson to try |
+|---|---|---|
+| **Root Cellar, Allegedly** | Hold 7 teaching waves | Follow the progressively unlocked tools |
+| **Visible Wealth Was A Mistake** | Hold 4 waves | Build Treasury; finish with at least 20 Loot |
+| **Suspicious Floor Technology** | Hold 4 waves | Trigger a trap and pay to rearm it |
+| **Municipal Dungeon Rating** | Hold 4 waves | Build evidence and intercept an Inspector before escape |
+| **Door With Aspirations** | Hold 4 waves | Build a legal Door and observe an opener |
+| **Known Nuisance** | Hold 5 waves | Combine Treasury, Lair, Door, and maintained traps |
+| **Hold Twenty, Unfortunately** | Hold 20 waves | Maintain a defense across the full challenge |
 
-- **Root Cellar, Allegedly** — Mission 1 / prologue. Seven lesson waves. Starts with Dig, Rat, and Wave only, then unlocks Treasury, Lair/Guard, Trap/Rearm, Door/Seal, and Inspector lessons as the prologue advances.
-- **Visible Wealth Was A Mistake** — Mission 2. Four waves about Treasury as both budget and thief bait. Starts with Dig, Rat, Treasury, and Wave.
-- **Suspicious Floor Technology** — Mission 3. Four waves about Spike Traps, rearming, and Scouts who disarm traps. Starts with Dig, Rat, Trap, Rearm, and Wave.
-- **Municipal Dungeon Rating** — Mission 4. Four waves about Inspectors, evidence, paperwork, and guarding the exit route. Starts with Dig, Rat, Trap, Guard Zone, and Wave.
-- **Door With Aspirations** — Mission 5. Four waves about Doors as delay valves, not magic walls. Starts with Dig, Seal, Rat, Door, Guard Zone, and Wave.
-- **Known Nuisance** — Mission 6 / Chapter 1 finale. Five mixed waves using every Chapter 1 tool: route shaping, Treasury bait, Lairs, Guard Zones, Traps/Rearm, Doors/Seal, Rats, and Wave.
+The maps differ: look for the vault/work/evidence alcoves, the Door mission's ready bypass, and the finale/challenge habitat pockets. Mission tools are deliberately limited. Suspicious Floor has traps and Rats, not Treasury. Surviving and demonstrating the optional lesson are reported separately; missing mastery does not secretly revoke a win.
 
-Optional challenge:
+## First moves
 
-- **Hold Twenty, Unfortunately** — `hold-20`. Twenty waves using all Chapter 1 tools, with **Rumor Recap** cards after waves 5, 10, 15, and 20. It is playable now through `START HOLD 20`, but it is still no-save: no challenge resume, daily seed, leaderboard, meta-progression, boss, or 100-wave chronicle.
+On phone, tap `MON`, then `RAT`, then a dug corridor near the incoming route. On desktop, press R and click. A Rat costs 2 Loot and fights nearby intruders automatically. Dig adjacent rock with `BUILD → DIG` or D: each tile costs 1 Loot and gives 2 Materials, while increasing Rumor by 1.
 
-## Start the prototype locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open the Vite URL, usually:
-
-```text
-http://localhost:5173/
-```
-
-For smoke-testing a built artifact instead of using Vite's file watcher, run:
-
-```bash
-npm run build
-npm run preview -- --host 127.0.0.1 --port 4191 --strictPort
-```
-
-Private Alice preview, when deployed:
-
-```text
-http://100.123.149.120:5174/
-```
-
-Tester-only dogfood URLs still exist for focused late-prologue checks:
-
-- `?dogfood=route-screen` starts after wave 3.
-- `?dogfood=final-hold` starts after wave 4.
+Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks for confirmation. If a lesson introduction appears, read/dismiss it to begin. Watch where heroes and defenders meet. After the wave, use the Planning guidance, repair your plan, and replace losses before confirming the next wave. There is no countdown that forces preparation to end.
 
 ## Controls
 
-### Desktop
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, and `GOAL` shows completion and lesson progress. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
-- `D` — Dig mode.
-- `V` — Seal mode; close redundant plain corridors for 2 Materials while keeping the Turnip Box reachable.
-- `B` — Door mode; build closed route valves for 2 Materials. Thieves and veteran fighters can open them during waves.
-- `R` — Rat mode.
-- `G` — Guard Zone mode.
-- `S` — Spike Trap mode; click a fired trap in Trap mode to rearm it if you have Materials.
-- `T` — Treasury mode.
-- `L` — Lair mode.
-- `P` — Pan mode.
-- `SPACE` — dismiss the title card if visible; otherwise ask to start the next wave. Press again to confirm.
-- `H` — spawn one fighter for quick testing.
-- `M` — mute/unmute generated audio cues.
-- `C` — ask to discard the current run. Press again to confirm while a run is in progress.
-- Mouse wheel or `+` / `-` — zoom.
+| Keyboard | Action |
+|---|---|
+| D / V / B | Dig / Seal / Door |
+| R / S / G | Rat / Trap (also rearm) / Guard Zone |
+| T / L | Treasury / Lair |
+| I / P / O | Inspect / Pan / objectives |
+| M | Mute or unmute |
+| Wheel or +/- | Zoom |
+| SPACE twice | Confirm next wave |
+| C twice | Confirm discarding an active run |
 
-Keyboard shortcuts only work when the active mission has unlocked that action. Mission 1 intentionally begins with only Dig/Rat/Wave so the prologue can teach the toolset one lesson at a time.
+Clicking a HUD, tray, or dialog action consumes that click. LOOK spends nothing. Tap an actual unit body to read its current HP and intent; role letters F/T/S/I support the equipment silhouettes. Damaged/fighting units show health bars; exit arrows mean escape, HOME means returning to territory, and WAIT means another defender blocks the home route. Status and aftermath are distinct from the optional Planning window.
 
-### Compact / mobile
+## Build a defense
 
-Mobile uses a command tray instead of a permanent button for every action.
+Treasury costs 4 Materials and attracts interest; it is bait, not a passive Loot mint. Lair costs 3 and increases creature capacity. Two connected Lair tiles earn an extra capacity bonus; two connected Treasury tiles earn extra Rumor pressure. Empty Lair beds can draw free Rats or a guarded Goblin after nonfinal waves, subject to capacity. Watch open/occupied bedding and the attraction preview.
 
-- Top row: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`.
-- Tap `BUILD` for currently unlocked build chips: `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, and `LAIR`.
-- Tap `MON` for `RAT` when creature placement is unlocked.
-- Tap `INFO` for `PAN`; tile inspection still happens by tapping or hovering the map.
-- In early Mission 1, the tray only exposes the tools the current lesson has taught. Later missions can start with broader tool access.
+Guard Zones cost 2 Materials and assign one defender each, radius 3. Full zones send new defenders to another open zone or leave them unguarded. Traps cost 2 Materials, hit for 2 once, then need 1 Material to rearm in TRAP mode. A Rat near the trap can stop a Scout before it disarms it.
 
-The first tap chooses the action family; the second tap chooses the exact chip. Then tap the map as usual.
+Doors and Seals each cost 2 Materials. Use them on redundant plain corridors; the game refuses changes that would make the Box reachable only through a closed Door. The Door mission starts with a bypass. Ordinary Fighters, Scouts, and Inspectors route around closed Doors; Thieves and wave-4+ Fighters can open them. Defend the route after an opener passes. A Door cannot share a room, trap, or Guard marker.
 
-### Safe confirmations
+## Read the visitors and risks
 
-Starting a wave is deliberately staged. Press `SPACE` or tap `WAVE` once to get a `Start the next wave?` prompt. Confirming may open a one-time mechanic splash for that tutorial wave; dismiss the splash or press/tap the same wave control again to start.
+Fighters head for the Box and may flee when nearly defeated. Thieves carry a sack toward Treasury and escape with up to 3 Loot. Scouts probe armed traps and leave after disarming/mapping them. Inspectors carry a clipboard to evidence, file a Rumor citation, then try to escape. If their target is inaccessible they choose a reachable fallback; a locked Door is not a permanent specialist prison.
 
-Resetting an in-progress run is also two-step. Press `C` or tap `RESET` once to get a `Discard this run?` prompt, then press/tap the same control again to confirm. Changing mode/category or building cancels the pending confirmation.
+The next-wave preview describes the actual selected mission party. Early teaching waves are fixed. From Known Nuisance wave 3 and Hold 20 wave 6, effective Rumor 40 adds one Fighter; 80 plus reachable evidence changes that extra visitor to an Inspector. The extra slot never grows beyond one. The preview includes upcoming Treasury pressure, so build changes can change the preview before a wave.
 
-## Save/load state
+Avoid unnecessary digging, defend escape routes, and prepare for the shown party. Wider junctions let two defenders engage per tick; a narrow tile allows one. A success with a broken optional lesson still teaches something: use `GOAL` and the result card to see what was demonstrated.
 
-There are currently **no save games or persistent mission unlocks**. The prototype does not persist dungeon/run state or Chapter 1 completion state to `localStorage`, `sessionStorage`, IndexedDB, files, or a backend service.
+## When a run fails
 
-Reloading the browser tab, closing the page, deploying a fresh build, or confirming `C`/`RESET` starts a new disposable run. All implemented Chapter 1 missions remain directly selectable in greybox/playtest builds. See [Persistence Decision](persistence-decision.md) for the rationale and the tiny completed-mission-only shape to use if progress persistence is revisited.
+Check the actual ending and inspect the weak route. Replace lost defenders, avoid spending your last Loot on unneeded expansion, and rearm fired traps. Protect valuable/evidence paths instead of assuming every visitor targets turnips. Use a redundant route before trying to install a Door.
 
-This is intentional for the current greybox: the implemented missions are short incidents and the main product risk is readability, not retention. Saved dungeons and resume-after-reload are future work after the core loop is worth preserving.
+Hold 20 pauses for recaps after 5, 10, and 15. Returning from the card returns to maintenance; it does not automatically start combat. Twenty held is the endpoint. No campaign save, endless wave 100, or Chapter 2 is hidden behind the selector.
 
-## The three resources
-
-### Loot
-
-Loot is flexible currency.
-
-Spend it on:
-
-- digging
-- rats
-
-Gain it from:
-
-- rats defeating heroes
-- wave aftermath rewards
-
-### Materials
-
-Materials are the construction resource.
-
-Spend them on:
-
-- Treasury tiles
-- Lair tiles
-- Guard Zones
-- Spike Traps
-- Doors
-- rearming fired Spike Traps
-- sealing redundant corridors
-
-Gain them from:
-
-- digging rock
-- wave aftermath rewards
-
-### Rumor
-
-Rumor is pressure. It is not spendable.
-
-It rises when you dig, defeat heroes, build risky wealth, or let heroes and specialists escape. Treasury tiles add wave-start Rumor pressure, and connected Treasury footprints add a small extra vault pressure bonus. Higher Rumor increases future hero counts and can add more specialist pressure when matching reachable Treasury, trap, or evidence targets exist.
-
-## Mission 1 first-wave recipe
-
-Mission 1 now starts as a small prologue, not the old all-tools sandbox. The opening HUD says **Mission 1: Root Cellar, Allegedly** and names the initial Dig/Rat/Wave loop.
-
-A safe first wave:
-
-1. Choose `R` / `MON` → `RAT`.
-2. Place one rat on the already dug starter corridor, a few tiles away from the entry.
-3. Choose `D` / `BUILD` → `DIG`.
-4. Dig one or two connected rock tiles near the route if you want extra Materials. Digging costs Loot, produces Materials, and raises Rumor.
-5. Press `SPACE` / tap `WAVE`, then confirm when the prompt appears.
-6. Watch the first confused Fighter path toward the Turnip Box and see where the rat engages.
-
-If the Turnip Box is damaged, place the rat closer to the path or make the route easier for the rat to intercept. If you are short on Materials later, dig a little more during prep, but remember that every dig raises Rumor.
-
-After early waves, the prologue unlocks the broader kit and in-game hints point to the next lesson: Treasury/Thief bait, Lair capacity, Trap/Scout counterplay, Door delay, and Inspector paperwork.
-
-## Building a useful dungeon
-
-### Dig corridors intentionally
-
-Dug tiles are the paths heroes and defenders can use. Rock blocks movement.
-
-Useful patterns:
-
-- a short approach path from entry
-- one or two defended chokepoints
-- small side areas for rooms and Guard Zones
-- redundant branches only when you have a plan for them
-
-Hover or tap tiles to read route and placement feedback before committing.
-
-### Use Guard Zones to make rats intentional
-
-A Guard Zone gives rats a home territory.
-
-- In Guard mode, hover/tap a tile to preview the territory before building.
-- In Rat mode, hover/tap before placing a rat to see its expected assignment.
-- Hover an existing Guard Zone to see assigned rats and enforced capacity.
-
-Capacity is a hard assignment limit for new rats. If the covering zone is full, a new rat chooses the nearest open Guard Zone instead; if every zone is full, it remains unguarded and only fights nearby.
-
-### Use Lairs when you need more defenders
-
-Rat capacity starts small. Lair tiles increase total rat capacity, and connected Lair footprints get a small extra capacity bonus. Hover a Lair to read it as one burrow: connected tile count, entrances, occupied/open beds, local capacity, and total rat capacity.
-
-Lairs also create monster attraction. After a wave, enough attraction can bring creatures for free if capacity and unoccupied Lair tiles are open.
-
-Current attraction score:
-
-```text
-Lair tiles × 2 + connected Lair bonus + Treasury tiles + Guard Zones
-```
-
-Every full 4 general attraction can attract a rat after a wave. From wave 2 onward, a guarded Lair plus Treasury/Guard appeal can attract a Goblin Stabber. Passive attraction is capped at 2 creatures per wave.
-
-### Use Treasury as bait and risk
-
-Treasury tiles increase wave-start Rumor. Connected Treasury footprints of at least two tiles add a small extra vault pressure bonus, so grouped vaults are more suspicious than scattered one-tile caches. Reachable Treasury tiles attract Thieves.
-
-A Treasury near a defended route can act as bait. A Treasury far from defenders is an invitation for thieves to steal and escape.
-
-### Use Spike Traps as delay/damage, not income
-
-Spike Traps damage heroes but do not grant immediate Loot when they kill.
-
-- Armed traps show `ARMED`.
-- Armed traps can show `PATH +` during prep when Scouts/Thieves may treat them as route-cost tiles.
-- Fired traps show `FIRED`.
-- In Trap mode, tap/click a fired trap to spend Materials and rearm it.
-- Scouts can target and disarm armed traps.
-
-Traps are good for softening or redirecting pressure, but they are not a replacement for defender economy.
-
-### Use Doors as route valves
-
-Doors are a softer version of sealing a corridor.
-
-- Build them in Door mode on redundant plain corridors.
-- A closed Door blocks early fighters, scouts, and inspectors, so it can push them toward your main kill path.
-- Thieves can pick open a closed Door, and veteran fighters can bash one open when they step through it. Once opened, it stays open until the wave ends.
-- You cannot place a Door on the only route to the Turnip Box; there must still be a non-Door path for ordinary early heroes.
-
-This makes Doors useful for shaping a backup route or Treasury access without creating an absolute wall.
-
-## Reading waves
-
-The banner and HUD are deliberately blunt.
-
-Watch for:
-
-- `Next wave: ...` during prep/wave-complete — predicted hero count and specialist mix before you press wave.
-- `Hint: ...` and `Next prep: ...` after completed waves — short nudges toward the next lesson or maintenance task.
-- `Why: ...` during prep/wave-complete — wave number, effective Rumor after Treasury pressure, reachable Treasury count, reachable armed trap count, and reachable evidence count driving that preview.
-- `Inspector risk: ...` when evidence plus Rumor can attract paperwork trouble.
-- `Threats: F:n T:n S:n Esc:n` — active fighters, thieves, scouts, and escaping specialists.
-- `RISK n` on Treasury — Loot is exposed there.
-- `REARM nM` on fired traps — Materials needed to fully rearm.
-- `Attraction: ...` — whether your rooms can passively draw free rats or goblins after the next completed wave.
-- Orange path — a thief, scout, or inspector is escaping to the entry.
-- `STEAL`, `DISARM`, `FILED`, `ESCAPE`, `SWARM`, and `AMBUSH` alerts — major specialist and creature-ability events.
-
-On desktop, the HUD is grouped into `STATUS`, `GUIDANCE`, and `NEXT WAVE` blocks, with keyboard shortcuts in a bottom strip. On mobile, longer post-wave planning text lives in a separate `Planning window`; tap it to collapse or restore it when it covers the playfield.
-
-## What each hero wants
-
-### Fighter
-
-Fighters are direct. They path to the Turnip Box, fight adjacent defenders, and damage the Turnip Box when they reach it.
-
-Counterplay:
-
-- defended chokepoints
-- enough rats near the route
-- wider junctions if you want more defenders to engage at once
-
-### Thief
-
-Thieves path to reachable Treasury, steal up to 3 Loot, then escape to the entry. If one escapes, the banner reports stolen Loot and the Rumor increase.
-
-They prefer safer routes around armed Spike Traps when a route exists.
-
-Counterplay:
-
-- place Treasury near defended corridors
-- put Guard Zones where thieves must pass
-- watch orange escape paths and intercept before the thief reaches entry
-
-### Scout
-
-Scouts path to a reachable armed Spike Trap, disarm it, then escape to the entry. If one escapes, the banner reports that trap knowledge spread and shows the Rumor increase.
-
-They strongly prefer safer routes around non-target armed traps.
-
-Counterplay:
-
-- do not rely on a single exposed trap
-- guard trap approaches
-- rearm fired traps between waves if Materials allow
-
-### Inspector
-
-Inspectors target reachable evidence: rooms, Spike Trap tiles, Doors, or Guard Zone centers.
-
-When an Inspector reaches evidence, it shows `FILED`, immediately adds Rumor +1, then escapes toward the entry with paperwork. If it reaches the entry, it adds another Rumor +2 with zoning-violation aftermath copy.
-
-Counterplay:
-
-- read the `Inspector risk:` prep line before starting late waves
-- guard evidence routes with rats and Guard Zones
-- rearm traps before the Inspector route becomes safe paperwork walking
-- use `SEAL` on redundant branches if they expose evidence without improving defense
-
-## How to improve after a failed wave
-
-Ask what actually failed:
-
-- **Heroes reached the Turnip Box:** add rats or improve the defended route.
-- **Rats arrived too late:** move Guard Zones closer to the route or station rats inside coverage.
-- **Rats died quickly:** avoid spreading them too thin; use chokepoints and aftermath rewards to rebuild.
-- **A thief escaped:** move Treasury closer to defenders or guard the escape route.
-- **A scout disarmed traps:** protect trap approaches or use traps as bait instead of the only defense.
-- **An Inspector filed evidence:** move defenders onto evidence routes, rearm trap routes, or seal redundant exposed branches before the next wave.
-- **No resources left:** dig more carefully; digging gives Materials but also raises Rumor.
-
-## Current greybox limits
-
-This is still a prototype.
-
-- Six Chapter 1 greybox missions plus the optional `hold-20` Challenge are playable in the save-free selector.
-- `START HOLD 20` is now present, but there is no save/resume, daily seed, leaderboard, meta-progression, boss, or broader survival/challenge runtime beyond the proven 20-wave envelope.
-- There is no save/load; browser reloads and resets discard the current dungeon/run state.
-- Rooms are single-tile overlays, not shaped room rectangles yet.
-- Guard Zone capacity is enforced for new assignments.
-- Rats and passive Goblin Stabbers are the current defender creatures.
-- Fighter, Thief, Scout, and Inspector are the current hero roles.
-- Spike Trap is the only trap.
-- There is no music, ambient loop, volume slider, or imported sound pack; only small generated cues for readability, with `M` as a mute/unmute toggle.
-- Art is temporary/prototype-readable, not final. The current low-poly pass is generated tile facet shading over the old greybox diamonds plus generated role silhouettes for heroes and defenders.
-
-Treat every mission as a layout experiment: change the dungeon shape, run the wave, and use the HUD/banner to understand why it worked or failed.
+The current automated results establish reproducible strategies and responsive browser layout. They do not establish how a new player understands the game or how it feels on a physical phone. [That study remains pending](chapter-1-device-study.md).

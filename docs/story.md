@@ -1,5 +1,7 @@
 # Story Direction
 
+Narrative direction with current delivery notes reconciled 2026-11-18. The [current prototype](current-prototype.md) and [active roadmap](roadmap.md) distinguish implemented systems from future story possibilities.
+
 ## Core premise
 
 A turnip farmer named **Jan Janssen** accidentally becomes the villain of a growing heroic legend.
@@ -83,12 +85,12 @@ Current lightweight delivery surfaces:
 - The title/start card names Jan Janssen, frames the root-cellar misunderstanding before any map clicks are active, and makes the first task Jan's Turnip Box rather than an abstract objective.
 - The initial HUD stays compact after the title card; it does not repeat a long prose intro while the player is learning the first rat placement. Selected missions can swap that seam into mission-specific first-step guidance: Mission 2 introduces **Visible Wealth Was A Mistake** with reachable Treasury bait, Mission 3 introduces **Suspicious Floor Technology** with a Spike Trap, nearby rat, and rearm reminder, Mission 4 introduces **Municipal Dungeon Rating** with evidence targets, citation Rumor, and paperwork escape risk, Mission 5 introduces **Door With Aspirations** with route-safe Door delay, and Mission 6 introduces **Known Nuisance** as the combined Chapter 1 incident.
 - `hold-20` now uses its every-five-wave milestone pauses as **Rumor Recap** cards. These are not cutscenes or dialogue trees; they are short safe-pause story screens with three jobs: what the world believes, what Jan thinks, and what the player should maintain next.
-- One-line wave intro messages are currently shown in prep/wave-complete HUD text as tested `Bark:` lines driven by the next wave's fighter/thief/scout/Inspector composition and reachable Treasury/trap/evidence pressure.
+- Mechanic introductions and mission-specific guidance teach the selected incident. The permanent HUD uses concise actual-party previews; complete objectives/planning have a scrollable home. The wave-preview view model still provides tested `Bark:` variants, but the condensed runtime HUD does not display all of that prose.
 - Short defeat/survival barks.
 - Role-specific aftermath barks now include thieves spreading greed stories, scouts mapping trap floors, Inspectors filing zoning citations, and low-morale fighters warning that the cellar fights back.
-- A greed title that changes with thresholds.
-- End-of-run summary as rumor text. Current greybox has separate tested endings for surviving wave 7 with the Turnip Box intact and losing because the Turnip Box was smashed; selected mission endings can talk about the active lesson instead of the generic prologue.
-- Terminal win/loss restart cards reuse that ending tone, mention Jan directly, and can now switch to active-mission copy when a mission was selected.
+- Rumor is visible in status and the bounded extra-visitor preview. A separate threshold-based greed title is not part of the active HUD.
+- All seven selectable scenarios have their own win/loss title, actual wave/HP/resource/loss summary, and lesson feedback. Focused mastery is optional; survival completes the incident.
+- Terminal restart cards preserve the cellar/turnip tone and use the actual selected mission. The final Hold 20 recap retains the real run statistics.
 
 ## `hold-20` recap-dialogue spine
 
@@ -103,7 +105,7 @@ No dialogue trees, cutscenes, or heavy narrative system until the core loop is f
 
 ## Example wave barks
 
-Currently implemented greybox examples:
+Available, tested wave-preview bark examples (not all displayed by the condensed HUD):
 
 - "Bootprints in the carrot beds. Fighters are coming to thump the Turnip Box."
 - "Someone bragged about the shiny boxes. Thieves are coming for Treasury Loot."

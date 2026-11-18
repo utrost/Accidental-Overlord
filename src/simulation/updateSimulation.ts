@@ -1,10 +1,10 @@
-import { balance } from '../content/balance';
+import { recordLessonEvents } from './lessonGoals';
 import { creatureDefinitions } from '../content/creatures';
 import type { CreatureAbilityId, CreatureDefinition, HeroDefinition } from '../content/schema';
 import { heroDefinitions } from '../content/heroes';
 import { trapDefinitions } from '../content/traps';
 import { HEART, HERO_ENTRY, finishWave, manhattanDistance, markHeroDefeated, markRatLost } from '../gameLogic';
-import { canHeroOpenDoor, getNextHeroStepToward, getNextStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
+import { canHeroOpenDoor, getNextHeroStepToward, getNextCreatureStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from './entityRules';
 import { getRatEngagementLimitAt } from './corridorRules';
 import { attractMonstersAfterWave } from './monsterAttraction';
 import { resolveActiveHeroObjective } from './objectives';
@@ -24,6 +24,7 @@ export function updateSimulation(state: GameState, dt: number, options: Simulati
   updateCreatures(state, dt, events);
   updateHeroes(state, dt, events);
   completeWaveIfReady(state, events, options);
+  recordLessonEvents(state, events);
   return events;
 }
 
@@ -37,8 +38,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
 
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
-      moveCreatureToward(state, creature, target, events);
-      creature.cooldown = definition.moveCooldown;
+      if (moveCreatureToward(state, creature, target, events)) creature.cooldown = definition.moveCooldown;
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       const attack = resolveCreatureAttack(state, creature, target);
       if (attack.abilityFeedback) events.push(attack.abilityFeedback);
@@ -48,8 +48,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     } else if (target && creature.cooldown === 0) {
       creature.cooldown = definition.attackCooldown;
     } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
-      moveCreatureToward(state, creature, creature.home!, events);
-      creature.cooldown = definition.moveCooldown;
+      if (moveCreatureToward(state, creature, creature.home!, events)) creature.cooldown = definition.moveCooldown;
     }
   }
 }
@@ -121,6 +120,7 @@ function isHeroInsideCreatureHome(creature: CreatureState, hero: HeroState): boo
 
 function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
   for (const hero of [...state.heroes]) {
+    if (state.phase === 'game-over') break;
     if (!state.heroes.includes(hero)) continue;
 
     if (processHeroEscape(state, hero, events)) continue;
@@ -289,18 +289,19 @@ function isInspectorEvidenceTile(state: GameState, point: { row: number; col: nu
   return Boolean(state.rooms[point.row]?.[point.col] || state.traps[point.row]?.[point.col] || state.guardZones[point.row]?.[point.col]);
 }
 
-function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]) {
-  const next = getNextStepToward(state.tiles, creature, target);
-  if (!next) return;
-  if (state.creatures.some(other => other !== creature && other.row === next.row && other.col === next.col)) return;
+function moveCreatureToward(state: GameState, creature: CreatureState, target: { row: number; col: number }, events: SimEvent[]): boolean {
+  const next = getNextCreatureStepToward(state, creature, target);
+  if (!next) return false;
 
   creature.row = next.row;
   creature.col = next.col;
   events.push({ type: 'creature-moved', creatureId: creature.id, to: next });
+  return true;
 }
 
 function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2) {
   hero.hp -= amount;
+  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp) });
   if (hero.hp > 0) {
     triggerMoraleFleeIfNeeded(hero, events);
     return;
@@ -310,7 +311,7 @@ function damageHero(state: GameState, hero: HeroState, amount: number, cause: st
   markHeroDefeated(state.stats, lootReward);
   state.resources.loot += lootReward;
   state.resources.rumor += rumorReward;
-  events.push({ type: 'hero-defeated', heroId: hero.id, cause });
+  events.push({ type: 'hero-defeated', heroId: hero.id, cause, heroKind: hero.kind, wasEscaping: Boolean(hero.escaping) });
 }
 
 function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
@@ -327,10 +328,11 @@ function triggerMoraleFleeIfNeeded(hero: HeroState, events: SimEvent[]): void {
 
 function damageCreature(state: GameState, creature: CreatureState, amount: number, events: SimEvent[]) {
   creature.hp -= amount;
+  events.push({ type: 'creature-damaged', creatureId: creature.id, at: { row: creature.row, col: creature.col }, amount, hp: Math.max(0, creature.hp) });
   if (creature.hp > 0) return;
 
   state.creatures = state.creatures.filter(item => item !== creature);
-  if (creature.kind === 'rat') markRatLost(state.stats);
+  markRatLost(state.stats);
   events.push({ type: 'creature-lost', creatureId: creature.id });
 }
 

@@ -1,85 +1,37 @@
 #!/usr/bin/env python3
+"""Check current documentation structure; gameplay is validated by behavior tests."""
 from pathlib import Path
-import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKLIST = ROOT / "docs" / "browser-smoke-checklist.md"
-GUIDELINES = ROOT / "docs" / "development-guidelines.md"
-PROTOTYPE = ROOT / "docs" / "current-prototype.md"
-
-REQUIRED_SECTIONS = [
-    "## Scope",
-    "## Before you start",
-    "## Local preview",
-    "## Alice preview",
-    "## Desktop keyboard",
-    "## Pointer hover and focus",
-    "## Click and drag digging",
-    "## Mode changes",
-    "## Compact controls and touch",
-    "## Console inspection",
-    "## Record the result",
-]
-
-REQUIRED_TERMS = [
-    "http://localhost:5173/",
-    "http://100.123.149.120:5174/",
-    "SPACE",
-    "D",
-    "R",
-    "S",
-    "G",
-    "T",
-    "L",
-    "P",
-    "DIG",
-    "RAT",
-    "TRAP",
-    "GUARD",
-    "TRES",
-    "LAIR",
-    "PAN",
-    "WAVE",
-    "RESET",
-    "console",
-    "hover",
-    "click",
-    "drag",
-    "compact",
-]
+SCHEMAS = {
+    'docs/browser-smoke-checklist.md': ['Scope', 'Before you start', 'Local preview', 'Mission contracts', 'Desktop keyboard', 'Pointer hover and focus', 'Click and drag digging', 'Mode changes', 'Compact controls and touch', 'Visual and combat readability', 'Balance and challenge replay', 'Console inspection', 'Record the result', 'Remote previews'],
+    'docs/chapter-1-device-study.md': ['Before the session', 'Session steps', 'Evidence form', 'Completion criteria'],
+    'docs/current-prototype.md': ['Playable now', 'Presentation and controls', 'Runtime and implementation', 'Validation and limits'],
+}
 
 
-def require(condition: bool, message: str, errors: list[str]) -> None:
-    if not condition:
-        errors.append(message)
-
-
-def main() -> int:
-    errors: list[str] = []
-    require(CHECKLIST.exists(), "docs/browser-smoke-checklist.md is missing", errors)
-    if CHECKLIST.exists():
-        text = CHECKLIST.read_text(encoding="utf-8")
-        for section in REQUIRED_SECTIONS:
-            require(section in text, f"checklist missing section: {section}", errors)
-        for term in REQUIRED_TERMS:
-            require(term in text, f"checklist missing required term: {term}", errors)
-        require("[ ]" in text, "checklist should use checkboxes", errors)
-
-    for path in [GUIDELINES, PROTOTYPE]:
-        text = path.read_text(encoding="utf-8") if path.exists() else ""
-        require(
-            "browser-smoke-checklist.md" in text,
-            f"{path.relative_to(ROOT)} must link to docs/browser-smoke-checklist.md",
-            errors,
-        )
-
+def main():
+    errors = []
+    for name, required in SCHEMAS.items():
+        path = ROOT / name
+        if not path.is_file():
+            errors.append(f'missing current document: {name}')
+            continue
+        text = path.read_text(encoding='utf-8')
+        headings = set(re.findall(r'^## (.+)$', text, re.M))
+        errors.extend(f'{name}: missing section {heading}' for heading in required if heading not in headings)
+        if 'checklist' in name and not re.search(r'^- \[ \] ', text, re.M):
+            errors.append(f'{name}: no unchecked result fields')
+    for name in ['docs/development-guidelines.md', 'docs/current-prototype.md']:
+        if 'browser-smoke-checklist.md' not in (ROOT / name).read_text(encoding='utf-8'):
+            errors.append(f'{name}: missing smoke procedure link')
     if errors:
-        print("Browser smoke checklist check failed:")
-        print("\n".join(f"- {error}" for error in errors))
+        print('\n'.join(errors))
         return 1
-    print("Browser smoke checklist OK")
+    print('Current documentation/checklist structure OK; historical prose is not a gate')
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

@@ -1,0 +1,229 @@
+import Phaser from 'phaser';
+import { drawCellarTile, drawTurnipCrate, drawVillageEntry, drawTreasury, drawLair, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
+import { COLS, ROWS, HEART, HERO_ENTRY, type GridPoint } from '../gameLogic';
+import { findHeroPath } from '../simulation/entityRules';
+import type { GameState } from '../simulation/state';
+import type { MissionDefinition } from '../simulation/missions';
+import type { RunInteractionState } from '../ui/runInteraction';
+import { tileDepth, tileToScreen, type IsoConfig } from '../iso/coordinates';
+import { createTileOverlayRenderPlan } from './tileOverlayRenderer';
+const TILE_W = 58, TILE_H = 30;
+
+/** Owns every world layer and transient tile object; gameplay state stays external. */
+export class DungeonRenderer {
+  readonly tileGraphics: Phaser.GameObjects.Graphics;
+  readonly pathGraphics: Phaser.GameObjects.Graphics;
+  readonly focusGraphics: Phaser.GameObjects.Graphics;
+  private beds = new Map<string, { prop: Phaser.GameObjects.Graphics; occupied: boolean }>();
+  private tileSprites: Phaser.GameObjects.GameObject[] = [];
+  constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
+    private getState: () => GameState, private getContext: () => RunInteractionState,
+    private getMission: () => MissionDefinition | null, private iso: IsoConfig) {
+    this.tileGraphics = scene.add.graphics();
+    this.pathGraphics = scene.add.graphics().setDepth(1500);
+    this.focusGraphics = scene.add.graphics().setDepth(1900);
+    uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics]);
+  }
+  private get state() { return this.getState(); }
+  private get context() { return this.getContext(); }
+  private tileToScreen(row: number, col: number) { return tileToScreen({ row, col }, this.iso); }
+  destroy() {
+    this.clearTileSprites();
+    this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy();
+  }
+  redrawTiles() {
+    if (!this.tileGraphics) return;
+    this.tileGraphics.clear();
+    this.focusGraphics.clear();
+    this.clearTileSprites();
+    const overlayPlan = createTileOverlayRenderPlan({
+      state: this.state,
+      mode: this.context.mode,
+      focusedTile: this.context.focusedTile,
+      showPrepRiskLabels: (this.state.phase === 'preparing' || this.state.phase === 'wave-complete'),
+      mission: this.getMission(),
+    });
+    const floor = this.state.tiles.flat().filter(tile => tile.kind !== 'rock');
+    const maxRow = Math.min(ROWS, Math.max(...floor.map(tile => tile.row)) + 3);
+    const maxCol = Math.min(COLS, Math.max(...floor.map(tile => tile.col)) + 3);
+    for (let row = 0; row < maxRow; row += 1) {
+      for (let col = 0; col < maxCol; col += 1) {
+        const tile = this.state.tiles[row][col];
+        const pos = this.tileToScreen(row, col);
+        drawCellarTile(this.tileGraphics, pos.x, pos.y, tile.kind, row * 7 + col * 11);
+        if (tile.kind === 'heart') {
+          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
+          drawTurnipCrate(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+        }
+        if (row === HERO_ENTRY.row && col === HERO_ENTRY.col) {
+          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
+          drawVillageEntry(prop, pos.x, pos.y); this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+        }
+
+        const room = this.state.rooms[row]?.[col];
+        const door = this.state.doors[row]?.[col];
+        const trap = this.state.traps[row]?.[col];
+        const guardZone = this.state.guardZones[row]?.[col];
+        if (room || door || trap || guardZone) {
+          const prop = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 180));
+          this.uiCamera.ignore(prop); this.tileSprites.push(prop);
+          if (room) {
+            this.drawDiamond(this.tileGraphics.fillStyle(room === 'treasury' ? 0x9b783d : 0x7f7650, .6).lineStyle(0, 0, 0), pos.x, pos.y, 54, 27);
+            this.drawRoomBoundary(prop, row, col, room);
+            if (room === 'treasury') drawTreasury(prop, pos.x, pos.y);
+            else {
+              const occupied = this.state.creatures.some(c => c.row === row && c.col === col);
+              const bed = this.scene.add.graphics().setDepth(tileDepth({ row, col }, 181));
+              drawLair(bed, pos.x, pos.y, occupied);
+              this.uiCamera.ignore(bed); this.tileSprites.push(bed);
+              this.beds.set(`${row},${col}`, { prop: bed, occupied });
+            }
+          }
+          if (guardZone) {
+            drawGuardNotice(prop, pos.x - 13, pos.y - 2);
+          }
+          if (door) drawDoor(prop, pos.x, pos.y, door.state === 'open');
+          if (trap && room) {
+            // Shared room/trap tiles keep the bed or valuables visible behind the defense.
+            const defense = this.scene.add.graphics({ x: pos.x + 13, y: pos.y + 7 })
+              .setScale(.7).setDepth(tileDepth({ row, col }, 182));
+            drawTrap(defense, 0, 0, trap.usesRemaining > 0);
+            this.uiCamera.ignore(defense); this.tileSprites.push(defense);
+          } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
+        }
+
+        const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);
+        if (prepRiskLabel) {
+          const label = this.scene.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
+            fontFamily: 'monospace',
+            fontSize: '9px',
+            color: prepRiskLabel.color,
+            stroke: '#241a20',
+            strokeThickness: 3,
+          }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 320));
+          this.uiCamera.ignore(label);
+          this.tileSprites.push(label);
+        }
+      }
+    }
+    // Territory comes after all terrain so later cells cannot paint over its edges.
+    for (let row = 0; row < maxRow; row++) for (let col = 0; col < maxCol; col++) {
+      const zone = this.state.guardZones[row]?.[col];
+      if (zone) this.drawGuardTerritory(row, col, zone.radius);
+    }
+    this.drawPathPreview();
+    if (this.context.focusedTile && overlayPlan.focus) {
+      this.drawTileFocus(this.context.focusedTile, overlayPlan.focus.highlightColor);
+      if (overlayPlan.focus.coveredTiles.length > 0) {
+        this.drawGuardZoneCoveragePreview(overlayPlan.focus.coveredTiles);
+      }
+    }
+  }
+
+  private drawRoomBoundary(g: Phaser.GameObjects.Graphics, row: number, col: number, room: string) {
+    const { x, y } = this.tileToScreen(row, col);
+    const edges = [
+      { r: row - 1, c: col, a: [x, y - 14], b: [x + 28, y] },
+      { r: row, c: col + 1, a: [x + 28, y], b: [x, y + 14] },
+      { r: row + 1, c: col, a: [x, y + 14], b: [x - 28, y] },
+      { r: row, c: col - 1, a: [x - 28, y], b: [x, y - 14] },
+    ];
+    for (const edge of edges) {
+      if (this.state.rooms[edge.r]?.[edge.c] === room) continue;
+      const [ax, ay] = edge.a, [bx, by] = edge.b;
+      const passage = this.state.tiles[edge.r]?.[edge.c] && this.state.tiles[edge.r][edge.c].kind !== 'rock';
+      if (passage) {
+        line(g, [[ax, ay], [ax + (bx - ax) * .28, ay + (by - ay) * .28]], cellarPalette.woodLight, 3);
+        line(g, [[ax + (bx - ax) * .72, ay + (by - ay) * .72], [bx, by]], cellarPalette.woodLight, 3);
+      } else line(g, [[ax, ay], [bx, by]], cellarPalette.woodLight, 3);
+    }
+  }
+  private drawGuardTerritory(row: number, col: number, radius: number) {
+    for (let dr = -radius; dr <= radius; dr++) for (let dc = -radius; dc <= radius; dc++) {
+      if (Math.abs(dr) + Math.abs(dc) > radius) continue;
+      const tile = this.state.tiles[row + dr]?.[col + dc];
+      if (!tile || tile.kind === 'rock') continue;
+      const p = this.tileToScreen(tile.row, tile.col);
+      this.tileGraphics.lineStyle(1.5, 0xc3aad7, .65).fillStyle(0xa98ac4, .06);
+      this.drawDiamond(this.tileGraphics, p.x, p.y, 48, 24);
+      if (Math.abs(dr) + Math.abs(dc) === radius) line(this.tileGraphics, [[p.x - 3, p.y + 7], [p.x - 3, p.y + 1]], cellarPalette.woodLight, 2);
+    }
+  }
+
+  /** Beds reflect actual occupants, independently of expensive terrain redraws. */
+  syncBeds() {
+    const occupiedTiles = new Set(this.state.creatures.map(c => `${c.row},${c.col}`));
+    for (const [key, bed] of this.beds) {
+      const occupied = occupiedTiles.has(key);
+      if (occupied === bed.occupied) continue;
+      const [row, col] = key.split(',').map(Number);
+      const pos = this.tileToScreen(row, col);
+      drawLair(bed.prop.clear(), pos.x, pos.y, occupied);
+      bed.occupied = occupied;
+    }
+  }
+
+  clearTileSprites() {
+    this.beds.clear();
+    for (const sprite of this.tileSprites) sprite.destroy();
+    this.tileSprites = [];
+  }
+
+  drawPathPreview() {
+    this.pathGraphics.clear();
+    const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, HERO_ENTRY, HEART);
+    if (path.length >= 2) {
+      this.drawPathLine(path, 0x6db7ff, 0.44, -3);
+    }
+
+    const escapingHeroes = this.state.heroes.filter(hero => hero.escaping);
+    for (const hero of escapingHeroes) {
+      const escapePath = findHeroPath(this.state, hero, hero, HERO_ENTRY);
+      if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
+    }
+  }
+
+  drawPathLine(path: GridPoint[], color: number, alpha: number, yOffset: number, dotRadius = 2.4) {
+    this.pathGraphics.lineStyle(2, color, alpha);
+    this.pathGraphics.beginPath();
+    path.forEach((point, index) => {
+      const pos = this.tileToScreen(point.row, point.col);
+      if (index === 0) this.pathGraphics.moveTo(pos.x, pos.y + yOffset);
+      else this.pathGraphics.lineTo(pos.x, pos.y + yOffset);
+    });
+    this.pathGraphics.strokePath();
+    for (const point of path) {
+      const pos = this.tileToScreen(point.row, point.col);
+      this.pathGraphics.fillStyle(color, alpha * 0.78).fillCircle(pos.x, pos.y + yOffset, dotRadius);
+    }
+  }
+
+  drawTileFocus(tile: GridPoint, color: number) {
+    this.focusGraphics.clear();
+    const pos = this.tileToScreen(tile.row, tile.col);
+    this.focusGraphics.lineStyle(3, color, 0.95);
+    this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 1.08, TILE_H * 1.08);
+    this.focusGraphics.lineStyle(1, 0xffffff, 0.55);
+    this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.82, TILE_H * 0.82);
+  }
+
+  drawGuardZoneCoveragePreview(coveredTiles: GridPoint[]) {
+    this.focusGraphics.lineStyle(1, 0xb8b1ff, 0.3).fillStyle(0x6d5dff, 0.08);
+    for (const point of coveredTiles) {
+      const pos = this.tileToScreen(point.row, point.col);
+      this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.58, TILE_H * 0.58);
+    }
+  }
+
+  drawDiamond(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number) {
+    g.beginPath();
+    g.moveTo(x, y - h / 2);
+    g.lineTo(x + w / 2, y);
+    g.lineTo(x, y + h / 2);
+    g.lineTo(x - w / 2, y);
+    g.closePath();
+    g.fillPath();
+    g.strokePath();
+  }
+
+}

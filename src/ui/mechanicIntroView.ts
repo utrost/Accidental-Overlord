@@ -1,3 +1,4 @@
+import { createMissionWavePlan, type MissionDefinition } from '../simulation/missions';
 import { getTutorialWaveLesson } from '../simulation/tutorialWavePlan';
 
 export type MechanicIntroView = {
@@ -13,6 +14,7 @@ export type MechanicIntroView = {
 
 export type MechanicIntroOptions = {
   compact: boolean;
+  mission?: MissionDefinition | null;
 };
 
 const introCopy: Record<number, Omit<MechanicIntroView, 'wave' | 'backdropAlpha' | 'suppressBackgroundHud'>> = {
@@ -87,25 +89,52 @@ const introCopy: Record<number, Omit<MechanicIntroView, 'wave' | 'backdropAlpha'
     title: 'NEW NUISANCE: INSPECTOR',
     subtitle: 'A portable clipboard tribunal has entered the vegetable dispute.',
     body: [
-      'The portable clipboard tribunal targets suspicious evidence: rooms, traps, Doors, and Guard Zones.',
+      'The portable clipboard tribunal targets suspicious evidence: rooms, traps, and Guard Zones.',
       'If they inspect evidence, they file Rumor now, then escape to make the paperwork contagious.',
-      'Counterplay: Intercept the square purple nerd before Jan\'s cellar receives a municipal dungeon rating.',
+      'Counterplay: Intercept the clipboard carrier before Jan\'s cellar receives a municipal dungeon rating.',
     ],
     buttonLabel: 'START THE PAPERWORK INCIDENT',
   },
 };
 
-export function createMechanicIntroView(wave: number, { compact }: MechanicIntroOptions): MechanicIntroView | null {
-  const lesson = getTutorialWaveLesson(wave);
-  const copy = introCopy[wave];
-  if (!lesson || !copy) return null;
+const doorOpenerIntro = {
+  eyebrow: 'Door lesson / A capable visitor',
+  title: 'NEW PROBLEM: DOOR OPENER',
+  subtitle: 'The Thief has discovered the handle. Jan would like an appeal.',
+  body: [
+    'Thieves can open closed Doors even before veteran Fighters learn how.',
+    'This mission has no Treasury tool, so the Thief heads for the Turnip Box. Use rats to defend the reopened route.',
+    'The Door buys time; the defenders still have to do the biting.',
+  ],
+  buttonLabel: 'TEST THE HINGE POLICY',
+};
+
+const finaleOpeningIntro = {
+  eyebrow: 'Finale / Two kinds of trouble',
+  title: 'FIRST WAVE: FIGHTER AND THIEF',
+  subtitle: 'One wants the turnips. The other has a business plan.',
+  body: [
+    'A Fighter heads for the Turnip Box while a Thief prefers reachable Treasury Loot, then tries to escape with it.',
+    'Guard the Box route and the Treasury escape route. Without reachable Treasury, the Thief also heads for the Box.',
+    'All Chapter 1 tools are available: use budget bait, defended traps, route-safe Doors, and Lair capacity together.',
+  ],
+  buttonLabel: 'START THE COMBINED MISUNDERSTANDING',
+};
+
+export function createMechanicIntroView(wave: number, { compact, mission }: MechanicIntroOptions): MechanicIntroView | null {
+  const lessonWave = introLessonForMission(wave, mission);
+  const copy = mission?.wavePlan.kind === 'door-delay' && wave === 2 ? doorOpenerIntro
+    : mission?.wavePlan.kind === 'known-nuisance' && wave === 1 ? finaleOpeningIntro
+      : lessonWave ? introCopy[lessonWave] : null;
+  if (!copy) return null;
   const inputHint = compact ? 'tap WAVE again' : 'press SPACE again';
   const body = compact
-    ? [copy.body[0], compactMechanicSummary(wave, copy.body), `Dismiss this splash or ${inputHint} to start wave ${wave}.`]
+    ? [copy.body[0], compactMechanicSummary(lessonWave!, copy.body), `Dismiss this splash or ${inputHint} to start wave ${wave}.`]
     : [...copy.body, `Dismiss this splash or ${inputHint} to start wave ${wave}.`];
   return {
     wave,
     ...copy,
+    eyebrow: mission && mission.wavePlan.kind !== 'tutorial-prologue' ? `${mission.title} / Wave ${wave}` : copy.eyebrow,
     body,
     backdropAlpha: 0.7,
     suppressBackgroundHud: false,
@@ -113,10 +142,26 @@ export function createMechanicIntroView(wave: number, { compact }: MechanicIntro
 }
 
 function compactMechanicSummary(wave: number, body: string[]): string {
-  if (wave === 7) return 'Files Rumor now, then tries to escape. Intercept the square purple nerd before paperwork becomes weather.';
+  if (wave === 7) return 'Files Rumor now, then tries to escape. Intercept the clipboard carrier before paperwork becomes weather.';
   return body[1];
 }
 
-export function shouldShowMechanicIntro(wave: number, alreadyShown: ReadonlySet<number>): boolean {
-  return Boolean(getTutorialWaveLesson(wave)) && !alreadyShown.has(wave);
+function introLessonForMission(wave: number, mission?: MissionDefinition | null): number | null {
+  if (!mission || mission.wavePlan.kind === 'tutorial-prologue') return getTutorialWaveLesson(wave) ? wave : null;
+  if (!(mission.wavePlan.waves as readonly number[]).includes(wave)) return null;
+  if (wave === 1) {
+    if (mission.wavePlan.kind === 'door-delay') return 6;
+    return 1;
+  }
+  const roster = createMissionWavePlan(mission, wave)?.heroKinds ?? [];
+  const previousRoles = new Set(mission.wavePlan.waves.filter(number => number < wave)
+    .flatMap(number => createMissionWavePlan(mission, number)?.heroKinds ?? []));
+  if (roster.includes('inspector') && !previousRoles.has('inspector')) return 7;
+  if (roster.includes('scout') && !previousRoles.has('scout')) return 5;
+  if (roster.includes('thief') && !previousRoles.has('thief')) return 3;
+  return null;
+}
+
+export function shouldShowMechanicIntro(wave: number, alreadyShown: ReadonlySet<number>, mission?: MissionDefinition | null): boolean {
+  return introLessonForMission(wave, mission) !== null && !alreadyShown.has(wave);
 }

@@ -1,4 +1,8 @@
-import { HERO_ENTRY, calculateRoomWaveRumor, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
+import { HERO_ENTRY, findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
+import { findHeroPath } from '../simulation/entityRules';
+import { createNextWavePlan } from '../simulation/wavePlanning';
+import type { MissionDefinition } from '../simulation/missions';
+import type { HeroKind } from '../gameLogic';
 import { trapDefinitions } from '../content/traps';
 import type { GameState } from '../simulation/state';
 import { createWaveTargetPressure } from '../simulation/waveTargetPressure';
@@ -18,9 +22,11 @@ export type PrepRiskView = {
 
 export type PrepRiskViewOptions = {
   compact?: boolean;
+  mission?: MissionDefinition | null;
 };
 
 export function createPrepRiskView(state: GameState, options: PrepRiskViewOptions = {}): PrepRiskView {
+  const roster = createNextWavePlan(state, options.mission).heroKinds;
   const rooms = getRoomCounts(state.rooms);
   const pressure = createWaveTargetPressure(state);
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
@@ -41,19 +47,18 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
     parts.push('no trap maintenance');
   }
 
-  if (state.wave + 1 >= 3 && pressure.reachableArmedTrapCount > 0) {
-    parts.push('Scout risk: armed traps may attract Scouts next wave');
+  if (roster.includes('scout') && pressure.reachableArmedTrapCount > 0) {
+    parts.push('Scout risk: Scouts target reachable armed traps next wave');
   }
 
   const nextWave = state.wave + 1;
-  const effectiveRumor = state.resources.rumor + calculateRoomWaveRumor(state.rooms);
-  if (nextWave >= 4 && effectiveRumor >= 12 && pressure.reachableEvidenceCount > 0) {
-    parts.push(`Inspector risk: ${pressure.reachableEvidenceCount} reachable ${pluralize('evidence tile', pressure.reachableEvidenceCount)} can file Rumor +1 citations; guard, rearm, or SEAL evidence routes before wave ${nextWave}`);
+  if (roster.includes('inspector') && pressure.reachableEvidenceCount > 0) {
+    parts.push(`Inspector risk: ${pressure.reachableEvidenceCount} reachable ${pluralize('evidence tile', pressure.reachableEvidenceCount)} can file Rumor +1 citations; guard the evidence and exit routes before wave ${nextWave}`);
   }
 
   const breachableDoorCount = countReachableClosedDoors(state);
-  if (nextWave >= 4 && breachableDoorCount > 0) {
-    parts.push(`Door risk: ${breachableDoorCount} closed ${pluralize('Door', breachableDoorCount)} can be breached by veteran fighters next wave`);
+  if (doorOpeners(state, roster) && breachableDoorCount > 0) {
+    parts.push(`Door risk: ${breachableDoorCount} closed ${pluralize('Door', breachableDoorCount)} can be opened by Thieves or veteran Fighters next wave`);
   }
 
   const lairBeds = rooms.lair > 0 ? createLairBedAssignmentView(state) : null;
@@ -61,7 +66,7 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
 
   return {
     summary: `Prep: ${parts.join('; ')}.`,
-    tileLabels: createTileLabels(state),
+    tileLabels: createTileLabels(state, roster),
   };
 }
 
@@ -97,7 +102,7 @@ function createCompactLairBedSummary(state: GameState): string {
   return `Lair: ${occupied}/${total} beds used; ${openType}`;
 }
 
-function createTileLabels(state: GameState): PrepRiskTileLabel[] {
+function createTileLabels(state: GameState, roster: HeroKind[]): PrepRiskTileLabel[] {
   const labels: PrepRiskTileLabel[] = [];
   if (state.rooms.flat().some(room => room === 'lair')) {
     labels.push(...createLairBedAssignmentView(state).labels);
@@ -108,14 +113,14 @@ function createTileLabels(state: GameState): PrepRiskTileLabel[] {
         labels.push({ row, col, text: `RISK ${state.resources.loot}`, color: '#ffd86b' });
       }
       const door = state.doors[row]?.[col];
-      if (door?.state === 'closed' && shouldShowDoorBreachLabel(state, { row, col })) {
-        labels.push({ row, col, text: 'VET OPEN', color: '#d2b6ff' });
+      if (door?.state === 'closed' && doorOpeners(state, roster) && isReachable(state, { row, col })) {
+        labels.push({ row, col, text: 'CAN OPEN', color: '#d2b6ff' });
       }
       const trap = state.traps[row]?.[col];
       if (trap && trap.usesRemaining <= 0) {
         const resetCost = trapDefinitions[trap.kind].resetCost?.materials ?? 0;
         labels.push({ row, col, text: `REARM ${resetCost}M`, color: '#b8b1ff' });
-      } else if (trap && trap.usesRemaining > 0 && shouldShowRouteCostLabel(state, { row, col })) {
+      } else if (trap && trap.usesRemaining > 0 && roster.some(kind => (kind === 'thief' || kind === 'scout') && findHeroPath({ ...state, wave: state.wave + 1 }, { kind }, HERO_ENTRY, { row, col }).length > 0)) {
         labels.push({ row, col, text: 'PATH +', color: '#ff8f70' });
       }
     }
@@ -134,16 +139,8 @@ function countReachableClosedDoors(state: GameState): number {
   return total;
 }
 
-function shouldShowDoorBreachLabel(state: GameState, point: GridPoint): boolean {
-  return state.wave + 1 >= 4 && isReachable(state, point);
-}
-
-function shouldShowRouteCostLabel(state: GameState, point: GridPoint): boolean {
-  const nextWave = state.wave + 1;
-  const pressure = createWaveTargetPressure(state);
-  const hasThiefPressure = nextWave >= 2 && pressure.reachableTreasuryCount > 0;
-  const hasScoutPressure = nextWave >= 3 && pressure.reachableArmedTrapCount > 0;
-  return (hasThiefPressure || hasScoutPressure) && isReachable(state, point);
+function doorOpeners(state: GameState, roster: HeroKind[]): boolean {
+  return roster.includes('thief') || (state.wave + 1 >= 4 && roster.includes('fighter'));
 }
 
 function isReachable(state: GameState, point: GridPoint): boolean {

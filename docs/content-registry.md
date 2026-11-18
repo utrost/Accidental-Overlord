@@ -1,6 +1,6 @@
 # Content Registry
 
-Accidental Overlord should move toward data-defined content before adding many more gameplay objects. Heroes, creatures, rooms, traps, and terrain tiles should be described in standardized JSON-compatible records, while the simulation code interprets those records.
+Heroes, creatures, rooms, traps, terrain, and global balance values are defined in JSON-compatible TypeScript records; renderer-independent simulation interprets those records. Reviewed 2026-11-18. The authoritative types are [schema.ts](../src/content/schema.ts); examples below explain the boundary rather than replacing that source.
 
 This is not a full modding system yet. The goal is to prevent hardcoded-special-case growth while keeping TypeScript refactors fast and safe.
 
@@ -64,7 +64,7 @@ Use TypeScript modules containing JSON-shaped objects first. They can later be c
 ```text
 src/content/
   schema.ts      # reusable definition types and JSON compatibility helper
-  heroes.ts      # fighter, thief, scout
+  heroes.ts      # fighter, thief, scout, inspector
   creatures.ts   # rat, goblin
   rooms.ts       # treasury, lair
   traps.ts       # spike-trap
@@ -100,10 +100,11 @@ type HeroDefinition = {
   moveRate: number;
   attackDamage: number;
   attackInterval: number;
-  objective: 'turnip-box' | 'treasury' | 'trap' | 'escape';
-  abilities: Array<'melee-attack' | 'steal-loot' | 'disarm-trap' | 'escape'>;
+  objective: 'turnip-box' | 'treasury' | 'trap' | 'evidence' | 'escape';
+  abilities: Array<'melee-attack' | 'steal-loot' | 'disarm-trap' | 'inspect-evidence' | 'escape'>;
   stealLoot?: number;
   escapeRumor?: number;
+  moraleFleeHp?: number;
   presentation: PresentationDefinition;
 };
 ```
@@ -121,6 +122,10 @@ type CreatureDefinition = {
   attackCooldown: number;
   role: 'swarm-defender' | 'guard-skirmisher';
   abilities: Array<'swarm-bite' | 'guard-ambush'>;
+  abilityTuning?: {
+    swarmBite?: { damageBonus: number; label: string };
+    guardAmbush?: { damageBonus: number; label: string };
+  };
   presentation: PresentationDefinition;
 };
 ```
@@ -166,7 +171,7 @@ type TileDefinition = {
   label: string;
   passable: boolean;
   diggable: boolean;
-  objective?: 'turnip-box' | 'treasury' | 'trap' | 'escape';
+  objective?: 'turnip-box' | 'treasury' | 'trap' | 'evidence' | 'escape';
   presentation: PresentationDefinition;
 };
 ```
@@ -179,7 +184,7 @@ Tests should prove:
 2. Every hero kind used in wave composition has a definition.
 3. Every creature kind used in simulation has a definition.
 4. Every room kind used in placement has a definition.
-5. Current fighter/thief/scout/rat/goblin behavior still reads from definitions.
+5. Fighter/Thief/Scout/Inspector/Rat/Goblin behavior reads from definitions.
 6. Spike Trap v0 is defined as content data and interpreted by simulation trigger code, not scattered inline constants.
 
 ## Maintenance policy

@@ -1,0 +1,12 @@
+{
+  "contextErrors": [
+    "WebGL creation failed: \n* tryNativeGL ()\n* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)"
+  ],
+  "gameRenderer": "canvas",
+  "isolatedContext": false,
+  "revision": "b817328c9a1f17bc019c06164b5c6f067b982ef6",
+  "evidenceType": "temporary headless software graphics capability probe",
+  "physicalGpuEvidence": false,
+  "browserVersion": "159.0",
+  "requestedSoftwareWebGL": true
+}

@@ -1,0 +1,22 @@
+{
+  "source": {
+    "revision": "2a69495e410bee52b0dff79dc6b18c21628ecddb",
+    "dirty": false,
+    "reference": "2a69495"
+  },
+  "node": "v24.22.3",
+  "evidenceType": "renderer-free compact maintenance HUD CPU microbenchmark with injected state",
+  "phoneEvidence": false,
+  "gameplayEvidence": false,
+  "warmupCalls": 200,
+  "callsPerSample": 1000,
+  "sampleMs": [
+    559.8696380000001,
+    530.893328,
+    499.5023840000001,
+    487.28352300000006,
+    477.60249600000043
+  ],
+  "medianMs": 499.5023840000001,
+  "outputHash": "2d88d1a7058ef9dfa0ca9cfacd33b9852decf7a7fb961f35622069b8c7511854"
+}

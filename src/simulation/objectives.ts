@@ -1,53 +1,58 @@
-import { HEART, HERO_ENTRY, findPath, getNearestReachableTreasuryTarget, manhattanDistance, type GridPoint, type HeroKind, type TrapGrid, type Tile } from '../gameLogic';
+import { HEART, HERO_ENTRY, getTreasuryTargets, manhattanDistance, type GridPoint, type HeroKind, type TrapGrid, type Tile } from '../gameLogic';
+import { findHeroPath, type HeroNavigationState } from './entityRules';
 import type { GameState, HeroState } from './state';
 
-export function resolveSpawnObjective(state: Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'>, heroKind: HeroKind): GridPoint {
-  if (heroKind === 'thief') return getNearestReachableTreasuryTarget(state.tiles, state.rooms) ?? HEART;
-  if (heroKind === 'scout') return getNearestReachableArmedTrapTarget(state.tiles, state.traps) ?? HEART;
-  if (heroKind === 'inspector') return getNearestReachableInspectorEvidenceTarget(state) ?? HEART;
+type ObjectiveState = Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'> & HeroNavigationState;
+
+export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind, start: GridPoint = HERO_ENTRY): GridPoint {
+  const targets = heroKind === 'thief' ? getTreasuryTargets(state.rooms)
+    : heroKind === 'scout' ? getArmedTrapTargets(state.traps)
+      : heroKind === 'inspector' ? getInspectorEvidenceTargets(state) : [];
+  if (targets.length > 0) return nearestReachableTarget(state, heroKind, start, targets) ?? HEART;
   return HEART;
 }
 
-export function resolveActiveHeroObjective(_state: GameState, hero: HeroState): GridPoint {
-  if ((hero.kind === 'thief' || hero.kind === 'scout' || hero.kind === 'inspector') && hero.escaping) return HERO_ENTRY;
+export function resolveActiveHeroObjective(state: GameState, hero: HeroState): GridPoint {
+  if (hero.escaping) return HERO_ENTRY;
+  if (findHeroPath(state, hero, hero, hero.objective).length === 0) {
+    hero.objective = resolveSpawnObjective(state, hero.kind, hero);
+  }
   return hero.objective;
 }
 
-export function getNearestReachableArmedTrapTarget(tiles: Tile[][], traps: TrapGrid): GridPoint | null {
-  let best: { target: GridPoint; distance: number } | null = null;
-
+function getArmedTrapTargets(traps: TrapGrid): GridPoint[] {
+  const targets: GridPoint[] = [];
   for (let row = 0; row < traps.length; row += 1) {
     for (let col = 0; col < traps[row].length; col += 1) {
       const trap = traps[row][col];
-      if (!trap || trap.usesRemaining <= 0) continue;
-      const path = findPath(tiles, HERO_ENTRY.row, HERO_ENTRY.col, row, col);
-      if (path.length === 0) continue;
-      const distance = path.length - 1;
-      if (!best || distance < best.distance) best = { target: { row, col }, distance };
+      if (trap && trap.usesRemaining > 0) targets.push({ row, col });
     }
   }
-
-  return best?.target ?? null;
+  return targets;
 }
 
-export function getNearestReachableInspectorEvidenceTarget(state: Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'>): GridPoint | null {
-  return getReachableInspectorEvidenceTargets(state)
-    .sort((a, b) => a.distance - b.distance || manhattanDistance(HERO_ENTRY, a.target) - manhattanDistance(HERO_ENTRY, b.target))[0]?.target ?? null;
+export function getNearestReachableArmedTrapTarget(tiles: Tile[][], traps: TrapGrid): GridPoint | null {
+  return nearestReachableTarget({ tiles, traps }, 'scout', HERO_ENTRY, getArmedTrapTargets(traps));
 }
 
-export function countReachableInspectorEvidenceTargets(state: Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'>): { reachable: number; total: number } {
+export function getNearestReachableInspectorEvidenceTarget(state: ObjectiveState): GridPoint | null {
+  return nearestReachableTarget(state, 'inspector', HERO_ENTRY, getInspectorEvidenceTargets(state));
+}
+
+export function countReachableInspectorEvidenceTargets(state: ObjectiveState): { reachable: number; total: number } {
   const targets = getInspectorEvidenceTargets(state);
   return {
-    reachable: targets.filter(target => findPath(state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, target.row, target.col).length > 0).length,
+    reachable: targets.filter(target => findHeroPath(state, { kind: 'inspector' }, HERO_ENTRY, target).length > 0).length,
     total: targets.length,
   };
 }
 
-function getReachableInspectorEvidenceTargets(state: Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'>): Array<{ target: GridPoint; distance: number }> {
-  return getInspectorEvidenceTargets(state)
-    .map(target => ({ target, path: findPath(state.tiles, HERO_ENTRY.row, HERO_ENTRY.col, target.row, target.col) }))
+function nearestReachableTarget(state: HeroNavigationState, kind: HeroKind, start: GridPoint, targets: GridPoint[]): GridPoint | null {
+  return targets
+    .map(target => ({ target, path: findHeroPath(state, { kind }, start, target) }))
     .filter(item => item.path.length > 0)
-    .map(item => ({ target: item.target, distance: item.path.length - 1 }));
+    .sort((a, b) => a.path.length - b.path.length || manhattanDistance(start, a.target) - manhattanDistance(start, b.target)
+      || a.target.row - b.target.row || a.target.col - b.target.col)[0]?.target ?? null;
 }
 
 function getInspectorEvidenceTargets(state: Pick<GameState, 'rooms' | 'traps' | 'guardZones'>): GridPoint[] {

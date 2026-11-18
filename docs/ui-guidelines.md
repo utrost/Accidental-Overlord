@@ -21,11 +21,12 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 ## Current applied decisions
 
 - Compact controls use a grouped command tray instead of a flat action row.
+- Compact command targets are at least 44×44 CSS pixels, with a two-row action tray at 320 pixels. `INFO` exposes mute/unmute and objectives without permanent extra buttons.
 - `SEAL` lives in the compact `BUILD` tray beside `DIG`, with renderer-free placement validation and tile-action preview instead of a permanent extra bottom button.
 - `WAVE`/`SPACE` needs a second activation before spawning heroes.
 - `RESET`/`C` needs a second activation during in-progress runs before discarding the no-save dungeon.
 - The first-run task briefing lives on the title card, not in the HUD.
 - The mission selector is currently a save-free playtest selector: implemented missions stay directly selectable until a future persistence slice explicitly changes that.
 - Tutorial-wave roles/mechanics get one-time absurd-humor splash cards before the wave starts; those cards must explain the concrete objective/consequence/counterplay, not just vibe.
-- Desktop HUD copy is split into visible `STATUS`, `GUIDANCE`, and `NEXT WAVE` blocks; the keyboard shortcut legend lives in a separate bottom strip.
+- Desktop HUD keeps concise status, lesson progress, and the actual next party above a separate shortcut legend. Full guidance/objectives open from Planning or O in a scrollable card; they are not permanently expanded blocks.
 - Compact post-wave planning text lives in a collapsible `Planning window`, separate from the HUD and aftermath banner.

@@ -1,0 +1,218 @@
+import Phaser from 'phaser';
+import { drawFighter, drawRat, drawThief, drawScout, drawInspector, drawGoblin } from './ruralArt';
+import { manhattanDistance, type GridPoint } from '../gameLogic';
+import { creatureDefinitions } from '../content/creatures';
+import { createHeroIntentView } from '../ui/heroIntentView';
+import { creatureActivity, heroHealthMaximum } from '../ui/entityInspectionView';
+import type { CreatureKind, GameState, HeroState } from '../simulation/state';
+import { tileDepth, tileToScreen, type IsoConfig } from '../iso/coordinates';
+import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './entityPresentation';
+import { pickInspectionTile, type InspectionHitTarget } from '../ui/entityHitTesting';
+import { SpriteRegistry } from './spriteRegistry';
+
+/** Bounded unit, movement, label and effect lifetime, independent of run ownership. */
+export class EntityRenderer {
+  readonly heroSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
+  readonly ratSprites = new SpriteRegistry<Phaser.GameObjects.Graphics>();
+  readonly heroLabels = new Map<string, Phaser.GameObjects.Text>();
+  private bars = new Map<string, Phaser.GameObjects.Graphics>();
+  private activityLabels = new Map<string, Phaser.GameObjects.Text>();
+  private effects = new Set<Phaser.GameObjects.GameObject>();
+  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private owned = new Set<Phaser.GameObjects.GameObject>();
+  constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
+    private getState: () => GameState, private iso: IsoConfig) {}
+  private get state() { return this.getState(); }
+  private tileToScreen(row: number, col: number) { return tileToScreen({ row, col }, this.iso); }
+  private track<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    this.owned.add(object);
+    object.once(Phaser.GameObjects.Events.DESTROY, () => this.owned.delete(object));
+    return object;
+  }
+  get objectCount() { return this.owned.size; }
+  /** Inspect visible bodies before falling back to floor picking. Use display positions during movement. */
+  pickEntityTile(point: { x: number; y: number }, touchZoom?: number): GridPoint | undefined {
+    const targets: InspectionHitTarget[] = [];
+    for (const hero of this.state.heroes) {
+      const sprite = this.heroSprites.get(hero.id);
+      if (sprite) targets.push({ tile: { row: hero.row, col: hero.col }, x: sprite.x, y: sprite.y,
+        halfWidth: 18, height: 46, depth: sprite.depth });
+    }
+    for (const creature of this.state.creatures) {
+      const sprite = this.ratSprites.get(creature.id);
+      if (sprite) targets.push({ tile: { row: creature.row, col: creature.col }, x: sprite.x, y: sprite.y,
+        halfWidth: 20, height: creature.kind === 'rat' ? 24 : 40, depth: sprite.depth });
+    }
+    return pickInspectionTile(point, targets, touchZoom ? 44 / touchZoom : 0);
+  }
+  clear() {
+    for (const tween of this.scene.tweens.getTweensOf([...this.owned])) {
+      this.scene.tweens.remove(tween);
+      tween.destroy();
+    }
+    this.heroSprites.destroyAll(); this.ratSprites.destroyAll();
+    this.heroLabels.forEach(label => label.destroy()); this.heroLabels.clear();
+    for (const object of [...this.owned]) object.destroy();
+    this.bars.clear(); this.activityLabels.clear(); this.effects.clear();
+  }
+  destroyCreature(id: string) {
+    const sprite = this.ratSprites.get(id);
+    if (sprite) { this.deathRemnant(sprite, false); this.scene.tweens.killTweensOf(sprite); }
+    this.ratSprites.destroy(id);
+  }
+  createHeroPresentation(hero: HeroState) {
+    if (this.heroSprites.get(hero.id)) return;
+    const presentation = createHeroPresentationSpec(hero);
+    const pos = this.tileToScreen(hero.row, hero.col);
+    const sprite = this.createEntitySprite(pos.x, pos.y + presentation.sprite.yOffset, presentation.sprite);
+    sprite.setDepth(tileDepth(hero, presentation.sprite.depthOffset));
+    this.uiCamera.ignore(sprite);
+    const label = this.scene.add.text(pos.x, pos.y + presentation.label.yOffset, presentation.label.text, {
+      fontFamily: 'monospace',
+      fontSize: '11px',
+      color: presentation.label.color,
+      stroke: '#120f16',
+      strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(tileDepth(hero, presentation.label.depthOffset));
+    this.track(label);
+    this.uiCamera.ignore(label);
+    this.heroSprites.set(hero.id, sprite);
+    this.heroLabels.set(hero.id, label);
+  }
+
+  createCreaturePresentation(creatureId: string, kind: CreatureKind, row: number, col: number) {
+    const presentation = createCreaturePresentationSpec(kind);
+    const pos = this.tileToScreen(row, col);
+    const sprite = this.createEntitySprite(pos.x, pos.y + presentation.yOffset, presentation);
+    sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    if (!this.reducedMotion) this.scene.tweens.add({ targets: sprite, scaleX: presentation.pulseScale, duration: presentation.pulseDurationMs, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.uiCamera.ignore(sprite);
+    this.ratSprites.set(creatureId, sprite);
+  }
+
+  createEntitySprite(x: number, y: number, spec: EntitySpriteSpec) {
+    const sprite = this.track(this.scene.add.graphics({ x, y }));
+    this.drawEntitySprite(sprite, spec);
+    return sprite;
+  }
+
+  drawEntitySprite(sprite: Phaser.GameObjects.Graphics, spec: EntitySpriteSpec) {
+    sprite.clear();
+    if (spec.silhouette === 'shield-kite') { drawFighter(sprite); return; }
+    if (spec.silhouette === 'low-slung-rat') { drawRat(sprite); return; }
+    if (spec.silhouette === 'hooded-diamond') { drawThief(sprite); return; }
+    if (spec.silhouette === 'scout-triangle') { drawScout(sprite); return; }
+    if (spec.silhouette === 'inspector-square') { drawInspector(sprite); return; }
+    if (spec.silhouette === 'pointed-goblin') { drawGoblin(sprite); return; }
+  }
+
+  tweenEntityToTile(sprite: Phaser.GameObjects.Graphics, row: number, col: number, target: MovePresentationTarget) {
+    const presentation = createMovePresentationSpec(target);
+    const pos = this.tileToScreen(row, col);
+    sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.scene.tweens.killTweensOf(sprite);
+    this.scene.tweens.add({ targets: sprite, x: pos.x, y: pos.y + presentation.yOffset, duration: this.reducedMotion ? 0 : presentation.durationMs, ease: 'Sine.easeOut' });
+  }
+
+  tweenHeroLabelToTile(label: Phaser.GameObjects.Text, row: number, col: number) {
+    const presentation = createMovePresentationSpec('hero-label');
+    const pos = this.tileToScreen(row, col);
+    label.setDepth(tileDepth({ row, col }, presentation.depthOffset));
+    this.scene.tweens.killTweensOf(label);
+    this.scene.tweens.add({ targets: label, x: pos.x, y: pos.y + presentation.yOffset, duration: this.reducedMotion ? 0 : presentation.durationMs, ease: 'Sine.easeOut' });
+  }
+
+  destroyHeroPresentation(heroId: string, reason: 'death' | 'escape' = 'death') {
+    const sprite = this.heroSprites.get(heroId);
+    if (sprite) { if (reason === 'death') this.deathRemnant(sprite, true); this.scene.tweens.killTweensOf(sprite); }
+    const label = this.heroLabels.get(heroId);
+    if (label) this.scene.tweens.killTweensOf(label);
+    this.heroSprites.destroy(heroId);
+    this.heroLabels.get(heroId)?.destroy();
+    this.heroLabels.delete(heroId);
+  }
+
+  private trackEffect<T extends Phaser.GameObjects.GameObject>(object: T): T {
+    this.track(object); this.effects.add(object);
+    object.once(Phaser.GameObjects.Events.DESTROY, () => this.effects.delete(object));
+    return object;
+  }
+  private deathRemnant(sprite: Phaser.GameObjects.Graphics, hero: boolean) {
+    if (this.effects.size >= 12) return;
+    const g = this.trackEffect(this.scene.add.graphics({ x: sprite.x, y: sprite.y }).setDepth(sprite.depth - 1));
+    g.fillStyle(hero ? 0x74b9d1 : 0xa98ac4, .6).fillEllipse(0, 0, 23, 7);
+    g.lineStyle(2, 0xe3d7bb, .8).lineBetween(-6, -3, 6, 3);
+    this.uiCamera.ignore(g);
+    this.scene.tweens.add({ targets: g, alpha: 0, duration: this.reducedMotion ? 240 : 600, onComplete: () => g.destroy() });
+  }
+  hit(row: number, col: number, amount: number) {
+    if (this.effects.size >= 10) return;
+    const pos = this.tileToScreen(row, col);
+    const g = this.trackEffect(this.scene.add.graphics({ x: pos.x, y: pos.y - 8 }).setDepth(6000));
+    g.lineStyle(2, 0xffe3aa, .85).strokeEllipse(0, 0, 29, 15);
+    this.uiCamera.ignore(g);
+    this.scene.tweens.add({ targets: g, alpha: 0, duration: 180, onComplete: () => g.destroy() });
+    this.showAlert(row, col, `−${amount}`);
+  }
+  /** Refresh live HP and intent without recreating sprites or touching simulation state. */
+  sync(focused?: GridPoint) {
+    const alive = new Set<string>();
+    for (const hero of this.state.heroes) {
+      const sprite = this.heroSprites.get(hero.id);
+      if (!sprite) continue;
+      const marker = createHeroIntentView(hero);
+      const label = this.heroLabels.get(hero.id);
+      label?.setText(hero.escaping ? `${marker.label} ↩` : marker.label);
+      const combat = this.state.creatures.some(c => manhattanDistance(c, hero) <= 1);
+      this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -45, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
+      alive.add(`hero:${hero.id}`);
+    }
+    const livingCreatures = new Set(this.state.creatures.map(c => c.id));
+    for (const creature of this.state.creatures) {
+      const sprite = this.ratSprites.get(creature.id);
+      if (!sprite) continue;
+      const activity = creatureActivity(this.state, creature);
+      sprite.setData('activity', activity);
+      this.healthBar(`creature:${creature.id}`, sprite, creature.hp, creatureDefinitions[creature.kind].hp,
+        creature.kind === 'rat' ? -23 : -39, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
+      alive.add(`creature:${creature.id}`);
+      let label = this.activityLabels.get(creature.id);
+      if ((activity === 'returning' || activity === 'blocked') && !label) {
+        label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
+        this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
+      }
+      label?.setText(activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 32 : 45)).setDepth(sprite.depth + 1).setVisible(activity === 'returning' || activity === 'blocked');
+    }
+    for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
+    for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }
+  }
+  private healthBar(key: string, sprite: Phaser.GameObjects.Graphics, hp: number, max: number, offset: number, highlighted: boolean) {
+    let bar = this.bars.get(key);
+    if (!bar && hp >= max && !highlighted) return;
+    if (!bar) {
+      bar = this.track(this.scene.add.graphics()); this.uiCamera.ignore(bar); this.bars.set(key, bar);
+    }
+    bar.clear().setPosition(sprite.x, sprite.y + offset).setDepth(sprite.depth + 1).setVisible(hp < max || highlighted);
+    bar.fillStyle(0x211c22, .95).fillRect(-13, -1, 26, 5);
+    bar.fillStyle(key.startsWith('hero:') ? 0x9bd5e2 : 0xd2b0e6).fillRect(-12, 0, Math.round(24 * Math.max(0, Math.min(1, hp / max))), 3);
+  }
+
+  showAlert(row: number, col: number, text: string) {
+    if (this.effects.size >= 12) return;
+    const pos = this.tileToScreen(row, col);
+    const alert = this.scene.add.text(pos.x + 6, pos.y - 49, text, {
+      fontFamily: 'monospace', fontSize: '13px', color: '#ffe27a',
+      stroke: '#241a20', strokeThickness: 3,
+    }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 2600));
+    this.trackEffect(alert);
+    this.uiCamera.ignore(alert);
+    this.scene.tweens.add({
+      targets: alert,
+      y: alert.y - (this.reducedMotion ? 0 : 12),
+      alpha: 0,
+      duration: 520,
+      ease: 'Quad.easeOut',
+      onComplete: () => alert.destroy(),
+    });
+  }
+}

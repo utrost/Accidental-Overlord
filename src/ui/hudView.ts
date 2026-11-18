@@ -12,13 +12,16 @@ import { createDefenseGuidanceView } from './defenseGuidanceView';
 import { createMicroTutorialView } from './microTutorialView';
 import type { AudioSettings } from '../phaser/audioPresenter';
 import type { MissionDefinition } from '../simulation/missions';
+import { lessonGoalSummary } from '../simulation/lessonGoals';
 
-export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'treasury' | 'lair' | 'guard' | 'trap';
+export type HudMode = 'dig' | 'seal' | 'door' | 'rat' | 'pan' | 'inspect' | 'treasury' | 'lair' | 'guard' | 'trap';
 
 export type HudViewInput = {
   state: GameState;
   mode: HudMode;
   compact: boolean;
+  condensed?: boolean;
+  short?: boolean;
   audioSettings?: AudioSettings;
   mission?: MissionDefinition | null;
 };
@@ -30,34 +33,62 @@ export type CommandLegendInput = {
 export function createCommandLegendLines({ audioSettings = { enabled: true, volume: 1 } }: CommandLegendInput = {}): string[] {
   const audio = createAudioSettingsView(audioSettings);
   return [
-    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   PAN P',
+    'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   INFO O',
     `WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
   ];
 }
 
-export function createHudLines({ state, mode, compact, audioSettings = { enabled: true, volume: 1 }, mission }: HudViewInput): string[] {
+export function createHudLines({ state, mode, compact, condensed = false, short = false, audioSettings = { enabled: true, volume: 1 }, mission }: HudViewInput): string[] {
+  const ratCapacity = getRatCapacity(state.rooms);
+  const phase = compactPhase(state.phase);
+  const threatSummary = createThreatSummary(state.heroes);
+  const wavePreview = shouldShowWavePreview(state) && !(compact && condensed && short) ? createWavePreviewView(state, mission) : { summary: '', compactSummary: '', bark: '', reason: '' };
+
+  if (compact && condensed) {
+    return [
+      `${phase} · WAVE ${state.wave}/${mission?.winCondition.wavesRequired ?? 7} · ${mode.toUpperCase()}`,
+      `Loot ${state.resources.loot}   Materials ${state.resources.materials}   Box ${state.heartHp}`,
+      `Rumor ${state.resources.rumor}   Defenders ${state.creatures.length}/${ratCapacity}   Audio ${audioSettings.enabled ? 'ON' : 'OFF'}`,
+      ...(state.heroes.length ? [threatSummary] : []),
+      ...(short ? [] : [wavePreview.compactSummary]),
+    ].filter(Boolean);
+  }
+
   const ending = state.phase === 'run-won' || state.phase === 'game-over' ? createRunEndingView(state, mission) : null;
-  const summary = `Def:${state.stats.heroesDefeated} Rats:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
+  const summary = `Def:${state.stats.heroesDefeated} Lost:${state.stats.ratsLost} Surv:${state.stats.wavesSurvived}`;
   const rooms = getRoomCounts(state.rooms);
   const guardZoneCount = state.guardZones.flat().filter(Boolean).length;
   const trapCount = state.traps.flat().filter(Boolean).length;
   const armedTrapCount = state.traps.flat().filter(trap => trap && trap.usesRemaining > 0).length;
   const firedTrapCount = trapCount - armedTrapCount;
-  const ratCapacity = getRatCapacity(state.rooms);
   const guardSummary = createGuardZoneSummaryView(state);
   const trapSummary = firedTrapCount > 0
     ? `Spike:${armedTrapCount} armed / ${firedTrapCount} fired`
     : `Spike:${armedTrapCount}/${trapCount}`;
-  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Rats:${state.creatures.length}/${ratCapacity} ${guardSummary}`;
-  const phase = compactPhase(state.phase);
-  const threatSummary = createThreatSummary(state.heroes);
-  const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state, { compact }).summary : '';
-  const wavePreview = shouldShowWavePreview(state) ? createWavePreviewView(state) : { summary: '', bark: '', reason: '' };
+  const roomSummary = `T:${rooms.treasury} Lair:${rooms.lair} G:${guardZoneCount} ${trapSummary} Defenders:${state.creatures.length}/${ratCapacity} ${guardSummary}`;
+  const prepRiskSummary = shouldShowAdvancedPrep(state) ? createPrepRiskView(state, { compact, mission }).summary : '';
   const attraction = shouldShowAdvancedPrep(state) ? createMonsterAttractionView(state) : { summary: '', detail: '' };
   const tutorial = createTutorialView(state, mode, { compact, mission });
   const guidance = createDefenseGuidanceView(state, mission);
-  const microTutorial = createMicroTutorialView(state, { compact });
+  const microTutorial = createMicroTutorialView(state, { compact, mission });
   const audio = createAudioSettingsView(audioSettings);
+
+  if (condensed) {
+    return [
+      'Accidental Overlord',
+      mission?.title ?? 'Root cellar defense',
+      `${phase} · Wave ${state.wave}/${mission?.winCondition.wavesRequired ?? 7} · ${mode.toUpperCase()}`,
+      `Loot ${state.resources.loot} · Materials ${state.resources.materials} · Box ${state.heartHp} HP`,
+      `Rumor ${state.resources.rumor} · Defenders ${state.creatures.length}/${ratCapacity} · ${audio.label}`,
+      `Defeated ${state.stats.heroesDefeated} · Defenders lost ${state.stats.ratsLost} · Held ${state.stats.wavesSurvived}`,
+      roomSummary,
+      ...(mission ? [lessonGoalSummary(state, mission)] : []),
+      threatSummary,
+      ...(tutorial.line ? [tutorial.line] : []),
+      ...(wavePreview.summary ? [wavePreview.summary] : []),
+      ...(prepRiskSummary ? [prepRiskSummary] : []),
+    ];
+  }
 
   const compactDiagnostics = compact && state.phase === 'wave-complete'
     ? []
@@ -65,6 +96,7 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
   const compactPlanning = compact && state.phase === 'wave-complete'
     ? []
     : [guidance, microTutorial.title, ...microTutorial.steps];
+
 
   return compact
     ? [
@@ -79,6 +111,7 @@ export function createHudLines({ state, mode, compact, audioSettings = { enabled
         `${resourceLabels.loot}: ${state.resources.loot}   ${resourceLabels.materials}: ${state.resources.materials}   ${resourceLabels.rumor}: ${state.resources.rumor}   ${resourceLabels.turnipBox}: ${state.heartHp}   Wave: ${state.wave}`,
         `${roomSummary}   ${summary}`,
         `Loot gained: ${state.stats.lootGained}   Materials gained: ${state.stats.materialsGained}`,
+        ...(mission ? [lessonGoalSummary(state, mission)] : []),
         threatSummary,
         ...(ending ? ['', '━━ ENDING ━━', ending.title, ending.summary, ending.prompt] : []),
         ...(tutorial.intro || tutorial.line || guidance || microTutorial.title

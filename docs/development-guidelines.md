@@ -16,7 +16,7 @@ Before committing any change:
 npm run check
 ```
 
-This runs the repository quality gate: Markdown link check, smoke-checklist contract, Vitest suite, and production build. Use narrower commands while iterating, but finish with `npm run check` before committing.
+This runs the repository quality gate: recursive Markdown link checks, current documentation/checklist schema, local release/rollback tests, Vitest suite, and production build. Use narrower commands while iterating, but finish with `npm run check` before committing.
 
 For local development, narrower commands are still useful:
 
@@ -29,6 +29,8 @@ npm run check:docs
 For documentation-only changes, `npm run check:docs` is the focused link/checklist shortcut.
 
 For browser-facing changes, follow the manual [Browser Smoke Checklist](browser-smoke-checklist.md) after the automated gate. Record whether local preview, Alice preview, or both were checked.
+
+For the current P1/P2 implementation passes, the user requested local-only testing. Use [Local Release Testing](local-release-testing.md); public and Alice deployment are deferred. The following command remains available for a separately requested Alice preview:
 
 When deploying to Alice preview:
 
@@ -105,7 +107,7 @@ If a new feature adds more than one of the following to `src/main.ts`, consider 
 
 ### Do not duplicate placement checks
 
-Room, guard-zone, trap, rat, and future door placement should not each invent their own checks in UI code. Centralize validation and return reasons.
+Room, guard-zone, trap, rat, and Door placement should not each invent their own checks in UI code. Centralize validation and return reasons.
 
 Preferred shape:
 

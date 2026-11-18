@@ -14,7 +14,7 @@ export const creatureDefinitions = {
     abilityTuning: {
       swarmBite: { damageBonus: 1, label: 'SWARM' },
     },
-    presentation: { color: 0xc76dff, strokeColor: 0xf3d4ff },
+    presentation: { color: 0xa98ac4, strokeColor: 0xd7bce9 },
   },
   goblin: {
     id: 'goblin',
@@ -29,7 +29,7 @@ export const creatureDefinitions = {
     abilityTuning: {
       guardAmbush: { damageBonus: 2, label: 'AMBUSH' },
     },
-    presentation: { color: 0x78d66b, strokeColor: 0xe1ffd9 },
+    presentation: { color: 0x8fae63, strokeColor: 0xc2d796 },
   },
 } as const satisfies ContentRegistry<CreatureDefinition>;
 

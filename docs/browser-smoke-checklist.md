@@ -1,124 +1,96 @@
 # Browser Smoke Checklist
 
-Use this manual checklist after `npm run check` for UI/readability slices. The goal is not exhaustive QA; it is the shared browser gate that catches broken clicking, focus text, compact controls, HUD overlap, and console errors before a slice is called done.
+Use after `npm run check` for rendering/input/UI changes. Record actual evidence, not prechecked boxes. The repeatable native Firefox runner is described in [local release testing](local-release-testing.md); the [physical-phone/fresh-player protocol](chapter-1-device-study.md) is a separate unperformed study.
 
 ## Scope
 
-Run this when a change touches Phaser rendering, HUD text, input handling, controls, placement previews, camera/zoom behavior, or player-facing documentation that claims something can be verified in the browser.
-
-Do not add Playwright automation yet. If this checklist repeatedly catches the same regression, promote that specific finding into a deterministic test or a future automation slice.
+Check native controls, mission contracts, layout/rotation, reset/lifecycle, map readability, combat feedback, and console errors. Fixtures establish isolated layout/behavior only. Legal native replay establishes reproducibility, not human comprehension or session duration.
 
 ## Before you start
 
-- [ ] Run `npm run check` and keep the output for the slice note.
-- [ ] Know whether you are checking local preview, Alice preview, or both.
-- [ ] Open browser developer tools before the first interaction so console errors are not missed.
-- [ ] Start from a clean page load and use confirmed `C` or `RESET` if a prior run left state behind.
+- [ ] Run `npm run check`; record exact revision, dirty flag, and results.
+- [ ] Identify dev versus retained production artifact and its manifest id.
+- [ ] Use 320×568, 390×844, 844×390, and 1440×900 viewports, plus portrait/landscape transitions.
+- [ ] Start a clean page with console/runtime error capture. Keep audio conditions explicit.
 
 ## Local preview
 
-- [ ] Start the local dev server with `npm run dev`.
-- [ ] Open `http://localhost:5173/`.
-- [ ] Confirm the title/start card is visible and readable before play, including the seven-lesson task and first rat-placement move.
-- [ ] Dismiss the title/start card with the button or `SPACE`; confirm the canvas, compact/status HUD, resource panel, mode text, and wave controls are visible without obvious overlap or repeated `Intro:`/first-rat tutorial paragraphs.
-- [ ] Keep the browser console open for the whole smoke pass.
+- [ ] Open Vite's printed URL (normally `http://localhost:5173/overlord/`) or the retained loopback artifact at `http://127.0.0.1:5194/overlord/`.
+- [ ] All seven selector actions remain reachable; content scrolls without overlapping buttons. Record the build marker.
+- [ ] Dismiss with a native button or Space. That activation does not also start a wave or modify the map.
+- [ ] Entry, starting route, Box, and authored pockets are visible at initial framing. Pan/zoom remains available for expansion.
 
-## Alice preview
+## Mission contracts
 
-- [ ] Deploy when the slice affects playability/UI: `./scripts/deploy-alice-tailscale.sh`.
-- [ ] Check the service responds: `curl -I --max-time 10 http://100.123.149.120:5174/`.
-- [ ] Open `http://100.123.149.120:5174/`.
-- [ ] Repeat the same interaction pass used locally and note any difference from local behavior.
+- [ ] Select each incident; confirm its starting resources, map, tool limits, and first-step guidance.
+- [ ] Prologue starts with Dig/Rat/Wave; Treasury remains locked during active lesson 2 and appears after completion.
+- [ ] Mission 3 never recommends/executes locked Treasury. Reset from all-tools into a focused incident rejects stale tools.
+- [ ] Preview counts, specialist risk/overlays, and actual spawned roles agree for every playable wave.
+- [ ] Known Nuisance wave 3 / Hold 20 wave 6 show bounded +1 Rumor visitors at effective 40; 80 with reachable evidence changes the extra role to Inspector. Earlier teaching waves stay fixed.
+- [ ] GOAL distinguishes required survival from optional lesson progress. Rejected commands do not count; reset clears progress.
+- [ ] All seven wins/losses name the actual incident, target waves, HP, resources, losses, and lesson result. Final Hold 20 recap retains actual stats.
+- [ ] Recaps at 5/10/15 return to maintenance; next combat requires ordinary confirmation.
 
 ## Desktop keyboard
 
-- [ ] Press `D` and verify Dig mode is selected.
-- [ ] Press `R` and verify Rat mode is selected.
-- [ ] Press `S` and verify Spike Trap mode is selected.
-- [ ] Press `G` and verify Guard Zone mode is selected.
-- [ ] Press `T` and verify Treasury mode is selected.
-- [ ] Press `L` and verify Lair mode is selected.
-- [ ] Press `P` and verify Pan mode is selected.
-- [ ] On a fresh page, press `SPACE` once and verify it dismisses the title card without immediately starting wave 1.
-- [ ] Press `SPACE` again from prep and verify it shows the `Start the next wave? Press SPACE again to confirm.` prompt without spawning heroes.
-- [ ] Press `SPACE` a third time and verify the wave starts only from the expected phase.
-- [ ] Press `H` only for quick testing when needed and verify a single hero appears.
-- [ ] Press `C` once and verify it shows the `Discard this run? Press C again to confirm.` prompt without restarting.
-- [ ] Change mode, then press `C` again and verify the prompt appears again instead of restarting from the cancelled confirmation.
-- [ ] Press `C` twice in a row and verify the run resets to a playable starter state.
-- [ ] Use `+`, `-`, and the mouse wheel and verify zoom does not hide essential HUD text.
+- [ ] Known Nuisance: D/V/B/R/S/G/T/L/I/P/O select correct tools; wheel/+/- zoom preserves the pointed world position.
+- [ ] M changes audio. SPACE twice starts a wave; changing mode cancels confirmation. C twice resets an active run.
+- [ ] Focused HTML dialogs consume Space exactly once. Modal keyboard navigation and visible focus work.
+- [ ] H is a debug spawn and is excluded from legal strategy evidence.
 
 ## Pointer hover and focus
 
-- [ ] Hover the Turnip Box, open dug corridor, rock, a room tile, a Guard Zone, a rat, and a trap when present.
-- [ ] Confirm focus text names the tile/object and gives useful current-state detail.
-- [ ] Confirm selected-action preview text changes with the current mode before clicking.
-- [ ] Confirm route/danger/territory overlays remain readable and do not cover the core HUD.
-- [ ] Confirm the new shaded tile facets do not make rock/dug/Turnip Box/path dots ambiguous.
+- [ ] Hover/click shows correct tile affordances, costs, blocked reasons, and contextual actions.
+- [ ] LOOK/I body taps select the visible occupant; live HP and actual target/escape/home intent update without spending.
+- [ ] Focus/route/territory overlays stay readable above terrain and under units.
 
 ## Click and drag digging
 
-- [ ] Select `D` / `DIG`.
-- [ ] Click a connected rock tile next to the starter corridor and verify it digs, spends Loot, and grants Materials.
-- [ ] Drag across adjacent connected rock tiles and verify repeated digging works without needing separate mode changes.
-- [ ] Attempt an invalid disconnected dig and verify the failure message is understandable.
-- [ ] Verify pan dragging still works in `P` / `PAN` mode and does not accidentally dig.
+- [ ] Native click and drag dig adjacent rock once per tile, charging correct resources.
+- [ ] HUD, banner, Planning, tray, and modal clicks do not dig/build underneath.
+- [ ] A drag beginning on UI stays consumed; releasing outside canvas restores the next map gesture.
+- [ ] Door + Seal combinations preserve an ordinary route with every Door closed. Door and room/trap/Guard exclusions match in either order and failed commands spend nothing.
 
 ## Mode changes
 
-- [ ] Build or attempt each current placement mode at least once: rat, Spike Trap, Guard Zone, Treasury, and Lair.
-- [ ] Verify successful placements update resources and HUD counters.
-- [ ] Verify an invalid placement shows a specific reason, not a silent failure.
-- [ ] Start a wave and confirm placement controls no longer mutate the map in ways they should not during active combat.
-- [ ] If the run reaches `run-won` or `game-over`, confirm the terminal restart card appears and map clicks no longer change the cellar.
-- [ ] Use reset and confirm the previous mode/state does not leave stale overlays behind.
+- [ ] Switching tools cancels pending wave/reset confirmation and refreshes focus.
+- [ ] Mission changes clear mode/focus/intro history/confirmations/gesture state; new run state is independent.
+- [ ] Repeated mission changes/restarts remove entity sprites, labels, bars, effects, and tweens without growing pointer handlers.
+- [ ] Lair bed art follows occupants moving away/returning without replacing unrelated tile props.
 
 ## Compact controls and touch
 
-Use mobile emulation or a narrow browser viewport if no physical phone is available.
+- [ ] BUILD/MON/INFO/WAVE/RESET remain shallow and reachable after rotation; every command target and Planning collapse surface is >=44 pixels high, including the 320-pixel two-row action tray; action targets are also >=44 pixels wide.
+- [ ] BUILD exposes only unlocked DIG/SEAL/DOOR/TRAP/GUARD/TRES/LAIR; MON exposes RAT; INFO exposes LOOK/PAN/MUTE or UNMUTE/GOAL.
+- [ ] Native mute/unmute changes setting and label without spending or changing wave state. Objectives return to the same prep/combat phase.
+- [ ] Planning collapses; short landscape uses a scrollable returnable card. Guidance never traps required actions off-screen.
+- [ ] Pinch/two-finger pan must not build or spend. Single-finger tap/drag still builds once per intended tile; UI-started gestures and mode changes cancel pending touch edits. Record physical-device observations separately when available.
 
-- [ ] Confirm compact command tray tabs are visible and tappable: `BUILD`, `MON`, `INFO`, `WAVE`, and `RESET`.
-- [ ] Tap `BUILD` and verify the submenu shows `DIG`, `SEAL`, `TRAP`, `GUARD`, `TRES`, and `LAIR` plus a short build helper line.
-- [ ] Tap `MON` and verify the submenu shows `RAT`; tap `INFO` and verify the submenu shows `PAN`.
-- [ ] From `BUILD`, tap `TRES` and `LAIR` separately and verify each selects the matching room mode clearly.
-- [ ] Tap `WAVE` once and verify it asks `Start the next wave? Tap WAVE again to confirm.` without spawning heroes or adding route-failure Rumor.
-- [ ] Tap `WAVE` again and verify the wave starts.
-- [ ] Tap `RESET` once and verify it asks `Discard this run? Tap RESET again to confirm.` without restarting; tap a different category and verify the pending reset confirmation is cancelled.
-- [ ] Tap `RESET` twice in a row and verify the run restarts.
-- [ ] After a wave completes in compact view, verify the top HUD stays short and the longer `Hint:` / `Next prep:` / `Prep:` / `Next wave:` planning text appears in a separate `Planning window` dialogue below the aftermath banner.
-- [ ] Tap the `Planning window` and verify it collapses to `Planning hidden — tap to show`, revealing more of the play field; tap the handle and verify the full plan returns.
-- [ ] Tap a tile in each selected mode and verify it follows the same rules as desktop clicks.
-- [ ] Focus/tap adjacent rock and verify the banner includes `Tile actions: DIG`; focus/tap an affordable redundant dug corridor and verify only currently valid actions are proposed (for example `SEAL · TRAP · GUARD · TRES · LAIR · RAT`).
-- [ ] Focus/tap an existing room or armed trap and verify the banner proposes `INSPECT` instead of duplicate build buttons; focus/tap a fired trap and verify `REARM` appears when affordable.
-- [ ] Drag in `PAN` mode and verify the map moves instead of placing/digging.
-- [ ] Pinch or emulate zoom if available and verify essential HUD/controls remain usable.
-- [ ] Confirm the title card and terminal restart card remain readable in the compact viewport, and that the initial compact HUD after dismissal does not repeat the long opening intro/tutorial text.
+## Visual and combat readability
 
-## Audio cues
+- [ ] Phone/desktop scenes show cohesive earth/rock/timber/straw materials and unmistakable entry versus turnip crate.
+- [ ] Treasury valuables, connected boundaries/openings, open/occupied bedding, all four hero roles, Rat/Goblin, Door open/closed, trap armed/fired, and Guard territory are distinguishable at normal zoom.
+- [ ] Repeat mixed scene in grayscale; geometry/role letters/state labels support color. Record uncertainty rather than assuming recognition.
+- [ ] Damage/HP, escape, engagement, death, and home return stay legible without excessive effects or banners; reduced-motion setting suppresses extra motion.
 
-- [ ] After dismissing the title card, dig a tile and listen for a short subtle cue.
-- [ ] Start a wave and listen for a different wave cue.
-- [ ] Trigger or disarm a trap / steal event if convenient and confirm the cue is not distracting.
-- [ ] If audio is silent, confirm the game still plays normally and note browser/audio-output conditions.
+## Balance and challenge replay
+
+- [ ] Regenerate legal success/control report with source identity; all commands pass actual mission unlocks and resources.
+- [ ] Use `--replay-file` against the exact retained artifact: the generated native commands and all 20 waves match HP/resources/phase. Record the current generated command count.
+- [ ] Compare 30/60/120 FPS, long-frame recovery, timestamped input, and visibility resume; do not label injected fixtures a player strategy.
 
 ## Console inspection
 
-- [ ] Confirm there are no uncaught exceptions.
-- [ ] Confirm there are no repeated warnings or failed asset requests during normal play.
-- [ ] If the browser reports a Phaser/Vite warning, decide whether it is known harmless or needs a regression issue/test.
-- [ ] Copy any real error text into the slice note or follow-up issue.
+- [ ] No uncaught exceptions, rejected promises, missing active assets, or repeated errors during the complete suite.
+- [ ] Record exact error text/reproduction and promote meaningful regressions into behavior tests.
 
 ## Record the result
 
-In the final slice note, include:
+- [ ] Target/revision/dirty/artifact; browser/version, viewport/input, date, and evidence type.
+- [ ] Checks run/skipped, results, screenshots, legal report/native transcript, errors, and limitations.
+- [ ] State identity/reset object/tween counts and actual win/loss metadata.
+- [ ] Physical-phone/fresh-player study remains unperformed until an actual session; never merge browser fixtures into that evidence.
 
-- [ ] Which target was checked: local, Alice preview, or both.
-- [ ] Browser/viewport used.
-- [ ] Any console output that matters.
-- [ ] Any visible regression promoted into a test or follow-up slice.
+## Remote previews
 
-Short format:
-
-```text
-Browser smoke: local Chrome, desktop + compact viewport, no console errors. Alice preview unchanged/not redeployed because docs-only.
-```
+Public and Alice uploads are deferred under the current local-only instruction. No smoke check implicitly authorizes deployment. If separately requested later, use the tested artifact and [release verification procedure](local-release-testing.md), then record the actual served revision and repeat the matrix.

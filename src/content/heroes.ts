@@ -13,7 +13,7 @@ export const heroDefinitions = {
     abilities: ['melee-attack'],
     escapeRumor: 1,
     moraleFleeHp: 2,
-    presentation: { color: 0x6db7ff, strokeColor: 0xd7f0ff },
+    presentation: { color: 0x74b9d1, strokeColor: 0xd4edf0 },
   },
   thief: {
     id: 'thief',
@@ -27,7 +27,7 @@ export const heroDefinitions = {
     abilities: ['melee-attack', 'steal-loot', 'escape'],
     stealLoot: 3,
     escapeRumor: 1,
-    presentation: { color: 0xffd166, strokeColor: 0xfff0b3 },
+    presentation: { color: 0x74b9d1, strokeColor: 0xd4edf0 },
   },
   scout: {
     id: 'scout',
@@ -40,7 +40,7 @@ export const heroDefinitions = {
     objective: 'trap',
     abilities: ['melee-attack', 'disarm-trap', 'escape'],
     escapeRumor: 1,
-    presentation: { color: 0xc77dff, strokeColor: 0xf0d5ff },
+    presentation: { color: 0x74b9d1, strokeColor: 0xd4edf0 },
   },
   inspector: {
     id: 'inspector',
@@ -53,7 +53,7 @@ export const heroDefinitions = {
     objective: 'evidence',
     abilities: ['melee-attack', 'inspect-evidence', 'escape'],
     escapeRumor: 2,
-    presentation: { color: 0x7fffd4, strokeColor: 0xd8fff3 },
+    presentation: { color: 0x74b9d1, strokeColor: 0xd4edf0 },
   },
 } as const satisfies ContentRegistry<HeroDefinition>;
 
