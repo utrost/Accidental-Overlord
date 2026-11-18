@@ -197,7 +197,7 @@ export class DungeonRenderer {
       }
       for(const endpoint of endpoints.values()) {
         const pos=this.tileToScreen(endpoint.row,endpoint.col);
-        const label=this.scene.add.text(pos.x,pos.y-35,`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
+        const label=this.scene.add.text(pos.x,pos.y-35,`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',align:'center',wordWrap:{width:110,useAdvancedWrap:true},padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
         this.uiCamera.ignore(label);this.routeLabels.push(label);
       }
     }
