@@ -978,7 +978,9 @@ class GameScene extends Phaser.Scene {
         if(id==='survival:setup') {this.showSurvivalSetup();return;}
         if(id==='survival:start') {
           const input=document.getElementById('survival-seed') as HTMLInputElement|null;
-          if (!input?.reportValidity())return;
+          if (!input)return;
+          input.value=input.value.trim();
+          if (!input.reportValidity())return;
           const seed=normalizeSurvivalSeed(input.value);if(!seed)return;
           this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
         }

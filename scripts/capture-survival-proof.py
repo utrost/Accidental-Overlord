@@ -84,7 +84,7 @@ def main():
             b.call('/element/' + el[smoke.ELEMENT] + '/clear', {})
             b.call('/element/' + el[smoke.ELEMENT] + '/value', {'text': seed})
             dom('[data-action-id="survival:start"]')
-            assert b.js('return [s.state.survival.seed,s.state.phase,s.state.wave]') == [seed, 'preparing', 0]
+            assert b.js('return [s.state.survival.seed,s.state.phase,s.state.wave]') == [seed.strip().lower(), 'preparing', 0]
             b.js('if(!arguments[0])s.game.loop.sleep();s.audioSettings.enabled=false', a.real_time)
             step()
 
@@ -109,6 +109,7 @@ def main():
             b.key(' ')
             step()
             assert b.js('return JSON.stringify(s.state)') == before and b.js('return !!document.querySelector("#survival-seed")')
+            b.key('!')
             b.key('\ue007')
             step()
             assert b.js('return !!document.querySelector("#survival-seed")')
@@ -119,7 +120,7 @@ def main():
         b.frame(frame)
         smoke.wait_for(lambda: b.js('return s.scale.width===390&&s.scale.height===844'))
         b.js('if(!arguments[0])s.game.loop.sleep()', a.real_time)
-        seed_run('turnips')
+        seed_run(' TURNIPS ')
         b.key('o')
         step()
         dom('[data-action-id="survival:copy-seed"]')

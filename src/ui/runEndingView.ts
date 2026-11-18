@@ -1,3 +1,4 @@
+import { survivalUpgradeDefinitions } from '../content/survivalUpgrades';
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 import { lessonGoalSummary } from '../simulation/lessonGoals';
@@ -16,7 +17,7 @@ export function createRunEndingView(state: GameState, mission?: MissionDefinitio
     return {
       title: `${kind} ${won ? 'survived' : 'lost'}: ${mission.title}`,
       summary: `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} heroes defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
-      prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)}${state.survival?` Seed ${state.survival.seed} · ${state.survival.version}. Upgrades: ${state.survival.upgrades.join(', ')||'none'}.`:''}${state.supplyPlanId ? ` Supplies: ${supplyPlansForMission(mission.id).find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}.` : ''} ${state.survival ? 'Reset to restart the same seed, or choose another seed or incident.' : won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
+      prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)}${state.survival?` Seed ${state.survival.seed} · ${state.survival.version}. Upgrades: ${state.survival.upgrades.map(id=>survivalUpgradeDefinitions[id].label).join(', ')||'none'}.`:''}${state.supplyPlanId ? ` Supplies: ${supplyPlansForMission(mission.id).find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}.` : ''} ${state.survival ? 'Reset to restart the same seed, or choose another seed or incident.' : won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
     };
   }
 
