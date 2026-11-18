@@ -7,6 +7,7 @@ import { creatureActivity, heroHealthMaximum } from '../ui/entityInspectionView'
 import type { CreatureKind, GameState, HeroState } from '../simulation/state';
 import { tileDepth, tileToScreen, type IsoConfig } from '../iso/coordinates';
 import { createCreaturePresentationSpec, createHeroPresentationSpec, createMovePresentationSpec, type EntitySpriteSpec, type MovePresentationTarget } from './entityPresentation';
+import { pickInspectionTile, type InspectionHitTarget } from '../ui/entityHitTesting';
 import { SpriteRegistry } from './spriteRegistry';
 
 /** Bounded unit, movement, label and effect lifetime, independent of run ownership. */
@@ -30,20 +31,19 @@ export class EntityRenderer {
   }
   get objectCount() { return this.owned.size; }
   /** Inspect visible bodies before falling back to floor picking. Use display positions during movement. */
-  pickEntityTile(point: { x: number; y: number }): GridPoint | undefined {
-    const candidates: { tile: GridPoint; depth: number }[] = [];
+  pickEntityTile(point: { x: number; y: number }, touchZoom?: number): GridPoint | undefined {
+    const targets: InspectionHitTarget[] = [];
     for (const hero of this.state.heroes) {
       const sprite = this.heroSprites.get(hero.id);
-      if (sprite && Math.abs(point.x - sprite.x) <= 18 && point.y >= sprite.y - 46 && point.y <= sprite.y + 6)
-        candidates.push({ tile: { row: hero.row, col: hero.col }, depth: sprite.depth });
+      if (sprite) targets.push({ tile: { row: hero.row, col: hero.col }, x: sprite.x, y: sprite.y,
+        halfWidth: 18, height: 46, depth: sprite.depth });
     }
     for (const creature of this.state.creatures) {
       const sprite = this.ratSprites.get(creature.id);
-      const height = creature.kind === 'rat' ? 24 : 40;
-      if (sprite && Math.abs(point.x - sprite.x) <= 20 && point.y >= sprite.y - height && point.y <= sprite.y + 6)
-        candidates.push({ tile: { row: creature.row, col: creature.col }, depth: sprite.depth });
+      if (sprite) targets.push({ tile: { row: creature.row, col: creature.col }, x: sprite.x, y: sprite.y,
+        halfWidth: 20, height: creature.kind === 'rat' ? 24 : 40, depth: sprite.depth });
     }
-    return candidates.sort((a, b) => b.depth - a.depth)[0]?.tile;
+    return pickInspectionTile(point, targets, touchZoom ? 44 / touchZoom : 0);
   }
   clear() {
     for (const tween of this.scene.tweens.getTweensOf([...this.owned])) {

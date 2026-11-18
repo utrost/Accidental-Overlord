@@ -83,7 +83,13 @@ export class DungeonRenderer {
             drawGuardNotice(prop, pos.x - 13, pos.y - 2);
           }
           if (door) drawDoor(prop, pos.x, pos.y, door.state === 'open');
-          if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
+          if (trap && room) {
+            // Shared room/trap tiles keep the bed or valuables visible behind the defense.
+            const defense = this.scene.add.graphics({ x: pos.x + 13, y: pos.y + 7 })
+              .setScale(.7).setDepth(tileDepth({ row, col }, 182));
+            drawTrap(defense, 0, 0, trap.usesRemaining > 0);
+            this.uiCamera.ignore(defense); this.tileSprites.push(defense);
+          } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
         }
 
         const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);

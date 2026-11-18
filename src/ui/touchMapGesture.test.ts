@@ -35,4 +35,19 @@ describe('touch map gesture intent', () => {
     expect(endTouchMapGesture(state, 2, 0)).toBe('tap');
   });
 
+  it('snapshots prototype coordinate getters without copying renderer references', () => {
+    class PointerLike {
+      position = { x: 100, y: 100 };
+      manager = { renderer: 'not interaction state' };
+      get x() { return this.position.x; }
+      get y() { return this.position.y; }
+    }
+    const pointer = new PointerLike(), state = createTouchMapGesture();
+    beginTouchMapGesture(state, 1, pointer, 1);
+    expect(state.origin).toStrictEqual({ x: 100, y: 100 });
+    pointer.position.x = 103;
+    expect(moveTouchMapGesture(state, 1, pointer, 1)).toEqual({ type: 'none' });
+    expect(state.origin).toStrictEqual({ x: 100, y: 100 });
+  });
+
 });

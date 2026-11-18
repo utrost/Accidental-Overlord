@@ -9,7 +9,7 @@ export function cancelTouchMapGesture(state: TouchMapGesture): void {
 /** Construction waits for release or a clear single-finger drag, so a pinch starts free. */
 export function beginTouchMapGesture(state: TouchMapGesture, pointerId: number, point: Point, pointersDown: number): void {
   if (pointersDown > 1 || state.multi) { cancelTouchMapGesture(state); return; }
-  Object.assign(state, { pointerId, origin: { ...point }, dragging: false, multi: false });
+  Object.assign(state, { pointerId, origin: { x: point.x, y: point.y }, dragging: false, multi: false });
 }
 export function moveTouchMapGesture(state: TouchMapGesture, pointerId: number, point: Point, pointersDown: number): { type: 'none' | 'pinch' } | { type: 'drag'; start?: Point } {
   if (pointersDown > 1) { cancelTouchMapGesture(state); return { type: 'pinch' }; }
@@ -17,7 +17,7 @@ export function moveTouchMapGesture(state: TouchMapGesture, pointerId: number, p
   if (state.dragging) return { type: 'drag' };
   if (Math.hypot(point.x - state.origin.x, point.y - state.origin.y) < 8) return { type: 'none' };
   state.dragging = true;
-  return { type: 'drag', start: { ...state.origin } };
+  return { type: 'drag', start: { x: state.origin.x, y: state.origin.y } };
 }
 export function endTouchMapGesture(state: TouchMapGesture, pointerId: number, pointersDown: number): 'tap' | 'none' {
   const tap = !state.multi && !state.dragging && pointerId === state.pointerId;

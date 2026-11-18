@@ -35,7 +35,7 @@ import { applyPlayerPlacementCommand, createPlayerPlacementCommand, describePlay
 import { createViewportLayout } from './ui/viewportLayout';
 import { mountModal, type ModalHandle, type ModalView } from './phaser/modalPresenter';
 import { beginTouchMapGesture, cancelTouchMapGesture, endTouchMapGesture, moveTouchMapGesture } from './ui/touchMapGesture';
-import { createRunInteractionState, finishPointerGesture } from './ui/runInteraction';
+import { cancelRunConfirmations, createRunInteractionState, finishPointerGesture } from './ui/runInteraction';
 import { shouldBlockMapPointer } from './ui/inputProtection';
 import { createTileFocusView } from './ui/tileFocusView';
 import { createTitleOverlayView, type TitleOverlayAction } from './ui/titleView';
@@ -286,8 +286,9 @@ class GameScene extends Phaser.Scene {
 
     if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(point.x, point.y)) return;
     const world = this.cameras.main.getWorldPoint(point.x, point.y);
-    const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world) : undefined) ?? this.screenToTile(world.x, world.y);
+    const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world, pointer.wasTouch ? this.cameras.main.zoom : undefined) : undefined) ?? this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
+    if (this.interaction.mode === 'inspect') cancelRunConfirmations(this.interaction);
     this.focusTile(tile);
     if (this.interaction.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
@@ -321,7 +322,7 @@ class GameScene extends Phaser.Scene {
     if (this.isPointerOverUi(pointer)) return;
     if (!new Phaser.Geom.Rectangle(this.cameras.main.x, this.cameras.main.y, this.cameras.main.width, this.cameras.main.height).contains(pointer.x, pointer.y)) return;
     const world = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
-    const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world) : undefined) ?? this.screenToTile(world.x, world.y);
+    const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world, pointer.wasTouch ? this.cameras.main.zoom : undefined) : undefined) ?? this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) {
       this.interaction.focusedTile = undefined;
       this.dungeon.focusGraphics.clear();
@@ -404,6 +405,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private panCamera(pointer: Phaser.Input.Pointer) {
+    cancelRunConfirmations(this.interaction);
     if (!this.interaction.panPointer) {
       this.interaction.panPointer = { x: pointer.x, y: pointer.y };
       this.state.message = 'Pan mode: drag the map. Mouse wheel or pinch to zoom.';
@@ -496,8 +498,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private executePlayerPlacementCommand(mode: PlayerPlacementMode, tile: GridPoint) {
-    this.interaction.waveStartConfirmationPending = false;
-    this.interaction.resetConfirmationPending = false;
+    cancelRunConfirmations(this.interaction);
     if (this.state.phase === 'game-over' || this.state.phase === 'run-won') return;
     const state = this.toSimulationState();
     const command = createPlayerPlacementCommand(state, mode, tile);
@@ -655,6 +656,7 @@ class GameScene extends Phaser.Scene {
     const p1 = this.input.pointer1;
     const p2 = this.input.pointer2;
     if (!p1?.isDown || !p2?.isDown) return false;
+    cancelRunConfirmations(this.interaction);
 
     const distance = Phaser.Math.Distance.Between(p1.x, p1.y, p2.x, p2.y);
     const center = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
@@ -689,7 +691,9 @@ class GameScene extends Phaser.Scene {
     const state = this.toSimulationState();
     this.hud.setText(createHudLines({ state, mode: this.interaction.mode, compact, condensed: true, short: this.scale.height < 500, audioSettings: this.audioSettings, mission: this.currentMission() }));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
-    this.banner.setText(createBannerMessageView(this.state.message, { compact }));
+    const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
+      : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact }) : this.state.message;
+    this.banner.setText(createBannerMessageView(bannerMessage, { compact }));
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
@@ -708,6 +712,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private toggleAudio() {
+    cancelRunConfirmations(this.interaction);
     this.audioSettings = toggleAudioSettings(this.audioSettings);
     this.state.message = this.audioSettings.enabled
       ? this.isCompact() ? 'Audio on. INFO → MUTE silences cues.' : 'Audio on. Press M to mute cues.'
@@ -720,15 +725,13 @@ class GameScene extends Phaser.Scene {
     if (this.touchPointersDown() > 0) cancelTouchMapGesture(this.interaction.touchGesture);
     const unlockedActions = this.currentUnlockedActions();
     if (!isModeUnlocked(mode, unlockedActions)) {
-      this.interaction.waveStartConfirmationPending = false;
-      this.interaction.resetConfirmationPending = false;
+      cancelRunConfirmations(this.interaction);
       this.state.message = 'That tool is still locked. Survive the next lesson to explain it to Jan.';
       this.updateTouchButtons();
       this.updateHud();
       return;
     }
-    this.interaction.waveStartConfirmationPending = false;
-    this.interaction.resetConfirmationPending = false;
+    cancelRunConfirmations(this.interaction);
     this.interaction.mode = mode;
     this.interaction.activeTouchCategory = inferMobileCommandCategory(mode);
     this.interaction.panPointer = undefined;
@@ -791,8 +794,7 @@ class GameScene extends Phaser.Scene {
         if (this.interaction.titleOverlayVisible) return;
         const action = resolveTouchControlAction(control.id);
         if (action.type === 'category') {
-          this.interaction.waveStartConfirmationPending = false;
-          this.interaction.resetConfirmationPending = false;
+          cancelRunConfirmations(this.interaction);
           this.interaction.activeTouchCategory = action.category;
           this.updateTouchButtons();
         } else if (action.type === 'mode') this.setMode(action.mode);
@@ -840,6 +842,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private showLessonGoal() {
+    cancelRunConfirmations(this.interaction);
     const mission = this.currentMission();
     if (!mission) return;
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible = true; this.interaction.titleOverlayAction = 'dismiss';

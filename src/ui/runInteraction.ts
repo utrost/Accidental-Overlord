@@ -44,3 +44,9 @@ export function finishPointerGesture(state: RunInteractionState, pointersStillDo
   state.previousPinchDistance = 0;
   state.previousPinchCenter = undefined;
 }
+
+/** Context-changing actions must not leave a hidden lifecycle commitment armed. */
+export function cancelRunConfirmations(state: RunInteractionState): void {
+  state.waveStartConfirmationPending = false;
+  state.resetConfirmationPending = false;
+}

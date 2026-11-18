@@ -439,6 +439,23 @@ def run(args):
             assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayVisible]') == ['wave-active', 3, False]
             record('Objectives opened during combat return to the same active wave')
 
+            browser.js("s.startSelectedMission('known-nuisance');s.requestResetScene();s.state.message='Hovered tile details';s.updateHud()")
+            assert 'Discard this run?' in browser.js('return s.banner.text')
+            browser.key('m');step()
+            assert browser.js('return !s.interaction.resetConfirmationPending')
+            browser.key('c');step()
+            assert browser.js('return s.interaction.resetConfirmationPending&&s.state.wave===0')
+            browser.key('d');browser.key(' ');step()
+            assert browser.js('return s.interaction.waveStartConfirmationPending')
+            browser.js("s.state.message='Hovered tile details';s.updateHud()")
+            assert 'Start the next wave?' in browser.js('return s.banner.text')
+            browser.key('o');step()
+            assert browser.js('return !s.interaction.waveStartConfirmationPending&&!s.interaction.resetConfirmationPending')
+            dom_button();browser.key(' ');step()
+            assert browser.js('return s.interaction.waveStartConfirmationPending&&s.state.phase==="preparing"')
+            browser.key('d')
+            record('Pending confirmations stay visible through hover; audio and objectives cancel them before another lifecycle action')
+
             browser.js("s.startSelectedMission('visible-wealth-was-a-mistake');s.state.phase='wave-active';s.state.wave=4;s.state.stats.wavesSurvived=3;s.state.heroesScheduled=s.state.heroesSpawnedThisWave=0;s.runtimeClock.lastUpdatedAtMs=performance.now()-20;s.showLessonGoal()")
             dom_button()
             assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayAction]')==['run-won',4,'reset']
@@ -482,7 +499,17 @@ def run(args):
                 touch_results.append('single-finger tap builds exactly once')
 
                 point=prepare_touch()
-                browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0},{'type':'pause','duration':60},touch_point(point['x']+19,point['y']+10,150),{'type':'pointerUp','button':0}])]})
+                browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0},touch_point(point['x']+2,point['y']+1,90)])]})
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                assert browser.js('return Object.keys(s.interaction.touchGesture.origin).sort()')==['x','y']
+                browser.call('/actions',{'actions':[touch_source('finger1',[touch_point(point['x']+60,point['y']),{'type':'pointerDown','button':0}])]})
+                browser.call('/actions',{'actions':[touch_source('finger0',[{'type':'pointerUp','button':0}]),touch_source('finger1',[{'type':'pointerUp','button':0}])]})
+                step()
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                touch_results.append('small finger jitter before a second touch stays pending and retains only coordinate data')
+
+                point=prepare_touch()
+                browser.call('/actions',{'actions':[touch_source('finger0',[touch_point(point['x'],point['y']),{'type':'pointerDown','button':0},{'type':'pause','duration':60},touch_point(point['x']+29*point['zoom'],point['y']+15*point['zoom'],150),{'type':'pointerUp','button':0}])]})
                 step()
                 assert browser.js('return [s.state.tiles[1][4].kind,s.state.tiles[1][5].kind,s.state.resources.loot]')==['dug','dug',point['loot']-2]
                 touch_results.append('single-finger drag includes its first tile and adjacent tile exactly once')
@@ -535,6 +562,15 @@ def run(args):
                 touch_tap(point['x'],point['y'])
                 assert browser.js('return [s.state.creatures.length,s.state.resources.loot]')==[1,point['loot']-2]
                 touch_results.append('native touch tray actions release cleanly into the next map tap')
+
+                point=prepare_touch()
+                browser.js("s.spawnHero();s.setMode('inspect');const hero=s.state.heroes[0],sprite=s.entities.heroSprites.get(hero.id);s.cameras.main.centerOn(sprite.x+20/s.cameras.main.zoom,sprite.y-20);s.runtimeClock.lastUpdatedAtMs=Math.max(performance.now(),window.auditTime||0);window.auditTime=s.runtimeClock.lastUpdatedAtMs")
+                step()
+                touch_tap(point['x'],point['y'])
+                assert browser.js('return s.interaction.focusedTile')=={'row':0,'col':0}
+                assert 'Fighter' in browser.js('return s.state.message')
+                assert browser.js('return s.state.resources.loot')==point['loot']
+                touch_results.append('off-centre touch inspection finds the unit within its 44-pixel target without spending')
                 browser.call('/actions',method='DELETE')
                 (output/'touch-gestures.json').write_text(json.dumps({'deviceEvidence':False,'results':touch_results},indent=2)+'\n')
                 record('Emulated native TouchEvents: tap, drag, pinch, remaining finger, mode cancellation, and tray/map handoff pass')
@@ -603,13 +639,19 @@ def run(args):
                 selected.append(next(run for run in data['runs'] if run['mission']['id'] == mission_id
                     and run['finalPhase'] == 'run-won' and run.get('lesson', {}).get('achieved')
                     and (mission_id != 'root-cellar-allegedly' or run['recipe']['id'] == 'staged-defense')))
+            if args.all_recipes:
+                selected = [run for run in data['runs'] if run['summaries']]
             resize(390, 844)
             native_runs = []
             mode_for = {'dig': ('build', 'DIG'), 'seal': ('build', 'SEAL'), 'place-door': ('build', 'DOOR'), 'place-trap': ('build', 'TRAP'), 'rearm-trap': ('build', 'TRAP'), 'place-guard-zone': ('build', 'GUARD'), 'place-creature': ('monsters', 'RAT')}
             for replay in selected:
                 mission_id = replay['mission']['id']
-                # Restart tears down any fixture presentations before each legal replay.
-                browser.js('s.game.loop.wake();s.scene.restart()')
+                # Only the first reset removes synthetic fixtures; subsequent resets use the real result card.
+                browser.js('s.game.loop.wake()')
+                if native_runs:
+                    browser.dom_click('.game-modal button')
+                else:
+                    browser.js('s.scene.restart()')
                 wait_for(lambda: browser.js('return s.interaction.titleOverlayVisible&&s.state.wave===0'))
                 browser.dom_click('[data-mission-id="' + mission_id + '"]')
                 native_real_time = args.real_time
@@ -657,14 +699,29 @@ def run(args):
                         if browser.js('return !!document.querySelector(".game-modal")'):
                             dom_button()
                         assert browser.js('return [s.state.phase,s.state.wave]') == ['wave-active', wave]
-                        if mission_id == 'hold-20' and wave in [1, 10, 20]:
-                            step(350); screenshot(f'challenge-combat-wave-{wave}.png')
                         if native_real_time:
-                            wait_for(lambda: browser.js('return s.state.phase!=="wave-active"'), timeout=100)
+                            wave_deadline=time.monotonic()+100
+                            combat_captured=False
+                            while time.monotonic()<wave_deadline:
+                                status=browser.js('const h=s.state.heroes.find(h=>s.state.creatures.some(c=>Math.abs(h.row-c.row)+Math.abs(h.col-c.col)<=1));return {phase:s.state.phase,engagement:h?{row:h.row,col:h.col}:null}')
+                                if status['phase']!='wave-active':
+                                    break
+                                if mission_id=='hold-20' and wave in [1,10,20] and status['engagement'] and not combat_captured:
+                                    browser.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.centerOn(p.x,p.y)',status['engagement']['row'],status['engagement']['col'])
+                                    time.sleep(.05)
+                                    screenshot(f'challenge-combat-wave-{wave}.png')
+                                    snapshot=browser.js('return {wave:s.state.wave,phase:s.state.phase,heroes:s.state.heroes.map(h=>({kind:h.kind,row:h.row,col:h.col,hp:h.hp})),defenders:s.state.creatures.map(c=>({kind:c.kind,row:c.row,col:c.col,hp:c.hp}))}')
+                                    (output/f'challenge-combat-wave-{wave}.json').write_text(json.dumps(snapshot,indent=2)+'\n')
+                                    combat_captured=True
+                                time.sleep(.1)
+                            assert browser.js('return s.state.phase!=="wave-active"'),'Normal-clock wave timed out'
                         else:
+                            if mission_id=='hold-20' and wave in [1,10,20]:
+                                step(350);screenshot(f'challenge-wave-start-{wave}.png')
                             browser.js('let frames=0;while(s.state.phase==="wave-active"&&frames++<160){auditTime+=350;s.game.step(auditTime,350)}')
-                        result = browser.js('const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated,ratsLost:s.state.stats.ratsLost}')
+                        result = browser.js('const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated-s.state.heroes.length,ratsLost:s.state.stats.ratsLost}')
                         expected = replay['summaries'][wave - 1]
+                        (output / 'last-native-wave.json').write_text(json.dumps({'missionId':mission_id,'wave':wave,'actual':result,'expected':expected},indent=2)+'\n')
                         for key in result:
                             assert result[key] == expected[key], (mission_id, wave, key, result, expected)
                         summary.append(result)
@@ -672,19 +729,21 @@ def run(args):
                         if native_real_time:
                             print(f'PASS normal-clock {mission_id} wave {wave}: {result["phase"]}',flush=True)
                     ending = browser.js('return document.querySelector(".game-modal-body").textContent')
-                    assert ('20/20 waves held' if mission_id == 'hold-20' else 'Demonstrated') in ending, (mission_id, ending)
+                    expected_lesson = 'Demonstrated' if replay.get('lesson',{}).get('achieved') else 'Not demonstrated'
+                    assert ('20/20 waves held' if mission_id == 'hold-20' and replay['finalPhase']=='run-won' else expected_lesson) in ending, (mission_id, ending)
                     profile = browser.js('s.game.events.off(Phaser.Core.Events.POST_STEP,captureNativeProfile);return nativeProfile')
                     assert profile['boundFailures'] == 0, profile
                     frames = sorted(profile.pop('frameMs'))
                     if native_real_time and frames:
                         profile['frameIntervalsMs'] = {'sampleCount':len(frames),'median':statistics.median(frames),'p95':frames[min(len(frames)-1,int(len(frames)*.95))],'max':max(frames)}
                     native_runs.append({'profile':profile,'elapsedSeconds':time.monotonic()-native_started,'missionId':mission_id,'recipeId':replay['recipe']['id'],'commands':len(replay['commands']),'summaries':summary,'ending':ending})
-                    if mission_id == 'hold-20':
+                    (output / 'native-replays.json').write_text(json.dumps(native_runs, indent=2)+'\n')
+                    if mission_id == 'hold-20' and replay['finalPhase']=='run-won':
                         (output / 'challenge-replay.json').write_text(json.dumps(summary, indent=2) + '\n')
                         screenshot('challenge-victory.png')
                     else:
-                        screenshot(mission_id+'-victory.png')
-                    record(f"{mission_id}: {len(replay['commands'])} native commands / {len(summary)} waves match HP, resources, spawns, defeats, escapes, and defender losses; mastery shown")
+                        screenshot(replay['recipe']['id']+'-result.png')
+                    record(f"{mission_id}: {len(replay['commands'])} native commands / {len(summary)} waves match HP, resources, spawns, defeats, escapes, and defender losses; lesson result matches")
                 finally:
                     native_real_time = False
                     browser.js('if(window.captureNativeProfile)s.game.events.off(Phaser.Core.Events.POST_STEP,captureNativeProfile);s.game.loop.wake()')
@@ -704,7 +763,7 @@ def run(args):
         if frame is not None:
             try:
                 screenshot('failure.png')
-                state = browser.js('return {phase:s?.state?.phase,wave:s?.state?.wave,message:s?.state?.message,interaction:s?.interaction,dialogue:s?.dialogue?.getBounds()}')
+                state = browser.js("if(!window.s)return {sceneUnavailable:true};return {run:structuredClone(s.toSimulationState()),clock:structuredClone(s.runtimeClock),interaction:{mode:s.interaction.mode,focusedTile:s.interaction.focusedTile,touchGesture:s.interaction.touchGesture,consumed:s.interaction.pointerGestureConsumed,overlayAction:s.interaction.titleOverlayAction},renderer:{objects:s.entities.objectCount,tweens:s.tweens.getTweens().length},revision:document.querySelector('meta[name=overlord-revision]')?.content}")
                 (output / 'failure.json').write_text(json.dumps(state, indent=2) + '\n')
             except Exception:
                 pass
@@ -720,6 +779,7 @@ def main():
     parser.add_argument('--browser-binary')
     parser.add_argument('--replay-file')
     parser.add_argument('--reduced-motion', action='store_true')
+    parser.add_argument('--all-recipes', action='store_true', help='Replay every generated success and comparison-control recipe, including actual defeats and optional-goal misses')
     parser.add_argument('--touch-input', action='store_true', help='Enable Firefox testing touch capabilities and native single/multi-finger gesture cases')
     parser.add_argument('--real-time', action='store_true', help='Replay native strategies with normal browser time; never advances the replay clock manually')
     parser.add_argument('--output', default='.tmp/browser-smoke')

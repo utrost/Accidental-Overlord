@@ -22,7 +22,7 @@ Survive the selected wave count with Box HP > 0 to win. Box HP <= 0 loses. Optio
 
 ## Phases and time
 
-`preparing` → `wave-active` → `wave-complete` → another wave, or `run-won` / `game-over`. Terminal states reject build/wave actions until reset. Wave start and discarding an in-progress run require a second activation; changing mode cancels pending confirmation.
+`preparing` → `wave-active` → `wave-complete` → another wave, or `run-won` / `game-over`. Terminal states reject build/wave actions until reset. Wave start and discarding an in-progress run require a second activation; changing mode or using audio/objectives/map actions cancels pending confirmation. A pending prompt stays visible through hover updates.
 
 Browser and balance harness share fixed 1/60-second updates and 650 ms hero spawn cadence. Input timestamps advance preceding simulation time before mutation. Catch-up per rendered frame is bounded, remaining time is retained, and hidden-tab time is excluded on resume. A win/loss transition occurs once. All scheduled heroes must have spawned and all heroes must have left/died for a wave to finish; no premature victory reversal exists.
 
@@ -30,9 +30,9 @@ Browser and balance harness share fixed 1/60-second updates and 650 ms hero spaw
 
 Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. H is a debug spawn, excluded from legal player/balance evidence.
 
-Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.65/0.95 (minimum 0.55).
+Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.85/0.95 (minimum 0.55).
 
-Planning collapses without spending resources. Short landscape planning is a dismissible scrollable card. Dialogs/HUD/tray consume input before map commands. `LOOK` or I selects visible unit bodies or floor tiles without spending and shows live occupant HP and actual intent. The objectives card distinguishes required survival from optional mastery and shows pressure reasons in preparation.
+Planning collapses without spending resources. Short landscape planning is a dismissible scrollable card. Dialogs/HUD/tray consume input before map commands. `LOOK` or I selects visible unit bodies or floor tiles without spending and shows live occupant HP and actual intent. Unit inspection expands touch targets to at least 44 screen pixels and prefers a visible body or the nearest expanded target. The objectives card distinguishes required survival from optional mastery and shows pressure reasons in preparation.
 
 ## Resources and construction
 

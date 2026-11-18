@@ -8,6 +8,6 @@ export function createViewportLayout(width: number, height: number) {
   return {
     compact, sidebar, short: height < 500, width, height, hudWidth,
     map: { x: mapX, y: mapY, width: Math.max(1, width - mapX), height: Math.max(1, height - mapY - controlsHeight) },
-    defaultZoom: compact ? 0.65 : 0.95,
+    defaultZoom: compact ? 0.85 : 0.95,
   };
 }
