@@ -57,7 +57,7 @@ export function createHeroPresentationSpec(hero: HeroState): HeroPresentationSpe
     label: {
       text: marker.label,
       color: marker.labelColor,
-      yOffset: -53,
+      yOffset: -65,
       depthOffset: 2600,
     },
   };
@@ -74,7 +74,7 @@ export function createCreaturePresentationSpec(kind: CreatureKind): CreaturePres
 }
 
 export function createMovePresentationSpec(target: MovePresentationTarget): MovePresentationSpec {
-  if (target === 'hero-label') return { yOffset: -53, depthOffset: 2600, durationMs: 180 };
+  if (target === 'hero-label') return { yOffset: -65, depthOffset: 2600, durationMs: 180 };
   if (target === 'hero') return { yOffset: 0, depthOffset: 2500, durationMs: 180 };
   return { yOffset: 0, depthOffset: 2500, durationMs: 180 };
 }

@@ -15,7 +15,7 @@ describe('entity presentation specs', () => {
     });
 
     expect(spec.sprite).toMatchObject({ yOffset: 0, silhouette: 'hooded-diamond' });
-    expect(spec.label).toMatchObject({ text: 'T', color: '#d4edf0', yOffset: -53 });
+    expect(spec.label).toMatchObject({ text: 'T', color: '#d4edf0', yOffset: -65 });
   });
 
   it('describes creature sprite presentation and idle pulse tuning by kind', () => {
@@ -25,7 +25,7 @@ describe('entity presentation specs', () => {
 
   it('describes move offsets and depth offsets for hero and creature sprites', () => {
     expect(createMovePresentationSpec('hero')).toMatchObject({ yOffset: 0, depthOffset: 2500, durationMs: 180 });
-    expect(createMovePresentationSpec('hero-label')).toMatchObject({ yOffset: -53, depthOffset: 2600, durationMs: 180 });
+    expect(createMovePresentationSpec('hero-label')).toMatchObject({ yOffset: -65, depthOffset: 2600, durationMs: 180 });
     expect(createMovePresentationSpec('creature')).toMatchObject({ yOffset: 0, depthOffset: 2500, durationMs: 180 });
   });
 

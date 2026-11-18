@@ -49,7 +49,7 @@ import { DungeonRenderer } from './phaser/dungeonRenderer';
 import { createDungeonFraming } from './phaser/dungeonFraming';
 import { EntityRenderer } from './phaser/entityRenderer';
 import { CellarHud } from './phaser/cellarHud';
-import { prepareStorybookTextures, storybookAssets } from './phaser/storybookAssets';
+import { storybookAssets } from './phaser/storybookAssets';
 import { resolvePublicAssetPath } from './phaser/assetPaths';
 import { createTouchTrayLayout } from './ui/touchTrayLayout';
 import { createObjectivesView } from './ui/objectivesView';
@@ -82,12 +82,11 @@ class GameScene extends Phaser.Scene {
 
   preload() {
     for (const asset of Object.values(storybookAssets)) {
-      if (!this.textures.exists(asset.key)) this.load.image(`${asset.key}-source`, resolvePublicAssetPath(asset.path));
+      if (!this.textures.exists(asset.key)) this.load.image(asset.key, resolvePublicAssetPath(asset.path));
     }
   }
 
   create() {
-    prepareStorybookTextures(this.textures);
     this.cameras.main.setBackgroundColor('#18231f');
     this.uiCamera = this.cameras.add(0, 0, this.scale.width, this.scale.height).setScroll(0, 0).setZoom(1);
     this.dungeon = new DungeonRenderer(this, this.uiCamera, () => this.state, () => this.interaction, () => this.currentMission(), this.isoConfig());

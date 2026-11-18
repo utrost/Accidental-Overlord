@@ -4,7 +4,7 @@
   "sourcePixelsEdited": false,
   "sources": [
     {
-      "path": "public/assets/storybook/fighter-v1.png",
+      "path": "docs/art-sources/originals/fighter-v1.png",
       "dimensions": [
         1536,
         1024
@@ -18,7 +18,35 @@
       ]
     },
     {
-      "path": "public/assets/storybook/rat-v1.png",
+      "path": "docs/art-sources/originals/goblin-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bytes": 1947018,
+      "sha256": "47da376a69190560822ff56d2c734066798349519ff97e96b0af004c494e3a17",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "docs/art-sources/originals/inspector-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bytes": 1895095,
+      "sha256": "bc7d715f60fd0ac515472dfd608204f9f0a0ed61bcef6b4e27c2035dd275034f",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "docs/art-sources/originals/rat-v1.png",
       "dimensions": [
         1730,
         909
@@ -32,7 +60,21 @@
       ]
     },
     {
-      "path": "public/assets/storybook/thief-v1.png",
+      "path": "docs/art-sources/originals/scout-v1.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "bytes": 1479078,
+      "sha256": "52997a6b050c2ad17f9463c965d2901ed66616963e2a1fceba66287935c9fa3c",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "docs/art-sources/originals/thief-v1.png",
       "dimensions": [
         1774,
         887
@@ -46,7 +88,7 @@
       ]
     },
     {
-      "path": "public/assets/storybook/turnip-crate-v1.png",
+      "path": "docs/art-sources/originals/turnip-crate-v1.png",
       "dimensions": [
         1774,
         887

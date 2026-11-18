@@ -1,0 +1,65 @@
+{
+  "fighter": {
+    "key": "storybook-fighter-game-v1",
+    "path": "assets/storybook/fighter-game-v1.png",
+    "source": "fighter-v1.png",
+    "width": 72,
+    "height": 48,
+    "originX": 0.5,
+    "originY": 0.96
+  },
+  "thief": {
+    "key": "storybook-thief-game-v1",
+    "path": "assets/storybook/thief-game-v1.png",
+    "source": "thief-v1.png",
+    "width": 96,
+    "height": 48,
+    "originX": 0.5,
+    "originY": 0.96
+  },
+  "scout": {
+    "key": "storybook-scout-game-v1",
+    "path": "assets/storybook/scout-game-v1.png",
+    "source": "scout-v1.png",
+    "width": 52,
+    "height": 52,
+    "originX": 0.5,
+    "originY": 0.985
+  },
+  "inspector": {
+    "key": "storybook-inspector-game-v1",
+    "path": "assets/storybook/inspector-game-v1.png",
+    "source": "inspector-v1.png",
+    "width": 50,
+    "height": 50,
+    "originX": 0.5,
+    "originY": 0.985
+  },
+  "rat": {
+    "key": "storybook-rat-game-v1",
+    "path": "assets/storybook/rat-game-v1.png",
+    "source": "rat-v1.png",
+    "width": 43,
+    "height": 22.6,
+    "originX": 0.52,
+    "originY": 0.91
+  },
+  "goblin": {
+    "key": "storybook-goblin-game-v1",
+    "path": "assets/storybook/goblin-game-v1.png",
+    "source": "goblin-v1.png",
+    "width": 38,
+    "height": 38,
+    "originX": 0.5,
+    "originY": 0.985
+  },
+  "crate": {
+    "key": "storybook-turnip-crate-game-v1",
+    "path": "assets/storybook/turnip-crate-game-v1.png",
+    "source": "turnip-crate-v1.png",
+    "width": 84,
+    "height": 42,
+    "originX": 0.5,
+    "originY": 0.9
+  }
+}

@@ -38,12 +38,13 @@ export class EntityRenderer {
     for (const hero of this.state.heroes) {
       const sprite = this.heroSprites.get(hero.id);
       if (sprite) targets.push({ tile: { row: hero.row, col: hero.col }, x: sprite.x, y: sprite.y,
-        halfWidth: sprite instanceof Phaser.GameObjects.Image ? 24 : 18, height: 48, depth: sprite.depth });
+        halfWidth: sprite instanceof Phaser.GameObjects.Image ? 24 : 18,
+        height: sprite instanceof Phaser.GameObjects.Image ? sprite.displayHeight * sprite.originY : 48, depth: sprite.depth });
     }
     for (const creature of this.state.creatures) {
       const sprite = this.ratSprites.get(creature.id);
       if (sprite) targets.push({ tile: { row: creature.row, col: creature.col }, x: sprite.x, y: sprite.y,
-        halfWidth: 20, height: creature.kind === 'rat' ? 24 : 40, depth: sprite.depth });
+        halfWidth: 20, height: sprite instanceof Phaser.GameObjects.Image ? sprite.displayHeight * sprite.originY : creature.kind === 'rat' ? 24 : 40, depth: sprite.depth });
     }
     return pickInspectionTile(point, targets, touchZoom ? 44 / touchZoom : 0);
   }
@@ -170,7 +171,7 @@ export class EntityRenderer {
       const label = this.heroLabels.get(hero.id);
       label?.setText(hero.escaping ? `${marker.label} ↩` : marker.label);
       const combat = this.state.creatures.some(c => manhattanDistance(c, hero) <= 1);
-      this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -45, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
+      this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -57, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
       alive.add(`hero:${hero.id}`);
     }
     const livingCreatures = new Set(this.state.creatures.map(c => c.id));
@@ -180,14 +181,14 @@ export class EntityRenderer {
       const activity = creatureActivity(this.state, creature);
       sprite.setData('activity', activity);
       this.healthBar(`creature:${creature.id}`, sprite, creature.hp, creatureDefinitions[creature.kind].hp,
-        creature.kind === 'rat' ? -23 : -39, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
+        creature.kind === 'rat' ? -27 : -43, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
       let label = this.activityLabels.get(creature.id);
       if ((activity === 'returning' || activity === 'blocked') && !label) {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setText(activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 32 : 45)).setDepth(sprite.depth + 1).setVisible(activity === 'returning' || activity === 'blocked');
+      label?.setText(activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(activity === 'returning' || activity === 'blocked');
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }

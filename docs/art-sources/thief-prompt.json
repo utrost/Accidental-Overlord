@@ -1,6 +1,6 @@
 {
   "tool": "Built-in image_gen",
   "date": "2026-11-18",
-  "reference": "public/assets/storybook/fighter-v1.png (style reference, not an edit target)",
+  "reference": "docs/art-sources/originals/fighter-v1.png (style reference, not an edit target)",
   "prompt": "Use case: stylized-concept. Asset type: ONE new production character sprite, transparent cutout. The attached Fighter is a STYLE REFERENCE only; do not reproduce the Fighter. Make a distinct village Thief for the same isometric rural cellar game, matching the reference's premium storybook gouache, chunky silhouette, warm upper-left highlights, muted teal clothing and brown leather. One squat sly hooded figure in three-quarter view seen from above at a 2:1 isometric angle, facing down-right. Low teal hood over alert narrowed eyes and prominent nose, bent knees, soft dark leather boots, short patched teal cape, a conspicuous bulging brown stolen-loot sack slung over the right shoulder, and a small metal lockpick in the left hand. No helmet, no sword, no shield. Expressive sneaking-ready neutral pose with a clear full-body outline readable at 44 pixels high. Painted material texture with simple large shapes; no shiny 3D render, no pixel art, no photorealism. Full body including feet and bag, centered with generous transparent margins. Genuinely transparent background; no colored glow behind the body, no floor or ground tile, no UI, no text, no other people. Only a small soft contact shadow immediately under the feet."
 }

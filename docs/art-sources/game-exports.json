@@ -1,0 +1,158 @@
+{
+  "tool": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+  "operation": "Lanczos resample, RGBA PNG32, metadata stripped; source files untouched",
+  "pixelsPerWorldPixel": 3,
+  "sourcesIncludedInPublicBuild": false,
+  "exports": [
+    {
+      "kind": "fighter",
+      "sourcePath": "docs/art-sources/originals/fighter-v1.png",
+      "sourceSha256": "3d5b975c710568fb33f9d0a06d1a316b1edadbeab0bee33c85ff1f696232ec76",
+      "sourceBytes": 1972221,
+      "path": "public/assets/storybook/fighter-game-v1.png",
+      "dimensions": [
+        216,
+        144
+      ],
+      "bytes": 42364,
+      "sha256": "0ab7cdc1b22f0774daa30967b0a4e7f90528c070820c6e962ba6a569663bdbb9",
+      "worldFrame": [
+        72,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.96
+      ]
+    },
+    {
+      "kind": "thief",
+      "sourcePath": "docs/art-sources/originals/thief-v1.png",
+      "sourceSha256": "55c5fc231fa58568ae83762d00e6a49a0cf6bed6da900d6fdaaab2bed5a5c517",
+      "sourceBytes": 1308320,
+      "path": "public/assets/storybook/thief-game-v1.png",
+      "dimensions": [
+        288,
+        144
+      ],
+      "bytes": 49031,
+      "sha256": "d37c337ede698e768a6ab3c8d875747481852b952e4746d17cfa11e0a3eab301",
+      "worldFrame": [
+        96,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.96
+      ]
+    },
+    {
+      "kind": "scout",
+      "sourcePath": "docs/art-sources/originals/scout-v1.png",
+      "sourceSha256": "52997a6b050c2ad17f9463c965d2901ed66616963e2a1fceba66287935c9fa3c",
+      "sourceBytes": 1479078,
+      "path": "public/assets/storybook/scout-game-v1.png",
+      "dimensions": [
+        156,
+        156
+      ],
+      "bytes": 37290,
+      "sha256": "a8e01c73903c3b8cde5d75f8cfcfdfb3f779168a108fae12fcf5fe22a863350e",
+      "worldFrame": [
+        52,
+        52
+      ],
+      "anchor": [
+        0.5,
+        0.985
+      ]
+    },
+    {
+      "kind": "inspector",
+      "sourcePath": "docs/art-sources/originals/inspector-v1.png",
+      "sourceSha256": "bc7d715f60fd0ac515472dfd608204f9f0a0ed61bcef6b4e27c2035dd275034f",
+      "sourceBytes": 1895095,
+      "path": "public/assets/storybook/inspector-game-v1.png",
+      "dimensions": [
+        150,
+        150
+      ],
+      "bytes": 40556,
+      "sha256": "be4b2e600e324ec83fa63f79a93c5ec9d6812aad12b3c05d29aa7a0ce2afed95",
+      "worldFrame": [
+        50,
+        50
+      ],
+      "anchor": [
+        0.5,
+        0.985
+      ]
+    },
+    {
+      "kind": "rat",
+      "sourcePath": "docs/art-sources/originals/rat-v1.png",
+      "sourceSha256": "13afe7c4c9f6004a10aa8b19f58d0e8cc53d696626077e7dfff0553858e8c1fe",
+      "sourceBytes": 1691250,
+      "path": "public/assets/storybook/rat-game-v1.png",
+      "dimensions": [
+        129,
+        68
+      ],
+      "bytes": 17195,
+      "sha256": "54099dbe189acdd597158a290c713630158e792db468ff2f5c9f9307b387b8c5",
+      "worldFrame": [
+        43,
+        22.6
+      ],
+      "anchor": [
+        0.52,
+        0.91
+      ]
+    },
+    {
+      "kind": "goblin",
+      "sourcePath": "docs/art-sources/originals/goblin-v1.png",
+      "sourceSha256": "47da376a69190560822ff56d2c734066798349519ff97e96b0af004c494e3a17",
+      "sourceBytes": 1947018,
+      "path": "public/assets/storybook/goblin-game-v1.png",
+      "dimensions": [
+        114,
+        114
+      ],
+      "bytes": 27795,
+      "sha256": "72b35a79aed7998dd32641ea8da7789d532ffe98020bb675225f1adfbe9b7686",
+      "worldFrame": [
+        38,
+        38
+      ],
+      "anchor": [
+        0.5,
+        0.985
+      ]
+    },
+    {
+      "kind": "crate",
+      "sourcePath": "docs/art-sources/originals/turnip-crate-v1.png",
+      "sourceSha256": "b675d5b1449fa74ad3ac736824b5a9932ecc2b84bab416bf25e2b8355aeaa8c2",
+      "sourceBytes": 1693869,
+      "path": "public/assets/storybook/turnip-crate-game-v1.png",
+      "dimensions": [
+        252,
+        126
+      ],
+      "bytes": 47063,
+      "sha256": "79291d52f4540d4202fc1a45a08bf990f635c69396815d61d19f0ab161f8e492",
+      "worldFrame": [
+        84,
+        42
+      ],
+      "anchor": [
+        0.5,
+        0.9
+      ]
+    }
+  ],
+  "sourceBytes": 11986851,
+  "gameBytes": 261294,
+  "decodedRgbaBytes": 691728
+}
