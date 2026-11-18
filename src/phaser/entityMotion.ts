@@ -23,10 +23,12 @@ export class EntityMotion {
       if(m.action&&now-m.action.started>=m.action.duration)m.action=undefined;
       const moving=now<m.movingUntil;
       const phase=now/(m.role==='rat'?45:m.role==='goblin'?62:82);
+      const readiness=Number(body.getData('attackReadiness')??0);
       let angle=0,hop=0,stretch=1;
       if(!this.reduced) {
         stretch=1+Math.sin(now/420)*.006;
         if(moving) { hop=Math.abs(Math.sin(phase))*(m.role==='rat'?1.4:2.2);angle=Math.sin(phase)*(m.role==='rat'?2:3); }
+        else if(readiness>.8)angle=-3*(readiness-.8)/.2;
         if(m.action) {
           const t=(now-m.action.started)/m.action.duration,pulse=Math.sin(Math.PI*t);
           if(m.action.kind==='hurt') {angle=-8*pulse;stretch=1-.06*pulse;}
@@ -39,7 +41,7 @@ export class EntityMotion {
       }
       body.setAngle(angle).setScale(m.baseScaleX*stretch,m.baseScaleY);
       if(body instanceof Phaser.GameObjects.Image)body.setOrigin(m.originX,m.originY+hop/(body.height*m.baseScaleY));
-      body.setData('motion',m.action?.kind??(moving?'moving':'idle'));
+      body.setData('motion',m.action?.kind??(moving?'moving':readiness>.8?'brace':'idle'));
     }
   }
 }

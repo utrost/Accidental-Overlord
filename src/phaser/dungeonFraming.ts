@@ -6,11 +6,15 @@ import { findHeroPath } from '../simulation/entityRules';
 import type { GameState } from '../simulation/state';
 
 /** Start close to the first encounter; explicit Fit remains a full playable-map overview. */
-export function createStartFraming(state: GameState, preferredZoom: number) {
+export function createStartFraming(state: GameState, preferredZoom: number, viewport:{width:number;height:number}) {
   const route = findHeroPath({ ...state, wave:state.wave+1 },{kind:'fighter'},HERO_ENTRY,HEART);
-  const point = route[Math.min(6,Math.max(0,route.length-1))] ?? HERO_ENTRY;
+  const point = route[Math.min(4,Math.max(0,route.length-1))] ?? HERO_ENTRY;
   const center = tileToScreen(point,{tileWidth:58,tileHeight:30,originX:0,originY:88});
-  return { center:{x:center.x,y:center.y-15},zoom:preferredZoom };
+  const entry=tileToScreen(HERO_ENTRY,{tileWidth:58,tileHeight:30,originX:0,originY:88});
+  return { center:{
+    x:Math.min(center.x,entry.x+viewport.width/(2*preferredZoom)-48),
+    y:Math.min(center.y+25,entry.y-54+(viewport.height/2-64)/preferredZoom),
+  },zoom:preferredZoom };
 }
 
 /** Frame playable terrain and tall props, not the surrounding unexcavated grid. */

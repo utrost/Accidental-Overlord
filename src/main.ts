@@ -650,7 +650,7 @@ class GameScene extends Phaser.Scene {
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     const framing = this.interaction.cameraMode === 'overview'
       ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom)
-      : createStartFraming(this.state, layout.defaultZoom);
+      : createStartFraming(this.state, layout.defaultZoom,layout.map);
     camera.setZoom(framing.zoom);
     camera.centerOn(framing.center.x, framing.center.y);
   }
@@ -775,7 +775,7 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
-    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0));
+    this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes);
   }
 
   private toggleAudio() {

@@ -189,10 +189,15 @@ export class DungeonRenderer {
     const mission=this.getMission();
     if(mission&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
       const colors={fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
+      const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
       for(const route of createPreparationPlan(this.state,mission).routes) {
         if(route.path.length>1)this.drawPathLine(route.path,colors[route.kind],.7,-3-Object.keys(colors).indexOf(route.kind)*3,1.5+Object.keys(colors).indexOf(route.kind)*.5);
-        const pos=this.tileToScreen(route.target.row,route.target.col);
-        const label=this.scene.add.text(pos.x,pos.y-35,`${route.kind.toUpperCase()} → ${route.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
+        const key=`${route.target.row},${route.target.col}`,endpoint=endpoints.get(key)??{...route.target,roles:[],objective:route.objective};
+        endpoint.roles.push(route.kind.toUpperCase());endpoints.set(key,endpoint);
+      }
+      for(const endpoint of endpoints.values()) {
+        const pos=this.tileToScreen(endpoint.row,endpoint.col);
+        const label=this.scene.add.text(pos.x,pos.y-35,`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
         this.uiCamera.ignore(label);this.routeLabels.push(label);
       }
     }

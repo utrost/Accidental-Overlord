@@ -87,7 +87,7 @@ export const playtestRecipes: PlaytestRecipe[] = baselineRecipes.flatMap(base =>
   const branches: Record<string,string[]>={ 'municipal-rating-intercepted':['hire-defenders','bring-tools'], 'door-delay-success':['hire-defenders','bring-tools'], 'known-nuisance-success':['supply-cart','quiet-cellar'] };
   return [base,...(branches[base.id]??[]).map(supplyPlanId=>({ ...base,id:`${base.id}-${supplyPlanId}`,label:`${base.label} · ${supplyPlanId}`,supplyPlanId,
     purpose:`${base.purpose} Chosen supply trade: ${supplyPlanId}.`,
-    ...(supplyPlanId==='quiet-cellar'?{setup:(_state:GameState,execute:RecipeExecutor)=>executeAll(execute,[...doorBypass,dig(2,0),dig(2,1),...finaleSetup.slice(doorBypass.length)])}:{}),
+    ...(supplyPlanId==='quiet-cellar'?{setup:(_state:GameState,execute:RecipeExecutor)=>executeAll(execute,[...doorBypass,dig(2,0),dig(2,1),dig(2,2),...finaleSetup.slice(doorBypass.length)])}:{}),
   }))];
 });
 

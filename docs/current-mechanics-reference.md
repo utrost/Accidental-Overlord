@@ -117,4 +117,4 @@ Generated WebAudio cues require a user gesture and can be muted with M or INFO. 
 
 ## Later-mission supply choices
 
-Before wave one of missions 4–6, PLAN/O offers one optional resource trade. Missions 4/5 exchange 3 Materials for 4 Loot or 4 Loot for 3 Materials. The finale supply cart costs 6 Loot for 4 Materials and +8 Rumor; quieter work trades 4 Materials for 6 Loot and −8 Rumor (minimum zero). Keeping stores, or taking no trade, preserves the original budget. One choice per run; execution rejects invalid, late or unaffordable trades without changes. [Tradeoffs, camera, planning and presentation](playability-pass.md).
+Before wave one of missions 4–6, PLAN/O offers one optional resource trade. Missions 4/5 exchange 4 Materials for 2 Loot or 2 Loot for 4 Materials. The finale supply cart costs 1 Loot for 4 Materials and +8 Rumor; quieter work trades 6 Materials for 2 Loot and −8 Rumor (minimum zero). Keeping stores, or taking no trade, preserves the original budget. One choice per run; execution rejects invalid, late or unaffordable trades without changes. [Tradeoffs, camera, planning and presentation](playability-pass.md).

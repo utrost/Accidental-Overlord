@@ -8,7 +8,7 @@ describe('one-run supply choices', () => {
     const state = createGameStateForMission('known-nuisance')!;
     expect(state.resources).toEqual({ loot: 24, materials: 12, rumor: 14 });
     expect(applySupplyPlan(state, 'known-nuisance', 'supply-cart').ok).toBe(true);
-    expect(state.resources).toEqual({ loot: 18, materials: 16, rumor: 22 });
+    expect(state.resources).toEqual({ loot: 23, materials: 16, rumor: 22 });
     const snapshot = structuredClone(state);
     expect(applySupplyPlan(state, 'known-nuisance', 'quiet-cellar').ok).toBe(false);
     expect(state).toEqual(snapshot);
@@ -17,7 +17,7 @@ describe('one-run supply choices', () => {
     for (const [mission, plan, setup] of [
       ['root-cellar-allegedly', 'supply-cart', () => {}],
       ['municipal-dungeon-rating', 'supply-cart', () => {}],
-      ['known-nuisance', 'supply-cart', (s: ReturnType<typeof createGameStateForMission>) => { s!.resources.loot = 5; }],
+      ['known-nuisance', 'supply-cart', (s: ReturnType<typeof createGameStateForMission>) => { s!.resources.loot = 0; }],
       ['known-nuisance', 'quiet-cellar', (s: ReturnType<typeof createGameStateForMission>) => { s!.wave = 1; }],
     ] as const) {
       const state = createGameStateForMission(mission)!; setup(state);
@@ -41,5 +41,13 @@ describe('one-run supply choices', () => {
     expect(applySupplyPlan(state, mission.id, 'supply-cart').ok).toBe(true);
     state.wave = 2;
     expect(createNextWavePlan(state, mission).heroKinds.length).toBeGreaterThan(createNextWavePlan({ ...state, resources: { ...state.resources, rumor: 33 } }, mission).heroKinds.length);
+  });
+  it('keeps supply dilemmas meaningful at the normal dig exchange rate', () => {
+    for(const plan of supplyPlansForMission('municipal-dungeon-rating'))expect(plan.delta.loot+plan.delta.materials/2).toBe(0);
+    const [cart,quiet]=supplyPlansForMission('known-nuisance');
+    expect(-cart.delta.loot).toBeLessThan(cart.delta.materials/2);
+    expect(cart.delta.rumor).toBeGreaterThan(0);
+    expect(quiet.delta.loot).toBeLessThan(-quiet.delta.materials/2);
+    expect(quiet.delta.rumor).toBeLessThan(0);
   });
 });

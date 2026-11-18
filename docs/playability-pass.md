@@ -4,13 +4,13 @@ The five-improvement pass builds on the [six-character family](character-family.
 
 ## 1. Closer framing with explicit camera control
 
-Starts use the compact 1.1 or desktop 1.3 zoom, centered six steps along the actual next Fighter route. The first encounter is emphasized; the whole layout need not fit simultaneously. **VIEW**, **INFO → VIEW**, or **F** opens Fit, Follow fight, Entrance and Turnip Box actions. Off-screen landmark arrows in View keep the Box/entrance discoverable. Fit retains the full playable-floor overview, with tall-prop/label padding. The map toolbar sits below visible HUD/planning content and hides when that space is full; INFO remains available.
+Starts use the compact 1.1 or desktop 1.3 zoom, focused four steps along the actual next Fighter route, with an allowance that keeps the entrance clear of the map controls on narrow/landscape screens. The first encounter is emphasized; the whole layout need not fit simultaneously. **VIEW**, **INFO → VIEW**, or **F** opens Fit, Follow fight, Entrance and Turnip Box actions. Off-screen landmark arrows in View keep the Box/entrance discoverable. Fit retains the full playable-floor overview, with tall-prop/label padding. The map toolbar sits below visible HUD/planning content and hides when that space is full; INFO remains available.
 
-Follow is opt-in, uses a stable current engagement or an intruder nearer the Box, and stops moving between waves or while no intruder is present. Deliberate pan, zoom, inspection taps or tool selection stops follow. Rotation preserves a manual center and zoom; overview mode refits. Reduced motion replaces following with one explicit focus action. No simulation work waits for camera movement.
+Follow is opt-in, uses a stable current engagement or an intruder nearer the Box, and stops moving between waves or while no intruder is present. View points toward an off-screen fight before showing landmark cues. Deliberate pan, zoom, inspection taps or tool selection stops follow. Rotation preserves a manual center and zoom; overview mode refits. Reduced motion replaces following with one explicit focus action. No simulation work waits for camera movement.
 
 ## 2. Event-driven combat and character motion
 
-The existing painted ready poses are transformed in code rather than replaced with a new raster atlas. Movement has small steps/scurries; attack and recoil have separate short leans; theft reaches for the sack; disarming crouches; filing uses a small writing motion. Escape retains its arrow/path and moving pose. Return-home movement retains HOME/WAIT state. A brief fading/tipping character and ground remnant distinguish a defeat from escape. These are bounded presentation objects, not occupied gameplay tiles.
+The existing painted ready poses are transformed in code rather than replaced with a new raster atlas. Movement has small steps/scurries; approaching attack readiness adds a small brace based on the actual progress/cooldown, then attack and recoil have separate short leans. Theft reaches for the sack; disarming crouches; filing uses a small writing motion. Escape retains its arrow/path and moving pose. Return-home movement retains HOME/WAIT state. A brief fading/tipping character and ground remnant distinguish a defeat from escape. These are bounded presentation objects, not occupied gameplay tiles.
 
 Damage events carry the actual attacker id. Rat bites, Goblin spoon jabs and human strikes are drawn from that actor toward the victim; crowded scenes do not guess an attacker. Damage/cooldowns remain immediate and identical to the previous simulation. Poses expire after 180 ms recoil, 220 ms attack, or 420 ms specialist work; locomotion follows the existing 180 ms visual move. Reset/death cancels the body's motion state. Effects remain capped at twelve.
 
@@ -34,12 +34,12 @@ Missions 4–6 offer an optional one-time trade before wave one. Choose through 
 
 | Incidents | Choice | Actual change | Opportunity cost |
 |---|---|---|---|
-| Municipal Rating / Door Aspirations | Hire defenders | +4 Loot, −3 Materials | Two more paid Rats; fewer traps, Doors or future construction |
-| Municipal Rating / Door Aspirations | Bring tools | −4 Loot, +3 Materials | Construction/maintenance; two fewer paid Rats |
-| Known Nuisance | Supply cart | −6 Loot, +4 Materials, +8 Rumor | Maintenance/growth; less defender budget and earlier pressure thresholds |
-| Known Nuisance | Work quietly | +6 Loot, −4 Materials, −8 Rumor, floored at zero | Defenders and quieter pressure; less construction, and digging raises Rumor again |
+| Municipal Rating / Door Aspirations | Hire defenders | +2 Loot, −4 Materials | One more paid Rat; two fewer traps or Doors |
+| Municipal Rating / Door Aspirations | Bring tools | −2 Loot, +4 Materials | Two traps or Doors; one fewer paid Rat, no excavation |
+| Known Nuisance | Supply cart | −1 Loot, +4 Materials, +8 Rumor | Materials cheaper than digging, with earlier pressure thresholds |
+| Known Nuisance | Work quietly | +2 Loot, −6 Materials, −8 Rumor, floored at zero | Quieter pressure costs construction resources; rebuilding them costs more Loot and raises Rumor |
 
-The first five missions retain their fixed teaching parties; their supply decisions trade real building/defender budgets. The finale's Rumor changes feed the existing bounded wave-3+ pressure rule, with its actual preview. No extra permanent progression or new mandatory mastery rule is introduced. Six additional legal recipes prove both branches can win. The quieter finale recipe explicitly pays two extra digs to recover the Materials it surrendered; the report records those costs and Rumor, rather than injecting resources.
+The first five missions retain their fixed teaching parties; their supply decisions trade real building/defender budgets. The finale's Rumor changes feed the existing bounded wave-3+ pressure rule, with its actual preview. No extra permanent progression or new mandatory mastery rule is introduced. Six additional legal recipes prove both branches can win. The quieter finale recipe explicitly pays three extra digs to recover the Materials it surrendered; the report records those costs and Rumor, rather than injecting resources.
 
 ## Verification
 

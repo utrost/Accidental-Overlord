@@ -4,6 +4,7 @@ type EntityBody = Phaser.GameObjects.Graphics | Phaser.GameObjects.Image;
 import { drawFighter, drawRat, drawThief, drawScout, drawInspector, drawGoblin } from './ruralArt';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { creatureDefinitions } from '../content/creatures';
+import { heroDefinitions } from '../content/heroes';
 import { createHeroIntentView } from '../ui/heroIntentView';
 import { creatureActivity, heroHealthMaximum } from '../ui/entityInspectionView';
 import type { CreatureKind, GameState, HeroState } from '../simulation/state';
@@ -198,7 +199,6 @@ export class EntityRenderer {
   }
   /** Refresh live HP and intent without recreating sprites or touching simulation state. */
   sync(focused?: GridPoint) {
-    this.motion.update(this.scene.time.now);
     const alive = new Set<string>();
     for (const hero of this.state.heroes) {
       const sprite = this.heroSprites.get(hero.id);
@@ -207,6 +207,7 @@ export class EntityRenderer {
       const label = this.heroLabels.get(hero.id);
       label?.setText(hero.escaping ? `${marker.label} ↩` : marker.label);
       const combat = this.state.creatures.some(c => manhattanDistance(c, hero) <= 1);
+      sprite.setData('attackReadiness',combat&&!hero.escaping?Math.min(1,hero.progress/heroDefinitions[hero.kind].attackInterval):0);
       this.healthBar(`hero:${hero.id}`, sprite, hero.hp, heroHealthMaximum(this.state, hero), -57, combat || Boolean(focused && manhattanDistance(focused, hero) === 0));
       alive.add(`hero:${hero.id}`);
     }
@@ -216,6 +217,7 @@ export class EntityRenderer {
       if (!sprite) continue;
       const activity = creatureActivity(this.state, creature);
       sprite.setData('activity', activity);
+      sprite.setData('attackReadiness',this.state.heroes.some(hero=>manhattanDistance(hero,creature)<=1)?Math.max(0,1-creature.cooldown/creatureDefinitions[creature.kind].attackCooldown):0);
       this.healthBar(`creature:${creature.id}`, sprite, creature.hp, creatureDefinitions[creature.kind].hp,
         creature.kind === 'rat' ? -27 : -43, activity === 'engaged' || Boolean(focused && manhattanDistance(focused, creature) === 0));
       alive.add(`creature:${creature.id}`);
@@ -228,6 +230,7 @@ export class EntityRenderer {
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }
+    this.motion.update(this.scene.time.now);
   }
   private healthBar(key: string, sprite: EntityBody, hp: number, max: number, offset: number, highlighted: boolean) {
     let bar = this.bars.get(key);

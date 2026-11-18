@@ -16,6 +16,7 @@ def module(name,filename):
 smoke=module('smoke','browser-smoke.py')
 visuals=module('visuals','capture-visual-proof.py')
 feedback=module('feedback','capture-feedback-proof.py')
+characters=module('characters','capture-character-family.py')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -38,7 +39,7 @@ def main():
         browser.js("window.playabilityErrors=[];addEventListener('error',e=>playabilityErrors.push(e.message));addEventListener('unhandledrejection',e=>playabilityErrors.push(String(e.reason)))")
 
         def paint(milliseconds=0):
-            browser.js('s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;window.captureTime=(window.captureTime||performance.now())+arguments[0];s.game.step(captureTime,arguments[0])',milliseconds)
+            browser.js('s.runtimeClock.accumulator=0;s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;window.captureTime=Math.max(window.captureTime||0,performance.now())+arguments[0];s.game.step(captureTime,arguments[0])',milliseconds)
 
         def resize(width,height):
             browser.js('s.game.loop.wake()');browser.frame()
@@ -63,12 +64,14 @@ def main():
             resize(width,height)
             for mission_id in mission_ids:
                 browser.js('s.showTitleOverlay("start")');browser.dom_click('[data-mission-id="'+mission_id+'"]');paint()
-                sample=browser.js("return {missionId:s.state.missionId,zoom:s.cameras.main.zoom,map:{x:s.cameras.main.x,y:s.cameras.main.y,width:s.cameras.main.width,height:s.cameras.main.height},plan:s.worldTools.plan.getBounds().toJSON(),view:s.worldTools.view.getBounds().toJSON(),viewLabel:s.worldTools.view.text,toolsVisible:s.worldTools.plan.visible&&s.worldTools.view.visible,resources:structuredClone(s.state.resources)}")
+                sample=browser.js("const bounds=b=>{const r=b.getBounds();return {x:r.x,y:r.y,width:r.width,height:r.height,left:r.left,right:r.right}};return {missionId:s.state.missionId,zoom:s.cameras.main.zoom,map:{x:s.cameras.main.x,y:s.cameras.main.y,width:s.cameras.main.width,height:s.cameras.main.height},plan:bounds(s.worldTools.plan),view:bounds(s.worldTools.view),viewLabel:s.worldTools.view.text,toolsVisible:s.worldTools.plan.visible&&s.worldTools.view.visible,resources:structuredClone(s.state.resources)}")
                 assert sample['zoom']>=1.1 and sample['toolsVisible'],sample
                 assert sample['plan']['height']>=44 and sample['view']['height']>=44
                 assert sample['plan']['right']<sample['view']['left'],sample
                 starts.append({'viewport':[width,height],**sample})
                 if width==390 or mission_id=='known-nuisance':capture('start-'+mission_id,width,height)
+                if width==390 and mission_id=='known-nuisance':
+                    browser.js("document.querySelector('canvas').style.filter='grayscale(1)'");capture('start-known-nuisance-grayscale',width,height);browser.js("document.querySelector('canvas').style.filter=''")
                 world_button('view');action('camera:box')
                 assert browser.js('return s.interaction.cameraMode')=='manual'
                 center=browser.js('const c=s.cameras.main;return c.getWorldPoint(c.x+c.width/2,c.y+c.height/2)')
@@ -86,11 +89,13 @@ def main():
             assert browser.js("return s.interaction.mode==='inspect'&&s.dungeon.routeLabels.length>0")
             capture('planning-routes',width,height)
 
-        resize(390,844);browser.js(visuals.FIXTURE);paint()
-        browser.js("s.state.phase='wave-active'");world_button('view');action('camera:follow')
+        resize(390,844);browser.js(visuals.FIXTURE);browser.js(characters.CROWD);paint()
+        browser.js("s.state.phase='wave-active';s.state.wave=4;s.state.heroesScheduled=4;s.state.heroesSpawnedThisWave=4;s.runtimeClock.wave=4;s.runtimeClock.accumulator=0;s.runtimeClock.heroKinds=[];s.runtimeClock.pendingEvents=[];window.fightTime=performance.now();s.runtimeClock.lastUpdatedAtMs=fightTime;s.game.step(fightTime+17,17);s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER")
+        world_button('view');action('camera:follow')
         assert browser.js('return s.interaction.cameraMode')==('manual' if args.reduced_motion else 'follow')
         for _ in range(15):paint(16)
         capture('developed-focus',390,844)
+        browser.js("document.querySelector('canvas').style.filter='grayscale(1)'");capture('developed-focus-grayscale',390,844);browser.js("document.querySelector('canvas').style.filter=''")
         # A deliberate native pan stops follow and remains stable afterward.
         browser.key('p');paint()
         assert browser.js('return s.interaction.cameraMode')=='manual'
@@ -124,8 +129,9 @@ def main():
             rooms.append({'viewport':[width,height],'before':before,'joinedObjectCounts':stable})
 
         resize(390,844)
-        for name in ['combat','death','theft','disarm','citation','return-home']:
-            browser.js(feedback.SETUP,name)
+        for name in ['brace','combat','death','theft','disarm','citation','return-home']:
+            browser.js(feedback.SETUP,'combat' if name=='brace' else name)
+            if name=='brace':browser.js('s.state.heroes[0].progress=.7;s.state.creatures[0].cooldown=.1')
             if name=='return-home':browser.js('s.state.creatures[0].cooldown=0')
             browser.js('window.captureTime=performance.now()+17;s.runtimeClock.lastUpdatedAtMs=captureTime-17;s.runtimeClock.accumulator=0;s.game.step(captureTime,17)')
             browser.js('s.runtimeClock.lastUpdatedAtMs=Number.MAX_SAFE_INTEGER;window.motionStarted=performance.now();s.game.loop.wake()')
