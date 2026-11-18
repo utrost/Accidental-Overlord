@@ -6,6 +6,8 @@ The four-hour local pass implements the available P2 work from [tracking issue #
 
 After the local pass, the user authorized documenting, committing, pushing, and merging the complete P1/P2 stack into `main`. The integration includes the P1 runtime fixes and P2 implementation, tests, tooling, and retained evidence. The no-push statement above describes the completed local pass; this later authorization covers repository publication. Public/Alice deployment remains deferred, and neither the physical-phone/fresh-player study (#34) nor the public-host release (#15) is claimed complete. The retained local preview continues to serve the exact tested artifact below; merging the source does not replace or deploy it.
 
+[Integration PR #36](https://github.com/utrost/Accidental-Overlord/pull/36) publishes the complete stack. The full local `npm run check` gate passed again before the handoff commit. [GitHub Actions run 44256112063](https://github.com/utrost/Accidental-Overlord/actions/runs/44256112063) did not start a runner or execute any steps: GitHub reported failed account payments or a spending limit requiring attention. This is an unavailable remote check, not a successful CI result; account billing was not changed.
+
 ## Tested build
 
 The clean code revision is `bae54fe6176308b63a79a61a000443dba4b66797` on local branch `feat/p2-local-pass`. The retained artifact is `.tmp/releases/p2-release`, served on loopback at `http://127.0.0.1:5194/overlord/`. Its [manifest](2026-11-18-p2-browser/release-manifest.json) identifies artifact `8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d`. Later documentation/evidence/tooling commits do not replace these tested bytes.
