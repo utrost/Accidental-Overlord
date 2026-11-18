@@ -65,16 +65,17 @@ def main():
             browser.frame(); browser.js("const f=document.querySelector('#app');f.style.width=arguments[0]+'px';f.style.height=arguments[1]+'px'", width,height); browser.frame(frame)
             smoke.wait_for(lambda: browser.js('return s.scale.width===arguments[0]&&s.scale.height===arguments[1]',width,height))
             browser.js(FIXTURE)
-            for grayscale in [False,True]:
+            for grayscale, labels in [(False,True),(True,True),(False,False),(True,False)]:
                 browser.js("document.querySelector('canvas').style.filter=arguments[0]?'grayscale(1)':''",grayscale)
+                browser.js('for(const label of s.entities.heroLabels.values())label.setVisible(arguments[0]);s.game.step(performance.now(),0)',labels)
                 time.sleep(.05)
                 browser.frame()
-                name=f"family-{width}x{height}{'-grayscale' if grayscale else ''}.png"
+                name=f"family-{width}x{height}{'-no-letters' if not labels else ''}{'-grayscale' if grayscale else ''}.png"
                 png=base64.b64decode(browser.call('/element/'+frame[smoke.ELEMENT]+'/screenshot',method='GET'))
                 assert struct.unpack('>II',png[16:24])==(width,height)
                 (output/name).write_bytes(png)
                 browser.frame(frame)
-                captures.append({'file':name,'viewport':[width,height],'grayscale':grayscale,'zoom':browser.js('return s.cameras.main.zoom')})
+                captures.append({'file':name,'viewport':[width,height],'grayscale':grayscale,'roleLabelsVisible':labels,'zoom':browser.js('return s.cameras.main.zoom')})
             browser.js("document.querySelector('canvas').style.filter='';s.startSelectedMission('known-nuisance');s.runtimeClock.lastUpdatedAtMs=performance.now();s.game.step(s.runtimeClock.lastUpdatedAtMs,0)")
             browser.frame();name=f'starting-layout-{width}x{height}.png'
             png=base64.b64decode(browser.call('/element/'+frame[smoke.ELEMENT]+'/screenshot',method='GET'))

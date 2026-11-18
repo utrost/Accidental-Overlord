@@ -9,7 +9,7 @@ export function createDungeonFraming(tiles: Tile[][], viewport: { width: number;
   const bounds = {
     left: Math.min(...points.map(p => p.x)) - 30,
     right: Math.max(...points.map(p => p.x)) + 44,
-    top: Math.min(...points.map(p => p.y)) - 54,
+    top: Math.min(...points.map(p => p.y)) - 76,
     bottom: Math.max(...points.map(p => p.y)) + 16,
   };
   return {

@@ -23,7 +23,7 @@ Local automated exit met: full quality gate, updated legal balance/control repor
 
 ## 3. Expand the illustrated graphics benchmark
 
-[Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) for [#39](https://github.com/utrost/Accidental-Overlord/issues/39) introduces four painted cutouts, excavated terrain, closer fit-aware framing, and a structured resource HUD, with source/provenance and a reference sheet. Continue its terrain, framing, full character family, inhabited rooms, interface coverage, and motion work in #40–#45. Those broader production tasks remain open.
+[Graphics tracking issue #38](https://github.com/utrost/Accidental-Overlord/issues/38) sequences the production pass. The [playable benchmark](illustrated-cellar-benchmark.md) for [#39](https://github.com/utrost/Accidental-Overlord/issues/39) introduces four painted cutouts, excavated terrain, closer fit-aware framing, and a structured resource HUD, with source/provenance and a reference sheet. The [six-character family](character-family.md) completes #42 with matching Scout, Inspector and Goblin, a size/silhouette sheet, and small game exports. Continue terrain (#40), framing (#41), inhabited rooms (#43), interface coverage (#44), then motion (#45). Those production tasks remain open.
 
 ## 4. Obtain unavailable player/device evidence
 
