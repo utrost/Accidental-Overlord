@@ -94,8 +94,12 @@ def main():
                 step()
             b.dom_click('[data-action-id="survival:setup"]')
             step()
-            b.dom_click('[data-action-id="survival:start"]')
+            if width == 320:
+                b.key(' ')
+            else:
+                b.dom_click('[data-action-id="survival:start"]')
             step()
+            assert b.js('return [s.state.phase,s.state.wave,s.state.survival.seed]') == ['preparing',0,'turnips']
             initial = b.js('return s.children.list.length')
             mode('fungus')
             before = b.js('return JSON.stringify(s.state.resources)')

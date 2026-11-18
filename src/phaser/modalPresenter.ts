@@ -133,9 +133,10 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     if (event.target instanceof HTMLInputElement && event.key==='Enter' && view.submitAction) {
       event.preventDefault();onAction?.(view.submitAction);return;
     }
-    if (event.code === 'Space' && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement)) {
+    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement)) {
       event.preventDefault();
-      onActivate();
+      if (view.primaryAction) onAction?.(view.primaryAction);
+      else onActivate();
     }
     if (event.key === 'Tab') {
       const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), button:not(:disabled)')];
