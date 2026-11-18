@@ -1,6 +1,6 @@
 # Playtest Balance Report
 
-Generated: 2026-11-18 · Source revision: d3eca22a16263b24b3722bc3806cbadb47a67227
+Generated: 2026-11-18 · Source revision: bae54fe6176308b63a79a61a000443dba4b66797
 
 Evidence: **player-replay**. All runs start from the selected mission’s normal resources, map, and wave 1. Every command uses the same unlock and placement gates as player input. No resources, HP, wave numbers, or trap states are injected.
 
@@ -256,7 +256,7 @@ Status: playable · Planned waves: 4 · Recipes: 2
 ### Recipe purposes
 
 - **Mission 4 evidence-defense success** (`municipal-rating-intercepted`): Defend entry-side evidence with two rats at a widened junction; stop Inspectors before paperwork escapes.
-- **Mission 4 paperwork escape control** (`municipal-rating-paperwork-escaped`): Defend the Box while leaving entry-side evidence unguarded.
+- **Mission 4 paperwork escape control** (`municipal-rating-paperwork-escaped`): Station a Box defender before building distant, unguarded evidence.
 
 ### Wave summaries
 
@@ -267,9 +267,9 @@ Status: playable · Planned waves: 4 · Recipes: 2
 | Municipal Dungeon Rating | Mission 4 evidence-defense success | 3 | F1 I1 | wave-complete | 20 | 25 | 11 | 19 | 1 | 1 | 0 | hero-escaped×1 |
 | Municipal Dungeon Rating | Mission 4 evidence-defense success | 4 | F1 I2 | run-won | 20 | 37 | 14 | 25 | 3 | 0 | 0 | run-won×1 |
 | Municipal Dungeon Rating | Mission 4 paperwork escape control | 1 | F1 | wave-complete | 20 | 20 | 7 | 13 | 1 | 0 | 0 | none |
-| Municipal Dungeon Rating | Mission 4 paperwork escape control | 2 | I1 | wave-complete | 20 | 24 | 8 | 15 | 1 | 0 | 0 | none |
-| Municipal Dungeon Rating | Mission 4 paperwork escape control | 3 | F1 I1 | wave-complete | 20 | 32 | 10 | 19 | 2 | 0 | 0 | none |
-| Municipal Dungeon Rating | Mission 4 paperwork escape control | 4 | F1 I2 | game-over | 0 | 32 | 10 | 25 | 0 | 2 | 1 | heart-damaged×20, hero-escaped×2, evidence-inspected×2 |
+| Municipal Dungeon Rating | Mission 4 paperwork escape control | 2 | I1 | wave-complete | 20 | 21 | 8 | 16 | 0 | 1 | 0 | hero-escaped×1, evidence-inspected×1 |
+| Municipal Dungeon Rating | Mission 4 paperwork escape control | 3 | F1 I1 | wave-complete | 20 | 25 | 9 | 21 | 1 | 1 | 0 | hero-escaped×1, evidence-inspected×1 |
+| Municipal Dungeon Rating | Mission 4 paperwork escape control | 4 | F1 I2 | run-won | 20 | 29 | 10 | 29 | 1 | 2 | 0 | hero-escaped×2, evidence-inspected×2, run-won×1 |
 
 ### Command transcripts
 
@@ -287,15 +287,15 @@ Lesson evaluation — Mission 4 evidence-defense success: demonstrated (4 Inspec
 
 </details>
 
-Lesson evaluation — Mission 4 paperwork escape control: demonstrated (2 Inspectors intercepted). Optional mastery; Box survival determines completion.
+Lesson evaluation — Mission 4 paperwork escape control: not yet demonstrated (0 Inspectors intercepted). Optional mastery; Box survival determines completion.
 
 <details>
 <summary>Command transcript: Mission 4 paperwork escape control (2 attempts)</summary>
 
 | After wave | Command | Result |
 |---:|---|---|
-| 0 | place-guard-zone (0,2) | OK |
 | 0 | place-creature rat (10,9) | OK |
+| 0 | place-guard-zone (0,2) | OK |
 
 </details>
 

@@ -1,5 +1,5 @@
 {
-  "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
   "dirty": false,
   "preparationSeconds": 3,
   "maintenanceSettleSeconds": 3,
@@ -4656,7 +4656,7 @@
       "recipe": {
         "id": "municipal-rating-paperwork-escaped",
         "label": "Mission 4 paperwork escape control",
-        "purpose": "Defend the Box while leaving entry-side evidence unguarded.",
+        "purpose": "Station a Box defender before building distant, unguarded evidence.",
         "missionId": "municipal-dungeon-rating",
         "expected": "control",
         "evidenceKind": "player-replay"
@@ -4709,6 +4709,24 @@
       "setupResults": [
         {
           "ok": true,
+          "message": "Rat stationed. It will fight autonomously if heroes pass nearby.",
+          "events": [
+            {
+              "type": "message",
+              "text": "Rat stationed. It will fight autonomously if heroes pass nearby."
+            }
+          ],
+          "placedCreature": {
+            "id": "recipe-rat-1",
+            "kind": "rat",
+            "row": 10,
+            "col": 9,
+            "hp": 6,
+            "cooldown": 0.7
+          }
+        },
+        {
+          "ok": true,
           "message": "Guard zone built. -2 materials. Rats stationed nearby will defend its radius.",
           "events": [
             {
@@ -4716,30 +4734,6 @@
               "text": "Guard zone built. -2 materials. Rats stationed nearby will defend its radius."
             }
           ]
-        },
-        {
-          "ok": true,
-          "message": "Rat stationed for guard zone 0,2. It will respond inside that territory.",
-          "events": [
-            {
-              "type": "message",
-              "text": "Rat stationed for guard zone 0,2. It will respond inside that territory."
-            }
-          ],
-          "placedCreature": {
-            "id": "recipe-rat-2",
-            "kind": "rat",
-            "row": 0,
-            "col": 1,
-            "hp": 0,
-            "cooldown": 0.28333333333333277,
-            "home": {
-              "row": 0,
-              "col": 2,
-              "radius": 3,
-              "capacity": 1
-            }
-          }
         }
       ],
       "afterWaveResults": {},
@@ -4760,19 +4754,30 @@
           "rumor": 13,
           "eventTypes": [
             "hero-spawned",
-            "creature-moved",
-            "creature-moved",
             "hero-moved",
-            "creature-moved",
             "hero-moved",
-            "creature-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
             "hero-moved",
             "hero-damaged",
             "hero-damaged",
             "hero-fleeing",
             "message",
-            "hero-moved",
-            "creature-moved",
             "hero-damaged",
             "hero-defeated",
             "wave-complete",
@@ -4786,22 +4791,22 @@
             "inspector"
           ],
           "spawned": 1,
-          "defeated": 1,
-          "escaped": 0,
+          "defeated": 0,
+          "escaped": 1,
           "ratsLost": 0,
           "heartHp": 20,
-          "loot": 24,
+          "loot": 21,
           "materials": 8,
-          "rumor": 15,
+          "rumor": 16,
           "eventTypes": [
             "hero-spawned",
-            "creature-moved",
-            "hero-damaged",
-            "creature-damaged",
-            "hero-damaged",
-            "creature-damaged",
-            "hero-damaged",
-            "hero-defeated",
+            "hero-moved",
+            "hero-moved",
+            "evidence-inspected",
+            "message",
+            "hero-moved",
+            "hero-moved",
+            "hero-escaped",
             "wave-complete",
             "message"
           ]
@@ -4814,25 +4819,43 @@
             "inspector"
           ],
           "spawned": 2,
-          "defeated": 2,
-          "escaped": 0,
+          "defeated": 1,
+          "escaped": 1,
           "ratsLost": 0,
           "heartHp": 20,
-          "loot": 32,
-          "materials": 10,
-          "rumor": 19,
+          "loot": 25,
+          "materials": 9,
+          "rumor": 21,
           "eventTypes": [
             "hero-spawned",
-            "creature-moved",
-            "hero-damaged",
+            "hero-moved",
             "hero-spawned",
-            "creature-damaged",
-            "hero-damaged",
-            "creature-damaged",
-            "creature-damaged",
-            "hero-damaged",
-            "hero-defeated",
-            "creature-damaged",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "evidence-inspected",
+            "message",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-escaped",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
             "hero-damaged",
             "hero-damaged",
             "creature-damaged",
@@ -4844,88 +4867,101 @@
         },
         {
           "wave": 4,
-          "phase": "game-over",
+          "phase": "run-won",
           "heroKinds": [
             "inspector",
             "fighter",
             "inspector"
           ],
           "spawned": 3,
-          "defeated": 0,
+          "defeated": 1,
           "escaped": 2,
-          "ratsLost": 1,
-          "heartHp": 0,
-          "loot": 32,
+          "ratsLost": 0,
+          "heartHp": 20,
+          "loot": 29,
           "materials": 10,
-          "rumor": 25,
+          "rumor": 29,
           "eventTypes": [
             "hero-spawned",
-            "creature-moved",
+            "hero-spawned",
+            "hero-moved",
+            "hero-moved",
+            "hero-spawned",
+            "hero-moved",
+            "evidence-inspected",
+            "message",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "evidence-inspected",
+            "message",
+            "hero-moved",
+            "hero-escaped",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-escaped",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
+            "hero-moved",
             "hero-damaged",
-            "hero-spawned",
+            "hero-damaged",
             "creature-damaged",
-            "creature-lost",
-            "hero-spawned",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "evidence-inspected",
+            "hero-damaged",
+            "hero-fleeing",
             "message",
-            "hero-moved",
-            "hero-moved",
-            "evidence-inspected",
-            "message",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-escaped",
-            "hero-moved",
-            "hero-moved",
-            "hero-escaped",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "hero-moved",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "heart-damaged",
-            "game-over"
+            "hero-damaged",
+            "hero-defeated",
+            "wave-complete",
+            "run-won",
+            "message"
           ]
         }
       ],
-      "finalPhase": "game-over",
+      "finalPhase": "run-won",
       "commands": [
+        {
+          "wave": 0,
+          "command": {
+            "type": "place-creature",
+            "row": 10,
+            "col": 9,
+            "creature": "rat"
+          },
+          "result": {
+            "ok": true,
+            "message": "Rat stationed. It will fight autonomously if heroes pass nearby.",
+            "events": [
+              {
+                "type": "message",
+                "text": "Rat stationed. It will fight autonomously if heroes pass nearby."
+              }
+            ],
+            "placedCreature": {
+              "id": "recipe-rat-1",
+              "kind": "rat",
+              "row": 10,
+              "col": 9,
+              "hp": 8,
+              "cooldown": 0
+            }
+          }
+        },
         {
           "wave": 0,
           "command": {
@@ -4943,45 +4979,12 @@
               }
             ]
           }
-        },
-        {
-          "wave": 0,
-          "command": {
-            "type": "place-creature",
-            "row": 10,
-            "col": 9,
-            "creature": "rat"
-          },
-          "result": {
-            "ok": true,
-            "message": "Rat stationed for guard zone 0,2. It will respond inside that territory.",
-            "events": [
-              {
-                "type": "message",
-                "text": "Rat stationed for guard zone 0,2. It will respond inside that territory."
-              }
-            ],
-            "placedCreature": {
-              "id": "recipe-rat-2",
-              "kind": "rat",
-              "row": 10,
-              "col": 9,
-              "hp": 8,
-              "cooldown": 0,
-              "home": {
-                "row": 0,
-                "col": 2,
-                "radius": 3,
-                "capacity": 1
-              }
-            }
-          }
         }
       ],
       "lesson": {
         "title": "Build evidence and intercept an Inspector before it escapes",
-        "progress": "2 Inspectors intercepted",
-        "achieved": true,
+        "progress": "0 Inspectors intercepted",
+        "achieved": false,
         "requiredForCompletion": false
       }
     },

@@ -8,12 +8,14 @@ The November 2026 local pass adds a coherent rural vector-art family, readable u
 
 ## Run locally
 
+Use the Node version in `.node-version` and the checked-in dependency lock.
+
 ```bash
 npm ci
 npm run dev
 ```
 
-Open Vite's printed URL (normally `http://localhost:5173/overlord/`). Select an incident, station a Rat, then start a wave twice to confirm. On phone, use `MON → RAT`; `INFO → LOOK` inspects and `INFO → MUTE` controls audio. [Player guide](docs/player-guide.md).
+Open Vite's printed URL (normally `http://localhost:5173/overlord/`). Select an incident, station a Rat, then press `WAVE` twice to confirm. On phone, use `MON → RAT`; `INFO → LOOK` inspects and `INFO → MUTE` controls audio. [Player guide](docs/player-guide.md).
 
 ```bash
 npm run check
@@ -27,6 +29,7 @@ npm run playtest:report -- .tmp/balance.md --json .tmp/replays.json
 | Need | Current document |
 |---|---|
 | Implementation status and limits | [Current prototype](docs/current-prototype.md) |
+| Tested local build, screenshots, and evidence | [P2 validation record](docs/playtest-notes/2026-11-18-p2-local-validation.md) |
 | Work sequence and remaining exit criteria | [Roadmap](docs/roadmap.md) |
 | How to play | [Player guide](docs/player-guide.md) |
 | Exact implemented rules | [Mechanics reference](docs/current-mechanics-reference.md) |

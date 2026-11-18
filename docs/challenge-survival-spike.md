@@ -22,6 +22,8 @@ Daily seeds, weird constraints, and a 100-wave chronicle are tempting, but each 
 
 The challenge should be represented as mission/scenario data, roughly:
 
+The following is the original proposal shape, retained as design history rather than the current TypeScript schema. The implemented challenge now uses its own `maintenance-cellar` map; duration remains an unverified design target. See [current mission contracts](chapter-1-mission-contracts.md).
+
 ```ts
 {
   id: 'hold-20',

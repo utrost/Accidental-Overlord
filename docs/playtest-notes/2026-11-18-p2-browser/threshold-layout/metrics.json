@@ -1,0 +1,207 @@
+{
+  "evidenceType": "additional static Hold 20 maintenance fixtures at the compact/desktop threshold",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
+  "appUrl": "http://127.0.0.1:5194/overlord/",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "fixture": {
+    "missionId": "hold-20",
+    "phase": "wave-complete",
+    "wave": 10,
+    "loot": 200,
+    "materials": 100,
+    "rumor": 180
+  },
+  "assertions": [
+    "planning ends above legend",
+    "HUD and banner fit viewport width"
+  ],
+  "cases": [
+    {
+      "width": 700,
+      "height": 720,
+      "planningText": "Planning & objectives \u2014 click or press O",
+      "hud": {
+        "left": 10,
+        "top": 10,
+        "right": 271,
+        "bottom": 404,
+        "width": 261,
+        "height": 394
+      },
+      "banner": {
+        "left": 10,
+        "top": 416,
+        "right": 271,
+        "bottom": 466,
+        "width": 261,
+        "height": 50
+      },
+      "planning": {
+        "left": 10,
+        "top": 478,
+        "right": 237,
+        "bottom": 536,
+        "width": 227,
+        "height": 58
+      },
+      "legend": {
+        "left": 10,
+        "top": 645,
+        "right": 687,
+        "bottom": 710,
+        "width": 677,
+        "height": 65
+      }
+    },
+    {
+      "width": 720,
+      "height": 720,
+      "planningText": "Planning & objectives \u2014 click or press O",
+      "hud": {
+        "left": 10,
+        "top": 10,
+        "right": 287,
+        "bottom": 387,
+        "width": 277,
+        "height": 377
+      },
+      "banner": {
+        "left": 10,
+        "top": 399,
+        "right": 271,
+        "bottom": 449,
+        "width": 261,
+        "height": 50
+      },
+      "planning": {
+        "left": 10,
+        "top": 461,
+        "right": 237,
+        "bottom": 519,
+        "width": 227,
+        "height": 58
+      },
+      "legend": {
+        "left": 10,
+        "top": 645,
+        "right": 694,
+        "bottom": 710,
+        "width": 684,
+        "height": 65
+      }
+    },
+    {
+      "width": 768,
+      "height": 800,
+      "planningText": "Planning & objectives \u2014 click or press O",
+      "hud": {
+        "left": 10,
+        "top": 10,
+        "right": 304,
+        "bottom": 387,
+        "width": 294,
+        "height": 377
+      },
+      "banner": {
+        "left": 10,
+        "top": 399,
+        "right": 304,
+        "bottom": 449,
+        "width": 294,
+        "height": 50
+      },
+      "planning": {
+        "left": 10,
+        "top": 461,
+        "right": 287,
+        "bottom": 519,
+        "width": 277,
+        "height": 58
+      },
+      "legend": {
+        "left": 10,
+        "top": 743,
+        "right": 738,
+        "bottom": 790,
+        "width": 728,
+        "height": 47
+      }
+    },
+    {
+      "width": 800,
+      "height": 800,
+      "planningText": "Planning & objectives \u2014 click or press O",
+      "hud": {
+        "left": 10,
+        "top": 10,
+        "right": 313,
+        "bottom": 370,
+        "width": 303,
+        "height": 360
+      },
+      "banner": {
+        "left": 10,
+        "top": 382,
+        "right": 304,
+        "bottom": 432,
+        "width": 294,
+        "height": 50
+      },
+      "planning": {
+        "left": 10,
+        "top": 444,
+        "right": 313,
+        "bottom": 502,
+        "width": 303,
+        "height": 58
+      },
+      "legend": {
+        "left": 10,
+        "top": 743,
+        "right": 738,
+        "bottom": 790,
+        "width": 728,
+        "height": 47
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "planningText": "Planning & objectives \u2014 click or press O",
+      "hud": {
+        "left": 10,
+        "top": 10,
+        "right": 397,
+        "bottom": 285,
+        "width": 387,
+        "height": 275
+      },
+      "banner": {
+        "left": 10,
+        "top": 297,
+        "right": 363,
+        "bottom": 347,
+        "width": 353,
+        "height": 50
+      },
+      "planning": {
+        "left": 10,
+        "top": 359,
+        "right": 372,
+        "bottom": 403,
+        "width": 362,
+        "height": 44
+      },
+      "legend": {
+        "left": 10,
+        "top": 711,
+        "right": 738,
+        "bottom": 758,
+        "width": 728,
+        "height": 47
+      }
+    }
+  ]
+}

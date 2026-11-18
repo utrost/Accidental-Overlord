@@ -1,28 +1,34 @@
 # Playtest Report Template
 
-Use this for solo dogfooding, hallway tests, and remote notes. Keep it short enough that a tester can fill it in after one run.
+Use this short form for actual agent dogfooding, person observations, and remote notes. Label the evidence honestly: automated browser/emulated touch is not a fresh player or physical phone. [Study #34](chapter-1-device-study.md) has the complete Chapter 1/real-phone/Hold 20 protocol and remains unperformed this pass.
 
 ## Build
 
 - URL:
-- Commit / build marker:
+- Evidence type: injected fixture / legal automated replay / agent exploration / actual person / physical phone (choose actual)
+- Commit / dirty flag / build marker / artifact id:
 - Date:
 - Tester:
 - Device / browser:
-- Viewport:
+- Viewport / orientation / emulated versus physical input:
 - Audio on/off:
+- Start / finish / breaks / actual active duration:
 
 ## Run result
 
+- Selected mission / required wave count:
 - Highest wave reached:
 - Result: won / lost / abandoned / blocked
-- If lost, what destroyed or stole the Turnip Box?
+- Required survival result / optional lesson result:
+- If lost, what caused Box damage? Record Loot theft, disarming, citations, and escapes separately; Thieves do not steal the Box.
 - Final resources: Loot / Materials / Rumor / Turnip Box HP
-- Structures used: Rats / Guard Zones / Spike Traps / Treasury / Lair
+- Defenders/losses and structures used: Rats / Goblins / Guard Zones / Spike Traps/rearms / Treasury / Lair / Doors / Seals
 
 ## First confusion point
 
 What was the first moment where the tester was unsure what to do or why something happened?
+
+Record their actual words, time, screenshot, and any assistance. Do not infer human comprehension from an automated recipe.
 
 ## Readability notes
 
@@ -30,6 +36,8 @@ What was the first moment where the tester was unsure what to do or why somethin
 - HUD/resource panel:
 - Tile/path/room readability:
 - Hero/creature readability:
+- Unit health/intent, open/occupied beds, Door/trap states:
+- Mute/objectives/inspection discovery and rotation/touch behavior:
 - Event aftermath messages:
 - Terminal win/loss card:
 
@@ -39,7 +47,8 @@ What was the first moment where the tester was unsure what to do or why somethin
 - Wave 2:
 - Wave 3:
 - Wave 4:
-- Wave 5 / final hold:
+- Continue through the selected final wave; for Hold 20 record all 20 outcomes and maintenance/recaps at 5/10/15:
+- Costs/replacements/rearms, optional-goal progress, Rumor preview/counterplay:
 - Did the run feel too generous, too punishing, or too opaque?
 
 ## Audio notes

@@ -4,6 +4,8 @@ Current local contracts, reconciled 2026-11-18. All six incidents are implemente
 
 Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding. Each mission should be short, mobile-readable, and focused on one primary lesson. New mechanics may appear in copy before they become buttons, but the player should not be asked to operate a tool before the mission has taught it.
 
+Duration ranges below are design targets, not measured fresh-player or physical-phone durations for this build. The [device/player study](chapter-1-device-study.md) is unperformed.
+
 ## Root Cellar, Allegedly
 
 - **Mission id:** `root-cellar-allegedly`
@@ -25,7 +27,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Starting situation:** Jan has learned to survive basic trespass and now tries storing valuables near turnips because apparently chests are comforting.
 - **Unlocked / foregrounded actions:** Treasury, Dig, Rat, and Wave. Other structures remain locked in this focused incident.
 - **Wave/event shape:** Four authored teaching parties introduce Fighters and Thieves. Treasury availability changes objectives, not the fixed roster. The map contains a vault alcove.
-- **Primary lesson:** Loot rooms help the economy but create pressure; visible wealth changes who comes and what they target.
+- **Primary lesson:** Protect the Loot reserve and Thief escape routes. Treasury changes targets and adds room pressure; this focused lesson's roster stays fixed.
 - **Win condition:** Survive four waves with the Box intact. Optional mastery: build Treasury and finish with at least the starting 20 Loot reserve.
 - **Loss/failure joke:** The village concludes Jan's root cellar has “liquidity,” which is inaccurate, flattering, and bad.
 - **Non-goals:** Do not introduce traps, inspectors, taxation, or broad room economies yet; keep the lesson about Treasury risk/reward and Thief routes.
@@ -33,7 +35,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Suspicious Floor Technology
 
 - **Mission id:** `suspicious-floor-technology`
-- **Status:** playable Trap/Scout greybox
+- **Status:** playable local Trap/Scout mission
 - **Target duration:** 10–16 minutes
 - **Starting situation:** The Treasury incident made Jan rich enough to buy pointy boards. The cellar now has obvious flooring decisions and not enough shame.
 - **Unlocked / foregrounded actions:** Dig, Rat, Spike Trap, Rearm, and Wave. Treasury is locked; Scouts provide specialist counter-pressure.
@@ -46,11 +48,11 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Municipal Dungeon Rating
 
 - **Mission id:** `municipal-dungeon-rating`
-- **Status:** playable Inspector/evidence greybox
+- **Status:** playable local Inspector/evidence mission
 - **Target duration:** 10–16 minutes
-- **Starting situation:** The cellar has traps, Guard Zones, defenders, and rumors. That means an Inspector can now be wrong with paperwork.
+- **Starting situation:** Jan has the tools and Materials to build traps, Guard Zones, and defenders, plus an existing reputation. Structures start unbuilt; player-created evidence gives the Inspector something to file.
 - **Unlocked / foregrounded actions:** Dig, Rat, Guard Zone, Spike Trap, and Wave. Inspector counterplay is evidence awareness plus route interception; Doors stay unavailable until Mission 5.
-- **Wave/event shape:** Mixed low-pressure waves create reachable evidence, then Inspectors attempt to visit and escape with citations while other intruders distract defenders.
+- **Wave/event shape:** Mixed low-pressure parties include Inspectors who visit player-built reachable evidence and escape with citations while other intruders distract defenders. Without reachable evidence, they fall back to the Box.
 - **Primary lesson:** Some enemies do not need to destroy the Turnip Box to hurt the run; evidence and escape routes are strategic pressure.
 - **Win condition:** Survive four waves with the Box intact. Optional mastery: build evidence and intercept an Inspector before escape; preventing its citation also counts. There is no hidden Rumor victory threshold.
 - **Loss/failure joke:** Jan receives a municipal dungeon rating despite submitting no application, business hours, or dungeon.
@@ -59,9 +61,9 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Door With Aspirations
 
 - **Mission id:** `door-with-aspirations`
-- **Status:** playable Door delay-valve greybox
+- **Status:** playable local Door delay-valve mission
 - **Target duration:** 10–16 minutes
-- **Starting situation:** Jan installs a route-safe Door on a redundant corridor, immediately creating questions of access control, fire safety, and whether heroes can be delayed by rural optimism.
+- **Starting situation:** A redundant bypass is already dug, ready for Jan to install a route-safe Door. No Door starts built; placement creates questions of access control, fire safety, and rural optimism.
 - **Unlocked / foregrounded actions:** Dig, Seal, Door, Guard Zone, Rat, and Wave. Route preview and placement warnings stay obvious; earlier room/trap systems stay out of this slice so Door timing is the lesson.
 - **Wave/event shape:** Short waves compare ordinary Fighters who route around a closed Door with Thieves and veteran Fighters who can open it; the no-Door control demonstrates a failing weak defense, not an isolated measurement of Door benefit.
 - **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable. See [Door Lesson Decision](door-lesson-decision.md).
@@ -72,7 +74,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 ## Known Nuisance
 
 - **Mission id:** `known-nuisance`
-- **Status:** playable Chapter 1 finale greybox
+- **Status:** playable local Chapter 1 finale
 - **Target duration:** 14–20 minutes
 - **Starting situation:** Jan is now a documented local problem. Everyone brings their own theory of what the cellar is, and every theory is armed or notarized.
 - **Unlocked / foregrounded actions:** All Chapter 1 tools: Dig, Seal, Door, Rat, Guard Zone, Trap, Rearm, Treasury, Lair, Wave, and route/evidence inspection.

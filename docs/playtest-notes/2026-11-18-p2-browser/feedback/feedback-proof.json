@@ -1,0 +1,997 @@
+{
+  "capturedAt": "2026-11-18T01:39:56.504450+00:00",
+  "appUrl": "http://127.0.0.1:5194/overlord/",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
+  "dirty": false,
+  "evidenceType": "injected presentation fixtures advanced through the real simulation/event path",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "balanceEvidence": false,
+  "reducedMotion": false,
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "captures": [
+    {
+      "file": "theft-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "amount": 3,
+            "from": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-thief",
+            "type": "loot-stolen"
+          },
+          {
+            "text": "Thief stole 3 Loot \u2014 intercept them before they reach the entry.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 8,
+            "id": "proof-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0,
+            "stolenLoot": 3
+          }
+        ],
+        "inspection": "Thief \u00b7 8/8 HP \u00b7 Escaping with 3 Loot.\nTreasury vault: 1 connected tile, 3 entrances; +1 Rumor at wave start; 27 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "labels": [
+          "T \u21a9"
+        ],
+        "loot": 27,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "disarm-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-scout",
+            "trap": "spike-trap",
+            "type": "trap-disarmed"
+          },
+          {
+            "text": "Scout disarmed a Spike Trap and is running back to spread the story.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 8,
+            "id": "proof-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Scout \u00b7 8/8 HP \u00b7 Escaping with trap notes.\nFired Spike Trap: safe until rearmed for 1 Material.\nTile actions: REARM",
+        "labels": [
+          "S \u21a9"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": {
+          "kind": "spike-trap",
+          "usesRemaining": 0
+        }
+      }
+    },
+    {
+      "file": "citation-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-inspector",
+            "rumorDelta": 1,
+            "type": "evidence-inspected"
+          },
+          {
+            "text": "Inspector filed a citation. Rumor +1 now; stop the escape before it becomes official.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 9,
+            "id": "proof-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Inspector \u00b7 9/9 HP \u00b7 Escaping with filed paperwork.\nGuard Zone 0,3: 0/1 assigned (1 open); radius 2.\nTile actions: INSPECT",
+        "labels": [
+          "I \u21a9"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 51,
+        "trap": null
+      }
+    },
+    {
+      "file": "combat-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 2,
+        "beds": [],
+        "creatures": [
+          {
+            "col": 4,
+            "cooldown": 0.7,
+            "hp": 7,
+            "id": "proof-rat",
+            "kind": "rat",
+            "row": 0
+          }
+        ],
+        "effects": 4,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-fighter",
+            "hp": 7,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 1,
+            "at": {
+              "col": 4,
+              "row": 0
+            },
+            "creatureId": "proof-rat",
+            "hp": 7,
+            "type": "creature-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "hp": 7,
+            "id": "proof-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Fighter \u00b7 7/10 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [
+          "F"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "death-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [
+          {
+            "col": 4,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "proof-rat",
+            "kind": "rat",
+            "row": 0
+          }
+        ],
+        "effects": 3,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-fighter",
+            "hp": 0,
+            "type": "hero-damaged"
+          },
+          {
+            "cause": "rat swarm",
+            "heroId": "proof-fighter",
+            "heroKind": "fighter",
+            "type": "hero-defeated",
+            "wasEscaping": false
+          },
+          {
+            "type": "wave-complete",
+            "wave": 4
+          },
+          {
+            "text": "Wave 4 survived. Aftermath: +1 loot, +1 materials. Press SPACE for the next wave.",
+            "type": "message"
+          }
+        ],
+        "heroes": [],
+        "inspection": "Dug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [],
+        "loot": 34,
+        "phase": "wave-complete",
+        "rumor": 52,
+        "trap": null
+      }
+    },
+    {
+      "file": "return-home-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [
+          "HOME"
+        ],
+        "bars": 1,
+        "beds": [
+          {
+            "occupied": false
+          }
+        ],
+        "creatures": [
+          {
+            "col": 3,
+            "cooldown": 0.9833333333333332,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 1,
+              "row": 0
+            },
+            "hp": 4,
+            "id": "proof-goblin",
+            "kind": "goblin",
+            "row": 0
+          }
+        ],
+        "effects": 0,
+        "events": [],
+        "heroes": [],
+        "inspection": "Goblin Stabber \u00b7 4/4 HP \u00b7 Returning to guard post.\nDug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+        "labels": [],
+        "loot": 30,
+        "phase": "preparing",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "home-occupied-390x844.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [
+          {
+            "occupied": true
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0.3333333333333333,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 1,
+              "row": 0
+            },
+            "hp": 4,
+            "id": "proof-goblin",
+            "kind": "goblin",
+            "row": 0
+          }
+        ],
+        "effects": 0,
+        "events": [
+          {
+            "creatureId": "proof-goblin",
+            "to": {
+              "col": 4,
+              "row": 0
+            },
+            "type": "creature-moved"
+          },
+          {
+            "creatureId": "proof-goblin",
+            "to": {
+              "col": 5,
+              "row": 0
+            },
+            "type": "creature-moved"
+          }
+        ],
+        "heroes": [],
+        "inspection": "Dug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [],
+        "loot": 30,
+        "phase": "preparing",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "theft-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "amount": 3,
+            "from": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-thief",
+            "type": "loot-stolen"
+          },
+          {
+            "text": "Thief stole 3 Loot \u2014 intercept them before they reach the entry.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 8,
+            "id": "proof-thief",
+            "kind": "thief",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0,
+            "stolenLoot": 3
+          }
+        ],
+        "inspection": "Thief \u00b7 8/8 HP \u00b7 Escaping with 3 Loot.\nTreasury vault: 1 connected tile, 3 entrances; +1 Rumor at wave start; 27 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "labels": [
+          "T \u21a9"
+        ],
+        "loot": 27,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "disarm-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-scout",
+            "trap": "spike-trap",
+            "type": "trap-disarmed"
+          },
+          {
+            "text": "Scout disarmed a Spike Trap and is running back to spread the story.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 8,
+            "id": "proof-scout",
+            "kind": "scout",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Scout \u00b7 8/8 HP \u00b7 Escaping with trap notes.\nFired Spike Trap: safe until rearmed for 1 Material.\nTile actions: REARM",
+        "labels": [
+          "S \u21a9"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": {
+          "kind": "spike-trap",
+          "usesRemaining": 0
+        }
+      }
+    },
+    {
+      "file": "citation-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [],
+        "effects": 1,
+        "events": [
+          {
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-inspector",
+            "rumorDelta": 1,
+            "type": "evidence-inspected"
+          },
+          {
+            "text": "Inspector filed a citation. Rumor +1 now; stop the escape before it becomes official.",
+            "type": "message"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "escaping": true,
+            "hp": 9,
+            "id": "proof-inspector",
+            "kind": "inspector",
+            "objective": {
+              "col": 0,
+              "row": 0
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Inspector \u00b7 9/9 HP \u00b7 Escaping with filed paperwork.\nGuard Zone 0,3: 0/1 assigned (1 open); radius 2.\nTile actions: INSPECT",
+        "labels": [
+          "I \u21a9"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 51,
+        "trap": null
+      }
+    },
+    {
+      "file": "combat-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 2,
+        "beds": [],
+        "creatures": [
+          {
+            "col": 4,
+            "cooldown": 0.7,
+            "hp": 7,
+            "id": "proof-rat",
+            "kind": "rat",
+            "row": 0
+          }
+        ],
+        "effects": 4,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-fighter",
+            "hp": 7,
+            "type": "hero-damaged"
+          },
+          {
+            "amount": 1,
+            "at": {
+              "col": 4,
+              "row": 0
+            },
+            "creatureId": "proof-rat",
+            "hp": 7,
+            "type": "creature-damaged"
+          }
+        ],
+        "heroes": [
+          {
+            "col": 3,
+            "hp": 7,
+            "id": "proof-fighter",
+            "kind": "fighter",
+            "objective": {
+              "col": 10,
+              "row": 10
+            },
+            "progress": 0,
+            "row": 0
+          }
+        ],
+        "inspection": "Fighter \u00b7 7/10 HP \u00b7 Fighting a defender; next Turnip Box.\nDug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [
+          "F"
+        ],
+        "loot": 30,
+        "phase": "wave-active",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "death-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [],
+        "creatures": [
+          {
+            "col": 4,
+            "cooldown": 0.7,
+            "hp": 8,
+            "id": "proof-rat",
+            "kind": "rat",
+            "row": 0
+          }
+        ],
+        "effects": 3,
+        "events": [
+          {
+            "amount": 3,
+            "at": {
+              "col": 3,
+              "row": 0
+            },
+            "heroId": "proof-fighter",
+            "hp": 0,
+            "type": "hero-damaged"
+          },
+          {
+            "cause": "rat swarm",
+            "heroId": "proof-fighter",
+            "heroKind": "fighter",
+            "type": "hero-defeated",
+            "wasEscaping": false
+          },
+          {
+            "type": "wave-complete",
+            "wave": 4
+          },
+          {
+            "text": "Wave 4 survived. Aftermath: +1 loot, +1 materials. Press SPACE for the next wave.",
+            "type": "message"
+          }
+        ],
+        "heroes": [],
+        "inspection": "Dug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [],
+        "loot": 34,
+        "phase": "wave-complete",
+        "rumor": 52,
+        "trap": null
+      }
+    },
+    {
+      "file": "return-home-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [
+          "HOME"
+        ],
+        "bars": 1,
+        "beds": [
+          {
+            "occupied": false
+          }
+        ],
+        "creatures": [
+          {
+            "col": 3,
+            "cooldown": 0.9833333333333332,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 1,
+              "row": 0
+            },
+            "hp": 4,
+            "id": "proof-goblin",
+            "kind": "goblin",
+            "row": 0
+          }
+        ],
+        "effects": 0,
+        "events": [],
+        "heroes": [],
+        "inspection": "Goblin Stabber \u00b7 4/4 HP \u00b7 Returning to guard post.\nDug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR",
+        "labels": [],
+        "loot": 30,
+        "phase": "preparing",
+        "rumor": 50,
+        "trap": null
+      }
+    },
+    {
+      "file": "home-occupied-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "snapshot": {
+        "activity": [],
+        "bars": 1,
+        "beds": [
+          {
+            "occupied": true
+          }
+        ],
+        "creatures": [
+          {
+            "col": 5,
+            "cooldown": 0,
+            "home": {
+              "capacity": 1,
+              "col": 5,
+              "radius": 1,
+              "row": 0
+            },
+            "hp": 4,
+            "id": "proof-goblin",
+            "kind": "goblin",
+            "row": 0
+          }
+        ],
+        "effects": 0,
+        "events": [
+          {
+            "creatureId": "proof-goblin",
+            "to": {
+              "col": 4,
+              "row": 0
+            },
+            "type": "creature-moved"
+          },
+          {
+            "creatureId": "proof-goblin",
+            "to": {
+              "col": 5,
+              "row": 0
+            },
+            "type": "creature-moved"
+          }
+        ],
+        "heroes": [],
+        "inspection": "Dug corridor: wider junction on the current Turnip Box route; up to 2 rats can engage here.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+        "labels": [],
+        "loot": 30,
+        "phase": "preparing",
+        "rumor": 50,
+        "trap": null
+      }
+    }
+  ],
+  "restartBaseline": {
+    "blur": 4,
+    "cameras": 2,
+    "children": 9,
+    "down": 1,
+    "entityObjects": 0,
+    "modals": 1,
+    "move": 1,
+    "outside": 1,
+    "pointers": 3,
+    "resize": 4,
+    "resume": 1,
+    "tweens": 0,
+    "up": 1,
+    "visible": 3
+  },
+  "subsequentRestarts": [
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    },
+    {
+      "blur": 4,
+      "cameras": 2,
+      "children": 9,
+      "down": 1,
+      "entityObjects": 0,
+      "modals": 1,
+      "move": 1,
+      "outside": 1,
+      "pointers": 3,
+      "resize": 4,
+      "resume": 1,
+      "tweens": 0,
+      "up": 1,
+      "visible": 3
+    }
+  ],
+  "runtimeErrors": []
+}

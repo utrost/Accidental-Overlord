@@ -4,7 +4,7 @@ The audit backlog is [tracking issue #1](https://github.com/utrost/Accidental-Ov
 
 ## Tested local build
 
-The clean implementation revision is `7ccc04474954b774be971a063caa518db71a6edd`, on local branch `fix/p1-hardening-local`. The retained artifact is `.tmp/releases/p1-7ccc044`, served at `http://127.0.0.1:5194/overlord/`. Evidence/report updates do not rebuild or replace that tested artifact. Nothing was pushed and no GitHub issue was closed.
+The clean implementation revision is `7ccc04474954b774be971a063caa518db71a6edd`, on local branch `fix/p1-hardening-local`. The retained artifact is `.tmp/releases/p1-7ccc044`, served during this validation at `http://127.0.0.1:5194/overlord/`. That shared preview URL now hosts the newer [P2 candidate](2026-11-18-p2-local-validation.md); reactivate the retained P1 artifact when reproducing this dated record. Evidence/report updates do not rebuild or replace that tested artifact. Nothing was pushed and no GitHub issue was closed.
 
 The [browser result](2026-11-17-p1-browser/results.json) records its complete artifact identifier, clean build identity, matching replay revision, Firefox version, and **30 passing checks**. [Served-file verification](2026-11-17-p1-browser/served-files.json) compares every file and cache-busted URL with the manifest: **24 matching responses**. [Repeated build hashes](2026-11-17-p1-browser/build-reproducibility.json) show **11 byte-identical files** from two clean builds. [Rollback evidence](2026-11-17-p1-browser/rollback.json) records switching to the retained clean `8de294c` artifact and restoring `7ccc044`: 24 verified responses in each direction, retained hashed assets, and an unchanged unrelated local root fixture. This is a local rollback exercise, not a public-host test.
 

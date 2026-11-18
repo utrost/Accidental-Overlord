@@ -193,12 +193,12 @@ The implemented seven-lesson prologue teaches one confused Fighter, digging/Mate
 
 The current playtest phase should prove this loop:
 
-1. Player digs a route from entry to the Turnip Box Heart.
+1. Player starts with a legal route and digs adjacent extensions or redundant paths.
 2. Player spends Loot and Materials on rats, rooms, and guard zones.
 3. Hero party follows a path.
 4. Rats fight autonomously within/around their stationed territory.
 5. Hero death grants Loot and raises Rumor.
-6. Rumor makes next wave worse.
-7. If the Turnip Box falls, the run ends in `game-over`; if wave 7 is survived, the run ends in `run-won`.
+6. Later Known Nuisance/Hold 20 waves use bounded Rumor consequences; earlier teaching parties remain fixed.
+7. Box destruction ends in `game-over`; surviving the selected mission's wave count ends in `run-won` (seven for the prologue, twenty for Hold 20).
 
 Everything else is optional until that loop creates interesting choices.

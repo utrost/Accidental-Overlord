@@ -47,6 +47,7 @@ def main():
     parser.add_argument('--app-url', default='http://127.0.0.1:5190/overlord/')
     parser.add_argument('--webdriver-url', default='http://127.0.0.1:4447')
     parser.add_argument('--browser-binary')
+    parser.add_argument('--all-layouts', action='store_true', help='Also capture all seven untouched selectable starting maps through native selector actions')
     parser.add_argument('--output', default='.tmp/visual-proof')
     args = parser.parse_args()
     output = Path(args.output); output.mkdir(parents=True, exist_ok=True)
@@ -80,7 +81,32 @@ def main():
             assert struct.unpack('>II',png[16:24])==(width,height)
             (output/name).write_bytes(png);browser.frame(frame)
             captures.append({'file':name,'viewport':[width,height],'fixture':False,'zoom':browser.js('return s.cameras.main.zoom')})
-        report={'capturedAt':datetime.now(timezone.utc).isoformat(),'appUrl':args.app_url,'revision':browser.js("return document.querySelector('meta[name=overlord-revision]')?.content"),'browser':browser.capabilities['browserName'],'browserVersion':browser.capabilities['browserVersion'],'evidenceType':'automated staged presentation fixtures and untouched starting layouts','deviceEvidence':False,'captures':captures}
+        layouts=[]
+        if args.all_layouts:
+            browser.js('s.game.loop.wake()');browser.frame()
+            browser.js("const f=document.querySelector('#app');f.style.width='390px';f.style.height='844px'");browser.frame(frame)
+            smoke.wait_for(lambda:browser.js('return s.scale.width===390&&s.scale.height===844'))
+            browser.js('window.previousLayoutState=s.state;s.scene.restart()')
+            smoke.wait_for(lambda:browser.js("return s.state!==previousLayoutState&&!!document.querySelector('[data-mission-id]')"))
+            mission_ids=browser.js("return [...document.querySelectorAll('[data-mission-id]')].map(b=>b.dataset.missionId)")
+            assert len(mission_ids)==7
+            for index,mission_id in enumerate(mission_ids):
+                if index:
+                    browser.js('window.previousLayoutState=s.state;s.scene.restart()')
+                    smoke.wait_for(lambda:browser.js("return s.state!==previousLayoutState&&!!document.querySelector('[data-mission-id]')"))
+                browser.dom_click('[data-mission-id="'+mission_id+'"]')
+                smoke.wait_for(lambda:browser.js('return s.state.missionId===arguments[0]&&!s.interaction.titleOverlayVisible',mission_id))
+                time.sleep(.05)
+                layout=browser.js('return {missionId:s.state.missionId,wave:s.state.wave,phase:s.state.phase,resources:s.state.resources,heartHp:s.state.heartHp,heroes:s.state.heroes.length,creatures:s.state.creatures.length,floor:s.state.tiles.flat().filter(t=>t.kind!=="rock").map(t=>({row:t.row,col:t.col,kind:t.kind}))}')
+                assert layout['wave']==0 and layout['phase']=='preparing' and layout['heroes']==layout['creatures']==0
+                layouts.append(layout)
+                browser.frame();name=f'layout-{mission_id}-390x844.png'
+                png=base64.b64decode(browser.call('/element/'+frame[smoke.ELEMENT]+'/screenshot',method='GET'))
+                assert struct.unpack('>II',png[16:24])==(390,844)
+                (output/name).write_bytes(png);browser.frame(frame)
+                captures.append({'file':name,'viewport':[390,844],'fixture':False,'missionId':mission_id,'zoom':browser.js('return s.cameras.main.zoom')})
+            assert len({json.dumps(layout['floor']) for layout in layouts})==7
+        report={'capturedAt':datetime.now(timezone.utc).isoformat(),'appUrl':args.app_url,'revision':browser.js("return document.querySelector('meta[name=overlord-revision]')?.content"),'browser':browser.capabilities['browserName'],'browserVersion':browser.capabilities['browserVersion'],'evidenceType':'automated staged presentation fixtures and untouched starting layouts','deviceEvidence':False,'captures':captures,'nativeSelectedStartingLayouts':layouts}
         (output/'visual-proof.json').write_text(json.dumps(report,indent=2)+'\n')
         print(f'Captured {len(captures)} views in {output}')
     finally:

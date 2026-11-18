@@ -5,9 +5,9 @@
       "frames": 88,
       "maxObjects": 2,
       "maxUnits": 1,
-      "previous": 19917
+      "previous": 19125
     },
-    "elapsedSeconds": 0.2938739850651473,
+    "elapsedSeconds": 0.27823321404866874,
     "missionId": "root-cellar-allegedly",
     "recipeId": "undefended",
     "commands": 0,
@@ -33,9 +33,9 @@
       "frames": 178,
       "maxObjects": 22,
       "maxUnits": 4,
-      "previous": 21431
+      "previous": 20622
     },
-    "elapsedSeconds": 1.3631740319542587,
+    "elapsedSeconds": 1.3422632431611419,
     "missionId": "root-cellar-allegedly",
     "recipeId": "first-wave-recipe",
     "commands": 4,
@@ -133,9 +133,9 @@
       "frames": 268,
       "maxObjects": 24,
       "maxUnits": 6,
-      "previous": 23841
+      "previous": 23025
     },
-    "elapsedSeconds": 2.2574950221460313,
+    "elapsedSeconds": 2.248736704001203,
     "missionId": "root-cellar-allegedly",
     "recipeId": "staged-defense",
     "commands": 21,
@@ -233,9 +233,9 @@
       "frames": 191,
       "maxObjects": 22,
       "maxUnits": 4,
-      "previous": 25529
+      "previous": 24693
     },
-    "elapsedSeconds": 1.5343431578949094,
+    "elapsedSeconds": 1.5092031829990447,
     "missionId": "root-cellar-allegedly",
     "recipeId": "trap-heavy",
     "commands": 8,
@@ -333,9 +333,9 @@
       "frames": 195,
       "maxObjects": 22,
       "maxUnits": 4,
-      "previous": 27161
+      "previous": 26371
     },
-    "elapsedSeconds": 1.479405757971108,
+    "elapsedSeconds": 1.5198620760347694,
     "missionId": "root-cellar-allegedly",
     "recipeId": "treasury-heavy",
     "commands": 7,
@@ -433,9 +433,9 @@
       "frames": 185,
       "maxObjects": 20,
       "maxUnits": 4,
-      "previous": 28159
+      "previous": 27370
     },
-    "elapsedSeconds": 0.8474800558760762,
+    "elapsedSeconds": 0.8390088020823896,
     "missionId": "visible-wealth-was-a-mistake",
     "recipeId": "visible-wealth-undefended",
     "commands": 2,
@@ -497,9 +497,9 @@
       "frames": 116,
       "maxObjects": 24,
       "maxUnits": 5,
-      "previous": 29210
+      "previous": 28176
     },
-    "elapsedSeconds": 0.8933217651210725,
+    "elapsedSeconds": 0.6554821501486003,
     "missionId": "visible-wealth-was-a-mistake",
     "recipeId": "visible-wealth-guarded",
     "commands": 3,
@@ -559,11 +559,11 @@
     "profile": {
       "boundFailures": 0,
       "frames": 113,
-      "maxObjects": 25,
+      "maxObjects": 24,
       "maxUnits": 5,
-      "previous": 30336
+      "previous": 29432
     },
-    "elapsedSeconds": 0.968178017064929,
+    "elapsedSeconds": 1.1026665358804166,
     "missionId": "suspicious-floor-technology",
     "recipeId": "suspicious-floor-success",
     "commands": 7,
@@ -623,11 +623,11 @@
     "profile": {
       "boundFailures": 0,
       "frames": 189,
-      "maxObjects": 22,
+      "maxObjects": 21,
       "maxUnits": 4,
-      "previous": 31417
+      "previous": 30592
     },
-    "elapsedSeconds": 0.9187046098522842,
+    "elapsedSeconds": 0.96654669707641,
     "missionId": "suspicious-floor-technology",
     "recipeId": "suspicious-floor-ignored-rearm",
     "commands": 4,
@@ -677,9 +677,9 @@
       "frames": 71,
       "maxObjects": 24,
       "maxUnits": 5,
-      "previous": 32233
+      "previous": 31381
     },
-    "elapsedSeconds": 0.6563728069886565,
+    "elapsedSeconds": 0.6343856889288872,
     "missionId": "municipal-dungeon-rating",
     "recipeId": "municipal-rating-intercepted",
     "commands": 4,
@@ -738,12 +738,12 @@
   {
     "profile": {
       "boundFailures": 0,
-      "frames": 154,
-      "maxObjects": 20,
-      "maxUnits": 3,
-      "previous": 33236
+      "frames": 176,
+      "maxObjects": 23,
+      "maxUnits": 4,
+      "previous": 32444
     },
-    "elapsedSeconds": 0.8488804528024048,
+    "elapsedSeconds": 0.9000660390593112,
     "missionId": "municipal-dungeon-rating",
     "recipeId": "municipal-rating-paperwork-escaped",
     "commands": 2,
@@ -761,43 +761,43 @@
         "wave": 1
       },
       {
-        "defeated": 1,
-        "escaped": 0,
+        "defeated": 0,
+        "escaped": 1,
         "heartHp": 20,
-        "loot": 24,
+        "loot": 21,
         "materials": 8,
         "phase": "wave-complete",
         "ratsLost": 0,
-        "rumor": 15,
+        "rumor": 16,
         "spawned": 1,
         "wave": 2
       },
       {
-        "defeated": 2,
-        "escaped": 0,
+        "defeated": 1,
+        "escaped": 1,
         "heartHp": 20,
-        "loot": 32,
-        "materials": 10,
+        "loot": 25,
+        "materials": 9,
         "phase": "wave-complete",
         "ratsLost": 0,
-        "rumor": 19,
+        "rumor": 21,
         "spawned": 2,
         "wave": 3
       },
       {
-        "defeated": 0,
+        "defeated": 1,
         "escaped": 2,
-        "heartHp": 0,
-        "loot": 32,
+        "heartHp": 20,
+        "loot": 29,
         "materials": 10,
-        "phase": "game-over",
-        "ratsLost": 1,
-        "rumor": 25,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 29,
         "spawned": 3,
         "wave": 4
       }
     ],
-    "ending": "3/4 waves held \u00b7 Box 0 HP \u00b7 4 heroes defeated \u00b7 1 defenders lost \u00b7 Loot 32 \u00b7 Rumor 25.Guard suspicious evidence and intercept Inspectors before paperwork escapes. Lesson (optional): Build evidence and intercept an Inspector before it escapes. Demonstrated \u00b7 2 Inspectors intercepted. Reset and try a different defense."
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 3 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 29 \u00b7 Rumor 29.Guard suspicious evidence and intercept Inspectors before paperwork escapes. Lesson (optional): Build evidence and intercept an Inspector before it escapes. Not demonstrated \u00b7 0 Inspectors intercepted. Reset to try another incident."
   },
   {
     "profile": {
@@ -805,9 +805,9 @@
       "frames": 122,
       "maxObjects": 25,
       "maxUnits": 5,
-      "previous": 34137
+      "previous": 33354
     },
-    "elapsedSeconds": 0.7377017759718001,
+    "elapsedSeconds": 0.7413280999753624,
     "missionId": "door-with-aspirations",
     "recipeId": "door-delay-success",
     "commands": 3,
@@ -869,9 +869,9 @@
       "frames": 120,
       "maxObjects": 20,
       "maxUnits": 3,
-      "previous": 34934
+      "previous": 34171
     },
-    "elapsedSeconds": 0.6406594060827047,
+    "elapsedSeconds": 0.6526528599206358,
     "missionId": "door-with-aspirations",
     "recipeId": "door-delay-no-door-control",
     "commands": 2,
@@ -921,9 +921,9 @@
       "frames": 250,
       "maxObjects": 32,
       "maxUnits": 8,
-      "previous": 37038
+      "previous": 36325
     },
-    "elapsedSeconds": 1.9464721861295402,
+    "elapsedSeconds": 1.99674175796099,
     "missionId": "known-nuisance",
     "recipeId": "known-nuisance-success",
     "commands": 20,
@@ -997,9 +997,9 @@
       "frames": 98,
       "maxObjects": 7,
       "maxUnits": 2,
-      "previous": 37644
+      "previous": 36956
     },
-    "elapsedSeconds": 0.44494756287895143,
+    "elapsedSeconds": 0.46640496607869864,
     "missionId": "known-nuisance",
     "recipeId": "known-nuisance-neglected-paperwork",
     "commands": 2,
@@ -1025,9 +1025,9 @@
       "frames": 1354,
       "maxObjects": 48,
       "maxUnits": 15,
-      "previous": 49211
+      "previous": 48502
     },
-    "elapsedSeconds": 11.409983145073056,
+    "elapsedSeconds": 11.38626439194195,
     "missionId": "hold-20",
     "recipeId": "hold-20-staged-proof",
     "commands": 98,
@@ -1281,9 +1281,9 @@
       "frames": 67,
       "maxObjects": 4,
       "maxUnits": 2,
-      "previous": 49666
+      "previous": 48967
     },
-    "elapsedSeconds": 0.28979376587085426,
+    "elapsedSeconds": 0.3003899371251464,
     "missionId": "hold-20",
     "recipeId": "hold-20-neglected-control",
     "commands": 0,

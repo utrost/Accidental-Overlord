@@ -61,7 +61,7 @@ SNAPSHOT = """return {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app-url', default='http://127.0.0.1:5194/overlord/')
-    parser.add_argument('--webdriver-url', default='http://127.0.0.1:4448')
+    parser.add_argument('--webdriver-url', default='http://127.0.0.1:4447')
     parser.add_argument('--browser-binary')
     parser.add_argument('--reduced-motion', action='store_true')
     parser.add_argument('--output', default='.tmp/feedback-proof')
@@ -128,8 +128,8 @@ def main():
         # Compare a stable selector baseline to catch leaked global handlers/cameras/objects.
         restarts=[]
         for _ in range(13):
-            browser.js('s.game.loop.wake();s.scene.restart()')
-            smoke.wait_for(lambda:browser.js("return s.state.wave===0&&s.interaction.titleOverlayVisible&&!!document.querySelector('.game-modal')"))
+            browser.js('s.game.loop.wake();window.beforeProofRestart=s.state;s.scene.restart()')
+            smoke.wait_for(lambda:browser.js("return s.state!==beforeProofRestart&&s.state.wave===0&&s.interaction.titleOverlayVisible&&!!document.querySelector('.game-modal')"))
             restarts.append(browser.js("""return {
               children:s.children.length,cameras:s.cameras.cameras.length,pointers:s.input.manager.pointers.length,
               down:s.input.listenerCount('pointerdown'),move:s.input.listenerCount('pointermove'),

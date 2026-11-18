@@ -66,6 +66,10 @@ Layout and lifecycle cases use scene fixtures. The complete challenge uses nativ
 
 This is headless browser evidence, not a real-phone or fresh-player study. The remaining manual gate is the [Browser Smoke Checklist](browser-smoke-checklist.md).
 
+Use `--recipe-id municipal-rating-paperwork-escaped` to diagnose one named transcript without replaying the whole backlog. It still runs the layout/lifecycle fixtures and requires replay/build identity to match. Preparation-jitter tests compare every recipe at 3.00, 3.07, and 3.30 seconds; this catches setups that depend on a defender still walking home when combat begins.
+
+`python3 scripts/capture-visual-proof.py --app-url http://127.0.0.1:5194/overlord/ --all-layouts` captures full-size mixed-family/grayscale fixtures, untouched starting layouts, and all seven maps through native selector actions. `python3 scripts/capture-feedback-proof.py` captures theft, disarming, citations, combat health, death, and home return from injected states advanced through the real simulation/event path. It also verifies transient effects expire and twelve completed scene restarts retain the same object/camera/pointer/global-handler counts. Add `--reduced-motion` to the feedback tool to repeat with that preference. These tools require a running WebDriver, support `--webdriver-url`/`--browser-binary`/`--output`, and label injected fixtures separately from untouched starts; neither establishes player/balance/device evidence.
+
 ## Future public release
 
 When FTPS access is available and a public deployment is requested, use the same tested artifact rather than rebuilding different source. Upload to the existing `/overlord/` application directory, retain the old artifact and hashed assets, upload assets before the new HTML entry point, and apply equivalent cache rules using the host's supported configuration. Verify the public URL with `release.py verify`, inspect all seven selector actions in a fresh browser, and record the served revision. Restore the retained artifact if verification fails. Confirm the unrelated domain root remains intact.

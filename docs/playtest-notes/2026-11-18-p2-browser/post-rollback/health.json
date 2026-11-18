@@ -1,0 +1,42 @@
+{
+  "evidenceType": "fresh-browser health check after actual local rollback/restoration",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
+  "browserVersion": "159.0",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "verifiedNativeSelectorActions": [
+    {
+      "id": "root-cellar-allegedly",
+      "label": "START PROLOGUE"
+    },
+    {
+      "id": "visible-wealth-was-a-mistake",
+      "label": "START VISIBLE WEALTH"
+    },
+    {
+      "id": "suspicious-floor-technology",
+      "label": "START SUSPICIOUS FLOOR"
+    },
+    {
+      "id": "municipal-dungeon-rating",
+      "label": "START MUNICIPAL RATING"
+    },
+    {
+      "id": "door-with-aspirations",
+      "label": "START DOOR ASPIRATIONS"
+    },
+    {
+      "id": "known-nuisance",
+      "label": "START KNOWN NUISANCE"
+    },
+    {
+      "id": "hold-20",
+      "label": "START HOLD 20"
+    }
+  ],
+  "viewport": [
+    390,
+    844
+  ]
+}

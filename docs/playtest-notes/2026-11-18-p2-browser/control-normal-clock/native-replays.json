@@ -1,0 +1,72 @@
+[
+  {
+    "profile": {
+      "boundFailures": 0,
+      "frames": 4639,
+      "maxObjects": 12,
+      "maxUnits": 4,
+      "previous": 96826,
+      "frameIntervalsMs": {
+        "sampleCount": 927,
+        "median": 17,
+        "p95": 18,
+        "max": 19
+      }
+    },
+    "elapsedSeconds": 77.31256712181494,
+    "missionId": "municipal-dungeon-rating",
+    "recipeId": "municipal-rating-paperwork-escaped",
+    "commands": 2,
+    "summaries": [
+      {
+        "defeated": 1,
+        "escaped": 0,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 13,
+        "spawned": 1,
+        "wave": 1
+      },
+      {
+        "defeated": 0,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 8,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 16,
+        "spawned": 1,
+        "wave": 2
+      },
+      {
+        "defeated": 1,
+        "escaped": 1,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 9,
+        "phase": "wave-complete",
+        "ratsLost": 0,
+        "rumor": 21,
+        "spawned": 2,
+        "wave": 3
+      },
+      {
+        "defeated": 1,
+        "escaped": 2,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 10,
+        "phase": "run-won",
+        "ratsLost": 0,
+        "rumor": 29,
+        "spawned": 3,
+        "wave": 4
+      }
+    ],
+    "ending": "4/4 waves held \u00b7 Box 20 HP \u00b7 3 heroes defeated \u00b7 0 defenders lost \u00b7 Loot 29 \u00b7 Rumor 29.Guard suspicious evidence and intercept Inspectors before paperwork escapes. Lesson (optional): Build evidence and intercept an Inspector before it escapes. Not demonstrated \u00b7 0 Inspectors intercepted. Reset to try another incident."
+  }
+]

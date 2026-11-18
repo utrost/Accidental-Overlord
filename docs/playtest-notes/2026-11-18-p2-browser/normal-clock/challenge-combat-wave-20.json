@@ -1,0 +1,80 @@
+{
+  "defenders": [
+    {
+      "col": 8,
+      "hp": 6,
+      "kind": "rat",
+      "row": 0
+    },
+    {
+      "col": 9,
+      "hp": 8,
+      "kind": "rat",
+      "row": 0
+    },
+    {
+      "col": 7,
+      "hp": 8,
+      "kind": "rat",
+      "row": 1
+    },
+    {
+      "col": 8,
+      "hp": 8,
+      "kind": "rat",
+      "row": 1
+    },
+    {
+      "col": 9,
+      "hp": 8,
+      "kind": "rat",
+      "row": 1
+    },
+    {
+      "col": 10,
+      "hp": 8,
+      "kind": "rat",
+      "row": 1
+    },
+    {
+      "col": 10,
+      "hp": 8,
+      "kind": "rat",
+      "row": 2
+    },
+    {
+      "col": 3,
+      "hp": 4,
+      "kind": "goblin",
+      "row": 0
+    },
+    {
+      "col": 7,
+      "hp": 8,
+      "kind": "rat",
+      "row": 0
+    }
+  ],
+  "heroes": [
+    {
+      "col": 2,
+      "hp": 24,
+      "kind": "fighter",
+      "row": 0
+    },
+    {
+      "col": 1,
+      "hp": 24,
+      "kind": "thief",
+      "row": 0
+    },
+    {
+      "col": 0,
+      "hp": 24,
+      "kind": "scout",
+      "row": 0
+    }
+  ],
+  "phase": "wave-active",
+  "wave": 20
+}

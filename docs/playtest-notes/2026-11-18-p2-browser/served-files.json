@@ -1,30 +1,30 @@
 {
-  "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
   "dirty": false,
-  "artifactId": "9b128efe17a5fca20f95462eb4b668f36cfd963b78dbf60458ed05d8531c36c7",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
   "verified": [
     {
       "path": "version.json",
       "cacheBusted": false,
-      "sha256": "cb10e35dbd3ccb82a2d07d5933950cc574aa679096bfb7ca455883fb5d371c13",
+      "sha256": "68f10db476919b292567af487735d53f6d326ef769482b20e919629ddcf05c07",
       "cacheControl": "no-store"
     },
     {
       "path": "index.html",
       "cacheBusted": false,
-      "sha256": "184dccc410c99b61d45b891fd0aed2fcb1ba726bca70dd67d98a7bb914f98e33",
+      "sha256": "41f124a43dc877d25e58367ce989cc946e940a4ab016fa0a1ad16c1debfa6bef",
       "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-DxCoEM0D.js",
+      "cacheBusted": false,
+      "sha256": "cccaa6b366f2868d78514a9c9cb27972e5816dced23dfe7e736b7dc057e7c052",
+      "cacheControl": "public, max-age=31536000, immutable"
     },
     {
       "path": "assets/index-EbVPZmSV.css",
       "cacheBusted": false,
       "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
-      "cacheControl": "public, max-age=31536000, immutable"
-    },
-    {
-      "path": "assets/index-XaR-B8p7.js",
-      "cacheBusted": false,
-      "sha256": "e4794693f1f875329d096776500ec45862e52365c09bfefe3fe2cb15f5e4d317",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
@@ -72,31 +72,31 @@
     {
       "path": "release-manifest.json",
       "cacheBusted": false,
-      "sha256": "30f2538eeaad52affa28764ecdb4b4ec1403d357d3211c600a04a4d77ef02059",
+      "sha256": "08c6591c54ee9e17caba8d716153dc484394e8076c42f987a4664f9cabeb91ce",
       "cacheControl": "no-store"
     },
     {
       "path": "version.json",
       "cacheBusted": true,
-      "sha256": "cb10e35dbd3ccb82a2d07d5933950cc574aa679096bfb7ca455883fb5d371c13",
+      "sha256": "68f10db476919b292567af487735d53f6d326ef769482b20e919629ddcf05c07",
       "cacheControl": "no-store"
     },
     {
       "path": "index.html",
       "cacheBusted": true,
-      "sha256": "184dccc410c99b61d45b891fd0aed2fcb1ba726bca70dd67d98a7bb914f98e33",
+      "sha256": "41f124a43dc877d25e58367ce989cc946e940a4ab016fa0a1ad16c1debfa6bef",
       "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-DxCoEM0D.js",
+      "cacheBusted": true,
+      "sha256": "cccaa6b366f2868d78514a9c9cb27972e5816dced23dfe7e736b7dc057e7c052",
+      "cacheControl": "public, max-age=31536000, immutable"
     },
     {
       "path": "assets/index-EbVPZmSV.css",
       "cacheBusted": true,
       "sha256": "30088c770c05c30d14fbcee4bbc6f0553febb87c894f40292542d58a14dafd3e",
-      "cacheControl": "public, max-age=31536000, immutable"
-    },
-    {
-      "path": "assets/index-XaR-B8p7.js",
-      "cacheBusted": true,
-      "sha256": "e4794693f1f875329d096776500ec45862e52365c09bfefe3fe2cb15f5e4d317",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
@@ -144,7 +144,7 @@
     {
       "path": "release-manifest.json",
       "cacheBusted": true,
-      "sha256": "30f2538eeaad52affa28764ecdb4b4ec1403d357d3211c600a04a4d77ef02059",
+      "sha256": "08c6591c54ee9e17caba8d716153dc484394e8076c42f987a4664f9cabeb91ce",
       "cacheControl": "no-store"
     }
   ]

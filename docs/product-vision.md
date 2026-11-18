@@ -6,6 +6,8 @@ Jan wanted turnips and quiet. The world saw a relic vault, a dungeon, an economi
 
 This document defines the target shape of the game so future implementation slices can refer to one stable product direction instead of drifting between tutorial greybox, open-ended sandbox, and long survival mode.
 
+Status reconciled 2026-11-18: the six Chapter 1 missions and optional Hold 20 already implement the mission structure below. Later chapters, persistence, procedural content, and the original migration sequence remain design/history, not current behavior or a parallel backlog. Use the [current prototype](current-prototype.md) and sole [active roadmap](roadmap.md).
+
 ## One-sentence vision
 
 **A mobile-first, mission-based reverse tower-defense roguelite where the dungeon itself is the weapon, each level is a short escalating misunderstanding, and absurd story copy teaches concrete mechanics.**
@@ -97,7 +99,7 @@ A mission is a self-contained scenario contract:
 - ending/failure copy;
 - one or two concrete lessons.
 
-The current seven-lesson prologue should become **Mission 1**, not the whole game.
+The seven-lesson prologue is now **Mission 1**, alongside five later Chapter 1 incidents. It is not the whole game.
 
 ### Secondary mode: challenge / survival
 
@@ -107,7 +109,6 @@ Other later possibilities remain:
 
 - daily seed;
 - survival cellar;
-- hold 20 waves;
 - weird constraints such as rats-only, no traps, inspectors-only;
 - shareable dungeon layouts or seeds.
 
@@ -322,9 +323,9 @@ Open questions:
 
 Do not implement physical Jan until these are answered.
 
-## Near-term roadmap from this vision
+## Original migration sequence — historical
 
-The detailed forward slice sequence for this section lives in [Mission Implementation Roadmap](mission-implementation-roadmap.md). The short list below records the high-level order.
+The sequence below records the original migration order; those seams and six missions are now implemented. It is preserved as design history, not active work. The [active roadmap](roadmap.md) owns current exits; the earlier [mission-slice narrative](history/archived-2026-11-18-mission-implementation-roadmap.md) is archived.
 
 ### Slice 1 — Commit this product vision
 

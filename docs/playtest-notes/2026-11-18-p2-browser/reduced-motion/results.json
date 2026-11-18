@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-11-18T01:17:25.183178+00:00",
-  "finishedAt": "2026-11-18T01:18:15.219461+00:00",
+  "startedAt": "2026-11-18T01:37:56.284595+00:00",
+  "finishedAt": "2026-11-18T01:38:45.619598+00:00",
   "appUrl": "http://127.0.0.1:5194/overlord/",
   "browser": "firefox",
   "browserVersion": "159.0",
-  "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
   "build": {
     "dirty": false,
-    "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
-    "sourceDate": "2026-11-18T01:16:52.000Z"
+    "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
+    "sourceDate": "2026-11-18T01:35:54.000Z"
   },
-  "artifactId": "9b128efe17a5fca20f95462eb4b668f36cfd963b78dbf60458ed05d8531c36c7",
+  "artifactId": "8524cf53cdb697d6743813d4844b618900b065de4d799c4d28af2001fa18899d",
   "replaySource": {
-    "revision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+    "revision": "bae54fe6176308b63a79a61a000443dba4b66797",
     "dirty": false
   },
   "deviceEvidence": false,

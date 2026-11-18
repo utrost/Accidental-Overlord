@@ -1,0 +1,66 @@
+{
+  "failedRevision": "d3eca22a16263b24b3722bc3806cbadb47a67227",
+  "correctedRevision": "bae54fe6176308b63a79a61a000443dba4b66797",
+  "recipeId": "municipal-rating-paperwork-escaped",
+  "evidenceType": "actual normal-clock browser mismatch, reproduced with renderer-independent preparation jitter",
+  "failure": {
+    "missionId": "municipal-dungeon-rating",
+    "wave": 3,
+    "actual": {
+      "defeated": 1,
+      "escaped": 1,
+      "heartHp": 20,
+      "loot": 28,
+      "materials": 9,
+      "phase": "wave-complete",
+      "ratsLost": 1,
+      "rumor": 20,
+      "spawned": 2,
+      "wave": 3
+    },
+    "expected": {
+      "wave": 3,
+      "phase": "wave-complete",
+      "heroKinds": [
+        "fighter",
+        "inspector"
+      ],
+      "spawned": 2,
+      "defeated": 2,
+      "escaped": 0,
+      "ratsLost": 0,
+      "heartHp": 20,
+      "loot": 32,
+      "materials": 10,
+      "rumor": 19,
+      "eventTypes": [
+        "hero-spawned",
+        "creature-moved",
+        "hero-damaged",
+        "hero-spawned",
+        "creature-damaged",
+        "hero-damaged",
+        "creature-damaged",
+        "creature-damaged",
+        "hero-damaged",
+        "hero-defeated",
+        "creature-damaged",
+        "hero-damaged",
+        "hero-damaged",
+        "creature-damaged",
+        "hero-damaged",
+        "hero-defeated",
+        "wave-complete",
+        "message"
+      ]
+    }
+  },
+  "cause": "The Guard Zone was built before the Box-side Rat; assignment sent the Rat toward the distant zone while preparation was still in progress. Native UI overhead changed its wave-start tile.",
+  "correction": "Station the Rat before creating distant evidence so it remains unassigned at the Box. No gameplay rule or balance constant changed.",
+  "regressionWaitsSeconds": [
+    3,
+    3.07,
+    3.3
+  ],
+  "regressionScope": "All success and comparison recipes; complete outcomes and command transcripts match after correction."
+}

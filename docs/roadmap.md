@@ -8,7 +8,7 @@ The P1 pass implemented timing/scheduler parity, route safety, reachable objecti
 
 Exit: keep legal command replay identical at 30/60/120 FPS and after recoverable long frames; all seven scenarios remain selectable and completable. Public deployment [#15](https://github.com/utrost/Accidental-Overlord/issues/15) remains deferred under the local-only instruction.
 
-## 2. Integrate and verify the P2 local implementation
+## 2. Retain the verified P2 local implementation
 
 | Work | Issues | Local behavior / exit criterion |
 |---|---|---|
@@ -19,7 +19,7 @@ Exit: keep legal command replay identical at 30/60/120 FPS and after recoverable
 | Explicit gameplay additions | [#31](https://github.com/utrost/Accidental-Overlord/issues/31), [#32](https://github.com/utrost/Accidental-Overlord/issues/32), [#33](https://github.com/utrost/Accidental-Overlord/issues/33) | Bounded visible Rumor, seven actual authored maps, optional mastery with legal examples; [scoped decisions](p2-design-decisions.md) |
 | Documentation and behavior gates | [#20](https://github.com/utrost/Accidental-Overlord/issues/20), [#21](https://github.com/utrost/Accidental-Overlord/issues/21), [#22](https://github.com/utrost/Accidental-Overlord/issues/22) | Current rules, one roadmap, dated history, mission-aware smoke checks, no historical wording gates |
 
-Exit: full quality gate, updated legal balance/control report, native browser suite including Hold 20, bounded reset lifecycle, visual proof at phone/desktop/short landscape, clean retained artifact with exact revision and local rollback evidence. The [P2 validation record](playtest-notes/2026-11-18-p2-local-validation.md) records these checks. Local source implementation alone does not establish a human/device result or public release.
+Local automated exit met: full quality gate, updated legal balance/control report, all 17 native recipes including normal-clock Hold 20, bounded reset lifecycle, phone-size/desktop/short-landscape visual proof, clean retained artifact, and actual local rollback. The [P2 validation record](playtest-notes/2026-11-18-p2-local-validation.md) pins these checks. This establishes local implementation/automation; the next human/device exit below remains unfulfilled.
 
 ## 3. Obtain unavailable player/device evidence
 
