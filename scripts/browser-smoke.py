@@ -421,6 +421,10 @@ def run(args):
                 assert browser.js('return s.audioSettings.enabled') != before
                 button('UNMUTE' if before else 'MUTE')
                 assert browser.js('return s.audioSettings.enabled') == before
+                browser.key('m');step()
+                assert browser.js('return s.touchButtons.find(b=>b.getData("controlId")==="audio").text') == ('MUTE' if not before else 'UNMUTE')
+                browser.key('m');step()
+                assert browser.js('return s.audioSettings.enabled') == before
                 button('GOAL')
                 modal_fits(width, height)
                 assert 'optional' in browser.js("return document.querySelector('.game-modal-body').textContent")
@@ -434,6 +438,12 @@ def run(args):
             button('INFO'); button('GOAL'); dom_button()
             assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayVisible]') == ['wave-active', 3, False]
             record('Objectives opened during combat return to the same active wave')
+
+            browser.js("s.startSelectedMission('visible-wealth-was-a-mistake');s.state.phase='wave-active';s.state.wave=4;s.state.stats.wavesSurvived=3;s.state.heroesScheduled=s.state.heroesSpawnedThisWave=0;s.runtimeClock.lastUpdatedAtMs=performance.now()-20;s.showLessonGoal()")
+            dom_button()
+            assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayAction]')==['run-won',4,'reset']
+            assert 'Visible Wealth' in browser.js("return document.querySelector('#game-modal-title').textContent")
+            record('Returning from objectives at the winning tick preserves the new result card instead of resetting it')
 
             for width, height in [(1366, 768), (1440, 720), (1440, 900)]:
                 resize(width, height)

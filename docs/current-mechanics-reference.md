@@ -92,7 +92,7 @@ Rumor increases through Dig (+1), Treasury wave-start pressure, combat defeats (
 
 Evidence is a Treasury, Lair, Guard center, or trap tile. Specialists with no role-reachable objective fall back to the Box; they retarget after relevant route changes. A Scout whose target has fired treats it as mapped and leaves. Inspectors are implemented and can attack defenders; their fallback can threaten the Box. Fixed rosters can include specialists without targets, so absence of Treasury/traps does not remove an authored visitor.
 
-Closed Doors block ordinary Fighters, Scouts, and Inspectors. Thieves and Fighters from wave 4 can open them on passage; open Doors are passable until automatically closing at nonterminal wave completion. Door/Seal edits account for all existing closed Doors when preserving a permanent entry-to-Box route.
+Closed Doors block ordinary Fighters, Scouts, and Inspectors. Thieves and Fighters from wave 4 can open them on passage; open Doors are passable until automatically closing at wave completion. Door/Seal edits account for all existing closed Doors when preserving a permanent entry-to-Box route.
 
 Pathfinding is orthogonal. Thieves prefer safer paths around armed traps; Scouts avoid non-target armed traps more strongly. Fighters use unweighted routes. Escaping heroes target entry; occupancy is soft, so moving units may share tiles.
 

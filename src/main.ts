@@ -710,8 +710,9 @@ class GameScene extends Phaser.Scene {
   private toggleAudio() {
     this.audioSettings = toggleAudioSettings(this.audioSettings);
     this.state.message = this.audioSettings.enabled
-      ? 'Generated audio cues enabled. Press M to mute.'
-      : 'Generated audio cues muted. Press M to unmute.';
+      ? this.isCompact() ? 'Audio on. INFO → MUTE silences cues.' : 'Audio on. Press M to mute cues.'
+      : this.isCompact() ? 'Audio off. INFO → UNMUTE restores cues.' : 'Audio off. Press M to restore cues.';
+    this.updateTouchButtons();
     this.updateHud();
   }
 
@@ -797,7 +798,7 @@ class GameScene extends Phaser.Scene {
         } else if (action.type === 'mode') this.setMode(action.mode);
         else if (action.type === 'wave') this.requestStartWave();
         else if (action.type === 'reset') this.requestResetScene();
-        else if (action.type === 'audio') { this.toggleAudio(); this.updateTouchButtons(); }
+        else if (action.type === 'audio') this.toggleAudio();
         else if (action.type === 'goal') this.showLessonGoal();
       });
       this.touchButtons.push(button);
@@ -846,9 +847,16 @@ class GameScene extends Phaser.Scene {
   }
 
   private presentModal(view: ModalView) {
-    this.titleOverlay = mountModal(document.getElementById('game')!, view,
-      () => { this.synchronizeRunAt(performance.now(), true); this.activateTitleOverlayAction(); },
-      id => { this.synchronizeRunAt(performance.now(), true); this.startSelectedMission(id); });
+    const handle: ModalHandle = mountModal(document.getElementById('game')!, view,
+      () => {
+        this.synchronizeRunAt(performance.now(), true);
+        if (this.titleOverlay === handle) this.activateTitleOverlayAction();
+      },
+      id => {
+        this.synchronizeRunAt(performance.now(), true);
+        if (this.titleOverlay === handle) this.startSelectedMission(id);
+      });
+    this.titleOverlay = handle;
   }
 
   private startSelectedMission(missionId: string) {

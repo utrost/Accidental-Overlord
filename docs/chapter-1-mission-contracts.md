@@ -63,7 +63,7 @@ Chapter goal: teach the core loop in Jan Janssen's first public misunderstanding
 - **Target duration:** 10–16 minutes
 - **Starting situation:** Jan installs a route-safe Door on a redundant corridor, immediately creating questions of access control, fire safety, and whether heroes can be delayed by rural optimism.
 - **Unlocked / foregrounded actions:** Dig, Seal, Door, Guard Zone, Rat, and Wave. Route preview and placement warnings stay obvious; earlier room/trap systems stay out of this slice so Door timing is the lesson.
-- **Wave/event shape:** Short waves compare ordinary Fighters who route around a closed Door with Thieves and veteran Fighters who can open it; the no-Door control proves raw route pressure is worse.
+- **Wave/event shape:** Short waves compare ordinary Fighters who route around a closed Door with Thieves and veteran Fighters who can open it; the no-Door control demonstrates a failing weak defense, not an isolated measurement of Door benefit.
 - **Primary lesson:** Doors and seals are route valves, not magic walls; the Turnip Box route must remain legal and readable. See [Door Lesson Decision](door-lesson-decision.md).
 - **Win condition:** Survive four waves with the Box intact. Optional mastery: build a legal Door and observe a capable opener. The authored map starts with a redundant bypass.
 - **Loss/failure joke:** The Door achieves civic personhood before Jan achieves sleep, then fails to explain itself to a Fighter.
