@@ -1,0 +1,1966 @@
+{
+  "capturedAt": "2026-11-18T11:40:56.623639+00:00",
+  "revision": "b77dce6134ccfe4b9f058a48072542efee83fe9b",
+  "artifactId": "6e172d0f233642668e6cfd1da6588dad81c1b5f6e203fe3eac0d7f284deb9cce",
+  "dirty": false,
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "reducedMotion": false,
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "evidenceType": "Native mission/camera/planning input and explicit room/combat presentation fixtures",
+  "starts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "root-cellar-allegedly",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 0,
+        "rumor": 0
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "visible-wealth-was-a-mistake",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 20,
+        "materials": 4,
+        "rumor": 4
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "suspicious-floor-technology",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 7,
+        "rumor": 6
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "municipal-dungeon-rating",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 11
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "door-with-aspirations",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 8
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "known-nuisance",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 149
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 149
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "map": {
+        "height": 236,
+        "width": 320,
+        "x": 0,
+        "y": 144
+      },
+      "missionId": "hold-20",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 154
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 164,
+        "right": 312,
+        "width": 148,
+        "x": 164,
+        "y": 154
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "root-cellar-allegedly",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 0,
+        "rumor": 0
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "visible-wealth-was-a-mistake",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 20,
+        "materials": 4,
+        "rumor": 4
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "suspicious-floor-technology",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 7,
+        "rumor": 6
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "municipal-dungeon-rating",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 11
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "door-with-aspirations",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 8
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "known-nuisance",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "map": {
+        "height": 524,
+        "width": 390,
+        "x": 0,
+        "y": 180
+      },
+      "missionId": "hold-20",
+      "plan": {
+        "height": 44,
+        "left": 8,
+        "right": 78,
+        "width": 70,
+        "x": 8,
+        "y": 185
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 234,
+        "right": 382,
+        "width": 148,
+        "x": 234,
+        "y": 185
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "root-cellar-allegedly",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 0,
+        "rumor": 0
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "visible-wealth-was-a-mistake",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 20,
+        "materials": 4,
+        "rumor": 4
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "suspicious-floor-technology",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 7,
+        "rumor": 6
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "municipal-dungeon-rating",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 11
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "door-with-aspirations",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 8
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "known-nuisance",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 142
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 142
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "map": {
+        "height": 250,
+        "width": 514,
+        "x": 330,
+        "y": 0
+      },
+      "missionId": "hold-20",
+      "plan": {
+        "height": 44,
+        "left": 338,
+        "right": 408,
+        "width": 70,
+        "x": 338,
+        "y": 154
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 688,
+        "right": 836,
+        "width": 148,
+        "x": 688,
+        "y": 154
+      },
+      "viewLabel": "VIEW \u00b7 BOX \u2193",
+      "zoom": 1.1
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "root-cellar-allegedly",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 289
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 0,
+        "rumor": 0
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 289
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "visible-wealth-was-a-mistake",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 304
+      },
+      "resources": {
+        "loot": 20,
+        "materials": 4,
+        "rumor": 4
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 304
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "suspicious-floor-technology",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 304
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 7,
+        "rumor": 6
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 304
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "municipal-dungeon-rating",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 304
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 11
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 304
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "door-with-aspirations",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 304
+      },
+      "resources": {
+        "loot": 18,
+        "materials": 8,
+        "rumor": 8
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 304
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "known-nuisance",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 304
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 304
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "map": {
+        "height": 834,
+        "width": 920,
+        "x": 520,
+        "y": 0
+      },
+      "missionId": "hold-20",
+      "plan": {
+        "height": 44,
+        "left": 528,
+        "right": 598,
+        "width": 70,
+        "x": 528,
+        "y": 289
+      },
+      "resources": {
+        "loot": 24,
+        "materials": 12,
+        "rumor": 14
+      },
+      "toolsVisible": true,
+      "view": {
+        "height": 44,
+        "left": 1284,
+        "right": 1432,
+        "width": 148,
+        "x": 1284,
+        "y": 289
+      },
+      "viewLabel": "VIEW \u00b7 MAP",
+      "zoom": 1.3
+    }
+  ],
+  "rooms": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "beds": 5,
+        "objects": 25,
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "roomTiles": 11
+      },
+      "joinedObjectCounts": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "beds": 5,
+        "objects": 25,
+        "resources": {
+          "loot": 999,
+          "materials": 999,
+          "rumor": 80
+        },
+        "roomTiles": 11
+      },
+      "joinedObjectCounts": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ]
+    }
+  ],
+  "motion": [
+    {
+      "fixture": "brace",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": -1.4375,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "brace",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -1.2142857142857792,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "brace",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 12
+        },
+        {
+          "actors": [
+            {
+              "angle": -1.4375,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "brace",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -1.2142857142857792,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "brace",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 85
+        },
+        {
+          "actors": [
+            {
+              "angle": -1.4375,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "brace",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -1.2142857142857792,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "brace",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 172
+        },
+        {
+          "actors": [
+            {
+              "angle": -1.4375,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "brace",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -1.2142857142857792,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "brace",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 327
+        },
+        {
+          "actors": [
+            {
+              "angle": -1.4375,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "brace",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -1.2142857142857792,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "brace",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 704
+        }
+      ]
+    },
+    {
+      "fixture": "combat",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": -1.0259226890148057,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.9552503579212276,
+              "pose": "attack",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 1.1133848076806316,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "hurt",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 6,
+          "motionBodies": 2,
+          "elapsedMs": 11
+        },
+        {
+          "actors": [
+            {
+              "angle": 7.768830279077292,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.9959668068475802,
+              "pose": "attack",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -7.6479844858645265,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "hurt",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 6,
+          "motionBodies": 2,
+          "elapsedMs": 88
+        },
+        {
+          "actors": [
+            {
+              "angle": 8.223650642982648,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.9980724566804754,
+              "pose": "attack",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": -5.216787230643149,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "hurt",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 6,
+          "motionBodies": 2,
+          "elapsedMs": 169
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "idle",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 2,
+          "motionBodies": 2,
+          "elapsedMs": 324
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "originY": 0.96,
+              "pose": "idle",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 2,
+          "elapsedMs": 705
+        }
+      ]
+    },
+    {
+      "fixture": "death",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": -0.12851533160824147,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.9087363290893994,
+              "pose": "attack",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 5,
+          "motionBodies": 1,
+          "elapsedMs": 19
+        },
+        {
+          "actors": [
+            {
+              "angle": 8.027211228206852,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.9889302972291728,
+              "pose": "attack",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 5,
+          "motionBodies": 1,
+          "elapsedMs": 87
+        },
+        {
+          "actors": [
+            {
+              "angle": 7.989681201896019,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.9885612704217904,
+              "pose": "attack",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 5,
+          "motionBodies": 1,
+          "elapsedMs": 170
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 2,
+          "motionBodies": 1,
+          "elapsedMs": 324
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "originY": 0.91,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 704
+        }
+      ]
+    },
+    {
+      "fixture": "theft",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": 0.605421050508312,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "originY": 0.9628028752338348,
+              "pose": "steal",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 12
+        },
+        {
+          "actors": [
+            {
+              "angle": -4.621871268523591,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "originY": 0.9386024478309094,
+              "pose": "steal",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 88
+        },
+        {
+          "actors": [
+            {
+              "angle": -7.739128668135436,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "originY": 0.9241707006104838,
+              "pose": "steal",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 164
+        },
+        {
+          "actors": [
+            {
+              "angle": -6.80679342226324,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "originY": 0.928487067489522,
+              "pose": "steal",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 324
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "originY": 0.96,
+              "pose": "idle",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 704
+        }
+      ]
+    },
+    {
+      "fixture": "disarm",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": -0.31405381245372155,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "originY": 0.9875883555971452,
+              "pose": "disarm",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 12
+        },
+        {
+          "actors": [
+            {
+              "angle": 2.988980130980508,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "originY": 0.9603655483710402,
+              "pose": "disarm",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 89
+        },
+        {
+          "actors": [
+            {
+              "angle": 6.12301475010679,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "originY": 0.9345355927189002,
+              "pose": "disarm",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 165
+        },
+        {
+          "actors": [
+            {
+              "angle": 5.1583465011960925,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "originY": 0.9424861552099224,
+              "pose": "disarm",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 328
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "originY": 0.985,
+              "pose": "idle",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 706
+        }
+      ]
+    },
+    {
+      "fixture": "citation",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": -1.0641473822666967,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "originY": 0.985,
+              "pose": "file",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 13
+        },
+        {
+          "actors": [
+            {
+              "angle": 3.979563130154702,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "originY": 0.985,
+              "pose": "file",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 90
+        },
+        {
+          "actors": [
+            {
+              "angle": -3.423934482833829,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "originY": 0.985,
+              "pose": "file",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 164
+        },
+        {
+          "actors": [
+            {
+              "angle": 1.0364321513793584,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "originY": 0.985,
+              "pose": "file",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "motionBodies": 1,
+          "elapsedMs": 324
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "originY": 0.985,
+              "pose": "idle",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 706
+        }
+      ]
+    },
+    {
+      "fixture": "return-home",
+      "clock": "one real rules tick, then rules frozen while presentation advances",
+      "samples": [
+        {
+          "actors": [
+            {
+              "angle": 2.0693331741158545,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "originY": 1.024934499851356,
+              "pose": "moving",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 11
+        },
+        {
+          "actors": [
+            {
+              "angle": -0.8831723589257763,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "originY": 1.0020436771020766,
+              "pose": "moving",
+              "x": 102.5816886420575,
+              "y": 141.05949412520215
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 88
+        },
+        {
+          "actors": [
+            {
+              "angle": -2.9948953715258995,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "originY": 1.0427962264680424,
+              "pose": "moving",
+              "x": 114.80577231117746,
+              "y": 147.38229602302283
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 163
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "originY": 0.985,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 324
+        },
+        {
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "originY": 0.985,
+              "pose": "idle",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "motionBodies": 1,
+          "elapsedMs": 707
+        }
+      ]
+    }
+  ],
+  "resets": [
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    },
+    {
+      "motion": 0,
+      "objects": 0,
+      "routeLabels": 0,
+      "tools": 2,
+      "tweens": 0
+    }
+  ],
+  "runtimeErrors": [],
+  "captures": [
+    "start-known-nuisance-320x568.png",
+    "planning-board-320x568.png",
+    "planning-routes-320x568.png",
+    "start-root-cellar-allegedly-390x844.png",
+    "start-visible-wealth-was-a-mistake-390x844.png",
+    "start-suspicious-floor-technology-390x844.png",
+    "start-municipal-dungeon-rating-390x844.png",
+    "start-door-with-aspirations-390x844.png",
+    "start-known-nuisance-390x844.png",
+    "start-known-nuisance-grayscale-390x844.png",
+    "start-hold-20-390x844.png",
+    "planning-board-390x844.png",
+    "planning-routes-390x844.png",
+    "start-known-nuisance-844x390.png",
+    "planning-board-844x390.png",
+    "planning-routes-844x390.png",
+    "start-known-nuisance-1440x900.png",
+    "planning-board-1440x900.png",
+    "planning-routes-1440x900.png",
+    "developed-focus-390x844.png",
+    "developed-focus-grayscale-390x844.png",
+    "room-compositions-390x844.png",
+    "room-compositions-grayscale-390x844.png",
+    "room-joined-390x844.png",
+    "room-compositions-1440x900.png",
+    "room-compositions-grayscale-1440x900.png",
+    "room-joined-1440x900.png",
+    "motion-brace-0-390x844.png",
+    "motion-brace-80-390x844.png",
+    "motion-brace-160-390x844.png",
+    "motion-brace-320-390x844.png",
+    "motion-brace-700-390x844.png",
+    "motion-combat-0-390x844.png",
+    "motion-combat-80-390x844.png",
+    "motion-combat-160-390x844.png",
+    "motion-combat-320-390x844.png",
+    "motion-combat-700-390x844.png",
+    "motion-death-0-390x844.png",
+    "motion-death-80-390x844.png",
+    "motion-death-160-390x844.png",
+    "motion-death-320-390x844.png",
+    "motion-death-700-390x844.png",
+    "motion-theft-0-390x844.png",
+    "motion-theft-80-390x844.png",
+    "motion-theft-160-390x844.png",
+    "motion-theft-320-390x844.png",
+    "motion-theft-700-390x844.png",
+    "motion-disarm-0-390x844.png",
+    "motion-disarm-80-390x844.png",
+    "motion-disarm-160-390x844.png",
+    "motion-disarm-320-390x844.png",
+    "motion-disarm-700-390x844.png",
+    "motion-citation-0-390x844.png",
+    "motion-citation-80-390x844.png",
+    "motion-citation-160-390x844.png",
+    "motion-citation-320-390x844.png",
+    "motion-citation-700-390x844.png",
+    "motion-return-home-0-390x844.png",
+    "motion-return-home-80-390x844.png",
+    "motion-return-home-160-390x844.png",
+    "motion-return-home-320-390x844.png",
+    "motion-return-home-700-390x844.png"
+  ]
+}

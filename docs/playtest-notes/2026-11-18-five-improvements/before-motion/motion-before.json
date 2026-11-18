@@ -1,0 +1,416 @@
+{
+  "capturedAt": "2026-11-18T11:44:27.426403+00:00",
+  "revision": "bf95a578400bfad9906ebf75e032565085023d59",
+  "artifactId": "2b371724e635d86172d5f0faa19b516bbe1ba0a5794f4e631a609fd6e4d4a1b1",
+  "dirty": false,
+  "browser": "firefox",
+  "browserVersion": "159.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "zoom": 1.1,
+  "evidenceType": "Injected before-motion fixtures; one rules tick then real presentation time with rules frozen",
+  "deviceEvidence": false,
+  "humanEvidence": false,
+  "sequences": [
+    {
+      "fixture": "brace",
+      "samples": [
+        {
+          "file": "before-brace-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 46
+        },
+        {
+          "file": "before-brace-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 164
+        },
+        {
+          "file": "before-brace-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 10,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 704
+        }
+      ]
+    },
+    {
+      "fixture": "combat",
+      "samples": [
+        {
+          "file": "before-combat-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 4,
+          "elapsedMs": 22
+        },
+        {
+          "file": "before-combat-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 4,
+          "elapsedMs": 163
+        },
+        {
+          "file": "before-combat-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-fighter",
+              "kind": "fighter",
+              "x": 87,
+              "y": 133
+            },
+            {
+              "angle": 0,
+              "hp": 7,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 702
+        }
+      ]
+    },
+    {
+      "fixture": "death",
+      "samples": [
+        {
+          "file": "before-death-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 3,
+          "elapsedMs": 20
+        },
+        {
+          "file": "before-death-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 3,
+          "elapsedMs": 163
+        },
+        {
+          "file": "before-death-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-rat",
+              "kind": "rat",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 702
+        }
+      ]
+    },
+    {
+      "fixture": "theft",
+      "samples": [
+        {
+          "file": "before-theft-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 17
+        },
+        {
+          "file": "before-theft-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 162
+        },
+        {
+          "file": "before-theft-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-thief",
+              "kind": "thief",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 703
+        }
+      ]
+    },
+    {
+      "fixture": "disarm",
+      "samples": [
+        {
+          "file": "before-disarm-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 14
+        },
+        {
+          "file": "before-disarm-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 162
+        },
+        {
+          "file": "before-disarm-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 8,
+              "id": "proof-scout",
+              "kind": "scout",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 703
+        }
+      ]
+    },
+    {
+      "fixture": "citation",
+      "samples": [
+        {
+          "file": "before-citation-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 13
+        },
+        {
+          "file": "before-citation-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 1,
+          "elapsedMs": 163
+        },
+        {
+          "file": "before-citation-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 9,
+              "id": "proof-inspector",
+              "kind": "inspector",
+              "x": 87,
+              "y": 133
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 702
+        }
+      ]
+    },
+    {
+      "fixture": "return-home",
+      "samples": [
+        {
+          "file": "before-return-home-0-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "x": 88.26496223359474,
+              "y": 133.65429081048003
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 15
+        },
+        {
+          "file": "before-return-home-160-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "x": 115.31258420647806,
+              "y": 147.644440106799
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 163
+        },
+        {
+          "file": "before-return-home-700-390x844.png",
+          "actors": [
+            {
+              "angle": 0,
+              "hp": 4,
+              "id": "proof-goblin",
+              "kind": "goblin",
+              "x": 116,
+              "y": 148
+            }
+          ],
+          "effects": 0,
+          "elapsedMs": 702
+        }
+      ]
+    }
+  ]
+}

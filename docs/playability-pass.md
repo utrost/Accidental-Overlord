@@ -43,6 +43,8 @@ The first five missions retain their fixed teaching parties; their supply decisi
 
 ## Verification
 
+[Clean-build results and before/after evidence](playtest-notes/2026-11-18-five-improvements.md) pin the tested revision, artifact, timings and limits.
+
 Use `npm run check`, regenerate the legal report, then run `scripts/browser-smoke.py --all-recipes --touch-input` against a clean retained artifact with its matching replay JSON. The original seventeen recipe transcripts must remain identical; the six new supply recipes add real native UI selections before their command schedules. `scripts/capture-playability.py` records all seven starts at four viewports, native camera/planning controls, manual intent through rotation, room-shape joins, timed real-clock motion sequences with frozen injected rules, and reset bounds. Run it again with `--reduced-motion`.
 
 Fixtures establish presentation only. Legal replay establishes reproducibility. Physical-phone comfort, loading, recognition and human duration remain [#34](chapter-1-device-study.md); public/Alice deployment remains deferred.

@@ -1,0 +1,13 @@
+{
+  "deviceEvidence": false,
+  "results": [
+    "single-finger tap builds exactly once",
+    "small finger jitter before a second touch stays pending and retains only coordinate data",
+    "single-finger drag includes its first tile and adjacent tile exactly once",
+    "pinch zoom and the remaining finger spend nothing; all gesture state clears",
+    "UI-started multi-touch stays blocked and releases into a usable next gesture",
+    "mode changes cancel pending touch edits and the next gesture remains usable",
+    "native touch tray actions release cleanly into the next map tap",
+    "off-centre touch inspection finds the unit within its 44-pixel target without spending"
+  ]
+}
