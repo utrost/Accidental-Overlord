@@ -27,7 +27,7 @@ Local automated exit met: full quality gate, updated legal balance/control repor
 
 ## 4. Validate the seeded Rumor Economy milestone
 
-[Open-ended roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) sequences the optional seeded prototype (#53), upgrades (#54), then roster (#55), world mechanics (#56) and persistence/longer sessions (#57). The [implemented contract](rumor-economy.md) bounds this first milestone to 12 raids, three upgrade choices, six tradeoffs and Fungus support. Keep all 23 original transcripts unchanged and require legal native seed-pack successes/controls, frame-rate parity, responsive choice/reset/inspection and build-pinned local evidence. Goose/Priest, expansion and persistence remain later work.
+[Open-ended roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) sequences the optional seeded prototype (#53), upgrades (#54), then roster (#55), world mechanics (#56) and persistence/longer sessions (#57). The [implemented contract](rumor-economy.md) bounds this first milestone to 12 raids, three upgrade choices, six tradeoffs and Fungus support. Keep all 23 original transcripts unchanged and require legal native seed-pack successes/controls, frame-rate parity, responsive choice/reset/inspection and build-pinned local evidence. The [build-pinned local exit](playtest-notes/2026-11-18-rumor-economy.md) is met: eighteen seeded native recipes per motion mode, three paid-adaptation controls, finite support, four-viewport focus/input/lifecycle proof and unchanged 23 legacy transcripts. Remaining Goose/Priest work in #55, expansion in #56 and persistence in #57 remain open.
 
 ## 5. Obtain unavailable player/device evidence
 

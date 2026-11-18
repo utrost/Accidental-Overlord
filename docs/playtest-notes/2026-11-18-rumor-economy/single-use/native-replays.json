@@ -1,0 +1,202 @@
+[
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "single-use-traps",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 1,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 307,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 15,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 613,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 9,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 12,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 13,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 763,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 5,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 19,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 852,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 4,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 24,
+        "wave": 8
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 1007,
+        "heartHp": 20,
+        "loot": 48,
+        "materials": 6,
+        "offers": [
+          "guarded-burrow",
+          "stout-defenders",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 34,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 630,
+        "heartHp": 20,
+        "loot": 56,
+        "materials": 7,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 45,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 650,
+        "heartHp": 20,
+        "loot": 64,
+        "materials": 8,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "inspector",
+          "scout",
+          "inspector"
+        ],
+        "rumor": 58,
+        "wave": 11
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 932,
+        "heartHp": 20,
+        "loot": 68,
+        "materials": 9,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 68,
+        "wave": 12
+      }
+    ],
+    "actions": 31,
+    "finalPhase": "run-won"
+  }
+]

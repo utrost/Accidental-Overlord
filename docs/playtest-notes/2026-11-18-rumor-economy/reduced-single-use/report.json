@@ -1,0 +1,34 @@
+{
+  "testedAt": "2026-11-18T15:15:19.656569+00:00",
+  "build": {
+    "dirty": false,
+    "revision": "e9b014e3d099692453d00ac59ffaeecf77d6cebd",
+    "sourceDate": "2026-11-18T15:06:18.000Z"
+  },
+  "artifactId": "d8f7fe09d97e080c5e27140ec913daa05f83d1319868f5f2e76535a8f316ab51",
+  "reducedMotion": true,
+  "realTime": false,
+  "humanEvidence": false,
+  "deviceEvidence": false,
+  "checks": [
+    "320x568: seed setup fits; invalid seed/Space/Enter protected",
+    "390x844: seed setup fits; invalid seed/Space/Enter protected",
+    "844x390: seed setup fits; invalid seed/Space/Enter protected",
+    "1440x900: seed setup fits; invalid seed/Space/Enter protected",
+    "Copyable seed is read-only and keyboard input cannot alter the run",
+    "Fungus hiring reachable in MON; normal mission lock checked after reset",
+    "Normal missions cannot select Fungus with tray or keyboard"
+  ],
+  "nativeRuns": 1,
+  "nativeRaids": 12,
+  "nativeActions": 31,
+  "captures": [
+    "setup-320x568.png",
+    "setup-390x844.png",
+    "setup-844x390.png",
+    "setup-1440x900.png",
+    "choices-17-quiet-cellar-single-use-traps-3.png",
+    "choices-17-quiet-cellar-single-use-traps-6.png",
+    "choices-17-quiet-cellar-single-use-traps-9.png"
+  ]
+}

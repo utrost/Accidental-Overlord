@@ -6,7 +6,7 @@ Implemented local rules reviewed 2026-11-18. This is the current rulebook; [mech
 
 The optional [Rumor Economy rulebook](rumor-economy.md) specifies its twelve seeded raids, seed/version contract, six upgrade tradeoffs, effective-rule caps and finite Fungus support. The ordinary incident rules below remain their baseline; run modifiers are scoped to the optional mode.
 
-The save-free selector exposes every implemented incident. Each map is deterministic, newly allocated on reset, and different from the others. All use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
+The save-free selector exposes every implemented incident. The seven authored incident/challenge maps are deterministic, newly allocated on reset, and distinct. Rumor Economy reuses three of those layouts rather than adding a procedural map generator. All use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
 
 | Scenario | Waves | Starting Loot / Materials / Rumor | Starting tools beyond Dig, Rat, Wave | Layout |
 |---|---:|---|---|---|

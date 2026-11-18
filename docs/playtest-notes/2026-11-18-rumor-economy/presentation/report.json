@@ -1,0 +1,62 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "e9b014e3d099692453d00ac59ffaeecf77d6cebd",
+    "sourceDate": "2026-11-18T15:06:18.000Z"
+  },
+  "reducedMotion": false,
+  "humanEvidence": false,
+  "deviceEvidence": false,
+  "states": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "children": 25,
+      "postResetChildren": 25,
+      "nativeHealing": true,
+      "effectsExpired": true,
+      "resets": 2
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "children": 25,
+      "postResetChildren": 25,
+      "nativeHealing": true,
+      "effectsExpired": true,
+      "resets": 2
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "children": 25,
+      "postResetChildren": 25,
+      "nativeHealing": true,
+      "effectsExpired": true,
+      "resets": 2
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "children": 12,
+      "postResetChildren": 12,
+      "nativeHealing": true,
+      "effectsExpired": true,
+      "resets": 2
+    }
+  ],
+  "captures": [
+    "fungus-320x568.png",
+    "fungus-390x844.png",
+    "fungus-844x390.png",
+    "fungus-1440x900.png"
+  ]
+}

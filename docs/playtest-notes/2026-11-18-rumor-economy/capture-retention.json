@@ -1,0 +1,21 @@
+{
+  "retained": [
+    "choices-1440x900.png",
+    "choices-320x568.png",
+    "choices-390x844.png",
+    "choices-844x390.png",
+    "fungus-1440x900.png",
+    "fungus-320x568.png",
+    "fungus-390x844.png",
+    "fungus-844x390.png",
+    "fungus-live-inspection.png",
+    "fungus-reduced-390x844.png",
+    "result-15-seed-0-supported-defenders.png",
+    "result-16-seed-0-supported-defenders.png",
+    "selector-320x568.png",
+    "setup-1440x900.png",
+    "setup-320x568.png",
+    "setup-390x844.png"
+  ],
+  "otherCaptures": "Raw report filenames not in this list remain regenerable under .tmp/rumor-economy; they are not extra checked-in images."
+}

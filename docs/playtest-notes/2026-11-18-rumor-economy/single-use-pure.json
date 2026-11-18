@@ -1,0 +1,589 @@
+{
+  "runtimeRevision": "e9b014e3d099692453d00ac59ffaeecf77d6cebd",
+  "policyKind": "legal one-use trap diagnostic",
+  "nativeEvidence": false,
+  "run": {
+    "approach": "single-use-traps",
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "version": "rumor-economy-v1",
+    "layout": "chapter-one-finale-cellar",
+    "finalPhase": "run-won",
+    "upgrades": [
+      "salvaged-springs",
+      "sharp-scrap",
+      "guarded-burrow"
+    ],
+    "actions": [
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-room",
+          "room": "lair",
+          "row": 0,
+          "col": 7
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 3
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-room",
+          "room": "lair",
+          "row": 0,
+          "col": 8
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 3
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 7
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 8
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 9
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 10
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 0,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 1,
+          "col": 10
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 3,
+        "upgrade": "salvaged-springs"
+      },
+      {
+        "wave": 3,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 1
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 3,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 2
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 4,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 3
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 4,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 4
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 5,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 5
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 5,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 0,
+          "col": 6
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 6,
+        "upgrade": "sharp-scrap"
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-room",
+          "room": "lair",
+          "row": 0,
+          "col": 6
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 3
+        }
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-room",
+          "room": "lair",
+          "row": 0,
+          "col": 9
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 3
+        }
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 1,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 2,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 6
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 6,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 2,
+          "col": 10
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 7,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 3,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 7,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 4,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 8,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 5,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 8,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 6,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 9,
+        "upgrade": "guarded-burrow"
+      },
+      {
+        "wave": 9,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 7,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 9,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 8,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      },
+      {
+        "wave": 9,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 8
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 9,
+        "command": {
+          "type": "place-creature",
+          "creature": "rat",
+          "row": 0,
+          "col": 9
+        },
+        "cost": {
+          "loot": 2,
+          "materials": 0
+        }
+      },
+      {
+        "wave": 10,
+        "command": {
+          "type": "place-trap",
+          "trap": "spike-trap",
+          "row": 9,
+          "col": 10
+        },
+        "cost": {
+          "loot": 0,
+          "materials": 1
+        }
+      }
+    ],
+    "raids": [
+      {
+        "wave": 1,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 13,
+        "rumor": 1,
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "party": [
+          "fighter"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 2,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 14,
+        "rumor": 2,
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "party": [
+          "fighter"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 3,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 15,
+        "rumor": 4,
+        "creatures": 5,
+        "elapsedTicks": 307,
+        "party": [
+          "fighter"
+        ],
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ]
+      },
+      {
+        "wave": 4,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 14,
+        "rumor": 7,
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "party": [
+          "fighter",
+          "scout"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 5,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 13,
+        "rumor": 9,
+        "creatures": 5,
+        "elapsedTicks": 613,
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 6,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 12,
+        "rumor": 13,
+        "creatures": 5,
+        "elapsedTicks": 487,
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "stout-defenders"
+        ]
+      },
+      {
+        "wave": 7,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 5,
+        "rumor": 19,
+        "creatures": 7,
+        "elapsedTicks": 763,
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 8,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 4,
+        "rumor": 24,
+        "creatures": 7,
+        "elapsedTicks": 852,
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 9,
+        "heartHp": 20,
+        "loot": 48,
+        "materials": 6,
+        "rumor": 34,
+        "creatures": 5,
+        "elapsedTicks": 1007,
+        "party": [
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "offers": [
+          "guarded-burrow",
+          "stout-defenders",
+          "dry-bedding"
+        ]
+      },
+      {
+        "wave": 10,
+        "heartHp": 20,
+        "loot": 56,
+        "materials": 7,
+        "rumor": 45,
+        "creatures": 7,
+        "elapsedTicks": 630,
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 11,
+        "heartHp": 20,
+        "loot": 64,
+        "materials": 8,
+        "rumor": 58,
+        "creatures": 7,
+        "elapsedTicks": 650,
+        "party": [
+          "fighter",
+          "scout",
+          "inspector",
+          "scout",
+          "inspector"
+        ],
+        "offers": []
+      },
+      {
+        "wave": 12,
+        "heartHp": 20,
+        "loot": 68,
+        "materials": 9,
+        "rumor": 68,
+        "creatures": 5,
+        "elapsedTicks": 932,
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "offers": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+[
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 12,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 458,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 332,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "dry-bedding",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 16,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 669,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 21,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 730,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 702,
+        "heartHp": 20,
+        "loot": 39,
+        "materials": 20,
+        "offers": [
+          "quiet-ledger",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter"
+        ],
+        "rumor": 32,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 894,
+        "heartHp": 20,
+        "loot": 52,
+        "materials": 24,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 41,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 894,
+        "heartHp": 20,
+        "loot": 65,
+        "materials": 28,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 50,
+        "wave": 11
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 585,
+        "heartHp": 20,
+        "loot": 74,
+        "materials": 31,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 57,
+        "wave": 12
+      }
+    ],
+    "actions": 22,
+    "finalPhase": "run-won"
+  }
+]

@@ -389,3 +389,7 @@ Define the first chapter's mission list in docs first, then implement one missio
 ## Decision summary
 
 Accidental Overlord should grow from the current greybox into a **chaptered mission game**. Each mission is a compact, replayable misunderstanding in Jan Janssen's rise from farmer to legally disputed micro-overlord. Mobile constraints shape the UI; desktop enriches the presentation. Humor teaches mechanics. Open-ended survival and 100-wave chronicle modes are later expansions, not the foundation.
+
+## Optional run milestone — 2026-11-18
+
+The [Rumor Economy prototype](rumor-economy.md) now implements twelve seeded raids, three tradeoff choices and a finite stationary healer alongside the existing missions. Larger procedural maps, longer sessions, other roster additions and persistence remain the later epics in [roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52).

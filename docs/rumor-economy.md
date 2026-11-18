@@ -45,6 +45,8 @@ Three deterministic emergency supplies prevent an empty chooser if an imported/d
 
 These are tradeoffs, not an assertion of competitive balance. The fixed legal seed pack covers all six selected upgrades and three approaches. Cheap construction can become expensive maintenance; durability reduces simultaneous hiring; quiet pressure weakens trap damage; Shelter requires actual posts and makes bait expensive. The paired controls record failures when late construction/material supply is skipped. No upgrade was required by every winning approach. Broader domination/choice-quality conclusions need human play and a larger tuning sample.
 
+The construction/rearm break-even is explicit: Salvaged Springs changes Materials by `rearms − new traps` after selection. In the maintained trap recipes it costs **4, 6 and 7 extra Materials** on `turnips`, `quiet-cellar` and `seed-13`; it is a poor fit for heavily reused floor. A separate legal `quiet-cellar` one-use policy builds **15** discounted traps, never rearms, and wins raid 12 with 20 Box HP, saving **15 Materials** in construction. This establishes a viable niche rather than making every pick equally useful in every setup. The nine main successes have an empty intersection of selected upgrade IDs: no individual upgrade appears in every win. These are finite recipe observations, not proof of global balance.
+
 ## Fungus Tender role contract
 
 Fungus is available **only in Rumor Economy**: MON → FUNGUS on compact controls, **U** on desktop. It costs **4 Loot** before modifiers, has **6 HP**, consumes one shared capacity slot and must be planted on a Lair **between raids**. It never arrives passively in Chapter 1. Failed hiring spends nothing. Ordinary Rats/Goblins retain their statistics.

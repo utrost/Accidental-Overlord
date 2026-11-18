@@ -1,0 +1,2836 @@
+[
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 12,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 458,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 332,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "dry-bedding",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 16,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 669,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 21,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 730,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 702,
+        "heartHp": 20,
+        "loot": 39,
+        "materials": 20,
+        "offers": [
+          "quiet-ledger",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter"
+        ],
+        "rumor": 32,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 894,
+        "heartHp": 20,
+        "loot": 52,
+        "materials": 24,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 41,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 894,
+        "heartHp": 20,
+        "loot": 65,
+        "materials": 28,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 50,
+        "wave": 11
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 585,
+        "heartHp": 20,
+        "loot": 74,
+        "materials": 31,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 57,
+        "wave": 12
+      }
+    ],
+    "actions": 22,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "trap-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 24,
+        "materials": 5,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 28,
+        "materials": 3,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 192,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 11,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 280,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "scout"
+        ],
+        "rumor": 19,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 322,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 1,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 24,
+        "wave": 6
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 959,
+        "heartHp": 20,
+        "loot": 33,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 34,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 601,
+        "heartHp": 20,
+        "loot": 38,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "scout",
+          "fighter"
+        ],
+        "rumor": 43,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 605,
+        "heartHp": 20,
+        "loot": 46,
+        "materials": 2,
+        "offers": [
+          "quiet-ledger",
+          "dry-bedding",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "scout"
+        ],
+        "rumor": 53,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 349,
+        "heartHp": 20,
+        "loot": 47,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 66,
+        "wave": 10
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 923,
+        "heartHp": 20,
+        "loot": 59,
+        "materials": 4,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "inspector",
+          "scout",
+          "scout"
+        ],
+        "rumor": 76,
+        "wave": 11
+      },
+      {
+        "creatures": 1,
+        "elapsedTicks": 1442,
+        "heartHp": 20,
+        "loot": 71,
+        "materials": 4,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 85,
+        "wave": 12
+      }
+    ],
+    "actions": 44,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "guard-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 196,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 15,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 538,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 422,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "dry-bedding",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 530,
+        "heartHp": 20,
+        "loot": 33,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 21,
+        "wave": 7
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 766,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 26,
+        "wave": 8
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 787,
+        "heartHp": 20,
+        "loot": 43,
+        "materials": 21,
+        "offers": [
+          "quiet-ledger",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter"
+        ],
+        "rumor": 33,
+        "wave": 9
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 975,
+        "heartHp": 20,
+        "loot": 56,
+        "materials": 25,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 42,
+        "wave": 10
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 933,
+        "heartHp": 20,
+        "loot": 69,
+        "materials": 29,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 51,
+        "wave": 11
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 885,
+        "heartHp": 20,
+        "loot": 79,
+        "materials": 33,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 59,
+        "wave": 12
+      }
+    ],
+    "actions": 23,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "neglect",
+    "raids": [
+      {
+        "creatures": 0,
+        "elapsedTicks": 1700,
+        "heartHp": 0,
+        "loot": 26,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 0,
+        "wave": 1
+      }
+    ],
+    "actions": 0,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 12,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 9,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 540,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 604,
+        "heartHp": 20,
+        "loot": 23,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 20,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 604,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 866,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 21,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 35,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 655,
+        "heartHp": 20,
+        "loot": 39,
+        "materials": 23,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 43,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 715,
+        "heartHp": 20,
+        "loot": 44,
+        "materials": 25,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 52,
+        "wave": 11
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 1105,
+        "heartHp": 20,
+        "loot": 57,
+        "materials": 29,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 63,
+        "wave": 12
+      }
+    ],
+    "actions": 23,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "trap-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 24,
+        "materials": 5,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 28,
+        "materials": 3,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 280,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout"
+        ],
+        "rumor": 9,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 380,
+        "heartHp": 20,
+        "loot": 44,
+        "materials": 3,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 19,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 553,
+        "heartHp": 20,
+        "loot": 41,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 28,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 656,
+        "heartHp": 20,
+        "loot": 44,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 35,
+        "wave": 8
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 852,
+        "heartHp": 20,
+        "loot": 60,
+        "materials": 5,
+        "offers": [
+          "guarded-burrow",
+          "stout-defenders",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 45,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 508,
+        "heartHp": 20,
+        "loot": 68,
+        "materials": 4,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 56,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 345,
+        "heartHp": 20,
+        "loot": 72,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "inspector",
+          "scout",
+          "inspector"
+        ],
+        "rumor": 68,
+        "wave": 11
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 882,
+        "heartHp": 20,
+        "loot": 76,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 78,
+        "wave": 12
+      }
+    ],
+    "actions": 39,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "guard-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 196,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 15,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 386,
+        "heartHp": 20,
+        "loot": 26,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 10,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 522,
+        "heartHp": 20,
+        "loot": 38,
+        "materials": 20,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 16,
+        "wave": 6
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 474,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 23,
+        "wave": 7
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 695,
+        "heartHp": 20,
+        "loot": 46,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 30,
+        "wave": 8
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 767,
+        "heartHp": 20,
+        "loot": 56,
+        "materials": 21,
+        "offers": [
+          "dry-bedding",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 39,
+        "wave": 9
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 689,
+        "heartHp": 20,
+        "loot": 69,
+        "materials": 25,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 49,
+        "wave": 10
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 1009,
+        "heartHp": 20,
+        "loot": 82,
+        "materials": 29,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 62,
+        "wave": 11
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 1177,
+        "heartHp": 20,
+        "loot": 88,
+        "materials": 32,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 72,
+        "wave": 12
+      }
+    ],
+    "actions": 23,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "neglect",
+    "raids": [
+      {
+        "creatures": 0,
+        "elapsedTicks": 1700,
+        "heartHp": 0,
+        "loot": 26,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 0,
+        "wave": 1
+      }
+    ],
+    "actions": 0,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "seed-13",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 12,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 416,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 11,
+        "wave": 5
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 332,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 18,
+        "offers": [
+          "stout-defenders",
+          "salvaged-springs",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 540,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 19,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 654,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 743,
+        "heartHp": 20,
+        "loot": 50,
+        "materials": 19,
+        "offers": [
+          "salvaged-springs",
+          "dry-bedding",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 33,
+        "wave": 9
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 884,
+        "heartHp": 20,
+        "loot": 63,
+        "materials": 23,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 42,
+        "wave": 10
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 648,
+        "heartHp": 20,
+        "loot": 68,
+        "materials": 25,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 49,
+        "wave": 11
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 836,
+        "heartHp": 20,
+        "loot": 85,
+        "materials": 30,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 59,
+        "wave": 12
+      }
+    ],
+    "actions": 22,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "seed-13",
+    "approach": "trap-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 24,
+        "materials": 5,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 28,
+        "materials": 3,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 391,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 8,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 33,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 14,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 245,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 2,
+        "offers": [
+          "dry-bedding",
+          "stout-defenders",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 19,
+        "wave": 6
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 555,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 26,
+        "wave": 7
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 546,
+        "heartHp": 20,
+        "loot": 43,
+        "materials": 4,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "scout",
+          "inspector"
+        ],
+        "rumor": 36,
+        "wave": 8
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 626,
+        "heartHp": 20,
+        "loot": 51,
+        "materials": 2,
+        "offers": [
+          "stout-defenders",
+          "guarded-burrow",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "scout",
+          "fighter"
+        ],
+        "rumor": 44,
+        "wave": 9
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 1318,
+        "heartHp": 20,
+        "loot": 63,
+        "materials": 3,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 50,
+        "wave": 10
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 1517,
+        "heartHp": 20,
+        "loot": 58,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 54,
+        "wave": 11
+      },
+      {
+        "creatures": 7,
+        "elapsedTicks": 391,
+        "heartHp": 20,
+        "loot": 47,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 65,
+        "wave": 12
+      }
+    ],
+    "actions": 45,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "seed-13",
+    "approach": "guard-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 196,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 15,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 554,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 387,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 19,
+        "offers": [
+          "stout-defenders",
+          "salvaged-springs",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 568,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 19,
+        "wave": 7
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 620,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 648,
+        "heartHp": 20,
+        "loot": 47,
+        "materials": 22,
+        "offers": [
+          "salvaged-springs",
+          "stout-defenders",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 33,
+        "wave": 9
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 1166,
+        "heartHp": 20,
+        "loot": 56,
+        "materials": 25,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 41,
+        "wave": 10
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 1203,
+        "heartHp": 20,
+        "loot": 61,
+        "materials": 27,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 48,
+        "wave": 11
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 794,
+        "heartHp": 20,
+        "loot": 75,
+        "materials": 32,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 58,
+        "wave": 12
+      }
+    ],
+    "actions": 23,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": true,
+    "supportPlacement": "normal",
+    "seed": "seed-13",
+    "approach": "neglect",
+    "raids": [
+      {
+        "creatures": 0,
+        "elapsedTicks": 1700,
+        "heartHp": 0,
+        "loot": 26,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 0,
+        "wave": 1
+      }
+    ],
+    "actions": 0,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": false,
+    "supportPlacement": "normal",
+    "seed": "quiet-cellar",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 12,
+        "materials": 12,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 13,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 18,
+        "materials": 15,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 6,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 19,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 9,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 540,
+        "heartHp": 20,
+        "loot": 31,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 604,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 20,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 20,
+        "wave": 7
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 604,
+        "heartHp": 20,
+        "loot": 27,
+        "materials": 21,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 866,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 25,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "stout-defenders"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 35,
+        "wave": 9
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 1405,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 26,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 43,
+        "wave": 10
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 1041,
+        "heartHp": 20,
+        "loot": 29,
+        "materials": 27,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 54,
+        "wave": 11
+      },
+      {
+        "creatures": 0,
+        "elapsedTicks": 2133,
+        "heartHp": 0,
+        "loot": 27,
+        "materials": 27,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 63,
+        "wave": 12
+      }
+    ],
+    "actions": 21,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": false,
+    "supportPlacement": "normal",
+    "seed": "turnips",
+    "approach": "trap-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 7,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 24,
+        "materials": 5,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 112,
+        "heartHp": 20,
+        "loot": 28,
+        "materials": 3,
+        "offers": [
+          "sharp-scrap",
+          "quiet-ledger",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 192,
+        "heartHp": 20,
+        "loot": 32,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 11,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 280,
+        "heartHp": 20,
+        "loot": 36,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "scout"
+        ],
+        "rumor": 19,
+        "wave": 5
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 322,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 1,
+        "offers": [
+          "salvaged-springs",
+          "guarded-burrow",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 24,
+        "wave": 6
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 959,
+        "heartHp": 20,
+        "loot": 41,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 30,
+        "wave": 7
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 877,
+        "heartHp": 20,
+        "loot": 45,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "scout",
+          "scout",
+          "fighter"
+        ],
+        "rumor": 38,
+        "wave": 8
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 639,
+        "heartHp": 20,
+        "loot": 51,
+        "materials": 2,
+        "offers": [
+          "quiet-ledger",
+          "dry-bedding",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "scout"
+        ],
+        "rumor": 48,
+        "wave": 9
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 349,
+        "heartHp": 20,
+        "loot": 52,
+        "materials": 1,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 61,
+        "wave": 10
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 391,
+        "heartHp": 20,
+        "loot": 53,
+        "materials": 2,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "inspector",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 74,
+        "wave": 11
+      },
+      {
+        "creatures": 0,
+        "elapsedTicks": 1382,
+        "heartHp": 0,
+        "loot": 56,
+        "materials": 0,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "scout",
+          "fighter",
+          "scout"
+        ],
+        "rumor": 76,
+        "wave": 12
+      }
+    ],
+    "actions": 31,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": false,
+    "supportPlacement": "normal",
+    "seed": "seed-13",
+    "approach": "guard-investment",
+    "raids": [
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 13,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 2,
+        "wave": 1
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 265,
+        "heartHp": 20,
+        "loot": 17,
+        "materials": 14,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 2
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 196,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 15,
+        "offers": [
+          "guarded-burrow",
+          "salvaged-springs",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 5,
+        "wave": 3
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 433,
+        "heartHp": 20,
+        "loot": 22,
+        "materials": 16,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 7,
+        "wave": 4
+      },
+      {
+        "creatures": 5,
+        "elapsedTicks": 554,
+        "heartHp": 20,
+        "loot": 30,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 12,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 387,
+        "heartHp": 20,
+        "loot": 34,
+        "materials": 19,
+        "offers": [
+          "stout-defenders",
+          "salvaged-springs",
+          "dry-bedding"
+        ],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 568,
+        "heartHp": 20,
+        "loot": 35,
+        "materials": 20,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 19,
+        "wave": 7
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 620,
+        "heartHp": 20,
+        "loot": 40,
+        "materials": 22,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 25,
+        "wave": 8
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 648,
+        "heartHp": 20,
+        "loot": 53,
+        "materials": 26,
+        "offers": [
+          "salvaged-springs",
+          "stout-defenders",
+          "quiet-ledger"
+        ],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 33,
+        "wave": 9
+      },
+      {
+        "creatures": 2,
+        "elapsedTicks": 1125,
+        "heartHp": 20,
+        "loot": 61,
+        "materials": 28,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 42,
+        "wave": 10
+      },
+      {
+        "creatures": 0,
+        "elapsedTicks": 1879,
+        "heartHp": 0,
+        "loot": 61,
+        "materials": 28,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 47,
+        "wave": 11
+      }
+    ],
+    "actions": 17,
+    "finalPhase": "game-over"
+  },
+  {
+    "adapt": false,
+    "supportPlacement": "near",
+    "seed": "seed-0",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 4,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 15,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 1
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "dry-bedding",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 20,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 8,
+        "wave": 4
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 290,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 21,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 11,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 332,
+        "heartHp": 20,
+        "loot": 33,
+        "materials": 23,
+        "offers": [
+          "quiet-ledger",
+          "stout-defenders",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 536,
+        "heartHp": 20,
+        "loot": 37,
+        "materials": 24,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 19,
+        "wave": 7
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 369,
+        "heartHp": 20,
+        "loot": 53,
+        "materials": 28,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 27,
+        "wave": 8
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 369,
+        "heartHp": 20,
+        "loot": 69,
+        "materials": 32,
+        "offers": [
+          "quiet-ledger",
+          "salvaged-springs",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 35,
+        "wave": 9
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 369,
+        "heartHp": 20,
+        "loot": 85,
+        "materials": 36,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 43,
+        "wave": 10
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 443,
+        "heartHp": 20,
+        "loot": 89,
+        "materials": 37,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 48,
+        "wave": 11
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 411,
+        "heartHp": 20,
+        "loot": 97,
+        "materials": 39,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "fighter"
+        ],
+        "rumor": 54,
+        "wave": 12
+      }
+    ],
+    "actions": 11,
+    "finalPhase": "run-won"
+  },
+  {
+    "adapt": false,
+    "supportPlacement": "far",
+    "seed": "seed-0",
+    "approach": "supported-defenders",
+    "raids": [
+      {
+        "creatures": 4,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 15,
+        "materials": 17,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 3,
+        "wave": 1
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 117,
+        "heartHp": 20,
+        "loot": 16,
+        "materials": 18,
+        "offers": [],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 4,
+        "wave": 2
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 122,
+        "heartHp": 20,
+        "loot": 20,
+        "materials": 19,
+        "offers": [
+          "sharp-scrap",
+          "dry-bedding",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter"
+        ],
+        "rumor": 6,
+        "wave": 3
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 21,
+        "materials": 20,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 8,
+        "wave": 4
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 231,
+        "heartHp": 20,
+        "loot": 25,
+        "materials": 21,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 11,
+        "wave": 5
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 159,
+        "heartHp": 20,
+        "loot": 33,
+        "materials": 23,
+        "offers": [
+          "quiet-ledger",
+          "stout-defenders",
+          "salvaged-springs"
+        ],
+        "party": [
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 15,
+        "wave": 6
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 285,
+        "heartHp": 20,
+        "loot": 45,
+        "materials": 26,
+        "offers": [],
+        "party": [
+          "fighter",
+          "fighter",
+          "fighter"
+        ],
+        "rumor": 21,
+        "wave": 7
+      },
+      {
+        "creatures": 4,
+        "elapsedTicks": 369,
+        "heartHp": 20,
+        "loot": 61,
+        "materials": 30,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 29,
+        "wave": 8
+      },
+      {
+        "creatures": 3,
+        "elapsedTicks": 621,
+        "heartHp": 20,
+        "loot": 77,
+        "materials": 34,
+        "offers": [
+          "quiet-ledger",
+          "salvaged-springs",
+          "guarded-burrow"
+        ],
+        "party": [
+          "fighter",
+          "fighter",
+          "inspector",
+          "inspector"
+        ],
+        "rumor": 37,
+        "wave": 9
+      },
+      {
+        "creatures": 0,
+        "elapsedTicks": 2401,
+        "heartHp": 0,
+        "loot": 77,
+        "materials": 34,
+        "offers": [],
+        "party": [
+          "fighter",
+          "inspector",
+          "fighter",
+          "inspector"
+        ],
+        "rumor": 44,
+        "wave": 10
+      }
+    ],
+    "actions": 11,
+    "finalPhase": "game-over"
+  }
+]

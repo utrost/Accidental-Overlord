@@ -1,0 +1,42 @@
+{
+  "testedAt": "2026-11-18T15:17:33.613168+00:00",
+  "build": {
+    "dirty": false,
+    "revision": "e9b014e3d099692453d00ac59ffaeecf77d6cebd",
+    "sourceDate": "2026-11-18T15:06:18.000Z"
+  },
+  "artifactId": "d8f7fe09d97e080c5e27140ec913daa05f83d1319868f5f2e76535a8f316ab51",
+  "reducedMotion": false,
+  "realTime": true,
+  "humanEvidence": false,
+  "deviceEvidence": false,
+  "checks": [
+    "320x568: seed setup fits; invalid seed/Space/Enter protected",
+    "390x844: seed setup fits; invalid seed/Space/Enter protected",
+    "844x390: seed setup fits; invalid seed/Space/Enter protected",
+    "1440x900: seed setup fits; invalid seed/Space/Enter protected",
+    "Copyable seed is read-only and keyboard input cannot alter the run",
+    "Fungus hiring reachable in MON; normal mission lock checked after reset",
+    "Live milestone choice fits four viewports; Tab focus remains trapped",
+    "Native healer inspection shows actual support during combat",
+    "Normal missions cannot select Fungus with tray or keyboard"
+  ],
+  "nativeRuns": 1,
+  "nativeRaids": 12,
+  "nativeActions": 22,
+  "captures": [
+    "setup-320x568.png",
+    "setup-390x844.png",
+    "setup-844x390.png",
+    "setup-1440x900.png",
+    "choices-320x568.png",
+    "choices-390x844.png",
+    "choices-844x390.png",
+    "choices-1440x900.png",
+    "choices-00-turnips-supported-defenders-3.png",
+    "choices-00-turnips-supported-defenders-6.png",
+    "fungus-live-inspection.png",
+    "choices-00-turnips-supported-defenders-9.png",
+    "result-00-turnips-supported-defenders.png"
+  ]
+}
