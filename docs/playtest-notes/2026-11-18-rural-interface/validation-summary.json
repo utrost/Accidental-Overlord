@@ -1,0 +1,23 @@
+{
+  "sourceRevision": "550f92e9eec1d59a794e86e96216d651ee8bd301",
+  "artifactId": "968495471ac93c28c1e9fd1e296f3ed8eee6d3c892c2f4a8d8151ac87007b1a8",
+  "tests": 585,
+  "testFiles": 88,
+  "releaseTests": 8,
+  "normalBrowserChecks": 65,
+  "reducedBrowserChecks": 43,
+  "interfaceChecksPerMode": 12,
+  "interfaceResetCyclesPerMode": 8,
+  "nativeStrategies": 23,
+  "nativeCommands": 247,
+  "nativeWaves": 112,
+  "fullStrategyTranscriptsUnchanged": true,
+  "pairedRuleFixtureStates": 14,
+  "integratedNativeStarts": 28,
+  "integratedTimedMotionSequences": 7,
+  "integratedResetCycles": 8,
+  "physicalDevice": false,
+  "humanEvidence": false,
+  "publicDeployment": false,
+  "preview": "http://127.0.0.1:5194/overlord/"
+}
