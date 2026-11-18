@@ -33,4 +33,6 @@ Retain the tested local artifact, then deploy the same bytes to the existing tar
 
 ## Later work
 
-[#35](https://github.com/utrost/Accidental-Overlord/issues/35) consolidates connected-room calculations after the current behavior is stable. New chapters, persistence, procedural maps, deeper bureaucracy, and 100-wave modes require separate scope/design and player evidence. They are not hidden requirements of this local P2 pass.
+[#35](https://github.com/utrost/Accidental-Overlord/issues/35) is implemented: connected-room capacity, pressure, attraction, messages, inspection, and previews share deterministic grouping and preserve tuning. [Refactor validation](playtest-notes/2026-11-18-room-group-consolidation.md).
+
+New chapters, persistence, procedural maps, deeper bureaucracy, and 100-wave modes require separate scope/design and player evidence. They are not hidden requirements of this local P2 pass.

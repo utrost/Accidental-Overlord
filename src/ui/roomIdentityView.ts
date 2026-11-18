@@ -1,6 +1,6 @@
 import { getRatCapacity, type GridPoint } from '../gameLogic';
 import { roomDefinitions } from '../content/rooms';
-import { getConnectedRoomGroup } from '../simulation/roomGroups';
+import { getConnectedRoomGroup, getRoomGroupBonus } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
 import type { TileFocusView } from './tileFocusView';
 
@@ -13,7 +13,7 @@ export function createRoomIdentityFocusView(state: GameState, point: GridPoint):
 
   if (group.room === 'treasury') {
     const baseRumor = group.size * (roomDefinitions.treasury.effects.waveRumor ?? 0);
-    const vaultBonus = group.size >= 2 ? 1 : 0;
+    const vaultBonus = getRoomGroupBonus(group.size);
     const pressureText = vaultBonus > 0
       ? `+${baseRumor} base Rumor +${vaultBonus} connected-vault pressure`
       : `+${baseRumor} Rumor`;
@@ -26,7 +26,7 @@ export function createRoomIdentityFocusView(state: GameState, point: GridPoint):
   const occupiedBeds = group.tiles.filter(tile => state.creatures.some(creature => creature.row === tile.row && creature.col === tile.col)).length;
   const openBeds = group.size - occupiedBeds;
   const baseCapacity = group.size * (roomDefinitions.lair.effects.ratCapacity ?? 0);
-  const connectedBonus = group.size >= 2 ? 1 : 0;
+  const connectedBonus = getRoomGroupBonus(group.size);
   return {
     message: `Lair burrow: ${group.size} connected ${pluralize('tile', group.size)}, ${entranceText}; beds ${occupiedBeds} occupied / ${openBeds} open; +${baseCapacity} base rat capacity +${connectedBonus} connected-burrow bonus; total rat capacity ${getRatCapacity(state.rooms)}. Rats and goblins treat this footprint as one habitat.`,
     highlightColor: 0x9bd78e,

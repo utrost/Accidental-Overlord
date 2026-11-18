@@ -1,5 +1,6 @@
 import type { MissionUnlockedAction } from './missions';
 import { recordLessonCommand } from './lessonGoals';
+import { getConnectedRoomGroup, getRoomGroupBonus } from './roomGroups';
 import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
@@ -134,42 +135,18 @@ function createCreaturePlacedMessage(creature: CreatureState, assignmentReason: 
 
 function createRoomBuiltMessage(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions, materialCost: number): string {
   const definition = roomDefinitions[room];
+  const clusterSize = getConnectedRoomGroup(state.rooms, { row, col })!.size;
+  const footprintBonus = getRoomGroupBonus(clusterSize);
   if (room === 'lair') {
-    const clusterSize = getConnectedRoomSize(state, row, col, room);
-    const clusterText = clusterSize >= 2 ? ` Connected Lair footprint: ${clusterSize} tiles; +1 capacity bonus.` : ' Connect Lairs for a +1 footprint capacity bonus.';
+    const clusterText = footprintBonus > 0 ? ` Connected Lair footprint: ${clusterSize} tiles; +${footprintBonus} capacity bonus.` : ' Connect Lairs for a +1 footprint capacity bonus.';
     return `${definition.label} tile built. -${materialCost} materials. Rat capacity now ${getRatCapacity(state.rooms)}.${clusterText}`;
   }
   if (room !== 'treasury') return `${definition.label} tile built. -${materialCost} materials.`;
 
-  const clusterSize = getConnectedRoomSize(state, row, col, room);
   const clusterLabel = clusterSize === 1 ? '1 tile' : `${clusterSize} connected tiles`;
   const baseRumor = clusterSize * (roomDefinitions.treasury.effects.waveRumor ?? 0);
-  const vaultBonus = clusterSize >= 2 ? 1 : 0;
-  const bonusText = vaultBonus > 0 ? ` (+${vaultBonus} vault pressure bonus)` : '';
-  return `${definition.label} tile built. -${materialCost} materials. Vault cluster: ${clusterLabel}; +${baseRumor + vaultBonus} Rumor pressure at wave start${bonusText} and ${state.resources.loot} Loot at risk.`;
-}
-
-function getConnectedRoomSize(state: GameState, row: number, col: number, room: keyof typeof roomDefinitions): number {
-  const visited = new Set<string>();
-  const pending = [{ row, col }];
-  let count = 0;
-
-  while (pending.length > 0) {
-    const current = pending.pop()!;
-    const key = `${current.row},${current.col}`;
-    if (visited.has(key)) continue;
-    visited.add(key);
-    if (state.rooms[current.row]?.[current.col] !== room) continue;
-    count += 1;
-    pending.push(
-      { row: current.row - 1, col: current.col },
-      { row: current.row + 1, col: current.col },
-      { row: current.row, col: current.col - 1 },
-      { row: current.row, col: current.col + 1 },
-    );
-  }
-
-  return count;
+  const bonusText = footprintBonus > 0 ? ` (+${footprintBonus} vault pressure bonus)` : '';
+  return `${definition.label} tile built. -${materialCost} materials. Vault cluster: ${clusterLabel}; +${baseRumor + footprintBonus} Rumor pressure at wave start${bonusText} and ${state.resources.loot} Loot at risk.`;
 }
 
 function success(message: string, placedCreature?: CreatureState): CommandResult {

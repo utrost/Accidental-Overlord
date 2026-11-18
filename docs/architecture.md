@@ -20,7 +20,9 @@ Events describe effects, including damage amount/location, movement, theft, cita
 
 `missions.ts` owns all seven scenario contracts. `scenarioLayouts.ts` dispatches each declared layout key to a fresh authored grid. `wavePlanning.ts` is shared by preview and execution, adding bounded `rumorPressure.ts` only after fixed teaching waves. `objectives.ts`, `entityRules.ts`, and `pathfinding.ts` share role-reachable routes. Door/Seal validation preserves an entry-to-Box path with every Door closed; active heroes cannot be stranded by new Doors.
 
-`guardZoneAssignment.ts` is shared by direct and passive stationing. Previews claim arrival beds and assignments consistently with actual arrivals. Content stats and costs live in `src/content/`. Connected-room grouping is still duplicated in some calculations; [#35](https://github.com/utrost/Accidental-Overlord/issues/35) is a separate P3 refactor, not an unannounced tuning change.
+`guardZoneAssignment.ts` is shared by direct and passive stationing. Previews claim arrival beds and assignments consistently with actual arrivals. Content stats and costs live in `src/content/`.
+
+`roomGroups.ts` owns the single orthogonal, same-kind flood fill and the one-point bonus for each footprint of at least two tiles. Deterministic groups and sorted tile lists feed capacity, wave Rumor, attraction, construction messages, inspection, and nonmutating placement previews. A joining tile counts each neighboring group once. Joining already bonused groups retains one bonus for the resulting footprint; it does not add another bonus for every extension. Queries derive fresh results from the supplied grid, with no mutable cache or runtime import of `gameLogic.ts`. [#35 validation](playtest-notes/2026-11-18-room-group-consolidation.md) records the unchanged tuning and legal recipe transcripts.
 
 ## Presentation lifetimes
 

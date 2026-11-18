@@ -1,0 +1,18 @@
+# Connected-room consolidation — 2026-11-18
+
+[Issue #35](https://github.com/utrost/Accidental-Overlord/issues/35) replaces the independent flood fills in `gameLogic.ts`, `commands.ts`, `monsterAttraction.ts`, and `roomGroups.ts` with one implementation in `roomGroups.ts`. Capacity, wave Rumor, attraction, build messages, inspection, and placement previews share orthogonal same-kind groups and one bonus per footprint of at least two tiles. Group order and tile order are deterministic by row/column. Queries use the supplied grid, avoid a runtime dependency on `gameLogic.ts`, and retain no stale cache between edits.
+
+Tuning is unchanged: an isolated tile has no footprint bonus; a connected group of two or more has one. Joining multiple bonused groups collapses their bonuses into one. For example, joining three two-tile Lairs reduces total capacity from 11 to 10, and the equivalent Treasury layout reduces wave pressure from 9 to 8. Existing inhabitants are not removed by this refactor. Preview text now describes the resulting footprint's bonus instead of claiming every extension unlocks another bonus.
+
+## Validation
+
+- Characterization tests cover both room kinds on isolated, extended, joining, two-group bridge, three-group bridge, and bottom-right edge/diagonal layouts. Preview queries do not mutate state; build messages, inspection, capacity, attraction, and pressure agree after placement.
+- Shared-query tests cover mixed adjacent kinds, deterministic ordering, repeated contact with the same group, empty/uneven grids, and invalid or occupied preview cells. New enumeration tests failed before implementation; all existing-gameplay characterization cases already passed before the refactor.
+- All 17 legal recipe transcripts across 86 waves match exactly before and after, including construction messages, commands, per-wave summaries, and endings. The [comparison record](2026-11-18-room-groups/recipe-comparison.json) ignores only outer revision/dirty metadata, not gameplay transcript fields.
+- `npm run check` passes 561 Vitest tests across 79 files, 8 Python release tests, documentation checks, TypeScript, and the production build. The existing Phaser bundle-size warning remains.
+
+The [local browser smoke check](2026-11-18-room-groups/browser-smoke.json) passes 42 checks in Firefox 159.0 Canvas with emulated touch, including all mission selectors/endings, responsive layouts, input, and reset cleanup. It explicitly skips a new full native challenge replay; before/after recipe equality above is renderer-free evidence.
+
+An additional [12 browser fixture checks](2026-11-18-room-groups/results.json) compare both room kinds at 390×844 and 1440×900: two-group bridges, three-group bridges, and touching the same group on three sides. Each injects the initial room layout and budget, checks its preview, places the joining tile with a native map click, then checks inspection, total capacity, attraction, and pressure. The record hashes the tested source files. Representative captures: [phone Lair](2026-11-18-room-groups/lair-390x844.png) and [desktop Treasury](2026-11-18-room-groups/treasury-1440x900.png). These fixtures are not legal balance recipes.
+
+The browser results describe the working development build; their revision field identifies its base commit, not a clean release artifact. This is not physical-phone or fresh-player evidence and does not replace the retained clean P2 artifact at port 5194. Public/Alice deployment remains deferred. GitHub Actions was last unable to start because of the account billing/spending restriction; no remote-CI success is claimed here.
