@@ -12,6 +12,8 @@ A run ends after **12 completed raids**, or when the Box reaches zero HP. Termin
 
 The descriptor contains independent `parties`, `upgrades` and reserved `events` seed domains. Draws are keyed by ordinal instead of consuming a shared mutable generator. Inspecting, resizing or reopening a card cannot reroll anything. The complete party is committed at raid start. Reproduction requires the same **version, seed and command/choice schedule**; seed alone does not fix a player's build, timing or outcome. There is no save/resume or cross-version migration in this milestone.
 
+A future checkpoint must retain the owned map/overlays, resources, phase/wave, hero spawn counters, live units with HP/cooldowns/support budgets, lesson/stat progress, descriptor seed/version/layout/domain seeds, chosen/claimed/pending upgrades and committed party. It must also retain the fixed runtime accumulator/ticks, remaining spawn sequence, entity-ID counters and pending rule events. Resume establishes a fresh wall-clock origin. Phaser objects, DOM focus, gestures and camera animation are presentation, not a checkpoint. Unknown content versions require explicit rejection or a tested migration; seed alone cannot restore an interrupted raid.
+
 ## Party budget and counterplay
 
 Before raid `w`, compute current Rumor plus connected Treasury pressure and active upgrade pressure, clamped at zero. Party size is capped at **5**:
@@ -26,7 +28,7 @@ Counterplay includes watching the actual party, guarding specialist escape paths
 
 ## Upgrade pool
 
-All six core upgrades are eligible at each milestone until chosen. Each can be chosen **once per run**. Effects combine additively through shared effective-rule queries; they never mutate global content. Discounts and damage have a minimum of one; capacity has a minimum of one. Existing occupants remain when capacity falls, but no hiring or arrivals may exceed the new limit. Durability grants its current-HP increase once, and new recruits/arrivals use the effective maximum.
+All six core upgrades are eligible at each milestone until chosen. Each can be chosen **once per run**. Choices have no immediate purchase price; their listed drawbacks change subsequent rules. Typed numeric effects and the card text share the same content tuning. Effects combine additively through shared effective-rule queries; they never mutate global content. Discounts and damage have a minimum of one; capacity has a minimum of one. Existing occupants remain when capacity falls, but no hiring or arrivals may exceed the new limit. Durability grants its current-HP increase once, and new recruits/arrivals use the effective maximum.
 
 | Upgrade | Benefit | Drawback |
 |---|---|---|
