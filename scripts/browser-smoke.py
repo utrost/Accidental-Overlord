@@ -641,6 +641,9 @@ def run(args):
                     and (mission_id != 'root-cellar-allegedly' or run['recipe']['id'] == 'staged-defense')))
             if args.all_recipes:
                 selected = [run for run in data['runs'] if run['summaries']]
+            if args.recipe_id:
+                selected = [run for run in data['runs'] if run['recipe']['id'] == args.recipe_id and run['summaries']]
+                assert len(selected) == 1, 'Unknown or empty recipe: ' + args.recipe_id
             resize(390, 844)
             native_runs = []
             mode_for = {'dig': ('build', 'DIG'), 'seal': ('build', 'SEAL'), 'place-door': ('build', 'DOOR'), 'place-trap': ('build', 'TRAP'), 'rearm-trap': ('build', 'TRAP'), 'place-guard-zone': ('build', 'GUARD'), 'place-creature': ('monsters', 'RAT')}
@@ -780,6 +783,7 @@ def main():
     parser.add_argument('--replay-file')
     parser.add_argument('--reduced-motion', action='store_true')
     parser.add_argument('--all-recipes', action='store_true', help='Replay every generated success and comparison-control recipe, including actual defeats and optional-goal misses')
+    parser.add_argument('--recipe-id', help='Replay one named generated recipe for a focused diagnosis; overrides the default/all selection')
     parser.add_argument('--touch-input', action='store_true', help='Enable Firefox testing touch capabilities and native single/multi-finger gesture cases')
     parser.add_argument('--real-time', action='store_true', help='Replay native strategies with normal browser time; never advances the replay clock manually')
     parser.add_argument('--output', default='.tmp/browser-smoke')

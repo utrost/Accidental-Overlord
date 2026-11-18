@@ -23,7 +23,7 @@ export type PlaytestRecipeRun = {
   lesson?: LessonGoalView;
 };
 
-export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7, frameSeconds = 0.35): PlaytestRecipeRun {
+export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxWaves ?? 7, frameSeconds = 0.35, settleSeconds = PLAYTEST_SETTLE_SECONDS): PlaytestRecipeRun {
   const mission = recipe.missionId ? getMission(recipe.missionId) : rootCellarAllegedlyMission;
   if (!mission) throw new Error(`Unknown playtest mission ${recipe.missionId}`);
   const state = createPlaytestState(recipe);
@@ -44,7 +44,7 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
   const execute = (command: PlacementCommand) => {
     const result = applyUnlockedGameCommand(state, command, resolveRunUnlockedActions(mission, state), { entityId: `recipe-rat-${nextCreatureId++}` });
     commands.push({ wave: state.wave, command: structuredClone(command), result: structuredClone(result) });
-    if (result.ok) advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    if (result.ok) advanceRuntime(state, createRuntimeClock(), settleSeconds, runtimeOptionsForMission(mission));
     return result;
   };
   const setupResults = recipe.setup(state, execute);
@@ -53,11 +53,11 @@ export function runPlaytestRecipe(recipe: PlaytestRecipe, maxWaves = recipe.maxW
 
   for (let index = 0; index < Math.min(maxWaves, mission.winCondition.wavesRequired) && state.phase !== 'game-over' && state.phase !== 'run-won'; index += 1) {
     // Let cooldowns settle and assigned defenders return home before each wave.
-    advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    advanceRuntime(state, createRuntimeClock(), settleSeconds, runtimeOptionsForMission(mission));
     const summary = runPlaytestWave(state, Math.ceil(56 / frameSeconds), mission, frameSeconds);
     summaries.push(summary);
     if (isTerminalPhase(summary.phase) || summary.phase === 'wave-active') break;
-    advanceRuntime(state, createRuntimeClock(), PLAYTEST_SETTLE_SECONDS, runtimeOptionsForMission(mission));
+    advanceRuntime(state, createRuntimeClock(), settleSeconds, runtimeOptionsForMission(mission));
     const results = recipe.afterWave?.(state, summary.wave, execute) ?? [];
     if (results.length > 0) afterWaveResults[summary.wave] = results;
   }

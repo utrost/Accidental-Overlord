@@ -76,6 +76,7 @@ def main():
         frame = browser.element('#app'); browser.frame(frame)
         smoke.wait_for(lambda: browser.js('return !!window.Phaser'))
         smoke.wait_for(lambda: browser.js('window.s='+smoke.SCENE+';return !!s?.hud'))
+        browser.js("window.proofErrors=[];addEventListener('error',e=>proofErrors.push(e.message));addEventListener('unhandledrejection',e=>proofErrors.push(String(e.reason)))")
         build = browser.js("return fetch('release-manifest.json').then(r=>r.json())")
         revision = browser.js("return document.querySelector('meta[name=overlord-revision]').content")
         assert revision == build['build']['revision'] and not build['build']['dirty']
@@ -123,6 +124,25 @@ def main():
                     browser.js("s.state.phase='run-won';s.game.loop.wake()")
                     time.sleep(.9);browser.js('s.game.loop.sleep()');step(0)
                     assert browser.js('return s.entities.effects.size')==0
+        # Scene restart also recreates presentation/input, unlike a selected-mission reset.
+        # Compare a stable selector baseline to catch leaked global handlers/cameras/objects.
+        restarts=[]
+        for _ in range(13):
+            browser.js('s.game.loop.wake();s.scene.restart()')
+            smoke.wait_for(lambda:browser.js("return s.state.wave===0&&s.interaction.titleOverlayVisible&&!!document.querySelector('.game-modal')"))
+            restarts.append(browser.js("""return {
+              children:s.children.length,cameras:s.cameras.cameras.length,pointers:s.input.manager.pointers.length,
+              down:s.input.listenerCount('pointerdown'),move:s.input.listenerCount('pointermove'),
+              up:s.input.listenerCount('pointerup'),outside:s.input.listenerCount('pointerupoutside'),
+              visible:s.game.events.listenerCount('visible'),resume:s.game.events.listenerCount('resume'),
+              blur:s.game.events.listenerCount('blur'),resize:s.scale.listenerCount('resize'),
+              entityObjects:s.entities.objectCount,tweens:s.tweens.getTweens().length,
+              modals:document.querySelectorAll('.game-modal').length
+            }"""))
+        assert all(sample==restarts[0] for sample in restarts),restarts
+        assert restarts[0]['cameras']==2 and restarts[0]['pointers']==3 and restarts[0]['modals']==1,restarts[0]
+        assert restarts[0]['entityObjects']==0 and restarts[0]['tweens']==0,restarts[0]
+        errors=browser.js('return proofErrors');assert not errors,errors
         (output/'feedback-proof.json').write_text(json.dumps({
             'capturedAt':datetime.now(timezone.utc).isoformat(),'appUrl':args.app_url,
             'revision':revision,'artifactId':build['artifactId'],'dirty':False,
@@ -130,6 +150,7 @@ def main():
             'deviceEvidence':False,'humanEvidence':False,'balanceEvidence':False,
             'reducedMotion':args.reduced_motion,'browser':browser.capabilities['browserName'],
             'browserVersion':browser.capabilities['browserVersion'],'captures':captures,
+            'restartBaseline':restarts[0],'subsequentRestarts':restarts[1:],'runtimeErrors':errors,
         },indent=2)+'\n')
         print(f'Captured {len(captures)} feedback states; event, HP, escape, bed and effect-lifetime assertions passed')
     finally:

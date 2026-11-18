@@ -56,6 +56,16 @@ describe('legal player balance replays', () => {
     }
   });
 
+  it.each([3.07, 3.3])('keeps recipe outcomes stable with %s-second preparation waits', seconds => {
+    for (const recipe of playtestRecipes) {
+      const replay = runPlaytestRecipe(recipe, recipe.maxWaves ?? 7, 1 / 60, seconds);
+      const baseline = find(recipe.id);
+      const outcomes = (run: typeof replay) => run.summaries.map(({ eventTypes: _events, ...summary }) => summary);
+      expect(outcomes(replay), recipe.id).toEqual(outcomes(baseline));
+      expect(replay.commands, recipe.id).toEqual(baseline.commands);
+    }
+  });
+
   it('records the simulation contract and command transcripts in the generated report', () => {
     const report = createPlaytestMarkdownReport(runs);
     expect(report).toContain('1/60');
