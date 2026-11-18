@@ -1,5 +1,6 @@
 import { creatureDefinitions } from '../content/creatures';
-import { getGuardZoneForPoint, getRatCapacity, type GridPoint, type RoomGrid, type RoomKind } from '../gameLogic';
+import { getGuardZoneForPoint, getRatCapacity, type GridPoint } from '../gameLogic';
+import { getConnectedRoomFootprintBonus } from './roomGroups';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import type { SimEvent } from './events';
 import type { CreatureKind, CreatureState, GameState } from './state';
@@ -190,48 +191,6 @@ function countGuardedLairTiles(state: GameState): number {
 
 function guardPreference(state: GameState, point: GridPoint): number {
   return getGuardZoneForPoint(state.guardZones, point) ? 1 : 0;
-}
-
-function getConnectedRoomFootprintBonus(rooms: RoomGrid, room: RoomKind): number {
-  return getConnectedRoomFootprints(rooms, room).filter(size => size >= 2).length;
-}
-
-function getConnectedRoomFootprints(rooms: RoomGrid, room: RoomKind): number[] {
-  const visited = new Set<string>();
-  const footprints: number[] = [];
-
-  for (let row = 0; row < rooms.length; row += 1) {
-    for (let col = 0; col < (rooms[row]?.length ?? 0); col += 1) {
-      if (rooms[row][col] !== room) continue;
-      const startKey = `${row},${col}`;
-      if (visited.has(startKey)) continue;
-      footprints.push(floodRoomFootprint(rooms, room, row, col, visited));
-    }
-  }
-
-  return footprints;
-}
-
-function floodRoomFootprint(rooms: RoomGrid, room: RoomKind, row: number, col: number, visited: Set<string>): number {
-  const pending = [{ row, col }];
-  let size = 0;
-
-  while (pending.length > 0) {
-    const current = pending.pop()!;
-    const key = `${current.row},${current.col}`;
-    if (visited.has(key)) continue;
-    visited.add(key);
-    if (rooms[current.row]?.[current.col] !== room) continue;
-    size += 1;
-    pending.push(
-      { row: current.row - 1, col: current.col },
-      { row: current.row + 1, col: current.col },
-      { row: current.row, col: current.col - 1 },
-      { row: current.row, col: current.col + 1 },
-    );
-  }
-
-  return size;
 }
 
 function formatCreatureCounts(kinds: CreatureKind[]): string {

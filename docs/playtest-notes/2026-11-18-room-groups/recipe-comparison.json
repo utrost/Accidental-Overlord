@@ -1,0 +1,114 @@
+{
+  "baselineRevision": "acbcef52d38a6a253b671329cc76c83c0e5d3541",
+  "baselineDirty": false,
+  "refactorBaseRevision": "acbcef52d38a6a253b671329cc76c83c0e5d3541",
+  "refactorDirty": true,
+  "comparedField": "runs (entire transcripts, no removed fields)",
+  "identical": true,
+  "beforeRunsSha256": "c946481ae6ba0ce764fb525be023b3dae725b49dd71891c30b04aee5fba934e4",
+  "afterRunsSha256": "c946481ae6ba0ce764fb525be023b3dae725b49dd71891c30b04aee5fba934e4",
+  "recipes": [
+    {
+      "id": "undefended",
+      "commands": 0,
+      "waves": 1,
+      "finalPhase": "game-over"
+    },
+    {
+      "id": "first-wave-recipe",
+      "commands": 4,
+      "waves": 7,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "staged-defense",
+      "commands": 21,
+      "waves": 7,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "trap-heavy",
+      "commands": 8,
+      "waves": 7,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "treasury-heavy",
+      "commands": 7,
+      "waves": 7,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "visible-wealth-undefended",
+      "commands": 2,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "visible-wealth-guarded",
+      "commands": 3,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "suspicious-floor-success",
+      "commands": 7,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "suspicious-floor-ignored-rearm",
+      "commands": 4,
+      "waves": 3,
+      "finalPhase": "game-over"
+    },
+    {
+      "id": "municipal-rating-intercepted",
+      "commands": 4,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "municipal-rating-paperwork-escaped",
+      "commands": 2,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "door-delay-success",
+      "commands": 3,
+      "waves": 4,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "door-delay-no-door-control",
+      "commands": 2,
+      "waves": 3,
+      "finalPhase": "game-over"
+    },
+    {
+      "id": "known-nuisance-success",
+      "commands": 20,
+      "waves": 5,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "known-nuisance-neglected-paperwork",
+      "commands": 2,
+      "waves": 1,
+      "finalPhase": "game-over"
+    },
+    {
+      "id": "hold-20-staged-proof",
+      "commands": 98,
+      "waves": 20,
+      "finalPhase": "run-won"
+    },
+    {
+      "id": "hold-20-neglected-control",
+      "commands": 0,
+      "waves": 1,
+      "finalPhase": "game-over"
+    }
+  ]
+}

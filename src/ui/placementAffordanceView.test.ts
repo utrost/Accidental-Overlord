@@ -51,7 +51,7 @@ describe('createPlacementAffordanceView', () => {
     state.rooms[0][2] = 'lair';
 
     expect(createPlacementAffordanceView(state, { type: 'place-room', row: 0, col: 1, room: 'lair' }).message)
-      .toBe('Lair preview: extends footprint to 2 connected tiles and unlocks +1 capacity bonus. Build for 3 Materials.');
+      .toBe('Lair preview: extends footprint to 2 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.');
   });
 
   it('previews connected Treasury footprints as extra wave pressure', () => {
@@ -60,7 +60,7 @@ describe('createPlacementAffordanceView', () => {
     state.rooms[0][2] = 'treasury';
 
     expect(createPlacementAffordanceView(state, { type: 'place-room', row: 0, col: 1, room: 'treasury' }).message)
-      .toBe('Treasury preview: extends footprint to 2 connected tiles and unlocks +1 vault pressure bonus. Build for 4 Materials.');
+      .toBe('Treasury preview: extends footprint to 2 connected tiles with +1 vault pressure bonus. Build for 4 Materials.');
   });
 
   it('names wrong-terrain placement failures for the selected action', () => {

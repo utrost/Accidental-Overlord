@@ -3,7 +3,7 @@ import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
 import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
-import { getProspectiveRoomGroupSize } from '../simulation/roomGroups';
+import { getProspectiveRoomGroupSize, getRoomGroupBonus } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
 
 export type PlacementAffordanceView = {
@@ -78,14 +78,15 @@ function materialWord(amount: number): string {
 function createRoomPlacementPreview(state: GameState, row: number, col: number, room: RoomKind, materialCost: number): string {
   const definition = roomDefinitions[room];
   const prospectiveSize = getProspectiveRoomGroupSize(state.rooms, { row, col }, room);
+  const footprintBonus = getRoomGroupBonus(prospectiveSize);
   const buildText = `Build for ${materialCost} ${materialWord(materialCost)}.`;
   if (room === 'lair') {
-    return prospectiveSize >= 2
-      ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} and unlocks +1 capacity bonus. ${buildText}`
+    return footprintBonus > 0
+      ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} with +${footprintBonus} footprint capacity bonus. ${buildText}`
       : `${definition.label} preview: single tile adds +1 rat capacity; connect another Lair to unlock a +1 footprint bonus. ${buildText}`;
   }
-  return prospectiveSize >= 2
-    ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} and unlocks +1 vault pressure bonus. ${buildText}`
+  return footprintBonus > 0
+    ? `${definition.label} preview: extends footprint to ${prospectiveSize} connected ${pluralize('tile', prospectiveSize)} with +${footprintBonus} vault pressure bonus. ${buildText}`
     : `${definition.label} preview: single tile adds +1 Rumor pressure; connect another Treasury to unlock a +1 vault pressure bonus. ${buildText}`;
 }
 

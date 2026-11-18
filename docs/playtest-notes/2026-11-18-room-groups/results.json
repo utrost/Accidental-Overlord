@@ -1,0 +1,643 @@
+{
+  "baseRevision": "acbcef52d38a6a253b671329cc76c83c0e5d3541",
+  "workingTree": true,
+  "sourceHashes": {
+    "src/gameLogic.ts": "28f7f7ad40f705ad1d038f371d1548314ff6269d4bd460aed80b3360e3838ad8",
+    "src/simulation/roomGroups.ts": "00514e85f2a0368499a2be26cd01c5101e07cc665cefa0ef04e17e3f20551b4c",
+    "src/simulation/commands.ts": "0f3f617364a7c71110f91e28412627ab939b9015754aa2cdd39d3917322e79a9",
+    "src/simulation/monsterAttraction.ts": "312a6df44e7dafdab5ba98ef180954ce8a9da9e7bde244e33500c2281e1e79ac",
+    "src/ui/roomIdentityView.ts": "aaefff2844b10f47ade412f6adb6f510cdb06c363332af38431c7b32126da8d3",
+    "src/ui/placementAffordanceView.ts": "559e7fa9d2badef45f05a586755f5a6602c3f5fbd8641704764b777c32569fc5"
+  },
+  "browser": "Firefox 159.0 Canvas",
+  "fixturesInjected": true,
+  "placementInput": "native mouse click; fixture modes/camera selected through scene methods",
+  "physicalDevice": false,
+  "humanEvidence": false,
+  "checks": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "lair",
+      "fixture": "two groups",
+      "preview": "Lair preview: extends footprint to 5 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 8. Connected Lair footprint: 5 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 11,
+        "capacity": 8,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 5,
+            "tiles": [
+              {
+                "col": 6,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 10,
+                "row": 7
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 5 connected tiles, 2 entrances; beds 0 occupied / 5 open; +5 base rat capacity +1 connected-burrow bonus; total rat capacity 8. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "lair",
+      "fixture": "three groups",
+      "preview": "Lair preview: extends footprint to 7 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 10. Connected Lair footprint: 7 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 15,
+        "capacity": 10,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 7,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              },
+              {
+                "col": 10,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 9
+              },
+              {
+                "col": 8,
+                "row": 10
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 7 connected tiles, 3 entrances; beds 0 occupied / 7 open; +7 base rat capacity +1 connected-burrow bonus; total rat capacity 10. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "lair",
+      "fixture": "same group on three sides",
+      "preview": "Lair preview: extends footprint to 6 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 9. Connected Lair footprint: 6 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 13,
+        "capacity": 9,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 6,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 6 connected tiles, 2 entrances; beds 0 occupied / 6 open; +6 base rat capacity +1 connected-burrow bonus; total rat capacity 9. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "treasury",
+      "fixture": "two groups",
+      "preview": "Treasury preview: extends footprint to 5 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 5 connected tiles; +6 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 5,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 5,
+            "tiles": [
+              {
+                "col": 6,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 10,
+                "row": 7
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 5 connected tiles, 2 entrances; +5 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 6
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "treasury",
+      "fixture": "three groups",
+      "preview": "Treasury preview: extends footprint to 7 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 7 connected tiles; +8 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 7,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 7,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              },
+              {
+                "col": 10,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 9
+              },
+              {
+                "col": 8,
+                "row": 10
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 7 connected tiles, 3 entrances; +7 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 8
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "treasury",
+      "fixture": "same group on three sides",
+      "preview": "Treasury preview: extends footprint to 6 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 6 connected tiles; +7 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 6,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 6,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 6 connected tiles, 2 entrances; +6 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 7
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "lair",
+      "fixture": "two groups",
+      "preview": "Lair preview: extends footprint to 5 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 8. Connected Lair footprint: 5 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 11,
+        "capacity": 8,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 5,
+            "tiles": [
+              {
+                "col": 6,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 10,
+                "row": 7
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 5 connected tiles, 2 entrances; beds 0 occupied / 5 open; +5 base rat capacity +1 connected-burrow bonus; total rat capacity 8. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "lair",
+      "fixture": "three groups",
+      "preview": "Lair preview: extends footprint to 7 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 10. Connected Lair footprint: 7 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 15,
+        "capacity": 10,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 7,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              },
+              {
+                "col": 10,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 9
+              },
+              {
+                "col": 8,
+                "row": 10
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 7 connected tiles, 3 entrances; beds 0 occupied / 7 open; +7 base rat capacity +1 connected-burrow bonus; total rat capacity 10. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "lair",
+      "fixture": "same group on three sides",
+      "preview": "Lair preview: extends footprint to 6 connected tiles with +1 footprint capacity bonus. Build for 3 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 17,
+        "message": "Lair tile built. -3 materials. Rat capacity now 9. Connected Lair footprint: 6 tiles; +1 capacity bonus.",
+        "room": "lair"
+      },
+      "inspection": {
+        "attraction": 13,
+        "capacity": 9,
+        "groups": [
+          {
+            "room": "lair",
+            "size": 6,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              }
+            ]
+          }
+        ],
+        "message": "Lair burrow: 6 connected tiles, 2 entrances; beds 0 occupied / 6 open; +6 base rat capacity +1 connected-burrow bonus; total rat capacity 9. Rats and goblins treat this footprint as one habitat.\nTile actions: INSPECT",
+        "pressure": 0
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "treasury",
+      "fixture": "two groups",
+      "preview": "Treasury preview: extends footprint to 5 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 5 connected tiles; +6 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 5,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 5,
+            "tiles": [
+              {
+                "col": 6,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 10,
+                "row": 7
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 5 connected tiles, 2 entrances; +5 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 6
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "treasury",
+      "fixture": "three groups",
+      "preview": "Treasury preview: extends footprint to 7 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 7 connected tiles; +8 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 7,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 7,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              },
+              {
+                "col": 10,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 9
+              },
+              {
+                "col": 8,
+                "row": 10
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 7 connected tiles, 3 entrances; +7 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 8
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "room": "treasury",
+      "fixture": "same group on three sides",
+      "preview": "Treasury preview: extends footprint to 6 connected tiles with +1 vault pressure bonus. Build for 4 Materials.\nTile actions: SEAL \u00b7 DOOR \u00b7 TRAP \u00b7 GUARD \u00b7 TRES \u00b7 LAIR \u00b7 RAT",
+      "built": {
+        "materials": 16,
+        "message": "Treasury tile built. -4 materials. Vault cluster: 6 connected tiles; +7 Rumor pressure at wave start (+1 vault pressure bonus) and 24 Loot at risk.",
+        "room": "treasury"
+      },
+      "inspection": {
+        "attraction": 6,
+        "capacity": 2,
+        "groups": [
+          {
+            "room": "treasury",
+            "size": 6,
+            "tiles": [
+              {
+                "col": 7,
+                "row": 7
+              },
+              {
+                "col": 8,
+                "row": 7
+              },
+              {
+                "col": 9,
+                "row": 7
+              },
+              {
+                "col": 7,
+                "row": 8
+              },
+              {
+                "col": 8,
+                "row": 8
+              },
+              {
+                "col": 9,
+                "row": 8
+              }
+            ]
+          }
+        ],
+        "message": "Treasury vault: 6 connected tiles, 2 entrances; +6 base Rumor +1 connected-vault pressure at wave start; 24 Loot at risk. This reads as one room, not isolated floor paint.\nTile actions: INSPECT",
+        "pressure": 7
+      }
+    }
+  ]
+}

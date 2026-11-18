@@ -10,10 +10,12 @@ The scene now owns one run-state identity rather than hydrating/copying simulati
 
 Symmetric overlay compatibility prevents order-dependent Door combinations. Mission-specific generic endings remove duplicate special cases and report real state. Lesson counters update only after successful commands/events; optional mastery stays separate from survival. Rumor and authored maps have explicit design decisions and executable behavioral contracts.
 
+Connected-room calculations now share one deterministic flood fill and footprint-bonus rule. Capacity, pressure, attraction, build messages, inspection, and placement previews use this module; [#35 evidence](playtest-notes/2026-11-18-room-group-consolidation.md) covers isolation, edges, repeated contact, and merging bonused groups without changing tuning.
+
 ## Remaining tradeoffs
 
 - `main.ts` still coordinates camera, audio, input, modals, and HUD. Extract further only around a concrete lifecycle/ownership need; no broad framework rewrite is required.
-- Parallel grids and some duplicate connected-room calculations remain acceptable at this scale. [#35](https://github.com/utrost/Accidental-Overlord/issues/35) is the separately prioritized P3 consolidation.
+- Parallel grids remain acceptable at this scale; connected-room queries share the same implementation and do not store a separate mutable index.
 - Terrain props rebuild after map edits; live beds update independently. Measure actual physical-phone cost before adding caches/pooling complexity.
 - Automated balance and native browser replay cannot establish first-time discovery, touch ergonomics, or real session duration. [#34](chapter-1-device-study.md) is unperformed.
 - Public FTPS credentials/host behavior are unavailable; local release/rollback is tested, public activation is deferred.
