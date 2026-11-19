@@ -1,0 +1,33 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "01911d5ed4df0e8b061368b4cfdf2b407fd3c734",
+    "sourceDate": "2026-11-19T17:12:44.000Z"
+  },
+  "artifactId": "a608266cc4f4e0526472ab3e940c5c8b37b8d2c7cb3174b15988db64a57f0e63",
+  "campaignRecipes": 23,
+  "campaignNativeWaves": 112,
+  "campaignChecks": 65,
+  "ui": [
+    {
+      "pack": "ui-normal",
+      "checks": 13,
+      "cardViewportCases": 56,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    },
+    {
+      "pack": "ui-reduced",
+      "checks": 13,
+      "cardViewportCases": 56,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    }
+  ],
+  "completedNativeWavesAndRaids": 116,
+  "warmReleaseChecks": 4,
+  "warmReleaseAdditionalRaids": 0,
+  "partialUIRaidsExcluded": 4,
+  "deviceEvidence": false,
+  "humanEvidence": false
+}

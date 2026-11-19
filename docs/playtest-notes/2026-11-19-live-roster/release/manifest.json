@@ -1,0 +1,38 @@
+{
+  "artifactId": "a608266cc4f4e0526472ab3e940c5c8b37b8d2c7cb3174b15988db64a57f0e63",
+  "build": {
+    "dirty": false,
+    "revision": "01911d5ed4df0e8b061368b4cfdf2b407fd3c734",
+    "sourceDate": "2026-11-19T17:12:44.000Z"
+  },
+  "files": {
+    "art/character-frames.json": "757481921f71fb5d1d49fccd6a3f51356598a9781635c8ba1a14927db541a0a4",
+    "art/characters.html": "e190d3fc0ac7609f80c2b817699d7280b9a43761ad9a5fd55047246a41ee71b3",
+    "art/reference.html": "9ed240f6d02757f51d169bdc4509590e53b8aa9103a4c324392fe8a82c8bbb23",
+    "assets/index-BoFbVyn9.css": "a6a183ed8ce1b7c4052395ae67dbd75073e278454696b2a53e64e6fc99c0b004",
+    "assets/index-DPl42hHp.js": "7f99fa29642016ce67ed2ca0d05df07065deec68e7cca26bc4c6712b1ac7c587",
+    "assets/milestones/paperwork-v1.webp": "b909302a64e9cef75b7632f9ff85913a9e8dc2c88656888b35d8114c1be31f7b",
+    "assets/milestones/repairs-v1.webp": "61353054b62e3364d1c5c1a834b0795504b779aa59000ff1849f77c8a0b07e92",
+    "assets/milestones/turnips-v1.webp": "c1bee23369411a0642579df0ffd74b3f44cabdc37e30bd2eda17648b4d3a6227",
+    "assets/oga/CREDITS.md": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+    "assets/oga/cave-extras/hole01.png": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+    "assets/oga/dark-ruins/ruin-corner-10.png": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+    "assets/oga/iso-parts/boxes01.png": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+    "assets/oga/iso-parts/chest01.png": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+    "assets/oga/iso-parts/mushroom01.png": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+    "assets/oga/iso-parts/rocks01.png": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+    "assets/storybook/fighter-game-v1.png": "0ab7cdc1b22f0774daa30967b0a4e7f90528c070820c6e962ba6a569663bdbb9",
+    "assets/storybook/fungus-game-v1.png": "b5a280300db1b5c613cea78796370c04ad2fcfebdecf81096ba0c999590ffeff",
+    "assets/storybook/goblin-game-v1.png": "72b35a79aed7998dd32641ea8da7789d532ffe98020bb675225f1adfbe9b7686",
+    "assets/storybook/goose-game-v1.png": "d141e98cd9ae0984e7069d29db3c5c9aa69c1280a97e74f8cd4dccd2950c7d6e",
+    "assets/storybook/inspector-game-v1.png": "be4b2e600e324ec83fa63f79a93c5ec9d6812aad12b3c05d29aa7a0ce2afed95",
+    "assets/storybook/priest-game-v1.png": "db58c0f5945835d34c6aa7afd2896be642ffd688adc3e5c33b10640c7f855d28",
+    "assets/storybook/rat-game-v1.png": "54099dbe189acdd597158a290c713630158e792db468ff2f5c9f9307b387b8c5",
+    "assets/storybook/scout-game-v1.png": "a8e01c73903c3b8cde5d75f8cfcfdfb3f779168a108fae12fcf5fe22a863350e",
+    "assets/storybook/thief-game-v1.png": "d37c337ede698e768a6ab3c8d875747481852b952e4746d17cfa11e0a3eab301",
+    "assets/storybook/turnip-crate-game-v1.png": "79291d52f4540d4202fc1a45a08bf990f635c69396815d61d19f0ab161f8e492",
+    "index.html": "eee15a1857b4624e2d26f7506e3c038395dcafb6b424aea8c0503a355009ab74",
+    "version.json": "d44e20c8fc3b079ec9c708d6037a9a2ac9610b4ebcc8f71416fb637ff983f0d8"
+  },
+  "schema": 1
+}

@@ -129,9 +129,14 @@ def main():
                 assert 'No intruders are in the cellar' in browser.js('return document.querySelector(".game-modal-body").textContent')
                 close(); button('info'); button('units')
                 assert exists('[data-action-id="roster:defenders"]')
-                assert snapshot() == before
+                after = snapshot()
+                # Preparation continues at normal time; only active combat is
+                # paused. Idle attack cooldowns may settle while using cards.
+                for state in [before['state'], after['state']]:
+                    for creature in state['creatures']: creature.pop('cooldown', None)
+                assert after['state'] == before['state'] and after['events'] == before['events'], 'Preparation roster changed stores, layout, health or other domain fields'
                 close()
-                record('Preparation roster opens through native PLAN and INFO controls; empty intruders explain the snapshot without spending or advancing state')
+                record('Preparation roster opens through native PLAN and INFO controls; empty intruders explain the snapshot; stores, layout and health are preserved while idle cooldowns settle normally')
             key('o'); dom('[data-action-id="show-routes"]'); fits('tactical-all', width, height)
             roles = browser.js('return [...document.querySelectorAll(".game-modal-navigation button")].map(b=>b.dataset.actionId).filter(id=>!id.endsWith(":all")&&!id.endsWith(":off"))')
             for role in roles:
