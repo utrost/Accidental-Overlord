@@ -29,6 +29,12 @@ describe('cellar HUD', () => {
       expect(state).toEqual(before);
     }
   });
+  it('makes the selected next-battle speed visible without describing accelerated preparation',()=>{
+    const state=createInitialGameState();
+    const view=createCellarHudView(state,null,'inspect',false,{paused:false,battleSpeed:2});
+    expect(view.progress).toBe('Planning · 0/7');
+    expect(view.detail).toContain('BATTLE 2×');
+  });
   it.each([['scrap-shortage',12],['small-crew',15],['split-cellar',18]] as const)('shows the actual %s contract goal everywhere', (contract, raids) => {
     const s=createSurvivalRun('turnips',contract), view=createCellarHudView(s,survivalMission,'inspect',true);
     expect(view.progress).toBe(`Planning · 0/${raids}`); expect(view.goal).toContain(`Hold ${raids} raids`);

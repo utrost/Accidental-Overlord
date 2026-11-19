@@ -142,7 +142,7 @@ def main():
      assert b.js('return [s.state.phase,s.state.wave]')==['wave-active',wave]
      assert b.js('return JSON.stringify(s.state.survival.committedRaid)')==party
      interruptions.append(wave)
-    if a.battle_speed!=1:
+    if a.battle_speed!=1 and b.js('return s.interaction.playback.battleSpeed')!=a.battle_speed:
      b.key('e');step();dom('[data-action-id="time:'+str(a.battle_speed)+'"]')
      assert b.js('return s.interaction.playback.battleSpeed')==a.battle_speed
     if a.pause_every and wave%a.pause_every==0:

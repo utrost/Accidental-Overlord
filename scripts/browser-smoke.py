@@ -409,7 +409,7 @@ def run(args):
                 dom_button('[data-action-id="camera:fit"]')
                 framing = browser.js("""
                     const c=s.cameras.main, topLeft=c.getWorldPoint(c.x,c.y), bottomRight=c.getWorldPoint(c.x+c.width,c.y+c.height);
-                    return {visible:s.state.tiles.flat().filter(t=>t.kind!=='rock').every(t=>{const p=s.tileToScreen(t.row,t.col);return p.x-30>=topLeft.x&&p.x+44<=bottomRight.x&&p.y-54>=topLeft.y&&p.y+16<=bottomRight.y}),hudBottom:s.banner.y+s.banner.height,mapTop:c.y,hudRight:Math.max(s.hud.x+s.hud.width,s.banner.x+s.banner.width),mapLeft:c.x};
+                    const panels=[s.hud,s.banner,s.dialogue].filter(p=>p.visible&&p.text);return {visible:s.state.tiles.flat().filter(t=>t.kind!=='rock').every(t=>{const p=s.tileToScreen(t.row,t.col);return p.x-30>=topLeft.x&&p.x+44<=bottomRight.x&&p.y-54>=topLeft.y&&p.y+16<=bottomRight.y}),hudBottom:Math.max(...panels.map(p=>p.y+p.height)),mapTop:c.y,hudRight:Math.max(...panels.map(p=>p.x+p.width)),mapLeft:c.x};
                 """)
                 assert framing['visible'] and (framing['hudBottom'] <= framing['mapTop'] or framing['hudRight'] <= framing['mapLeft']), framing
                 for category in ['BUILD', 'MON', 'INFO']:
@@ -710,7 +710,7 @@ def run(args):
                         if browser.js('return !!document.querySelector(".game-modal")'):
                             dom_button()
                         assert browser.js('return [s.state.phase,s.state.wave]') == ['wave-active', wave]
-                        if args.battle_speed != 1:
+                        if args.battle_speed != 1 and browser.js('return s.interaction.playback.battleSpeed') != args.battle_speed:
                             browser.key('e'); step()
                             browser.dom_click('[data-action-id="time:' + str(args.battle_speed) + '"]'); step()
                             assert browser.js('return s.interaction.playback.battleSpeed') == args.battle_speed

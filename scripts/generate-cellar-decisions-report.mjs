@@ -33,9 +33,11 @@ if (group === 'contracts') {
   add('restless/east', 'quiet-cellar', 'trap-investment', { maxRaids: 120, restless: true, sectors: ['east-store'], goose: 'near' });
   add('restless/south', 'seed-13', 'guard-investment', { maxRaids: 120, restless: true, sectors: ['south-burrow'], goose: 'near' });
   add('uncovered/south', 'seed-13', 'guard-investment', { maxRaids: 60, restless: true, sectors: ['south-burrow'], rearDefense: false, goose: 'near' }, 'game-over');
+} else if (group === 'playback') {
+  add('restless/adapt', 'turnips', 'supported-defenders', { maxRaids: 200, restless: true, goose: 'near', captureMilestones: true });
 } else if (group === 'ceiling') {
   add('restless/ceiling', 'turnips', 'supported-defenders', { maxRaids: 240, restless: true, goose: 'near', captureMilestones: true });
-} else throw new Error('Choose contracts, styles, extended, or ceiling.');
+} else throw new Error('Choose contracts, styles, extended, playback, or ceiling.');
 
 const runs = [], comparisons = [];
 for (const spec of specs) {

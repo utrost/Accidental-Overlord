@@ -23,7 +23,7 @@ export function createCellarHudView(state: GameState, mission: MissionDefinition
       { id: 'rumor', label: 'Rumor', value: String(state.resources.rumor), color: 0xd48a68 },
       { id: 'box', label: 'Box HP', value: String(state.heartHp), color: 0xb4c98b },
     ],
-    detail: `${playback?.paused ? 'PAUSED · ' : ''}${mode.toUpperCase()} · Defenders ${state.creatures.length}/${effectiveCapacity(state)} · Audio ${audio ? 'ON' : 'OFF'}`,
+    detail: `${playback?.paused ? 'PAUSED · ' : ''}${playback?.battleSpeed===2&&(state.phase==='preparing'||state.phase==='wave-complete')?'BATTLE 2× · ':''}${mode.toUpperCase()} · Defenders ${state.creatures.length}/${effectiveCapacity(state)} · Audio ${audio ? 'ON' : 'OFF'}`,
     goal: state.survival ? `Hold ${survivalGoal(state)} raids with the Box intact.${state.survival.extended ? ' Retire between raids from PLAN.' : ''} ${survivalContracts[state.survival.contract].lesson}` : mission ? lessonGoalSummary(state, mission) : 'Protect Jan’s last turnips.',
   };
 }

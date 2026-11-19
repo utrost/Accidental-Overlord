@@ -150,6 +150,8 @@ def main():
             key('e'); fits('time-preparation', width, height); capture(f'time-{width}x{height}.png')
             dom('[data-action-id="time:2"]')
             assert browser.js('return s.interaction.playback.battleSpeed===2&&!s.interaction.playback.paused')
+            assert 'BATTLE 2×' in browser.js('return s.hud.detail.text')
+            capture(f'next-battle-2x-{width}x{height}.png')
             record(f'{width}×{height}: compatible checkpoint, role filters/clean map, unpaid cancellation, one paid batch, report filters and time controls')
 
         resize(390, 844)
@@ -186,14 +188,22 @@ def main():
                 browser.js('for(let i=0;i<60&&s.state.phase==="wave-active";i++){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}')
                 if browser.js('return s.state.phase') != 'wave-active': break
             assert browser.js('return s.state.phase') == 'wave-complete'
-            assert browser.js('return !s.interaction.playback.paused&&s.interaction.playback.battleSpeed===1')
+            assert browser.js('return !s.interaction.playback.paused&&s.interaction.playback.battleSpeed===arguments[0]',speed)
             actual = snapshot(); battles.append({'speed': speed, **actual})
-            record(f'{speed}×: 30-second pause freezes complete state and actor poses; time-card Escape keeps pause; held Space toggles once; battle ends at normal speed')
+            record(f'{speed}×: 30-second pause freezes complete state and actor poses; time-card Escape keeps pause; held Space toggles once; battle keeps the selected speed')
         (out / 'battles.json').write_text(json.dumps(battles, indent=2) + '\n')
         assert battles[0]['state'] == battles[1]['state'], '1x/2x final domain states differ; see battles.json'
         assert battles[0]['events'] == battles[1]['events'], '1x/2x event streams differ'
         assert battles[0]['ticks'] == battles[1]['ticks'], '1x/2x simulation ticks differ'
         record('Native 1×/2× raids have identical full domain states, events and combat ticks')
+
+        assert 'BATTLE 2×' in browser.js('return s.hud.text')
+        for _ in range(8):
+            if browser.js('return s.state.phase')=='wave-active':break
+            if exists('.game-modal'):close()
+            else:button('wave')
+        assert browser.js('return s.state.phase==="wave-active"&&s.interaction.playback.battleSpeed===2')
+        record('The selected 2× preference survives maintenance and the next confirmed raid; checkpoint import starts fresh at 1×')
 
         import_checkpoint(preparation)
         for _ in range(8):

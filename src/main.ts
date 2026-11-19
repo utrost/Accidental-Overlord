@@ -6,7 +6,7 @@ import { createMaintenanceView } from './ui/maintenanceView';
 import { rearmAllTraps } from './simulation/maintenance';
 import { createTacticalView, isTacticalLens } from './ui/tacticalView';
 import { createCombatTimeView } from './ui/combatTimeView';
-import { advancePlaybackToTime, createCombatPlayback } from './phaser/playbackClock';
+import { advancePlaybackToTime } from './phaser/playbackClock';
 import { applyDefenderManagement } from './simulation/defenderManagement';
 import { createDefenderManagementView } from './ui/defenderManagementView';
 import { createSurvivalRoleLesson } from './ui/survivalRoleLesson';
@@ -272,7 +272,7 @@ class GameScene extends Phaser.Scene {
   private synchronizeRunAt(timeMs: number, beforeInput = false) {
     const state = this.toSimulationState();
     const events = advancePlaybackToTime(state, this.runtimeClock, timeMs, this.interaction.playback, runtimeOptionsForMission(this.currentMission()), beforeInput);
-    if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.interaction.playback=createCombatPlayback();
+    if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.interaction.playback.paused=false;
     this.tweens.timeScale=this.interaction.playback.paused?0:this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;
 
     this.applySimulationEvents(events);

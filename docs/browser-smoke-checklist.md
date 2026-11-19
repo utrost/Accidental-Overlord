@@ -22,7 +22,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 
 - [ ] PLAN/O shows actual next-wave routes, coverage gaps, resource budget and rearming costs; TACTICAL MAP filters actual announced roles, marks the first coverage gap, opens its tile without spending and offers a clean map. Labels remain readable while zooming without overlap or object growth.
 - [ ] MAINTENANCE quotes effective trap costs, cancels without changes, charges one complete confirmed batch, rejects stale/unaffordable/locked work without partial changes, and preserves individual rearming.
-- [ ] Combat PAUSE / RESUME, SPACE / K and E / INFO → TIME freeze full state and actor poses, preserve pause on Back/Escape, and restore normal speed at battle end/reset/restore. Native 1×/2× replays match. Held Space toggles once. Terminal inspection returns through RESULTS / SPACE.
+- [ ] Combat PAUSE / RESUME, SPACE / K and E / INFO → TIME freeze full state and actor poses, preserve pause on Back/Escape, and keep the selected combat speed through maintenance and restore normal speed on a new run/reset/restore. Native 1×/2× replays match. Held Space toggles once. Terminal inspection returns through RESULTS / SPACE.
 - [ ] Report OVERVIEW/LOSSES/SUPPORT/ALL POSTS/RECENT RAIDS filters preserve actual observations and give reachable inspection and result/planning returns.
 - [ ] Missions 4–6 supply trades pay their stated costs once before wave one, reject late/unaffordable choices, reset cleanly and agree with pressure previews/results. Current stores remain valid.
 - [ ] Connected Treasury/Lair single cells, strips, L shapes and joining tiles recompose deterministically; actual occupied beds and shared trap/Guard states remain readable.
