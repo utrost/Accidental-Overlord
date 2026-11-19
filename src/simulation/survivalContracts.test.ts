@@ -54,8 +54,9 @@ describe('short seeded contracts', () => {
     expect(needsSurvivalChoice(s)).toBe(true);
     s.wave = survivalGoal(s); s.phase = 'wave-active';
     s.stats.lastRewardedWave = s.wave - 1; s.stats.wavesSurvived = s.wave - 1;
-    updateSimulation(s, 1 / 60);
+    const events=updateSimulation(s, 1 / 60);
     expect(s.phase).toBe('run-won'); expect(needsSurvivalChoice(s)).toBe(false);
+    expect(events).toContainEqual(expect.objectContaining({type:'message',text:expect.stringContaining(`${survivalGoal(s)} raids held`)}));
     expect(continueSurvival(s).ok).toBe(false);
     expect(createRunEndingView(s, survivalMission).title).toContain(`${survivalGoal(s)} raids held`);
     const ended = structuredClone(s); updateSimulation(s, 3); expect(s).toEqual(ended);

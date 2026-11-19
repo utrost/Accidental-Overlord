@@ -1,4 +1,5 @@
 import { survivalGoal } from './extendedSurvival';
+import { survivalContracts } from '../content/survivalContracts';
 import { prepareVillageOrdinance } from './villagePressure';
 import { recordBattleTick, recordBattleEvents, recordBoxDamage } from './battleReport';
 import { prepareWorldEvent } from './worldEvents';
@@ -386,7 +387,9 @@ function completeWaveIfReady(state: GameState, events: SimEvent[], options: Simu
   const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
   if (state.phase === 'run-won') {
-    const message = options.winMessage ?? 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
+    const message = state.survival
+      ? `${survivalContracts[state.survival.contract].label}: ${state.wave} raids held. The Turnip Box is safe. Review the results or reset for another run.`
+      : options.winMessage ?? 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
     events.push({ type: 'run-won', wave: state.wave });
     events.push({ type: 'message', text: message });
     return;

@@ -17,7 +17,7 @@ export function battleReportSummary(state: GameState): string[] {
   const r = state.battleLedger?.report;
   if (!r) return [];
   return [
-    `${r.outcome === 'active' ? 'Battle so far' : 'Last battle'}: ${r.boxBefore - r.boxAfter ? `Box lost ${r.boxBefore - r.boxAfter} HP` : 'Box untouched'}; ${r.intruders.filter(h => h.status === 'defeated').length} defeated, ${r.intruders.filter(h => h.status === 'escaped').length} escaped; ${r.defenses.filter(d => d.lost).length} defenders lost.`,
+    `${r.outcome === 'active' ? 'Battle so far' : 'Last battle'}: ${r.boxBefore - r.boxAfter ? `Box lost ${r.boxBefore - r.boxAfter} HP` : 'Box untouched'}; ${r.intruders.filter(h => h.status === 'defeated').length} defeated, ${r.intruders.filter(h => h.status === 'escaped').length} escaped; ${r.defenses.filter(d => d.lost).length} defenders lost${r.defenses.length===64?' among recorded participants':''}.`,
     `Battle economy: ${signed(r.after.loot - r.before.loot)} Loot, ${signed(r.after.materials - r.before.materials)} Materials, ${signed(r.after.rumor - r.before.rumor)} Rumor.`,
   ];
 }
@@ -35,6 +35,7 @@ export function createBattleReportView(state: GameState): ModalView {
     ...(r.citations ? [`Inspectors filed ${r.citations} citation${r.citations === 1 ? '' : 's'}. Guard evidence and intercept the return route.`] : []),
     'Economy totals include rewards, theft, announced charges and any combat-time purchases. Preparation spending and exemptions are outside the total.',
     'Recorded contributions explain what happened; they do not predict the next battle. Low output can mean a quiet post, a short fight, or unreachable targets.',
+    ...(r.defenses.length===64?['This bounded report records the first 64 defense participants. Additional participants are not listed.']:[]),
   ];
   const charges = r.levy.loot || r.levy.materials || r.complaintLevy || state.survival?.restless
     ? [`Announced charges at WAVE: ${r.levy.loot} Loot / ${r.levy.materials} Materials surplus levy; ${r.complaintLevy} Loot complaint levy. Paid preparation exemptions are outside this battle total.`] : [];
