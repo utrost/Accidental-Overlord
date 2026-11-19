@@ -1,0 +1,133 @@
+[
+  {
+    "path": "visuals/ui-normal/role-guide-intruders-320x568.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/role-guide-intruders-1440x900.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/role-guide-defenders-844x390.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-reduced/role-guide-defenders-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/campaign-2x/challenge-victory.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/upgrade.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/rollback.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/reactivation.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/portraits/fighter-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Fighter",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/thief-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Thief",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/scout-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Scout",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/inspector-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Inspector",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/priest-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Priest",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/rat-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Rat",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/goblin-stabber-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Goblin Stabber",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/fungus-tender-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Fungus Tender",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/angry-goose-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Angry Goose",
+    "missionId": "rumor-economy"
+  },
+  {
+    "path": "visuals/portraits/locked-goblin-stabber-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Goblin Stabber",
+    "missionId": "suspicious-floor-technology"
+  },
+  {
+    "path": "visuals/portraits/locked-fungus-tender-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Fungus Tender",
+    "missionId": "suspicious-floor-technology"
+  },
+  {
+    "path": "visuals/portraits/locked-angry-goose-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Angry Goose",
+    "missionId": "suspicious-floor-technology"
+  },
+  {
+    "path": "visuals/portraits/locked-priest-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true,
+    "role": "Priest",
+    "missionId": "suspicious-floor-technology"
+  }
+]

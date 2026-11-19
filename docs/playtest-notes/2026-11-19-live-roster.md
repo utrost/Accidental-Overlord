@@ -2,11 +2,13 @@
 
 Executed 2026-11-19 for [PR #81](https://github.com/utrost/Accidental-Overlord/pull/81), within the additional four-hour enhancement window. [Player controls](../player-guide.md), [presentation contract](../tactical-cellar.md). No public/Alice deployment or human/device session was performed.
 
+The [subsequent guide record](2026-11-19-field-guide.md) owns the current primary preview; this record retains the original PR #81 evidence.
+
 ## Tested release
 
 - Application revision: `01911d5ed4df0e8b061368b4cfdf2b407fd3c734`, clean build.
 - Artifact: `a608266cc4f4e0526472ab3e940c5c8b37b8d2c7cb3174b15988db64a57f0e63`.
-- Local artifact: `.tmp/releases/live-roster-final`; active preview: `http://127.0.0.1:5194/overlord/`.
+- Local artifact: `.tmp/releases/live-roster-final`; preview used for this validation: `http://127.0.0.1:5194/overlord/`.
 - [Manifest](2026-11-19-live-roster/release/manifest.json), [candidate served-byte/cache verification](2026-11-19-live-roster/release/candidate-verify.json) and [independent byte-identical rebuild](2026-11-19-live-roster/release/repro-comparison.json) cover all 27 files.
 - Later evidence/helper commits preserve the tested `src/` and `public/` trees. The gate's working-tree build is separate from this clean retained distributable.
 

@@ -1,0 +1,6 @@
+
+> accidental-overlord@0.1.0 check:docs
+> python3 scripts/check-markdown-links.py && python3 scripts/check-smoke-checklist.py
+
+Markdown links OK
+Current documentation/checklist structure OK; historical prose is not a gate
