@@ -27,6 +27,8 @@ export class EntityRenderer {
   private effects = new Set<Phaser.GameObjects.GameObject>();
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly motion = new EntityMotion(this.reducedMotion);
+  private motionTime = 0;
+  private motionUpdatedAt?: number;
   private owned = new Set<Phaser.GameObjects.GameObject>();
   constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
     private getState: () => GameState, private iso: IsoConfig) {}
@@ -123,7 +125,7 @@ export class EntityRenderer {
   }
 
   tweenEntityToTile(sprite: EntityBody, row: number, col: number, target: MovePresentationTarget) {
-    this.motion.move(sprite,this.scene.time.now);
+    this.motion.move(sprite,this.motionTime);
     const presentation = createMovePresentationSpec(target);
     const pos = this.tileToScreen(row, col);
     sprite.setDepth(tileDepth({ row, col }, presentation.depthOffset));
@@ -170,14 +172,14 @@ export class EntityRenderer {
   }
   act(id:string,action:MotionAction) {
     const body=this.heroSprites.get(id)??this.ratSprites.get(id);
-    if(body)this.motion.play(body,action,this.scene.time.now);
+    if(body)this.motion.play(body,action,this.motionTime);
   }
   damage(event:Extract<SimEvent,{type:'hero-damaged'|'creature-damaged'}>) {
     const victim='heroId' in event?this.heroSprites.get(event.heroId):this.ratSprites.get(event.creatureId);
     const attacker=event.attackerId?(this.heroSprites.get(event.attackerId)??this.ratSprites.get(event.attackerId)):undefined;
-    if(victim)this.motion.play(victim,'hurt',this.scene.time.now);
+    if(victim)this.motion.play(victim,'hurt',this.motionTime);
     if(attacker) {
-      this.motion.play(attacker,'attack',this.scene.time.now);
+      this.motion.play(attacker,'attack',this.motionTime);
       if(this.effects.size<8) {
         const to=victim??this.tileToScreen(event.at.row,event.at.col),role=attacker.getData('role');
         const g=this.trackEffect(this.scene.add.graphics().setDepth(5500));this.uiCamera.ignore(g);
@@ -201,7 +203,10 @@ export class EntityRenderer {
     this.showAlert(row, col, `−${amount}`);
   }
   /** Refresh live HP and intent without recreating sprites or touching simulation state. */
-  sync(focused?: GridPoint) {
+  sync(focused?: GridPoint, paused = false, speed = 1) {
+    const now=this.scene.time.now;
+    if(!paused)this.motionTime+=Math.max(0,now-(this.motionUpdatedAt??now))*speed;
+    this.motionUpdatedAt=now;
     const alive = new Set<string>();
     for (const hero of this.state.heroes) {
       const sprite = this.heroSprites.get(hero.id);
@@ -229,11 +234,13 @@ export class EntityRenderer {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setText(creature.kind==='goose'||creature.kind==='fungus'?supportBudgetLabel(this.state,creature,true) : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || creature.kind==='goose' || activity === 'returning' || activity === 'blocked');
+      const support=creature.kind==='fungus'||creature.kind==='goose';
+      const showSupport=support&&(this.state.phase==='wave-active'||Boolean(focused&&manhattanDistance(focused,creature)===0));
+      label?.setText(support?supportBudgetLabel(this.state,creature,true) : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(showSupport || !support&&(activity === 'returning' || activity === 'blocked'));
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }
-    this.motion.update(this.scene.time.now);
+    if(!paused)this.motion.update(this.motionTime);
   }
   private healthBar(key: string, sprite: EntityBody, hp: number, max: number, offset: number, highlighted: boolean) {
     let bar = this.bars.get(key);

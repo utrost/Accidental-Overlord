@@ -8,7 +8,7 @@ The November 2026 local pass adds an illustrated cellar benchmark and painted ni
 
 The [cellar-decisions record](docs/playtest-notes/2026-11-19-cellar-decisions.md) tracks the current v3 follow-up, including short contracts, pressure, reports and illustrated Jan/village notes. The [preceding extended-cellar validation](docs/playtest-notes/2026-11-18-extended-cellar.md) retains its v2 role/expansion/recovery evidence. The [first Rumor Economy milestone](docs/playtest-notes/2026-11-18-rumor-economy.md) retains its historical v1 results. The [preceding five-improvement validation](docs/playtest-notes/2026-11-18-five-improvements.md) retains camera/room/motion and supply-branch evidence. The [preceding character-family validation](docs/playtest-notes/2026-11-18-character-family.md) records the six-role art and small texture exports.
 
-The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. Use PLAN/O for routes and budgets, VIEW/F to find the Box or fit the map, and INFO for compact-screen access.
+The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. The [tactical controls](docs/tactical-cellar.md) add role-filtered routes and a clean map, confirmed paid trap maintenance, combat pause/1×/2× viewing and focused battle-report tabs. Use PLAN/O for routes and maintenance, VIEW/F to find the Box or fit the map, E / INFO → TIME for combat speed, and K or SPACE to pause an active battle.
 
 ## Run locally
 

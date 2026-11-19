@@ -18,7 +18,7 @@ export type ModeMessageContext = {
 };
 
 export type MobileCommandCategory = 'build' | 'monsters' | 'info';
-export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'posts' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'posts' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view' | 'time';
 
 export type TouchControlAction =
   | { type: 'category'; category: MobileCommandCategory }
@@ -28,6 +28,7 @@ export type TouchControlAction =
   | { type: 'audio' }
   | { type: 'goal' }
   | { type: 'view' }
+  | { type: 'time' }
   | {type:'posts'};
 
 export type TouchControlView = {
@@ -121,12 +122,13 @@ export function resolveTouchControlAction(controlId: TouchControlId): TouchContr
   if (controlId === 'goal') return { type: 'goal' };
   if(controlId==='posts')return {type:'posts'};
   if (controlId === 'view') return { type: 'view' };
+  if (controlId === 'time') return { type: 'time' };
   return { type: 'mode', mode: controlId };
 }
 
 function createCategoryActions(category: MobileCommandCategory, mode: Mode): TouchControlView[] {
   if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }, { id: 'fungus', label: 'FUNGUS', active: mode === 'fungus', nextMode: 'fungus' }, { id:'goose',label:'GOOSE',active:mode==='goose',nextMode:'goose' },{id:'posts',label:'POSTS',active:false}];
-  if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'view', label: 'VIEW', active: false }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
+  if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'view', label: 'VIEW', active: false }, { id: 'time', label: 'TIME', active: false }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
     { id: 'seal', label: 'SEAL', active: mode === 'seal', nextMode: 'seal' },

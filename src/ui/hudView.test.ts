@@ -25,7 +25,7 @@ describe('hud view model', () => {
 
     expect(legend).toEqual([
       'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   PLAN O   VIEW F',
-      'WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
+      'WAVE/PAUSE SPACE   PAUSE K   TIME E   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
     ]);
   });
 

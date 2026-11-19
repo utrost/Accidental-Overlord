@@ -710,6 +710,18 @@ def run(args):
                         if browser.js('return !!document.querySelector(".game-modal")'):
                             dom_button()
                         assert browser.js('return [s.state.phase,s.state.wave]') == ['wave-active', wave]
+                        if args.battle_speed != 1:
+                            browser.key('e'); step()
+                            browser.dom_click('[data-action-id="time:' + str(args.battle_speed) + '"]'); step()
+                            assert browser.js('return s.interaction.playback.battleSpeed') == args.battle_speed
+                        if args.pause_every and wave % args.pause_every == 0:
+                            browser.key('k'); step()
+                            assert browser.js('return s.interaction.playback.paused')
+                            paused = browser.js('return {state:JSON.stringify(s.state),ticks:s.runtimeClock.elapsedTicks}')
+                            step(30_000)
+                            assert browser.js('return {state:JSON.stringify(s.state),ticks:s.runtimeClock.elapsedTicks}') == paused
+                            browser.key('k'); step()
+                            assert not browser.js('return s.interaction.playback.paused')
                         if native_real_time:
                             wave_deadline=time.monotonic()+100
                             combat_captured=False
@@ -747,7 +759,7 @@ def run(args):
                     frames = sorted(profile.pop('frameMs'))
                     if native_real_time and frames:
                         profile['frameIntervalsMs'] = {'sampleCount':len(frames),'median':statistics.median(frames),'p95':frames[min(len(frames)-1,int(len(frames)*.95))],'max':max(frames)}
-                    native_runs.append({'profile':profile,'elapsedSeconds':time.monotonic()-native_started,'missionId':mission_id,'recipeId':replay['recipe']['id'],'commands':len(replay['commands']),'summaries':summary,'ending':ending})
+                    native_runs.append({'profile':profile,'elapsedSeconds':time.monotonic()-native_started,'missionId':mission_id,'recipeId':replay['recipe']['id'],'commands':len(replay['commands']),'summaries':summary,'ending':ending,'battleSpeed':args.battle_speed,'pauseEvery':args.pause_every})
                     (output / 'native-replays.json').write_text(json.dumps(native_runs, indent=2)+'\n')
                     if mission_id == 'hold-20' and replay['finalPhase']=='run-won':
                         (output / 'challenge-replay.json').write_text(json.dumps(summary, indent=2) + '\n')
@@ -794,6 +806,8 @@ def main():
     parser.add_argument('--recipe-id', help='Replay one named generated recipe for a focused diagnosis; overrides the default/all selection')
     parser.add_argument('--touch-input', action='store_true', help='Enable Firefox testing touch capabilities and native single/multi-finger gesture cases')
     parser.add_argument('--real-time', action='store_true', help='Replay native strategies with normal browser time; never advances the replay clock manually')
+    parser.add_argument('--battle-speed', type=int, choices=[1,2], default=1, help='Set combat viewing speed through the native time card in legal mission replays')
+    parser.add_argument('--pause-every', type=int, default=0, help='Freeze and resume every Nth legal replay wave with native K; zero disables')
     parser.add_argument('--output', default='.tmp/browser-smoke')
     run(parser.parse_args())
 

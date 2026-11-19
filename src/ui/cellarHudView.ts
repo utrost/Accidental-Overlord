@@ -7,9 +7,10 @@ import type { HudMode } from './hudView';
 import { createWavePreviewView } from './wavePreviewView';
 import { createThreatSummary } from './heroIntentView';
 import { lessonGoalSummary } from '../simulation/lessonGoals';
+import type { CombatPlayback } from '../phaser/playbackClock';
 
-export function createCellarHudView(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean) {
-  const phase = state.phase === 'wave-active' ? 'Defending' : state.phase === 'run-won' ? 'Held!' : state.phase === 'game-over' ? 'Overrun' : 'Planning';
+export function createCellarHudView(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean, playback?: CombatPlayback) {
+  const phase = state.phase === 'wave-active' ? playback?.paused ? 'PAUSED' : playback?.battleSpeed === 2 ? 'Defending 2×' : 'Defending' : state.phase === 'run-won' ? 'Held!' : state.phase === 'game-over' ? 'Overrun' : 'Planning';
   const outlook = state.phase === 'wave-active' ? createThreatSummary(state.heroes)
     : state.phase === 'preparing' || state.phase === 'wave-complete' ? createWavePreviewView(state, mission).compactSummary : '';
   return {
@@ -22,7 +23,7 @@ export function createCellarHudView(state: GameState, mission: MissionDefinition
       { id: 'rumor', label: 'Rumor', value: String(state.resources.rumor), color: 0xd48a68 },
       { id: 'box', label: 'Box HP', value: String(state.heartHp), color: 0xb4c98b },
     ],
-    detail: `${mode.toUpperCase()} · Defenders ${state.creatures.length}/${effectiveCapacity(state)} · Audio ${audio ? 'ON' : 'OFF'}`,
+    detail: `${playback?.paused ? 'PAUSED · ' : ''}${mode.toUpperCase()} · Defenders ${state.creatures.length}/${effectiveCapacity(state)} · Audio ${audio ? 'ON' : 'OFF'}`,
     goal: state.survival ? `Hold ${survivalGoal(state)} raids with the Box intact.${state.survival.extended ? ' Retire between raids from PLAN.' : ''} ${survivalContracts[state.survival.contract].lesson}` : mission ? lessonGoalSummary(state, mission) : 'Protect Jan’s last turnips.',
   };
 }

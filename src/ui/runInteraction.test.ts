@@ -12,12 +12,15 @@ describe('new-run interaction state', () => {
     previous.shownMechanicIntroWaves.add(1);
     previous.focusedTile = { row: 0, col: 3 };
     previous.pointerGestureConsumed = true;
+    previous.playback={paused:true,battleSpeed:2};previous.tacticalLens='scout';
     const next = createRunInteractionState();
     const mission = getMission('visible-wealth-was-a-mistake')!;
     expect(isModeUnlocked(next.mode, resolveMissionUnlockedActions(mission, 0))).toBe(true);
     expect(next.waveStartConfirmationPending || next.resetConfirmationPending || next.pointerGestureConsumed).toBe(false);
     expect(next.shownMechanicIntroWaves.has(1)).toBe(false);
     expect(next.focusedTile).toBeUndefined();
+    expect(next.playback).toEqual({paused:false,battleSpeed:1});expect(next.playback).not.toBe(previous.playback);
+    expect(next.tacticalLens).toBe('all');
     expect(next.shownMechanicIntroWaves).not.toBe(previous.shownMechanicIntroWaves);
   });
   it('keeps a consumed gesture blocked until the final touch or outside release', () => {

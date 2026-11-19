@@ -31,7 +31,7 @@ Browser and balance harness share fixed 1/60-second updates and 650 ms hero spaw
 
 ## Controls and map inspection
 
-Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave; C confirm reset. U plants Fungus and J stations Goose in survival; MON → POSTS manages defenders. H is a debug spawn in original incidents only, excluded from legal player/balance evidence.
+Desktop: D Dig; V Seal; B Door; R Rat; S Trap/rearm; G Guard Zone; T Treasury; L Lair; I Inspect; O Objectives; F View; E Combat time; K Pause; P Pan; M mute/unmute; wheel or +/- zoom; SPACE confirm wave / pause active combat / reopen results; C confirm reset. U plants Fungus and J stations Goose in survival; MON → POSTS manages defenders. H is a debug spawn in original incidents only, excluded from legal player/balance evidence.
 
 Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`, `TRES`, `LAIR`; `MON` contains `RAT`; `INFO` contains `LOOK`, `PAN`, `MUTE/UNMUTE`, `GOAL`. `WAVE` and `RESET` remain direct lifecycle tabs. Every action target is at least 44×44 pixels; narrow 320-pixel screens use a second action row. Touch construction commits on release or a clear single-finger drag; starting a pinch does not build or spend. Drag in PAN; pinch zooms, with two-finger pan. Expanded survival overview permits 0.15–1.8; original-map zoom range is 0.55–1.8; initial framing fits the authored floor/props up to compact/desktop zoom 0.85/0.95 (minimum 0.55).
 
@@ -113,6 +113,10 @@ Trap entry triggers 2 damage and spends its use. Fired traps remain until manual
 Damage events drive bounded brief numbers/rings; damaged, engaged, or inspected units show health bars. Escapers have an exit marker, returning defenders a HOME cue, and deaths fade a small remnant. Reduced-motion preferences suppress idle scaling and movement translation. Labels/shapes supplement faction colors.
 
 ## Maintenance and endings
+
+PLAN → MAINTENANCE lists fired traps and wounded defenders. Confirming REARM ALL pays the exact effective per-trap price for all currently fired traps, between waves only. Mission locks, changed work/price, insufficient funds or a failed constituent command reject the whole batch without changes. The ordinary individual rearm commands and lesson credit are preserved; no automatic/free rearming or healing is added.
+
+During active combat, WAVE / SPACE / K toggles pause. E / INFO → TIME pauses and offers 1× or 2× viewing; Back/Escape keeps pause. Pausing freezes the complete simulation while inspection, camera and existing legal paid commands remain usable. Both speeds retain fixed simulation ticks. Preparation uses normal time; accelerated combat stops at its phase boundary and restores 1×. Playback is not checkpoint state. Terminal WAVE becomes RESULTS and SPACE reopens results. [Tactical control contract](tactical-cellar.md).
 
 Nonterminal wave completion pays rewards, closes Doors, checks passive attraction once, and returns to planning. Hold 20 recaps after 5/10/15 return to maintenance; the ordinary wave confirmation follows separately. At the selected final wave, victory pays the terminal reward, skips attraction, and shows actual results. The wave-20 recap retains actual run statistics. Reset creates fresh simulation, progress, mode/focus/confirmation/intro state, and renderer lifetimes.
 

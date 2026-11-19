@@ -26,7 +26,7 @@ Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks fo
 
 ## Controls
 
-Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, and `GOAL` shows completion and lesson progress. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
 | Keyboard | Action |
 |---|---|
@@ -34,6 +34,8 @@ Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `R
 | R / S / G | Rat / Trap (also rearm) / Guard Zone |
 | T / L | Treasury / Lair |
 | I / P / O | Inspect / Pan / objectives |
+| F / E | View controls / combat time |
+| K or SPACE during combat | Pause or resume |
 | M | Mute or unmute |
 | Wheel or +/- | Zoom |
 | SPACE twice | Confirm next wave |
@@ -69,7 +71,11 @@ The current automated results establish reproducible strategies and responsive b
 
 Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to fit the playable map, find the Entrance or Turnip Box, or follow combat. Following is optional; pan, zoom, inspect a tile or choose a building tool to take control again. Reduced motion uses a single focus action.
 
-PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. SHOW NEXT-WAVE ROUTES opens inspection. Coverage is guidance, not a guarantee that defenders survive. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md).
+PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. TACTICAL MAP filters the announced intruder roles or selects a clean map; hollow rings mark first uncovered tiles. Inspect a route gap or target directly. Coverage is guidance, not a guarantee that defenders survive. MAINTENANCE lists wounded defenders and fired traps. REARM ALL quotes the full current price and asks for confirmation; cancellation or insufficient Materials changes nothing. Use TRAP mode when you want to rearm individual traps first.
+
+Pause an active battle with K, SPACE or PAUSE. Inspect, pan, plan or build with ordinary costs while everything in the simulation is frozen. E / INFO → TIME pauses combat and offers 1× or 2× viewing. Back or Escape keeps combat paused; choose a speed or RESUME deliberately. Speed changes viewing time only; preparation always uses normal time, and a battle ending restores 1×. RESULTS / SPACE reopens a finished run's results after inspection.
+
+Reports open on an overview. Use LOSSES, SUPPORT, ALL POSTS and RECENT RAIDS to review the same observed battle without scrolling through every quiet defender. Recent store totals are end-of-battle snapshots, not profits. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md), [tactical control details](tactical-cellar.md).
 
 ## Seeded contracts and longer sessions
 

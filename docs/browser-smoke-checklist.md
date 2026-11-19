@@ -20,7 +20,10 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] Dismiss with a native button or Space. That activation does not also start a wave or modify the map.
 - [ ] Start close to the first encounter. VIEW/F finds Entrance and Box; Fit shows all playable terrain. Follow is opt-in and stops after manual input; rotation preserves deliberate pan/zoom. INFO → VIEW remains reachable when the planning panel fills the map.
 
-- [ ] PLAN/O shows actual next-wave routes, coverage gaps, resource budget and rearming costs; SHOW ROUTES enters inspection without spending.
+- [ ] PLAN/O shows actual next-wave routes, coverage gaps, resource budget and rearming costs; TACTICAL MAP filters actual announced roles, marks the first coverage gap, opens its tile without spending and offers a clean map. Labels remain readable while zooming without overlap or object growth.
+- [ ] MAINTENANCE quotes effective trap costs, cancels without changes, charges one complete confirmed batch, rejects stale/unaffordable/locked work without partial changes, and preserves individual rearming.
+- [ ] Combat PAUSE / RESUME, SPACE / K and E / INFO → TIME freeze full state and actor poses, preserve pause on Back/Escape, and restore normal speed at battle end/reset/restore. Native 1×/2× replays match. Held Space toggles once. Terminal inspection returns through RESULTS / SPACE.
+- [ ] Report OVERVIEW/LOSSES/SUPPORT/ALL POSTS/RECENT RAIDS filters preserve actual observations and give reachable inspection and result/planning returns.
 - [ ] Missions 4–6 supply trades pay their stated costs once before wave one, reject late/unaffordable choices, reset cleanly and agree with pressure previews/results. Current stores remain valid.
 - [ ] Connected Treasury/Lair single cells, strips, L shapes and joining tiles recompose deterministically; actual occupied beds and shared trap/Guard states remain readable.
 - [ ] Timed locomotion/attack/recoil/specialist/death sequences remain bounded; reduced motion preserves information and has no automatic camera following.
@@ -66,7 +69,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 ## Compact controls and touch
 
 - [ ] BUILD/MON/INFO/WAVE/RESET remain shallow and reachable after rotation; every command target and Planning collapse surface is >=44 pixels high, including the 320-pixel two-row action tray; action targets are also >=44 pixels wide.
-- [ ] BUILD exposes only unlocked DIG/SEAL/DOOR/TRAP/GUARD/TRES/LAIR; MON exposes RAT; INFO exposes LOOK/PAN/MUTE or UNMUTE/GOAL.
+- [ ] BUILD exposes only unlocked DIG/SEAL/DOOR/TRAP/GUARD/TRES/LAIR; MON exposes RAT; INFO exposes LOOK/PAN/VIEW/TIME/MUTE or UNMUTE/GOAL.
 - [ ] Native mute/unmute changes setting and label without spending or changing wave state. Objectives return to the same prep/combat phase.
 - [ ] Planning collapses; short landscape uses a scrollable returnable card. Guidance never traps required actions off-screen.
 - [ ] Pinch/two-finger pan must not build or spend. Single-finger tap/drag still builds once per intended tile; UI-started gestures and mode changes cancel pending touch edits. Record physical-device observations separately when available.

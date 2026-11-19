@@ -1,6 +1,7 @@
 import { previewEntry } from '../simulation/survivalPlanner';
 import { boxPoint, activeEntries, escapeEntry } from '../simulation/board';
 import Phaser from 'phaser';
+import { placeMapAnnotations, type MapAnnotation } from './mapAnnotations';
 import { drawCellarTile, drawCellarWall, drawTurnipCrate, drawVillageEntry, drawLair, drawRoomFloor, drawRoomFurniture, drawDoor, drawTrap, drawGuardNotice, line, cellarPalette } from './ruralArt';
 import { createRoomComposition } from './roomComposition';
 import { createPreparationPlan } from '../ui/preparationPlan';
@@ -22,6 +23,10 @@ export class DungeonRenderer {
   readonly focusGraphics: Phaser.GameObjects.Graphics;
   private beds = new Map<string, { prop: Phaser.GameObjects.Graphics; occupied: boolean; variation:number }>();
   private routeLabels: Phaser.GameObjects.Text[] = [];
+  private annotationLabels = new Map<string,Phaser.GameObjects.Text>();
+  private annotations: MapAnnotation[] = [];
+  private annotationKey = '';
+  private annotationLeaders: Phaser.GameObjects.Graphics;
   private tileSprites: Phaser.GameObjects.GameObject[] = [];
   constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
     private getState: () => GameState, private getContext: () => RunInteractionState,
@@ -30,6 +35,8 @@ export class DungeonRenderer {
     this.pathGraphics = scene.add.graphics().setDepth(1500);
     this.focusGraphics = scene.add.graphics().setDepth(1900);
     uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics]);
+    this.annotationLeaders = scene.add.graphics().setDepth(1799);
+    uiCamera.ignore(this.annotationLeaders);
   }
   private get state() { return this.getState(); }
   private get context() { return this.getContext(); }
@@ -37,13 +44,16 @@ export class DungeonRenderer {
   destroy() {
     this.clearTileSprites();
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
+    this.annotationLabels.clear();
     this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy();
+    this.annotationLeaders.destroy();
   }
   redrawTiles() {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
     this.focusGraphics.clear();
     this.clearTileSprites();
+    this.annotations = [];
     const overlayPlan = createTileOverlayRenderPlan({
       state: this.state,
       mode: this.context.mode,
@@ -109,17 +119,10 @@ export class DungeonRenderer {
         } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
       }
 
-      const prepRiskLabel = overlayPlan.prepRiskLabels.get(`${row},${col}`);
+      const prepRiskLabel = this.context.tacticalLens === 'off' ? undefined : overlayPlan.prepRiskLabels.get(`${row},${col}`);
       if (prepRiskLabel) {
-        const label = this.scene.add.text(pos.x, pos.y - 27, prepRiskLabel.text, {
-          fontFamily: 'Arial, sans-serif',
-          fontSize: '9px',
-          color: prepRiskLabel.color,
-          stroke: '#241a20',
-          strokeThickness: 3,
-        }).setOrigin(0.5).setDepth(tileDepth({ row, col }, 320));
-        this.uiCamera.ignore(label);
-        this.tileSprites.push(label);
+        this.annotations.push({ id: `risk:${row}:${col}`, x: pos.x, y: pos.y, ...prepRiskLabel,
+          priority: prepRiskLabel.text.startsWith('REARM') ? 80 : prepRiskLabel.text.startsWith('RISK') ? 60 : 10 });
       }
     }
     // Territory comes after all terrain so later cells cannot paint over its edges.
@@ -187,24 +190,25 @@ export class DungeonRenderer {
 
   drawPathPreview() {
     this.pathGraphics.clear();
-    this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
+    this.annotations = this.annotations.filter(a => !a.id.startsWith('route:'));
     const mission=this.getMission();
-    if(mission&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
+    if(mission&&this.context.tacticalLens!=='off'&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
       const colors={priest:0xf4d5a3,fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
       const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
       for(const route of createPreparationPlan(this.state,mission).routes) {
+        if(this.context.tacticalLens!=='all'&&route.kind!==this.context.tacticalLens)continue;
         if(route.path.length>1)this.drawPathLine(route.path,colors[route.kind],.7,-3-Object.keys(colors).indexOf(route.kind)*3,1.5+Object.keys(colors).indexOf(route.kind)*.5);
+        if(route.firstGap){const gap=this.tileToScreen(route.firstGap.row,route.firstGap.col);this.pathGraphics.lineStyle(2.5,colors[route.kind],.9).strokeEllipse(gap.x,gap.y,24,12);}
         const key=`${route.target.row},${route.target.col}`,endpoint=endpoints.get(key)??{...route.target,roles:[],objective:route.objective};
         endpoint.roles.push(route.kind.toUpperCase());endpoints.set(key,endpoint);
       }
       for(const endpoint of endpoints.values()) {
         const pos=this.tileToScreen(endpoint.row,endpoint.col);
-        const label=this.scene.add.text(pos.x,pos.y-35,`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,{fontFamily:'Arial',fontSize:'9px',color:'#f4e6c9',backgroundColor:'#203427e8',align:'center',wordWrap:{width:110,useAdvancedWrap:true},padding:{x:3,y:2}}).setOrigin(.5).setDepth(1800);
-        this.uiCamera.ignore(label);this.routeLabels.push(label);
+        this.annotations.push({id:`route:${endpoint.row}:${endpoint.col}`,x:pos.x,y:pos.y,text:`${endpoint.roles.join(' + ')} → ${endpoint.objective}`,color:'#f4e6c9',priority:100});
       }
     }
     const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, previewEntry(this.state), boxPoint(this.state));
-    if (path.length >= 2) {
+    if (path.length >= 2 && this.context.tacticalLens !== 'off' && (this.context.mode !== 'inspect' || this.context.tacticalLens === 'all' || this.context.tacticalLens === 'fighter')) {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);
     }
 
@@ -213,6 +217,31 @@ export class DungeonRenderer {
       const escapePath = findHeroPath(this.state, hero, hero, escapeEntry(this.state,hero));
       if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
     }
+    this.annotationKey = '';
+    this.refreshAnnotations();
+  }
+
+  refreshAnnotations() {
+    const camera = this.scene.cameras.main;
+    const key = JSON.stringify([camera.x,camera.y,camera.width,camera.height,camera.scrollX,camera.scrollY,camera.zoom]);
+    if(key===this.annotationKey)return;
+    this.annotationKey=key;
+    const leaders=this.annotationLeaders.clear();
+    const visible=new Set<string>();
+    const viewport={x:camera.x,y:camera.y,width:camera.width,height:camera.height,scrollX:camera.scrollX,scrollY:camera.scrollY,zoom:camera.zoom,topInset:this.scene.scale.width<356?76:56};
+    for(const annotation of placeMapAnnotations(this.annotations,viewport)) {
+      let label=this.annotationLabels.get(annotation.id);
+      if(!label){
+        label=this.scene.add.text(0,0,'',{fontFamily:'Arial',fontSize:'11px',backgroundColor:'#203427ed',align:'center',wordWrap:{width:122,useAdvancedWrap:true},padding:{x:5,y:2}}).setOrigin(.5,0).setDepth(1800);
+        this.uiCamera.ignore(label);this.annotationLabels.set(annotation.id,label);
+      }
+      if(label.text!==annotation.text)label.setText(annotation.text);
+      if(label.style.color!==annotation.color)label.setColor(annotation.color);
+      label.setPosition(annotation.labelX,annotation.labelY).setScale(1/camera.zoom);visible.add(annotation.id);
+      leaders.lineStyle(1/camera.zoom,0xd4b476,.65).lineBetween(annotation.x,annotation.y-5/camera.zoom,annotation.labelX,annotation.labelY+annotation.height/camera.zoom);
+    }
+    for(const [id,label]of this.annotationLabels)if(!visible.has(id)){label.destroy();this.annotationLabels.delete(id);}
+    this.routeLabels=[...this.annotationLabels.values()];
   }
 
   drawPathLine(path: GridPoint[], color: number, alpha: number, yOffset: number, dotRadius = 2.4) {
