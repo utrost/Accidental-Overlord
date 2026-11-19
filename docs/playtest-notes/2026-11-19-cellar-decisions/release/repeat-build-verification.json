@@ -1,0 +1,9 @@
+{
+  "sourceRevision": "79d9623cfaa9aefd939069b61f5063f55db27dd2",
+  "dirty": false,
+  "firstArtifactId": "210d7e0f5d43db58794489417b4211790937bf7e4e505d8bf52ab77d5f5282aa",
+  "secondArtifactId": "210d7e0f5d43db58794489417b4211790937bf7e4e505d8bf52ab77d5f5282aa",
+  "completeManifestsEqual": true,
+  "fileHashesCompared": 27,
+  "method": "Independent detached clean Git worktree with the same lockfile and installed Node 24 dependencies; fresh TypeScript/Vite production build and release.py prepare. The candidate directory was not overwritten."
+}

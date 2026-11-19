@@ -17,7 +17,7 @@ A seed selects Maintenance, Finale or Treasury Temptation terrain. Standard star
 
 Short contracts choose every three raids before their final raid and end without continuation. Split cellar uses the same authored sector geometry, with no player expansion charge or added starting Rumor. Its original and eastern entrances both have an ordinary route to the Box; each party still announces just one entrance. All Chapter 1 tools, Fungus and Goose are available. There is no procedural map generator or persistent mission unlock.
 
-Hold twelve raids, choosing one of three fixed offers after **3, 6 and 9**. A choice returns to preparation; WAVE still needs its ordinary confirmation. In the standard contract at raid **12**, finish with the turnips safe or explicitly choose ordinary continuation or **Restless village**. The latter adds the announced rules below; ordinary continuation has no surplus levy or ordinances. Continuing applies no second payout and requires a raid-12 choice before raid 13. Later choices occur every three raids. PLAN → RETIRE ends a completed extended raid without another reward. No forced preparation timer or automatic raid start is added.
+In standard play, hold twelve raids, choosing one of three fixed offers after **3, 6 and 9**. Short contracts likewise offer a choice every three raids before their actual ending. A choice returns to preparation; WAVE still needs its ordinary confirmation. In the standard contract at raid **12**, finish with the turnips safe or explicitly choose ordinary continuation or **Restless village**. The latter adds the announced rules below; ordinary continuation has no surplus levy or ordinances. Continuing applies no second payout and requires a raid-12 choice before raid 13. Later choices occur every three raids. PLAN → RETIRE ends a completed extended raid without another reward. No forced preparation timer or automatic raid start is added.
 
 An extended session ends by defeat, voluntary retirement, or the explicit **240-raid limit**. This is bounded extended survival, not a claim of unlimited content or balanced endless play. The party remains at most five, defender capacity at most 24, and HP scaling stops at raid level 18. The nine core modifiers apply once each; later supplies are finite immediate grants. Event history retains the last sixteen special responses; summaries show recent/distinct upgrades rather than printing an ever-growing ledger.
 
@@ -87,7 +87,7 @@ Support budgets refill only at the next raid start. Waiting or reposting cannot 
 
 ## Upgrades
 
-The nine core choices apply once per run through shared effective rules; global content remains immutable. Current-HP durability is granted once; new recruits/arrivals use the effective maximum. Discounts/damage/capacity have minimum one, and reduced capacity retains existing occupants while rejecting additional hires/arrivals.
+The nine core choices apply once per run through shared effective rules; global content remains immutable. Current-HP durability is granted once; new recruits/arrivals use the effective maximum. Discounts/damage/capacity have minimum one. Capacity modifiers apply to habitat capacity before the contract/session cap: building additional beds can offset a penalty, and excess habitat can absorb it at the cap. Reduced capacity retains existing occupants while rejecting additional hires/arrivals until there is space.
 
 | Upgrade | Benefit | Drawback |
 |---|---|---|
@@ -125,7 +125,7 @@ The store keeps one current and one previous valid checkpoint, plus one bounded 
 
 ## Evidence and limits
 
-Use `npm run check`, `node scripts/generate-survival-report.mjs`, `node scripts/generate-extended-report.mjs`, and `python3 scripts/capture-extended-proof.py` against the matching local artifact. Replays record legal commands, exact preparation waits and choices; injected fixtures are labeled separately. The [previous v2 extended validation record](playtest-notes/2026-11-18-extended-cellar.md) records the tested revision, retained recipes, browser metrics and remaining limits.
+Use `npm run check`, `node scripts/generate-survival-report.mjs`, `node scripts/generate-cellar-decisions-report.mjs`, and `python3 scripts/capture-extended-proof.py` against the matching local artifact. Replays record legal commands, exact preparation waits and choices; injected fixtures are labeled separately. The [current v3 validation record](playtest-notes/2026-11-19-cellar-decisions.md) records the tested revision, retained recipes, ordinary/Restless resource curves, browser metrics and remaining limits. The [previous v2 extended record](playtest-notes/2026-11-18-extended-cellar.md) remains historical evidence.
 
 The preceding v2 legal 200-raid successes cover staying in the original cellar, eastern expansion and southern expansion, each compared with repeated restoration. The combined three-entry policy has an explicit loss control. These automated recipes establish reproducibility and bounded behavior; a solved policy can remain stable after the pressure cap. They do not establish enjoyable long-run pacing, human difficulty or unlimited replay value.
 

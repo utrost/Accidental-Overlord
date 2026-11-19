@@ -376,20 +376,20 @@ Add a simple start screen:
 
 Define the first chapter's mission list in docs first, then implement one mission at a time.
 
-## Explicit non-goals for now
+## Current scope limits
 
 - No open-ended sandbox as the primary mode.
-- No 100-wave survival implementation yet.
+- Optional extended survival is bounded at 240 raids; the proposed chronicle is not implemented narrative content.
 - No physical Jan unit until a design spike is accepted.
-- No save/load until mission/run structure is worth preserving.
+- Checkpoints belong to optional seeded survival. Chapter 1 and Hold 20 remain save-free; there is no persistent campaign progression.
 - No broad room editor before room consequences are clearer.
 - No large creature ecology before the short mission loop is fun.
 - No custom art pass that compromises readability.
 
 ## Decision summary
 
-Accidental Overlord should grow from the current greybox into a **chaptered mission game**. Each mission is a compact, replayable misunderstanding in Jan Janssen's rise from farmer to legally disputed micro-overlord. Mobile constraints shape the UI; desktop enriches the presentation. Humor teaches mechanics. Open-ended survival and 100-wave chronicle modes are later expansions, not the foundation.
+Accidental Overlord remains a **chaptered mission game**, with optional seeded survival alongside it. Each mission is a compact, replayable misunderstanding in Jan Janssen's rise from farmer to legally disputed micro-overlord. Mobile constraints shape the UI; desktop enriches the presentation. Humor teaches mechanics. The bounded survival prototype adds replayable decisions without implying that later chapters or the proposed 100-wave chronicle have been authored.
 
-## Optional run milestone — 2026-11-18
+## Optional run milestone — updated 2026-11-19
 
 The [Rumor Economy prototype](rumor-economy.md) implements short seeded contracts, nine upgrade tradeoffs, finite support/territorial roles, authored expansion, announced events and resumable extended sessions. The [November 19 follow-up](cellar-decisions.md) adds optional changing pressure, explanatory reports and rural personality. Procedural maps, later chapters and permanent progression remain outside the implemented scope. [Roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) retains the actual player/device observation exit.

@@ -230,21 +230,41 @@ def main():
             import_checkpoint(cold['text'])
             if exists('.game-modal'):
                 dom('.game-modal button')
-            detail = browser.js('return s.hud.detail.text')
             import re
-            capacity = re.search(r'Defenders (\d+)/(\d+)', detail)
-            if capacity and int(capacity[1]) < int(capacity[2]) and browser.js('return s.state.resources.loot>=6'):
-                target = browser.js('const occupied=s.state.creatures;return s.state.tiles.flat().filter(t=>t.kind==="dug"&&!s.state.board.entries.some(e=>e.row===t.row&&e.col===t.col)&&!s.state.doors[t.row][t.col]&&!occupied.some(c=>c.row===t.row&&c.col===t.col)).sort((a,b)=>(b.row+b.col)-(a.row+a.col))[0]')
-                browser.key('j')
-                browser.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)', target['row'], target['col'])
-                step()
-                point = browser.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
-                browser.click(point['x'], point['y'])
-                step()
-                assert 'Next raid: 2 honks' in browser.js('return document.querySelector(".game-modal-body").textContent')
-                capture('cold-cellar-goose-introduction.png')
+            assert not browser.js('return s.state.survival.taughtRoles.includes("goose")')
+            # The legal recipe can fill every bed. Free one through the normal
+            # dismissal flow instead of silently skipping the teaching check.
+            while True:
+                capacity = re.search(r'Defenders (\d+)/(\d+)', browser.js('return s.hud.detail.text'))
+                assert capacity, 'Shared capacity was not exposed in the HUD'
+                if int(capacity[1]) < int(capacity[2]):
+                    break
+                identity = browser.js('return s.state.creatures.find(c=>c.kind==="rat"||c.kind==="goblin")?.id')
+                assert identity, 'No ordinary defender can be dismissed for this UI check'
+                before_count = browser.js('return s.state.creatures.length')
+                resources = browser.js('return s.state.resources')
+                plan()
+                dom('[data-action-id="survival:posts"]')
+                dom('[data-action-id="defender:select:' + identity + '"]')
+                dom('[data-action-id="defender:dismiss:' + identity + '"]')
+                dom('[data-action-id="defender:confirmed:' + identity + '"]')
                 dom('.game-modal button')
-                checks.append('A native Goose hire under Draft inspection teaches the actual two-honk budget')
+                assert browser.js('return s.state.creatures.length') == before_count - 1
+                assert browser.js('return s.state.resources') == resources
+            assert browser.js('return s.state.resources.loot>=6')
+            resize(390, 844)
+            target = browser.js('const occupied=s.state.creatures;return s.state.tiles.flat().filter(t=>t.kind==="dug"&&!s.state.board.entries.some(e=>e.row===t.row&&e.col===t.col)&&!s.state.doors[t.row][t.col]&&!occupied.some(c=>c.row===t.row&&c.col===t.col)).sort((a,b)=>(b.row+b.col)-(a.row+a.col))[0]')
+            browser.key('j')
+            browser.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)', target['row'], target['col'])
+            step()
+            point = browser.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
+            browser.click(point['x'], point['y'])
+            step()
+            assert 'Next raid: 2 honks' in browser.js('return document.querySelector(".game-modal-body").textContent')
+            fits('cold-cellar-goose-introduction', 390, 844)
+            capture('cold-cellar-goose-introduction.png')
+            dom('.game-modal button')
+            checks.append('After native dismissals free capacity, a Goose hire under Draft inspection teaches the actual two-honk budget')
 
         # Explicit storage compatibility fixture: no gameplay/balance evidence is inferred.
         old = json.loads(standard['finalCheckpoint'])
