@@ -6,6 +6,9 @@ import { createTitleOverlayView } from './titleView';
 import { createObjectivesView } from './objectivesView';
 import { supportBudgetLabel } from './supportBudgetView';
 import { createWaveConfirmationPrompt } from './waveConfirmationView';
+import { createDefenseGuidanceView } from './defenseGuidanceView';
+import { createSurvivalRoleLesson } from './survivalRoleLesson';
+import { applyGameCommand } from '../simulation/commands';
 
 it('exposes contract selection and each fixed constraint before starting', () => {
   const v = createSurvivalSetupView('test-seed', 'small-crew');
@@ -41,4 +44,19 @@ it('keeps the confirmation action and exact charge/condition in two compact logi
   const before=structuredClone(s), prompt=createWaveConfirmationPrompt({compact:true,state:s});
   expect(prompt.split('\n')).toHaveLength(2);expect(prompt).toContain('Tap WAVE again to confirm');expect(prompt).toContain('enemy HP +3');expect(prompt).toContain('charge');
   expect(s).toEqual(before);
+});
+it('teaches the selected contract rather than prologue unlock lessons', () => {
+  for (const contract of ['standard','scrap-shortage','small-crew','split-cellar'] as const) {
+    const s=createSurvivalRun('turnips',contract);s.wave=1;s.phase='wave-complete';
+    const hint=createDefenseGuidanceView(s,survivalMission);
+    expect(hint).not.toMatch(/Lesson|unlock/);expect(hint).toContain('actual next approach');
+    if(contract==='small-crew')expect(hint).toContain('Every bed matters');
+  }
+});
+it('uses actual next-raid support budgets in introductions and successful placement feedback', () => {
+  const s=createSurvivalRun('turnips');s.survival!.upgrades=['spore-network'];s.rooms[0][3]='lair';
+  expect(applyGameCommand(s,{type:'place-creature',creature:'fungus',row:0,col:3}).message).toContain('up to 8 healing HP');
+  s.wave=12;s.phase='run-won';continueSurvival(s,true);s.survival!.ordinance!.id='cold-cellar';
+  expect(createSurvivalRoleLesson('goose',s).body.join(' ')).toContain('Next raid: 2 honks');
+  expect(applyGameCommand(s,{type:'place-creature',creature:'goose',row:0,col:5}).message).toContain('Next raid: 2 honks');
 });

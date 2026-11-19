@@ -1143,7 +1143,7 @@ class GameScene extends Phaser.Scene {
 
   private showSurvivalRoleLesson(role:'goose'|'priest') {
     if(!this.state.survival)return;this.state.survival.taughtRoles.push(role);this.saveSurvivalCheckpoint();cancelRunConfirmations(this.interaction);
-    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(createSurvivalRoleLesson(role));
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(createSurvivalRoleLesson(role,this.state));
   }
   private refreshDefenderPresentation() {
     this.entities.clear();for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);for(const h of this.state.heroes)this.entities.createHeroPresentation(h);this.redrawTiles();this.updateHud();

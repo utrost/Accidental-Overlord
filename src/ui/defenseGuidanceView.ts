@@ -1,5 +1,6 @@
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
+import { survivalContracts } from '../content/survivalContracts';
 
 const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
   [
@@ -30,6 +31,7 @@ const DEFENSE_GUIDANCE_BY_COMPLETED_WAVE = new Map<number, string>([
 
 export function createDefenseGuidanceView(state: GameState, mission?: MissionDefinition | null): string {
   if (state.phase !== 'wave-complete') return '';
+  if (state.survival) return `Hint: ${survivalContracts[state.survival.contract].lesson} Inspect the actual next approach and the last battle before spending.${state.survival.restless ? ' PLAN shows the current ordinance and optional exemption; WAVE previews charges.' : ''}`;
   if (mission?.id === 'visible-wealth-was-a-mistake') return createVisibleWealthGuidance(state.wave);
   if (mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorGuidance(state.wave);
   if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);

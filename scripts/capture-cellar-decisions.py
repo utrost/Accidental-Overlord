@@ -20,7 +20,7 @@ spec.loader.exec_module(smoke)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--app-url', default='http://127.0.0.1:5200/overlord/')
+    parser.add_argument('--app-url', default='http://127.0.0.1:5194/overlord/')
     parser.add_argument('--webdriver-url', default='http://127.0.0.1:4450')
     parser.add_argument('--browser-binary', default='/snap/firefox/current/usr/lib/firefox/firefox')
     parser.add_argument('--pack', action='append', required=True)
@@ -81,6 +81,8 @@ def main():
             assert left >= 0 and top >= 0 and right <= width + 1 and bottom <= height + 1, result
             assert result['overflow'] <= 1 and all(b['height'] >= 44 for b in result['buttons']), result
             assert browser.js('return [...document.querySelectorAll(".game-modal button")].every(b=>{b.scrollIntoView({block:"nearest"});const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})')
+            assert browser.js('const b=document.querySelector(".game-modal-back");if(!b)return true;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight'), 'Sticky Back left the viewport'
+            result['stickyBackVisible']=True
             browser.js('document.querySelector(".game-modal").scrollTop=0')
             layouts.append({'state': label, 'viewport': [width, height], **result})
 
@@ -188,6 +190,61 @@ def main():
             assert 'Exemption filed' in browser.js('return document.querySelector(".game-modal-body").textContent')
             capture('restless-exemption-paid.png')
         checks.append('Restless continuation is explicit, pays no duplicate rewards, previews fixed terms and spends an exemption at most once')
+
+        extended = next((r for r in runs if r.get('label') == 'restless/adapt'), None)
+        if extended:
+            checkpoint = next(c for c in extended['checkpoints'] if c['wave'] == 30)
+            import_checkpoint(checkpoint['text'])
+            if exists('[data-action-id^="upgrade:"]'):
+                choice = browser.js('return s.state.survival.pendingOffers[0]')
+                dom('[data-action-id="upgrade:' + choice + '"]')
+            for width, height in [(320, 568), (390, 844), (844, 390), (1440, 900)]:
+                resize(width, height)
+                resources = browser.js('return {...s.state.resources}')
+                event = browser.js('return s.state.survival.nextEvent')
+                loot = max(0, resources['loot'] - 40) // 10
+                materials = max(0, resources['materials'] - 24) // 8
+                complaint = min(1, resources['loot'] - loot) if event and event['id'] == 'complaint' and not event.get('resolved') and not event.get('applied') else 0
+                for _ in range(6):
+                    if browser.js('return s.interaction.waveStartConfirmationPending'):
+                        break
+                    if exists('.game-modal'):
+                        dom('.game-modal button')
+                    else:
+                        browser.key(' ')
+                        step()
+                assert browser.js('return [s.state.phase,s.state.wave,s.interaction.waveStartConfirmationPending]') == ['wave-complete', 30, True]
+                banner = browser.js('return s.banner.text')
+                if width < 700 or height < 720:
+                    assert f'{loot+complaint}L / {materials}M charge' in banner and 'WAVE again' in banner, banner
+                else:
+                    assert f'{loot+complaint} Loot / {materials} Materials charges' in banner, banner
+                assert browser.js('return s.state.resources') == resources
+                capture(f'pressure-confirmation-{width}x{height}.png')
+                browser.key('i')
+                step()
+                assert not browser.js('return s.interaction.waveStartConfirmationPending')
+            checks.append('Real late-run WAVE confirmations show exact charges at all four viewports without starting combat or spending')
+
+            cold = next(c for c in extended['checkpoints'] if c['phase'] == 'wave-complete' and json.loads(c['text'])['state']['survival'].get('ordinance', {}).get('id') == 'cold-cellar')
+            import_checkpoint(cold['text'])
+            if exists('.game-modal'):
+                dom('.game-modal button')
+            detail = browser.js('return s.hud.detail.text')
+            import re
+            capacity = re.search(r'Defenders (\d+)/(\d+)', detail)
+            if capacity and int(capacity[1]) < int(capacity[2]) and browser.js('return s.state.resources.loot>=6'):
+                target = browser.js('const occupied=s.state.creatures;return s.state.tiles.flat().filter(t=>t.kind==="dug"&&!s.state.board.entries.some(e=>e.row===t.row&&e.col===t.col)&&!s.state.doors[t.row][t.col]&&!occupied.some(c=>c.row===t.row&&c.col===t.col)).sort((a,b)=>(b.row+b.col)-(a.row+a.col))[0]')
+                browser.key('j')
+                browser.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)', target['row'], target['col'])
+                step()
+                point = browser.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
+                browser.click(point['x'], point['y'])
+                step()
+                assert 'Next raid: 2 honks' in browser.js('return document.querySelector(".game-modal-body").textContent')
+                capture('cold-cellar-goose-introduction.png')
+                dom('.game-modal button')
+                checks.append('A native Goose hire under Draft inspection teaches the actual two-honk budget')
 
         # Explicit storage compatibility fixture: no gameplay/balance evidence is inferred.
         old = json.loads(standard['finalCheckpoint'])
