@@ -182,6 +182,7 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 .game-guide-heading { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
 .game-guide-heading .game-unit-portrait { flex:0 0 64px; }
 .game-guide-heading h2 { margin:0; overflow-wrap:anywhere; }
+.game-role-jump { width:100%; max-width:240px; min-width:0; min-height:44px; padding:10px 8px; box-sizing:border-box; border:1px solid var(--ui-brass); border-radius:5px; background:var(--ui-paper); color:var(--ui-darkInk); font:700 12px/1.25 var(--ui-body-font); }
 @media (min-width:700px) { .game-unit-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .game-modal .game-modal-navigation button { flex:1 1 95px; width:auto; min-height:44px; padding:10px 8px; background:#e3ddc5; color:var(--ui-darkInk); }
 .game-modal .game-modal-navigation button[aria-pressed="true"] { background:var(--ui-forest); color:var(--ui-ink); box-shadow:inset 0 -3px var(--ui-brass); }

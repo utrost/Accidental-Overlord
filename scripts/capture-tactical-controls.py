@@ -122,6 +122,14 @@ def main():
                 resize(width,height); dom('[data-action-id="guide:'+group+'"]')
                 fits('role-guide-'+group,width,height)
                 assert browser.js('return document.querySelectorAll(".game-guide-heading img").length') == (5 if group=='intruders' else 4)
+                jump_id=browser.element('.game-role-jump')[smoke.ELEMENT]
+                browser.call('/element/'+jump_id+'/value',{'text':'\ue010'})
+                jump=browser.js('const j=document.querySelector(".game-role-jump"),r=j.getBoundingClientRect(),t=document.querySelector(".game-modal-toolbar").getBoundingClientRect(),h=[...document.querySelectorAll(".game-modal-section h2")].find(h=>h.textContent===j.selectedOptions[0].textContent).getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,bottom:r.bottom,headingTop:h.top,headingBottom:h.bottom,toolbarBottom:t.bottom,role:j.selectedOptions[0].textContent}')
+                assert jump['width']>=44 and jump['height']>=44 and jump['top']>=0 and jump['bottom']<=height,jump
+                assert jump['headingTop']>=jump['toolbarBottom'] and jump['headingBottom']<=height,jump
+                assert jump['role']==('Priest' if group=='intruders' else 'Angry Goose'),jump
+                key('n');assert exists('.game-role-jump') and browser.js('return s.interaction.playback.paused')
+                layouts[-1]['roleJump']=jump
                 capture(f'role-guide-{group}-{width}x{height}.png')
 
         dom('[data-action-id="survival:setup"]'); dom('[data-action-id="survival:start"]')

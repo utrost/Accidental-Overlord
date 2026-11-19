@@ -88,7 +88,7 @@ export function createRoleGuideView(state: GameState, mission: MissionDefinition
   }
   return { kind: 'view', title: 'Cellar field guide', subtitle: mission?.title ?? 'Current cellar',
     closeLabel: state.phase === 'wave-active' ? 'Return to paused combat' : 'Return to the cellar',
-    body: introduction, sections,
+    body: introduction, sections, sectionJump: true,
     navigation: [{ id: 'guide:intruders', label: 'INTRUDERS', selected: group === 'intruders' },
       { id: 'guide:defenders', label: 'DEFENDERS', selected: group === 'defenders' }, { id: 'roster:open', label: 'LIVE UNITS' }],
     buttonLabel: state.phase === 'wave-active' ? 'RETURN · KEEP PAUSED' : 'RETURN TO THE CELLAR',

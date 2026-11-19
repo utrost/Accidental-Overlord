@@ -16,6 +16,7 @@ export type ModalView = {
   subtitle: string;
   body: string[];
   sections?: { title: string; lines: string[]; portrait?: { path: string; alt: string } }[];
+  sectionJump?: boolean;
   units?: UnitCard[];
   eyebrow?: string;
   buttonLabel: string;
@@ -44,6 +45,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   card.setAttribute('aria-modal', 'true');
   card.setAttribute('aria-labelledby', 'game-modal-title');
   card.setAttribute('aria-describedby', 'game-modal-subtitle');
+  const sectionTargets = new Map<string, HTMLElement>();
   const eyebrows = { selector: 'Jan Janssen · Root cellar', planning: 'The cellar ledger', view: 'Survey the cellar', intro: 'A note from the village', recap: 'Word from the village', result: 'Incident report' };
   const heading = view.eyebrow ?? eyebrows[view.kind ?? 'intro'];
   if (heading) {
@@ -55,7 +57,16 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
       const back = document.createElement('button'); back.type = 'button'; back.className = 'game-modal-back';
       back.textContent = 'BACK'; back.setAttribute('aria-label', view.closeLabel);
       back.addEventListener('click', event => { event.stopPropagation(); onActivate(); });
-      toolbar.append(eyebrow, back); card.append(toolbar);
+      if(view.sectionJump) {
+        const jump=document.createElement('select');jump.className='game-role-jump';jump.setAttribute('aria-label','Jump to a role');jump.setAttribute('aria-controls','game-modal-body');
+        const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='JUMP TO ROLE';placeholder.disabled=true;placeholder.selected=true;jump.append(placeholder);
+        for(const [index,section] of (view.sections??[]).entries()) if(section.portrait) {
+          const option=document.createElement('option');option.value=String(index);option.textContent=section.title;jump.append(option);
+        }
+        jump.addEventListener('change',event=>{event.stopPropagation();sectionTargets.get(jump.value)?.scrollIntoView({block:'start'});jump.focus({preventScroll:true});});
+        toolbar.append(jump,back);
+      } else toolbar.append(eyebrow, back);
+      card.append(toolbar);
     } else card.append(eyebrow);
   }
   const title = document.createElement('h1');
@@ -86,6 +97,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   }
   const body = document.createElement('div');
   body.className = 'game-modal-body';
+  body.id = 'game-modal-body';
   const appendLine = (parent: HTMLElement, line: string) => {
     const paragraph = document.createElement('p');
     const labelled = /^(Completion|World|Jan|Next|Budget|Maintenance|Build costs|Supplies):\s*(.*)$/.exec(line);
@@ -97,9 +109,10 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     parent.append(paragraph);
   };
   if (view.sections?.length) {
-    for (const section of view.sections) {
+    for (const [index,section] of view.sections.entries()) {
       const group = document.createElement('section');
       group.className = 'game-modal-section';
+      if(view.sectionJump){group.style.scrollMarginTop='64px';sectionTargets.set(String(index),group);}
       const label = document.createElement('h2');
       label.textContent = section.title;
       if(section.portrait) {
