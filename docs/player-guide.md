@@ -26,7 +26,7 @@ Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks fo
 
 ## Controls
 
-Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, `UNITS` opens the portrait roster, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
 | Keyboard | Action |
 |---|---|
@@ -35,6 +35,7 @@ Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `R
 | T / L | Treasury / Lair |
 | I / P / O | Inspect / Pan / objectives |
 | F / E | View controls / combat time |
+| N | Unit roster; pauses active combat |
 | K or SPACE during combat | Pause or resume |
 | M | Mute or unmute |
 | Wheel or +/- | Zoom |
@@ -74,6 +75,8 @@ Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to 
 PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. TACTICAL MAP filters the announced intruder roles or selects a clean map; hollow rings mark first uncovered tiles. Inspect a route gap or target directly. Coverage is guidance, not a guarantee that defenders survive. MAINTENANCE lists wounded defenders and fired traps. REARM ALL quotes the full current price and asks for confirmation; cancellation or insufficient Materials changes nothing. Use TRAP mode when you want to rearm individual traps first.
 
 Pause an active battle with K, SPACE or PAUSE. Inspect, pan, plan or build with ordinary costs while everything in the simulation is frozen. E / INFO → TIME pauses combat and offers 1× or 2× viewing. Back or Escape keeps combat paused; choose a speed or RESUME deliberately. Speed changes viewing time only; preparation always uses normal time, and your chosen combat speed stays selected for this run. The HUD shows BATTLE 2× during maintenance; the next battle still needs confirmation. Reset and checkpoint restore start at 1×. RESULTS / SPACE reopens a finished run's results after inspection.
+
+N, INFO → UNITS or PLAN → UNITS opens the cellar roster. It pauses active combat and shows larger portraits, actual health, support budgets and intent. Switch between intruders and defenders; wounded defenders appear first. FIND follows the selected unit's current position and opens its inspection at a readable zoom without spending. Back keeps combat paused; K, SPACE or RESUME continues. During preparation, REFRESH updates the snapshot after arrivals or returning defenders. A finished run can return to RESULTS.
 
 Reports open on an overview. Use LOSSES, SUPPORT, ALL POSTS and RECENT RAIDS to review the same observed battle without scrolling through every quiet defender. Recent store totals are end-of-battle snapshots, not profits. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md), [tactical control details](tactical-cellar.md).
 

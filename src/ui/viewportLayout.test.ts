@@ -10,4 +10,9 @@ describe('viewport layout', () => {
     expect(layout.map.y + layout.map.height).toBeLessThanOrEqual(height - 60);
     expect(layout.hudWidth).toBeLessThanOrEqual(width - 20);
   });
+  it('reserves the wrapped desktop legend below the map', () => {
+    const layout = createViewportLayout(700, 720);
+    expect(layout.compact).toBe(false);
+    expect(layout.map.y + layout.map.height).toBe(630);
+  });
 });

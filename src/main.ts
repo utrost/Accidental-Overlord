@@ -6,6 +6,7 @@ import { createMaintenanceView } from './ui/maintenanceView';
 import { rearmAllTraps } from './simulation/maintenance';
 import { createTacticalView, isTacticalLens } from './ui/tacticalView';
 import { createCombatTimeView } from './ui/combatTimeView';
+import { createUnitRosterView, resolveRosterTarget, type RosterGroup } from './ui/unitRosterView';
 import { advancePlaybackToTime } from './phaser/playbackClock';
 import { applyDefenderManagement } from './simulation/defenderManagement';
 import { createDefenderManagementView } from './ui/defenderManagementView';
@@ -375,6 +376,7 @@ class GameScene extends Phaser.Scene {
     else if (action.type === 'show-camera') this.showCameraControls();
     else if (action.type === 'toggle-pause') this.toggleCombatPause();
     else if (action.type === 'show-time') this.showCombatTime();
+    else if (action.type === 'show-units') this.showUnitRoster();
     else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom - 0.1);
@@ -983,6 +985,7 @@ class GameScene extends Phaser.Scene {
         else if(action.type==='posts'){this.showDefenderPosts();return;}
         else if (action.type === 'view') this.showCameraControls();
         else if (action.type === 'time') this.showCombatTime();
+        else if (action.type === 'units') this.showUnitRoster();
       });
       this.touchButtons.push(button);
     });
@@ -1060,9 +1063,28 @@ class GameScene extends Phaser.Scene {
 
   private showCombatTime() {
     cancelRunConfirmations(this.interaction);
-    if(this.state.phase==='wave-active'){this.interaction.playback.paused=true;this.tweens.timeScale=0;}
+    this.pauseForInspection();
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
     this.presentModal(createCombatTimeView(this.state,this.interaction.playback));
+  }
+
+  private pauseForInspection() {
+    if(this.state.phase==='wave-active'){this.interaction.playback.paused=true;this.tweens.timeScale=0;}
+  }
+
+  private showUnitRoster(group?: RosterGroup, feedback?: string) {
+    cancelRunConfirmations(this.interaction);this.pauseForInspection();this.clearTitleOverlay();
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createUnitRosterView(this.state,group??(this.state.heroes.length?'intruders':'defenders'),{paused:this.interaction.playback.paused,feedback}));
+  }
+
+  private findRosterUnit(group: RosterGroup, id: string) {
+    const target=resolveRosterTarget(this.state,group,id);
+    if(!target){this.showUnitRoster(group,'That unit has left the cellar. The roster has been refreshed.');return;}
+    this.focusCellarTile(target.row,target.col);
+    this.cameras.main.setZoom(Math.max(this.cameras.main.zoom,this.isCompact()?1.1:1.3));
+    const p=this.tileToScreen(target.row,target.col);this.cameras.main.centerOn(p.x,p.y-20);
+    this.dungeon.refreshAnnotations();
   }
 
   private showLessonGoal(feedback?: string) {
@@ -1087,6 +1109,11 @@ class GameScene extends Phaser.Scene {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
         if(id==='battle:report'){this.showBattleReport();return;}
+        if(id==='roster:open'){this.showUnitRoster();return;}
+        if(id==='roster:intruders'||id==='roster:refresh:intruders'){this.showUnitRoster('intruders');return;}
+        if(id==='roster:defenders'||id==='roster:refresh:defenders'){this.showUnitRoster('defenders');return;}
+        if(id.startsWith('roster:focus:intruders:')){this.findRosterUnit('intruders',id.slice(23));return;}
+        if(id.startsWith('roster:focus:defenders:')){this.findRosterUnit('defenders',id.slice(23));return;}
         if(id.startsWith('battle:filter:')){const filter=id.slice(14);if(battleReportFilters.includes(filter as BattleReportFilter))this.showBattleReport(filter as BattleReportFilter);return;}
         if(id==='battle:results'){this.showTitleOverlay('reset');return;}
         if(id==='battle:planning'){this.showLessonGoal();return;}
@@ -1349,5 +1376,5 @@ installInterfaceTheme(document.documentElement);
 const game = new Phaser.Game(config);
 game.events.once(Phaser.Core.Events.READY, () => {
   game.canvas.tabIndex = 0;
-  game.canvas.setAttribute('aria-label', 'Accidental Overlord cellar. D dig, R rat, I inspect, O planning, F view, E combat time, K pause, M audio, Space confirm wave or pause combat, C confirm reset.');
+  game.canvas.setAttribute('aria-label', 'Accidental Overlord cellar. D dig, R rat, I inspect, N units, O planning, F view, E combat time, K pause, M audio, Space confirm wave or pause combat, C confirm reset.');
 });

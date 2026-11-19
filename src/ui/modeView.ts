@@ -18,7 +18,7 @@ export type ModeMessageContext = {
 };
 
 export type MobileCommandCategory = 'build' | 'monsters' | 'info';
-export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'posts' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view' | 'time';
+export type TouchControlId = MobileCommandCategory | 'dig' | 'seal' | 'door' | 'rat' | 'fungus' | 'goose' | 'posts' | 'trap' | 'guard' | 'treasury' | 'lair' | 'pan' | 'inspect' | 'wave' | 'reset' | 'audio' | 'goal' | 'view' | 'time' | 'units';
 
 export type TouchControlAction =
   | { type: 'category'; category: MobileCommandCategory }
@@ -29,6 +29,7 @@ export type TouchControlAction =
   | { type: 'goal' }
   | { type: 'view' }
   | { type: 'time' }
+  | { type: 'units' }
   | {type:'posts'};
 
 export type TouchControlView = {
@@ -123,12 +124,13 @@ export function resolveTouchControlAction(controlId: TouchControlId): TouchContr
   if(controlId==='posts')return {type:'posts'};
   if (controlId === 'view') return { type: 'view' };
   if (controlId === 'time') return { type: 'time' };
+  if (controlId === 'units') return { type: 'units' };
   return { type: 'mode', mode: controlId };
 }
 
 function createCategoryActions(category: MobileCommandCategory, mode: Mode): TouchControlView[] {
   if (category === 'monsters') return [{ id: 'rat', label: 'RAT', active: mode === 'rat', nextMode: 'rat' }, { id: 'fungus', label: 'FUNGUS', active: mode === 'fungus', nextMode: 'fungus' }, { id:'goose',label:'GOOSE',active:mode==='goose',nextMode:'goose' },{id:'posts',label:'POSTS',active:false}];
-  if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'view', label: 'VIEW', active: false }, { id: 'time', label: 'TIME', active: false }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
+  if (category === 'info') return [{ id: 'inspect', label: 'LOOK', active: mode === 'inspect', nextMode: 'inspect' }, { id: 'pan', label: 'PAN', active: mode === 'pan', nextMode: 'pan' }, { id: 'view', label: 'VIEW', active: false }, { id: 'time', label: 'TIME', active: false }, { id: 'units', label: 'UNITS', active: false }, { id: 'audio', label: 'AUDIO', active: false }, { id: 'goal', label: 'GOAL', active: false }];
   return [
     { id: 'dig', label: 'DIG', active: mode === 'dig', nextMode: 'dig' },
     { id: 'seal', label: 'SEAL', active: mode === 'seal', nextMode: 'seal' },
@@ -153,7 +155,7 @@ function createCategoryHelper(category: MobileCommandCategory, actionCount = 1, 
       : 'Build: choose Dig, Seal, Door, room, trap, or guard, then tap the map.';
   }
   if (category === 'monsters') return 'Monsters: choose a creature, then tap a dug tile or Lair support tile.';
-  return 'Info: pan the map, then tap tiles to inspect routes, rooms, and danger.';
+  return 'Info: inspect tiles, find units, adjust view/time or silence audio.';
 }
 
 function isTouchActionUnlocked(action: TouchControlView, unlockedActions?: readonly MissionUnlockedAction[]): boolean {

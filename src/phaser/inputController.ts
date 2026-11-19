@@ -7,6 +7,7 @@ export type KeyboardAction =
   | { type: 'show-camera' }
   | { type: 'toggle-pause' }
   | { type: 'show-time' }
+  | { type: 'show-units' }
   | { type: 'toggle-audio' }
   | { type: 'zoom-in' }
   | { type: 'zoom-out' }
@@ -26,6 +27,7 @@ const keyboardActions: Record<string, KeyboardAction> = {
   'keydown-F': { type: 'show-camera' },
   'keydown-K': { type: 'toggle-pause' },
   'keydown-E': { type: 'show-time' },
+  'keydown-N': { type: 'show-units' },
   'keydown-I': { type: 'set-mode', mode: 'inspect' },
   'keydown-T': { type: 'set-mode', mode: 'treasury' },
   'keydown-L': { type: 'set-mode', mode: 'lair' },

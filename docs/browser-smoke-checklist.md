@@ -99,6 +99,12 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] State identity/reset object/tween counts and actual win/loss metadata.
 - [ ] Physical-phone/fresh-player study remains unperformed until an actual session; never merge browser fixtures into that evidence.
 
+## Live roster
+
+- [ ] N, INFO → UNITS and PLAN → UNITS open the roster. Active combat and actor poses pause; Back/Escape/FIND preserve pause and explicit RESUME continues.
+- [ ] Portraits, actual HP meters, effective support budgets, wounded-first sorting and current-ID FIND actions remain usable at 320×568, 390×844, 844×390, 1440×900 and narrow desktop 700×720. Verify the wrapped keyboard legend stays below the map.
+- [ ] Refresh empty/departed units and terminal navigation safely. Separate injected nine-role portrait/layout fixtures from legal native gameplay evidence.
+
 ## Remote previews
 
 Public and Alice uploads are deferred under the current local-only instruction. No smoke check implicitly authorizes deployment. If separately requested later, use the tested artifact and [release verification procedure](local-release-testing.md), then record the actual served revision and repeat the matrix.
