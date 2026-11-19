@@ -27,6 +27,14 @@ it('includes paid commands in a paused active snapshot but excludes later prepar
   expect(battleReportSummary(s).join(' ')).not.toContain('-5 Materials');
 });
 
+it('describes paused and running snapshots without advancing or changing the battle',()=>{
+  const s=createInitialGameState();s.phase='wave-active';beginBattleReport(s,{row:0,col:0});
+  const before=structuredClone(s);
+  expect(createBattleReportView(s,'overview',{paused:true}).subtitle).toContain('combat is paused');
+  expect(createBattleReportView(s).subtitle).toContain('battle continues');
+  expect(s).toEqual(before);
+});
+
 it('separates losses and support without hiding quiet posts or claiming store differences are profit',()=>{
   const s=createInitialGameState();beginBattleReport(s,{row:0,col:0});
   const participant=(id:string,kind:DefenseContribution['kind'],lost=false):DefenseContribution=>({id,kind,lost,at:{row:0,col:Number(id)},damage:0,kills:0,healing:0,networkHealing:0,slows:0,remainingHp:lost?0:4,materialsRecovered:0,upgradeDamage:0});

@@ -25,3 +25,11 @@ it('does not describe another future wave during combat or after the run ends',(
     expect(view.body.join(' ')).toContain('between waves');
   }
 });
+
+it('explains a retained role filter when that role is absent from the next party',()=>{
+  const state=createGameStateForMission('known-nuisance')!,mission=getMission('known-nuisance')!;
+  const view=createTacticalView(state,mission,'scout');
+  expect(view.navigation?.find(n=>n.id==='tactical:scout')).toMatchObject({selected:true,label:'SCOUT · 0'});
+  expect(view.body.join(' ')).toContain('No Scout is announced');
+  expect(view.actions?.some(a=>a.id.startsWith('cellar:focus:'))).toBe(false);
+});

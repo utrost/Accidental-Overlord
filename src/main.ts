@@ -1026,7 +1026,7 @@ class GameScene extends Phaser.Scene {
   private showBattleReport(filter: BattleReportFilter = 'overview') {
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal(createBattleReportView(this.state,filter));
+    this.presentModal(createBattleReportView(this.state,filter,{paused:this.interaction.playback.paused}));
   }
 
   private showMaintenance(feedback?: string, confirm = false) {

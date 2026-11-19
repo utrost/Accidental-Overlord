@@ -27,7 +27,7 @@ export function battleReportSummary(state: GameState): string[] {
     `Battle economy: ${signed(after.loot - r.before.loot)} Loot, ${signed(after.materials - r.before.materials)} Materials, ${signed(after.rumor - r.before.rumor)} Rumor.`,
   ];
 }
-export function createBattleReportView(state: GameState, filter: BattleReportFilter = 'overview'): ModalView {
+export function createBattleReportView(state: GameState, filter: BattleReportFilter = 'overview', options: {paused?: boolean} = {}): ModalView {
   const r = state.battleLedger?.report;
   if (!r) return { kind: 'planning', title: 'Battle report', subtitle: 'No raid recorded yet', body: ['Complete a wave to see damage sources, defender contributions and losses.'], buttonLabel: 'RETURN TO THE CELLAR' };
   const terminal = state.phase === 'game-over' || state.phase === 'run-won';
@@ -72,7 +72,7 @@ export function createBattleReportView(state: GameState, filter: BattleReportFil
   ];
   return {
     kind: 'planning', closeLabel: 'Return to the cellar', title: `Battle report · ${state.survival ? 'raid' : 'wave'} ${r.wave}`,
-    subtitle: r.outcome === 'active' ? `Snapshot at ${(r.ticks/60).toFixed(1)} combat seconds; the battle continues.` : r.outcome === 'held' ? 'The turnips held. Here is why.' : 'The Box fell. Here is what reached it.',
+    subtitle: r.outcome === 'active' ? `Snapshot at ${(r.ticks/60).toFixed(1)} combat seconds; ${options.paused?'combat is paused.':'the battle continues.'}` : r.outcome === 'held' ? 'The turnips held. Here is why.' : 'The Box fell. Here is what reached it.',
     body: sections.flatMap(s => s.lines), sections, buttonLabel: 'RETURN TO THE CELLAR',
     navigation: battleReportFilters.map(id => ({ id: `battle:filter:${id}`, label: ({ overview: 'OVERVIEW', losses: 'LOSSES', support: 'SUPPORT', all: 'ALL POSTS', recent: state.survival ? 'RECENT RAIDS' : 'RECENT WAVES' })[id], selected: filter === id })),
     actions: [

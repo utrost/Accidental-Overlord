@@ -7,7 +7,7 @@ export function createCombatTimeView(state: GameState, playback: CombatPlayback)
   const terminal = state.phase === 'run-won' || state.phase === 'game-over';
   return {
     kind: 'view', closeLabel: active ? 'Return to paused combat' : 'Return to the cellar',
-    title: active ? 'Combat paused' : 'Combat time', subtitle: 'Take time to read the cellar.',
+    title: active ? 'Combat paused' : 'Combat time', subtitle: `Selected combat speed ${playback.battleSpeed}× · take time to read the cellar.`,
     body: [
       active ? 'Combat is frozen while you review this card. Return keeps it paused; choose a speed below to resume.' : terminal ? 'This run has ended. Review the results or inspect the cellar.' : `The next battle is set to ${playback.battleSpeed}× speed. Preparation always uses the normal clock.`,
       'Paused combat freezes intruders, defenders, cooldowns, income, arrivals and support. You can inspect, pan, plan and use the same legal construction controls while paused.',

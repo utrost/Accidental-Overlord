@@ -222,6 +222,7 @@ def main():
         frozen=snapshot(); step(10_000); assert snapshot()==frozen
         key('o'); dom('[data-action-id="battle:report"]')
         assert '-2 Materials' in browser.js('return document.querySelector(".game-modal-body").textContent')
+        assert 'combat is paused' in browser.js('return document.querySelector(".game-modal-subtitle").textContent')
         capture('paused-purchase-report.png'); close()
         assert browser.js('return s.interaction.playback.paused')
         record('Native paused trap placement pays ordinary cost, advances no combat ticks and appears immediately in the active report economy')

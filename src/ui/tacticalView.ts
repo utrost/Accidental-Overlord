@@ -13,8 +13,10 @@ export function createTacticalView(state: GameState, mission: MissionDefinition,
   const preparing = state.phase === 'preparing' || state.phase === 'wave-complete';
   const plan = preparing ? createPreparationPlan(state, mission) : null;
   const routes = plan?.routes.filter(r => lens === 'all' || r.kind === lens) ?? [];
+  const absentRole=plan&&lens!=='all'&&lens!=='off'&&!plan.routes.some(r=>r.kind===lens)?lens:null;
   const sections = [
     { title: 'Map key', lines: [
+      ...(absentRole?[`No ${heroDefinitions[absentRole].label} is announced for this party. This retained filter shows no route; choose ALL ROUTES or another announced role.`]:[]),
       lens === 'off' ? 'Clean map: route lines and preparation labels are hidden. Tile inspection and placement previews remain available.' : 'Choose one intruder role to separate overlapping routes. Dots show the planned path; a hollow ring marks its first tile without current defender or armed-trap coverage.',
       'Coverage is a snapshot of current posts and traps, not a damage or victory forecast. Guards need time to walk, support creatures do not attack, and Scouts disarm traps. Targets can change during a battle.',
       ...(!preparing ? ['Next-wave routes are available between waves. Current intruder inspection and gold escape routes remain available during combat.'] : []),
@@ -30,6 +32,7 @@ export function createTacticalView(state: GameState, mission: MissionDefinition,
       { id: 'tactical:all', label: 'ALL ROUTES', selected: lens === 'all' },
       { id: 'tactical:off', label: 'CLEAN MAP', selected: lens === 'off' },
       ...(plan?.routes.map(r => ({ id: `tactical:${r.kind}`, label: heroDefinitions[r.kind].label.toUpperCase(), selected: lens === r.kind })) ?? []),
+      ...(absentRole?[{id:`tactical:${absentRole}`,label:`${heroDefinitions[absentRole].label.toUpperCase()} · 0`,selected:true}]:[]),
     ],
     sections, body: sections.flatMap(s => s.lines), buttonLabel: 'SHOW THIS MAP',
     actions: [
