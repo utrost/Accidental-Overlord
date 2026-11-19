@@ -1,0 +1,150 @@
+{
+  "method": "Curated unchanged full-frame native screenshots; all captures enumerated in each raw report. Emulated viewport sizes are not device evidence.",
+  "captures": [
+    {
+      "pack": "ui-normal",
+      "source": "tactical-map-320x568.png",
+      "retained": "visuals/ui-normal/tactical-map-320x568.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "tactical-map-390x844.png",
+      "retained": "visuals/ui-normal/tactical-map-390x844.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "tactical-map-844x390.png",
+      "retained": "visuals/ui-normal/tactical-map-844x390.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "tactical-map-1440x900.png",
+      "retained": "visuals/ui-normal/tactical-map-1440x900.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "tactical-role-390x844.png",
+      "retained": "visuals/ui-normal/tactical-role-390x844.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "maintenance-320x568.png",
+      "retained": "visuals/ui-normal/maintenance-320x568.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "maintenance-1440x900.png",
+      "retained": "visuals/ui-normal/maintenance-1440x900.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "time-844x390.png",
+      "retained": "visuals/ui-normal/time-844x390.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "next-battle-2x-320x568.png",
+      "retained": "visuals/ui-normal/next-battle-2x-320x568.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "paused-2x.png",
+      "retained": "visuals/ui-normal/paused-2x.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "report-recent-390x844.png",
+      "retained": "visuals/ui-normal/report-recent-390x844.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "paused-purchase-report.png",
+      "retained": "visuals/ui-normal/paused-purchase-report.png"
+    },
+    {
+      "pack": "ui-normal",
+      "source": "results-return.png",
+      "retained": "visuals/ui-normal/results-return.png"
+    },
+    {
+      "pack": "ui-reduced",
+      "source": "tactical-map-320x568.png",
+      "retained": "visuals/ui-reduced/tactical-map-320x568.png"
+    },
+    {
+      "pack": "ui-reduced",
+      "source": "tactical-map-390x844.png",
+      "retained": "visuals/ui-reduced/tactical-map-390x844.png"
+    },
+    {
+      "pack": "ui-reduced",
+      "source": "next-battle-2x-320x568.png",
+      "retained": "visuals/ui-reduced/next-battle-2x-320x568.png"
+    },
+    {
+      "pack": "ui-reduced",
+      "source": "paused-2x.png",
+      "retained": "visuals/ui-reduced/paused-2x.png"
+    },
+    {
+      "pack": "ui-reduced",
+      "source": "paused-purchase-report.png",
+      "retained": "visuals/ui-reduced/paused-purchase-report.png"
+    },
+    {
+      "pack": "campaign-2x",
+      "source": "challenge-wave-start-20.png",
+      "retained": "visuals/campaign-2x/challenge-wave-start-20.png"
+    },
+    {
+      "pack": "campaign-2x",
+      "source": "challenge-victory.png",
+      "retained": "visuals/campaign-2x/challenge-victory.png"
+    },
+    {
+      "pack": "styles-2x",
+      "source": "00-seed-0-trap-investment-live-priest.png",
+      "retained": "visuals/styles-2x/00-seed-0-trap-investment-live-priest.png"
+    },
+    {
+      "pack": "styles-2x",
+      "source": "02-seed-13-supported-defenders-restored-result.png",
+      "retained": "visuals/styles-2x/02-seed-13-supported-defenders-restored-result.png"
+    },
+    {
+      "pack": "restless-200-2x",
+      "source": "00-turnips-supported-defenders-raid-100.png",
+      "retained": "visuals/restless-200-2x/00-turnips-supported-defenders-raid-100.png"
+    },
+    {
+      "pack": "restless-200-2x",
+      "source": "00-turnips-supported-defenders-raid-200.png",
+      "retained": "visuals/restless-200-2x/00-turnips-supported-defenders-raid-200.png"
+    },
+    {
+      "pack": "restless-200-2x",
+      "source": "00-turnips-supported-defenders-restored-result.png",
+      "retained": "visuals/restless-200-2x/00-turnips-supported-defenders-restored-result.png"
+    },
+    {
+      "pack": "warm-release",
+      "source": "before.png",
+      "retained": "visuals/warm-release/before.png"
+    },
+    {
+      "pack": "warm-release",
+      "source": "rollback.png",
+      "retained": "visuals/warm-release/rollback.png"
+    },
+    {
+      "pack": "warm-release",
+      "source": "upgrade.png",
+      "retained": "visuals/warm-release/upgrade.png"
+    },
+    {
+      "pack": "warm-release",
+      "source": "reactivation.png",
+      "retained": "visuals/warm-release/reactivation.png"
+    }
+  ]
+}

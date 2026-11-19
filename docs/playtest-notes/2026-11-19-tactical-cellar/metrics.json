@@ -1,0 +1,136 @@
+{
+  "revision": "44f38c63d4789d2667fbb1a99b72affe255d0849",
+  "artifactId": "2ecaa3e6a1ec3b7d8a91fa4485e96be10137f865053f9b1858f623615cdf8b7b",
+  "qualityGate": {
+    "vitestTests": 739,
+    "vitestFiles": 113,
+    "releaseToolTests": 8,
+    "docsLinksAndContracts": true,
+    "typescriptAndProductionBuild": true,
+    "checkedTreeCommittedAs": "44f38c63d4789d2667fbb1a99b72affe255d0849"
+  },
+  "pure": [
+    {
+      "group": "campaign",
+      "runs": 23,
+      "pairedRaids": 0,
+      "restores": 0
+    },
+    {
+      "group": "styles",
+      "runs": 3,
+      "pairedRaids": 72,
+      "restores": 12
+    },
+    {
+      "group": "contracts",
+      "runs": 12,
+      "pairedRaids": 276,
+      "restores": 45
+    },
+    {
+      "group": "playback",
+      "runs": 1,
+      "pairedRaids": 400,
+      "restores": 66
+    }
+  ],
+  "ui": [
+    {
+      "pack": "ui-normal",
+      "checks": 10,
+      "layouts": 36,
+      "completedRaids": 2,
+      "annotationLayouts": 4,
+      "fullStateAndEventsEqualAtBothSpeeds": true
+    },
+    {
+      "pack": "ui-reduced",
+      "checks": 10,
+      "layouts": 36,
+      "completedRaids": 2,
+      "annotationLayouts": 4,
+      "fullStateAndEventsEqualAtBothSpeeds": true
+    }
+  ],
+  "campaigns": [
+    {
+      "pack": "campaign-2x",
+      "checks": 65,
+      "runs": 23,
+      "waves": 112,
+      "battleSpeed": 2,
+      "pauseEvery": 3
+    },
+    {
+      "pack": "campaign-1x-reduced",
+      "checks": 65,
+      "runs": 23,
+      "waves": 112,
+      "battleSpeed": 1,
+      "pauseEvery": 3
+    }
+  ],
+  "optional": [
+    {
+      "pack": "styles-2x",
+      "runs": 3,
+      "raids": 36,
+      "preparationRestores": 9,
+      "interruptedRaids": 6,
+      "terminalRestores": 3,
+      "realClock": false,
+      "battleSpeed": 2,
+      "pauseEvery": 3
+    },
+    {
+      "pack": "contracts-2x-reduced",
+      "runs": 12,
+      "raids": 138,
+      "preparationRestores": 36,
+      "interruptedRaids": 21,
+      "terminalRestores": 12,
+      "realClock": false,
+      "battleSpeed": 2,
+      "pauseEvery": 3
+    },
+    {
+      "pack": "restless-200-2x",
+      "runs": 1,
+      "raids": 200,
+      "preparationRestores": 22,
+      "interruptedRaids": 6,
+      "terminalRestores": 1,
+      "realClock": false,
+      "battleSpeed": 2,
+      "pauseEvery": 5
+    },
+    {
+      "pack": "normal-clock-2x",
+      "runs": 1,
+      "raids": 12,
+      "preparationRestores": 0,
+      "interruptedRaids": 0,
+      "terminalRestores": 1,
+      "realClock": true,
+      "battleSpeed": 2,
+      "pauseEvery": 0
+    }
+  ],
+  "pairedPureRaids": 748,
+  "pairedPureRestores": 123,
+  "completedNativeWavesAndRaids": 614,
+  "nativePreparationRestores": 67,
+  "nativeInterruptedRaids": 33,
+  "nativeTerminalRestores": 17,
+  "warmReleaseChecks": 4,
+  "aftermathMaxima": {
+    "children": 140,
+    "owned": 53,
+    "motion": 24,
+    "effects": 12,
+    "actors": 24,
+    "textures": 66
+  },
+  "limits": "Headless browser automation; dimensions and TouchEvents are emulated. Aftermath counters and driver wall times are not physical-phone FPS, heap or human pacing."
+}

@@ -1,0 +1,8 @@
+{
+  "vitestTests": 739,
+  "vitestFiles": 113,
+  "releaseToolTests": 8,
+  "docsLinksAndContracts": true,
+  "typescriptAndProductionBuild": true,
+  "checkedTreeCommittedAs": "44f38c63d4789d2667fbb1a99b72affe255d0849"
+}
