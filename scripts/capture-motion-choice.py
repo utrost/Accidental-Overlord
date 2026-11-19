@@ -91,6 +91,9 @@ def main():
         assert modes()==[True]*3 and browser.js('return s.interaction.cameraMode==="manual"&&!s.cameras.main.shakeEffect.isRunning')
         assert snapshot()==frozen
         record('Native reduced-motion choice cancels active follow and the diagnostic shake, rebuilds current actors and preserves complete paused run state')
+        key('\ue00c');assert not exists('.game-modal') and browser.js('return s.interaction.playback.paused')
+        assert snapshot()==frozen;key('f')
+        record('VIEW has persistent Back and Escape dismissal; returning preserves paused state and speed')
 
         for width,height in [(320,568),(390,844),(844,390),(1440,900),(700,720)]:
             resize(width,height)

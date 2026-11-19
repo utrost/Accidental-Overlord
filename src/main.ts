@@ -760,7 +760,7 @@ class GameScene extends Phaser.Scene {
   private showCameraControls() {
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal({ kind:'view',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
+    this.presentModal({ kind:'view',closeLabel:'Return to the cellar',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
         this.reducedMotion ? 'Reduced motion is on: movement snaps to tiles, pose animation and camera shake are off, and Focus fight recenters once.' : 'Full motion is on. Follow fight is optional; pan, zoom, inspection taps or construction tools stop following.',
         'Choose reduced or full motion below. The change applies immediately, keeps combat pause/speed, and lasts until you reload this page. Reload starts with your device preference.'],
