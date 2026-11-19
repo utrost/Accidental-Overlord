@@ -7,6 +7,7 @@ human evidence. The partial raid is excluded from completed gameplay totals.
 """
 import argparse
 import base64
+import gzip
 from datetime import datetime, timezone
 import importlib.util
 import json
@@ -28,7 +29,7 @@ def main():
     args = parser.parse_args()
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     browser=smoke.Browser(args.webdriver_url,args.browser_binary,args.reduced_motion,True)
-    checks,layouts,captures=[],[],[]
+    checks,layouts,captures,late_rosters=[],[],[],[]
     started=datetime.now(timezone.utc).isoformat()
     try:
         browser.call('/window/rect',{'width':1600,'height':1200})
@@ -134,6 +135,34 @@ def main():
         dom('[data-action-id="survival:import"]');dom('[data-action-id="survival:import-confirmed"]')
         assert modes()==[override]*3
         if exists('.game-modal'):close()
+        resize(390,844)
+        for pack_name,label in [('contracts','split-cellar/guard-investment'),('playback','restless/adapt')]:
+            source=Path(__file__).resolve().parents[1]/f'docs/playtest-notes/2026-11-19-tactical-cellar/pure/{pack_name}.json.gz'
+            pack=json.loads(gzip.decompress(source.read_bytes()))
+            run=next(r for r in pack['runs'] if r['label']==label)
+            held=modes()[0]
+            key('o');dom('[data-action-id="survival:saved"]')
+            browser.js('document.querySelector("#checkpoint-import").value=arguments[0]',run['finalCheckpoint'])
+            dom('[data-action-id="survival:import"]');dom('[data-action-id="survival:import-confirmed"]')
+            assert modes()==[held]*3
+            if exists('[data-action-id="battle:report"]'):dom('[data-action-id="battle:report"]')
+            if exists('.game-modal'):close()
+            key('f');dom('[data-action-id="motion:toggle"]')
+            domain=snapshot()['state'];baseline=counts()
+            for _ in range(10):
+                dom('[data-action-id="motion:toggle"]')
+                assert modes()==[modes()[0]]*3 and snapshot()['state']==domain
+                assert counts()==baseline,{'before':baseline,'after':counts()}
+            inhabitants=browser.js('return {count:s.state.creatures.length,kinds:[...new Set(s.state.creatures.map(c=>c.kind))],wave:s.state.wave,phase:s.state.phase}')
+            expected=json.loads(run['finalCheckpoint'])['state']
+            assert inhabitants['count']==len(expected['creatures']) and inhabitants['count']>=17
+            late_rosters.append({'label':label,'checkpointSourceRevision':pack['revision'],'importedEndingNotReplayed':True,
+                'toggles':10,'counts':counts(),**inhabitants})
+            dom('[data-action-id="camera:fit"]');capture(f'late-{inhabitants["count"]}-defenders.png')
+            record(f'Legal imported {label} ending: {inhabitants["count"]} defenders retain exact domain state and bounded presentation across ten switches; its {inhabitants["wave"]} raids were not replayed')
+        key('f')
+        if modes()[0]!=override:dom('[data-action-id="motion:toggle"]')
+        close()
         key('o');dom('[data-action-id="survival:setup"]');close();dom('[data-mission-id="suspicious-floor-technology"]')
         assert modes()==[override]*3
         record('The explicit viewing choice survives native run reset, legal checkpoint import and mission selection without becoming saved domain state')
@@ -146,7 +175,7 @@ def main():
         assert browser.js('return window.errors')==[]
         record('A fresh page restores the actual device motion preference; client revision still matches the tested build')
         (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,
-            'initialReducedMotion':args.reduced_motion,'browser':browser.capabilities,'checks':checks,'layouts':layouts,'captures':captures,
+            'initialReducedMotion':args.reduced_motion,'browser':browser.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'lateRosters':late_rosters,
             'completedNativeRaids':0,'partialNativeRaids':1,'presentationDiagnostic':'An injected camera shake only; no domain injection',
             'deviceEvidence':False,'humanEvidence':False,'method':__doc__},indent=2)+'\n')
     finally:browser.close()

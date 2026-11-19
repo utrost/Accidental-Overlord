@@ -1,0 +1,145 @@
+{
+  "motion": [
+    {
+      "pack": "motion-normal",
+      "checks": 8,
+      "viewports": 5,
+      "partialRaids": 1,
+      "measuredToggles": 70,
+      "lateRosters": [
+        {
+          "label": "split-cellar/guard-investment",
+          "checkpointSourceRevision": "44f38c63d4789d2667fbb1a99b72affe255d0849",
+          "importedEndingNotReplayed": true,
+          "toggles": 10,
+          "counts": {
+            "children": 115,
+            "owned": 34,
+            "motion": 24,
+            "effects": 0,
+            "textures": 51,
+            "tweens": 0
+          },
+          "count": 24,
+          "kinds": [
+            "rat",
+            "fungus",
+            "goblin"
+          ],
+          "wave": 18,
+          "phase": "run-won"
+        },
+        {
+          "label": "restless/adapt",
+          "checkpointSourceRevision": "44f38c63d4789d2667fbb1a99b72affe255d0849",
+          "importedEndingNotReplayed": true,
+          "toggles": 10,
+          "counts": {
+            "children": 83,
+            "owned": 25,
+            "motion": 17,
+            "effects": 0,
+            "textures": 49,
+            "tweens": 0
+          },
+          "count": 17,
+          "kinds": [
+            "fungus",
+            "rat",
+            "goose",
+            "goblin"
+          ],
+          "wave": 200,
+          "phase": "run-won"
+        }
+      ]
+    },
+    {
+      "pack": "motion-reduced",
+      "checks": 8,
+      "viewports": 5,
+      "partialRaids": 1,
+      "measuredToggles": 70,
+      "lateRosters": [
+        {
+          "label": "split-cellar/guard-investment",
+          "checkpointSourceRevision": "44f38c63d4789d2667fbb1a99b72affe255d0849",
+          "importedEndingNotReplayed": true,
+          "toggles": 10,
+          "counts": {
+            "children": 115,
+            "owned": 34,
+            "motion": 24,
+            "effects": 0,
+            "textures": 51,
+            "tweens": 0
+          },
+          "count": 24,
+          "kinds": [
+            "rat",
+            "fungus",
+            "goblin"
+          ],
+          "wave": 18,
+          "phase": "run-won"
+        },
+        {
+          "label": "restless/adapt",
+          "checkpointSourceRevision": "44f38c63d4789d2667fbb1a99b72affe255d0849",
+          "importedEndingNotReplayed": true,
+          "toggles": 10,
+          "counts": {
+            "children": 83,
+            "owned": 25,
+            "motion": 17,
+            "effects": 0,
+            "textures": 49,
+            "tweens": 0
+          },
+          "count": 17,
+          "kinds": [
+            "fungus",
+            "rat",
+            "goose",
+            "goblin"
+          ],
+          "wave": 200,
+          "phase": "run-won"
+        }
+      ]
+    }
+  ],
+  "measuredMotionToggles": 140,
+  "motionPartialRaidsExcluded": 2,
+  "build": {
+    "dirty": false,
+    "revision": "8568b4d08a8abca4dbb9fd51bf8545baf8cf0bd6",
+    "sourceDate": "2026-11-19T18:09:12.000Z"
+  },
+  "artifactId": "f2c427ec1889248fb60fcfa007ac9975b88e15449fbf1666f4ee5e9e5039fc2f",
+  "campaignRecipes": 23,
+  "campaignNativeWaves": 112,
+  "campaignChecks": 65,
+  "ui": [
+    {
+      "pack": "ui-normal",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    },
+    {
+      "pack": "ui-reduced",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    }
+  ],
+  "completedNativeWavesAndRaids": 116,
+  "warmReleaseChecks": 4,
+  "warmReleaseAdditionalRaids": 0,
+  "partialUIRaidsExcluded": 4,
+  "deviceEvidence": false,
+  "humanEvidence": false
+}

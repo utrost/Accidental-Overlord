@@ -2,11 +2,13 @@
 
 Executed 2026-11-19 for [PR #82](https://github.com/utrost/Accidental-Overlord/pull/82), within the additional four-hour enhancement window. [Guide contract](../field-guide.md), [player controls](../player-guide.md). Public/Alice deployment and human/device observation remain deferred.
 
+This retains the original PR #82 evidence. [Current prototype](../current-prototype.md) identifies the current primary preview.
+
 ## Tested release
 
 - Application revision: `a719f8b8729b045d63f1e791d6c81c4e68c59edb`, clean build.
 - Artifact: `70cd5ab742f02969723343f0587ed1a096201c0ce3f916492a31152f87fd1f32`.
-- Local artifact: `.tmp/releases/role-guide-reviewed`; active preview: `http://127.0.0.1:5194/overlord/`.
+- Local artifact: `.tmp/releases/role-guide-reviewed`; preview used for this validation: `http://127.0.0.1:5194/overlord/`.
 - [Manifest](2026-11-19-field-guide/release/manifest.json), [served-byte/cache check](2026-11-19-field-guide/release/candidate-verify.json) and [independent clean rebuild](2026-11-19-field-guide/release/repro-comparison.json) pin all 27 files with identical artifact identity.
 - Later evidence/documentation commits preserve the tested `src/` and `public/` trees. The gate's working-tree build is separate from this retained clean distributable.
 
