@@ -110,7 +110,7 @@ class GameScene extends Phaser.Scene {
   private survivalStore=new SurvivalStore();
   private pendingSeed?:string;
   private pendingContract?:SurvivalContractId;
-  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private audioContext?: AudioContext;
   private audioEnabled = false;
   private audioSettings: AudioSettings = { enabled: true, volume: 1 };
@@ -762,8 +762,9 @@ class GameScene extends Phaser.Scene {
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
     this.presentModal({ kind:'view',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
-        this.reducedMotion ? 'Reduced motion: Focus fight recenters once without automatic movement.' : 'Follow fight is optional. Pan, zoom, inspection taps or choosing a construction tool stops following so the camera stays under your control.'],
-      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'}] });
+        this.reducedMotion ? 'Reduced motion is on: movement snaps to tiles, pose animation and camera shake are off, and Focus fight recenters once.' : 'Full motion is on. Follow fight is optional; pan, zoom, inspection taps or construction tools stop following.',
+        'Choose reduced or full motion below. The change applies immediately, keeps combat pause/speed, and lasts until you reload this page. Reload starts with your device preference.'],
+      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'motion:toggle',label:this.reducedMotion?'ALLOW FULL MOTION':'REDUCE MOTION'},{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'}] });
   }
 
   private relayoutViewport(preserveCamera = false) {
@@ -1118,6 +1119,12 @@ class GameScene extends Phaser.Scene {
         if(id==='battle:report'){this.showBattleReport();return;}
         if(id==='roster:open'){this.showUnitRoster();return;}
         if(id==='guide:intruders'||id==='guide:defenders'){this.showRoleGuide(id==='guide:intruders'?'intruders':'defenders');return;}
+        if(id==='motion:toggle') {
+          this.reducedMotion=!this.reducedMotion;
+          if(this.reducedMotion){if(this.interaction.cameraMode==='follow')this.interaction.cameraMode='manual';this.interaction.cameraFocusId=undefined;this.cameras.main.shakeEffect.reset();}
+          this.entities.setReducedMotion(this.reducedMotion,this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);
+          this.showCameraControls();return;
+        }
         if(id==='roster:intruders'||id==='roster:refresh:intruders'){this.showUnitRoster('intruders');return;}
         if(id==='roster:defenders'||id==='roster:refresh:defenders'){this.showUnitRoster('defenders');return;}
         if(id.startsWith('roster:focus:intruders:')){this.findRosterUnit('intruders',id.slice(23));return;}

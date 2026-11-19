@@ -108,6 +108,12 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] Native JUMP TO ROLE selects the requested role, keeps its heading below the sticky toolbar and retains 44-pixel controls at all five sizes. Letter keys in the select cannot open game tools or the roster.
 - [ ] Select mission 3 natively: the guide labels support/Priests as mode-specific and Goblin habitat tools as locked; returning does not enable or buy them. Check effective upgrade/ordinance costs and budgets with renderer-free tests.
 
+## Motion preference
+
+- [ ] VIEW motion choice works at all five viewports under both initial device preferences. Reduction cancels existing follow/shake, keeps current combat pause/speed and snaps actors to current tiles with baseline transforms.
+- [ ] Repeat native switches without growth in children, owned objects, motion registrations, effects, textures or tweens. Complete domain/ticks remain unchanged while paused; distinguish the presentation-only shake diagnostic from gameplay.
+- [ ] Native reset, mission change and checkpoint restoration retain the page choice; fresh-page reload restores device preference. No run or checkpoint field is added.
+
 ## Remote previews
 
 Public and Alice uploads are deferred under the current local-only instruction. No smoke check implicitly authorizes deployment. If separately requested later, use the tested artifact and [release verification procedure](local-release-testing.md), then record the actual served revision and repeat the matrix.

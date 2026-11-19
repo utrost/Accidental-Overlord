@@ -25,7 +25,7 @@ export class EntityRenderer {
   private bars = new Map<string, Phaser.GameObjects.Graphics>();
   private activityLabels = new Map<string, Phaser.GameObjects.Text>();
   private effects = new Set<Phaser.GameObjects.GameObject>();
-  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   readonly motion = new EntityMotion(this.reducedMotion);
   private motionTime = 0;
   private motionUpdatedAt?: number;
@@ -40,6 +40,14 @@ export class EntityRenderer {
     return object;
   }
   get objectCount() { return this.owned.size; }
+  /** Rebuild presentation at current logical positions; never mutate the run. */
+  setReducedMotion(reduced: boolean, focused?: GridPoint, paused = false, speed = 1) {
+    if(this.reducedMotion===reduced)return;
+    this.clear();this.reducedMotion=reduced;this.motion.setReduced(reduced);
+    for(const hero of this.state.heroes)this.createHeroPresentation(hero);
+    for(const creature of this.state.creatures)this.createCreaturePresentation(creature.id,creature.kind,creature.row,creature.col);
+    this.sync(focused,paused,speed);
+  }
   /** Inspect visible bodies before falling back to floor picking. Use display positions during movement. */
   pickEntityTile(point: { x: number; y: number }, touchZoom?: number): GridPoint | undefined {
     const targets: InspectionHitTarget[] = [];

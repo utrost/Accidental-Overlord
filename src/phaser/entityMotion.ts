@@ -8,6 +8,7 @@ type Motion={ baseScaleX:number;baseScaleY:number;originX:number;originY:number;
 export class EntityMotion {
   private bodies=new Map<Body,Motion>();
   constructor(private reduced:boolean) {}
+  setReduced(reduced:boolean) { this.reduced=reduced; }
   get count() { return this.bodies.size; }
   register(body:Body,role:string) {
     this.bodies.set(body,{baseScaleX:body.scaleX,baseScaleY:body.scaleY,originX:body instanceof Phaser.GameObjects.Image?body.originX:.5,originY:body instanceof Phaser.GameObjects.Image?body.originY:1,movingUntil:0,role});
