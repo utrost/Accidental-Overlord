@@ -49,15 +49,21 @@ Local automated exit met: 739 tests, eight release-tool tests, 748 paired pure r
 
 [PR #81](https://github.com/utrost/Accidental-Overlord/pull/81) adds actual-health/intent portrait cards, wounded-first defenders and identity-based FIND actions. Native N / INFO / PLAN entry pauses active combat and preserves pause until explicit resume. Five viewports include narrow desktop with a nonoverlapping keyboard legend. Costs, tuning and compatible v3 checkpoints stay unchanged.
 
-Local automated exit met: 744 tests, unchanged 23 legal legacy transcripts, 116 completed native waves/raids, 112 card/viewport cases in both motion settings, a byte-identical independent rebuild and actual warm-profile upgrade/rollback/reactivation. The [roster validation](playtest-notes/2026-11-19-live-roster.md) owns the current local artifact; earlier records retain their dated sustained-run coverage.
+Local automated exit met: 744 tests, unchanged 23 legal legacy transcripts, 116 completed native waves/raids, 112 card/viewport cases in both motion settings, a byte-identical independent rebuild and actual warm-profile upgrade/rollback/reactivation. The [roster validation](playtest-notes/2026-11-19-live-roster.md) pins that tested artifact; the guide follow-up below owns the current local preview.
 
-## 8. Obtain unavailable player/device evidence
+## 8. Retain the illustrated role reference
+
+[PR #82](https://github.com/utrost/Accidental-Overlord/pull/82) adds a nine-role field guide with goals/counterplay, effective defender values, mission-aware locks and a sticky native role index. Opening during combat preserves the existing inspection pause; the reference cannot recruit or unlock tools. The [guide contract](field-guide.md) separates role reference, live occupants and actual next parties.
+
+Local automated exit met: 750 tests, unchanged 23 legal transcripts, 116 completed native waves/raids, 134 card/viewport cases across both motion settings, 20 native role-jump viewport cases, 13 role/availability closeups, a byte-identical rebuild and warm upgrade/rollback/reactivation. The [guide validation](playtest-notes/2026-11-19-field-guide.md) owns the current local artifact; human/device and public exits remain below.
+
+## 9. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 9. Release only after separate deployment authorization
+## 10. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

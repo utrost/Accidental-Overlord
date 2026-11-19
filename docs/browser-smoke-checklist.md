@@ -104,6 +104,9 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] N, INFO → UNITS and PLAN → UNITS open the roster. Active combat and actor poses pause; Back/Escape/FIND preserve pause and explicit RESUME continues.
 - [ ] Portraits, actual HP meters, effective support budgets, wounded-first sorting and current-ID FIND actions remain usable at 320×568, 390×844, 844×390, 1440×900 and narrow desktop 700×720. Verify the wrapped keyboard legend stays below the map.
 - [ ] Refresh empty/departed units and terminal navigation safely. Separate injected nine-role portrait/layout fixtures from legal native gameplay evidence.
+- [ ] PLAN/UNITS → ROLE GUIDE loads all nine portraits with reachable group/roster/return controls at all five sizes. Switching pages, Back and LIVE UNITS preserve active pause and full state; actual terminal results remain reachable.
+- [ ] Native JUMP TO ROLE selects the requested role, keeps its heading below the sticky toolbar and retains 44-pixel controls at all five sizes. Letter keys in the select cannot open game tools or the roster.
+- [ ] Select mission 3 natively: the guide labels support/Priests as mode-specific and Goblin habitat tools as locked; returning does not enable or buy them. Check effective upgrade/ordinance costs and budgets with renderer-free tests.
 
 ## Remote previews
 

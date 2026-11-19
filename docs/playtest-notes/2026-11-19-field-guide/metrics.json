@@ -1,0 +1,35 @@
+{
+  "rolePortraitCloseups": 13,
+  "nativeRoleJumpViewportCases": 20,
+  "build": {
+    "dirty": false,
+    "revision": "a719f8b8729b045d63f1e791d6c81c4e68c59edb",
+    "sourceDate": "2026-11-19T17:43:26.000Z"
+  },
+  "artifactId": "70cd5ab742f02969723343f0587ed1a096201c0ce3f916492a31152f87fd1f32",
+  "campaignRecipes": 23,
+  "campaignNativeWaves": 112,
+  "campaignChecks": 65,
+  "ui": [
+    {
+      "pack": "ui-normal",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    },
+    {
+      "pack": "ui-reduced",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "explicitPresentationFixtures": 1
+    }
+  ],
+  "completedNativeWavesAndRaids": 116,
+  "warmReleaseChecks": 4,
+  "warmReleaseAdditionalRaids": 0,
+  "partialUIRaidsExcluded": 4,
+  "deviceEvidence": false,
+  "humanEvidence": false
+}

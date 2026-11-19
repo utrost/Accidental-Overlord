@@ -7,6 +7,7 @@ import { rearmAllTraps } from './simulation/maintenance';
 import { createTacticalView, isTacticalLens } from './ui/tacticalView';
 import { createCombatTimeView } from './ui/combatTimeView';
 import { createUnitRosterView, resolveRosterTarget, type RosterGroup } from './ui/unitRosterView';
+import { createRoleGuideView } from './ui/roleGuideView';
 import { advancePlaybackToTime } from './phaser/playbackClock';
 import { applyDefenderManagement } from './simulation/defenderManagement';
 import { createDefenderManagementView } from './ui/defenderManagementView';
@@ -1087,6 +1088,12 @@ class GameScene extends Phaser.Scene {
     this.dungeon.refreshAnnotations();
   }
 
+  private showRoleGuide(group: RosterGroup) {
+    cancelRunConfirmations(this.interaction);this.pauseForInspection();this.clearTitleOverlay();
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createRoleGuideView(this.state,this.currentMission(),group));
+  }
+
   private showLessonGoal(feedback?: string) {
     cancelRunConfirmations(this.interaction);
     const mission = this.currentMission();
@@ -1110,6 +1117,7 @@ class GameScene extends Phaser.Scene {
         if (this.titleOverlay !== handle) return;
         if(id==='battle:report'){this.showBattleReport();return;}
         if(id==='roster:open'){this.showUnitRoster();return;}
+        if(id==='guide:intruders'||id==='guide:defenders'){this.showRoleGuide(id==='guide:intruders'?'intruders':'defenders');return;}
         if(id==='roster:intruders'||id==='roster:refresh:intruders'){this.showUnitRoster('intruders');return;}
         if(id==='roster:defenders'||id==='roster:refresh:defenders'){this.showUnitRoster('defenders');return;}
         if(id.startsWith('roster:focus:intruders:')){this.findRosterUnit('intruders',id.slice(23));return;}

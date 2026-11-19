@@ -56,6 +56,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     title: 'Cellar objectives', subtitle: mission.title,
     navigation: [
       {id:'roster:open',label:'UNITS'},
+      {id:'guide:intruders',label:'ROLE GUIDE'},
       ...(preparing ? [{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),
       ...(terminal ? [{id:'battle:results',label:'RESULTS'}] : []),
       ...(state.phase==='wave-active' ? [{id:'time:open',label:'PAUSE / TIME'}] : []),
