@@ -1,4 +1,7 @@
-import { SURVIVAL_LIMIT } from './extendedSurvival';
+import { survivalGoal } from './extendedSurvival';
+import { survivalContracts } from '../content/survivalContracts';
+import { prepareVillageOrdinance } from './villagePressure';
+import { recordBattleTick, recordBattleEvents, recordBoxDamage } from './battleReport';
 import { prepareWorldEvent } from './worldEvents';
 import { boxPoint, escapeEntry } from './board';
 import { updateGoose, updatePriest, GOOSE_CONTROL } from './territorialSupport';
@@ -15,8 +18,7 @@ import { resolveActiveHeroObjective } from './objectives';
 import type { SimEvent } from './events';
 import type { CreatureState, EntityId, GameState, HeroState } from './state';
 import { TUTORIAL_RUN_WIN_WAVE } from './tutorialWavePlan';
-import { effectiveCreature, effectiveTrap, shelteredDamageBonus } from './effectiveRules';
-import { SURVIVAL_RAIDS } from './survivalTypes';
+import { effectiveCreature, effectiveTrap, shelteredDamageBonus, isolatedGuardDamageBonus, runUpgradeEffect } from './effectiveRules';
 import { prepareSurvivalChoice } from './survivalUpgrades';
 
 export type SimulationRuntimeOptions = {
@@ -28,10 +30,12 @@ export function updateSimulation(state: GameState, dt: number, options: Simulati
   if (state.phase === 'game-over' || state.phase === 'run-won') return [];
 
   const events: SimEvent[] = [];
+  recordBattleTick(state);
   updateCreatures(state, dt, events);
   updateHeroes(state, dt, events);
   completeWaveIfReady(state, events, options);
   recordLessonEvents(state, events);
+  recordBattleEvents(state, events);
   return events;
 }
 
@@ -51,7 +55,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       const attack = resolveCreatureAttack(state, creature, target);
       if (attack.abilityFeedback) events.push(attack.abilityFeedback);
-      damageHero(state, target, attack.damage, attack.cause, events, 3, 2, creature.id);
+      damageHero(state, target, attack.damage, attack.cause, events, 3, 2, creature.id, attack.spatialBonus);
       ratEngagementsByHero.set(target.id, (ratEngagementsByHero.get(target.id) ?? 0) + 1);
       creature.cooldown = definition.attackCooldown;
     } else if (target && creature.cooldown === 0) {
@@ -72,13 +76,15 @@ function creatureAttackCause(creature: CreatureState): string {
 
 type CreatureAttack = {
   damage: number;
+  spatialBonus: number;
   cause: string;
   abilityFeedback?: Extract<SimEvent, { type: 'creature-ability-triggered' }>;
 };
 
 function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: HeroState): CreatureAttack {
   const definition: CreatureDefinition = effectiveCreature(state,creature.kind);
-  let damage = definition.damage+shelteredDamageBonus(state,creature);
+  const spatialBonus = shelteredDamageBonus(state,creature)+isolatedGuardDamageBonus(state,creature);
+  let damage = definition.damage+spatialBonus;
   let cause = creatureAttackCause(creature);
   let abilityFeedback: CreatureAttack['abilityFeedback'];
 
@@ -111,7 +117,7 @@ function resolveCreatureAttack(state: GameState, creature: CreatureState, hero: 
     };
   }
 
-  return { damage, cause, abilityFeedback };
+  return { damage, cause, abilityFeedback, spatialBonus };
 }
 
 function hasAdjacentRatAlly(state: GameState, creature: CreatureState, hero: HeroState): boolean {
@@ -158,6 +164,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       const definition = heroDefinitions[hero.kind];
       if (hero.progress >= definition.attackInterval) {
         hero.progress = 0;
+        recordBoxDamage(state, hero.id, definition.attackDamage);
         damageHeart(state, definition.attackDamage, events);
       }
       continue;
@@ -207,7 +214,9 @@ function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEve
   if (definition.trigger !== 'hero-enters-tile') return;
 
   trap.usesRemaining -= 1;
-  events.push({ type: 'trap-triggered', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col }, damage: definition.damage });
+  const recoveredMaterials = runUpgradeEffect(state, 'trapMaterialRefund');
+  state.resources.materials += recoveredMaterials;
+  events.push({ type: 'trap-triggered', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col }, damage: definition.damage, ...(recoveredMaterials ? { recoveredMaterials } : {}) });
   damageHero(state, hero, definition.damage, definition.label, events, 0, 0);
 }
 
@@ -312,9 +321,11 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
   return true;
 }
 
-function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2, attackerId?: EntityId) {
+function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2, attackerId?: EntityId, spatialBonus = 0) {
+  // Base/ability damage is credited first; unused overkill is never an upgrade contribution.
+  const upgradeDamage = Math.min(spatialBonus, Math.max(0, hero.hp - (amount - spatialBonus)));
   hero.hp -= amount;
-  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}) });
+  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}), ...(upgradeDamage ? { upgradeDamage } : {}) });
   if (hero.hp > 0) {
     triggerMoraleFleeIfNeeded(state,hero, events);
     return;
@@ -368,14 +379,17 @@ function completeWaveIfReady(state: GameState, events: SimEvent[], options: Simu
 
   closeAllDoors(state);
 
-  const winWave = state.survival?(state.survival.extended?SURVIVAL_LIMIT:SURVIVAL_RAIDS):options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
+  const winWave = state.survival?survivalGoal(state):options.winWave ?? TUTORIAL_RUN_WIN_WAVE;
   state.phase = state.wave >= winWave ? 'run-won' : 'wave-complete';
   prepareSurvivalChoice(state);
   if(state.phase!=='run-won')prepareWorldEvent(state);
+  if(state.phase!=='run-won')prepareVillageOrdinance(state);
   const attraction = state.phase === 'run-won' ? { attracted: 0, message: '', events: [] } : attractMonstersAfterWave(state);
   events.push({ type: 'wave-complete', wave: state.wave });
   if (state.phase === 'run-won') {
-    const message = options.winMessage ?? 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
+    const message = state.survival
+      ? `${survivalContracts[state.survival.contract].label}: ${state.wave} raids held. The Turnip Box is safe. Review the results or reset for another run.`
+      : options.winMessage ?? 'Seven lessons survived. The turnip box is safe, which is apparently how overlords are made. Press C or RESET.';
     events.push({ type: 'run-won', wave: state.wave });
     events.push({ type: 'message', text: message });
     return;

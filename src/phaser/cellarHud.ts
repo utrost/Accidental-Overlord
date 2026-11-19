@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { survivalGoal } from '../simulation/extendedSurvival';
 import type { GameState } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 import type { HudMode } from '../ui/hudView';
@@ -63,7 +64,7 @@ export class CellarHud extends Phaser.GameObjects.Container {
     if (!compact) g.lineStyle(1, 0x9b865d, .3).lineBetween(12, baseHeight + 1, width - 12, baseHeight + 1);
     this.title.setPosition(12, dense ? 7 : 12).setFontSize(dense ? narrow ? 16 : 18 : 25).setText(view.title);
     this.mission.setPosition(12, dense ? 28 : 43).setFontSize(dense ? 10 : 12).setText(this.fit(view.mission, width - 26, this.mission));
-    this.progress.setPosition(width - 12, dense ? 12 : 21).setFontSize(dense ? 9 : 11).setText(view.progress.replace(' · ', ' · Wave '));
+    this.progress.setPosition(width - 12, dense ? 12 : 21).setFontSize(dense ? 9 : 11).setText(view.progress.replace(' · ', state.survival ? ' · Raid ' : ' · Wave '));
     this.title.setText(this.fit(view.title, width - 36 - this.progress.width, this.title));
     const gap = dense ? 5 : 8, left = 8;
     const cardWidth = (width - left * 2 - gap * 3) / 4;
@@ -79,7 +80,7 @@ export class CellarHud extends Phaser.GameObjects.Container {
       this.drawIcon(g, resource.id, x + 14, top + (dense ? narrow ? 25 : 27 : 33), resource.color);
     }
     this.detail.setPosition(12, dense ? narrow ? 78 : 87 : 119).setFontSize(dense ? 10 : 11).setText(this.fit(view.detail, width - 24, this.detail));
-    const waves = mission?.winCondition.wavesRequired ?? 7;
+    const waves = state.survival ? survivalGoal(state) : mission?.winCondition.wavesRequired ?? 7;
     g.fillStyle(0x15281f).fillRoundedRect(12, height - 4, width - 24, 2, 1);
     if (state.wave > 0) g.fillStyle(0xd4b476).fillRoundedRect(12, height - 4, (width - 24) * Math.min(1, state.wave / waves), 2, 1);
   }

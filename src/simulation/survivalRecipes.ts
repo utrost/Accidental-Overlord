@@ -1,7 +1,10 @@
 import { applyDefenderManagement, type DefenderManagementCommand } from './defenderManagement';
 import { createSurvivalRaidPlan } from './survivalPlanner';
 import { expandCellar, type SectorId } from './cellarExpansion';
-import { continueSurvival, retireSurvival } from './extendedSurvival';
+import { continueSurvival, retireSurvival, canContinueSurvival } from './extendedSurvival';
+import type { SurvivalContractId } from '../content/survivalContracts';
+import type { SurvivalUpgradeId } from '../content/survivalUpgrades';
+import { payOrdinanceExemption } from './villagePressure';
 import { respondToWorldEvent } from './worldEvents';
 import { createCheckpoint, restoreCheckpoint } from './survivalCheckpoint';
 /** Legal player recipes: no resource, health, wave or terrain injection. */
@@ -15,8 +18,8 @@ import type { SimEvent } from './events';
 
 export type SurvivalApproach = 'supported-defenders' | 'trap-investment' | 'guard-investment' | 'neglect';
 export const SURVIVAL_SEED_PACK = ['turnips', 'quiet-cellar', 'seed-13'] as const;
-export type SurvivalRecipeAction = {wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'retire'|'respond'|SectorId};
-export type ExtendedRecipeOptions={maxRaids:number;sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
+export type SurvivalRecipeAction = {wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'restless'|'exemption'|'retire'|'respond'|SectorId};
+export type ExtendedRecipeOptions={maxRaids:number;captureMilestones?:boolean;specialization?:'reclamation'|'lone-watch'|'spore-network';contract?:SurvivalContractId;restless?:boolean;exemptions?:boolean;preferredUpgrades?:SurvivalUpgradeId[];sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
 export function runSurvivalRecipe(
   seed: string,
   approach: SurvivalApproach,
@@ -25,10 +28,11 @@ export function runSurvivalRecipe(
   supportPlacement: 'normal' | 'near' | 'far' = 'normal',
   extended?:ExtendedRecipeOptions,
 ) {
-  let state = createSurvivalRun(seed),
+  let state = createSurvivalRun(seed, extended?.contract),
     clock = createRuntimeClock(),
     options = runtimeOptionsForMission(survivalMission);
   const recoveries:number[]=[];
+  const checkpoints:{wave:number;phase:string;text:string}[]=[];
   const actions: SurvivalRecipeAction[] = [],
     events: SimEvent[] = [],
     raids: {
@@ -45,6 +49,8 @@ export function runSurvivalRecipe(
       event:string;
       healed:number;
       slowed:number;
+      boxDamage:number;
+      defenderLosses:number;
     }[] = [];
   let nextId = 1;
   const settle = () => {
@@ -80,7 +86,13 @@ export function runSurvivalRecipe(
         rat(1, 2);
         return;
       }
-      if (approach === 'supported-defenders') {
+      if (extended?.specialization === 'lone-watch') {
+        for (const col of [2,5,8]) { room(0,col); execute({type:'place-guard-zone',row:0,col}); rat(0,col); }
+      } else if (extended?.specialization === 'spore-network') {
+        for (const col of [3,4,5]) { execute({type:'dig',row:1,col}); room(1,col); }
+        room(0,5); execute({type:'place-creature',creature:'fungus',...supportTile});
+        for (const col of [4,5,6]) rat(0,col);
+      } else if (approach === 'supported-defenders') {
         execute({ type: 'dig', row: 1, col: 3 });
         room(1, 3);
         room(0, 3);
@@ -107,7 +119,7 @@ export function runSurvivalRecipe(
       }
     }
     // A second support pocket after the midpoint pays for extra late-raid defenders.
-    if (adapt && state.wave >= 6) {
+    if (adapt && state.wave >= 6 && extended?.specialization !== 'lone-watch') {
       if (approach === 'trap-investment' && state.resources.materials < 6)
         for (const col of [4, 5, 6, 7, 8]) if (state.resources.materials < 8) execute({ type: 'dig', row: 1, col });
       room(0, 7);
@@ -124,7 +136,7 @@ export function runSurvivalRecipe(
       for (let row = 0; row < state.traps.length; row++)
         for (let col = 0; col < state.traps[row].length; col++)
           if (state.traps[row][col]?.usesRemaining === 0) execute({ type: 'rearm-trap', row, col });
-    const slots =
+    const slots = extended?.specialization === 'lone-watch' ? [[0,2],[0,5],[0,8],[2,10],[5,10]] :
       approach === 'supported-defenders'
         ? [
             [0, 2],
@@ -156,7 +168,7 @@ export function runSurvivalRecipe(
             ];
     if (approach === 'supported-defenders' && !state.creatures.some((c) => c.kind === 'fungus'))
       execute({ type: 'place-creature', creature: 'fungus', ...supportTile });
-    if(extended&&state.wave>=6){
+    if(extended&&state.wave>=6&&extended.specialization!=='lone-watch'){
       for(const col of [0,1,2,3,4,5]){execute({type:'dig',row:1,col});room(1,col);}
       for(const col of [2,3,4]){execute({type:'dig',row:2,col});room(2,col);}
       for(const col of [2,3,4])execute({type:'place-guard-zone',row:1,col});
@@ -185,10 +197,11 @@ export function runSurvivalRecipe(
         for(const row of [11,12,13,14,15]){rat(row,10);rat(row,11);}
       }
     }
+    if (extended?.specialization === 'lone-watch' && adapt && state.wave >= 6) for (const row of [2,5]) { room(row,10); execute({type:'place-guard-zone',row,col:10}); }
     for (const [row, col] of slots) if (state.creatures.length < effectiveCapacity(state)) rat(row, col);
   };
   const consolidateDefense=()=>{
-    if(!extended||extended.reposition===false||state.wave<6)return;
+    if(!extended||extended.specialization==='lone-watch'||extended.reposition===false||state.wave<6)return;
     const entry=createSurvivalRaidPlan(state).entryId;
     if(entry!=='front'&&extended.rearDefense===false)return;
     const positions=entry==='south'?{
@@ -225,6 +238,7 @@ export function runSurvivalRecipe(
       for(const c of [...state.creatures])if(entry==='south'?c.row>=9:c.col>=9){const command:DefenderManagementCommand={type:'dismiss',id:c.id};if(applyDefenderManagement(state,command).ok)actions.push({wave:state.wave,management:command});}
     }
     if(extended&&!extended.ignoreEvents&&state.survival!.nextEvent?.id==='complaint'&&respondToWorldEvent(state).ok)actions.push({wave:state.wave,world:'respond'});
+    if(extended?.exemptions&&state.survival!.restless&&payOrdinanceExemption(state).ok)actions.push({wave:state.wave,world:'exemption'});
     if(extended?.restoreEvery&&raid%extended.restoreEvery===0){
       const text=createCheckpoint(state,clock,nextId);if(!text)throw Error(`Checkpoint rejected at raid ${state.wave}`);
       const recovered=restoreCheckpoint(text);if(!recovered.ok)throw Error(recovered.message);state=recovered.state;clock=recovered.clock;nextId=recovered.nextCreatureId;recoveries.push(state.wave);
@@ -247,18 +261,28 @@ export function runSurvivalRecipe(
       offers: [...state.survival!.pendingOffers],
       entry:state.survival!.committedRaid!.entryId,
       event:state.survival!.committedRaid!.eventId,
+      boxDamage:state.battleLedger!.report.boxBefore-state.heartHp,defenderLosses:state.battleLedger!.report.defenses.filter(d=>d.lost).length,
       healed:events.filter(e=>e.type==='hero-healed').length,slowed:events.filter(e=>e.type==='hero-slowed').length,
     });
-    if(state.phase==='run-won'&&state.wave===12&&extended&&extended.maxRaids>12){const r=continueSurvival(state);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,world:'continue'});}
+    if(extended?.captureMilestones&&[3,6,9,12,15,18,30,60,120,200,240].includes(state.wave)){
+      const text=createCheckpoint(state,clock,nextId);if(!text)throw Error(`Milestone checkpoint rejected at raid ${state.wave}`);
+      checkpoints.push({wave:state.wave,phase:state.phase,text});
+    }
+    if(canContinueSurvival(state)&&extended&&extended.maxRaids>12){const r=continueSurvival(state,extended.restless);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,world:extended.restless?'restless':'continue'});}
     if (state.phase === 'game-over' || state.phase === 'run-won') break;
-    if(extended&&state.wave>=extended.maxRaids){const r=retireSurvival(state);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,world:'retire'});break;}
+    if(extended&&state.wave>=extended.maxRaids&&state.survival!.extended){const r=retireSurvival(state);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,world:'retire'});break;}
     if (state.survival!.pendingOffers.length) {
-      const preference =
-        approach === 'trap-investment'
+      const defaultPreference = approach === 'trap-investment'
           ? ['sharp-scrap', 'salvaged-springs', 'quiet-ledger']
           : approach === 'supported-defenders'
             ? ['stout-defenders', 'dry-bedding', 'guarded-burrow']
             : ['guarded-burrow', 'dry-bedding', 'stout-defenders'];
+      const specializationPreferences = {
+        reclamation: ['reclamation-club','sharp-scrap','salvaged-springs','quiet-ledger'],
+        'lone-watch': ['lone-watch','stout-defenders','dry-bedding'],
+        'spore-network': ['spore-network','guarded-burrow','stout-defenders','dry-bedding'],
+      };
+      const preference = extended?.preferredUpgrades ?? (extended?.specialization ? specializationPreferences[extended.specialization] : defaultPreference);
       const offers = state.survival!.pendingOffers;
       const upgrade = preference.find((id) => offers.includes(id as never)) ?? (state.resources.loot<state.resources.materials&&offers.includes('village-credit')?'village-credit':offers[0]);
       const result = chooseSurvivalUpgrade(state, upgrade);
@@ -284,15 +308,18 @@ export function runSurvivalRecipe(
     stats: state.stats,
     sectors:state.survival!.sectors,extended:state.survival!.extended,retired:state.survival!.retired,
     recoveries,
+    checkpoints,
     inspections:events.filter(e=>e.type==='evidence-inspected'),
     escapes:events.filter(e=>e.type==='hero-escaped'),
     defeats:events.filter(e=>e.type==='hero-defeated'),
     priestHeals:events.filter(e=>e.type==='hero-healed'),
     gooseSlows:events.filter(e=>e.type==='hero-slowed'),
     eventHistory:state.survival!.eventHistory,
+    specialization:extended?.specialization??null,contract:state.survival!.contract,restless:state.survival!.restless,battleLedger:state.battleLedger,
     finalCheckpoint:createCheckpoint(state,clock,nextId),
     trapsTriggered: events.filter((e) => e.type === 'trap-triggered'),
     healed: events.filter((e) => e.type === 'creature-healed'),
+    spatialHits: events.filter((e) => e.type === 'hero-damaged' && (e.upgradeDamage ?? 0) > 0),
     arrivals: events.filter((e) => e.type === 'creature-attracted'),
     losses: events.filter((e) => e.type === 'creature-lost'),
   };
@@ -308,7 +335,7 @@ export function runSurvivalSeedPack() {
 /** Controls distinguish paid adaptations and healer position from a bare failure. */
 export function runSurvivalControls() {
   return [
-    runSurvivalRecipe('seed-2', 'supported-defenders', 1 / 60, false),
+    runSurvivalRecipe('seed-3', 'supported-defenders', 1 / 60, false),
     runSurvivalRecipe('seed-2', 'trap-investment', 1 / 60, false),
     runSurvivalRecipe('seed-2', 'guard-investment', 1 / 60, false),
     runSurvivalRecipe('seed-0', 'supported-defenders', 1 / 60, false, 'near'),

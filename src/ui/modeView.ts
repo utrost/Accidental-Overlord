@@ -1,5 +1,5 @@
 import type { GameState } from '../simulation/state';
-import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from '../simulation/effectiveRules';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveFungusBudget, effectiveGooseBudget, runUpgradeEffect } from '../simulation/effectiveRules';
 import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
 import { trapDefinitions } from '../content/traps';
@@ -56,8 +56,8 @@ export function isModeUnlocked(mode: Mode, unlockedActions?: readonly MissionUnl
 }
 
 export function createModeMessage(mode: Mode, context: ModeMessageContext): string {
-  if (mode === 'goose') return `Angry Goose: station for ${context.state ? effectiveCreature(context.state,'goose').cost.loot : 4} Loot during preparation. Fixed territory 2, four honks per raid; halves movement for 1s, then 2s immunity. No melee; pair with defenders.`;
-  if (mode === 'fungus') return `Fungus Tender: plant on a Lair (${context.state ? effectiveCreature(context.state, 'fungus').cost.loot : 4} Loot). Stationary, range 2 through open paths, 6 healing per raid, no attack.`;
+  if (mode === 'goose') return `Angry Goose: station for ${context.state ? effectiveCreature(context.state,'goose').cost.loot : 4} Loot during preparation. Fixed territory 2, ${context.state ? effectiveGooseBudget(context.state) : 4} honks per raid; halves movement for 1s, then 2s immunity. No melee; pair with defenders.`;
+  if (mode === 'fungus') return `Fungus Tender: plant on a Lair (${context.state ? effectiveCreature(context.state, 'fungus').cost.loot : 4} Loot). Stationary, range 2 through open paths${context.state && runUpgradeEffect(context.state,'fungusLairRange') ? ', or 3 through connected Lairs' : ''}, ${context.state ? effectiveFungusBudget(context.state) : 6} healing per raid, no attack.`;
   if (mode === 'dig') return 'Dig mode: tap/drag rock to carve corridors.';
   if (mode === 'seal') return `Seal mode: tap redundant plain corridors to close them (${SEAL_MATERIAL_COST} materials). Turnip route must stay open.`;
   if (mode === 'door') return `Door mode: tap redundant corridors to add a route valve (${DOOR_MATERIAL_COST} materials). Thieves and wave-4 veteran fighters can open closed Doors.`;

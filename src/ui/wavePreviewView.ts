@@ -35,7 +35,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
     formatCount(scoutCount, 'scout', 'scouts'),
     formatCount(inspectorCount, 'inspector', 'inspectors'),
   ].filter(Boolean).join(', ');
-  const compactSummary = `Next wave ${plan.heroesToSpawn}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount], ['P',priestCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}${state.survival?` · ${createSurvivalRaidPlan(state).entryId} entry`:''}`;
+  const compactSummary = `${state.survival?`Raid ${nextWave} · ${plan.heroesToSpawn}`:`Next wave ${plan.heroesToSpawn}`}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount], ['P',priestCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}${state.survival?` · ${createSurvivalRaidPlan(state).entryId} entry`:''}`;
   const rumorText = roomRumor > 0
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
     : `Rumor ${effectiveRumor}`;

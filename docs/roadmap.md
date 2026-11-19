@@ -1,6 +1,6 @@
 # Active Roadmap
 
-Updated 2026-11-18. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its checklists now reflect merged implementation, with physical-phone/player evidence #34 and public release #15 remaining. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
+Updated 2026-11-19. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its checklists now reflect merged implementation, with physical-phone/player evidence #34 and public release #15 remaining. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
 
 ## 1. Retain the runtime hardening
 
@@ -29,17 +29,23 @@ Local automated exit met: full quality gate, updated legal balance/control repor
 
 [Roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) separates the original 12-raid foundation/upgrades (#53/#54) from roster (#55), world mechanics (#56) and resumable extended sessions (#57). All four follow-up areas are implemented locally: Angry Goose, Priest, two authored expansion pockets with announced entrances/events, and versioned checkpoints with deliberate continuation/retirement. The [current contract](rumor-economy.md) defines finite support, 24×24/two-sector boards, five intruders, 24 defenders, capped pressure and a 240-raid session ceiling. All seven original scenarios retain their behavior.
 
-The [historical first-milestone evidence](playtest-notes/2026-11-18-rumor-economy.md) remains v1 evidence. The [current validation record](playtest-notes/2026-11-18-extended-cellar.md) pins v2 roles, legal success/control strategies, three representative 200-raid policies, full-state checkpoint/interruption comparisons, four viewports/both motion modes, measured presentation budgets and unchanged 23 legacy transcripts. The local automated exit is met through [PR #78](https://github.com/utrost/Accidental-Overlord/pull/78): 668 tests, paired 200-raid strategies and a loss control, a legal 240-raid ceiling, full-state recovery and unchanged original transcripts. The tested artifact is active in the local preview.
+The [historical first-milestone evidence](playtest-notes/2026-11-18-rumor-economy.md) remains v1 evidence. The [current validation record](playtest-notes/2026-11-18-extended-cellar.md) pins v2 roles, legal success/control strategies, three representative 200-raid policies, full-state checkpoint/interruption comparisons, four viewports/both motion modes, measured presentation budgets and unchanged 23 legacy transcripts. The local automated exit is met through [PR #78](https://github.com/utrost/Accidental-Overlord/pull/78): 668 tests, paired 200-raid strategies and a loss control, a legal 240-raid ceiling, full-state recovery and unchanged original transcripts. That v2 artifact remains retained; the follow-up below owns the current local preview.
 
 Preserve these automated exits when changing costs, entries, support or saves. #52 retains the actual human/device observation exit below; native replay duration and resource abundance do not establish player pacing, difficulty or enjoyment.
 
-## 5. Obtain unavailable player/device evidence
+## 5. Retain the verified decisions and personality follow-up
+
+The [November 19 contract](cellar-decisions.md) implements optional Restless continuation to address measured late-game surplus, three short seeded contracts, three spatial upgrade specializations, explanatory battle reports and contextual Jan/village notes with illustrated milestones. [Current rulebook](rumor-economy.md). Chapter 1 and Hold 20 keep their authored simulation; older optional-mode exports remain available, with no silent tuning migration.
+
+Local automated exit met: 712 tests, 3,328 paired pure raids, 804 frame-rate comparison raids and 2,431 native waves/raids, including 271 preparation reloads, 49 combat interruptions and 67 terminal reloads. Legal success/control policies, resource curves, four viewports/both motion settings, bounded reports, actual older-version export preservation, deterministic art exports and a byte-identical independent rebuild are retained in the [validation record](playtest-notes/2026-11-19-cellar-decisions.md). The tested v3 artifact is active at the primary local preview after verified rollback/reactivation. [PR #79](https://github.com/utrost/Accidental-Overlord/pull/79) carries the implementation and proof. Human enjoyment, pacing and phone/public exits remain below.
+
+## 6. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 6. Release only after separate deployment authorization
+## 7. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

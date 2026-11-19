@@ -5,7 +5,7 @@ import { GUARD_ZONE_MATERIAL_COST, type RoomKind } from '../gameLogic';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, validatePlacement } from '../simulation/placement';
 import { getProspectiveRoomGroupSize, getRoomGroupBonus } from '../simulation/roomGroups';
 import type { GameState } from '../simulation/state';
-import { effectiveCreature, effectiveRoomCost, effectiveTrap } from '../simulation/effectiveRules';
+import { effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveDigMaterials } from '../simulation/effectiveRules';
 
 export type PlacementAffordanceView = {
   message: string;
@@ -20,7 +20,7 @@ export function createPlacementAffordanceView(state: GameState, command: Placeme
   }
 
   if (command.type === 'dig') {
-    return view('Dig preview: tap to carve rock. -1 Loot, +2 Materials, +1 Rumor.', 0x7fd17f);
+    return view(`Dig preview: tap to carve rock. -1 Loot, +${effectiveDigMaterials(state)} ${effectiveDigMaterials(state)===1?'Material':'Materials'}, +1 Rumor.`, 0x7fd17f);
   }
   if (command.type === 'seal') {
     return view(`Seal preview: tap to close corridor for ${SEAL_MATERIAL_COST} Materials. Turnip route remains open.`, 0x7fd17f);

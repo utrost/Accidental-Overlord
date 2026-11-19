@@ -1,4 +1,5 @@
 import { heroWaveLevel } from './extendedSurvival';
+import { effectiveHeroHpBonus } from './effectiveRules';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { heroDefinitions } from '../content/heroes';
 import { findGridPath } from './pathfinding';
@@ -35,7 +36,7 @@ export function choosePriestTarget(state: GameState, priest: HeroState): HeroSta
     .sort((a, b) => a.hp / heroMaximum(state, a) - b.hp / heroMaximum(state, b) || a.id.localeCompare(b.id))[0];
 }
 export function heroMaximum(state: GameState, hero: HeroState): number {
-  return heroDefinitions[hero.kind].hp + heroWaveLevel(state) * heroDefinitions[hero.kind].hpPerWave;
+  return heroDefinitions[hero.kind].hp + heroWaveLevel(state) * heroDefinitions[hero.kind].hpPerWave + effectiveHeroHpBonus(state);
 }
 export function updatePriest(state: GameState, priest: HeroState, dt: number, events: SimEvent[]): void {
   if (!state.survival || state.phase !== 'wave-active' || priest.hp <= 0 || priest.escaping) return;

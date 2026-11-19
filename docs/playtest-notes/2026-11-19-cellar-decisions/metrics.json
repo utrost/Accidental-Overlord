@@ -1,0 +1,492 @@
+{
+  "sourceRevision": "79d9623cfaa9aefd939069b61f5063f55db27dd2",
+  "content": "rumor-economy-v3",
+  "purePairedRaids": 3328,
+  "pureRestores": 550,
+  "strategies": [
+    {
+      "policy": "steady/original",
+      "raids": 200,
+      "boxHp": 20,
+      "final": {
+        "loot": 3798,
+        "materials": 951,
+        "rumor": 1962
+      },
+      "defendersLost": 122,
+      "paidHires": 17,
+      "exemptions": 0,
+      "last50Loot": [
+        2789,
+        3798
+      ],
+      "last50Materials": [
+        705,
+        951
+      ],
+      "last50MeanCombatSeconds": 11.367333333333333
+    },
+    {
+      "policy": "restless/adapt",
+      "raids": 200,
+      "boxHp": 20,
+      "final": {
+        "loot": 200,
+        "materials": 57,
+        "rumor": 1854
+      },
+      "defendersLost": 352,
+      "paidHires": 16,
+      "exemptions": 0,
+      "last50Loot": [
+        190,
+        214
+      ],
+      "last50Materials": [
+        53,
+        64
+      ],
+      "last50MeanCombatSeconds": 18.636333333333333
+    },
+    {
+      "policy": "restless/exempt",
+      "raids": 200,
+      "boxHp": 20,
+      "final": {
+        "loot": 181,
+        "materials": 51,
+        "rumor": 1962
+      },
+      "defendersLost": 122,
+      "paidHires": 17,
+      "exemptions": 63,
+      "last50Loot": [
+        169,
+        188
+      ],
+      "last50Materials": [
+        47,
+        57
+      ],
+      "last50MeanCombatSeconds": 11.367333333333333
+    }
+  ],
+  "contracts": [
+    {
+      "label": "scrap-shortage/supported-defenders",
+      "phase": "run-won",
+      "raids": 12,
+      "resources": {
+        "loot": 72,
+        "materials": 4,
+        "rumor": 56
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 18
+    },
+    {
+      "label": "scrap-shortage/trap-investment",
+      "phase": "run-won",
+      "raids": 12,
+      "resources": {
+        "loot": 88,
+        "materials": 4,
+        "rumor": 77
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 10
+    },
+    {
+      "label": "scrap-shortage/guard-investment",
+      "phase": "run-won",
+      "raids": 12,
+      "resources": {
+        "loot": 65,
+        "materials": 3,
+        "rumor": 69
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 13
+    },
+    {
+      "label": "scrap-shortage/unprotected",
+      "phase": "game-over",
+      "raids": 1,
+      "resources": {
+        "loot": 26,
+        "materials": 8,
+        "rumor": 0
+      },
+      "boxHp": 0,
+      "maxAftermathDefenders": 0
+    },
+    {
+      "label": "small-crew/supported-defenders",
+      "phase": "run-won",
+      "raids": 15,
+      "resources": {
+        "loot": 94,
+        "materials": 11,
+        "rumor": 72
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 6
+    },
+    {
+      "label": "small-crew/trap-investment",
+      "phase": "run-won",
+      "raids": 15,
+      "resources": {
+        "loot": 125,
+        "materials": 4,
+        "rumor": 115
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 6
+    },
+    {
+      "label": "small-crew/guard-investment",
+      "phase": "run-won",
+      "raids": 15,
+      "resources": {
+        "loot": 125,
+        "materials": 13,
+        "rumor": 88
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 6
+    },
+    {
+      "label": "small-crew/unprotected",
+      "phase": "game-over",
+      "raids": 1,
+      "resources": {
+        "loot": 26,
+        "materials": 18,
+        "rumor": 0
+      },
+      "boxHp": 0,
+      "maxAftermathDefenders": 0
+    },
+    {
+      "label": "split-cellar/supported-defenders",
+      "phase": "run-won",
+      "raids": 18,
+      "resources": {
+        "loot": 135,
+        "materials": 9,
+        "rumor": 140
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 24
+    },
+    {
+      "label": "split-cellar/trap-investment",
+      "phase": "run-won",
+      "raids": 18,
+      "resources": {
+        "loot": 76,
+        "materials": 3,
+        "rumor": 169
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 24
+    },
+    {
+      "label": "split-cellar/guard-investment",
+      "phase": "run-won",
+      "raids": 18,
+      "resources": {
+        "loot": 83,
+        "materials": 3,
+        "rumor": 145
+      },
+      "boxHp": 20,
+      "maxAftermathDefenders": 24
+    },
+    {
+      "label": "split-cellar/unprotected",
+      "phase": "game-over",
+      "raids": 1,
+      "resources": {
+        "loot": 26,
+        "materials": 22,
+        "rumor": 1
+      },
+      "boxHp": 0,
+      "maxAftermathDefenders": 0
+    }
+  ],
+  "styles": [
+    {
+      "label": "reclamation",
+      "upgrades": [
+        "reclamation-club",
+        "salvaged-springs",
+        "quiet-ledger"
+      ],
+      "reclaimedMaterials": 14,
+      "spatialUpgradeDamage": 0,
+      "threeStepHeals": 0,
+      "exemptions": 0,
+      "checkpointBytes": 28533,
+      "reportParticipants": 19
+    },
+    {
+      "label": "lone-watch",
+      "upgrades": [
+        "lone-watch",
+        "stout-defenders",
+        "dry-bedding"
+      ],
+      "reclaimedMaterials": 0,
+      "spatialUpgradeDamage": 108,
+      "threeStepHeals": 0,
+      "exemptions": 0,
+      "checkpointBytes": 26089,
+      "reportParticipants": 9
+    },
+    {
+      "label": "spore-network",
+      "upgrades": [
+        "spore-network",
+        "guarded-burrow",
+        "dry-bedding"
+      ],
+      "reclaimedMaterials": 0,
+      "spatialUpgradeDamage": 44,
+      "threeStepHeals": 40,
+      "exemptions": 0,
+      "checkpointBytes": 29189,
+      "reportParticipants": 21
+    }
+  ],
+  "native": [
+    {
+      "pack": "short-normal",
+      "raids": 174,
+      "runs": 15,
+      "safeReloads": 0,
+      "interruptions": 0,
+      "terminalReloads": 15,
+      "meanWallMsPerRuleTick": 5.1116912360731765,
+      "realTime": false,
+      "peaks": {
+        "children": 163,
+        "owned": 58,
+        "motion": 24,
+        "effects": 12,
+        "actors": 24,
+        "textures": 87
+      }
+    },
+    {
+      "pack": "short-reduced",
+      "raids": 174,
+      "runs": 15,
+      "safeReloads": 45,
+      "interruptions": 27,
+      "terminalReloads": 15,
+      "meanWallMsPerRuleTick": 5.47928977717672,
+      "realTime": false,
+      "peaks": {
+        "children": 163,
+        "owned": 53,
+        "motion": 24,
+        "effects": 12,
+        "actors": 24,
+        "textures": 87
+      }
+    },
+    {
+      "pack": "long-normal",
+      "raids": 850,
+      "runs": 6,
+      "safeReloads": 0,
+      "interruptions": 0,
+      "terminalReloads": 6,
+      "meanWallMsPerRuleTick": 6.815623805771206,
+      "realTime": false,
+      "peaks": {
+        "children": 181,
+        "owned": 62,
+        "motion": 24,
+        "effects": 12,
+        "actors": 24,
+        "textures": 98
+      }
+    },
+    {
+      "pack": "long-reduced",
+      "raids": 450,
+      "runs": 4,
+      "safeReloads": 147,
+      "interruptions": 14,
+      "terminalReloads": 4,
+      "meanWallMsPerRuleTick": 6.929168975817131,
+      "realTime": false,
+      "peaks": {
+        "children": 181,
+        "owned": 62,
+        "motion": 24,
+        "effects": 12,
+        "actors": 24,
+        "textures": 98
+      }
+    },
+    {
+      "pack": "ceiling-reduced",
+      "raids": 240,
+      "runs": 1,
+      "safeReloads": 79,
+      "interruptions": 8,
+      "terminalReloads": 1,
+      "meanWallMsPerRuleTick": 7.284446427239626,
+      "realTime": false,
+      "peaks": {
+        "children": 115,
+        "owned": 44,
+        "motion": 18,
+        "effects": 12,
+        "actors": 18,
+        "textures": 69
+      }
+    },
+    {
+      "pack": "role-world-normal",
+      "raids": 140,
+      "runs": 8,
+      "safeReloads": 0,
+      "interruptions": 0,
+      "terminalReloads": 8,
+      "meanWallMsPerRuleTick": 6.703333928643406,
+      "realTime": false,
+      "peaks": {
+        "children": 170,
+        "owned": 57,
+        "motion": 24,
+        "effects": 12,
+        "actors": 24,
+        "textures": 91
+      }
+    },
+    {
+      "pack": "standard-normal",
+      "raids": 167,
+      "runs": 17,
+      "safeReloads": 0,
+      "interruptions": 0,
+      "terminalReloads": 17,
+      "meanWallMsPerRuleTick": 3.6143616353160115,
+      "realTime": false,
+      "peaks": {
+        "children": 73,
+        "owned": 27,
+        "motion": 7,
+        "effects": 12,
+        "actors": 7,
+        "textures": 58
+      }
+    },
+    {
+      "pack": "normal-clock",
+      "raids": 12,
+      "runs": 1,
+      "safeReloads": 0,
+      "interruptions": 0,
+      "terminalReloads": 1,
+      "meanWallMsPerRuleTick": 16.776325695752014,
+      "realTime": true,
+      "peaks": {
+        "children": 97,
+        "owned": 34,
+        "motion": 14,
+        "effects": 9,
+        "actors": 14,
+        "textures": 59
+      }
+    }
+  ],
+  "nativeRecordedRaids": 2207,
+  "safeReloads": 271,
+  "interruptions": 49,
+  "terminalReloads": 67,
+  "legacyPacks": [
+    {
+      "pack": "campaign-normal",
+      "recipes": 23,
+      "waves": 112,
+      "checks": 65
+    },
+    {
+      "pack": "campaign-reduced",
+      "recipes": 23,
+      "waves": 112,
+      "checks": 65
+    }
+  ],
+  "totalNativeRecordedRaidsAndWaves": 2431,
+  "plotting": {
+    "library": "matplotlib",
+    "version": "3.6.3",
+    "source": "summarize.py",
+    "formats": [
+      "PNG",
+      "SVG",
+      "CSV"
+    ]
+  },
+  "limits": [
+    "Headless Firefox Canvas with emulated viewports/touch and muted audio.",
+    "Aggregated timing includes rule update, rendering and driver overhead, excludes preparation and reload. It is not phone FPS.",
+    "Presentation peaks are aftermath samples, not a JavaScript heap/GPU-memory measurement.",
+    "No human enjoyment, natural pacing, real-phone performance or public release is claimed."
+  ],
+  "presentation": [
+    {
+      "pack": "ui-normal",
+      "checks": 7,
+      "captures": 54,
+      "cardViewportCases": 45,
+      "lateResultViewportCases": 0
+    },
+    {
+      "pack": "ui-reduced",
+      "checks": 7,
+      "captures": 54,
+      "cardViewportCases": 45,
+      "lateResultViewportCases": 0
+    },
+    {
+      "pack": "expanded-normal",
+      "checks": 11,
+      "captures": 81,
+      "cardViewportCases": 0,
+      "lateResultViewportCases": 32
+    },
+    {
+      "pack": "expanded-reduced",
+      "checks": 11,
+      "captures": 81,
+      "cardViewportCases": 0,
+      "lateResultViewportCases": 32
+    },
+    {
+      "pack": "storage",
+      "checks": 4,
+      "captures": 0,
+      "cardViewportCases": 0,
+      "lateResultViewportCases": 0
+    }
+  ],
+  "frameRateComparison": {
+    "cases": 10,
+    "raidsAcrossAllVariants": 804
+  },
+  "environment": {
+    "browser": "firefox",
+    "browserVersion": "159.0",
+    "renderer": "canvas",
+    "audio": "muted"
+  }
+}

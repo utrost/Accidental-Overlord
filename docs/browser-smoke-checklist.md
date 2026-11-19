@@ -117,3 +117,15 @@ Public and Alice uploads are deferred under the current local-only instruction. 
 - [ ] Export/import/delete/new-run confirmations preserve valid progress on invalid data or denied/quota storage; textarea typing never reaches map controls.
 - [ ] Repost/dismiss preserve health/budgets and obey preparation, habitat, destination and entry reservations.
 - [ ] At raid 12, finish/continue works once; later choices, retirement and 240-raid bound remain usable with bounded summaries and presentation.
+
+## Optional v3 contracts, reports and rural cards
+
+- [ ] Select Standard, Scrap shortage, Small crew and Split cellar with native fields; verify actual goals, starting stores, initial east entry and fixed constraints. Space in a select or after lost focus must not activate the scene.
+- [ ] Complete legal short-contract success/control recipes; verify choices before each actual ending, no contract continuation and reset to the same seed/contract.
+- [ ] Use Reclamation, Lone watch and Spore network in legal runs. Inspect effective costs, territory/range and actual report contributions; Scouts do not refund disarmed traps, adjacent allies break isolation, and broken Lairs/closed Doors block the extended network.
+- [ ] Open battle reports from planning and results. Check capped damage, finishing blows, support, losses, Box attackers and separate charges. Inspect links spend nothing; Back remains reachable while scrolling long cards.
+- [ ] Choose Restless continuation explicitly after twelve standard raids. Verify no duplicate payout, fixed three-raid terms, optional atomic exemption, accurate WAVE charge, ordinary continuation unchanged, and restored prices/reports.
+- [ ] Check illustrated choices/results and all actions at 320×568, 390×844, 844×390 and 1440×900 in both motion modes. Phone offers use one column; safe-turnip art never appears on defeat.
+- [ ] Keep an older incompatible export visible; require confirmation before replacing it, archive before overwriting, preserve it on quota failure, and delete only through the named confirmation.
+
+Use the matching clean artifact and the [current native/pure procedure](local-release-testing.md). Imported legal checkpoints are distinct from explicitly injected storage faults. Real phone/player observations remain the separate study.

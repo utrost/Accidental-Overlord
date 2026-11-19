@@ -17,15 +17,15 @@ export type GameCommand =
 export type SimEvent =
   | { type: 'hero-slowed'; heroId: EntityId; creatureId: EntityId; at: GridPoint; duration: number; remaining: number }
   | { type: 'hero-healed'; healerId: EntityId; heroId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
-  | { type: 'creature-healed'; healerId: EntityId; creatureId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
+  | { type: 'creature-healed'; healerId: EntityId; creatureId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number; networkSteps?: number }
   | { type: 'message'; text: string }
   | { type: 'hero-spawned'; heroId: EntityId }
   | { type: 'hero-moved'; heroId: EntityId; to: GridPoint }
   | { type: 'hero-defeated'; heroId: EntityId; cause: string; heroKind?: HeroKind; wasEscaping?: boolean }
-  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId }
+  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId; upgradeDamage?: number }
   | { type: 'creature-damaged'; creatureId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId }
   | { type: 'hero-fleeing'; heroId: EntityId; heroKind: HeroKind; at: GridPoint; hp: number }
-  | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number }
+  | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number; recoveredMaterials?: number }
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }
   | { type: 'door-opened'; heroId: EntityId; heroKind: HeroKind; at: GridPoint }
   | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number }

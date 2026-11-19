@@ -1,6 +1,6 @@
 import { createSurvivalRaidPlan } from '../simulation/survivalPlanner';
 import { boxPoint, primaryEntry } from '../simulation/board';
-import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from '../simulation/effectiveRules';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveDigMaterials } from '../simulation/effectiveRules';
 import { type HeroKind } from '../gameLogic';
 import { heroDefinitions } from '../content/heroes';
 import { shouldRatEngageHero, findHeroPath } from '../simulation/entityRules';
@@ -34,7 +34,7 @@ export function createPreparationPlan(state: GameState, mission: MissionDefiniti
     'Coverage shows current posts and armed traps, not a damage or victory forecast. Guards may need time to walk; Scouts disarm traps. Inspect individual tiles for occupants and HP.',
     `Budget: ${state.resources.loot} Loot can station ${Math.min(capacity,Math.floor(state.resources.loot/(effectiveCreature(state,'rat').cost.loot??2)))} more Rats within current capacity. ${state.resources.materials} Materials available.`,
     ...(unlocked.includes('rearm-trap') ? [`Maintenance: ${maintenanceCost} Materials to rearm fired traps; ${maintenanceShortfall ? `${maintenanceShortfall} Materials short` : `${state.resources.materials-maintenanceCost} left for construction`}.`] : []),
-    `Build costs: ${[unlocked.includes('dig')?'Dig 1 Loot → 2 Materials +1 Rumor':'',unlocked.includes('place-trap')?`Trap ${effectiveTrap(state).materialCost} Materials`:'',unlocked.includes('place-door')?`Door ${DOOR_MATERIAL_COST} Materials`:'',unlocked.includes('place-treasury')?`Treasury ${effectiveRoomCost(state,'treasury')} Materials`:'',unlocked.includes('place-lair')?`Lair ${effectiveRoomCost(state,'lair')} Materials`:''].filter(Boolean).join(' · ')}.`,
+    `Build costs: ${[unlocked.includes('dig')?`Dig 1 Loot → ${effectiveDigMaterials(state)} ${effectiveDigMaterials(state)===1?'Material':'Materials'} +1 Rumor`:'',unlocked.includes('place-trap')?`Trap ${effectiveTrap(state).materialCost} Materials`:'',unlocked.includes('place-door')?`Door ${DOOR_MATERIAL_COST} Materials`:'',unlocked.includes('place-treasury')?`Treasury ${effectiveRoomCost(state,'treasury')} Materials`:'',unlocked.includes('place-lair')?`Lair ${effectiveRoomCost(state,'lair')} Materials`:''].filter(Boolean).join(' · ')}.`,
     ...(party.pressure ? [party.pressure.summary] : []),
   ].filter(Boolean) };
 }

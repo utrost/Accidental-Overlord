@@ -1,3 +1,6 @@
+import { survivalGoal } from '../simulation/extendedSurvival';
+import { battleReportSummary } from './battleReportView';
+import { ruralNote } from './ruralPersonality';
 import { createLessonGoalView, lessonGoalSummary } from '../simulation/lessonGoals';
 import { resolveRunUnlockedActions, type MissionDefinition } from '../simulation/missions';
 import { createMonsterAttractionView } from '../simulation/monsterAttraction';
@@ -13,7 +16,7 @@ import { survivalPlanningLines } from './survivalView';
 import { needsSurvivalChoice } from '../simulation/survivalUpgrades';
 
 /** Full guidance has a scrollable home instead of overflowing the status HUD. */
-export function createObjectivesView(state: GameState, mission: MissionDefinition, compact: boolean) {
+export function createObjectivesView(state: GameState, mission: MissionDefinition, compact: boolean, feedback?: string) {
   const goal = createLessonGoalView(state, mission);
   const preparing = state.phase === 'preparing' || state.phase === 'wave-complete';
   const preview = createWavePreviewView(state, mission);
@@ -24,10 +27,13 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   const choices = supplyPlansForMission(mission.id);
   const canChoose = state.phase === 'preparing' && state.wave === 0 && !state.supplyPlanId && choices.length > 0;
   const sections = [
+    { title: 'Ledger update', lines: feedback ? [feedback] : [] },
+    { title: state.battleLedger?.report.outcome === 'active' ? 'Battle in progress' : 'Last battle', lines: battleReportSummary(state) },
+    { title: 'From the farm', lines: [ruralNote(state).jan, ruralNote(state).notice] },
     { title: 'Run charter', lines: survivalPlanningLines(state) },
     { title: 'Incident goal', lines: [
-      state.survival?.extended?'Completion: retire between raids with the Box intact, or reach the 240-raid session limit.':`Completion: hold ${mission.winCondition.wavesRequired} waves with the Box intact.`,
-      lessonGoalSummary(state, mission),
+      state.survival?.extended?'Completion: retire between raids with the Box intact, or reach the 240-raid session limit.':`Completion: hold ${state.survival?survivalGoal(state):mission.winCondition.wavesRequired} ${state.survival?'raids':'waves'} with the Box intact.`,
+      state.survival ? 'Contract constraints and survival determine this optional run; Chapter 1 lesson mastery is separate.' : lessonGoalSummary(state, mission),
       goal.requiredForCompletion ? 'This survival goal completes the incident.' : 'Lesson mastery is optional and evaluated separately from survival.',
     ] },
     { title: 'Next wave & coverage', lines: preparing ? createPreparationPlan(state, mission).lines : [] },
@@ -38,12 +44,14 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   ].map(section => ({ ...section, lines: section.lines.filter(Boolean) })).filter(section => section.lines.length);
   return {
     kind: 'planning' as const,
+    closeLabel: 'Return to the cellar',
     title: 'Cellar objectives', subtitle: mission.title,
     sections,
     body: sections.flatMap(section => section.lines),
     buttonLabel: 'RETURN TO THE CELLAR',
-    actions: [...(preparing ? [{ id:'show-routes',label:'SHOW NEXT-WAVE ROUTES' }] : []),
-      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'},{id:'survival:saved',label:'SAVED RUN / EXPORT / IMPORT'},...(preparing?[{id:'survival:expand',label:'EXPAND THE CELLAR'},{id:'survival:posts',label:'MOVE / DISMISS DEFENDERS'},...(state.survival?.nextEvent?.id==='complaint'&&!state.survival.nextEvent.resolved?[{id:'survival:respond',label:'MEND FENCE · 2 MATERIALS'}]:[])]:[]),...(preparing&&state.wave>=12?[{id:'survival:retire',label:'RETIRE WITH THE TURNIPS'}]:[])]:[]),
+    actions: [...(state.battleLedger ? [{ id:'battle:report',label:`${state.battleLedger.report.outcome==='active'?'CURRENT':'LAST'} BATTLE · DAMAGE & DEFENSES` }] : []), ...(preparing ? [{ id:'show-routes',label:'SHOW NEXT-WAVE ROUTES' }] : []),
+      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'},{id:'survival:saved',label:'SAVED RUN / EXPORT / IMPORT'},...(preparing?[{id:'survival:expand',label:'EXPAND THE CELLAR'},{id:'survival:posts',label:'MOVE / DISMISS DEFENDERS'},...(state.survival?.nextEvent?.id==='complaint'&&!state.survival.nextEvent.resolved?[{id:'survival:respond',label:'MEND FENCE · 2 MATERIALS'}]:[])]:[]),...(preparing&&state.survival.contract==='standard'&&state.wave>=12?[{id:'survival:retire',label:'RETIRE WITH THE TURNIPS'}]:[])]:[]),
+      ...(preparing&&state.survival?.restless&&state.survival.ordinance&&!state.survival.ordinance.waived?[{id:'survival:exemption',label:`WAIVE NOTICE · ${state.survival.ordinance.price.loot} LOOT + ${state.survival.ordinance.price.materials} MATERIALS`}]:[]),
       ...(needsSurvivalChoice(state)?[{id:'survival:choices',label:'CHOOSE UPGRADE'}]:[]),
       ...(canChoose ? [...choices.map(plan=>({ id:`supply:${plan.id}`,label:plan.label.toUpperCase(),disabled:state.resources.loot+plan.delta.loot<0||state.resources.materials+plan.delta.materials<0 })),{ id:'supply:keep-stores',label:'KEEP CURRENT STORES' }] : [])],
   };

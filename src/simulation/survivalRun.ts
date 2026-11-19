@@ -1,9 +1,11 @@
 import { boardForState } from './board';
+import { survivalContracts, type SurvivalContractId } from '../content/survivalContracts';
+import { initializeContractSector } from './cellarExpansion';
 import type { MissionDefinition } from './missions';
 import { createInitialGameState, type GameState } from './state';
 import { createScenarioTiles } from './scenarioLayouts';
 import { seedHash, seededNumber } from './seededRandom';
-import { SURVIVAL_RAIDS, SURVIVAL_VERSION, type SurvivalLayout } from './survivalTypes';
+import { SURVIVAL_RAIDS, SURVIVAL_VERSION, SURVIVAL_SEED_NAMESPACE, type SurvivalLayout } from './survivalTypes';
 export { seededNumber } from './seededRandom';
 
 export const survivalMission: MissionDefinition = {
@@ -38,18 +40,22 @@ export function normalizeSurvivalSeed(seed: string): string | null {
   const value = seed.trim().toLowerCase();
   return /^[a-z0-9_-]{1,32}$/.test(value) ? value : null;
 }
-export function createSurvivalRun(seed: string): GameState {
+export function createSurvivalRun(seed: string, contract: SurvivalContractId = 'standard'): GameState {
   const canonical = normalizeSurvivalSeed(seed);
   if (!canonical) throw new Error('Use 1–32 letters, digits, hyphens or underscores for the seed.');
-  const prefix = `${SURVIVAL_VERSION}:${canonical}:`;
+  if (!Object.hasOwn(survivalContracts, contract)) throw new Error('Choose a listed survival contract.');
+  // Keep the established seed identities while versioning the expanded rules.
+  const prefix = `${SURVIVAL_SEED_NAMESPACE}:${canonical}:`;
   const layout = layouts[Math.floor(seededNumber(seedHash(prefix + 'layout'), 0) * layouts.length)];
   const state = createInitialGameState();
   state.tiles = createScenarioTiles(layout);
   state.board=boardForState(state);
-  state.resources = { ...survivalMission.startingResources };
+  state.resources = { loot: survivalContracts[contract].loot, materials: survivalContracts[contract].materials, rumor: 0 };
   state.survival = {
     version: SURVIVAL_VERSION,
     seed: canonical,
+    contract,
+    restless: false,
     extended:false,
     retired:false,
     taughtRoles:[],
@@ -65,5 +71,6 @@ export function createSurvivalRun(seed: string): GameState {
     claimedMilestones: [],
     pendingOffers: [],
   };
+  if (contract === 'split-cellar') initializeContractSector(state, 'east-store');
   return state;
 }

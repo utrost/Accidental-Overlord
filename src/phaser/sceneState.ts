@@ -30,6 +30,6 @@ export function createSceneRunStateForMission(id: string): SceneRunState | null 
   };
 }
 
-export function createSceneRunStateForSurvival(seed:string):SceneRunState {
-  return {...createSurvivalRun(seed),missionId:survivalMission.id,nextCreatureId:1,message:'Rumor Economy: build a defense, inspect the next party, then confirm WAVE twice. PLAN explains your seed and upgrade tradeoffs.'};
+export function createSceneRunStateForSurvival(seed:string, contract: import('../content/survivalContracts').SurvivalContractId = 'standard'):SceneRunState {
+  return {...createSurvivalRun(seed, contract),missionId:survivalMission.id,nextCreatureId:1,message:'Rumor Economy: build a defense, inspect the next party, then confirm WAVE twice. PLAN explains your seed and upgrade tradeoffs.'};
 }

@@ -1,0 +1,32 @@
+RAID 00-turnips-supported-defenders 10 HP 20 objects 58
+PASS 00-turnips-supported-defenders 12 raids
+RAID 01-turnips-trap-investment 10 HP 20 objects 58
+PASS 01-turnips-trap-investment 12 raids
+RAID 02-turnips-guard-investment 10 HP 20 objects 53
+PASS 02-turnips-guard-investment 12 raids
+PASS 03-turnips-neglect 1 raids
+RAID 04-quiet-cellar-supported-defenders 10 HP 20 objects 46
+PASS 04-quiet-cellar-supported-defenders 12 raids
+RAID 05-quiet-cellar-trap-investment 10 HP 20 objects 58
+PASS 05-quiet-cellar-trap-investment 12 raids
+RAID 06-quiet-cellar-guard-investment 10 HP 20 objects 41
+PASS 06-quiet-cellar-guard-investment 12 raids
+PASS 07-quiet-cellar-neglect 1 raids
+RAID 08-seed-13-supported-defenders 10 HP 20 objects 49
+PASS 08-seed-13-supported-defenders 12 raids
+RAID 09-seed-13-trap-investment 10 HP 20 objects 58
+PASS 09-seed-13-trap-investment 12 raids
+RAID 10-seed-13-guard-investment 10 HP 20 objects 52
+PASS 10-seed-13-guard-investment 12 raids
+PASS 11-seed-13-neglect 1 raids
+RAID 12-seed-3-supported-defenders 10 HP 20 objects 39
+PASS 12-seed-3-supported-defenders 12 raids
+RAID 13-seed-2-trap-investment 10 HP 20 objects 45
+PASS 13-seed-2-trap-investment 11 raids
+RAID 14-seed-2-guard-investment 10 HP 20 objects 43
+PASS 14-seed-2-guard-investment 11 raids
+RAID 15-seed-0-supported-defenders 10 HP 20 objects 46
+PASS 15-seed-0-supported-defenders 12 raids
+RAID 16-seed-0-supported-defenders 10 HP 0 objects 38
+PASS 16-seed-0-supported-defenders 10 raids
+DONE 167 native raids

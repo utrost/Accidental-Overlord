@@ -61,3 +61,15 @@ When a tester/device is available, record a separate seeded-mode session against
 5. Repeat normal-zoom inspection, rotation and touch on the expanded map. Record mis-taps, role recognition, overlapping labels, device stutter/thermal behavior and assistance. Link each actionable finding to a follow-up issue and retest it on the device.
 
 No such human/device session was available on 2026-11-18. Keep its results unobserved until it occurs.
+
+## Optional decisions-and-personality follow-up
+
+The [November 19 rules](cellar-decisions.md) need a separate observed session on content `rumor-economy-v3`. No phone or player was available during implementation; all observations below remain unperformed.
+
+1. Offer the three short contracts without naming a preferred choice. Record whether the player can explain its duration, starting restriction and intended tradeoff before starting. Observe whether the selected goal remains clear during play and at the ending.
+2. After a raid, ask what protected or damaged the Box, then let the player find the battle report. Record which damage, support, specialist and economy entries help explain the outcome, which remain confusing, and whether inspecting a listed post leads to a useful change.
+3. At an improvement choice, record the player's interpretation of each benefit, drawback and next-raid preview. If they choose a spatial improvement, observe whether they can place a suitable isolated Guard Zone or connected Lair network without instructions. Do not assume a numerical improvement means a more interesting choice.
+4. At raid 12, record the choice to finish, continue ordinarily or enter Restless village. For Restless, ask what the next levy and announced block change will do before starting the raid. Observe discovery of the fixed-price exemption and whether the player feels the response is understandable and worthwhile. Record actual maintenance effort, passive replacements, repetition, breaks and reasons to stop.
+5. Record spontaneous reactions to Jan's notes and the three milestone illustrations. Ask whether the notes clarify the current state, interrupt play or become repetitive. Check that a failure never appears to celebrate safe turnips.
+
+Retain seed, contract, continuation, selected improvements, build/artifact, duration, assistance and verbatim explanations with the evidence form above. The automated 200-raid comparisons establish resource and casualty differences; they do not establish difficulty, enjoyment or human maintenance burden.

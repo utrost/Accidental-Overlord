@@ -1,0 +1,21 @@
+RAID 00-seed-0-supported-defenders 10 HP 20 objects 118
+PASS 00-seed-0-supported-defenders 12 raids
+RAID 01-seed-0-supported-defenders 10 HP 20 objects 102
+PASS 01-seed-0-supported-defenders 12 raids
+RAID 02-seed-14-supported-defenders 10 HP 20 objects 108
+PASS 02-seed-14-supported-defenders 12 raids
+RAID 03-seed-14-supported-defenders 10 HP 20 objects 108
+PASS 03-seed-14-supported-defenders 12 raids
+RAID 04-turnips-supported-defenders 10 HP 20 objects 111
+RAID 04-turnips-supported-defenders 20 HP 20 objects 108
+PASS 04-turnips-supported-defenders 24 raids
+RAID 05-turnips-supported-defenders 10 HP 20 objects 111
+RAID 05-turnips-supported-defenders 20 HP 20 objects 108
+PASS 05-turnips-supported-defenders 24 raids
+RAID 06-seed-13-supported-defenders 10 HP 20 objects 104
+RAID 06-seed-13-supported-defenders 20 HP 20 objects 161
+RAID 06-seed-13-supported-defenders 30 HP 20 objects 158
+PASS 06-seed-13-supported-defenders 30 raids
+RAID 07-seed-13-supported-defenders 10 HP 20 objects 104
+PASS 07-seed-13-supported-defenders 14 raids
+DONE 140 native raids

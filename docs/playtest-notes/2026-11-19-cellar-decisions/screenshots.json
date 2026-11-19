@@ -1,0 +1,165 @@
+[
+  {
+    "pack": "short-normal",
+    "capturedPngs": 54,
+    "retainedPngs": [
+      "00-turnips-supported-defenders-result.png",
+      "03-turnips-neglect-result.png",
+      "04-turnips-supported-defenders-result.png",
+      "08-turnips-supported-defenders-result.png",
+      "14-seed-13-supported-defenders-result.png"
+    ]
+  },
+  {
+    "pack": "campaign-normal",
+    "capturedPngs": 41,
+    "retainedPngs": [
+      "challenge-victory.png",
+      "challenge-wave-start-20.png",
+      "selector-320x568.png"
+    ]
+  },
+  {
+    "pack": "campaign-reduced",
+    "capturedPngs": 41,
+    "retainedPngs": [
+      "challenge-victory.png"
+    ]
+  },
+  {
+    "pack": "ui-normal",
+    "capturedPngs": 54,
+    "retainedPngs": [
+      "contract-setup-320x568.png",
+      "contract-setup-390x844.png",
+      "reclamation-choice-1440x900.png",
+      "lone-watch-choice-390x844.png",
+      "spore-network-choice-320x568.png",
+      "reclamation-report-390x844.png",
+      "lone-watch-report-320x568.png",
+      "spore-network-report-390x844.png",
+      "lone-watch-inspected-post.png",
+      "spore-network-inspected-post.png",
+      "scrap-shortage-result-390x844.png",
+      "small-crew-result-320x568.png",
+      "split-cellar-result-844x390.png",
+      "restless-notice-390x844.png",
+      "restless-exemption-paid.png",
+      "pressure-confirmation-320x568.png",
+      "pressure-confirmation-844x390.png",
+      "older-content-export.png",
+      "cold-cellar-goose-introduction.png"
+    ]
+  },
+  {
+    "pack": "ui-reduced",
+    "capturedPngs": 54,
+    "retainedPngs": [
+      "contract-setup-844x390.png",
+      "spore-network-choice-390x844.png",
+      "lone-watch-report-390x844.png",
+      "restless-notice-320x568.png",
+      "cold-cellar-goose-introduction.png"
+    ]
+  },
+  {
+    "pack": "expanded-normal",
+    "capturedPngs": 81,
+    "retainedPngs": [
+      "goose-lesson-390x844.png",
+      "expansion-confirm-390x844.png",
+      "expanded-fit-844x390.png",
+      "southern-bed-390x844.png",
+      "small-board-fixture-1440x900.png",
+      "late-result-0-390x844.png",
+      "late-result-7-844x390.png"
+    ]
+  },
+  {
+    "pack": "expanded-reduced",
+    "capturedPngs": 81,
+    "retainedPngs": [
+      "expanded-fit-320x568.png",
+      "late-result-1-320x568.png"
+    ]
+  },
+  {
+    "pack": "storage",
+    "capturedPngs": 3,
+    "retainedPngs": [
+      "quota-memory-export.png",
+      "previous-valid-recovery.png",
+      "incompatible-preserved.png"
+    ]
+  },
+  {
+    "pack": "short-reduced",
+    "capturedPngs": 54,
+    "retainedPngs": [
+      "08-turnips-supported-defenders-restored-result.png",
+      "14-seed-13-supported-defenders-restored-result.png"
+    ]
+  },
+  {
+    "pack": "role-world-normal",
+    "capturedPngs": 39,
+    "retainedPngs": [
+      "00-seed-0-supported-defenders-live-goose.png",
+      "00-seed-0-supported-defenders-live-priest.png",
+      "03-seed-14-supported-defenders-live-priest.png",
+      "07-seed-13-supported-defenders-result.png"
+    ]
+  },
+  {
+    "pack": "standard-normal",
+    "capturedPngs": 59,
+    "retainedPngs": [
+      "16-seed-0-supported-defenders-result.png"
+    ]
+  },
+  {
+    "pack": "ceiling-reduced",
+    "capturedPngs": 7,
+    "retainedPngs": [
+      "00-turnips-supported-defenders-raid-200.png",
+      "00-turnips-supported-defenders-result.png",
+      "00-turnips-supported-defenders-restored-result.png"
+    ]
+  },
+  {
+    "pack": "normal-clock",
+    "capturedPngs": 4,
+    "retainedPngs": [
+      "00-seed-0-trap-investment-result.png"
+    ]
+  },
+  {
+    "pack": "long-reduced",
+    "capturedPngs": 22,
+    "retainedPngs": [
+      "00-turnips-supported-defenders-raid-200.png",
+      "00-turnips-supported-defenders-result.png",
+      "00-turnips-supported-defenders-restored-result.png",
+      "01-quiet-cellar-trap-investment-result.png",
+      "01-quiet-cellar-trap-investment-restored-result.png",
+      "02-seed-13-guard-investment-result.png",
+      "02-seed-13-guard-investment-restored-result.png",
+      "03-seed-13-guard-investment-result.png",
+      "03-seed-13-guard-investment-restored-result.png"
+    ]
+  },
+  {
+    "pack": "long-normal",
+    "capturedPngs": 36,
+    "retainedPngs": [
+      "00-turnips-supported-defenders-result.png",
+      "01-turnips-supported-defenders-result.png",
+      "02-turnips-supported-defenders-result.png",
+      "03-quiet-cellar-trap-investment-result.png",
+      "04-seed-13-guard-investment-result.png",
+      "05-seed-13-guard-investment-result.png",
+      "00-turnips-supported-defenders-raid-200.png",
+      "01-turnips-supported-defenders-restored-result.png"
+    ]
+  }
+]

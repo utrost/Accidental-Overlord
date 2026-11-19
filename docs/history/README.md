@@ -4,6 +4,7 @@ These snapshots were archived on 2026-11-18 to separate current behavior from ac
 
 - [September save-free Chapter 1 decision](2026-09-05-persistence-decision.md)
 - [First Rumor Economy rules, v1](2026-11-18-rumor-economy-v1.md)
+- [Extended-cellar rules, v2](2026-11-18-rumor-economy-v2.md)
 - [Original README and target architecture](archived-2026-11-18-readme.md)
 - [Earlier broad roadmap](archived-2026-11-18-roadmap.md)
 - [Completed/superseded mission slices](archived-2026-11-18-mission-implementation-roadmap.md)

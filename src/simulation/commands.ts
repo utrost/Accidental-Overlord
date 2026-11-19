@@ -11,7 +11,7 @@ import type { GameCommand, SimEvent } from './events';
 import type { CreatureKind, CreatureState, EntityId, GameState } from './state';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
-import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from './effectiveRules';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveDigMaterials, effectiveFungusBudget, effectiveGooseBudget, runUpgradeEffect } from './effectiveRules';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -50,7 +50,8 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
 
   if (command.type === 'dig') {
     digTile(state.tiles, state.resources, command.row, command.col);
-    return success(`Dug rock into corridor. -1 Loot, +2 Materials, +1 Rumor.`);
+    state.resources.materials -= 2 - effectiveDigMaterials(state);
+    return success(`Dug rock into corridor. -1 Loot, +${effectiveDigMaterials(state)} ${effectiveDigMaterials(state)===1?'Material':'Materials'}, +1 Rumor.`);
   }
 
   if (command.type === 'seal') {
@@ -95,7 +96,7 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
 
   if (command.type === 'place-creature') {
     const placement = placeCreature(state, command.creature, command.row, command.col, options?.entityId ?? `${command.creature}-${state.creatures.length + 1}`);
-    const message = createCreaturePlacedMessage(placement.placedCreature, placement.assignmentReason);
+    const message = createCreaturePlacedMessage(state, placement.placedCreature, placement.assignmentReason);
     return success(message, placement.placedCreature);
   }
 
@@ -120,9 +121,9 @@ function placeCreature(state: GameState, kind: CreatureKind, row: number, col: n
   return { placedCreature, assignmentReason: assignment.reason };
 }
 
-function createCreaturePlacedMessage(creature: CreatureState, assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none'): string {
-  if (creature.kind === 'goose') return 'Angry Goose stationed. Fixed territory: range 2 along open paths. Four honks per raid halve movement for 1 second; targets then resist for 2 seconds. No melee. Put allies beside its crossing.';
-  if (creature.kind === 'fungus') return 'Fungus Tender planted. Stationary support: heals living defenders through open paths within 2 tiles, up to 6 HP each raid. No healing between raids.';
+function createCreaturePlacedMessage(state: GameState, creature: CreatureState, assignmentReason: 'covered-open' | 'nearest-open' | 'rerouted-open' | 'all-full' | 'none'): string {
+  if (creature.kind === 'goose') return `Angry Goose stationed. Fixed territory: range 2 along open paths. Next raid: ${effectiveGooseBudget(state)} honks, each halving movement for 1 second; targets then resist for 2 seconds. No melee. Put allies beside its crossing.`;
+  if (creature.kind === 'fungus') return `Fungus Tender planted. Stationary support: heals living defenders through open paths within 2 tiles${runUpgradeEffect(state,'fungusLairRange') ? ', or 3 steps entirely through connected Lairs' : ''}. Next raid: up to ${effectiveFungusBudget(state)} healing HP. No healing between raids.`;
   if (creature.home && assignmentReason === 'rerouted-open') {
     return `Rat stationed for guard zone ${creature.home.row},${creature.home.col} because closer zones are full. It will walk home and respond inside that territory.`;
   }

@@ -1,0 +1,1 @@
+PASS ["Quota failure preserves both stored slots and exports the latest legal in-memory construction", "A fresh page resumes the last successfully stored construction after quota failure", "Corrupt current data exposes and resumes the previous valid checkpoint", "Incompatible storage and import show actionable copy, disable resume and preserve current/stored data"]

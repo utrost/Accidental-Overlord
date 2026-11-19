@@ -3,6 +3,7 @@ import { balance } from '../content/balance';
 import { createLessonProgress, type LessonProgress } from './lessonGoals';
 import type { CreatureContentId } from '../content/creatures';
 import type { SurvivalRun } from './survivalTypes';
+import type { BattleLedger } from './battleReport';
 import {
   createInitialGuardZones,
   createInitialResources,
@@ -56,6 +57,7 @@ export type HeroState = {
 };
 
 export type GameState = {
+  battleLedger?: BattleLedger;
   board?: Board;
   survival?: SurvivalRun;
   supplyPlanId?: string;

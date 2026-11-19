@@ -8,6 +8,7 @@ import { updateSimulation } from './updateSimulation';
 import { applyGameCommand } from './commands';
 import { createWaveTargetPressure } from './waveTargetPressure';
 import { prepareSurvivalChoice, chooseSurvivalUpgrade } from './survivalUpgrades';
+import { coreSurvivalUpgradeIds } from '../content/survivalUpgrades';
 
 describe('seeded survival contract', () => {
   it('normalizes a bounded shareable seed and allocates independent state', () => {
@@ -91,14 +92,7 @@ describe('seeded survival contract', () => {
     const s = createSurvivalRun('fallback');
     s.wave = 9;
     s.phase = 'wave-complete';
-    s.survival!.upgrades = [
-      'sharp-scrap',
-      'salvaged-springs',
-      'stout-defenders',
-      'dry-bedding',
-      'guarded-burrow',
-      'quiet-ledger',
-    ];
+    s.survival!.upgrades = [...coreSurvivalUpgradeIds];
     const offers = prepareSurvivalChoice(s);
     expect(new Set(offers).size).toBe(3);
     expect(offers.every((id) => ['village-credit', 'scrap-delivery', 'loose-change'].includes(id))).toBe(true);

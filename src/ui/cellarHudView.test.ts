@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createInitialGameState } from '../simulation/state';
 import { getMission } from '../simulation/missions';
 import { createCellarHudView } from './cellarHudView';
+import { createSurvivalRun, survivalMission } from '../simulation/survivalRun';
 
 describe('cellar HUD', () => {
   it('keeps named resources, real mission progress, capacity and audio visible', () => {
@@ -27,5 +28,10 @@ describe('cellar HUD', () => {
       expect(createCellarHudView(state, null, 'inspect', true).progress).toContain(word);
       expect(state).toEqual(before);
     }
+  });
+  it.each([['scrap-shortage',12],['small-crew',15],['split-cellar',18]] as const)('shows the actual %s contract goal everywhere', (contract, raids) => {
+    const s=createSurvivalRun('turnips',contract), view=createCellarHudView(s,survivalMission,'inspect',true);
+    expect(view.progress).toBe(`Planning · 0/${raids}`); expect(view.goal).toContain(`Hold ${raids} raids`);
+    if(contract!=='scrap-shortage')expect(view.title).not.toBe('Rumor Economy');
   });
 });

@@ -72,7 +72,7 @@ Use `--recipe-id municipal-rating-paperwork-escaped` to diagnose one named trans
 
 ## Current seeded and extended survival
 
-From the clean artifact source, generate current v2 transcripts with exact preparation waits:
+From the clean artifact source, generate current v3 transcripts with exact preparation waits:
 
 ```bash
 node scripts/generate-survival-report.mjs .tmp/short-seeded.json
@@ -84,7 +84,13 @@ python3 scripts/capture-extended-proof.py --app-url http://127.0.0.1:5194/overlo
 
 Use `--recover-every 3 --reduced-motion` to exercise actual page reloads and equality of the complete checkpoint domain state, including pending choices, expanded grids, depleted support and allocators. `--interrupt-every 30` abandons active combat, restores the saved preparation and repeats the same committed party; `--restore-results` reloads defeat/retirement cards before reset. Compressed `.json.gz` transcripts are accepted. `--run-index` selects a case; `--real-time` uses normal browser time and never manually advances the replay clock. Camera framing is diagnostic presentation setup; gameplay commands use native canvas/DOM input. The runner selects visible floor edges when a foreground painted defender obscures a destination's center.
 
-`capture-expanded-presentation.py` checks four viewport sizes, role/choice/sector dialogs, native expansion, Fit and picking, import/delete/denied storage. Its smaller-board renderer fixture is explicitly separated from legal balance evidence. `--late-replay-file` restores validated final checkpoints from the legal extended pack through the import UI, then checks retirement/defeat cards, focus, scrolling, action reachability and reset at all four viewports. `capture-storage-recovery.py` separately injects quota/corrupt/incompatible storage faults while using native construction and recovery controls. It checks preserved stored slots, latest in-memory export, fresh-page resume and previous-valid recovery. These fault fixtures are not balance evidence. All tools accept local application/driver URLs and record the actual build. `capture-survival-proof.py` is the historical v1 runner; current v2 transcripts also contain wait, world and defender-management actions and require the extended runner.
+`capture-expanded-presentation.py` checks four viewport sizes, role/choice/sector dialogs, native expansion, Fit and picking, import/delete/denied storage. Its smaller-board renderer fixture is explicitly separated from legal balance evidence. `--late-replay-file` restores validated final checkpoints from the legal extended pack through the import UI, then checks retirement/defeat cards, focus, scrolling, action reachability and reset at all four viewports. `capture-storage-recovery.py` separately injects quota/corrupt/incompatible storage faults while using native construction and recovery controls. It checks preserved stored slots, latest in-memory export, fresh-page resume and previous-valid recovery. These fault fixtures are not balance evidence. All tools accept local application/driver URLs and record the actual build. `capture-survival-proof.py` is the historical v1 runner; current v3 transcripts also contain wait, world and defender-management actions and require the extended runner.
+
+## Cellar decisions, contracts and reports
+
+`node scripts/generate-cellar-decisions-report.mjs contracts .tmp/contracts.json` generates legal success/control policies for each short contract. Use groups `styles`, `extended`, and `ceiling` for the new spatial upgrades, ordinary/Restless comparisons and the 240-raid boundary. Each pack deeply compares its full future transcript with every-third-raid checkpoint restoration and retains legal milestone checkpoints.
+
+Replay those packs with `capture-extended-proof.py`; it selects the actual contract, uses native continuation/exemption controls and compares complete final battle ledgers. `capture-cellar-decisions.py --pack .tmp/contracts.json --pack .tmp/styles.json --output .tmp/decisions-ui` imports legal milestone/result checkpoints through the native UI and checks setup fields, illustrated offers, reports, inspect links, contract endings, Restless choice/payment and older-content archival at four viewports. Add `--reduced-motion` and the appropriate artifact/driver URLs. Storage incompatibility is an explicitly injected fault fixture, separate from legal balance evidence. See the [current record](playtest-notes/2026-11-19-cellar-decisions.md).
 
 ## Future public release
 
