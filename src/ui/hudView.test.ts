@@ -24,7 +24,7 @@ describe('hud view model', () => {
     const legend = createCommandLegendLines({ audioSettings: { enabled: false, volume: 0.6 } });
 
     expect(legend).toEqual([
-      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   PLAN O   VIEW F',
+      'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   UNITS N   PAN P   PLAN O   VIEW F',
       'WAVE/PAUSE SPACE   PAUSE K   TIME E   HERO H   ZOOM Wheel/+/-   AUDIO M: unmute generated cues / Audio: OFF   RESET C',
     ]);
   });

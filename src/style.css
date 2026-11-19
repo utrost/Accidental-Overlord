@@ -167,6 +167,19 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 .game-modal-toolbar { position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; background:var(--ui-paper); }
 .game-modal-toolbar .game-modal-eyebrow { margin:0; }
 .game-modal-navigation { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.game-unit-list { display:grid; gap:12px; list-style:none; margin:16px 0 0; padding:0; }
+.game-unit-card { display:grid; grid-template-columns:64px minmax(0,1fr); gap:10px 12px; padding:12px; border:1px solid #8b754666; border-radius:8px; background:#fff4; }
+.game-unit-portrait { width:64px; height:72px; object-fit:contain; background:#23372be8; border:1px solid #8b7546; border-radius:6px; box-sizing:border-box; }
+.game-unit-heading { min-width:0; align-self:center; }
+.game-unit-heading h2 { margin:0 0 5px; font:700 15px/1.25 var(--ui-body-font); color:var(--ui-forest); overflow-wrap:anywhere; }
+.game-unit-heading small { display:block; font-size:12px; color:#586048; }
+.game-unit-heading meter { display:block; box-sizing:border-box; width:100%; height:11px; margin-top:7px; border:1px solid #7a7955; border-radius:3px; background:#d8cfb7; }
+.game-unit-heading meter::-moz-meter-bar { background:var(--unit-health-color); }
+.game-unit-heading meter::-webkit-meter-bar { background:#d8cfb7; }
+.game-unit-heading meter::-webkit-meter-optimum-value { background:var(--unit-health-color); }
+.game-unit-card .game-unit-detail { grid-column:1/-1; margin:0; font-size:13px; line-height:1.5; }
+.game-unit-card button { grid-column:1/-1; }
+@media (min-width:700px) { .game-unit-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .game-modal .game-modal-navigation button { flex:1 1 95px; width:auto; min-height:44px; padding:10px 8px; background:#e3ddc5; color:var(--ui-darkInk); }
 .game-modal .game-modal-navigation button[aria-pressed="true"] { background:var(--ui-forest); color:var(--ui-ink); box-shadow:inset 0 -3px var(--ui-brass); }
 .game-modal .game-modal-toolbar .game-modal-back { flex:0 0 auto; width:auto; min-width:58px; min-height:44px; padding:8px 12px; }

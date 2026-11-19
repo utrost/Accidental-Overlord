@@ -24,6 +24,12 @@ Pause freezes the simulation, including income, arrivals, cooldowns, support and
 
 Held keyboard actions cannot confirm, reset, toggle pause or repeatedly open a card; zoom repetition remains available. Dismissible cards support Escape. After a run ends, the WAVE position becomes RESULTS and SPACE reopens the actual results without resetting the cellar.
 
+## Live roster
+
+N / INFO → UNITS / PLAN → UNITS opens larger portraits and current health/intent for intruders or defenders. Wounded defenders sort first by actual health fraction; support uses effective budgets. At most 64 cards render, with an explicit additional-unit count. Empty groups describe the current snapshot without recommending locked tools.
+
+Opening during combat pauses simulation and actor motion. Back, Escape, planning and FIND keep that pause; resume remains deliberate. FIND resolves current unit identity, refreshes gracefully if it has left, and inspects its present tile at readable zoom without a gameplay command. Preparation snapshots can be refreshed. Finished runs retain a route back to RESULTS. No new units, balance rules, save fields or persistent progression are added.
+
 ## Reports
 
 The default report summarizes actual totals and up to six leading contributors. LOSSES, SUPPORT and ALL POSTS show separate views of the same bounded observations. RECENT RAIDS shows up to 24 completed battle samples already stored in the ledger. End-of-battle stores are explicitly distinguished from profit; preparation purchases and income can change the next sample. Quiet posts are counted without labelling them useless. Support rows describe healing and honks rather than irrelevant melee totals.

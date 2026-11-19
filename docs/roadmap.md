@@ -45,13 +45,19 @@ Local automated exit met: 712 tests, 3,328 paired pure raids, 804 frame-rate com
 
 Local automated exit met: 739 tests, eight release-tool tests, 748 paired pure raids/123 restorations and 614 completed native waves/raids, including all 23 legacy strategies at both speeds, all short-contract controls, the spatial styles, a 200-raid Restless run and a complete real-clock 2× run. Both motion settings cover four viewports. The byte-identical independent rebuild and actual warm-profile upgrade/rollback/reactivation leave the tested artifact active at the primary local preview. [Source-pinned validation](playtest-notes/2026-11-19-tactical-cellar.md). Preserve these exits when modifying timing, costs, checkpoint state or renderer ownership. Human/device exits remain below.
 
-## 7. Obtain unavailable player/device evidence
+## 7. Retain the live portrait roster
+
+[PR #81](https://github.com/utrost/Accidental-Overlord/pull/81) adds actual-health/intent portrait cards, wounded-first defenders and identity-based FIND actions. Native N / INFO / PLAN entry pauses active combat and preserves pause until explicit resume. Five viewports include narrow desktop with a nonoverlapping keyboard legend. Costs, tuning and compatible v3 checkpoints stay unchanged.
+
+Local automated exit met: 744 tests, unchanged 23 legal legacy transcripts, 116 completed native waves/raids, 112 card/viewport cases in both motion settings, a byte-identical independent rebuild and actual warm-profile upgrade/rollback/reactivation. The [roster validation](playtest-notes/2026-11-19-live-roster.md) owns the current local artifact; earlier records retain their dated sustained-run coverage.
+
+## 8. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 8. Release only after separate deployment authorization
+## 9. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

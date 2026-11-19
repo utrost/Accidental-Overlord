@@ -2,12 +2,21 @@ import { buildInfo, buildLabel } from '../buildInfo';
 import { resolvePublicAssetPath } from './assetPaths';
 
 /** HTML flow keeps long cards and all mission actions reachable on short screens. */
+export type UnitCard = {
+  title: string;
+  position: string;
+  image: { path: string; alt: string };
+  health: { value: number; maximum: number };
+  detail: string;
+  action: { id: string; label: string };
+};
 export type ModalView = {
   kind?: 'selector' | 'planning' | 'view' | 'intro' | 'recap' | 'result';
   title: string;
   subtitle: string;
   body: string[];
   sections?: { title: string; lines: string[] }[];
+  units?: UnitCard[];
   eyebrow?: string;
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
@@ -99,6 +108,24 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     }
   } else {
     view.body.forEach(line => appendLine(body, line));
+  }
+  if(view.units?.length) {
+    const list=document.createElement('ul');list.className='game-unit-list';list.setAttribute('aria-label','Current occupants');
+    for(const unit of view.units) {
+      const item=document.createElement('li');item.className='game-unit-card';
+      const portrait=document.createElement('img');portrait.className='game-unit-portrait';portrait.src=resolvePublicAssetPath(unit.image.path);portrait.alt=unit.image.alt;portrait.width=64;portrait.height=72;portrait.decoding='async';
+      const heading=document.createElement('div');heading.className='game-unit-heading';
+      const name=document.createElement('h2');name.textContent=unit.title;
+      const position=document.createElement('small');position.textContent=unit.position;
+      const health=document.createElement('meter');health.min=0;health.max=Math.max(1,unit.health.maximum);health.value=Math.max(0,Math.min(health.max,unit.health.value));health.setAttribute('aria-label',`${unit.title} health`);health.textContent=`${unit.health.value}/${unit.health.maximum} HP`;
+      health.style.setProperty('--unit-health-color',health.value/health.max<=.25?'#9a4c35':'#587342');
+      heading.append(name,position,health);
+      const detail=document.createElement('p');detail.className='game-unit-detail';detail.textContent=unit.detail;
+      const find=document.createElement('button');find.type='button';find.textContent=unit.action.label;find.dataset.actionId=unit.action.id;
+      find.addEventListener('click',event=>{event.stopPropagation();onAction?.(unit.action.id);});
+      item.append(portrait,heading,detail,find);list.append(item);
+    }
+    body.append(list);
   }
   card.append(body);
   for (const field of view.inputs??[]) {

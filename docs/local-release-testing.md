@@ -105,7 +105,9 @@ The FTPS account path, upload configuration, and actual host cache behavior are 
 
 ## Tactical controls and compatible local upgrades
 
-The [current validation record](playtest-notes/2026-11-19-tactical-cellar.md) pins the tactical-control artifact active at the primary preview. `capture-tactical-controls.py` uses retained legal v3 checkpoints and native inputs to test role filters, clean map, actual label bounds/texture reuse, paid maintenance, paused construction, held-key behavior, retained speed and terminal result returns at all four viewports. Repeat with `--reduced-motion`.
+The [current roster validation](playtest-notes/2026-11-19-live-roster.md) pins the artifact active at the primary preview; the [preceding tactical record](playtest-notes/2026-11-19-tactical-cellar.md) retains its timing and sustained-run proof. `capture-tactical-controls.py` uses retained legal v3 checkpoints and native inputs to test role filters, clean map, actual label bounds/texture reuse, paid maintenance, paused construction, held-key behavior, retained speed and terminal result returns at all four viewports. Repeat with `--reduced-motion`.
+
+Add `--roster` to verify native N / PLAN / INFO entry, paused identity-based FIND, health meters and portrait loading at those viewports plus 700×720. Its additional injected nine-role fixture establishes presentation only and is labelled separately from legal checkpoint/native battle evidence.
 
 Both native replay runners accept `--battle-speed 2 --pause-every 3`. Speed is selected through the actual time card when needed, remains selected during maintenance, and resets on a new run or checkpoint restoration; preparation stays at normal time. `node scripts/generate-cellar-decisions-report.mjs playback .tmp/playback.json` creates the focused legal 200-raid Restless policy and paired every-third-raid restoration expectation. Replay with preparation recovery interval 9, combat interruption interval 30, pause interval 5 and terminal restoration. Use `--real-time` for the separate ordinary-browser-clock case.
 

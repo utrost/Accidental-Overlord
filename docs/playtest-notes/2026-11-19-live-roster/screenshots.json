@@ -1,0 +1,72 @@
+[
+  {
+    "path": "visuals/ui-normal/legal-roster-defenders-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/legal-roster-intruders-320x568.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/legal-roster-find-intruders.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/legal-roster-find-defenders.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/roster-focus-desktop-700x720.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/nine-role-fixture-intruders-1440x900.png",
+    "injectedFixture": true,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/nine-role-fixture-defenders-320x568.png",
+    "injectedFixture": true,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/nine-role-fixture-intruders-844x390.png",
+    "injectedFixture": true,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-reduced/legal-roster-defenders-390x844.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-reduced/nine-role-fixture-defenders-390x844.png",
+    "injectedFixture": true,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/campaign-2x/challenge-victory.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/upgrade.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/rollback.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/reactivation.png",
+    "injectedFixture": false,
+    "unchangedFullFrame": true
+  }
+]
