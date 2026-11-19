@@ -50,6 +50,7 @@ export function createUnitRosterView(state: GameState, group: RosterGroup, optio
       { id: 'roster:intruders', label: `INTRUDERS · ${state.heroes.length}`, selected: group === 'intruders' },
       { id: 'roster:defenders', label: `DEFENDERS · ${state.creatures.length}`, selected: group === 'defenders' },
       { id: `roster:refresh:${group}`, label: 'REFRESH' },
+      { id: `guide:${group}`, label: 'ROLE GUIDE' },
     ],
     buttonLabel: active && options.paused ? 'RETURN · KEEP PAUSED' : 'RETURN TO THE CELLAR',
     actions: terminal ? [{ id: 'battle:results', label: 'BACK TO RESULTS' }] : [{ id: 'battle:planning', label: 'BACK TO PLANNING' }],

@@ -1,0 +1,11 @@
+# Illustrated cellar field guide
+
+PLAN → ROLE GUIDE or UNITS → ROLE GUIDE opens the nine-role reference. INTRUDERS explains five goals and their counterplay; DEFENDERS explains four roles, current effective maximum health/costs, support budgets and habitat requirements. LIVE UNITS returns to the actual occupants. This reference is not the next-wave forecast and does not recruit, place, restore, reroll or unlock anything.
+
+The current mission and earned teaching unlocks determine availability wording. Fungus/Goose recruitment and Priest parties are specific to Rumor Economy. Goblins arrive through eligible habitat attraction, not a purchase action; open beds, capacity, appeal and nonfinal waves still matter. Locked habitat tools are identified explicitly. The actual WAVE/attraction previews and live unit inspection remain authoritative for arrivals and current health.
+
+Reference costs and maximum defender health come from `effectiveCreature`; support budgets use the shared effective queries, including upgrades and active or waived village terms. Core support ranges, healing amounts, honk duration/immunity and ability bonuses come from their content/rule constants. Intruder health is described as scaling instead of displaying a stale wave-one value. Situational damage bonuses are separate from base attack values.
+
+Opening during active combat uses the existing inspection pause. Back, Escape, switching groups and returning to the roster preserve pause until deliberate resume. Preparation continues normally. Terminal guide navigation returns to the current results. The guide adds no domain state, content version, checkpoint fields, new units or balance changes.
+
+Portrait headings reuse the established nine-role assets with native heading/text/button layout. Dialog scrolling, sticky Back, focus isolation and 44-pixel actions remain shared with the other parchment cards. Verify all five viewports (320×568, 390×844, 844×390, 1440×900 and 700×720), both motion settings, actual mission locks and complete paused state preservation. `capture-tactical-controls.py --guide` includes those cases plus the preceding roster/tactical regression probes. Its separately labelled nine-role unit-layout fixture remains presentation evidence only.

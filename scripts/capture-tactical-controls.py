@@ -27,8 +27,10 @@ def main():
     parser.add_argument('--checkpoint-pack', default='docs/playtest-notes/2026-11-19-cellar-decisions/pure/styles.json.gz')
     parser.add_argument('--reduced-motion', action='store_true')
     parser.add_argument('--roster', action='store_true', help='Check live roster focus/pause and an explicit nine-role layout fixture')
+    parser.add_argument('--guide', action='store_true', help='Include roster checks and illustrated guide navigation, values and mission locks')
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
+    args.roster = args.roster or args.guide
     out = Path(args.output); out.mkdir(parents=True, exist_ok=True)
     source = Path(args.checkpoint_pack)
     pack = json.loads(gzip.decompress(source.read_bytes()) if source.suffix == '.gz' else source.read_text())
@@ -114,6 +116,13 @@ def main():
                 by_id={u['id']:u for u in expected}
                 assert all(u['value']==by_id[u['id']]['hp'] and u['max']>=u['value'] and u['portrait']>0 for u in units),units
                 capture(f'{label}-{group}-{width}x{height}.png')
+
+        def guide_matrix(group):
+            for width,height in [(320,568),(390,844),(844,390),(1440,900),(700,720)]:
+                resize(width,height); dom('[data-action-id="guide:'+group+'"]')
+                fits('role-guide-'+group,width,height)
+                assert browser.js('return document.querySelectorAll(".game-guide-heading img").length') == (5 if group=='intruders' else 4)
+                capture(f'role-guide-{group}-{width}x{height}.png')
 
         dom('[data-action-id="survival:setup"]'); dom('[data-action-id="survival:start"]')
         if exists('[data-action-id="survival:new-confirmed"]'): dom('[data-action-id="survival:new-confirmed"]')
@@ -258,6 +267,14 @@ def main():
             capture('roster-focus-desktop-700x720.png')
             resize(390,844)
             record('Legal live roster: native N pauses; both occupant groups/portraits/HP fit five viewports; find uses current identities at readable zoom without spending or advancing state')
+            if args.guide:
+                key('n'); dom('[data-action-id="guide:intruders"]')
+                for group in ['intruders','defenders']: guide_matrix(group)
+                assert snapshot() == frozen
+                dom('[data-action-id="roster:open"]'); close(); step(30_000)
+                assert snapshot() == frozen and browser.js('return s.interaction.playback.paused')
+                record('Legal paused guide: nine loaded portraits/counterplay sections fit five viewports; switching groups, returning to live units and Back preserve complete state/events/ticks and pause')
+                resize(390,844)
 
         import_checkpoint(preparation)
         for _ in range(8):
@@ -291,6 +308,11 @@ def main():
         key(' '); assert exists('[data-action-id="battle:report"]')
         capture('results-return.png')
         record('Terminal report inspection returns through RESULTS / SPACE without resetting the run')
+        if args.guide:
+            dom('[data-action-id="battle:report"]'); close(); key('n'); dom('[data-action-id^="guide:"]')
+            assert 'run has ended' in browser.js('return document.querySelector(".game-modal-body").textContent')
+            dom('[data-action-id="battle:results"]');assert exists('[data-action-id="battle:report"]')
+            record('Actual legal terminal guide returns to the current results without resetting')
         if args.roster:
             browser.js('''s.clearTitleOverlay();s.entities.clear();s.state.phase='game-over';s.state.heartHp=0;
               s.state.heroes=['fighter','thief','scout','inspector','priest'].map((kind,i)=>({id:'fixture-hero-'+kind,kind,row:0,col:i,hp:1,progress:0,objective:{...s.state.board.box},...(kind==='priest'?{supportRemaining:2,supportCooldown:0}:{})}));
@@ -300,6 +322,21 @@ def main():
             for group in ['intruders','defenders']:roster_matrix('nine-role-fixture',group)
             fixtures.append({'id':'nine-role-roster','injected':True,'purpose':'Portrait/HP/card layout and terminal navigation only; not legal gameplay or balance evidence','roles':9,'viewports':5})
             record('Explicit nine-role layout fixture: all five intruder/four defender portraits and HP cards fit five viewports; kept separate from legal gameplay evidence')
+        if args.guide:
+            dom('[data-action-id="guide:defenders"]');close();key('o')
+            dom('[data-action-id="survival:setup"]');close()
+            dom('[data-mission-id="suspicious-floor-technology"]');key('o')
+            dom('[data-action-id="guide:intruders"]')
+            assert 'Priests do not appear in this mission' in browser.js('return document.querySelector(".game-modal-body").textContent')
+            dom('[data-action-id="guide:defenders"]')
+            body=browser.js('return document.querySelector(".game-modal-body").textContent')
+            assert body.count('available only in Rumor Economy')==2 and 'tools are locked in this mission' in body
+            resize(390,844);fits('mission-locked-guide',390,844);capture('mission-locked-guide-390x844.png')
+            before=browser.js('return {...s.state.resources}')
+            dom('[data-action-id="roster:open"]');close();button('monsters')
+            assert browser.js('return s.touchButtons.filter(b=>["fungus","goose"].includes(b.getData("controlId"))).length')==0
+            assert browser.js('return {...s.state.resources}')==before
+            record('Native selection of mission 3 labels Priest/support and Goblin habitat as unavailable; guide navigation does not unlock or purchase tools')
         assert browser.js('return window.errors') == [], browser.js('return window.errors')
         result = {'started': started, 'completed': datetime.now(timezone.utc).isoformat(), 'build': build,
                   'checkpointSource': str(source), 'checkpointRevision': pack['revision'], 'reducedMotion': args.reduced_motion,

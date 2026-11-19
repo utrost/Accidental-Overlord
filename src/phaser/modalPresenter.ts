@@ -15,7 +15,7 @@ export type ModalView = {
   title: string;
   subtitle: string;
   body: string[];
-  sections?: { title: string; lines: string[] }[];
+  sections?: { title: string; lines: string[]; portrait?: { path: string; alt: string } }[];
   units?: UnitCard[];
   eyebrow?: string;
   buttonLabel: string;
@@ -102,7 +102,11 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
       group.className = 'game-modal-section';
       const label = document.createElement('h2');
       label.textContent = section.title;
-      group.append(label);
+      if(section.portrait) {
+        const header=document.createElement('div');header.className='game-guide-heading';
+        const portrait=document.createElement('img');portrait.className='game-unit-portrait';portrait.src=resolvePublicAssetPath(section.portrait.path);portrait.alt=section.portrait.alt;portrait.width=64;portrait.height=72;portrait.decoding='async';
+        header.append(portrait,label);group.append(header);
+      } else group.append(label);
       section.lines.forEach(line => appendLine(group, line));
       body.append(group);
     }
