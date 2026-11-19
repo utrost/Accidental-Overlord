@@ -1,0 +1,82 @@
+[
+  {
+    "path": "visuals/motion-normal/reduced-320x568.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/reduced-390x844.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/full-390x844.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/full-844x390.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/reduced-1440x900.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/late-24-defenders.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/late-17-defenders.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-normal/reload-device-default.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-reduced/reduced-390x844.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/motion-reduced/reload-device-default.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/legal-roster-defenders-390x844.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/ui-normal/role-guide-intruders-1440x900.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/campaign-2x/challenge-victory.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/upgrade.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/rollback.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  },
+  {
+    "path": "visuals/warm-release/reactivation.png",
+    "injectedDomainFixture": false,
+    "unchangedFullFrame": true
+  }
+]

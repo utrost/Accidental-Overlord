@@ -2,7 +2,7 @@
 
 Executed 2026-11-19 for [PR #81](https://github.com/utrost/Accidental-Overlord/pull/81), within the additional four-hour enhancement window. [Player controls](../player-guide.md), [presentation contract](../tactical-cellar.md). No public/Alice deployment or human/device session was performed.
 
-The [subsequent guide record](2026-11-19-field-guide.md) owns the current primary preview; this record retains the original PR #81 evidence.
+This retains the original PR #81 evidence. The [subsequent guide record](2026-11-19-field-guide.md) covers its role-reference follow-up; [current prototype](../current-prototype.md) identifies the current primary preview.
 
 ## Tested release
 
