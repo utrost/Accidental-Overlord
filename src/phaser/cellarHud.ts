@@ -5,6 +5,7 @@ import type { MissionDefinition } from '../simulation/missions';
 import type { HudMode } from '../ui/hudView';
 import { createCellarHudView } from '../ui/cellarHudView';
 import { interfaceTheme } from '../ui/interfaceTheme';
+import type { CombatPlayback } from './playbackClock';
 
 /** A bounded UI container; its complete panel bounds consume map input. */
 export class CellarHud extends Phaser.GameObjects.Container {
@@ -44,8 +45,8 @@ export class CellarHud extends Phaser.GameObjects.Container {
     return output.setTo(this.x, this.y, this.width, this.height);
   }
 
-  render(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean, width: number, compact: boolean) {
-    const view = createCellarHudView(state, mission, mode, audio);
+  render(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean, width: number, compact: boolean, playback?: CombatPlayback) {
+    const view = createCellarHudView(state, mission, mode, audio, playback);
     const key = JSON.stringify([view, width, compact]);
     if (key === this.lastKey) return;
     this.lastKey = key;

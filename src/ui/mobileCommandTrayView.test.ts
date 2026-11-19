@@ -20,7 +20,7 @@ describe('mobile command tray view', () => {
 
   it('groups rats under Monsters and pan/inspection under Info', () => {
     expect(createMobileCommandTrayView({ mode: 'rat', activeCategory: 'monsters' }).actions.map(action => action.label)).toEqual(['RAT']);
-    expect(createMobileCommandTrayView({ mode: 'pan', activeCategory: 'info' }).actions.map(action => action.label)).toEqual(['LOOK', 'PAN', 'VIEW', 'AUDIO', 'GOAL']);
+    expect(createMobileCommandTrayView({ mode: 'pan', activeCategory: 'info' }).actions.map(action => action.label)).toEqual(['LOOK', 'PAN', 'VIEW', 'TIME', 'AUDIO', 'GOAL']);
   });
 
   it('resolves category taps separately from mode and wave actions', () => {

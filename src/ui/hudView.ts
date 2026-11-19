@@ -37,7 +37,7 @@ export function createCommandLegendLines({ audioSettings = { enabled: true, volu
   const audio = createAudioSettingsView(audioSettings);
   return [
     'DIG D   SEAL V   DOOR B   RAT R   GUARD G   TRAP S   TREASURY T   LAIR L   LOOK I   PAN P   PLAN O   VIEW F',
-    `WAVE SPACE   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
+    `WAVE/PAUSE SPACE   PAUSE K   TIME E   HERO H   ZOOM Wheel/+/-   AUDIO ${audio.hint} / ${audio.label}   RESET C`,
   ];
 }
 

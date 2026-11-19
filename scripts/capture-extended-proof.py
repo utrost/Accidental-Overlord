@@ -19,6 +19,7 @@ def main():
  p.add_argument('--replay-file',required=True);p.add_argument('--output',required=True)
  p.add_argument('--run-index',type=int);p.add_argument('--reduced-motion',action='store_true')
  p.add_argument('--restore-results',action='store_true');p.add_argument('--capture-roles',action='store_true');p.add_argument('--interrupt-every',type=int,default=0);p.add_argument('--recover-every',type=int,default=0);p.add_argument('--real-time',action='store_true')
+ p.add_argument('--battle-speed',type=int,choices=[1,2],default=1);p.add_argument('--pause-every',type=int,default=0)
  a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);replay_path=Path(a.replay_file);data=json.loads(gzip.decompress(replay_path.read_bytes()) if replay_path.suffix=='.gz' else replay_path.read_text())
  b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);runs=[];captures=[];metrics=[];checks=[]
  try:
@@ -141,6 +142,15 @@ def main():
      assert b.js('return [s.state.phase,s.state.wave]')==['wave-active',wave]
      assert b.js('return JSON.stringify(s.state.survival.committedRaid)')==party
      interruptions.append(wave)
+    if a.battle_speed!=1 and b.js('return s.interaction.playback.battleSpeed')!=a.battle_speed:
+     b.key('e');step();dom('[data-action-id="time:'+str(a.battle_speed)+'"]')
+     assert b.js('return s.interaction.playback.battleSpeed')==a.battle_speed
+    if a.pause_every and wave%a.pause_every==0:
+     b.key('k');step();assert b.js('return s.interaction.playback.paused')
+     frozen=b.js('return {state:JSON.stringify(s.state),ticks:s.runtimeClock.elapsedTicks}')
+     step(30_000)
+     assert b.js('return {state:JSON.stringify(s.state),ticks:s.runtimeClock.elapsedTicks}')==frozen
+     b.key('k');step();assert not b.js('return s.interaction.playback.paused')
     start=time.monotonic()
     if a.real_time:smoke.wait_for(lambda:b.js('return s.state.phase!=="wave-active"'),650)
     else:
@@ -180,7 +190,7 @@ def main():
    # Actual reset must release all unit/motion/effect state and restore the seed.
    dom('.game-modal button');assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
    reset_metrics=memory();assert reset_metrics['children']==baseline['children'] and reset_metrics['textures']==baseline['textures'] and reset_metrics['keyboard']==base_keyboard,(baseline,reset_metrics)
-   run={'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase']};runs.append(run)
+   run={'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase'],'battleSpeed':a.battle_speed,'pauseEvery':a.pause_every};runs.append(run)
    (out/'native-replays.json').write_text(json.dumps(runs,indent=2)+'\n');print('PASS',tag,len(actual),'raids',flush=True)
   assert not b.js('return proofErrors'),b.js('return proofErrors')
   report={'testedAt':datetime.now(timezone.utc).isoformat(),'build':build,'reducedMotion':a.reduced_motion,'realTime':a.real_time,'deviceEvidence':False,'humanEvidence':False,'nativeRuns':len(runs),'nativeRaids':sum(len(r['raids']) for r in runs),'nativeActions':sum(r['actions'] for r in runs),'metrics':metrics,'checks':checks,'captures':captures}

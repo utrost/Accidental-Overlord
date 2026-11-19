@@ -62,7 +62,7 @@ function getLairBedStatus(state: GameState, point: GridPoint): LairBedStatus {
 
 function createBedLabel(point: GridPoint, status: LairBedStatus): PrepRiskTileLabel {
   if (status.kind === 'occupied') {
-    const prefix = status.creature.kind === 'goblin' ? 'GOB' : 'RAT';
+    const prefix = ({ goblin: 'GOB', rat: 'RAT', fungus: 'FUNGUS', goose: 'GOOSE' })[status.creature.kind];
     return { ...point, text: `${prefix} BED`, color: '#d7c1a3' };
   }
   if (status.guarded) return { ...point, text: 'GOB BED', color: '#9bd78e' };

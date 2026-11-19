@@ -37,15 +37,21 @@ Preserve these automated exits when changing costs, entries, support or saves. #
 
 The [November 19 contract](cellar-decisions.md) implements optional Restless continuation to address measured late-game surplus, three short seeded contracts, three spatial upgrade specializations, explanatory battle reports and contextual Jan/village notes with illustrated milestones. [Current rulebook](rumor-economy.md). Chapter 1 and Hold 20 keep their authored simulation; older optional-mode exports remain available, with no silent tuning migration.
 
-Local automated exit met: 712 tests, 3,328 paired pure raids, 804 frame-rate comparison raids and 2,431 native waves/raids, including 271 preparation reloads, 49 combat interruptions and 67 terminal reloads. Legal success/control policies, resource curves, four viewports/both motion settings, bounded reports, actual older-version export preservation, deterministic art exports and a byte-identical independent rebuild are retained in the [validation record](playtest-notes/2026-11-19-cellar-decisions.md). The tested v3 artifact is active at the primary local preview after verified rollback/reactivation. [PR #79](https://github.com/utrost/Accidental-Overlord/pull/79) carries the implementation and proof. Human enjoyment, pacing and phone/public exits remain below.
+Local automated exit met: 712 tests, 3,328 paired pure raids, 804 frame-rate comparison raids and 2,431 native waves/raids, including 271 preparation reloads, 49 combat interruptions and 67 terminal reloads. Legal success/control policies, resource curves, four viewports/both motion settings, bounded reports, actual older-version export preservation, deterministic art exports and a byte-identical independent rebuild are retained in the [validation record](playtest-notes/2026-11-19-cellar-decisions.md). That tested v3 artifact remains retained; the tactical follow-up below now owns the primary preview. [PR #79](https://github.com/utrost/Accidental-Overlord/pull/79) carries the implementation and proof. Human enjoyment, pacing and phone/public exits remain below.
 
-## 6. Obtain unavailable player/device evidence
+## 6. Retain tactical clarity and viewing controls
+
+[PR #80](https://github.com/utrost/Accidental-Overlord/pull/80) adds role-filtered routes/clean map, first-gap inspection, bounded readable annotations and unobstructed Fit framing; a maintenance board with confirmed atomic paid trap rearming; pause and retained per-run 1×/2× combat viewing; and focused battle reports with recent history, truthful paused state and result returns. Preparation stays at normal time. New runs/reset/restore start at 1×. Existing authored scenarios, tuning and compatible v3 checkpoints remain unchanged. [Control contract](tactical-cellar.md).
+
+Local automated exit met: 739 tests, eight release-tool tests, 748 paired pure raids/123 restorations and 614 completed native waves/raids, including all 23 legacy strategies at both speeds, all short-contract controls, the spatial styles, a 200-raid Restless run and a complete real-clock 2× run. Both motion settings cover four viewports. The byte-identical independent rebuild and actual warm-profile upgrade/rollback/reactivation leave the tested artifact active at the primary local preview. [Source-pinned validation](playtest-notes/2026-11-19-tactical-cellar.md). Preserve these exits when modifying timing, costs, checkpoint state or renderer ownership. Human/device exits remain below.
+
+## 7. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 7. Release only after separate deployment authorization
+## 8. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

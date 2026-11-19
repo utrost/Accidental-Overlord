@@ -12,6 +12,7 @@ export type ModalView = {
   buttonLabel: string;
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
   actions?: { id: string; label: string; description?: string; disabled?: boolean }[];
+  navigation?: { id: string; label: string; selected?: boolean }[];
   inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean; multiline?:boolean }[];
   selects?: { id: string; label: string; value: string; options: { value: string; label: string; description?: string }[] }[];
   submitAction?: string;
@@ -56,6 +57,18 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   subtitle.className = 'game-modal-subtitle';
   subtitle.textContent = view.subtitle;
   card.append(title, subtitle);
+  if (view.navigation?.length) {
+    const navigation = document.createElement('nav'); navigation.className = 'game-modal-navigation';
+    navigation.setAttribute('aria-label', `${view.title} navigation`);
+    for (const item of view.navigation) {
+      const button = document.createElement('button'); button.type = 'button'; button.textContent = item.label;
+      button.dataset.actionId = item.id;
+      if(item.selected!==undefined)button.setAttribute('aria-pressed', String(item.selected));
+      button.addEventListener('click', event => { event.stopPropagation(); onAction?.(item.id); });
+      navigation.append(button);
+    }
+    card.append(navigation);
+  }
   if (view.illustration) {
     const illustration = document.createElement('img'); illustration.className = 'game-modal-illustration';
     illustration.src = resolvePublicAssetPath(view.illustration.path); illustration.alt = view.illustration.alt;
@@ -159,6 +172,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   // activate the scene after the focused DOM button has dismissed its modal.
   const onKeyDown = (event: KeyboardEvent) => {
     event.stopPropagation();
+    if(event.key==='Escape'&&view.closeLabel){event.preventDefault();onActivate();return;}
     if (event.target instanceof HTMLInputElement && event.key==='Enter' && view.submitAction) {
       event.preventDefault();onAction?.(view.submitAction);return;
     }

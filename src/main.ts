@@ -1,7 +1,12 @@
 import { ruralNote, milestoneIllustration } from './ui/ruralPersonality';
 import { survivalContracts, isSurvivalContract, type SurvivalContractId } from './content/survivalContracts';
 import { payOrdinanceExemption } from './simulation/villagePressure';
-import { createBattleReportView } from './ui/battleReportView';
+import { createBattleReportView, battleReportFilters, type BattleReportFilter } from './ui/battleReportView';
+import { createMaintenanceView } from './ui/maintenanceView';
+import { rearmAllTraps } from './simulation/maintenance';
+import { createTacticalView, isTacticalLens } from './ui/tacticalView';
+import { createCombatTimeView } from './ui/combatTimeView';
+import { advancePlaybackToTime } from './phaser/playbackClock';
 import { applyDefenderManagement } from './simulation/defenderManagement';
 import { createDefenderManagementView } from './ui/defenderManagementView';
 import { createSurvivalRoleLesson } from './ui/survivalRoleLesson';
@@ -30,7 +35,7 @@ import { trapDefinitions } from './content/traps';
 import { screenToTile as isoScreenToTile, tileToScreen as isoTileToScreen, type IsoConfig } from './iso/coordinates';
 import { createDogfoodScenarioState, resolveDogfoodScenarioId, type DogfoodScenarioId } from './simulation/dogfoodScenarios';
 import { getMission, playableMissionDefinitions, resolveRunUnlockedActions, type MissionDefinition, type MissionUnlockedAction } from './simulation/missions';
-import { advanceRuntimeToTime, createRuntimeClock, runtimeOptionsForMission, spawnRuntimeHero, startRuntimeWave } from './simulation/runtime';
+import { createRuntimeClock, runtimeOptionsForMission, spawnRuntimeHero, startRuntimeWave } from './simulation/runtime';
 import type { SimEvent } from './simulation/events';
 import type { GameState } from './simulation/state';
 import { resolveAudioCue, type AudioCue, type AudioSettings } from './phaser/audioPresenter';
@@ -82,6 +87,7 @@ import './style.css';
 const TILE_W = 58;
 const TILE_H = 30;
 const ACTIVE_MISSION_ID = 'root-cellar-allegedly';
+const OVERVIEW_HINT = 'Overview: inspect a tile or open PLAN for route and maintenance details.';
 
 class GameScene extends Phaser.Scene {
   private dungeon!: DungeonRenderer;
@@ -210,7 +216,7 @@ class GameScene extends Phaser.Scene {
       this.zoomAt(pointer.x, pointer.y, nextCameraZoomFromWheel(this.cameras.main.zoom, dy,this.cameraMinimumZoom()));
     });
     for (const eventName of keyboardActionEvents) {
-      this.input.keyboard?.on(eventName, (event: KeyboardEvent) => this.applyKeyboardAction(eventName, event.timeStamp));
+      this.input.keyboard?.on(eventName, (event: KeyboardEvent) => this.applyKeyboardAction(eventName, event.timeStamp,event.repeat));
     }
     this.relayoutViewport();
     const onResize = () => this.relayoutViewport(true);
@@ -260,15 +266,18 @@ class GameScene extends Phaser.Scene {
   update(timeMs: number) {
     this.synchronizeRunAt(timeMs);
     this.updateCameraFollow();
+    this.dungeon.refreshAnnotations();
   }
 
   private synchronizeRunAt(timeMs: number, beforeInput = false) {
     const state = this.toSimulationState();
-    const events = advanceRuntimeToTime(state, this.runtimeClock, timeMs, runtimeOptionsForMission(this.currentMission()), beforeInput);
+    const events = advancePlaybackToTime(state, this.runtimeClock, timeMs, this.interaction.playback, runtimeOptionsForMission(this.currentMission()), beforeInput);
+    if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.interaction.playback.paused=false;
+    this.tweens.timeScale=this.interaction.playback.paused?0:this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;
 
     this.applySimulationEvents(events);
     if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.saveSurvivalCheckpoint();
-    this.entities.sync(this.interaction.focusedTile);
+    this.entities.sync(this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);
     this.dungeon.syncBeds();
     if (this.interaction.mode === 'inspect' && this.interaction.focusedTile && !this.interaction.titleOverlayVisible) {
       const tile = this.interaction.focusedTile;
@@ -352,9 +361,9 @@ class GameScene extends Phaser.Scene {
     if (placementMode) this.executePlayerPlacementCommand(placementMode, tile);
   }
 
-  private applyKeyboardAction(eventName: string, timeMs = performance.now()) {
+  private applyKeyboardAction(eventName: string, timeMs = performance.now(), repeat = false) {
     this.synchronizeRunAt(this.inputTime(timeMs), true);
-    const action = getKeyboardAction(eventName);
+    const action = getKeyboardAction(eventName,repeat);
     if (this.interaction.titleOverlayVisible) {
       // HTML modals own their activation. A native select can temporarily leave
       // focus on BODY; a scene shortcut must not activate the card underneath.
@@ -364,6 +373,8 @@ class GameScene extends Phaser.Scene {
     else if (action.type === 'spawn-hero') this.spawnHero();
     else if (action.type === 'show-objectives') this.showLessonGoal();
     else if (action.type === 'show-camera') this.showCameraControls();
+    else if (action.type === 'toggle-pause') this.toggleCombatPause();
+    else if (action.type === 'show-time') this.showCombatTime();
     else if (action.type === 'toggle-audio') this.toggleAudio();
     else if (action.type === 'zoom-in') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom + 0.1);
     else if (action.type === 'zoom-out') this.zoomAt(this.cameras.main.x + this.cameras.main.width / 2, this.cameras.main.y + this.cameras.main.height / 2, this.cameras.main.zoom - 0.1);
@@ -488,6 +499,8 @@ class GameScene extends Phaser.Scene {
   }
 
   private requestStartWave() {
+    if(this.state.phase==='wave-active'){this.toggleCombatPause();return;}
+    if(this.state.phase==='game-over'||this.state.phase==='run-won'){this.showTitleOverlay('reset');return;}
     if (needsSurvivalChoice(this.state)) {this.showSurvivalChoice();return;}
     if(this.state.survival&&!this.state.survival.taughtRoles.includes('priest')&&createSurvivalRaidPlan(this.state).heroKinds.includes('priest')){this.showSurvivalRoleLesson('priest');return;}
     this.interaction.resetConfirmationPending = false;
@@ -549,6 +562,8 @@ class GameScene extends Phaser.Scene {
     this.saveSurvivalCheckpoint();
     const plan = startRuntimeWave(state, this.runtimeClock, this.currentMission());
     if (!plan) return;
+    this.interaction.playback.paused=false;
+    this.updateTouchButtons();
     this.redrawTiles();
     this.playAudioCue(resolveAudioCue({ type: 'action', action: 'wave-start' }, this.audioSettings));
     const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
@@ -612,7 +627,7 @@ class GameScene extends Phaser.Scene {
       } else if (event.type === 'creature-healed') {
         this.entities.act(event.healerId,'mend');
         this.entities.showAlert(event.at.row,event.at.col,`+${event.amount} HP`);
-        this.state.message=`Fungus Tender healed ${event.amount} HP; ${event.remaining}/6 healing left this raid.`;
+        this.state.message=`Fungus Tender healed ${event.amount} HP; ${event.remaining} healing HP left this raid.`;
       } else if (event.type === 'hero-spawned') {
         const hero = this.state.heroes.find(candidate => candidate.id === event.heroId);
         if (hero) this.entities.createHeroPresentation(hero);
@@ -710,19 +725,23 @@ class GameScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     const framing = this.interaction.cameraMode === 'overview'
-      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom,this.cameraMinimumZoom())
+      ? createDungeonFraming(this.state.tiles, layout.map, layout.defaultZoom,.15,{top:this.scale.width<356?76:56})
       : createStartFraming(this.state, layout.defaultZoom,layout.map);
     camera.setZoom(framing.zoom);
     camera.centerOn(framing.center.x, framing.center.y);
   }
 
-  private fitCamera() {
+  private fitCamera(hideHint = true) {
     this.interaction.cameraMode = 'overview';
+    this.interaction.focusedTile=undefined;
+    if(hideHint)this.state.message=OVERVIEW_HINT;
     this.configureCamera();
+    this.dungeon.focusGraphics.clear();
+    this.updateHud();
   }
 
   private updateCameraFollow() {
-    if (this.interaction.cameraMode !== 'follow' || this.state.phase !== 'wave-active' || !this.state.heroes.length || this.interaction.titleOverlayVisible || this.input.manager.pointers.some(pointer=>pointer.isDown)) return;
+    if (this.interaction.cameraMode !== 'follow' || this.interaction.playback.paused || this.state.phase !== 'wave-active' || !this.state.heroes.length || this.interaction.titleOverlayVisible || this.input.manager.pointers.some(pointer=>pointer.isDown)) return;
     const target = chooseCameraFocus(this.state, this.interaction.cameraFocusId);
     if (!target) return;
     this.interaction.cameraFocusId = target.id;
@@ -741,7 +760,7 @@ class GameScene extends Phaser.Scene {
     this.presentModal({ kind:'view',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
         this.reducedMotion ? 'Reduced motion: Focus fight recenters once without automatic movement.' : 'Follow fight is optional. Pan, zoom, inspection taps or choosing a construction tool stops following so the camera stays under your control.'],
-      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'}] });
+      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'}] });
   }
 
   private relayoutViewport(preserveCamera = false) {
@@ -803,7 +822,17 @@ class GameScene extends Phaser.Scene {
   }
 
   private cameraMinimumZoom() {
-    return this.state.tiles.length > 20 || this.state.tiles[0].length > 20 ? 0.15 : 0.55;
+    if(this.state.tiles.length>20||this.state.tiles[0].length>20)return .15;
+    const layout=createViewportLayout(this.scale.width,this.scale.height);
+    return Math.min(.55,createDungeonFraming(this.state.tiles,layout.map,layout.defaultZoom,.15,{top:this.scale.width<356?76:56}).zoom);
+  }
+
+  private isCompactSurvey() {
+    return this.isCompact()&&(this.interaction.mode==='inspect'||this.interaction.mode==='pan'||this.interaction.cameraMode==='overview');
+  }
+
+  private showMapNotice() {
+    return this.state.message!==OVERVIEW_HINT||Boolean(this.interaction.focusedTile)||this.interaction.waveStartConfirmationPending||this.interaction.resetConfirmationPending;
   }
 
   private zoomAt(screenX: number, screenY: number, zoom: number) {
@@ -816,7 +845,7 @@ class GameScene extends Phaser.Scene {
   private updateHud() {
     const compact = this.isCompact();
     const state = this.toSimulationState();
-    this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact);
+    this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact,this.interaction.playback);
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
       : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact, state }) : this.state.message;
@@ -826,6 +855,7 @@ class GameScene extends Phaser.Scene {
     this.banner.setText(compact && bannerLines.length > limit
       ? [...bannerLines.slice(0, limit - 1), `${bannerLines[limit - 1].replace(/\s*\S+\s*$/, '').trimEnd()}…`].join('\n')
       : bannerText);
+    this.banner.setVisible(!this.interaction.titleOverlayVisible&&this.showMapNotice());
     this.commandLegend.setText(compact ? '' : createCommandLegendLines({ audioSettings: this.audioSettings }).map((line,index)=>index===0&&this.state.survival?`${line.replace('HERO H   ','')}   FUNGUS U   GOOSE J`:line));
     this.commandLegend.setVisible(!compact && !this.interaction.titleOverlayVisible);
     this.commandLegend.setY(this.scale.height - this.commandLegend.height - 10);
@@ -840,18 +870,17 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setY(this.banner.y + (this.banner.text ? this.banner.height + (compact ? 8 : 12) : 0));
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
-    this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible);
+    this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible&&!this.isCompactSurvey());
     this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),createViewportLayout(this.scale.width,this.scale.height).sidebar?0:Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes,{box:boxPoint(this.state),entries:boardForState(this.state).entries});
     for (const button of this.touchButtons) {
       const id = button.getData('controlId');
       const pending = id === 'wave' && this.interaction.waveStartConfirmationPending || id === 'reset' && this.interaction.resetConfirmationPending;
-      const disabled = id === 'wave' && state.phase !== 'preparing' && state.phase !== 'wave-complete';
-      button.setData('interfaceState', pending ? 'pending' : disabled ? 'disabled' : button.getData('interfaceSelected') ? 'selected' : 'default');
-      if (button.input) button.input.enabled = !disabled;
+      if(id==='wave'){const label=state.phase==='wave-active'?this.interaction.playback.paused?'RESUME':'PAUSE':state.phase==='run-won'||state.phase==='game-over'?'RESULTS':'WAVE';button.setText(label).setFontSize(label.length>5?10:12);}
+      button.setData('interfaceState', pending ? 'pending' : id==='wave'&&this.interaction.playback.paused ? 'selected' : button.getData('interfaceSelected') ? 'selected' : 'default');
     }
     this.banner.setData('interfaceState', this.interaction.waveStartConfirmationPending || this.interaction.resetConfirmationPending ? 'pending' : 'default');
     this.touchHelper?.setText(this.interaction.resetConfirmationPending ? 'CONFIRM RESET · Tap RESET again to discard this cellar.'
-      : this.interaction.waveStartConfirmationPending ? 'CONFIRM WAVE · Tap WAVE again to welcome the visitors.' : this.touchHelper.getData('helperText'));
+      : this.interaction.waveStartConfirmationPending ? 'CONFIRM WAVE · Tap WAVE again to welcome the visitors.' : this.interaction.playback.paused ? 'COMBAT PAUSED · Inspect or build, then tap RESUME. INFO → TIME sets the speed.' : this.touchHelper.getData('helperText'));
     this.interfaceChrome.render();
   }
 
@@ -953,6 +982,7 @@ class GameScene extends Phaser.Scene {
         else if (action.type === 'goal') this.showLessonGoal();
         else if(action.type==='posts'){this.showDefenderPosts();return;}
         else if (action.type === 'view') this.showCameraControls();
+        else if (action.type === 'time') this.showCombatTime();
       });
       this.touchButtons.push(button);
     });
@@ -993,10 +1023,46 @@ class GameScene extends Phaser.Scene {
     this.presentModal({ ...view, kind: this.state.phase === 'run-won' || this.state.phase === 'game-over' ? 'result' : 'selector' });
   }
 
-  private showBattleReport() {
+  private showBattleReport(filter: BattleReportFilter = 'overview') {
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal(createBattleReportView(this.state));
+    this.presentModal(createBattleReportView(this.state,filter,{paused:this.interaction.playback.paused}));
+  }
+
+  private showMaintenance(feedback?: string, confirm = false) {
+    cancelRunConfirmations(this.interaction);this.clearTitleOverlay();
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createMaintenanceView(this.state,this.currentUnlockedActions()??[],feedback,confirm));
+  }
+
+  private showTacticalMap() {
+    const mission=this.currentMission();if(!mission)return;
+    cancelRunConfirmations(this.interaction);this.clearTitleOverlay();this.setMode('inspect');
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createTacticalView(this.state,mission,this.interaction.tacticalLens));
+  }
+
+  private focusCellarTile(row: number, col: number) {
+    if(!this.inBounds(row,col))return;
+    this.clearTitleOverlay();this.setMode('inspect');this.interaction.focusedTile=undefined;
+    const p=this.tileToScreen(row,col);this.cameras.main.centerOn(p.x,p.y-20);
+    this.focusTile({row,col});this.redrawTiles();this.updateHud();
+  }
+
+  private toggleCombatPause() {
+    cancelRunConfirmations(this.interaction);
+    if(this.state.phase!=='wave-active'){this.state.message='Combat pause is available during a wave. INFO → TIME sets the next battle speed.';this.updateHud();return;}
+    this.interaction.playback.paused=!this.interaction.playback.paused;
+    this.tweens.timeScale=this.interaction.playback.paused?0:this.interaction.playback.battleSpeed;
+    this.state.message=this.interaction.playback.paused?'Combat paused. Inspect, pan or build; tap RESUME or press K / SPACE when ready.':`Combat resumed at ${this.interaction.playback.battleSpeed}×.`;
+    this.updateHud();
+  }
+
+  private showCombatTime() {
+    cancelRunConfirmations(this.interaction);
+    if(this.state.phase==='wave-active'){this.interaction.playback.paused=true;this.tweens.timeScale=0;}
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createCombatTimeView(this.state,this.interaction.playback));
   }
 
   private showLessonGoal(feedback?: string) {
@@ -1021,9 +1087,17 @@ class GameScene extends Phaser.Scene {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
         if(id==='battle:report'){this.showBattleReport();return;}
+        if(id.startsWith('battle:filter:')){const filter=id.slice(14);if(battleReportFilters.includes(filter as BattleReportFilter))this.showBattleReport(filter as BattleReportFilter);return;}
         if(id==='battle:results'){this.showTitleOverlay('reset');return;}
         if(id==='battle:planning'){this.showLessonGoal();return;}
-        if(id.startsWith('battle:focus:')){const [, ,row,col]=id.split(':');this.clearTitleOverlay();this.setMode('inspect');this.interaction.focusedTile={row:Number(row),col:Number(col)};const p=this.tileToScreen(Number(row),Number(col));this.cameras.main.centerOn(p.x,p.y);this.redrawTiles();this.updateHud();return;}
+        if(id.startsWith('battle:focus:')||id.startsWith('cellar:focus:')){const [, ,row,col]=id.split(':');this.focusCellarTile(Number(row),Number(col));return;}
+        if(id==='show-routes'){this.showTacticalMap();return;}
+        if(id.startsWith('tactical:')){const lens=id.slice(9);if(isTacticalLens(lens)){this.interaction.tacticalLens=lens;this.showTacticalMap();}return;}
+        if(id==='maintenance:open'){this.showMaintenance();return;}
+        if(id==='maintenance:review'){this.showMaintenance(undefined,true);return;}
+        if(id.startsWith('maintenance:confirm:')){const r=rearmAllTraps(this.state,id.slice(20),this.currentUnlockedActions()??[]);this.state.message=r.message;if(r.ok){this.redrawTiles();this.saveSurvivalCheckpoint();}this.showMaintenance(r.message);return;}
+        if(id==='time:open'){this.showCombatTime();return;}
+        if(id==='time:1'||id==='time:2'){this.interaction.playback={paused:false,battleSpeed:id==='time:2'?2:1};this.tweens.timeScale=this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;this.clearTitleOverlay();this.state.message=`Combat set to ${this.interaction.playback.battleSpeed}×. Preparation uses normal time.`;this.updateHud();return;}
         if(id==='survival:incidents') {this.showIncidentSelector();return;}
         if(id==='survival:setup') {this.showSurvivalSetup();return;}
         if(id==='survival:start') {
@@ -1051,7 +1125,7 @@ class GameScene extends Phaser.Scene {
         if(id==='survival:respond'){const r=respondToWorldEvent(this.state);this.state.message=r.message;if(r.ok)this.saveSurvivalCheckpoint();this.showLessonGoal(r.message);return;}
         if(id==='survival:expand'){this.showExpansion();return;}
         if(id.startsWith('sector:preview:')){this.showExpansion(id.slice(15));return;}
-        if(id.startsWith('sector:confirm:')){const r=expandCellar(this.state,id.slice(15));this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.redrawTiles();this.fitCamera();this.saveSurvivalCheckpoint();}this.updateHud();return;}
+        if(id.startsWith('sector:confirm:')){const r=expandCellar(this.state,id.slice(15));this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.redrawTiles();this.fitCamera(false);this.saveSurvivalCheckpoint();}this.updateHud();return;}
         if(id==='survival:posts'){this.showDefenderPosts();return;}
         if(id.startsWith('defender:select:')){this.showDefenderPosts(id.slice(16));return;}
         if(id.startsWith('defender:repost:')){const [, ,creatureId,row,col]=id.split(':');const r=applyDefenderManagement(this.state,{type:'repost',id:creatureId,to:{row:Number(row),col:Number(col)}});this.refreshDefenderPresentation();this.saveSurvivalCheckpoint();this.showDefenderPosts(creatureId,r.message);return;}
@@ -1070,8 +1144,7 @@ class GameScene extends Phaser.Scene {
           this.showLessonGoal();this.redrawTiles();this.updateHud();return;
         }
         this.clearTitleOverlay();
-        if (id === 'show-routes') this.setMode('inspect');
-        else if (id === 'camera:fit') this.fitCamera();
+        if (id === 'camera:fit') this.fitCamera();
         else if (id.startsWith('camera:')) {
           this.setMode('inspect');
           const target=id==='camera:entry'?previewEntry(this.state):id==='camera:box'?boxPoint(this.state):chooseCameraFocus(this.state) ?? primaryEntry(this.state);
@@ -1197,8 +1270,8 @@ class GameScene extends Phaser.Scene {
   private setBackgroundHudVisible(visible: boolean) {
     this.worldTools?.setVisible(visible);
     this.hud?.setVisible(visible);
-    this.banner?.setVisible(visible);
-    this.dialogue?.setVisible(visible && Boolean(this.dialogue.text));
+    this.banner?.setVisible(visible&&this.showMapNotice());
+    this.dialogue?.setVisible(visible && Boolean(this.dialogue.text)&&!this.isCompactSurvey());
     this.commandLegend?.setVisible(visible && !this.isCompact());
     this.touchButtons.forEach(button => button.setVisible(visible));
     this.touchHelper?.setVisible(visible);
@@ -1276,5 +1349,5 @@ installInterfaceTheme(document.documentElement);
 const game = new Phaser.Game(config);
 game.events.once(Phaser.Core.Events.READY, () => {
   game.canvas.tabIndex = 0;
-  game.canvas.setAttribute('aria-label', 'Accidental Overlord cellar. D dig, R rat, I inspect, O planning, F view, M audio, Space confirm wave, C confirm reset.');
+  game.canvas.setAttribute('aria-label', 'Accidental Overlord cellar. D dig, R rat, I inspect, O planning, F view, E combat time, K pause, M audio, Space confirm wave or pause combat, C confirm reset.');
 });

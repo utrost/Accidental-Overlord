@@ -4,6 +4,7 @@ import { createViewportLayout } from '../ui/viewportLayout';
 import { createDungeonFraming, createStartFraming } from './dungeonFraming';
 import { tileToScreen } from '../iso/coordinates';
 import { HERO_ENTRY } from '../gameLogic';
+import { createSurvivalRun } from '../simulation/survivalRun';
 
 describe('initial dungeon framing', () => {
   it.each([[320,568],[390,844],[844,390],[1440,900]])('close start keeps the entry clear of map controls at %sx%s',(width,height)=>{
@@ -27,6 +28,17 @@ describe('initial dungeon framing', () => {
       expect(viewport.map.height / 2 + (bounds.bottom - center.y) * zoom).toBeLessThanOrEqual(viewport.map.height - 5);
     }
   });
+});
+
+it.each([[320,568],[390,844],[844,390],[1440,900]])('keeps the optional cellar and its props below the fixed map tools at %sx%s',(width,height)=>{
+  const viewport=createViewportLayout(width,height);
+  const state=createSurvivalRun('seed-0');
+  const frame=createDungeonFraming(state.tiles,viewport.map,viewport.defaultZoom,.15,{top:56});
+  const top=viewport.map.height/2+(frame.bounds.top-frame.center.y)*frame.zoom;
+  const bottom=viewport.map.height/2+(frame.bounds.bottom-frame.center.y)*frame.zoom;
+  expect(top).toBeGreaterThanOrEqual(60);
+  expect(bottom).toBeLessThanOrEqual(viewport.map.height-5);
+  expect((frame.bounds.right-frame.bounds.left)*frame.zoom).toBeLessThanOrEqual(viewport.map.width-20);
 });
 
 describe('expanded-cellar overview',()=>{

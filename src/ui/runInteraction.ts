@@ -2,10 +2,14 @@ import { createTouchMapGesture, type TouchMapGesture } from './touchMapGesture';
 import type { GridPoint } from '../gameLogic';
 import type { Mode, MobileCommandCategory } from './modeView';
 import type { TitleOverlayAction } from './titleView';
+import type { TacticalLens } from './tacticalView';
+import { createCombatPlayback, type CombatPlayback } from '../phaser/playbackClock';
 
 export type RunInteractionState = {
   cameraMode: 'start' | 'overview' | 'follow' | 'manual';
   cameraFocusId?: string;
+  tacticalLens: TacticalLens;
+  playback: CombatPlayback;
   mode: Mode;
   activeTouchCategory: MobileCommandCategory;
   focusedTile?: GridPoint;
@@ -28,6 +32,8 @@ export type RunInteractionState = {
 export function createRunInteractionState(): RunInteractionState {
   return {
     cameraMode: 'start',
+    tacticalLens: 'all',
+    playback: createCombatPlayback(),
     mode: 'dig', activeTouchCategory: 'build', lastDugKey: '',
     waveStartConfirmationPending: false, resetConfirmationPending: false,
     postWaveDialogueCollapsed: false, postWaveDialogueKey: '',
