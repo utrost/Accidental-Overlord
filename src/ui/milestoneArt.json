@@ -1,0 +1,17 @@
+{
+  "repairs": {
+    "source": "milestone-repairs-v1.png",
+    "path": "assets/milestones/repairs-v1.webp",
+    "alt": "Jan repairs the cellar flooring while Goose supervises beside a turnip crate."
+  },
+  "paperwork": {
+    "source": "milestone-paperwork-v1.png",
+    "path": "assets/milestones/paperwork-v1.webp",
+    "alt": "Jan studies an absurdly long village form while Goose claims the stamp."
+  },
+  "turnips": {
+    "source": "milestone-turnips-v1.png",
+    "path": "assets/milestones/turnips-v1.webp",
+    "alt": "Jan enjoys a quiet mug beside intact turnips, a resting rat and Goose."
+  }
+}

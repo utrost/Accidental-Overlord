@@ -69,7 +69,9 @@ def main():
    if a.run_index is not None and index!=a.run_index:continue
    tag=f"{index:02d}-{replay['seed']}-{replay['approach']}";ids={};actual=[];recoveries=[];interruptions=[];timings=[]
    if not exists('[data-action-id="survival:setup"]'):plan()
-   dom('[data-action-id="survival:setup"]');el=b.element('#survival-seed');b.call('/element/'+el[smoke.ELEMENT]+'/clear',{});b.call('/element/'+el[smoke.ELEMENT]+'/value',{'text':replay['seed']});dom('[data-action-id="survival:start"]')
+   dom('[data-action-id="survival:setup"]');el=b.element('#survival-seed');b.call('/element/'+el[smoke.ELEMENT]+'/clear',{});b.call('/element/'+el[smoke.ELEMENT]+'/value',{'text':replay['seed']});
+   if exists('#survival-contract'):dom('#survival-contract option[value="'+replay.get('contract','standard')+'"]')
+   dom('[data-action-id="survival:start"]')
    if exists('[data-action-id="survival:new-confirmed"]'):dom('[data-action-id="survival:new-confirmed"]')
    assert b.js('return [s.state.phase,s.state.wave,s.state.survival.seed]')==['preparing',0,replay['seed']]
    b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=0;window.proofSlowed=0')
@@ -82,12 +84,12 @@ def main():
      dom('[data-action-id="upgrade:'+action['upgrade']+'"]');return
     if 'world' in action:
      what=action['world']
-     if what=='continue':dom('[data-action-id="survival:continue"]');return
+     if what in ['continue','restless']:dom('[data-action-id="survival:continue'+('-restless' if what=='restless' else '')+'"]');return
      if what=='retire':
       if exists('.game-modal') and not exists('[data-action-id="survival:retire"]'):dom('.game-modal button')
       plan();dom('[data-action-id="survival:retire"]');return
      plan()
-     if what=='respond':dom('[data-action-id="survival:respond"]');dom('.game-modal button');return
+     if what in ['respond','exemption']:dom('[data-action-id="survival:'+what+'"]');dom('.game-modal button');return
      dom('[data-action-id="survival:expand"]');dom('[data-action-id="sector:preview:'+what+'"]');dom('[data-action-id="sector:confirm:'+what+'"]');return
     if 'management' in action:
      c=action['management'];identity=ids.get(c['id'],c['id'])
@@ -105,11 +107,11 @@ def main():
     if a.recover_every and wave>1 and (wave-1)%a.recover_every==0:
      assert not b.js('return proofErrors'),b.js('return proofErrors')
      saved=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert saved
-     before=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})')
+     before=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})')
      healed=b.js('return window.proofHealed');slowed=b.js('return window.proofSlowed')
      b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
      b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',healed,slowed)
-     after=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})');assert after==before,(before,after)
+     after=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})');assert after==before,(before,after)
      assert b.js('return [s.interaction.mode,s.interaction.waveStartConfirmationPending,s.interaction.resetConfirmationPending]')==['dig',False,False]
      recoveries.append(wave-1)
     for action in [x for x in replay['actions'] if x['wave']==wave-1]:perform(action)
@@ -157,6 +159,7 @@ def main():
      assert done,'Active raid exceeded 600 simulated seconds'
     timings.append(time.monotonic()-start)
     result=b.js('return {wave:s.state.wave,heartHp:s.state.heartHp,...s.state.resources,creatures:s.state.creatures.length,elapsedTicks:s.runtimeClock.elapsedTicks,party:s.state.survival.committedRaid.heroKinds,offers:[...s.state.survival.pendingOffers],entry:s.state.survival.committedRaid.entryId,event:s.state.survival.committedRaid.eventId,healed:window.proofHealed,slowed:window.proofSlowed}')
+    if 'boxDamage' in expected:result.update(b.js('return {boxDamage:s.state.battleLedger.report.boxBefore-s.state.heartHp,defenderLosses:s.state.battleLedger.report.defenses.filter(d=>d.lost).length}'))
     (out/'last-native-raid.json').write_text(json.dumps({'case':tag,'expected':expected,'actual':result},indent=2)+'\n')
     assert result==expected,(tag,expected,result);actual.append(result)
     m=memory();assert m['children']<=10000 and m['motion']==m['actors'] and m['owned']<=m['actors']*4+24 and m['effects']<=12 and m['textures']<=1024 and m['keyboard']==base_keyboard,m
@@ -164,6 +167,8 @@ def main():
     if wave in [3,12,30,100,200]:capture(f'{tag}-raid-{wave}.png')
     if wave%10==0:print('RAID',tag,wave,'HP',result['heartHp'],'objects',m['children'],flush=True)
    for action in [x for x in replay['actions'] if x['wave']==replay['raids'][-1]['wave']]:perform(action)
+   if 'battleLedger' in replay:assert b.js('return s.state.battleLedger')==replay['battleLedger'],('battle ledger mismatch',tag)
+   assert b.js('return s.state.survival.contract')==replay.get('contract','standard')
    assert b.js('return s.state.phase')==replay['finalPhase'];capture(f'{tag}-result.png')
    if a.restore_results:
     checkpoint=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert checkpoint

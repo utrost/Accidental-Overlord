@@ -11,7 +11,7 @@ import type { GameCommand, SimEvent } from './events';
 import type { CreatureKind, CreatureState, EntityId, GameState } from './state';
 import { chooseAssignableGuardZone } from './guardZoneAssignment';
 import { DOOR_MATERIAL_COST, SEAL_MATERIAL_COST, describePlacementCommandFailure, type PlacementCommand, type PlacementFailureReason, validatePlacement } from './placement';
-import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap } from './effectiveRules';
+import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveDigMaterials } from './effectiveRules';
 
 export type CommandOptions = {
   entityId?: EntityId;
@@ -50,7 +50,8 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
 
   if (command.type === 'dig') {
     digTile(state.tiles, state.resources, command.row, command.col);
-    return success(`Dug rock into corridor. -1 Loot, +2 Materials, +1 Rumor.`);
+    state.resources.materials -= 2 - effectiveDigMaterials(state);
+    return success(`Dug rock into corridor. -1 Loot, +${effectiveDigMaterials(state)} ${effectiveDigMaterials(state)===1?'Material':'Materials'}, +1 Rumor.`);
   }
 
   if (command.type === 'seal') {

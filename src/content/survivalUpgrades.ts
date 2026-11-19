@@ -1,5 +1,5 @@
 /** Content and rule version: bump when seeded outcomes or offer meanings change. */
-export const SURVIVAL_CONTENT_VERSION = 'rumor-economy-v2';
+export const SURVIVAL_CONTENT_VERSION = 'rumor-economy-v3';
 export type SurvivalUpgradeEffects = {
   trapDamage?: number;
   trapMaterialCost?: number;
@@ -14,6 +14,10 @@ export type SurvivalUpgradeEffects = {
   lootGrant?: number;
   materialsGrant?: number;
   rumorGrant?: number;
+  trapMaterialRefund?: number;
+  isolatedGuardDamage?: number;
+  fungusBudget?: number;
+  fungusLairRange?: number;
 };
 type UpgradeDefinition = {
   label: string;
@@ -32,6 +36,24 @@ const delivery = { materialsGrant: 4, rumorGrant: 4 } as const;
 const change = { lootGrant: 1, materialsGrant: 1, rumorGrant: 2 } as const;
 
 export const survivalUpgradeDefinitions = {
+  'reclamation-club': {
+    label: 'Reclamation club',
+    effects: { trapMaterialRefund: 1, trapDamage: -1 },
+    description: 'A trap that fires recovers 1 Material; disarmed traps recover nothing. Traps deal 1 less damage (minimum 1). Rearming is still paid and manual.',
+    repeatable: false,
+  },
+  'lone-watch': {
+    label: 'Lone watch',
+    effects: { isolatedGuardDamage: 2, capacity: -1 },
+    description: 'A Rat or Goblin inside its assigned Guard Zone deals +2 damage while no other defender is within 1 tile. Capacity falls by 1; existing occupants keep their beds.',
+    repeatable: false,
+  },
+  'spore-network': {
+    label: 'Spore network',
+    effects: { fungusBudget: 2, fungusLairRange: 3, defenderLootCost: 1 },
+    description: 'Fungus gains 2 healing HP per raid (8 total). It can also heal within 3 steps entirely through connected Lair tiles; ordinary open-path range stays 2. Each defender costs 1 extra Loot to hire.',
+    repeatable: false,
+  },
   'sharp-scrap': {
     label: 'Sharpened scrap',
     effects: sharp,
@@ -89,6 +111,9 @@ export const survivalUpgradeDefinitions = {
 } as const satisfies Record<string, UpgradeDefinition>;
 export type SurvivalUpgradeId = keyof typeof survivalUpgradeDefinitions;
 export const coreSurvivalUpgradeIds: SurvivalUpgradeId[] = [
+  'reclamation-club',
+  'lone-watch',
+  'spore-network',
   'sharp-scrap',
   'salvaged-springs',
   'stout-defenders',
@@ -97,3 +122,9 @@ export const coreSurvivalUpgradeIds: SurvivalUpgradeId[] = [
   'quiet-ledger',
 ];
 export const fallbackSurvivalUpgradeIds: SurvivalUpgradeId[] = ['village-credit', 'scrap-delivery', 'loose-change'];
+export function survivalUpgradeStyle(id: SurvivalUpgradeId): 'Traps' | 'Territory' | 'Support' | 'Economy' {
+  if (['sharp-scrap', 'salvaged-springs', 'reclamation-club'].includes(id)) return 'Traps';
+  if (['guarded-burrow', 'lone-watch'].includes(id)) return 'Territory';
+  if (['stout-defenders', 'dry-bedding', 'spore-network'].includes(id)) return 'Support';
+  return 'Economy';
+}

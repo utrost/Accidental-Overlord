@@ -71,21 +71,30 @@ Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to 
 
 PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. SHOW NEXT-WAVE ROUTES opens inspection. Coverage is guidance, not a guarantee that defenders survive. Missions 4–6 also offer one optional supply trade before wave one: compare its stated costs and pressure with the next-wave preview. Keep your stores if the trade does not suit your plan. [Full choice table](playability-pass.md).
 
-## Rumor Economy
+## Seeded contracts and longer sessions
 
-Choose RUMOR ECONOMY in the selector and enter a seed. Hold twelve raids and choose one permanent tradeoff after raids 3, 6 and 9. Review the cellar first if needed; WAVE reopens the same offers until you choose. Then confirm the next raid normally. PLAN / GOAL shows active upgrades, actual costs/party/routes and a copyable seed. RESET restarts that seed; results also offer another seed or incident. There is no save/resume.
+Choose RUMOR ECONOMY, enter a seed and choose a contract before START. Standard play holds 12 raids; Scrap shortage has 12 with scarce Materials and only one Material per dig; Small crew has 15 with six defenders maximum, including support; Split cellar has 18 with the eastern entrance open from raid one. The preview names the actual approaching party. Contracts finish at their stated count.
 
-MON → FUNGUS (desktop U) plants a stationary Tender on a Lair between raids for 4 Loot before modifiers. It heals living defenders along open paths within two tiles, at most 6 HP each raid, then waits for the next raid to refill. It cannot fight, heal itself/other Tenders, or heal between raids. Put melee defenders ahead of it; inspect its tile and `N/6 MEND` label. [Exact run and upgrade rules](rumor-economy.md).
+Choose one upgrade every three raids before the ending. Each offer shows its style, benefit, drawback and combined next-raid values. Review the cellar first if needed; the same offers remain, and WAVE waits for your choice. The sticky BACK control returns without choosing. RESET restarts the same seed and contract; reproduction also needs the same game version and decisions.
 
+After the standard twelve raids, finish or explicitly choose ordinary continuation or **Restless village**. Both allow retirement from PLAN and end by raid 240. Restless charges a surplus levy above 40 Loot / 24 Materials and announces changing three-raid conditions. PLAN and the normal WAVE confirmation show the terms. Prepare for the condition or pay the fixed exemption price; no automatic combat or debt is added.
 
-## Seeded survival and longer sessions
+MON → FUNGUS (U) plants a stationary Lair healer: six healing HP per raid within two open-path tiles. MON → GOOSE (J) stations a territorial defender with four brief slowing honks; put damaging defenders beside its crossing. Priest intruders heal their party up to six HP; put a defender beside them to interrupt healing. Inspect actual budgets, ranges and maximum HP: upgrades and Restless notices can modify them. Budgets refill at WAVE, not while waiting or reposting.
 
-Choose Rumor Economy and enter a seed. Hold twelve raids with upgrade choices after 3, 6 and 9, then finish or explicitly continue. Extended play offers another choice every three raids and retirement from PLAN, with a 240-raid session limit. No timer forces the next raid.
+Try different layouts with the new upgrades: Reclamation returns one Material when a trap fires, but lowers damage; Lone watch rewards an isolated Rat/Goblin inside its assigned Guard Zone, with fewer beds; Spore network increases healing and reaches three steps through connected Lairs, with higher hiring costs. Inspection shows active territory/network range. These are run-local choices, not permanent unlocks.
 
-MON → FUNGUS (U) plants a Lair healer with six healing HP per raid. MON → GOOSE (J) stations a territorial defender with four brief slowing honks; put damaging defenders beside its crossing. A Priest (P) heals its party up to six HP; put a defender beside it to interrupt healing. Inspect remaining budgets and open-path ranges.
+After raid 3, PLAN → EXPAND previews optional eastern storage or southern Lairs. Review costs and the new entrance before confirmation. Split cellar already starts with the east store. Defend each announced approach, guard inspection evidence, or decide whether a complaint is worth two Materials. Staying in the original cellar is legal in the standard contract.
 
-After raid 3, PLAN → EXPAND previews optional eastern storage or southern Lairs. Review costs and the new entrance before confirmation. The next-wave preview names the actual approach and special world response. Defend that approach, guard inspection evidence, or choose whether a complaint is worth two Materials. Staying in the original cellar is legal.
+To reuse beds and defenders, LOOK at an open destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Reposting works between raids and preserves HP/support; dismissal gives no refund. Fungus needs a Lair, and entries must stay clear.
 
-To reuse beds and defenders, LOOK at an open destination, then MON → POSTS or PLAN → MOVE / DISMISS DEFENDERS. Reposting works between raids and preserves HP/support; dismissal gives no refund. Fungus still needs a Lair, and entries must stay clear.
+## Understand the battle
 
-PLAN → SAVED RUN exposes selectable export text and validated import, plus explicit deletion. Keep an export before changing builds or browsers. Storage failure leaves a valid checkpoint available in this tab and preserves previous stored progress. See the [run and recovery contract](rumor-economy.md) for exact limits.
+Open PLAN → LAST BATTLE or BATTLE REPORT on a result card. Read who damaged the Box, which posts/traps contributed, who healed or honked, and which defenders were lost. Finishing blows and damage exclude overkill. Spatial bonuses, Lair-network healing and reclaimed Materials are counted when actually used. INSPECT links go to those recorded posts without spending.
+
+The economy summary covers WAVE through the battle ending. Paid preparation exemptions and building before WAVE are outside it; combat-time purchases, theft, rewards and charges are inside. A quiet post is not automatically useless, and a coverage preview does not promise victory. While combat is active, a report is a snapshot and combat continues.
+
+## Save and recover optional runs
+
+PLAN → SAVED RUN exposes selectable export text, validated/confirmed import and explicit deletion. Reloading an interrupted raid returns to its preparation checkpoint, including pre-raid resources and choices. Chapter 1 and Hold 20 remain save-free.
+
+Keep an export before changing builds or browsers. Current v3 rules cannot resume older v1/v2 tuning. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).

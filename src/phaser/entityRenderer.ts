@@ -1,3 +1,4 @@
+import { supportBudgetLabel } from '../ui/supportBudgetView';
 import { effectiveCreature } from '../simulation/effectiveRules';
 import Phaser from 'phaser';
 import { storybookAssetFor } from './storybookAssets';
@@ -228,7 +229,7 @@ export class EntityRenderer {
         label = this.track(this.scene.add.text(0, 0, 'HOME', { fontFamily: 'monospace', fontSize: '9px', color: '#e4d3ef', stroke: '#241a20', strokeThickness: 2 }).setOrigin(.5));
         this.activityLabels.set(creature.id, label); this.uiCamera.ignore(label);
       }
-      label?.setText(creature.kind==='goose'?`${creature.supportRemaining??0}/4 HONK`:creature.kind === 'fungus' ? `${creature.supportRemaining ?? 0}/6 MEND` : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || creature.kind==='goose' || activity === 'returning' || activity === 'blocked');
+      label?.setText(creature.kind==='goose'||creature.kind==='fungus'?supportBudgetLabel(this.state,creature,true) : activity === 'blocked' ? 'WAIT' : 'HOME').setPosition(sprite.x, sprite.y - (creature.kind === 'rat' ? 36 : 52)).setDepth(sprite.depth + 1).setVisible(creature.kind === 'fungus' || creature.kind==='goose' || activity === 'returning' || activity === 'blocked');
     }
     for (const [key, bar] of this.bars) if (!alive.has(key)) { bar.destroy(); this.bars.delete(key); }
     for (const [key, label] of this.activityLabels) if (!livingCreatures.has(key)) { label.destroy(); this.activityLabels.delete(key); }

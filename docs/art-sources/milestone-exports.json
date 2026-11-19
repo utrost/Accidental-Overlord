@@ -1,0 +1,55 @@
+{
+  "tool": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+  "mode": "built-in image_gen",
+  "operation": "Uncropped Lanczos resample to 864x576, WebP quality 82 method 6, metadata stripped; generated PNG sources untouched",
+  "loading": "on demand, at most one image per modal; no animation",
+  "exports": [
+    {
+      "kind": "repairs",
+      "sourcePath": "docs/art-sources/originals/milestone-repairs-v1.png",
+      "sourceSha256": "5138c7b44f97f241b52b4ac447480ca72e64d9e57482638a046b0af4f643ca26",
+      "sourceBytes": 3147270,
+      "sourceDimensions": "1536x1024",
+      "path": "public/assets/milestones/repairs-v1.webp",
+      "dimensions": [
+        864,
+        576
+      ],
+      "bytes": 92854,
+      "sha256": "61353054b62e3364d1c5c1a834b0795504b779aa59000ff1849f77c8a0b07e92",
+      "alt": "Jan repairs the cellar flooring while Goose supervises beside a turnip crate."
+    },
+    {
+      "kind": "paperwork",
+      "sourcePath": "docs/art-sources/originals/milestone-paperwork-v1.png",
+      "sourceSha256": "5ba9d8307dade6a1947b7cfe7c32ae36f390daf0c91d619b5708942204e9f028",
+      "sourceBytes": 2984280,
+      "sourceDimensions": "1536x1024",
+      "path": "public/assets/milestones/paperwork-v1.webp",
+      "dimensions": [
+        864,
+        576
+      ],
+      "bytes": 87268,
+      "sha256": "b909302a64e9cef75b7632f9ff85913a9e8dc2c88656888b35d8114c1be31f7b",
+      "alt": "Jan studies an absurdly long village form while Goose claims the stamp."
+    },
+    {
+      "kind": "turnips",
+      "sourcePath": "docs/art-sources/originals/milestone-turnips-v1.png",
+      "sourceSha256": "bf8282858cc5f13d8566877f89ee1a6920b69a09d649acfe244988866fe05b12",
+      "sourceBytes": 3058402,
+      "sourceDimensions": "1536x1024",
+      "path": "public/assets/milestones/turnips-v1.webp",
+      "dimensions": [
+        864,
+        576
+      ],
+      "bytes": 92020,
+      "sha256": "c1bee23369411a0642579df0ffd74b3f44cabdc37e30bd2eda17648b4d3a6227",
+      "alt": "Jan enjoys a quiet mug beside intact turnips, a resting rat and Goose."
+    }
+  ],
+  "sourceBytes": 9189952,
+  "gameBytes": 272142
+}

@@ -1,3 +1,7 @@
+import { ruralNote, milestoneIllustration } from './ui/ruralPersonality';
+import { survivalContracts, isSurvivalContract, type SurvivalContractId } from './content/survivalContracts';
+import { payOrdinanceExemption } from './simulation/villagePressure';
+import { createBattleReportView } from './ui/battleReportView';
 import { applyDefenderManagement } from './simulation/defenderManagement';
 import { createDefenderManagementView } from './ui/defenderManagementView';
 import { createSurvivalRoleLesson } from './ui/survivalRoleLesson';
@@ -97,6 +101,7 @@ class GameScene extends Phaser.Scene {
   private runtimeClock = createRuntimeClock();
   private survivalStore=new SurvivalStore();
   private pendingSeed?:string;
+  private pendingContract?:SurvivalContractId;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private audioContext?: AudioContext;
   private audioEnabled = false;
@@ -229,11 +234,11 @@ class GameScene extends Phaser.Scene {
     if (!dogfoodScenarioId && !graphicsBenchmark) this.showTitleOverlay('start');
   }
 
-  private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips') {
+  private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips', contract:SurvivalContractId='standard') {
     this.interaction = createRunInteractionState();
-    this.pendingSeed=undefined;this.pendingImport=undefined;
+    this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
     this.input.resetPointers();
-    const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed):createSceneRunStateForMission(missionId);
+    const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed,contract):createSceneRunStateForMission(missionId);
     if (!state) throw new Error(`Missing active mission: ${missionId}`);
 
     this.entities?.clear();
@@ -351,9 +356,8 @@ class GameScene extends Phaser.Scene {
     this.synchronizeRunAt(this.inputTime(timeMs), true);
     const action = getKeyboardAction(eventName);
     if (this.interaction.titleOverlayVisible) {
-      if (action.type === 'start-wave' || (action.type === 'reset-scene' && this.interaction.titleOverlayAction === 'reset')) {
-        this.activateTitleOverlayAction();
-      }
+      // HTML modals own their activation. A native select can temporarily leave
+      // focus on BODY; a scene shortcut must not activate the card underneath.
       return;
     }
     if (action.type === 'set-mode') this.setMode(action.mode);
@@ -493,7 +497,7 @@ class GameScene extends Phaser.Scene {
     }
     if (!this.interaction.waveStartConfirmationPending) {
       this.interaction.waveStartConfirmationPending = true;
-      this.state.message = createWaveConfirmationPrompt({ compact: this.isCompact() });
+      this.state.message = createWaveConfirmationPrompt({ compact: this.isCompact(), state: this.state });
       this.updateHud();
       return;
     }
@@ -508,7 +512,7 @@ class GameScene extends Phaser.Scene {
 
   private restartCurrentRun() {
     if (!this.state.survival) {this.scene.restart();return;}
-    const seed=this.state.survival.seed;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();
+    const {seed,contract}=this.state.survival;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,contract);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();
   }
 
   private requestResetScene() {
@@ -815,7 +819,7 @@ class GameScene extends Phaser.Scene {
     this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact);
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
-      : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact }) : this.state.message;
+      : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact, state }) : this.state.message;
     const bannerText = createBannerMessageView(bannerMessage, { compact });
     const bannerLines = this.banner.getWrappedText(bannerText);
     const limit = this.scale.width < 356 ? 2 : 3;
@@ -966,7 +970,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
 
-    this.presentModal({ ...view, kind: 'recap' });
+    this.presentModal({ ...view, body: [...view.body, ruralNote(this.state).jan], illustration: milestoneIllustration(this.state), kind: 'recap' });
   }
 
   private showMechanicIntroOverlay(wave: number) {
@@ -989,12 +993,18 @@ class GameScene extends Phaser.Scene {
     this.presentModal({ ...view, kind: this.state.phase === 'run-won' || this.state.phase === 'game-over' ? 'result' : 'selector' });
   }
 
-  private showLessonGoal() {
+  private showBattleReport() {
+    cancelRunConfirmations(this.interaction);
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(createBattleReportView(this.state));
+  }
+
+  private showLessonGoal(feedback?: string) {
     cancelRunConfirmations(this.interaction);
     const mission = this.currentMission();
     if (!mission) return;
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible = true; this.interaction.titleOverlayAction = 'dismiss';
-    this.presentModal(createObjectivesView(this.state, mission, this.isCompact()));
+    this.presentModal(createObjectivesView(this.state, mission, this.isCompact(), feedback));
   }
 
   private presentModal(view: ModalView) {
@@ -1010,6 +1020,10 @@ class GameScene extends Phaser.Scene {
       id => {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
+        if(id==='battle:report'){this.showBattleReport();return;}
+        if(id==='battle:results'){this.showTitleOverlay('reset');return;}
+        if(id==='battle:planning'){this.showLessonGoal();return;}
+        if(id.startsWith('battle:focus:')){const [, ,row,col]=id.split(':');this.clearTitleOverlay();this.setMode('inspect');this.interaction.focusedTile={row:Number(row),col:Number(col)};const p=this.tileToScreen(Number(row),Number(col));this.cameras.main.centerOn(p.x,p.y);this.redrawTiles();this.updateHud();return;}
         if(id==='survival:incidents') {this.showIncidentSelector();return;}
         if(id==='survival:setup') {this.showSurvivalSetup();return;}
         if(id==='survival:start') {
@@ -1018,19 +1032,23 @@ class GameScene extends Phaser.Scene {
           input.value=input.value.trim();
           if (!input.reportValidity())return;
           const seed=normalizeSurvivalSeed(input.value);if(!seed)return;
-          if(this.survivalStore.read().checkpoint){this.pendingSeed=seed;this.showNewSurvivalConfirmation();return;}
-          this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
+          const selected=(document.getElementById('survival-contract') as HTMLSelectElement|null)?.value??'standard';
+          if(!isSurvivalContract(selected))return;
+          const saved=this.survivalStore.read();
+          if(saved.checkpoint||saved.preserved){this.pendingSeed=seed;this.pendingContract=selected;this.showNewSurvivalConfirmation();return;}
+          this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,selected);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
         }
-        if(id==='survival:new-confirmed'){const seed=this.pendingSeed;if(!seed)return;this.pendingSeed=undefined;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;}
+        if(id==='survival:new-confirmed'){const seed=this.pendingSeed,contract=this.pendingContract??'standard';if(!seed)return;this.pendingSeed=undefined;this.pendingContract=undefined;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,contract);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;}
         if(id==='survival:saved'){this.showSavedRun();return;}
         if(id==='survival:resume'){const text=this.survivalStore.read().checkpoint;if(text)this.restoreSurvivalCheckpoint(text);return;}
         if(id==='survival:import'){const input=document.getElementById('checkpoint-import') as HTMLTextAreaElement|null;if(!input)return;const text=input.value;const r=restoreCheckpoint(text);if(!r.ok){this.showSavedRun(r.message);return;}this.pendingImport=text;this.showImportConfirmation();return;}
         if(id==='survival:import-confirmed'){const text=this.pendingImport;if(!text)return;const saved=this.survivalStore.write(text);if(!saved.ok){this.showSavedRun(saved.message);return;}this.pendingImport=undefined;this.restoreSurvivalCheckpoint(text);return;}
-        if(id==='survival:delete'){this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal({kind:'planning',title:'Delete the saved survival run?',subtitle:'Your current cellar stays open.',body:['This deletes both the current and previous local checkpoint. Export first if you want to keep a recovery copy.'],buttonLabel:'KEEP SAVED RUN',actions:[{id:'survival:delete-confirmed',label:'DELETE BOTH LOCAL CHECKPOINTS'}]});return;}
+        if(id==='survival:delete'){this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal({kind:'planning',title:'Delete the saved survival run?',subtitle:'Your current cellar stays open.',body:['This deletes the current and previous local checkpoints and any older-content export. Export first if you want to keep a recovery copy.'],buttonLabel:'KEEP SAVED RUN',actions:[{id:'survival:delete-confirmed',label:'DELETE LOCAL CHECKPOINTS AND OLDER EXPORT'}]});return;}
         if(id==='survival:delete-confirmed'){this.showSavedRun(this.survivalStore.clear().message);return;}
-        if(id==='survival:continue'){const r=continueSurvival(this.state);this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.saveSurvivalCheckpoint();this.showSurvivalChoice();}this.updateHud();return;}
+        if(id==='survival:continue'||id==='survival:continue-restless'){const r=continueSurvival(this.state,id==='survival:continue-restless');this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.saveSurvivalCheckpoint();this.showSurvivalChoice();}this.updateHud();return;}
         if(id==='survival:retire'){const r=retireSurvival(this.state);this.state.message=r.message;if(r.ok){this.saveSurvivalCheckpoint();this.showTitleOverlay('reset');}else{this.showLessonGoal();}return;}
-        if(id==='survival:respond'){this.state.message=respondToWorldEvent(this.state).message;this.saveSurvivalCheckpoint();this.showLessonGoal();return;}
+        if(id==='survival:exemption'){const r=payOrdinanceExemption(this.state);this.state.message=r.message;if(r.ok)this.saveSurvivalCheckpoint();this.showLessonGoal(r.message);return;}
+        if(id==='survival:respond'){const r=respondToWorldEvent(this.state);this.state.message=r.message;if(r.ok)this.saveSurvivalCheckpoint();this.showLessonGoal(r.message);return;}
         if(id==='survival:expand'){this.showExpansion();return;}
         if(id.startsWith('sector:preview:')){this.showExpansion(id.slice(15));return;}
         if(id.startsWith('sector:confirm:')){const r=expandCellar(this.state,id.slice(15));this.clearTitleOverlay();this.state.message=r.message;if(r.ok){this.redrawTiles();this.fitCamera();this.saveSurvivalCheckpoint();}this.updateHud();return;}
@@ -1114,7 +1132,7 @@ class GameScene extends Phaser.Scene {
 
   private showSurvivalSetup() {
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='back-to-selector';
-    this.presentModal(createSurvivalSetupView(this.state.survival?.seed??'turnips'));
+    this.presentModal(createSurvivalSetupView(this.state.survival?.seed??'turnips',this.state.survival?.contract??'standard'));
   }
 
   private showSurvivalChoice() {
@@ -1143,7 +1161,7 @@ class GameScene extends Phaser.Scene {
   }
   private restoreSurvivalCheckpoint(text:string) {
     const restored=restoreCheckpoint(text);if(!restored.ok){this.showSavedRun(restored.message);return;}
-    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.pendingSeed=undefined;this.pendingImport=undefined;
+    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
     this.state={...restored.state,missionId:'rumor-economy',nextCreatureId:restored.nextCreatureId,message:'Checkpoint restored. Interrupted raids restart from preparation. Inspect the same offers and party before WAVE.'};
     this.runtimeClock=restored.clock;this.runtimeClock.lastUpdatedAtMs=performance.now();
     for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);
@@ -1153,11 +1171,11 @@ class GameScene extends Phaser.Scene {
   }
   private showSavedRun(message?:string) {
     const saved=this.survivalStore.read();this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal(createSavedRunView(saved.checkpoint,message??saved.message));
+    this.presentModal(createSavedRunView(saved.checkpoint,message??saved.message,saved.preserved));
   }
   private showNewSurvivalConfirmation() {
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal({kind:'planning',title:'Start a new seeded run?',subtitle:`Seed ${this.pendingSeed}`,body:['The new run replaces the current local checkpoint. The previous valid checkpoint is retained for recovery. Export your saved run first if you want to keep it.'],buttonLabel:'KEEP THE CURRENT RUN',actions:[{id:'survival:new-confirmed',label:'START NEW RUN AND SAVE IT'}]});
+    this.presentModal({kind:'planning',title:'Start a new seeded run?',subtitle:`${survivalContracts[this.pendingContract??'standard'].label} · Seed ${this.pendingSeed}`,body:['The new run replaces the current local checkpoint. Export it first if you want to keep it; incompatible older content is also available for export from SAVED RUN. Previous compatible progress is retained for recovery.'],buttonLabel:'KEEP THE CURRENT RUN',actions:[{id:'survival:new-confirmed',label:'START NEW RUN AND SAVE IT'}]});
   }
   private showImportConfirmation() {
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
@@ -1173,7 +1191,7 @@ class GameScene extends Phaser.Scene {
     if(!this.state.survival)return;
     const seed=this.state.survival.seed;
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
-    this.presentModal({kind:'planning',title:'Your run seed',subtitle:this.state.survival.version,body:['Select and copy this seed to reproduce this layout and its offers. Player decisions still affect the party pressure and outcome.'],inputs:[{id:'shared-survival-seed',label:'Copyable seed',value:seed,maxLength:32,readOnly:true}],buttonLabel:'RETURN TO THE CELLAR'});
+    this.presentModal({kind:'planning',title:'Your run seed',subtitle:`${survivalContracts[this.state.survival.contract].label} · ${this.state.survival.version}`,body:['Select and copy this seed, and choose the same contract and content version to reproduce the layout and offers. Continuation choice and player decisions still affect party pressure and outcome.'],inputs:[{id:'shared-survival-seed',label:'Copyable seed',value:seed,maxLength:32,readOnly:true}],buttonLabel:'RETURN TO THE CELLAR'});
   }
 
   private setBackgroundHudVisible(visible: boolean) {

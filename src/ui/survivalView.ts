@@ -1,7 +1,11 @@
 import { eventDescription } from '../simulation/worldEvents';
+import { survivalContracts, type SurvivalContractId } from '../content/survivalContracts';
+import { survivalGoal } from '../simulation/extendedSurvival';
+import { villagePressureLines } from '../simulation/villagePressure';
+import { ruralNote, milestoneIllustration } from './ruralPersonality';
 import { boardForState } from '../simulation/board';
 import type { ModalView } from '../phaser/modalPresenter';
-import { survivalUpgradeDefinitions } from '../content/survivalUpgrades';
+import { survivalUpgradeDefinitions, survivalUpgradeStyle } from '../content/survivalUpgrades';
 import { needsSurvivalChoice } from '../simulation/survivalUpgrades';
 import {
   effectiveCapacity,
@@ -9,20 +13,24 @@ import {
   effectiveRoomCost,
   effectiveTrap,
   effectiveWaveRumor,
+  effectiveFungusBudget, effectiveGooseBudget, runUpgradeEffect,
 } from '../simulation/effectiveRules';
 import type { GameState } from '../simulation/state';
 
-export function createSurvivalSetupView(seed = 'turnips'): ModalView {
+export function createSurvivalSetupView(seed = 'turnips', contract: SurvivalContractId = 'standard'): ModalView {
   return {
     kind: 'planning',
+    closeLabel: 'Back to incidents',
     title: 'Rumor Economy',
-    subtitle: 'Twelve raids first. Continue or retire. One box of turnips.',
+    subtitle: 'Choose a short contract. One box of turnips.',
     body: [
-      'Choose a seed to reproduce the layout, parties and upgrade offers. The same version and player decisions give the same run.',
-      'All Chapter 1 tools plus Goose and Fungus are available. Defend the actual previewed party, maintain the cellar, and choose one tradeoff after raids 3, 6 and 9.',
-      'Fungus Tender: plant on a Lair for 4 Loot. It stays there and heals defenders along open paths within 2 tiles, at most 6 HP per raid. Keep attackers in front; it cannot fight or heal between raids.',
-      'After raid 12, finish or explicitly continue up to 240 raids. Retire from PLAN between raids. Local checkpoints restore preparation if a raid is interrupted; export/import from SAVED RUN.',
+      'Choose a seed and fixed contract. Build, preview and maintain; choose an upgrade every three raids before the ending. All Chapter 1 tools plus Goose and Fungus are available.',
+      'Standard play ends at raid 12 or explicitly continues up to 240. Choose ordinary continuation or Restless village, with announced conditions, a surplus levy and optional exemptions. Short contracts end at their stated count.',
+      'Fungus is a stationary Lair healer: 4 Loot, range 2, six healing HP per raid. Goose slows a defended crossing. Inspect their actual costs, budgets and ranges from MON / PLAN.',
+      'Local checkpoints restore preparation after an interrupted raid. SAVED RUN exports/imports; keep older exports when changing content versions. The same version, seed, contract and decisions reproduce a run.',
     ],
+    selects: [{ id: 'survival-contract', label: 'Run contract · fixed for this run', value: contract,
+      options: Object.entries(survivalContracts).map(([value, c]) => ({ value, label: `${c.label} · ${c.raids} raids`, description: c.description })) }],
     inputs: [
       {
         id: 'survival-seed',
@@ -42,19 +50,36 @@ export function createSurvivalChoiceView(state: GameState) {
   if (!needsSurvivalChoice(state)) return null;
   return {
     kind: 'planning' as const,
+    closeLabel: 'Review the cellar without choosing',
+    actionLayout: 'choices' as const,
     title: 'A questionable improvement',
-    subtitle: `Raid ${state.wave}${state.survival!.extended?' · extended':'/12'} held · Seed ${state.survival!.seed}`,
+    illustration: milestoneIllustration(state),
+    subtitle: `Raid ${state.wave}${state.survival!.extended?' · extended':`/${survivalGoal(state)}`} held · ${survivalContracts[state.survival!.contract].label} · Seed ${state.survival!.seed}`,
     body: [
-      'The village is offering assistance. Jan suspects terms and conditions. Choose one improvement; its drawback lasts for this run.',
-      'You may review the cellar first. These three offers will stay the same, and the next raid waits for your choice.',
+      'Choose one improvement; its drawback lasts for this run.',
+      ruralNote(state).jan,
+      ...(state.survival!.restless ? [ruralNote(state).notice] : []),
+      'Review the cellar first if needed. These offers stay fixed; the next raid waits for your choice.',
     ],
     buttonLabel: 'REVIEW THE CELLAR FIRST',
     actions: state.survival!.pendingOffers.map((id) => ({
       id: `upgrade:${id}`,
       label: survivalUpgradeDefinitions[id].label,
-      description: survivalUpgradeDefinitions[id].description,
+      description: `${survivalUpgradeStyle(id)} · ${survivalUpgradeDefinitions[id].description} ${survivalUpgradePreview(state, id)}`,
     })),
   };
+}
+/** A shallow candidate changes only run modifiers; no living actor or real offer is mutated. */
+export function survivalUpgradePreview(state: GameState, id: keyof typeof survivalUpgradeDefinitions): string {
+  if (!state.survival || survivalUpgradeDefinitions[id].repeatable) return '';
+  const candidate = { ...state, survival: { ...state.survival, upgrades: [...state.survival.upgrades, id] } };
+  const trap = effectiveTrap(candidate), rat = effectiveCreature(candidate, 'rat');
+  if (['sharp-scrap','salvaged-springs','reclamation-club'].includes(id)) return `Next raid: trap ${trap.damage} damage; build ${trap.materialCost}, rearm ${trap.resetCost.materials} Materials.`;
+  if (id === 'spore-network') return `Next raid: Fungus ${effectiveFungusBudget(candidate)} healing HP / ${effectiveCreature(candidate,'fungus').cost.loot} Loot; Rat hiring ${rat.cost.loot} Loot.`;
+  if (id === 'dry-bedding') return `Next raid: Lair ${effectiveRoomCost(candidate,'lair')} Materials; Rat hiring ${rat.cost.loot} Loot.`;
+  if (id === 'guarded-burrow') return `Next raid: Treasury ${effectiveRoomCost(candidate,'treasury')} Materials; the damage bonus needs a connected Lair.`;
+  if (id === 'quiet-ledger') return `Next raid: trap ${trap.damage} damage; before-raid Rumor change ${effectiveWaveRumor(candidate)} (total minimum zero).`;
+  return `Next raid: Rat ${rat.hp} HP / ${rat.cost.loot} Loot; capacity ${effectiveCapacity(candidate)}.`;
 }
 export function survivalPlanningLines(state: GameState): string[] {
   if (!state.survival) return [];
@@ -62,11 +87,13 @@ export function survivalPlanningLines(state: GameState): string[] {
     trap = effectiveTrap(state);
   return [
     `Seed: ${run.seed} · ${run.version} · ${run.layout}. Local preparation checkpoints; interrupted raids restart from preparation.`,
+    `Contract: ${survivalContracts[run.contract].label}. ${survivalContracts[run.contract].description} ${survivalContracts[run.contract].lesson}`,
+    ...villagePressureLines(state),
     eventDescription(state),
     `Cellar ${boardForState(state).rows} × ${boardForState(state).cols}; entrances: ${boardForState(state).entries.map(e=>`${e.id} at ${e.row},${e.col}`).join('; ')}. PLAN → EXPAND previews optional pockets after raid 3. At most two sectors, board limit 24 × 24; staying in the original cellar remains legal.`,
-    `Angry Goose: ${effectiveCreature(state,'goose').cost.loot} Loot; stationary territory range 2, four 1-second slowing honks per raid. Place near a defended crossing; distant placement wastes its control. MON/GOOSE or J. Priest parties from raid 7 heal up to 6 HP; adjacent defenders interrupt them.`,
-    `Fungus Tender: ${effectiveCreature(state, 'fungus').cost.loot} Loot / ${effectiveCreature(state, 'fungus').hp} maximum HP; stationary Lair support, range 2 through open paths, 6 HP healing per raid, no attack. Inspect its tile for remaining healing.`,
-    state.survival.extended?'Extended goal: survive and retire when ready, at most 240 raids. One improvement every three raids; party size caps at 5, HP scaling at raid 18, defenders at 24.':'Run goal: hold 12 raids. Choose after raids 3, 6 and 9; then finish or explicitly continue with later choices and optional retirement.',
+    `Angry Goose: ${effectiveCreature(state,'goose').cost.loot} Loot; stationary territory range 2, ${effectiveGooseBudget(state)} 1-second slowing honks per raid. Place near a defended crossing; distant placement wastes its control. MON/GOOSE or J. Priest parties from raid 7 heal up to 6 HP; adjacent defenders interrupt them.`,
+    `Fungus Tender: ${effectiveCreature(state, 'fungus').cost.loot} Loot / ${effectiveCreature(state, 'fungus').hp} maximum HP; stationary Lair support, range 2 through open paths${runUpgradeEffect(state, 'fungusLairRange') ? ', or 3 steps entirely through Lairs' : ''}, ${effectiveFungusBudget(state)} HP healing per raid, no attack. Inspect its tile for remaining healing.`,
+    state.survival.extended?'Extended goal: survive and retire when ready, at most 240 raids. One improvement every three raids; party size caps at 5, HP scaling at raid 18, defenders at 24.':`Run goal: hold ${survivalGoal(state)} raids. Choose every three raids before the ending.${run.contract === 'standard' ? ' Then finish or explicitly continue with later choices and optional retirement.' : ' This short contract ends here; start another seed or contract afterward.'}`,
     ...([...new Set(run.upgrades)]).map(
       (id) => `${survivalUpgradeDefinitions[id].label}: ${survivalUpgradeDefinitions[id].description}`,
     ),

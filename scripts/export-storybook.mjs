@@ -43,3 +43,30 @@ for (const [path, value] of [['docs/art-sources/game-exports.json', report], ['p
   } else await writeFile(path, expected);
 }
 console.log(`${check ? 'Verified' : 'Exported'} ${exports.length} textures: ${report.gameBytes} bytes; originals ${report.sourceBytes} bytes.`);
+
+// Narrative card art is loaded on demand by HTML modals, never by the entity renderer.
+const milestoneManifest = JSON.parse(await readFile('src/ui/milestoneArt.json', 'utf8'));
+const milestoneExports = [];
+for (const [kind, asset] of Object.entries(milestoneManifest)) {
+  const sourcePath = `docs/art-sources/originals/${asset.source}`;
+  const path = `public/${asset.path}`;
+  const sourceBytes = await readFile(sourcePath);
+  const bytes = execFileSync('convert', [sourcePath, '-filter', 'Lanczos', '-resize', '864x576', '-strip',
+    '-quality', '82', '-define', 'webp:method=6', 'WEBP:-'], { maxBuffer: 4 * 1024 * 1024 });
+  if (check) {
+    if (!bytes.equals(await readFile(path))) throw new Error(`Stale milestone export: ${path}`);
+  } else { await mkdir(dirname(path), { recursive: true }); await writeFile(path, bytes); }
+  milestoneExports.push({ kind, sourcePath, sourceSha256: hash(sourceBytes), sourceBytes: sourceBytes.length,
+    sourceDimensions: execFileSync('identify', ['-format', '%wx%h', sourcePath], { encoding: 'utf8' }),
+    path, dimensions: [864, 576], bytes: bytes.length, sha256: hash(bytes), alt: asset.alt });
+}
+const milestoneReport = JSON.stringify({ tool: version, mode: 'built-in image_gen',
+  operation: 'Uncropped Lanczos resample to 864x576, WebP quality 82 method 6, metadata stripped; generated PNG sources untouched',
+  loading: 'on demand, at most one image per modal; no animation', exports: milestoneExports,
+  sourceBytes: milestoneExports.reduce((sum, a) => sum + a.sourceBytes, 0),
+  gameBytes: milestoneExports.reduce((sum, a) => sum + a.bytes, 0),
+}, null, 2) + '\n';
+const milestoneRecord = 'docs/art-sources/milestone-exports.json';
+if (check) { if (await readFile(milestoneRecord, 'utf8') !== milestoneReport) throw new Error('Stale milestone export record'); }
+else await writeFile(milestoneRecord, milestoneReport);
+console.log(`${check ? 'Verified' : 'Exported'} ${milestoneExports.length} milestone cards: ${milestoneExports.reduce((sum, a) => sum + a.bytes, 0)} bytes.`);

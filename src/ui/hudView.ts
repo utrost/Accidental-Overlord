@@ -1,4 +1,6 @@
 import { effectiveCapacity } from '../simulation/effectiveRules';
+import { survivalGoal } from '../simulation/extendedSurvival';
+import { survivalContracts } from '../content/survivalContracts';
 import { getRoomCounts, resourceLabels } from '../gameLogic';
 import type { GamePhase, GameState } from '../simulation/state';
 import { createThreatSummary } from './heroIntentView';
@@ -42,12 +44,13 @@ export function createCommandLegendLines({ audioSettings = { enabled: true, volu
 export function createHudLines({ state, mode, compact, condensed = false, short = false, audioSettings = { enabled: true, volume: 1 }, mission }: HudViewInput): string[] {
   const ratCapacity = effectiveCapacity(state);
   const phase = compactPhase(state.phase);
+  const goal = state.survival ? survivalGoal(state) : mission?.winCondition.wavesRequired ?? 7;
   const threatSummary = createThreatSummary(state.heroes);
   const wavePreview = shouldShowWavePreview(state) && !(compact && condensed && short) ? createWavePreviewView(state, mission) : { summary: '', compactSummary: '', bark: '', reason: '' };
 
   if (compact && condensed) {
     return [
-      `${phase} · WAVE ${state.wave}/${mission?.winCondition.wavesRequired ?? 7} · ${mode.toUpperCase()}`,
+      `${phase} · WAVE ${state.wave}/${goal} · ${mode.toUpperCase()}`,
       `Loot ${state.resources.loot}   Materials ${state.resources.materials}   Box ${state.heartHp}`,
       `Rumor ${state.resources.rumor}   Defenders ${state.creatures.length}/${ratCapacity}   Audio ${audioSettings.enabled ? 'ON' : 'OFF'}`,
       ...(state.heroes.length ? [threatSummary] : []),
@@ -77,8 +80,8 @@ export function createHudLines({ state, mode, compact, condensed = false, short 
   if (condensed) {
     return [
       'Accidental Overlord',
-      mission?.title ?? 'Root cellar defense',
-      `${phase} · Wave ${state.wave}/${mission?.winCondition.wavesRequired ?? 7} · ${mode.toUpperCase()}`,
+      state.survival ? survivalContracts[state.survival.contract].label : mission?.title ?? 'Root cellar defense',
+      `${phase} · Wave ${state.wave}/${goal} · ${mode.toUpperCase()}`,
       `Loot ${state.resources.loot} · Materials ${state.resources.materials} · Box ${state.heartHp} HP`,
       `Rumor ${state.resources.rumor} · Defenders ${state.creatures.length}/${ratCapacity} · ${audio.label}`,
       `Defeated ${state.stats.heroesDefeated} · Defenders lost ${state.stats.ratsLost} · Held ${state.stats.wavesSurvived}`,

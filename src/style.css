@@ -150,8 +150,12 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 }
 .game-build-marker { display: block; margin-top: 14px; color: #586048; font: 11px/1.4 var(--ui-body-font); overflow-wrap: anywhere; }
 .game-modal-field { display:block; margin:14px 0 6px; font-size:13px; font-weight:700; }
-.game-modal input { box-sizing:border-box; width:100%; min-height:48px; border:2px solid #7a7955; border-radius:6px; padding:10px 12px; background:#fff7; color:var(--ui-darkInk); font:16px var(--ui-body-font); }
-.game-modal input:focus-visible { outline:3px solid var(--ui-forest); outline-offset:3px; }
+.game-modal .game-modal-field-help { margin:8px 0 0; font-size:13px; color:var(--ui-forest); }
+.game-modal-illustration { display:block; width:100%; height:auto; max-height:200px; object-fit:contain; margin:12px auto; border-radius:8px; }
+@media (max-width: 480px) { .game-modal-illustration { max-height:140px; } }
+@media (max-height: 500px) { .game-modal-illustration { max-height:90px; } }
+.game-modal input, .game-modal select { box-sizing:border-box; width:100%; min-height:48px; border:2px solid #7a7955; border-radius:6px; padding:10px 12px; background:#fff7; color:var(--ui-darkInk); font:16px var(--ui-body-font); }
+.game-modal input:focus-visible, .game-modal select:focus-visible { outline:3px solid var(--ui-forest); outline-offset:3px; }
 .game-modal button.game-choice { text-align:left; text-transform:none; letter-spacing:0; }
 .game-action-description { display:block; margin-top:7px; font:400 13px/1.4 var(--ui-body-font); }
 
@@ -159,3 +163,11 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 .game-modal[data-variant="selector"] .game-modal-actions button[data-action-id] { grid-column: 1 / -1; }
 
 .game-modal textarea { box-sizing:border-box; width:100%; min-height:100px; max-height:200px; padding:10px; border:1px solid #8c7357; border-radius:6px; background:#f9edd1; color:#30251f; font:12px monospace; resize:vertical; overflow-wrap:anywhere; }
+
+.game-modal-toolbar { position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; background:var(--ui-paper); }
+.game-modal-toolbar .game-modal-eyebrow { margin:0; }
+.game-modal .game-modal-toolbar .game-modal-back { flex:0 0 auto; width:auto; min-width:58px; min-height:44px; padding:8px 12px; }
+.game-modal:not([data-variant="selector"]) .game-modal-actions[data-layout="choices"]:has([data-action-id]) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:600px) {
+  .game-modal:not([data-variant="selector"]) .game-modal-actions[data-layout="choices"]:has([data-action-id]) { grid-template-columns:minmax(0,1fr); }
+}

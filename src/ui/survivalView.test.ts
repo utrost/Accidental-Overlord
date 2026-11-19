@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSurvivalRun } from '../simulation/survivalRun';
 import { prepareSurvivalChoice } from '../simulation/survivalUpgrades';
-import { createSurvivalChoiceView, createSurvivalSetupView, survivalPlanningLines } from './survivalView';
+import { createSurvivalChoiceView, createSurvivalSetupView, survivalPlanningLines, survivalUpgradePreview } from './survivalView';
 
 describe('survival planning and offers', () => {
   it('names seed, version, costs and both sides of offered tradeoffs without mutating the run', () => {
@@ -14,7 +14,7 @@ describe('survival planning and offers', () => {
     expect(view.actions).toHaveLength(3);
     expect(view.actions.every((a) => a.description.length > 30)).toBe(true);
     expect(survivalPlanningLines(state).join(' ')).toContain('turnips');
-    expect(survivalPlanningLines(state).join(' ')).toContain('rumor-economy-v2');
+    expect(survivalPlanningLines(state).join(' ')).toContain('rumor-economy-v3');
     expect(state).toEqual(before);
   });
   it('shows effective healer hiring and durability after both modifiers', () => {
@@ -33,5 +33,11 @@ describe('survival planning and offers', () => {
     state.wave = 12;
     state.phase = 'run-won';
     expect(createSurvivalChoiceView(state)).toBeNull();
+  });
+  it('previews combined next-raid rules without applying the upgrade or healing actors', () => {
+    const s = createSurvivalRun('preview'); s.survival!.upgrades = ['sharp-scrap'];
+    const before = structuredClone(s), preview = survivalUpgradePreview(s, 'reclamation-club');
+    expect(preview).toContain('trap 3 damage'); expect(preview).toContain('rearm 1 Materials');
+    expect(s).toEqual(before);
   });
 });

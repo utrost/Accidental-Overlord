@@ -1,16 +1,25 @@
 # Rumor Economy
 
-The optional seeded mode adds territorial/support roles, authored cellar expansion, announced world responses, local checkpoints and deliberate extended survival. It implements the roster/world/session sequence in [#52](https://github.com/utrost/Accidental-Overlord/issues/52). The seven original Chapter 1/Hold 20 scenarios retain their authored maps, rules and save-free behavior. The [historical v1 contract](history/2026-11-18-rumor-economy-v1.md) and [first-milestone evidence](playtest-notes/2026-11-18-rumor-economy.md) describe the earlier build, not current seed outcomes.
+The optional seeded mode adds territorial/support roles, authored cellar expansion, announced world responses, local checkpoints, short contracts and deliberate extended survival. The [November 19 follow-up](cellar-decisions.md) adds Restless village, spatial specializations, explanatory battle reports and contextual rural illustrations. It implements the roster/world/session sequence in [#52](https://github.com/utrost/Accidental-Overlord/issues/52). The seven original Chapter 1/Hold 20 scenarios retain their authored maps, rules and save-free behavior. The [historical v1 contract](history/2026-11-18-rumor-economy-v1.md) and [first-milestone evidence](playtest-notes/2026-11-18-rumor-economy.md) describe the earlier build, not current seed outcomes.
 
 ## Start, finish and continue
 
-Choose **RUMOR ECONOMY** in the selector. Seeds accept 1–32 ASCII letters, digits, `_` or `-`; surrounding whitespace/case normalize. PLAN → COPY / VIEW SEED exposes selectable text. `rumor-economy-v2` identifies the seed algorithm, content and tuning. Reproduction requires the same version, seed, legal actions and timing, not just the seed.
+Choose **RUMOR ECONOMY** in the selector. Seeds accept 1–32 ASCII letters, digits, `_` or `-`; surrounding whitespace/case normalize. PLAN → COPY / VIEW SEED exposes selectable text. `rumor-economy-v3` identifies the seed algorithm, content and tuning. Reproduction requires the same version, seed, legal actions and timing, not just the seed. The contract and continuation choice are part of reproduction. The existing v2 layout/party/event seed namespace is retained deliberately; v3 changes offer meanings and optional rules, not the established seed identities. The [historical v2 rulebook](history/2026-11-18-rumor-economy-v2.md) belongs to the preceding build.
 
-A seed selects Maintenance, Finale or Treasury Temptation terrain. Starting stores are **26 Loot / 18 Materials / 0 Rumor**, Box **20 HP**. All Chapter 1 tools, Fungus and Goose are available. There is no procedural map generator or persistent mission unlock.
+A seed selects Maintenance, Finale or Treasury Temptation terrain. Standard starting stores are **26 Loot / 18 Materials / 0 Rumor**, Box **20 HP**. Choose a contract before START; it stays fixed for the run.
 
-Hold twelve raids, choosing one of three fixed offers after **3, 6 and 9**. A choice returns to preparation; WAVE still needs its ordinary confirmation. At raid **12**, finish with the turnips safe or explicitly continue. Continuing applies no second payout and requires a raid-12 choice before raid 13. Later choices occur every three raids. PLAN → RETIRE ends a completed extended raid without another reward. No forced preparation timer or automatic raid start is added.
+| Contract | Goal | Fixed constraints |
+|---|---|---|
+| Rumor Economy | 12 raids | Standard stores, 2 Materials per dig, capacity cap 24; offers continuation |
+| Scrap shortage | 12 raids | 8 starting Materials, 1 Material per dig |
+| Small crew | 15 raids | At most six defenders, including support and passive arrivals |
+| Split cellar | 18 raids | Eastern sector, Treasury and entrance open from raid 1; 26 Loot after discovery, 22 Materials |
 
-An extended session ends by defeat, voluntary retirement, or the explicit **240-raid limit**. This is bounded extended survival, not a claim of unlimited content or balanced endless play. The party remains at most five, defender capacity at most 24, and HP scaling stops at raid level 18. The six core modifiers apply once each; later supplies are finite immediate grants. Event history retains the last sixteen special responses; summaries show recent/distinct upgrades rather than printing an ever-growing ledger.
+Short contracts choose every three raids before their final raid and end without continuation. Split cellar uses the same authored sector geometry, with no player expansion charge or added starting Rumor. Its original and eastern entrances both have an ordinary route to the Box; each party still announces just one entrance. All Chapter 1 tools, Fungus and Goose are available. There is no procedural map generator or persistent mission unlock.
+
+Hold twelve raids, choosing one of three fixed offers after **3, 6 and 9**. A choice returns to preparation; WAVE still needs its ordinary confirmation. In the standard contract at raid **12**, finish with the turnips safe or explicitly choose ordinary continuation or **Restless village**. The latter adds the announced rules below; ordinary continuation has no surplus levy or ordinances. Continuing applies no second payout and requires a raid-12 choice before raid 13. Later choices occur every three raids. PLAN → RETIRE ends a completed extended raid without another reward. No forced preparation timer or automatic raid start is added.
+
+An extended session ends by defeat, voluntary retirement, or the explicit **240-raid limit**. This is bounded extended survival, not a claim of unlimited content or balanced endless play. The party remains at most five, defender capacity at most 24, and HP scaling stops at raid level 18. The nine core modifiers apply once each; later supplies are finite immediate grants. Event history retains the last sixteen special responses; summaries show recent/distinct upgrades rather than printing an ever-growing ledger.
 
 ## Parties, entrances and Rumor
 
@@ -31,6 +40,25 @@ Special events are committed once during aftermath, before subsequent building o
 | Organized raid | Chooses an exposed secondary entrance without adding party slots | Prepare the announced approach or repost defenders before WAVE |
 
 Inspections/organized raids need tier 2+ and an eligible evidence target/secondary entrance. The deck avoids repeating the last special family when alternatives exist. No event closes a route, silently opens an entrance, changes global hero stats, or adds surprise combat-time penalties.
+
+## Restless village
+
+Restless village is an explicit standard-run continuation choice after raid 12, fixed until retirement/reset. It keeps the five-intruder, 24-defender and 240-raid limits. Every raid charges a surplus levy at accepted WAVE:
+
+- Loot: `floor(max(0, Loot - 40) / 10)`.
+- Materials: `floor(max(0, Materials - 24) / 8)`.
+
+No debt or levy applies below those reserves. Building/rearming before WAVE changes the charge. The existing complaint levy remains separate. PLAN shows the exact current charge; the existing two-step wave confirmation shows charges and condition. Nothing starts automatically.
+
+Three-raid blocks begin at raids 13, 16, 19 and so on. A seeded offset rotates through all three conditions without consecutive repeats. Aftermath commits the next block, its condition and a fixed exemption price before later preparation choices. Inspecting/reloading cannot reroll or reprice it.
+
+| Ordinance | Effect without exemption | Counterplay |
+|---|---|---|
+| Boot safety standard | Trap damage −2, minimum one | Combine damaging defenders and Goose territory, or pay for an exemption |
+| Draft inspection | Fungus healing budget −3 HP, Goose budget −2 honks, minimum one | Rely on traps/posted defenders, protect useful support range, or pay |
+| Village drill weekend | +3 current/maximum intruder HP; base raid scaling still caps at 18 | Layer damage, intercept Priests, or pay |
+
+An exemption costs 12% of each store when announced, rounded up, minimum **4 Loot / 2 Materials**. A successful payment waives only that block’s condition through its printed final raid; the surplus levy remains. Payment is optional, atomic, and accepted at most once. If stores are insufficient, nothing is spent; preparation and WAVE remain available after any pending upgrade choice. A new block resets the waiver and commits its own price. Conditions change shared effective queries, support refills and actual hero maximums; no hidden combat-time draw is added.
 
 ## Authored expansion and saturated layouts
 
@@ -59,7 +87,7 @@ Support budgets refill only at the next raid start. Waiting or reposting cannot 
 
 ## Upgrades
 
-The six core choices apply once per run through shared effective rules; global content remains immutable. Current-HP durability is granted once; new recruits/arrivals use the effective maximum. Discounts/damage/capacity have minimum one, and reduced capacity retains existing occupants while rejecting additional hires/arrivals.
+The nine core choices apply once per run through shared effective rules; global content remains immutable. Current-HP durability is granted once; new recruits/arrivals use the effective maximum. Discounts/damage/capacity have minimum one, and reduced capacity retains existing occupants while rejecting additional hires/arrivals.
 
 | Upgrade | Benefit | Drawback |
 |---|---|---|
@@ -69,23 +97,36 @@ The six core choices apply once per run through shared effective rules; global c
 | Dry bedding | −1 Material per Lair | +1 Loot per hired defender |
 | Sheltered burrow | +1 damage while standing on a connected Lair of at least two tiles | +2 Materials per Treasury |
 | Quiet ledger | −2 pre-raid Rumor, final minimum zero | −1 trap damage, minimum one |
+| Reclamation club | A fired trap recovers 1 Material; a disarmed one recovers none | −1 trap damage, minimum one; manual paid rearming remains |
+| Lone watch | Rat/Goblin inside its assigned Guard Zone deals +2 damage with no other defender within one tile | −1 shared capacity; nearby support also breaks isolation |
+| Spore network | Fungus budget +2 (8 total), and up to three steps entirely through connected Lair tiles | +1 Loot per hired defender; ordinary open-path range remains two |
+
+Offers prefer three different styles while at least three remain; each card previews the combined next-raid stats without applying it. Inspecting a sentry shows whether Lone watch is active and highlights its assigned territory. Fungus inspection highlights actual reachable support tiles, including its Lair network. Trap inspection shows effective damage and reclamation. Reclamation can make a standard one-Material rearm net zero after firing; Scouts break that return, and rearming still has to be paid before the next trigger.
 
 If fewer than three unchosen core offers remain, the pool includes repeatable emergency supplies: Village credit (+3 Loot/+3 Rumor), Scrap delivery (+4 Materials/+4 Rumor), Loose change (+1 Loot/+1 Material/+2 Rumor). Each milestone still accepts exactly one choice. There are no repeated permanent-stat grants. Supplies support continued maintenance rather than unbounded power growth. Springs has Materials break-even `rearms − new traps`; it favors disposable new floor over repeated rearming.
+
+## Battle reports and rural notes
+
+PLAN → LAST BATTLE and result cards expose a report in every mode. The runtime records actual HP damage (no overkill), finishing blows, healing, honks, lost defenders, specialist actions, and the particular intruders that damaged the Box. Defense rows identify their first participation post and link directly to map inspection. Spatial upgrade damage and healing that required the three-step Lair network are credited only when used. Reports distinguish surplus and complaint charges and Material reclamation.
+
+The economy delta spans WAVE through the actual ending, including rewards, theft, charges and any purchases during combat. Preparation spending/exemptions fall outside that delta. Reports retain the latest battle, at most 64 defense participants and ten intruders, plus 24 recent economy/outcome samples; there is no per-frame history. Advice follows observed events and does not predict victory or declare a quiet defender useless.
+
+Jan remarks and village notices derive from actual outcomes/conditions with a separate stateless cosmetic key. They never consume gameplay streams. Existing upgrade/milestone/result surfaces carry three static painted illustrations: repairs, paperwork and safe turnips. Defeat never uses safe-turnip art. Cards scroll at short viewports; art is loaded only when displayed, and all rules remain in text. [Art provenance and exact prompts](art-sources/README.md).
 
 ## Checkpoints and recovery
 
 Survival saves locally after accepted preparation construction/management/choices, at stable aftermath/results, and immediately before WAVE. Reopening a tab starts at the selector: **RESUME / MANAGE SAVED RUN** resumes the stored checkpoint. A raid interrupted by reload restarts from its last preparation checkpoint, including pre-raid resources and committed choices. It is not an exact mid-combat resume. Mid-raid purchases are rolled back with that interrupted raid. Ordinary incidents remain save-free.
 
-Checkpoint **schema 1 / content `rumor-economy-v2`** stores only domain state: grids/board/entries, seed and all keyed-domain seeds, resources, units/HP/cooldowns/support, allocators, wave/reward/lesson flags, upgrades/claims/offers, event history/current response and committed party. Stable checkpoints have no active spawn sequence, pending combat events or accumulated real time. Restoration creates a fresh runtime clock and interaction state; no Phaser objects, pointer gestures, confirmations, DOM focus or wall-clock timestamp is serialized.
+Checkpoint **schema 1 / content `rumor-economy-v3`** stores only domain state: grids/board/entries, seed and all keyed-domain seeds, resources, units/HP/cooldowns/support, allocators, wave/reward/lesson flags, upgrades/claims/offers, event history/current response, committed party, fixed contract, continuation/ordinance terms and bounded battle ledger. Stable checkpoints have no active spawn sequence, pending combat events or accumulated real time. Restoration creates a fresh runtime clock and interaction state; no Phaser objects, pointer gestures, confirmations, DOM focus or wall-clock timestamp is serialized.
 
-The loader validates size, versions, dimensions/cells, seed-domain identity, content IDs, finite values, entrance routes, sector consistency, units and reward counters before exposing a cloned state. It rejects active-raid/corrupt/incompatible data without mutating a run. There is no silent migration from v1 or across future content versions: keep the original export and use its matching build, or start fresh.
+The loader validates size, versions, dimensions/cells, seed-domain identity, content IDs, finite values, entrance routes, sector consistency, units and reward counters before exposing a cloned state. It rejects active-raid/corrupt/incompatible data without mutating a run. There is no silent migration from v1/v2 or across future content versions: keep the original export and use its matching build, or start fresh.
 
-The store keeps one current and one previous valid checkpoint. Atomic per-key writes preserve known-good stored progress on quota/denied-storage failure; the latest valid snapshot remains exportable in the current tab. PLAN → SAVED RUN exposes selectable export text and a validated, confirmed import. Replacing a valid saved checkpoint with another seed, and deleting both local slots, require named confirmation. Invalid import preserves saved/current progress. Deletion leaves the current cellar open; later preparation actions can save it again. Checkpoints are local to this browser and origin, not cloud synchronization.
+The store keeps one current and one previous valid checkpoint, plus one bounded raw older-content export. An incompatible current slot remains visible for export and is archived before a confirmed new run overwrites it. If archival hits quota, the older current slot remains and the new snapshot is exportable in memory. Atomic per-key writes preserve known-good stored progress on quota/denied-storage failure; the latest valid snapshot remains exportable in the current tab. PLAN → SAVED RUN exposes selectable export text and a validated, confirmed import. Replacing a valid saved checkpoint with another seed, and deleting the local checkpoints and older export, require named confirmation. Invalid import preserves saved/current progress. Deletion leaves the current cellar open; later preparation actions can save it again. Checkpoints are local to this browser and origin, not cloud synchronization.
 
 ## Evidence and limits
 
-Use `npm run check`, `node scripts/generate-survival-report.mjs`, `node scripts/generate-extended-report.mjs`, and `python3 scripts/capture-extended-proof.py` against the matching local artifact. Replays record legal commands, exact preparation waits and choices; injected fixtures are labeled separately. The [extended validation record](playtest-notes/2026-11-18-extended-cellar.md) records the tested revision, retained recipes, browser metrics and remaining limits.
+Use `npm run check`, `node scripts/generate-survival-report.mjs`, `node scripts/generate-extended-report.mjs`, and `python3 scripts/capture-extended-proof.py` against the matching local artifact. Replays record legal commands, exact preparation waits and choices; injected fixtures are labeled separately. The [previous v2 extended validation record](playtest-notes/2026-11-18-extended-cellar.md) records the tested revision, retained recipes, browser metrics and remaining limits.
 
-Initial legal 200-raid successes cover staying in the original cellar, eastern expansion and southern expansion, each compared with repeated restoration. The combined three-entry policy has an explicit loss control. These automated recipes establish reproducibility and bounded behavior; a solved policy can remain stable after the pressure cap. They do not establish enjoyable long-run pacing, human difficulty or unlimited replay value.
+The preceding v2 legal 200-raid successes cover staying in the original cellar, eastern expansion and southern expansion, each compared with repeated restoration. The combined three-entry policy has an explicit loss control. These automated recipes establish reproducibility and bounded behavior; a solved policy can remain stable after the pressure cap. They do not establish enjoyable long-run pacing, human difficulty or unlimited replay value.
 
-No physical phone or fresh player was available. [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open for real observations. Public/Alice deployment remains deferred under [#15](https://github.com/utrost/Accidental-Overlord/issues/15). Generated Goose/Priest art and exact prompts are retained in [art provenance](art-sources/README.md).
+No physical phone or fresh player was available. [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open for real observations. Public/Alice deployment remains deferred under [#15](https://github.com/utrost/Accidental-Overlord/issues/15). Generated character/milestone art and exact prompts are retained in [art provenance](art-sources/README.md).

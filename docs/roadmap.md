@@ -1,6 +1,6 @@
 # Active Roadmap
 
-Updated 2026-11-18. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its checklists now reflect merged implementation, with physical-phone/player evidence #34 and public release #15 remaining. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
+Updated 2026-11-19. This is the sole active implementation sequence. [Tracking issue #1](https://github.com/utrost/Accidental-Overlord/issues/1) contains the published audit; its checklists now reflect merged implementation, with physical-phone/player evidence #34 and public release #15 remaining. The [current prototype](current-prototype.md) describes behavior; [historical plans](history/README.md) retain earlier milestones.
 
 ## 1. Retain the runtime hardening
 
@@ -33,13 +33,19 @@ The [historical first-milestone evidence](playtest-notes/2026-11-18-rumor-econom
 
 Preserve these automated exits when changing costs, entries, support or saves. #52 retains the actual human/device observation exit below; native replay duration and resource abundance do not establish player pacing, difficulty or enjoyment.
 
-## 5. Obtain unavailable player/device evidence
+## 5. Complete the approved decisions and personality follow-up
+
+The [November 19 contract](cellar-decisions.md) implements optional Restless continuation to address measured late-game surplus, three short seeded contracts, three spatial upgrade specializations, explanatory battle reports and contextual Jan/village notes with illustrated milestones. [Current rulebook](rumor-economy.md). Chapter 1 and Hold 20 keep their authored simulation; older optional-mode exports remain available, with no silent tuning migration.
+
+Exit: full gate, legal success/control recipes and ordinary-versus-Restless resource curves, bounded report/checkpoint recovery, actual native contract/offer/report controls at four viewports/both motion modes, retained art provenance and a version-pinned local artifact. The [validation record](playtest-notes/2026-11-19-cellar-decisions.md) owns completion status; automated evidence does not establish enjoyment.
+
+## 6. Obtain unavailable player/device evidence
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) remains open: no phone or fresh player is available this pass. Use the [build-pinned protocol and evidence form](chapter-1-device-study.md). Observe first-move comprehension, tool/risk discovery, failures, maintenance, rotation, and a complete Hold 20 session on a physical phone. Record device, duration, screenshots, and assistance verbatim.
 
 Exit: actual observations on the tested build, actionable findings, and follow-up fixes rechecked on that device. Automated screenshots/replay cannot satisfy this exit.
 
-## 6. Release only after separate deployment authorization
+## 7. Release only after separate deployment authorization
 
 Retain the tested local artifact, then deploy the same bytes to the existing target when credentials and authorization are available. Verify revision, assets, cache behavior, and all mission features against the served release. [Local release procedure](local-release-testing.md).
 

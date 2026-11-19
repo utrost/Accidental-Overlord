@@ -1,3 +1,5 @@
+import { survivalContracts } from '../content/survivalContracts';
+import { canContinueSurvival } from '../simulation/extendedSurvival';
 import { SURVIVAL_LIMIT } from '../simulation/extendedSurvival';
 import { survivalUpgradeDefinitions } from '../content/survivalUpgrades';
 import type { GameState } from '../simulation/state';
@@ -12,7 +14,14 @@ export type RunEndingView = {
 };
 
 export function createRunEndingView(state: GameState, mission?: MissionDefinition | null): RunEndingView {
-  if(state.survival){const run=state.survival;return {title:run.retired?'Jan retired with the turnips safe':state.phase==='game-over'?'Rumor Economy overrun':state.wave===12&&!run.extended?'Twelve raids held':'Extended cellar held',summary:`${state.stats.wavesSurvived} raids held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} intruders defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,prompt:`Seed ${run.seed} · ${run.version}. ${run.upgrades.length} improvements chosen: ${run.upgrades.slice(-6).map(id=>survivalUpgradeDefinitions[id].label).join(', ')||'none'}. ${state.wave===12&&!run.extended&&!run.retired&&state.phase==='run-won'?`Finish here or explicitly continue; later improvements every three raids, retirement between raids, session limit ${SURVIVAL_LIMIT}.`:'Resume/export a checkpoint or start another seed.'}`};}
+  if (state.survival) {
+    const run = state.survival, contract = survivalContracts[run.contract];
+    return {
+      title: run.retired ? 'Jan retired with the turnips safe' : state.phase === 'game-over' ? `${contract.label} overrun` : run.extended ? `${run.restless ? 'Restless' : 'Extended'} cellar held` : `${contract.label} · ${contract.raids} raids held`,
+      summary: `${state.stats.wavesSurvived} raids held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} intruders defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
+      prompt: `Seed ${run.seed} · ${run.version} · ${contract.label}. ${run.upgrades.length} improvements chosen: ${run.upgrades.slice(-6).map(id => survivalUpgradeDefinitions[id].label).join(', ') || 'none'}. ${canContinueSurvival(state) ? `Finish here or choose ordinary continuation or Restless village; later improvements every three raids, retirement between raids, session limit ${SURVIVAL_LIMIT}.` : `${contract.lesson} Resume/export a checkpoint or start another seed or contract.`}`,
+    };
+  }
   if (mission) {
     const won = state.phase === 'run-won';
     const kind = mission.chapter === 'challenge' ? 'Challenge' : 'Mission';

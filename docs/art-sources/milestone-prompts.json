@@ -1,0 +1,24 @@
+{
+  "mode": "built-in image_gen",
+  "date": "2026-11-19",
+  "assets": [
+    {
+      "id": "repairs",
+      "intent": "generate",
+      "prompt": "Use case: illustration-story. Asset type: a single landscape milestone illustration for the mobile game Accidental Overlord, to sit above a text card. Primary request: Jan Janssen, an ordinary tired turnip farmer, kneels to repair a very modest wooden cellar spike trap while a self-important white farm goose supervises from beside a turnip crate. Jan is middle-aged, broad-nosed, short brown beard, worn moss-green coat, cream shirt, russet patched trousers and muddy boots; no crown, no armor, no weapons on Jan. Scene: humble earthen root cellar, timber braces, small rat peeking from bedding, practical farm tools, recognizable white turnips with green leaves. Style: warm hand-painted gouache storybook game art, tactile brushwork, chunky readable shapes, restrained comic rural atmosphere, cream paper, forest green, umber, muted plum and warm amber. Composition: one wide 3:2 vignette, repair action and goose fully visible, uncluttered background, no panels, no text, no captions, no lettering, no logos or watermark, no game UI. Soft warm cellar lamplight. Consistent painterly characters; avoid photorealism, 3D plastic, pixel art, scary horror, or ornate fantasy. Opaque cream-paper background. The illustration depicts maintenance between battles, not an active battle.",
+      "reference": null
+    },
+    {
+      "id": "paperwork",
+      "intent": "identity-preserving edit",
+      "prompt": "Use case: identity-preserve. Edit target / character and painting reference: the supplied cellar-maintenance illustration. Create a companion landscape milestone illustration for Accidental Overlord. Preserve Jan's face, bushy short brown beard, tousled brown hair, broad nose, patched moss-green coat, cream shirt and russet trousers, and the same self-important white goose and warm gouache storybook style. Change the action and scene: Jan sits at a plain wooden cellar table staring in weary disbelief at an absurdly long scroll of municipal paperwork spilling onto the floor; the goose has planted one orange foot on a wooden stamp beside him. A small closed clipboard and turnip crate make this clearly rural bureaucracy, not a royal court. No letters, numbers, symbols resembling readable text or stamps containing text. No weapons, armor, crowns, halos, game UI, panels, captions, logos or watermark. Warm cream paper edges, forest green, umber, muted plum and amber. Wide single 3:2 vignette with readable silhouettes and a calm background, fully opaque. Maintain the companion image's tactile painted brushwork and restrained humor. The image illustrates village paperwork; it does not show a player buying an exemption.",
+      "reference": "milestone-repairs-v1.png"
+    },
+    {
+      "id": "turnips",
+      "intent": "identity-preserving edit",
+      "prompt": "Use case: identity-preserve. Edit target / character and painting reference: the supplied Accidental Overlord cellar-repair illustration. Create its companion safe-turnips milestone illustration. Preserve the same tired middle-aged farmer Jan: broad nose, tousled brown hair, bushy short brown beard, worn patched moss-green coat, cream shirt, russet trousers and muddy boots; preserve the self-important white goose and the tactile warm gouache storybook painting. Change the action: Jan sits quietly on an upturned wooden bucket beside a perfectly intact simple wooden crate of white turnips with green leaves, with a small brown rat asleep at the crate and the goose sitting comfortably nearby. He holds an ordinary mug and has a relieved, faintly amused expression. No damaged turnips, no battle, no medals or treasure. Humble root cellar timbers and soft early morning light from the doorway. Single landscape 3:2 vignette, uncluttered readable shapes, warm cream paper edges, forest green, umber, muted plum and warm amber. Opaque background. No text, captions, letters, numbers, logos, watermarks, panels, UI, crowns, halos, armor or weapons. This is ordinary farming peace after a successful defense, with no magical effects. Keep character identities and painting style consistent with the input.",
+      "reference": "milestone-repairs-v1.png"
+    }
+  ]
+}

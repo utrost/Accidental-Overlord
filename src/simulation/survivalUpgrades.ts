@@ -2,6 +2,7 @@ import {
   coreSurvivalUpgradeIds,
   fallbackSurvivalUpgradeIds,
   survivalUpgradeDefinitions,
+  survivalUpgradeStyle,
   type SurvivalUpgradeId,
   type SurvivalUpgradeEffects,
 } from '../content/survivalUpgrades';
@@ -9,12 +10,13 @@ import type { GameState } from './state';
 
 import { seededNumber } from './seededRandom';
 import { effectiveCreature } from './effectiveRules';
+import { survivalContracts } from '../content/survivalContracts';
 
 export function needsSurvivalChoice(state: GameState): boolean {
   return Boolean(
     state.survival &&
       state.phase === 'wave-complete' &&
-      (state.wave>0 && state.wave%3===0 && (state.wave<12 || state.survival.extended)) &&
+      (state.wave>0 && state.wave%3===0 && (state.wave<survivalContracts[state.survival.contract].raids || state.survival.extended)) &&
       !state.survival.claimedMilestones.includes(state.wave),
   );
 }
@@ -24,11 +26,13 @@ export function prepareSurvivalChoice(state: GameState): SurvivalUpgradeId[] {
   if (run.pendingOffers.length === 3) return [...run.pendingOffers];
   const available = coreSurvivalUpgradeIds.filter((id) => !run.upgrades.includes(id));
   const pool = available.length >= 3 ? available : [...available, ...fallbackSurvivalUpgradeIds];
-  run.pendingOffers = pool
+  const ranked = pool
     .map((id, index) => ({ id, rank: seededNumber(run.streams.upgrades, state.wave * 32 + index) }))
     .sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-    .slice(0, 3)
     .map((item) => item.id);
+  const diverse: SurvivalUpgradeId[] = [];
+  for (const id of ranked) if (!diverse.some(other => survivalUpgradeStyle(other) === survivalUpgradeStyle(id))) diverse.push(id);
+  run.pendingOffers = [...diverse.slice(0, 3), ...ranked.filter(id => !diverse.slice(0, 3).includes(id))].slice(0, 3);
   return [...run.pendingOffers];
 }
 export function chooseSurvivalUpgrade(state: GameState, id: string): { ok: boolean; message: string } {

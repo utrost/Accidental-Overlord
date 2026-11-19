@@ -27,6 +27,16 @@ export function expandCellar(state: GameState, id: string): { ok: boolean; messa
   if (!offer) return fail('This sector is unavailable. Expansion opens after raid 3 during preparation, once per sector.');
   if (state.resources.materials < offer.cost) return fail(`Expansion needs ${offer.cost} Materials; nothing was spent.`);
   if (state.tiles[offer.attachment.row]?.[offer.attachment.col]?.kind === 'rock') return fail('The attachment corridor is blocked. Nothing was spent.');
+  return commitSector(state, offer, state.wave, true);
+}
+/** Authored contract setup uses the same coordinate-stable geometry, without a paid player edit. */
+export function initializeContractSector(state: GameState, id: SectorId): void {
+  const offer = expansionOffers({ ...state, wave: 3 }).find(o => o.id === id);
+  if (!offer) throw new Error('Missing authored contract sector.');
+  const result = commitSector(state, offer, 0, false);
+  if (!result.ok) throw new Error(result.message);
+}
+function commitSector(state: GameState, offer: SectorOffer, opensAfter: number, paid: boolean): { ok: boolean; message: string } {
   const candidate = structuredClone(state), board = boardForState(candidate);
   const rows = Math.max(board.rows, offer.id === 'south-burrow' ? 24 : 20), cols = Math.max(board.cols, offer.id === 'east-store' ? 24 : 20);
   candidate.tiles = Array.from({ length: rows }, (_, row) => Array.from({ length: cols }, (_, col) => candidate.tiles[row]?.[col] ?? { row, col, kind: 'rock' } as Tile));
@@ -35,9 +45,10 @@ export function expandCellar(state: GameState, id: string): { ok: boolean; messa
   for (const p of offer.footprint) candidate.tiles[p.row][p.col].kind = 'dug';
   if (offer.id === 'east-store') { candidate.rooms[2][22] = 'treasury'; candidate.resources.loot += 6; }
   else { candidate.rooms[21][11] = 'lair'; candidate.rooms[22][11] = 'lair'; }
-  candidate.board = { ...board, rows, cols, entries: [...board.entries, { id: offer.id === 'east-store' ? 'east' : 'south', ...offer.entry, opensAfter: state.wave }] };
-  if (!activeEntries(candidate, Number.MAX_SAFE_INTEGER).every(entry => findGridPath({ start: entry, goal: boxPoint(candidate), rows, cols, isPassable: p => candidate.tiles[p.row][p.col].kind !== 'rock' && !candidate.doors[p.row][p.col] }).length > 0)) return fail('Expansion would not leave an ordinary route from every entrance. Nothing was spent.');
-  candidate.resources.materials -= offer.cost; candidate.resources.rumor += offer.rumor; candidate.survival!.sectors.push(offer.id);
+  candidate.board = { ...board, rows, cols, entries: [...board.entries, { id: offer.id === 'east-store' ? 'east' : 'south', ...offer.entry, opensAfter }] };
+  if (!activeEntries(candidate, Number.MAX_SAFE_INTEGER).every(entry => findGridPath({ start: entry, goal: boxPoint(candidate), rows, cols, isPassable: p => candidate.tiles[p.row][p.col].kind !== 'rock' && !candidate.doors[p.row][p.col] }).length > 0)) return { ok: false, message: 'Expansion would not leave an ordinary route from every entrance. Nothing was spent.' };
+  if (paid) { candidate.resources.materials -= offer.cost; candidate.resources.rumor += offer.rumor; }
+  candidate.survival!.sectors.push(offer.id);
   // Commit only validated domain state; preserve scene-owned metadata outside this operation.
   Object.assign(state, { tiles: candidate.tiles, rooms: candidate.rooms, traps: candidate.traps, doors: candidate.doors, guardZones: candidate.guardZones, board: candidate.board, resources: candidate.resources, survival: candidate.survival });
   return { ok: true, message: `${offer.label} uncovered. ${offer.description}` };

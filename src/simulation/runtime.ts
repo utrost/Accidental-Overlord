@@ -1,8 +1,8 @@
 import { heroWaveLevel } from './extendedSurvival';
+import { beginBattleReport, registerBattleIntruder } from './battleReport';
 import { prepareWorldEvent, applyWorldEvent } from './worldEvents';
 import { boardForState, primaryEntry } from './board';
-import { GOOSE_CONTROL, PRIEST_SUPPORT } from './territorialSupport';
-import { FUNGUS_SUPPORT } from './fungusTender';
+import { PRIEST_SUPPORT } from './territorialSupport';
 import { balance } from '../content/balance';
 import { heroDefinitions } from '../content/heroes';
 import { calculateRoomWaveRumor, type HeroKind, type WavePlan } from '../gameLogic';
@@ -12,7 +12,8 @@ import { resolveSpawnObjective } from './objectives';
 import type { GameState, HeroState } from './state';
 import { updateSimulation, type SimulationRuntimeOptions } from './updateSimulation';
 import { createNextWavePlan } from './wavePlanning';
-import { effectiveWaveRumor } from './effectiveRules';
+import { effectiveWaveRumor, effectiveFungusBudget, effectiveGooseBudget, effectiveHeroHpBonus } from './effectiveRules';
+import { prepareVillageOrdinance, villageLevy } from './villagePressure';
 import { needsSurvivalChoice } from './survivalUpgrades';
 import { createSurvivalRaidPlan } from './survivalPlanner';
 
@@ -48,14 +49,21 @@ export function startRuntimeWave(state: GameState, clock: RuntimeClock, mission?
   if (state.phase !== 'preparing' && state.phase !== 'wave-complete') return null;
   if (needsSurvivalChoice(state)) return null;
   if(state.survival)prepareWorldEvent(state);
+  prepareVillageOrdinance(state);
   const plan = createNextWavePlan(state, mission);
   if (state.survival) state.survival.committedRaid=createSurvivalRaidPlan(state);
+  beginBattleReport(state, state.survival?.committedRaid?.entry ?? primaryEntry(state));
+  const levy = villageLevy(state);
+  state.battleLedger!.report.levy = { ...levy };
+  state.resources.loot -= levy.loot; state.resources.materials -= levy.materials;
+  const beforeComplaint = state.resources.loot;
   applyWorldEvent(state);
+  state.battleLedger!.report.complaintLevy = beforeComplaint - state.resources.loot;
   state.wave = plan.wave;
   state.resources.rumor = Math.max(0,state.resources.rumor+(state.survival?effectiveWaveRumor(state):calculateRoomWaveRumor(state.rooms)));
-  for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = FUNGUS_SUPPORT.budget; creature.cooldown = 0; }
-  for (const creature of state.creatures) if (creature.kind === 'goose') { creature.supportRemaining = GOOSE_CONTROL.budget; creature.cooldown = 0; }
   state.phase = 'wave-active';
+  for (const creature of state.creatures) if (creature.kind === 'fungus') { creature.supportRemaining = effectiveFungusBudget(state); creature.cooldown = 0; }
+  for (const creature of state.creatures) if (creature.kind === 'goose') { creature.supportRemaining = effectiveGooseBudget(state); creature.cooldown = 0; }
   state.heroesScheduled = plan.heroesToSpawn;
   state.heroesSpawnedThisWave = 0;
   clock.accumulator = 0;
@@ -74,13 +82,14 @@ export function spawnRuntimeHero(state: GameState, clock: RuntimeClock, kind: He
     id: `hero-${clock.nextHeroId++}`,
     kind,
     row:entry.row,col:entry.col,
-    hp: definition.hp + heroWaveLevel(state) * definition.hpPerWave,
+    hp: definition.hp + heroWaveLevel(state) * definition.hpPerWave + effectiveHeroHpBonus(state),
     ...(kind === 'priest' ? { supportRemaining: PRIEST_SUPPORT.budget, supportCooldown: 0 } : {}),
     progress: 0,
     ...(state.survival?{entryId:entry.id}:{}),
     objective: resolveSpawnObjective(state, kind,entry),
   };
   state.heroes.push(hero);
+  registerBattleIntruder(state, hero);
   if (fromWave) state.heroesSpawnedThisWave += 1;
   return hero;
 }

@@ -1,6 +1,7 @@
-import { heroWaveLevel } from '../simulation/extendedSurvival';
+import { supportBudgetLabel } from './supportBudgetView';
+import { heroMaximum } from '../simulation/territorialSupport';
 import { chooseFungusTarget } from '../simulation/fungusTender';
-import { effectiveCreature } from '../simulation/effectiveRules';
+import { isolatedGuardDamageBonus, runUpgradeEffect, effectiveCreature } from '../simulation/effectiveRules';
 import { heroDefinitions } from '../content/heroes';
 import { manhattanDistance, type GridPoint } from '../gameLogic';
 import { getNextCreatureStepToward, shouldCreatureReturnHome, shouldRatEngageHero } from '../simulation/entityRules';
@@ -13,8 +14,7 @@ export function creatureActivity(state: GameState, creature: CreatureState): 'en
   return getNextCreatureStepToward(state, creature, creature.home!) ? 'returning' : 'blocked';
 }
 export function heroHealthMaximum(state: GameState, hero: HeroState): number {
-  const definition = heroDefinitions[hero.kind];
-  return definition.hp + heroWaveLevel(state) * definition.hpPerWave;
+  return heroMaximum(state, hero);
 }
 export function createEntityInspectionLines(state: GameState, point: GridPoint): string[] {
   const heroes = state.heroes.filter(hero => manhattanDistance(hero, point) === 0).map(hero => {
@@ -30,13 +30,13 @@ export function createEntityInspectionLines(state: GameState, point: GridPoint):
   });
   const creatures = state.creatures.filter(c => manhattanDistance(c, point) === 0).map(c => {
     const def = effectiveCreature(state,c.kind), activity = creatureActivity(state, c);
-    if(c.kind==='goose') return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Fixed territory, open-path range 2 · ${c.supportRemaining??0}/4 honks left · 1s half movement, 2s immunity; no melee. ${state.phase!=='wave-active'?'Refills at raid start.':!c.supportRemaining?'Depleted until next raid.':'Pair with damage defenders at this crossing.'}`;
+    if(c.kind==='goose') return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Fixed territory, open-path range 2 · ${supportBudgetLabel(state,c)} · 1s half movement, 2s immunity; no melee. ${state.phase!=='wave-active'?'Refills at raid start.':!c.supportRemaining?'Depleted until next raid.':'Pair with damage defenders at this crossing.'}`;
     if (c.kind === 'fungus') {
       const target=chooseFungusTarget(state,c);
       const intent=state.phase!=='wave-active'?'Resting; refills at raid start':!c.supportRemaining?'Depleted until next raid':target?`Tending ${effectiveCreature(state,target.kind).label} at ${target.row},${target.col}`:'Waiting for an injured reachable defender';
-      return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Stationary healer, range 2 along open paths · ${c.supportRemaining ?? 0}/6 healing left this raid · ${intent}.`;
+      return `${def.label} · ${Math.max(0,c.hp)}/${def.hp} HP · Stationary healer, range 2 along open paths${runUpgradeEffect(state,'fungusLairRange') ? ', or 3 through connected Lairs' : ''} · ${supportBudgetLabel(state,c)} · ${intent}.`;
     }
-    return `${def.label} · ${Math.max(0, c.hp)}/${def.hp} HP · ${activity === 'engaged' ? 'Engaging an intruder' : activity === 'returning' ? 'Returning to guard post' : activity === 'blocked' ? 'Home route blocked; ready to defend here' : c.home ? 'Holding guard territory' : 'Idle; defends nearby tiles'}.`;
+    return `${def.label} · ${Math.max(0, c.hp)}/${def.hp} HP · ${activity === 'engaged' ? 'Engaging an intruder' : activity === 'returning' ? 'Returning to guard post' : activity === 'blocked' ? 'Home route blocked; ready to defend here' : c.home ? 'Holding guard territory' : 'Idle; defends nearby tiles'}.${isolatedGuardDamageBonus(state,c) ? ` Lone watch active: +${isolatedGuardDamageBonus(state,c)} damage inside this isolated assigned territory.` : ''}`;
   });
   return [...heroes, ...creatures];
 }

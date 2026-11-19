@@ -1,4 +1,5 @@
 import { buildInfo, buildLabel } from '../buildInfo';
+import { resolvePublicAssetPath } from './assetPaths';
 
 /** HTML flow keeps long cards and all mission actions reachable on short screens. */
 export type ModalView = {
@@ -12,8 +13,12 @@ export type ModalView = {
   missionButtons?: { missionId: string; label: string; primary: boolean }[];
   actions?: { id: string; label: string; description?: string; disabled?: boolean }[];
   inputs?: { id:string; label:string; value:string; maxLength:number; pattern?:string; readOnly?:boolean; multiline?:boolean }[];
+  selects?: { id: string; label: string; value: string; options: { value: string; label: string; description?: string }[] }[];
   submitAction?: string;
   primaryAction?: string;
+  illustration?: { path: string; alt: string };
+  closeLabel?: string;
+  actionLayout?: 'choices';
 };
 
 export type ModalHandle = { destroy(): void };
@@ -35,7 +40,13 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     const eyebrow = document.createElement('p');
     eyebrow.className = 'game-modal-eyebrow';
     eyebrow.textContent = heading;
-    card.append(eyebrow);
+    if (view.closeLabel) {
+      const toolbar = document.createElement('div'); toolbar.className = 'game-modal-toolbar';
+      const back = document.createElement('button'); back.type = 'button'; back.className = 'game-modal-back';
+      back.textContent = 'BACK'; back.setAttribute('aria-label', view.closeLabel);
+      back.addEventListener('click', event => { event.stopPropagation(); onActivate(); });
+      toolbar.append(eyebrow, back); card.append(toolbar);
+    } else card.append(eyebrow);
   }
   const title = document.createElement('h1');
   title.id = 'game-modal-title';
@@ -45,6 +56,12 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   subtitle.className = 'game-modal-subtitle';
   subtitle.textContent = view.subtitle;
   card.append(title, subtitle);
+  if (view.illustration) {
+    const illustration = document.createElement('img'); illustration.className = 'game-modal-illustration';
+    illustration.src = resolvePublicAssetPath(view.illustration.path); illustration.alt = view.illustration.alt;
+    illustration.width = 864; illustration.height = 576; illustration.decoding = 'async';
+    card.append(illustration);
+  }
   const body = document.createElement('div');
   body.className = 'game-modal-body';
   const appendLine = (parent: HTMLElement, line: string) => {
@@ -79,8 +96,20 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     if(field.pattern && input instanceof HTMLInputElement)input.pattern=field.pattern;
     card.append(label,input);
   }
+  for (const field of view.selects ?? []) {
+    const label = document.createElement('label'); label.className = 'game-modal-field'; label.htmlFor = field.id; label.textContent = field.label;
+    const select = document.createElement('select'); select.id = field.id; select.name = field.id;
+    for (const item of field.options) { const option = document.createElement('option'); option.value = item.value; option.textContent = item.label; select.append(option); }
+    select.value = field.value; card.append(label, select);
+    if (field.options.some(item => item.description)) {
+      const help = document.createElement('p'); help.id = `${field.id}-help`; help.className = 'game-modal-field-help'; help.setAttribute('aria-live','polite');
+      const updateHelp = () => { help.textContent = field.options.find(item => item.value === select.value)?.description ?? ''; };
+      select.setAttribute('aria-describedby',help.id); select.addEventListener('change',updateHelp); updateHelp(); card.append(help);
+    }
+  }
   const actions = document.createElement('div');
   actions.className = 'game-modal-actions';
+  if (view.actionLayout) actions.dataset.layout = view.actionLayout;
   const buttons = view.missionButtons?.length ? view.missionButtons : [{ missionId: '', label: view.buttonLabel, primary: true }];
   for (const action of buttons) {
     const button = document.createElement('button');
@@ -133,13 +162,13 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     if (event.target instanceof HTMLInputElement && event.key==='Enter' && view.submitAction) {
       event.preventDefault();onAction?.(view.submitAction);return;
     }
-    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
+    if ((event.code === 'Space' || (event.key === 'Enter' && view.primaryAction)) && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement) && !(event.target instanceof HTMLSelectElement)) {
       event.preventDefault();
       if (view.primaryAction) onAction?.(view.primaryAction);
       else onActivate();
     }
     if (event.key === 'Tab') {
-      const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), textarea:not(:disabled), button:not(:disabled)')];
+      const focusable = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), textarea:not(:disabled), select:not(:disabled), button:not(:disabled)')];
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) { event.preventDefault(); last?.focus(); }
@@ -147,10 +176,20 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     }
   };
   backdrop.addEventListener('keydown', onKeyDown);
+  // Native select popups can return focus to BODY (including Firefox's option
+  // click path). Keep that first stray key inside the modal without activating it.
+  const onOutsideKeyDown = (event: KeyboardEvent) => {
+    if (!backdrop.isConnected || backdrop.contains(event.target as Node)) return;
+    event.preventDefault(); event.stopPropagation();
+    const controls = [...card.querySelectorAll<HTMLElement>('input:not(:disabled), textarea:not(:disabled), select:not(:disabled), button:not(:disabled)')];
+    if (event.key === 'Tab') (event.shiftKey ? controls.at(-1) : controls[0])?.focus({ preventScroll: true });
+    else card.focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', onOutsideKeyDown, true);
   for (const event of ['pointerdown', 'pointerup', 'click', 'wheel']) backdrop.addEventListener(event, e => e.stopPropagation());
   parent.append(backdrop);
   // Focus the card rather than the bottom action, keeping the introduction in view.
   card.tabIndex = -1;
   card.focus({ preventScroll: true });
-  return { destroy() { backdrop.remove(); previousFocus?.focus({ preventScroll: true }); } };
+  return { destroy() { document.removeEventListener('keydown', onOutsideKeyDown, true); backdrop.remove(); previousFocus?.focus({ preventScroll: true }); } };
 }

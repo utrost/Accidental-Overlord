@@ -1,3 +1,5 @@
+import { canContinueSurvival } from '../simulation/extendedSurvival';
+import { ruralNote, milestoneIllustration } from './ruralPersonality';
 import type { GamePhase } from '../simulation/state';
 import type { MissionDefinition } from '../simulation/missions';
 import { createGameStateForMission } from '../simulation/missions';
@@ -12,7 +14,8 @@ export type TitleOverlayView = {
   body: string[];
   buttonLabel: string;
   missionButtons?: TitleMissionButton[];
-  actions?: {id:string;label:string}[];
+  actions?: {id:string;label:string;description?:string}[];
+  illustration?: {path:string;alt:string};
   action: TitleOverlayAction;
   backdropAlpha: number;
   suppressBackgroundHud: boolean;
@@ -38,8 +41,9 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
     const ending = createRunEndingView(state ?? { ...createGameStateForMission(mission.id)!, phase }, mission);
     return {
       title: ending.title, subtitle: phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
-      body: [ending.summary, ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
-      ...(state?.survival ? {actions:[...(state.phase==='run-won'&&state.wave===12&&!state.survival.extended&&!state.survival.retired?[{id:'survival:continue',label:'CONTINUE INTO EXTENDED SURVIVAL'},{id:'survival:retire',label:'FINISH WITH THE TURNIPS SAFE'}]:[]),{id:'survival:saved',label:'SAVED RUN / EXPORT'},{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]} : {}),
+      body: [ending.summary, ...(state ? [ruralNote(state).jan, ruralNote(state).notice] : []), ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
+      ...(state ? { illustration: milestoneIllustration(state) } : {}),
+      ...((state?.survival || state?.battleLedger) ? {actions:[...(state.battleLedger?[{id:'battle:report',label:'BATTLE REPORT · WHAT HAPPENED'}]:[]),...(state.survival?[...(canContinueSurvival(state)?[{id:'survival:continue',label:'CONTINUE · ORDINARY SURVIVAL',description:'Keep capped pressure, later upgrades and retirement up to raid 240.'},{id:'survival:continue-restless',label:'CONTINUE · RESTLESS VILLAGE',description:'Opt into a surplus levy above 40 Loot / 24 Materials and rotating three-raid conditions. PLAN previews conditions and optional paid exemptions.'},{id:'survival:retire',label:'FINISH WITH THE TURNIPS SAFE'}]:[]),{id:'survival:saved',label:'SAVED RUN / EXPORT'},{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]:[])]} : {}),
       action: 'reset', backdropAlpha: 0.82, suppressBackgroundHud: true,
     };
   }

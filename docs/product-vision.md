@@ -6,7 +6,7 @@ Jan wanted turnips and quiet. The world saw a relic vault, a dungeon, an economi
 
 This document defines the target shape of the game so future implementation slices can refer to one stable product direction instead of drifting between tutorial greybox, open-ended sandbox, and long survival mode.
 
-Status reconciled 2026-11-18: the six Chapter 1 missions and optional Hold 20 already implement the mission structure below. Optional Rumor Economy now implements bounded extended survival, local checkpoints, authored sectors, announced events and support roles; its [rulebook](rumor-economy.md) defines current behavior. Later chapters, campaign/meta progression, procedural content and the original migration sequence remain design/history rather than a parallel backlog. Proposed Priest abilities below beyond finite healing are design options, not implemented rules. Use the [current prototype](current-prototype.md) and sole [active roadmap](roadmap.md).
+Status reconciled 2026-11-19: the six Chapter 1 missions and optional Hold 20 already implement the mission structure below. Optional Rumor Economy now implements bounded extended survival, local checkpoints, authored sectors, announced events, support roles, short contracts, optional Restless pressure and nine upgrade tradeoffs; its [rulebook](rumor-economy.md) defines current behavior. Later chapters, campaign/meta progression, procedural content and the original migration sequence remain design/history rather than a parallel backlog. Proposed Priest abilities below beyond finite healing are design options, not implemented rules. Use the [current prototype](current-prototype.md) and sole [active roadmap](roadmap.md).
 
 ## One-sentence vision
 
@@ -392,4 +392,4 @@ Accidental Overlord should grow from the current greybox into a **chaptered miss
 
 ## Optional run milestone — 2026-11-18
 
-The [Rumor Economy prototype](rumor-economy.md) now implements twelve seeded raids, three tradeoff choices and a finite stationary healer alongside the existing missions. Larger procedural maps, longer sessions, other roster additions and persistence remain the later epics in [roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52).
+The [Rumor Economy prototype](rumor-economy.md) implements short seeded contracts, nine upgrade tradeoffs, finite support/territorial roles, authored expansion, announced events and resumable extended sessions. The [November 19 follow-up](cellar-decisions.md) adds optional changing pressure, explanatory reports and rural personality. Procedural maps, later chapters and permanent progression remain outside the implemented scope. [Roadmap #52](https://github.com/utrost/Accidental-Overlord/issues/52) retains the actual player/device observation exit.
