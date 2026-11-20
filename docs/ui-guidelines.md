@@ -9,7 +9,7 @@ These rules are the standing UI contract for Accidental Overlord. Apply them bef
 3. **No button sprawl.** Do not add a permanent bottom button for each new mechanic. Use shallow groups such as `BUILD`, `MON`, `INFO`, with direct `WAVE`/`RESET` only for major lifecycle actions.
 4. **Common actions stay 1-2 taps away.** Avoid deep paths such as `Build -> Rooms -> Economy -> Treasury`.
 5. **Keep `DIG` prominent.** Digging is the primary dungeon-building verb and should remain easy to discover. Adjacent corrective verbs such as `SEAL` belong near `DIG`, not as global clutter.
-6. **Confirm costly commitments.** Actions that advance waves, discard a no-save run, or otherwise commit/destruct state require a second tap/press. The first activation explains; the second activation acts; the first activation has no side effects.
+6. **Confirm run-changing commitments.** Wave start, discarding an active run, replacing/deleting a checkpoint and paid batch maintenance use explicit confirmation. The first activation explains; confirmation acts. Ordinary tile placement pays immediately through the shared command validation; it does not require a second placement tap.
 7. **Separate UI jobs.** HUD shows status, banner shows aftermath, dialogue/window shows guidance, and command tray shows actions. Do not mash tutorial, status, aftermath, and controls into the same cramped block.
 8. **Guidance surfaces are collapsible or dismissible.** Title cards can be modal. In-game planning/tutorial/dialogue surfaces must collapse, minimize, or close and leave a clear way back.
 9. **Guidance names visible controls.** Compact copy should say `tap MON`, `tap RAT`, `tap WAVE twice`, or `tap RESET again`; desktop copy should say `press R`, `press SPACE twice`, or `press C again`.

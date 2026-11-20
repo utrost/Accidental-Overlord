@@ -187,7 +187,7 @@ Test categories to maintain:
 
 ## Documentation conventions
 
-Keep README concise. Put detailed design in `docs/`.
+Keep README concise. Put detailed design in `docs/`. The [documentation index](README.md) classifies current contracts, design intent and dated history. Update the owning contract and current-state summary when behavior changes; avoid copying schema unions, undated test counts or deployment claims into multiple pages. Link to source-specific proof. Renew the [current gallery](screenshots/README.md) from a clean retained build, preserving old proof images and recording imports/fixtures honestly.
 
 Recommended docs:
 

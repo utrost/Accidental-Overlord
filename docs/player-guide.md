@@ -28,13 +28,14 @@ Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks fo
 
 ## Controls
 
-Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, `UNITS` opens the portrait roster, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `VIEW` frames the map and controls motion, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, `UNITS` opens the portrait roster, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
 | Keyboard | Action |
 |---|---|
 | D / V / B | Dig / Seal / Door |
 | R / S / G | Rat / Trap (also rearm) / Guard Zone |
 | T / L | Treasury / Lair |
+| U / J (survival only) | Fungus Tender / Angry Goose |
 | I / P / O | Inspect / Pan / objectives |
 | F / E | View controls / combat time |
 | N | Unit roster; pauses active combat |

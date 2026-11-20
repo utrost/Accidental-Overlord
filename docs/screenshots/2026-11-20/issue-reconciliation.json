@@ -1,0 +1,142 @@
+{
+  "reviewedAt": "2026-11-20T09:48:35.600118+00:00",
+  "documentationRevision": "4374cc354631b5334e39ffebb85db509d4796db2",
+  "method": "Body-only REST PATCH after checking all original bodies; returned body/state/labels verified",
+  "issues": [
+    {
+      "number": 1,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/1",
+      "title": "[P2] Track Chapter 1 hardening, documentation refresh and the rural visual pass",
+      "state": "open",
+      "updatedAt": "2026-11-20T09:48:22Z",
+      "beforeBodySha256": "90bdad38c2175ca2ce86fcec751760ebf9e4ab824b7a5a8d60b22f46e1d0820f",
+      "afterBodySha256": "811ed0ba87e1000075700c9e50dc2b4736600eccf62ac021c8eea2b682138f2c"
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/15",
+      "title": "[P1] Make public releases reproducible and expose the deployed revision",
+      "state": "open",
+      "updatedAt": "2026-11-20T09:48:23Z",
+      "beforeBodySha256": "a821078f8b68fa54e66c9580c2db4f4bbdc31af21604d014bd5864adab40865a",
+      "afterBodySha256": "50d322b94084a0ecd89fb50388f46985baa3a2a242b673074609309b4f4feb4a"
+    },
+    {
+      "number": 20,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/20",
+      "title": "[P2] Reconcile current README, mechanics, architecture and art documentation with the build",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:24Z",
+      "beforeBodySha256": "1b85428e190c3bfb5e17199f55e294370f4e5e9bf7de21e5e9916debca1d3ee6",
+      "afterBodySha256": "2529071696a24659d139d6e69bd2a44edb9f15c8ad07059b4f972a23b866f1e7"
+    },
+    {
+      "number": 21,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/21",
+      "title": "[P2] Turn the roadmaps into a current, issue-linked implementation sequence",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:25Z",
+      "beforeBodySha256": "84537a95c65ba062e7fb5bbd8b06caa026afdf3f357c2f94c8a6206b93816b1a",
+      "afterBodySha256": "7d53763ca5bb95ad69b2a032883a6f6916dcb1c373053dd9e1adc04402d16a67"
+    },
+    {
+      "number": 22,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/22",
+      "title": "[P2] Update smoke and documentation gates to validate current mission behavior",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:26Z",
+      "beforeBodySha256": "dc9b4525e39df3dd110c6092768ce65e5558dea169b233fa55adf1473bbc3626",
+      "afterBodySha256": "077701867b15f60513a26e700ec4782d0b8906022055adbe2e4cf15aa4b766bd"
+    },
+    {
+      "number": 34,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/34",
+      "title": "[P2] Collect fresh-player and real-phone evidence for Chapter 1 and Hold 20",
+      "state": "open",
+      "updatedAt": "2026-11-20T09:48:27Z",
+      "beforeBodySha256": "bee919c3bf6974ec5751ce707b073f07f626a2eeb2a449679b42b9bcd9d479a7",
+      "afterBodySha256": "410087827a0be021c73233c75baea3894e116a503318aa9999944fc85324cab6"
+    },
+    {
+      "number": 35,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/35",
+      "title": "[P3] Consolidate connected-room calculations into one shared implementation",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:27Z",
+      "beforeBodySha256": "359ee6893da6eacf15e3748daca45ece1732d645815aac98707d5a236013d32e",
+      "afterBodySha256": "e07387872a9da63c9b7dc135a61d0108fa6b21842fe3e67bb27e02f34a6644bd"
+    },
+    {
+      "number": 38,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/38",
+      "title": "[P2] Track the illustrated cellar graphics and presentation pass",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:28Z",
+      "beforeBodySha256": "d9c4443116fe63bc951cc38440a53db13cca68c97bdd6cad3a5d699dae9e0a78",
+      "afterBodySha256": "22ea43dbe5104f820ab51e6ea6571d8cc21d4bfaee6890ea9a5e3ccf219fb2e1"
+    },
+    {
+      "number": 52,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/52",
+      "title": "[P2] Track Rumor Economy and the staged roadmap toward open-ended cellar play",
+      "state": "open",
+      "updatedAt": "2026-11-20T09:48:29Z",
+      "beforeBodySha256": "3ce24493e9644fda70078496b26728dffdc6b399949afdaf63070c6840caccb3",
+      "afterBodySha256": "2649d981945ea0a524cabf0e35c8e53dd6ea9ad4b71b17059b408e9d9c550f63"
+    },
+    {
+      "number": 53,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/53",
+      "title": "[P2] Epic: Build the seeded 12-raid Rumor Economy prototype",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:30Z",
+      "beforeBodySha256": "9500ae9c2dc066b1c7750800a10cdac7d46bacd4daa6700ef360c57e6316c25a",
+      "afterBodySha256": "5b52b46622bb0992e69ea1fcc4b92b496a55a6ab865cff8ed656a83bf01a195a"
+    },
+    {
+      "number": 54,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/54",
+      "title": "[P2] Epic: Make upgrade choices shape the dungeon during each run",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:31Z",
+      "beforeBodySha256": "82c68e9f2647cbc9f7effedd1c3232d7eac9fef5d5146104c232113f967a4e7b",
+      "afterBodySha256": "c73a22332c89c7207528391bc2774f390e200719c1c80df2769c2f3c33606a7e"
+    },
+    {
+      "number": 55,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/55",
+      "title": "[P2] Epic: Add support and territorial roles to defenders and intruders",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:32Z",
+      "beforeBodySha256": "cab054564276b5091c6359d0a0ce7e7dbe73d25a7b7aed37197c0e74a1c973bf",
+      "afterBodySha256": "aedf3325c38000c536586db626aaa57f4d45b63747100c0b11bc8dd0e7b00cdf"
+    },
+    {
+      "number": 56,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/56",
+      "title": "[P2] Epic: Expand the cellar and make Rumor change the world response",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:33Z",
+      "beforeBodySha256": "bf34d891aff2a428547ebcbd6825145449af01794a9ad861d505b048a0938d20",
+      "afterBodySha256": "16d978f521a2a0365a1701ac50c8a1fd4dcf6c9a2cb314ba9ffc1e31179d9a61"
+    },
+    {
+      "number": 57,
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/57",
+      "title": "[P2] Epic: Support resumable extended survival with bounded escalation",
+      "state": "closed",
+      "updatedAt": "2026-11-20T09:48:35Z",
+      "beforeBodySha256": "55c68f83ba3f49f539a11a83e14b5367278b9ec0e79fb4b6e8cfcf2a4c5d39ed",
+      "afterBodySha256": "c3109eb7d8c693c527a60d71ff351c6bfdb75c3bfe97ae10d4d279ab4146de9f"
+    }
+  ],
+  "milestone": {
+    "number": 1,
+    "url": "https://github.com/utrost/Accidental-Overlord/milestone/1",
+    "state": "closed",
+    "openIssues": 0,
+    "closedIssues": 11,
+    "description": "Historical v1 prototype milestone, completed locally on 2026-11-18 in merged PR #77: twelve seeded raids, six tradeoffs and finite Fungus support. Its source-pinned 610-test/native proof remains in docs/playtest-notes/2026-11-18-rumor-economy.md. The current v3 game adds later roles, nine tradeoffs, authored expansion, contracts and local checkpoints; see https://github.com/utrost/Accidental-Overlord/blob/4374cc354631b5334e39ffebb85db509d4796db2/docs/roadmap.md. This milestone remains closed; #34/#52 human/device observations and #15 public release remain open."
+  },
+  "readBackVerified": true
+}
