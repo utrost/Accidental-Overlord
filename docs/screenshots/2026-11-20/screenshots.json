@@ -1,0 +1,286 @@
+{
+  "capturedDate": "2026-11-20",
+  "revision": "8568b4d08a8abca4dbb9fd51bf8545baf8cf0bd6",
+  "artifactId": "f2c427ec1889248fb60fcfa007ac9975b88e15449fbf1666f4ee5e9e5039fc2f",
+  "browser": "Firefox 159.0 / headless Linux",
+  "physicalDeviceEvidence": false,
+  "humanEvidence": false,
+  "screenshots": [
+    {
+      "path": "combat-phone.png",
+      "capturePack": "current",
+      "originalPath": "combat-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "dd561446b0071ece244f3cb8dcc6be2a159c42338ab29cfe246a258d5758b6a1",
+      "bytes": 87357,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "known-nuisance-desktop.png",
+      "capturePack": "current",
+      "originalPath": "known-nuisance-desktop.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "336ff58af5549386569032adf37c3cbef5f39cbba01ba8c80a0b640a1a3eee29",
+      "bytes": 187704,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "known-nuisance-phone.png",
+      "capturePack": "current",
+      "originalPath": "known-nuisance-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "db35a7b5d04e96a5ca63b3a9600777bf7ee2564236f8e47a9fe7a0d01c5c01ce",
+      "bytes": 90868,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "planning-desktop.png",
+      "capturePack": "current",
+      "originalPath": "planning-desktop.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "651ebf38dc1160afcec21d39f60caa7ddf3bd66ddd117c44506c555a0b7772bc",
+      "bytes": 386694,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "roster-phone.png",
+      "capturePack": "current",
+      "originalPath": "roster-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "d51a65f913aa60ee5ba24ac8be8d84634012b6f4b1857f4745ffb60234a12673",
+      "bytes": 85518,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "selector-desktop.png",
+      "capturePack": "current",
+      "originalPath": "selector-desktop.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "c583784535bb8a09a26bd1625eba8c647f6342e4fc914efbb9e3e64cc75c7a61",
+      "bytes": 311926,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "selector-phone.png",
+      "capturePack": "current",
+      "originalPath": "selector-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "1660c0cab91f1247932d816458733e060f1b0846a49145933ec8e2df2603b07f",
+      "bytes": 108072,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "survival-setup-desktop.png",
+      "capturePack": "current",
+      "originalPath": "survival-setup-desktop.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "20c2a919558f112fe0f46360f8c58e49c85f42a919b1f59d8cfd18af8a8e782b",
+      "bytes": 355589,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "survival-setup-phone.png",
+      "capturePack": "current",
+      "originalPath": "survival-setup-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "4327a76c77d574920ed91da8b0c167e4b705cf77117267cb1966dc892e0ed954",
+      "bytes": 151748,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "view-phone.png",
+      "capturePack": "current",
+      "originalPath": "view-phone.png",
+      "evidence": "native fresh-page menus / paid commands; one partial wave, zero completions",
+      "sha256": "2b3f2fcb7bec1d4e82183b0f6c5766f88a7cf56d2bf5d4d02d1cfa88caa730fa",
+      "bytes": 115950,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "survival-tactical-desktop.png",
+      "capturePack": "tactical",
+      "originalPath": "tactical-map-1440x900.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "1c3cfcec201f3e19f0f4dd115cec61e5feebb9e00c864377b15d85f1cbe8f9f4",
+      "bytes": 189616,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "survival-tactical-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "tactical-map-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "159f03bcebb1f3ddebe99e57243023dd2c8f7dac3a12fc25174fec57eeccb125",
+      "bytes": 104374,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "tactical-filters-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "tactical-role-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "a134c57d22deeebdd2679163664a0c442d9ef6df7f818e26ad1f23eb782ad263",
+      "bytes": 108882,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "maintenance-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "maintenance-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "2dbbe7a914735f58f2f3401c2f36d223baac362e7a504c96f15f8a7422b51c68",
+      "bytes": 105150,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "battle-report-desktop.png",
+      "capturePack": "tactical",
+      "originalPath": "report-recent-1440x900.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "00d75e7619ea3ff43cbf3642bc07299ee9113149a1e1cfbac9b2fc18ab2f78b8",
+      "bytes": 361706,
+      "dimensions": [
+        1440,
+        900
+      ]
+    },
+    {
+      "path": "combat-time-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "time-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "c7a373d66d369662d4dfe5d65ad79a7c284b2c8c9f261b208c90e1534e2c9262",
+      "bytes": 148546,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "roster-narrow-desktop.png",
+      "capturePack": "tactical",
+      "originalPath": "roster-focus-desktop-700x720.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "d8294bc200bfd18160c6e2593d7b72f373a191ea2d97dd37560671bf56e911ed",
+      "bytes": 173837,
+      "dimensions": [
+        700,
+        720
+      ]
+    },
+    {
+      "path": "survival-results-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "results-return.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "d60085152f6d5dc30ef021b77104a7e6893f4f706c69ee9919ea55c46ea85392",
+      "bytes": 191076,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "mission-locks-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "mission-locked-guide-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "45e88bdcab56180ea64fd83e89d5823cfd4c7c5a45cbe8218a042294e9bad42d",
+      "bytes": 122135,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "fungus-tender-390x844.png",
+      "capturePack": "roles",
+      "originalPath": "fungus-tender-390x844.png",
+      "evidence": "native role reference; no purchases, domain injection or completed raids",
+      "sha256": "499c45f06599f61ab6c05e535f3137ea5bbde4a390cbb4bd25010829e39b7d5b",
+      "bytes": 141624,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "angry-goose-390x844.png",
+      "capturePack": "roles",
+      "originalPath": "angry-goose-390x844.png",
+      "evidence": "native role reference; no purchases, domain injection or completed raids",
+      "sha256": "50b1db2a4b4dd6c17006c57a10630cb728600d6137cb849861b75ee4ab572b8f",
+      "bytes": 120206,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "priest-390x844.png",
+      "capturePack": "roles",
+      "originalPath": "priest-390x844.png",
+      "evidence": "native role reference; no purchases, domain injection or completed raids",
+      "sha256": "40a81678bbd4eff570e3ab8181639cec36f0fd9c3b57761490e356849b247034",
+      "bytes": 117500,
+      "dimensions": [
+        390,
+        844
+      ]
+    },
+    {
+      "path": "live-defenders-phone.png",
+      "capturePack": "tactical",
+      "originalPath": "legal-roster-defenders-390x844.png",
+      "evidence": "legal v3 checkpoint import and native controls; excludes injected nine-role fixture",
+      "sha256": "8853e7fe8627bee067cb5866ab649ab32446f8ac39f0d776be73399c600a6d82",
+      "bytes": 93285,
+      "dimensions": [
+        390,
+        844
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "issues": [
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 1,
+      "state": "OPEN",
+      "title": "[P2] Track Chapter 1 hardening, documentation refresh and the rural visual pass",
+      "updatedAt": "2026-11-20T09:48:22Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/1"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 2,
+      "state": "CLOSED",
+      "title": "[P1] Make simulation outcomes independent of rendering frame rate",
+      "updatedAt": "2026-11-18T12:35:40Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/2"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 3,
+      "state": "CLOSED",
+      "title": "[P1] Align the playtest harness with live mission lifecycle and spawning",
+      "updatedAt": "2026-11-18T12:35:42Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/3"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 4,
+      "state": "CLOSED",
+      "title": "[P1] Preserve valid hero routes across combined Door and Seal edits",
+      "updatedAt": "2026-11-18T12:35:44Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/4"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 5,
+      "state": "CLOSED",
+      "title": "[P1] Prevent Scouts and Inspectors from selecting unreachable objectives behind Doors",
+      "updatedAt": "2026-11-18T12:35:45Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/5"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 6,
+      "state": "CLOSED",
+      "title": "[P1] Stop HUD and Planning-window input from modifying the dungeon",
+      "updatedAt": "2026-11-18T12:35:47Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/6"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 7,
+      "state": "CLOSED",
+      "title": "[P1] Reset run interaction state and enforce mission unlocks when commands execute",
+      "updatedAt": "2026-11-18T12:35:49Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/7"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 8,
+      "state": "CLOSED",
+      "title": "[P1] Preview the selected mission's actual waves and risks",
+      "updatedAt": "2026-11-18T12:35:51Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/8"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 9,
+      "state": "CLOSED",
+      "title": "[P1] Make tutorial cards and post-wave planning follow the selected mission",
+      "updatedAt": "2026-11-18T12:35:52Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/9"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 10,
+      "state": "CLOSED",
+      "title": "[P1] Return challenge recap cards to a usable maintenance phase",
+      "updatedAt": "2026-11-18T12:35:54Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/10"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 11,
+      "state": "CLOSED",
+      "title": "[P1] Relayout controls and map presentation after viewport or orientation changes",
+      "updatedAt": "2026-11-18T12:35:56Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/11"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 12,
+      "state": "CLOSED",
+      "title": "[P1] Fit selector and modal content to desktop and short landscape viewports",
+      "updatedAt": "2026-11-18T12:35:58Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/12"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 13,
+      "state": "CLOSED",
+      "title": "[P2] Apply Guard Zone capacity rules to passive creature arrivals",
+      "updatedAt": "2026-11-18T12:35:59Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/13"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 14,
+      "state": "CLOSED",
+      "title": "[P1] Revalidate mission balance using legal player actions and the corrected runtime",
+      "updatedAt": "2026-11-18T12:36:02Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/14"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 15,
+      "state": "OPEN",
+      "title": "[P1] Make public releases reproducible and expose the deployed revision",
+      "updatedAt": "2026-11-20T09:48:23Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/15"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 16,
+      "state": "CLOSED",
+      "title": "[P2] Show mission-correct victory and defeat cards for all Chapter 1 incidents",
+      "updatedAt": "2026-11-18T12:36:04Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/16"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyEg",
+          "name": "bug",
+          "description": "Something isn't working",
+          "color": "d73a4a"
+        }
+      ],
+      "number": 17,
+      "state": "CLOSED",
+      "title": "[P2] Make Door occupancy validation consistent in both build orders",
+      "updatedAt": "2026-11-18T12:36:06Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/17"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 18,
+      "state": "CLOSED",
+      "title": "[P2] Prove a coherent rural low-poly visual style in the running game",
+      "updatedAt": "2026-11-18T12:36:08Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/18"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 19,
+      "state": "CLOSED",
+      "title": "[P2] Improve mobile HUD and command-tray hierarchy and touch usability",
+      "updatedAt": "2026-11-18T12:36:10Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/19"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        }
+      ],
+      "number": 20,
+      "state": "CLOSED",
+      "title": "[P2] Reconcile current README, mechanics, architecture and art documentation with the build",
+      "updatedAt": "2026-11-20T09:48:24Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/20"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        }
+      ],
+      "number": 21,
+      "state": "CLOSED",
+      "title": "[P2] Turn the roadmaps into a current, issue-linked implementation sequence",
+      "updatedAt": "2026-11-20T09:48:25Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/21"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        }
+      ],
+      "number": 22,
+      "state": "CLOSED",
+      "title": "[P2] Update smoke and documentation gates to validate current mission behavior",
+      "updatedAt": "2026-11-20T09:48:26Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/22"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 23,
+      "state": "CLOSED",
+      "title": "[P2] Own one run state instead of mirroring simulation fields in GameScene",
+      "updatedAt": "2026-11-18T12:36:18Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/23"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 24,
+      "state": "CLOSED",
+      "title": "[P2] Extract dungeon and entity presentation lifecycles from the Phaser scene",
+      "updatedAt": "2026-11-18T12:36:20Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/24"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 25,
+      "state": "CLOSED",
+      "title": "[P2] Replace terrain, entry and Turnip Box placeholders with coherent cellar art",
+      "updatedAt": "2026-11-18T12:36:21Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/25"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 26,
+      "state": "CLOSED",
+      "title": "[P2] Give Treasury and Lair footprints distinct rural props and readable boundaries",
+      "updatedAt": "2026-11-18T12:36:23Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/26"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 27,
+      "state": "CLOSED",
+      "title": "[P2] Create readable hero role art with consistent intruder identity",
+      "updatedAt": "2026-11-18T12:36:25Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/27"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 28,
+      "state": "CLOSED",
+      "title": "[P2] Give Rats and Goblins recognizable inhabitant art and motion",
+      "updatedAt": "2026-11-18T12:36:27Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/28"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 29,
+      "state": "CLOSED",
+      "title": "[P2] Replace abstract Door, trap and Guard Zone markers with readable state art",
+      "updatedAt": "2026-11-18T12:36:30Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/29"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 30,
+      "state": "CLOSED",
+      "title": "[P2] Make damage, health, deaths and entity intent readable during combat",
+      "updatedAt": "2026-11-18T12:36:31Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/30"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyWw",
+          "name": "question",
+          "description": "Further information is requested",
+          "color": "d876e3"
+        }
+      ],
+      "number": 31,
+      "state": "CLOSED",
+      "title": "[P2] Define and implement meaningful Rumor consequences for mission play",
+      "updatedAt": "2026-11-18T12:36:33Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/31"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 32,
+      "state": "CLOSED",
+      "title": "[P2] Honor mission starting-layout contracts with authored scenario maps",
+      "updatedAt": "2026-11-18T12:36:35Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/32"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyWw",
+          "name": "question",
+          "description": "Further information is requested",
+          "color": "d876e3"
+        }
+      ],
+      "number": 33,
+      "state": "CLOSED",
+      "title": "[P2] Define and implement mission lesson goals beyond surviving fixed waves",
+      "updatedAt": "2026-11-18T12:36:37Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/33"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 34,
+      "state": "OPEN",
+      "title": "[P2] Collect fresh-player and real-phone evidence for Chapter 1 and Hold 20",
+      "updatedAt": "2026-11-20T09:48:27Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/34"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 35,
+      "state": "CLOSED",
+      "title": "[P3] Consolidate connected-room calculations into one shared implementation",
+      "updatedAt": "2026-11-20T09:48:27Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/35"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 38,
+      "state": "CLOSED",
+      "title": "[P2] Track the illustrated cellar graphics and presentation pass",
+      "updatedAt": "2026-11-20T09:48:28Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/38"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 39,
+      "state": "CLOSED",
+      "title": "[P2] Build one polished playable cellar scene as the graphics quality benchmark",
+      "updatedAt": "2026-11-18T09:27:04Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/39"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 40,
+      "state": "CLOSED",
+      "title": "[P2] Give terrain and landmarks convincing cellar depth and atmosphere",
+      "updatedAt": "2026-11-18T11:55:45Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/40"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 41,
+      "state": "CLOSED",
+      "title": "[P2] Frame the playable cellar and combat clearly on phone and desktop",
+      "updatedAt": "2026-11-18T11:55:47Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/41"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 42,
+      "state": "CLOSED",
+      "title": "[P2] Give all characters expressive silhouettes and readable equipment",
+      "updatedAt": "2026-11-18T10:39:21Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/42"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 43,
+      "state": "CLOSED",
+      "title": "[P2] Make connected Treasuries and Lairs look like inhabited spaces",
+      "updatedAt": "2026-11-18T11:55:49Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/43"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 44,
+      "state": "CLOSED",
+      "title": "[P2] Give the HUD, controls and dialogs a finished rural interface treatment",
+      "updatedAt": "2026-11-18T13:41:06Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/44"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 45,
+      "state": "CLOSED",
+      "title": "[P2] Add expressive movement, attack and reaction animation without combat clutter",
+      "updatedAt": "2026-11-18T11:55:51Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/45"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 48,
+      "state": "CLOSED",
+      "title": "[P2] Bring preparation routes, coverage and budgets into one actionable Plan board",
+      "updatedAt": "2026-11-18T11:55:52Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/48"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 49,
+      "state": "CLOSED",
+      "title": "[P2] Give later missions competing finite supply choices",
+      "updatedAt": "2026-11-18T11:55:54Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/49"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 52,
+      "state": "OPEN",
+      "title": "[P2] Track Rumor Economy and the staged roadmap toward open-ended cellar play",
+      "updatedAt": "2026-11-20T09:48:29Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/52"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 53,
+      "state": "CLOSED",
+      "title": "[P2] Epic: Build the seeded 12-raid Rumor Economy prototype",
+      "updatedAt": "2026-11-20T09:48:30Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/53"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 54,
+      "state": "CLOSED",
+      "title": "[P2] Epic: Make upgrade choices shape the dungeon during each run",
+      "updatedAt": "2026-11-20T09:48:31Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/54"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 55,
+      "state": "CLOSED",
+      "title": "[P2] Epic: Add support and territorial roles to defenders and intruders",
+      "updatedAt": "2026-11-20T09:48:32Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/55"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 56,
+      "state": "CLOSED",
+      "title": "[P2] Epic: Expand the cellar and make Rumor change the world response",
+      "updatedAt": "2026-11-20T09:48:33Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/56"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 57,
+      "state": "CLOSED",
+      "title": "[P2] Epic: Support resumable extended survival with bounded escalation",
+      "updatedAt": "2026-11-20T09:48:35Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/57"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 58,
+      "state": "CLOSED",
+      "title": "[P2] Define the seeded survival run contract and 12-raid lifecycle",
+      "updatedAt": "2026-11-18T15:31:57Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/58"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 59,
+      "state": "CLOSED",
+      "title": "[P2] Generate seeded survival parties from bounded threat budgets",
+      "updatedAt": "2026-11-18T15:31:59Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/59"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 60,
+      "state": "CLOSED",
+      "title": "[P2] Make the optional 12-raid Rumor Economy mode playable with seed selection",
+      "updatedAt": "2026-11-18T15:32:01Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/60"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 61,
+      "state": "CLOSED",
+      "title": "[P2] Apply run upgrades through shared effective-rule queries",
+      "updatedAt": "2026-11-18T15:32:04Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/61"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 62,
+      "state": "CLOSED",
+      "title": "[P2] Offer one of three seeded upgrades after raids 3, 6 and 9",
+      "updatedAt": "2026-11-18T15:32:06Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/62"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 63,
+      "state": "CLOSED",
+      "title": "[P2] Author six upgrade tradeoffs that support different layouts",
+      "updatedAt": "2026-11-18T15:32:08Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/63"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 64,
+      "state": "CLOSED",
+      "title": "[P2] Define and implement bounded Fungus Tender support rules",
+      "updatedAt": "2026-11-18T15:32:11Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/64"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 65,
+      "state": "CLOSED",
+      "title": "[P2] Integrate the Fungus Tender into hiring, art, inspection and teaching",
+      "updatedAt": "2026-11-18T15:32:13Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/65"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 66,
+      "state": "CLOSED",
+      "title": "[P2] Validate the Rumor Economy prototype with several viable dungeon strategies",
+      "updatedAt": "2026-11-18T15:32:16Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/66"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 67,
+      "state": "CLOSED",
+      "title": "[P2] Add an Angry Goose that rewards territorial defense",
+      "updatedAt": "2026-11-18T19:31:26Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/67"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 68,
+      "state": "CLOSED",
+      "title": "[P2] Add a Priest with readable and interruptible party support",
+      "updatedAt": "2026-11-18T19:31:29Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/68"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 69,
+      "state": "CLOSED",
+      "title": "[P2] Derive board bounds, objectives and entries from scenario data",
+      "updatedAt": "2026-11-18T19:31:30Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/69"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 70,
+      "state": "CLOSED",
+      "title": "[P2] Offer authored cellar expansion pockets with explicit risk and cost",
+      "updatedAt": "2026-11-18T19:31:32Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/70"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 71,
+      "state": "CLOSED",
+      "title": "[P2] Support announced raids from multiple legal entrances",
+      "updatedAt": "2026-11-18T19:31:34Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/71"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 72,
+      "state": "CLOSED",
+      "title": "[P2] Turn Rumor tiers into a seeded event deck with warnings and counterplay",
+      "updatedAt": "2026-11-18T19:31:36Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/72"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 73,
+      "state": "CLOSED",
+      "title": "[P2] Define versioned survival checkpoints and deterministic restoration",
+      "updatedAt": "2026-11-18T19:31:38Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/73"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 74,
+      "state": "CLOSED",
+      "title": "[P2] Add local survival autosave, resume and safe recovery controls",
+      "updatedAt": "2026-11-18T19:31:40Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/74"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 75,
+      "state": "CLOSED",
+      "title": "[P2] Extend validated survival beyond raid 12 with milestones and retirement",
+      "updatedAt": "2026-11-18T19:31:42Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/75"
+    },
+    {
+      "labels": [
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyHA",
+          "name": "documentation",
+          "description": "Improvements or additions to documentation",
+          "color": "0075ca"
+        },
+        {
+          "id": "LA_kwDOTpYXz88AAAACuJXyMg",
+          "name": "enhancement",
+          "description": "New feature or request",
+          "color": "a2eeef"
+        }
+      ],
+      "number": 76,
+      "state": "CLOSED",
+      "title": "[P2] Validate long-run balance, checkpoint recovery and bounded presentation",
+      "updatedAt": "2026-11-18T19:31:44Z",
+      "url": "https://github.com/utrost/Accidental-Overlord/issues/76"
+    }
+  ],
+  "counts": {
+    "total": 70,
+    "closed": 66,
+    "open": 4
+  },
+  "openIssues": [
+    1,
+    15,
+    34,
+    52
+  ]
+}

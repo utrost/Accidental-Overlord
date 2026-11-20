@@ -1,6 +1,6 @@
 # Door Lesson Decision
 
-Date: 2026-09-04
+Original decision: 2026-09-04. Historical rationale retained; the Door mission and route-safe edits are implemented. Use the [current rules](current-mechanics-reference.md) and [mission contracts](chapter-1-mission-contracts.md) for executable behavior.
 
 ## Decision
 

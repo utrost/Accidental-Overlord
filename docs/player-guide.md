@@ -1,6 +1,6 @@
 # Player Guide
 
-Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
+Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. Reviewed 2026-11-20. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
 
 ## Pick a mission
 
@@ -18,6 +18,8 @@ All incidents are directly selectable. Chapter 1 and Hold 20 have no saves or pe
 
 The maps differ: look for the vault/work/evidence alcoves, the Door mission's ready bypass, and the finale/challenge habitat pockets. Mission tools are deliberately limited. Suspicious Floor has traps and Rats, not Treasury. Surviving and demonstrating the optional lesson are reported separately; missing mastery does not secretly revoke a win.
 
+The [current screenshot gallery](screenshots/README.md) shows the selector, map, planning, maintenance and inspection controls on the retained local build.
+
 ## First moves
 
 On phone, tap `MON`, then `RAT`, then a dug corridor near the incoming route. On desktop, press R and click. A Rat costs 2 Loot and fights nearby intruders automatically. Dig adjacent rock with `BUILD → DIG` or D: each tile costs 1 Loot and gives 2 Materials, while increasing Rumor by 1.
@@ -26,13 +28,14 @@ Tap `WAVE` twice, or press SPACE twice, when ready. The first activation asks fo
 
 ## Controls
 
-Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, `UNITS` opens the portrait roster, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
+Compact controls stay in five shallow groups: `BUILD`, `MON`, `INFO`, `WAVE`, `RESET`. Only unlocked tools appear. `INFO → LOOK` inspects units/tiles, `PAN` drags the map, `VIEW` frames the map and controls motion, `MUTE/UNMUTE` changes audio, `TIME` controls combat viewing, `UNITS` opens the portrait roster, and `GOAL` shows completion and lesson progress. During combat WAVE becomes PAUSE / RESUME; after the run it becomes RESULTS. Single-finger taps build on release and drags build along the route. Pinch zooms without spending; two fingers can pan. Planning can hide/show; short landscape uses a scrollable card with a return action.
 
 | Keyboard | Action |
 |---|---|
 | D / V / B | Dig / Seal / Door |
 | R / S / G | Rat / Trap (also rearm) / Guard Zone |
 | T / L | Treasury / Lair |
+| U / J (survival only) | Fungus Tender / Angry Goose |
 | I / P / O | Inspect / Pan / objectives |
 | F / E | View controls / combat time |
 | N | Unit roster; pauses active combat |

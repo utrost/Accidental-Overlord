@@ -1,6 +1,6 @@
 # Economy and Combat Design
 
-This is a broader design-direction document, not the exact current implementation. For the live greybox rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The current prototype only implements Loot, Materials, Rumor, Lair-derived creature capacity, Treasury/Lair rooms, Guard Zones, Spike Traps, passive rat/goblin attraction, rats, Goblin Stabbers, Fighters, Thieves, Scouts, and Inspectors, plus Doors, Seals, authored mission maps, bounded late Rumor pressure, and optional lesson evaluation.
+This is a broader design-direction document, not the exact current implementation. For the implemented rulebook, see [Current Mechanics Reference](current-mechanics-reference.md). The original scenarios implement Loot, Materials, Rumor, Lair-derived capacity, Treasury/Lair rooms, Guard Zones, traps, passive Rats/Goblins, four intruder roles, Doors/Seals, authored maps and optional lesson evaluation. The optional mode additionally implements the support, upgrades, contracts, expansion, pressure and checkpoint systems summarized below. Food, Labor, production chains, upkeep and proposed extra rooms in this design are not implemented.
 
 ## Design intent
 
@@ -552,11 +552,11 @@ Goal: steal visible Loot, then escape.
 
 ### Scout / Torchbearer
 
-Goal: reveal paths and traps, then escape. If they escape, future waves become smarter.
+Current Scout: disarm/map a reachable armed trap, then escape for Rumor. A direct improvement to future-wave intelligence is a design possibility, not an implemented escape effect.
 
 ### Priest
 
-Goal: support party, repel monsters, heal allies, sanctify rooms later.
+Current survival-only Priest: finite path-reachable party healing. Repelling monsters and sanctifying rooms remain design possibilities.
 
 ### Inspector
 
@@ -694,6 +694,6 @@ Original recommendation: do Candidate C first, then Candidate A/B:
 
 This keeps the game testable before adding more systems.
 
-## Optional seeded prototype update — 2026-11-18
+## Optional mode — reviewed 2026-11-20
 
-[Rumor Economy](rumor-economy.md) now scopes twelve seeded raids, six run-local tradeoffs and a finite stationary Fungus Tender to an optional save-free mode. Existing Chapter 1/Hold 20 statistics remain unchanged. Longer runs, other proposed monsters, expansion and persistent progression remain future work; see the active [roadmap](roadmap.md).
+[Rumor Economy](rumor-economy.md) implements standard twelve-raid play, three short contracts (12/15/18), nine upgrade tradeoffs, finite Fungus/Goose support and Priest healing, authored expansion and announced events. Standard success offers ordinary or Restless continuation up to 240 raids with explicit retirement. Versioned local preparation checkpoints support resume/export/import; interrupted combat returns to preparation. Chapter 1 and Hold 20 remain save-free. Procedural maps, later chapters and permanent campaign progression remain future design. See the [current state](current-prototype.md) and [active roadmap](roadmap.md).

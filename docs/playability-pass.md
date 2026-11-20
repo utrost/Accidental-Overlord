@@ -1,6 +1,6 @@
 # Closer action, inhabited rooms and preparation choices
 
-The five-improvement pass builds on the [six-character family](character-family.md). It keeps Phaser 2D, renderer-independent rules, the seven authored scenarios, save-free play and local-only release testing.
+The five-improvement pass builds on the [six-character family](character-family.md). It keeps Phaser 2D, renderer-independent rules, the seven authored scenarios, save-free Chapter 1/Hold 20 and local-only release testing. Optional survival subsequently adds checkpoints under its [separate contract](rumor-economy.md).
 
 ## 1. Closer framing with explicit camera control
 

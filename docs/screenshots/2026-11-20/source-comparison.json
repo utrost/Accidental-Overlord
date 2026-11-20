@@ -1,0 +1,11 @@
+{
+  "documentationBaseline": "655e4d858f798c98bd9f671380893d5a6b1aaec5",
+  "testedApplicationSource": "8568b4d08a8abca4dbb9fd51bf8545baf8cf0bd6",
+  "comparedPaths": [
+    "src",
+    "public"
+  ],
+  "identical": true,
+  "screenshotCount": 23,
+  "method": "git diff --exit-code TESTED_SOURCE -- src public; SHA-256 each curated image"
+}

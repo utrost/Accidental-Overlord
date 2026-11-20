@@ -6,7 +6,7 @@ Jan wanted turnips and quiet. The world saw a relic vault, a dungeon, an economi
 
 This document defines the target shape of the game so future implementation slices can refer to one stable product direction instead of drifting between tutorial greybox, open-ended sandbox, and long survival mode.
 
-Status reconciled 2026-11-19: the six Chapter 1 missions and optional Hold 20 already implement the mission structure below. Optional Rumor Economy now implements bounded extended survival, local checkpoints, authored sectors, announced events, support roles, short contracts, optional Restless pressure and nine upgrade tradeoffs; its [rulebook](rumor-economy.md) defines current behavior. Later chapters, campaign/meta progression, procedural content and the original migration sequence remain design/history rather than a parallel backlog. Proposed Priest abilities below beyond finite healing are design options, not implemented rules. Use the [current prototype](current-prototype.md) and sole [active roadmap](roadmap.md).
+Status reviewed 2026-11-20: the six Chapter 1 missions and optional Hold 20 already implement the mission structure below. Optional Rumor Economy now implements bounded extended survival, local checkpoints, authored sectors, announced events, support roles, short contracts, optional Restless pressure and nine upgrade tradeoffs; its [rulebook](rumor-economy.md) defines current behavior. Later chapters, campaign/meta progression, procedural content and the original migration sequence remain design/history rather than a parallel backlog. Proposed Priest abilities below beyond finite healing are design options, not implemented rules. Use the [current prototype](current-prototype.md) and sole [active roadmap](roadmap.md).
 
 ## One-sentence vision
 
@@ -108,7 +108,7 @@ Optional modes should reuse mission/scenario infrastructure instead of becoming 
 Other later possibilities remain:
 
 - daily seed;
-- survival cellar;
+- survival variants beyond the implemented bounded seeded mode;
 - weird constraints such as rats-only, no traps, inspectors-only;
 - shareable dungeon layouts or seeds.
 

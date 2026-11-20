@@ -1,6 +1,6 @@
 # Cellar decisions and personality
 
-Implementation pass begun 2026-11-19. This is a scoped follow-up to the locally complete extended cellar, approved as five improvements within an eight-hour timebox. Chapter 1 and Hold 20 keep their simulation rules.
+Implemented and merged in [PR #79](https://github.com/utrost/Accidental-Overlord/pull/79), 2026-11-19. This is a scoped follow-up to the locally complete extended cellar, approved as five improvements within an eight-hour timebox. Chapter 1 and Hold 20 keep their simulation rules.
 
 ## Decisions
 

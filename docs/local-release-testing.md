@@ -1,6 +1,6 @@
 # Local Release Testing
 
-Public uploads are deferred while the hardening and P2 builds are tested locally. The existing public target is `https://simiono.com/overlord/`; its older deployment is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
+Public and Alice uploads remain deferred under the standing local-only instruction. Reviewed 2026-11-20. The existing public target is `https://simiono.com/overlord/`; its older deployment was observed during the November 17 audit and was not rechecked in this documentation pass. It is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
 
 ## Build identity
 
@@ -118,3 +118,9 @@ The retained [warm-release runner](playtest-notes/2026-11-19-tactical-cellar/war
 `capture-guide-portraits.py --app-url URL --webdriver-url DRIVER --output DIR` uses native element key input to jump to all nine roles and four mission-3 availability sections without purchasing or injecting state. It records zero completed raids. Production proof requires the immutable version endpoint; `--allow-dev-build` is explicitly dirty discovery only.
 
 `capture-motion-choice.py --app-url URL --webdriver-url DRIVER --output DIR` runs the [motion-choice contract](motion-choice.md) with one native legal partial raid and 50 repeated switches across five sizes, plus 20 switches on two imported legal late endings. Repeat with `--reduced-motion`. It reports zero completed raids; the camera-shake diagnostic changes presentation only. Device preference, explicit page choice and reload fallback are recorded separately.
+
+## Current documentation screenshots
+
+Use [the gallery](screenshots/README.md) for current presentation and capture provenance. `python3 scripts/capture-documentation.py --app-url http://127.0.0.1:5194/overlord/ --webdriver-url http://127.0.0.1:4451 --output .tmp/documentation-captures` records native selector, paid campaign setup, planning, partial combat, roster and VIEW controls. It requires a clean production `version.json`, records exact source/browser/viewport metadata, injects no domain state and completes no waves. The gallery additionally uses matching-source tactical and role-reference runners; their legal-checkpoint imports and presentation fixtures are disclosed separately.
+
+Do not replace dated validation screenshots with new-build captures. Add a new dated gallery folder, retain raw capture reports and image hashes, and update the gallery link/README image when the current application changes. Recheck the visible build marker against the release manifest.
