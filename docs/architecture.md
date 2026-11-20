@@ -1,6 +1,6 @@
 # Architecture
 
-The game uses Phaser 3 for browser input/presentation and plain TypeScript for rules. The 2D grid owns positions; isometric coordinates are a projection. This page describes the implementation as of 2026-11-18. The [archived architecture](history/archived-2026-11-18-architecture.md) records earlier design sketches.
+The game uses Phaser 3 for browser input/presentation and plain TypeScript for rules. The 2D grid owns positions; isometric coordinates are a projection. This page describes the implementation reviewed on 2026-11-20. The [archived architecture](history/archived-2026-11-18-architecture.md) records earlier design sketches.
 
 ## Run ownership
 
@@ -16,11 +16,11 @@ The scene separately owns UI interaction, the monotonic runtime clock, cameras, 
 
 `runtime.ts` advances in fixed 1/60-second ticks, schedules configured 650 ms arrivals, and owns mission-aware victory thresholds. Render and input timestamps feed one clock. Bounded frame recovery retains remaining time; a command processes earlier elapsed ticks before mutation. Visibility resume rebases without simulating hidden-tab time. `updateSimulation.ts` resolves combat/movement, deaths/escapes, completion, rewards, passive attraction, and terminal events. Terminal transitions emit once and skip terminal attraction.
 
-Events describe effects, including damage amount/location, movement, theft, citations, trap/door state, defeat, and completion. `lessonGoals.ts` counts successful player commands and actual events and derives required survival versus optional mastery. It stores no persistence and changes no hidden victory condition.
+Events describe effects, including damage amount/location, movement, theft, citations, trap/door state, defeat, and completion. `lessonGoals.ts` counts successful player commands and actual events and derives required survival versus optional mastery. It changes no hidden victory condition. Chapter 1/Hold 20 progress is run-local; optional survival checkpoints include the applicable lesson counters.
 
 ## Scenario and navigation contracts
 
-`missions.ts` owns all seven scenario contracts. `scenarioLayouts.ts` dispatches each declared layout key to a fresh authored grid. `wavePlanning.ts` is shared by preview and execution, adding bounded `rumorPressure.ts` only after fixed teaching waves. `objectives.ts`, `entityRules.ts`, and `pathfinding.ts` share role-reachable routes. Door/Seal validation preserves an entry-to-Box path with every Door closed; active heroes cannot be stranded by new Doors.
+`missions.ts` owns the seven Chapter 1/challenge contracts and optional survival base definition; the seeded descriptor adds its contract/continuation rules. `scenarioLayouts.ts` dispatches each declared layout key to a fresh authored grid. `wavePlanning.ts` is shared by preview and execution, adding bounded `rumorPressure.ts` only after fixed teaching waves. `objectives.ts`, `entityRules.ts`, and `pathfinding.ts` share role-reachable routes. Door/Seal validation preserves an entry-to-Box path with every Door closed; active heroes cannot be stranded by new Doors.
 
 `guardZoneAssignment.ts` is shared by direct and passive stationing. Previews claim arrival beds and assignments consistently with actual arrivals. Content stats and costs live in `src/content/`.
 

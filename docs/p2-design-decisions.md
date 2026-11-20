@@ -1,6 +1,6 @@
 # Local P2 gameplay decisions — 2026-11-18
 
-This implementation preserves the save-free mission selector and renderer-independent simulation. These are the scoped decisions for issues [#31](https://github.com/utrost/Accidental-Overlord/issues/31), [#32](https://github.com/utrost/Accidental-Overlord/issues/32), and [#33](https://github.com/utrost/Accidental-Overlord/issues/33).
+This implementation preserves save-free Chapter 1/Hold 20 and direct mission selection and renderer-independent simulation. These are the scoped decisions for issues [#31](https://github.com/utrost/Accidental-Overlord/issues/31), [#32](https://github.com/utrost/Accidental-Overlord/issues/32), and [#33](https://github.com/utrost/Accidental-Overlord/issues/33).
 
 ## Completion and lesson evaluation
 

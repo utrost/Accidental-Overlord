@@ -45,7 +45,7 @@ The single image per role is an expressive ready pose, not an animation sheet. F
 | Rat | Scurry contacts, bite anticipation/contact/recovery, home rest |
 | Goblin | Hop/step contacts, spoon jab anticipation/contact/recovery, guard/home rest |
 
-Keep equipment inside the full frame; use anchor-aligned sibling frames in a future atlas rather than independently cropped exports. Attach presentation to existing movement/damage/objective/death events. Visual anticipation must not delay a hit, advance a route or change cooldowns; interrupted movement/reset must cancel temporary poses. Retain reduced-motion alternatives and the effect/object caps. Additional directions, atlas packing and pose timings belong to #45's implementation, after reviewing these role silhouettes in motion.
+Keep equipment inside the full frame; use anchor-aligned sibling frames in a future atlas rather than independently cropped exports. Attach presentation to existing movement/damage/objective/death events. Visual anticipation must not delay a hit, advance a route or change cooldowns; interrupted movement/reset must cancel temporary poses. Retain reduced-motion alternatives and the effect/object caps. Additional painted directions, atlas packing and limb-pose timings remain possible future art work. #45 is complete through procedural motion; it does not claim a painted multi-frame atlas.
 
 ## Review evidence
 
@@ -53,6 +53,6 @@ Keep equipment inside the full frame; use anchor-aligned sibling frames in a fut
 
 `scripts/capture-visual-proof.py` records mixed scenes with role letters both present and hidden, in color/grayscale at four viewports, plus the seven untouched authored maps when passed `--all-layouts`. `scripts/capture-character-family.py` checks six Image kinds in adjacent crowd fixtures, native mouse/emulated-touch body inspection with no resource changes, above-body HP placement, real combat/event effects, effect expiry, sixteen full-family create/reset cycles and the reference sheet. Fixtures inject entities/resources and are presentation evidence only. Campaign replay remains a separate legal-command check. Physical-phone performance, fresh-player recognition and human comfort remain [#34](chapter-1-device-study.md).
 
-## Optional seeded prototype update — 2026-11-18
+## Optional mode — reviewed 2026-11-20
 
-[Rumor Economy](rumor-economy.md) now scopes twelve seeded raids, six run-local tradeoffs and a finite stationary Fungus Tender to an optional save-free mode. Existing Chapter 1/Hold 20 statistics remain unchanged. Longer runs, other proposed monsters, expansion and persistent progression remain future work; see the active [roadmap](roadmap.md).
+[Rumor Economy](rumor-economy.md) implements standard twelve-raid play, three short contracts (12/15/18), nine upgrade tradeoffs, finite Fungus/Goose support and Priest healing, authored expansion and announced events. Standard success offers ordinary or Restless continuation up to 240 raids with explicit retirement. Versioned local preparation checkpoints support resume/export/import; interrupted combat returns to preparation. Chapter 1 and Hold 20 remain save-free. Procedural maps, later chapters and permanent campaign progression remain future design. See the [current state](current-prototype.md) and [active roadmap](roadmap.md).

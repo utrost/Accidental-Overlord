@@ -30,7 +30,7 @@ For documentation-only changes, `npm run check:docs` is the focused link/checkli
 
 For browser-facing changes, follow the manual [Browser Smoke Checklist](browser-smoke-checklist.md) after the automated gate. Record whether local preview, Alice preview, or both were checked.
 
-For the current P1/P2 implementation passes, the user requested local-only testing. Use [Local Release Testing](local-release-testing.md); public and Alice deployment are deferred. The following command remains available for a separately requested Alice preview:
+The standing instruction is local-only testing for the current implementation and documentation passes. Use [Local Release Testing](local-release-testing.md); public and Alice deployment are deferred. The following command remains available for a separately requested Alice preview:
 
 When deploying to Alice preview:
 
@@ -216,10 +216,10 @@ Every meaningful slice should be:
 
 1. Tested locally.
 2. Built locally.
-3. Deployed to Alice preview if it affects playability/UI.
+3. Checked against a retained local production artifact when it affects playability/UI. Alice/public uploads require a separate request.
 4. Committed with a clear message.
 5. Pushed.
-6. Verified in GitHub Actions.
+6. Checked in GitHub Actions when available. The November 19 hosted jobs were rejected before any steps by an account billing/spending restriction; record that limitation and the separate local gate, and never report a hosted pass without execution.
 
 Known harmless warning:
 

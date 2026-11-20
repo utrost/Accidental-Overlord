@@ -1,5 +1,7 @@
 # Tactical cellar controls — local validation
 
+Historical source-pinned validation. The preview/artifact statements below describe this November 19 run; use [current state](../current-prototype.md) for the active local build and [the current gallery](../screenshots/README.md) for fresh captures.
+
 Executed 2026-11-19 for [PR #80](https://github.com/utrost/Accidental-Overlord/pull/80), within the additional four-hour enhancement timebox. [Implemented control contract](../tactical-cellar.md). Public/Alice deployment and physical-phone/player observations remain deferred.
 
 ## Tested source and release

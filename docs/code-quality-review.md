@@ -1,12 +1,12 @@
 # Code Quality Review
 
-Local review updated 2026-11-18. Earlier counts and suggested slices are [archived](history/archived-2026-11-18-code-quality-review.md). Run `npm run check` for current automated counts; they are reported with build evidence rather than copied into multiple status documents.
+Local review updated 2026-11-20. Earlier counts and suggested slices are [archived](history/archived-2026-11-18-code-quality-review.md). Run `npm run check` for current automated counts; they are reported with build evidence rather than copied into multiple status documents.
 
 ## Implemented corrections
 
 Runtime and harness share a fixed-step scheduler, mission thresholds, and timing. Legal recipes pass through unlock/command validation; injected fixtures are clearly separate. Route validation considers all Doors, specialists resolve role-reachable objectives/fallbacks, UI input is consumed, and reset allocates fresh interaction state.
 
-The scene now owns one run-state identity rather than hydrating/copying simulation fields. Dungeon rendering and entity presentation lifetimes are bounded in separate modules. Renderer teardown covers objects, registries, labels, effects, and tweens; live bed updates avoid rebuilding terrain for occupant movement. Rural source art is local to its vector family.
+The scene now owns one run-state identity rather than hydrating/copying simulation fields. Dungeon rendering and entity presentation lifetimes are bounded in separate modules. Renderer teardown covers objects, registries, labels, effects, and tweens; live bed updates avoid rebuilding terrain for occupant movement. Painted nine-role exports and milestone illustrations have retained originals, prompts and deterministic export metadata; native terrain/state art and interface chrome stay in their renderer modules.
 
 Symmetric overlay compatibility prevents order-dependent Door combinations. Mission-specific generic endings remove duplicate special cases and report real state. Lesson counters update only after successful commands/events; optional mastery stays separate from survival. Rumor and authored maps have explicit design decisions and executable behavioral contracts.
 

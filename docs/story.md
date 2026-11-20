@@ -1,6 +1,6 @@
 # Story Direction
 
-Narrative direction with current delivery notes reconciled 2026-11-18. The [current prototype](current-prototype.md) and [active roadmap](roadmap.md) distinguish implemented systems from future story possibilities.
+Narrative direction with current delivery notes reviewed 2026-11-20. The [current prototype](current-prototype.md) and [active roadmap](roadmap.md) distinguish implemented systems from future story possibilities.
 
 ## Core premise
 
@@ -102,6 +102,10 @@ The optional twenty-wave Challenge tells the Chapter 1 escalation in four tiny c
 - **Wave 20 — Twenty held, unfortunately:** the cellar is officially a known nuisance; the turnips are safe and Jan remains legally confused; the card resolves the challenge without pretending it became a 100-wave chronicle.
 
 No dialogue trees, cutscenes, or heavy narrative system until the core loop is fun.
+
+## Current optional-run delivery
+
+The seeded mode includes contextual Jan/village notes, announced world responses and three static illustrated milestone cards (repairs, paperwork and safe turnips). Success art appears only after success. These are bounded event/card presentations, not a dialogue tree, physical Jan unit or authored Chapter 2. [Current rules](rumor-economy.md), [illustration sources](art-sources/README.md), [fresh screenshots](screenshots/README.md).
 
 ## Example wave barks
 

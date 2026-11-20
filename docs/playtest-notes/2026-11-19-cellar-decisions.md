@@ -1,5 +1,7 @@
 # Cellar decisions and personality — 2026-11-19
 
+Historical source-pinned feature validation. Preview activation below belongs to this recorded run; [current state](../current-prototype.md) identifies the active local artifact.
+
 This pass implements the five approved follow-ups: optional pressure against late-game surplus, explanatory battle reports, short seeded contracts, spatial upgrade specializations, and illustrated rural personality. [Design decisions](../cellar-decisions.md), [current rulebook](../rumor-economy.md). Chapter 1 and Hold 20 retain their authored simulation.
 
 ## Tested source and artifact

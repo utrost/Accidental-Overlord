@@ -4,7 +4,7 @@
 
 ## Before the session
 
-Use the retained tested P2 artifact, not a moving development server. Record `version.json` revision/dirty flag and `release-manifest.json` artifact id. Serve it on a host reachable by the phone only when a device session is actually authorized; the current preview binds to loopback and no public/Alice deployment has occurred. Keep deployment credentials out of reports.
+Choose and pin the retained artifact listed in [current state](current-prototype.md), not a moving development server or an earlier P2 artifact by name. Record `version.json` revision/dirty flag and `release-manifest.json` artifact id. Serve it on a host reachable by the phone only when a device session is actually authorized; the current preview binds to loopback and no public/Alice deployment has occurred. Keep deployment credentials out of reports.
 
 Ask for a fresh player who has not seen the recipe. Observe without explaining the controls unless they are blocked; record each intervention and its time. Do not give the legal automated strategy as an onboarding script. Tell the player only: “Protect Jan's turnips. Try the first incident, then choose another incident when you are ready.” Record consent for any screenshots/recording and exclude personal notifications/account details.
 

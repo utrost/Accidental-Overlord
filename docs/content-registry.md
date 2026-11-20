@@ -1,200 +1,42 @@
 # Content Registry
 
-Heroes, creatures, rooms, traps, terrain, and global balance values are defined in JSON-compatible TypeScript records; renderer-independent simulation interprets those records. Reviewed 2026-11-18. The authoritative types are [schema.ts](../src/content/schema.ts); examples below explain the boundary rather than replacing that source.
+Reviewed 2026-11-20. Content is JSON-compatible TypeScript data; renderer-independent simulation interprets it. [schema.ts](../src/content/schema.ts) owns the exact types. This is an internal registry, not an external mod loader or editor.
 
-This is not a full modding system yet. The goal is to prevent hardcoded-special-case growth while keeping TypeScript refactors fast and safe.
+## Current modules
 
-## Design rule
+| Module | Data owned |
+|---|---|
+| [heroes.ts](../src/content/heroes.ts) | Fighter, Thief, Scout, Inspector and Priest base stats, objectives and ability identifiers |
+| [creatures.ts](../src/content/creatures.ts) | Rat, Goblin Stabber, Fungus Tender and Angry Goose base stats, costs and role identifiers |
+| [rooms.ts](../src/content/rooms.ts) | Treasury/Lair costs and base pressure/capacity effects |
+| [traps.ts](../src/content/traps.ts) | Spike Trap cost, damage, use count, reset price and trigger identifier |
+| [tiles.ts](../src/content/tiles.ts) | Rock, dug and Box terrain definitions |
+| [balance.ts](../src/content/balance.ts) | Shared original-run constants, including spawn cadence and Box HP |
+| [survivalUpgrades.ts](../src/content/survivalUpgrades.ts) | Nine optional run upgrade tradeoffs and bounded effect data |
+| [survivalContracts.ts](../src/content/survivalContracts.ts) | Three short optional contracts and their authored constraints |
 
-Content definitions describe **what exists**. Simulation code decides **what happens**.
+Five intruder kinds and four defender kinds exist in the registry. Mission wave plans and unlocks determine availability: Priest, Fungus and Goose are survival-only; Goblin recruitment is passive. Registry presence does not unlock a command. [Mission definitions](../src/simulation/missions.ts) and [scenario maps](../src/simulation/scenarioLayouts.ts) own their separate scenario data.
 
-Content files may contain:
+## Data, state and behavior
 
-- strings
-- numbers
-- booleans
-- arrays
-- plain objects
-- ids that point to known behavior hooks
+Definitions contain finite numbers, strings, booleans, arrays, plain objects and known behavior IDs. They contain no functions, random draws, Phaser/DOM objects or mutable run state. `assertJsonCompatibleContent` rejects nonfinite values and nonplain objects as well as unsupported values.
 
-Content files must not contain:
+A definition describes a Rat's base HP; a run entity stores that particular Rat's current HP, tile and cooldowns. A hero objective ID selects behavior in simulation. `party-mend`, `spore-mend` and `territorial-honk` identify the optional support hooks; their finite budgets and reachability rules belong to [the survival rulebook](rumor-economy.md) and the corresponding simulation modules. Do not copy a shortened union type into documentation as a replacement for the schema.
 
-- functions
-- Phaser objects
-- DOM/window access
-- mutable runtime state
-- random values
+[effectiveRules.ts](../src/simulation/effectiveRules.ts) applies run upgrades, contracts and optional pressure to shared cost/HP/capacity/damage/support queries. Preview, placement, combat, inspection and legal recipes must use those queries. Never mutate the base registry to implement a run upgrade or show unmodified base values as current effective values.
 
-## Three layers
+The historical trap field `usesPerWave` initializes use count; traps remain fired until paid rearming. It does not mean free wave-start resets. `affects: ['hero']` describes the current hero-entry targeting; it is not a generic targeting interpreter.
 
-### 1. Static content data
+## Presentation boundary
 
-Examples:
+Content presentation hints are plain data. [storybookAssets.json](../src/phaser/storybookAssets.json) owns painted frame/export metadata; native terrain/state drawings and interface code own their presentation lifecycles. No simulation module imports those assets or Phaser. [Art sources](art-sources/README.md) records originals, prompts and export hashes separately from gameplay tuning.
 
-- hero HP
-- creature attack damage
-- movement rate
-- trap trigger id
-- room material cost
-- tile passability
-- sprite/color presentation hints
+## Maintenance and validation
 
-### 2. Runtime simulation state
+1. Add new kinds through the typed registries and their JSON-compatibility tests.
+2. Add narrow simulation hooks for behavior, with deterministic legal command/preview tests.
+3. Update effective-rule queries, availability and inspection together when adding modifiers.
+4. Keep seed/content version changes explicit; incompatible checkpoints must reject without replacing the current run.
+5. Verify role portraits/fallbacks, reset cleanup and actual unlocks in the browser when adding visible content.
 
-Examples:
-
-- this thief currently has 2 HP
-- this rat is standing at row/col
-- this trap already fired this wave
-- this thief stole 3 Loot and is escaping
-
-### 3. Behavior code
-
-Examples:
-
-- objective `turnip-box` paths to the Turnip Box
-- objective `treasury` paths to a Treasury tile
-- ability `steal-loot` subtracts Loot and switches objective to `escape`
-- trap trigger `hero-enters-tile` fires on movement events
-
-## Content modules for v0
-
-Use TypeScript modules containing JSON-shaped objects first. They can later be copied to actual `.json` files if external editing/modding becomes useful.
-
-```text
-src/content/
-  schema.ts      # reusable definition types and JSON compatibility helper
-  heroes.ts      # fighter, thief, scout, inspector
-  creatures.ts   # rat, goblin
-  rooms.ts       # treasury, lair
-  traps.ts       # spike-trap
-  tiles.ts       # rock, dug, heart
-  balance.ts     # only global run/wave constants
-```
-
-## v0 schema shape
-
-### Shared shapes
-
-```ts
-type ResourceCost = {
-  loot?: number;
-  materials?: number;
-};
-
-type PresentationDefinition = {
-  color: number;
-  strokeColor?: number;
-  assetKey?: string;
-};
-```
-
-### Hero definitions
-
-```ts
-type HeroDefinition = {
-  id: string;
-  label: string;
-  hp: number;
-  hpPerWave: number;
-  moveRate: number;
-  attackDamage: number;
-  attackInterval: number;
-  objective: 'turnip-box' | 'treasury' | 'trap' | 'evidence' | 'escape';
-  abilities: Array<'melee-attack' | 'steal-loot' | 'disarm-trap' | 'inspect-evidence' | 'escape'>;
-  stealLoot?: number;
-  escapeRumor?: number;
-  moraleFleeHp?: number;
-  presentation: PresentationDefinition;
-};
-```
-
-### Creature definitions
-
-```ts
-type CreatureDefinition = {
-  id: string;
-  label: string;
-  hp: number;
-  cost: ResourceCost;
-  damage: number;
-  moveCooldown: number;
-  attackCooldown: number;
-  role: 'swarm-defender' | 'guard-skirmisher';
-  abilities: Array<'swarm-bite' | 'guard-ambush'>;
-  abilityTuning?: {
-    swarmBite?: { damageBonus: number; label: string };
-    guardAmbush?: { damageBonus: number; label: string };
-  };
-  presentation: PresentationDefinition;
-};
-```
-
-### Room definitions
-
-```ts
-type RoomDefinition = {
-  id: string;
-  label: string;
-  materialCost: number;
-  effects: {
-    waveRumor?: number;
-    ratCapacity?: number;
-  };
-  presentation: PresentationDefinition;
-};
-```
-
-### Trap definitions
-
-```ts
-type TrapDefinition = {
-  id: string;
-  label: string;
-  materialCost: number;
-  trigger: 'hero-enters-tile';
-  damage: number;
-  usesPerWave: number;
-  resetCost?: ResourceCost;
-  affects: string[];
-  presentation: PresentationDefinition;
-};
-```
-
-Current Spike Trap data uses `affects: ['hero']` as descriptive targeting data. The current simulation hook still applies `hero-enters-tile` traps to any hero entering the tile; future trap logic should either interpret `affects` explicitly or remove the field if generic hero traps remain enough.
-
-### Tile definitions
-
-```ts
-type TileDefinition = {
-  id: string;
-  label: string;
-  passable: boolean;
-  diggable: boolean;
-  objective?: 'turnip-box' | 'treasury' | 'trap' | 'evidence' | 'escape';
-  presentation: PresentationDefinition;
-};
-```
-
-## Validation expectations
-
-Tests should prove:
-
-1. Every content registry is JSON-compatible.
-2. Every hero kind used in wave composition has a definition.
-3. Every creature kind used in simulation has a definition.
-4. Every room kind used in placement has a definition.
-5. Fighter/Thief/Scout/Inspector/Rat/Goblin behavior reads from definitions.
-6. Spike Trap v0 is defined as content data and interpreted by simulation trigger code, not scattered inline constants.
-
-## Maintenance policy
-
-The first registry migration is complete for current heroes, creatures, rooms, tiles, traps, and global balance values. Keep the registry boundary stable as content grows:
-
-1. Add new heroes, creatures, rooms, tiles, and traps through `src/content/*` definitions first.
-2. Keep registry objects JSON-compatible and free of runtime state or behavior functions.
-3. Keep `balance.ts` for globals only: initial resources, Turnip Box HP, wave spawn interval, and max heroes.
-4. Add narrow simulation behavior hooks for new objectives, abilities, and trap triggers instead of scattering inline constants across `src/main.ts`.
-5. Extend JSON-compatibility and behavior tests whenever a registry gains a new kind or field.
-
-Do not block the prototype on a full schema validator or editor. TypeScript plus JSON-compatibility tests are enough for now.
+Run `npm run check`. [Architecture](architecture.md), [development guidelines](development-guidelines.md) and [exact rules](current-mechanics-reference.md) describe the remaining contracts.

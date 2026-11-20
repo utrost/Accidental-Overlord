@@ -1,5 +1,7 @@
 # Playtest Balance Report
 
+Historical generated report retained under its original filename. It belongs to source `bae54fe` on 2026-11-18, not the current application. Use [current validation](2026-11-19-motion-choice.md) for the tested build and unchanged-transcript comparison; generate new reports into a dated output instead of overwriting this evidence.
+
 Generated: 2026-11-18 · Source revision: bae54fe6176308b63a79a61a000443dba4b66797
 
 Evidence: **player-replay**. All runs start from the selected mission’s normal resources, map, and wave 1. Every command uses the same unlock and placement gates as player input. No resources, HP, wave numbers, or trap states are injected.

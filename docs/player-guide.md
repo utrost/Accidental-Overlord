@@ -1,6 +1,6 @@
 # Player Guide
 
-Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
+Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. Reviewed 2026-11-20. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
 
 ## Pick a mission
 
@@ -17,6 +17,8 @@ All incidents are directly selectable. Chapter 1 and Hold 20 have no saves or pe
 | **Hold Twenty, Unfortunately** | Hold 20 waves | Maintain a defense across the full challenge |
 
 The maps differ: look for the vault/work/evidence alcoves, the Door mission's ready bypass, and the finale/challenge habitat pockets. Mission tools are deliberately limited. Suspicious Floor has traps and Rats, not Treasury. Surviving and demonstrating the optional lesson are reported separately; missing mastery does not secretly revoke a win.
+
+The [current screenshot gallery](screenshots/README.md) shows the selector, map, planning, maintenance and inspection controls on the retained local build.
 
 ## First moves
 
