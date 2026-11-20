@@ -1,0 +1,27 @@
+{
+  "runUrl": "https://github.com/utrost/Accidental-Overlord/actions/runs/44714126328",
+  "headRevision": "5b7a433967e5dbaaa8605ce22813986bba408def",
+  "jobs": [
+    {
+      "id": 136213017408,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": []
+    }
+  ],
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/utrost/Accidental-Overlord/blob/5b7a433967e5dbaaa8605ce22813986bba408def/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+      "raw_details": ""
+    }
+  ],
+  "localGate": "quality-gate.log"
+}
