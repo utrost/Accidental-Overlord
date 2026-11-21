@@ -43,6 +43,7 @@ export type SimEvent =
     at: GridPoint;
     damageBonus: number;
   }
+  | { type: 'delivery-damaged'; amount: number; hp: number; at: GridPoint }
   | { type: 'heart-damaged'; amount: number }
   | { type: 'wave-complete'; wave: number }
   | { type: 'run-won'; wave: number }

@@ -1,3 +1,4 @@
+import { isDeliveryTile, movementFactor } from './deliveryIncident';
 import { survivalGoal } from './extendedSurvival';
 import { survivalContracts } from '../content/survivalContracts';
 import { prepareVillageOrdinance } from './villagePressure';
@@ -51,7 +52,8 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
 
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
-      if (moveCreatureToward(state, creature, target, events)) creature.cooldown = definition.moveCooldown;
+      const factor = movementFactor(state,creature);
+      if (moveCreatureToward(state, creature, target, events)) creature.cooldown = definition.moveCooldown / factor;
     } else if (target && creature.cooldown === 0 && canRatEngageHeroAtTile(state, target, ratEngagementsByHero)) {
       const attack = resolveCreatureAttack(state, creature, target);
       if (attack.abilityFeedback) events.push(attack.abilityFeedback);
@@ -61,7 +63,8 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     } else if (target && creature.cooldown === 0) {
       creature.cooldown = definition.attackCooldown;
     } else if (!target && shouldCreatureReturnHome(creature) && creature.cooldown === 0) {
-      if (moveCreatureToward(state, creature, creature.home!, events)) creature.cooldown = definition.moveCooldown;
+      const factor = movementFactor(state,creature);
+      if (moveCreatureToward(state, creature, creature.home!, events)) creature.cooldown = definition.moveCooldown / factor;
     }
   }
 }
@@ -159,6 +162,17 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     if (processScoutObjective(state, hero, events)) continue;
     if (processInspectorObjective(state, hero, events)) continue;
 
+    if (isDeliveryTile(state,hero) && isDeliveryTile(state,hero.objective)) {
+      hero.progress += dt;
+      if (hero.progress >= heroDefinitions[hero.kind].attackInterval) {
+        hero.progress = 0;
+        const crate = state.delivery!; const amount = Math.min(crate.hp,heroDefinitions[hero.kind].attackDamage);
+        crate.hp -= amount;events.push({type:'delivery-damaged',amount,hp:crate.hp,at:{...crate.at}});
+        if (crate.hp === 0) {state.phase='game-over';state.heroesScheduled=state.heroesSpawnedThisWave;events.push({type:'message',text:'The delivery crate was destroyed. The original turnips survived, but the delivery did not.'},{type:'game-over'});}
+      }
+      continue;
+    }
+
     if (hero.row === boxPoint(state).row && hero.col === boxPoint(state).col) {
       hero.progress += dt;
       const definition = heroDefinitions[hero.kind];
@@ -170,7 +184,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       continue;
     }
 
-    hero.progress += dt * heroDefinitions[hero.kind].moveRate * (wasSlowed ? GOOSE_CONTROL.movementFactor : 1);
+    hero.progress += dt * heroDefinitions[hero.kind].moveRate * (wasSlowed ? GOOSE_CONTROL.movementFactor : 1) * movementFactor(state,hero);
     if (hero.progress >= 1) {
       hero.progress = 0;
       const objective = resolveActiveHeroObjective(state, hero);

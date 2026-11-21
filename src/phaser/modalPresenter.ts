@@ -29,6 +29,9 @@ export type ModalView = {
   primaryAction?: string;
   illustration?: { path: string; alt: string };
   closeLabel?: string;
+  backLabel?: string;
+  resumeAction?: {id:string;label:string};
+  priorities?: {id:string;label:string;description?:string}[];
   actionLayout?: 'choices';
 };
 
@@ -55,7 +58,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     if (view.closeLabel) {
       const toolbar = document.createElement('div'); toolbar.className = 'game-modal-toolbar';
       const back = document.createElement('button'); back.type = 'button'; back.className = 'game-modal-back';
-      back.textContent = 'BACK'; back.setAttribute('aria-label', view.closeLabel);
+      back.textContent = view.backLabel ?? 'BACK'; back.setAttribute('aria-label', view.closeLabel);
       back.addEventListener('click', event => { event.stopPropagation(); onActivate(); });
       if(view.sectionJump) {
         const jump=document.createElement('select');jump.className='game-role-jump';jump.setAttribute('aria-label','Jump to a role');jump.setAttribute('aria-controls','game-modal-body');
@@ -63,9 +66,14 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
         for(const [index,section] of (view.sections??[]).entries()) if(section.portrait) {
           const option=document.createElement('option');option.value=String(index);option.textContent=section.title;jump.append(option);
         }
-        jump.addEventListener('change',event=>{event.stopPropagation();sectionTargets.get(jump.value)?.scrollIntoView({block:'start'});jump.focus({preventScroll:true});});
+        jump.addEventListener('change',event=>{event.stopPropagation();const target=sectionTargets.get(jump.value);if(target){target.style.scrollMarginTop=`${toolbar.getBoundingClientRect().height+parseFloat(getComputedStyle(card).paddingTop)+12}px`;target.scrollIntoView({block:'start'});}jump.focus({preventScroll:true});});
         toolbar.append(jump,back);
       } else toolbar.append(eyebrow, back);
+      if(view.resumeAction) {
+        toolbar.classList.add('game-paused-toolbar');
+        const resume=document.createElement('button');resume.type='button';resume.className='game-inspection-resume';resume.textContent=view.resumeAction.label;resume.dataset.actionId=view.resumeAction.id;
+        resume.addEventListener('click',event=>{event.stopPropagation();onAction?.(view.resumeAction!.id);});toolbar.append(resume);
+      }
       card.append(toolbar);
     } else card.append(eyebrow);
   }
@@ -77,6 +85,15 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   subtitle.className = 'game-modal-subtitle';
   subtitle.textContent = view.subtitle;
   card.append(title, subtitle);
+  if(view.priorities?.length) {
+    const priorities=document.createElement('nav');priorities.className='game-preparation-priorities';priorities.setAttribute('aria-label','Before the next wave');
+    for(const action of view.priorities) {
+      const button=document.createElement('button');button.type='button';button.dataset.actionId=action.id;button.textContent=action.label;
+      if(action.description){const detail=document.createElement('small');detail.textContent=action.description;button.append(detail);}
+      button.addEventListener('click',e=>{e.stopPropagation();onAction?.(action.id);});priorities.append(button);
+    }
+    card.append(priorities);
+  }
   if (view.navigation?.length) {
     const navigation = document.createElement('nav'); navigation.className = 'game-modal-navigation';
     navigation.setAttribute('aria-label', `${view.title} navigation`);
@@ -179,7 +196,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
       stamp.className = 'game-mission-stamp';
       stamp.setAttribute('aria-hidden', 'true');
       const index = buttons.indexOf(action);
-      stamp.textContent = action.missionId === 'hold-20' ? '20' : String(index + 1).padStart(2, '0');
+      stamp.textContent = action.missionId === 'hold-20' ? '20' : action.missionId==='special-delivery' ? '2×' : String(index + 1).padStart(2, '0');
       const name = document.createElement('span');
       name.textContent = action.label;
       button.replaceChildren(stamp, name);

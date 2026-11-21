@@ -51,6 +51,7 @@ describe('mission registry', () => {
       'door-with-aspirations',
       'known-nuisance',
       'hold-20',
+      'special-delivery',
     ]);
 
     const chapterOne = chapterMissionDefinitions(1);
@@ -62,7 +63,7 @@ describe('mission registry', () => {
       'Door With Aspirations',
       'Known Nuisance',
     ]);
-    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations', 'known-nuisance', 'hold-20']);
+    expect(playableMissionDefinitions().map(mission => mission.id)).toEqual(['root-cellar-allegedly', 'visible-wealth-was-a-mistake', 'suspicious-floor-technology', 'municipal-dungeon-rating', 'door-with-aspirations', 'known-nuisance', 'hold-20', 'special-delivery']);
     expect(chapterOne.every(mission => mission.status === 'playable')).toBe(true);
   });
 
@@ -338,8 +339,8 @@ describe('mission registry', () => {
 
   it('keeps mission registry lookup deterministic and JSON-compatible', () => {
     expect(missionIds()[0]).toBe('root-cellar-allegedly');
-    expect(missionIds()).toHaveLength(7);
-    expect(missionIds().at(-1)).toBe('hold-20');
+    expect(missionIds()).toHaveLength(8);
+    expect(missionIds().at(-1)).toBe('special-delivery');
     expect(rootCellarAllegedlyMission.summary).toContain('Jan Janssen');
     expect(getMission('missing-mission')).toBeNull();
     expect(() => assertJsonCompatibleContent(missionDefinitions)).not.toThrow();

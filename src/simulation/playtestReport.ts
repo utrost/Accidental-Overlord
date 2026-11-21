@@ -120,7 +120,7 @@ export function createPlaytestMarkdownReport(runs = runDefaultPlaytestRecipes(),
           String(summary.defeated),
           String(summary.escaped),
           String(summary.ratsLost),
-          escapeCell(formatNotableEvents(summary.eventTypes)),
+          escapeCell(formatNotableEvents(summary.eventTypes)+(summary.deliveryHp!==undefined?` · Delivery ${summary.deliveryHp} HP · Wet departures: ${summary.wetTravel?.intruderSteps??0} intruder / ${summary.wetTravel?.defenderSteps??0} defender`:'')),
         ].join(' | ').replace(/^/, '| ').replace(/$/, ' |'));
       }
       if (run.summaries.length === 0) {

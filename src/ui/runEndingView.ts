@@ -27,7 +27,7 @@ export function createRunEndingView(state: GameState, mission?: MissionDefinitio
     const kind = mission.chapter === 'challenge' ? 'Challenge' : 'Mission';
     return {
       title: `${kind} ${won ? 'survived' : 'lost'}: ${mission.title}`,
-      summary: `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} heroes defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
+      summary: `${state.stats.wavesSurvived}/${mission.winCondition.wavesRequired} waves held · Box ${state.heartHp} HP${state.delivery ? ` · Delivery ${state.delivery.hp}/${state.delivery.maximum} HP${state.delivery.hp===0?' · REQUIRED DELIVERY LOST':''}` : ''} · ${state.stats.heroesDefeated} heroes defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
       prompt: `${missionLessons[mission.id] ?? mission.summary} ${lessonGoalSummary(state, mission)}${state.supplyPlanId ? ` Supplies: ${supplyPlansForMission(mission.id).find(plan=>plan.id===state.supplyPlanId)?.label ?? 'Current stores kept'}.` : ''} ${state.survival ? 'Reset to restart the same seed, or choose another seed or incident.' : won ? 'Reset to try another incident.' : 'Reset and try a different defense.'}`,
     };
   }
@@ -54,5 +54,6 @@ export const missionLessons: Record<string, string> = {
   'municipal-dungeon-rating': 'Guard suspicious evidence and intercept Inspectors before paperwork escapes.',
   'door-with-aspirations': 'Doors buy time on a redundant route; defend the route after an opener passes.',
   'known-nuisance': 'Combine guarded bait, traps, Doors, and replacement defenders.',
+  'special-delivery': 'Both crates must survive three waves. Wet floors slow walking on both sides; use dry reinforcement posts and protect the short branch.',
   'hold-20': 'Twenty waves require paid maintenance. Challenge survival is separate from lesson evaluation.',
 };

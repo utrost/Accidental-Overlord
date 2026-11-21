@@ -30,6 +30,10 @@ export function createLessonGoalView(state: GameState, mission: MissionDefinitio
   const p = state.lessonProgress;
   let title: string, achieved: boolean, progress: string;
   switch (mission.id) {
+    case 'special-delivery':
+      title='Protect BOTH crates through three delivery waves';
+      achieved=state.stats.wavesSurvived>=3&&state.heartHp>0&&(state.delivery?.hp??0)>0;
+      progress=`${state.stats.wavesSurvived}/3 waves · Box ${state.heartHp} HP · Delivery ${state.delivery?.hp??0}/8 HP`;break;
     case 'visible-wealth-was-a-mistake':
       title = 'Build Treasury and finish with at least the starting Loot reserve';
       achieved = state.phase === 'run-won' && p.treasuryBuilt > 0 && state.resources.loot >= mission.startingResources.loot;

@@ -122,6 +122,12 @@ const finaleOpeningIntro = {
 };
 
 export function createMechanicIntroView(wave: number, { compact, mission }: MechanicIntroOptions): MechanicIntroView | null {
+  if(mission?.id==='special-delivery')return wave===1 ? {wave,eyebrow:'Delivery incident · three waves',title:'TWO BOXES. ONE DELIVERY NOTE.',subtitle:'Jan ordered turnips. The heroes have discovered express shipping.',
+    body:['Keep BOTH the original Box (20 HP) and the side-branch Delivery crate (8 HP) intact through three waves. Losing either ends this incident.',
+      'Alternating Fighters target the Box and Delivery. The party card and tactical routes show the real destinations.',
+      'Blue puddles and WET marks halve walking speed for everyone. Defender walking recovery doubles; attack intervals stay normal. Dry side posts reinforce sooner.',
+      'There is no crate repair. Build beside the crates, protect both legal routes and rearm fired traps with Materials.'],buttonLabel:'ACCEPT DELIVERY, UNDER PROTEST',backdropAlpha:.82,suppressBackgroundHud:true} : null;
+
   const lessonWave = introLessonForMission(wave, mission);
   const copy = mission?.wavePlan.kind === 'door-delay' && wave === 2 ? doorOpenerIntro
     : mission?.wavePlan.kind === 'known-nuisance' && wave === 1 ? finaleOpeningIntro

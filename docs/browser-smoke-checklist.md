@@ -16,7 +16,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 ## Local preview
 
 - [ ] Open Vite's printed URL (normally `http://localhost:5173/overlord/`) or the retained loopback artifact at `http://127.0.0.1:5194/overlord/`.
-- [ ] All seven selector actions remain reachable; content scrolls without overlapping buttons. Record the build marker.
+- [ ] All eight incident selector actions remain reachable; content scrolls without overlapping buttons. Record the build marker.
 - [ ] Dismiss with a native button or Space. That activation does not also start a wave or modify the map.
 - [ ] Start close to the first encounter. VIEW/F finds Entrance and Box; Fit shows all playable terrain. Follow is opt-in and stops after manual input; rotation preserves deliberate pan/zoom. INFO → VIEW remains reachable when the planning panel fills the map.
 
@@ -36,7 +36,7 @@ Check native controls, mission contracts, layout/rotation, reset/lifecycle, map 
 - [ ] Preview counts, specialist risk/overlays, and actual spawned roles agree for every playable wave.
 - [ ] Known Nuisance wave 3 / Hold 20 wave 6 show bounded +1 Rumor visitors at effective 40; 80 with reachable evidence changes the extra role to Inspector. Earlier teaching waves stay fixed.
 - [ ] GOAL distinguishes required survival from optional lesson progress. Rejected commands do not count; reset clears progress.
-- [ ] All seven wins/losses name the actual incident, target waves, HP, resources, losses, and lesson result. Final Hold 20 recap retains actual stats.
+- [ ] All eight incident wins/losses name the actual incident, target waves, HP, resources, losses, and lesson result. Final Hold 20 recap retains actual stats.
 - [ ] Recaps at 5/10/15 return to maintenance; next combat requires ordinary confirmation.
 
 ## Desktop keyboard
@@ -147,3 +147,14 @@ Public and Alice uploads are deferred under the current local-only instruction. 
 - [ ] Keep an older incompatible export visible; require confirmation before replacing it, archive before overwriting, preserve it on quota failure, and delete only through the named confirmation.
 
 Use the matching clean artifact and the [current native/pure procedure](local-release-testing.md). Imported legal checkpoints are distinct from explicitly injected storage faults. Real phone/player observations remain the separate study.
+
+
+## Eight improvements
+
+- [ ] PLAN priorities refresh from actual traps/HP/party/last breach, inspect without spending and preserve explicit next-wave confirmation.
+- [ ] NEXT/LIVE portraits, counts, goals, entry and pending arrivals fit compact, desktop and short viewports; reset leaves one native strip.
+- [ ] Roster/guide/party/VIEW/PLAN/report/TIME distinguish PAUSED MAP and RESUME BATTLE, preserve selected speed, and freeze full domain/ticks/poses. Native role jump keeps its heading below the full toolbar.
+- [ ] Candidate review/map marks preserve actors, stores, fixed offers, gameplay streams and checkpoints at the same simulation time; existing validated choice applies once. Include repeatable supplies and actual Fungus/Door/Lair eligibility.
+- [ ] Only actual escaped survivors review; comic classification explains current facts, resets/restores deterministically and changes no rules.
+- [ ] Delivery teaches both required objectives, alternating targets and wet walking. Reject isolating Door/Seal edits without paying, compare legal distinct defenses, friendly/enemy wet travel and unattended second-crate failure at 30/60/120 FPS and long frames.
+- [ ] Original 23 legal transcripts and compatible seeded v3 recovery remain unchanged. Label clock control, fixtures and imported preceding raids separately from native completions.

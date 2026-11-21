@@ -6,7 +6,7 @@ import type { GameState, HeroState } from '../simulation/state';
 
 export type HeroIntentView = {
   label: 'F' | 'T' | 'S' | 'I' | 'P';
-  intent: 'Turnip Box' | 'Treasury' | 'Trap' | 'Evidence' | 'Escape' | 'Party support';
+  intent: 'Delivery crate' | 'Turnip Box' | 'Treasury' | 'Trap' | 'Evidence' | 'Escape' | 'Party support';
   labelColor: string;
 };
 
@@ -72,6 +72,7 @@ export function createEscapeAftermathView(event: Extract<SimEvent, { type: 'hero
 function getIntent(hero: HeroState,state?:GameState): HeroIntentView['intent'] {
   if (hero.escaping) return 'Escape';
   if (hero.kind==='priest' && (hero.supportRemaining??0)>0) return 'Party support';
+  if(state?.delivery&&hero.objective.row===state.delivery.at.row&&hero.objective.col===state.delivery.at.col)return 'Delivery crate';
   const box=state?boxPoint(state):HEART;
   if (hero.objective.row === box.row && hero.objective.col === box.col) return 'Turnip Box';
   if (hero.kind === 'thief') return 'Treasury';

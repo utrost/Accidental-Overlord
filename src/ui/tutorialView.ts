@@ -25,6 +25,7 @@ export function createTutorialView(state: GameState, _mode: HudMode, options: Tu
   if (options.mission?.id === 'suspicious-floor-technology') return createSuspiciousFloorOpeningTutorial(options);
   if (options.mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingOpeningTutorial(options);
   if (options.mission?.id === 'door-with-aspirations') return createDoorAspirationsOpeningTutorial(options);
+  if(options.mission?.id==='special-delivery')return {intro:'Special delivery: protect BOTH crates.',line:'Both crates must survive three waves. Alternate Fighters take the short delivery branch. Wet floor halves walking for everyone; use dry posts and inspect the incoming party.'};
   if (options.mission?.id === 'known-nuisance') return createKnownNuisanceOpeningTutorial(options);
 
   const ratCost = creatureDefinitions.rat.cost.loot ?? 0;

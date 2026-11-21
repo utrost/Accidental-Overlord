@@ -54,7 +54,8 @@ export class CellarHud extends Phaser.GameObjects.Container {
     const dense = compact || width < 400;
     const baseHeight = dense ? narrow ? 94 : 104 : 138;
     this.goal.setVisible(!compact).setPosition(12, baseHeight + 10).setWordWrapWidth(width - 24).setText(view.goal);
-    const height = compact ? baseHeight : baseHeight + 24 + this.goal.height;
+    const partyHeight = compact||state.phase==='run-won'||state.phase==='game-over' ? 0 : 48;
+    const height = (compact ? baseHeight : baseHeight + 24 + this.goal.height) + partyHeight;
     this.setSize(width, height);
     this.text = [view.title, view.mission, view.progress, ...view.resources.map(resource => `${resource.label} ${resource.value}`), view.detail, ...(!compact ? [view.goal] : [])].join('\n');
     const g = this.panel.clear();

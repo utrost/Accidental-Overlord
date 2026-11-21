@@ -1,3 +1,4 @@
+import { isDeliveryTile, movementFactor, deliveryStatus } from '../simulation/deliveryIncident';
 import { previewEntry } from '../simulation/survivalPlanner';
 import { boxPoint } from '../simulation/board';
 import { effectiveTrap, runUpgradeEffect } from '../simulation/effectiveRules';
@@ -22,6 +23,8 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
 
   if (!tile) return view('Outside map.', 0xffe27a);
 
+  if(isDeliveryTile(state,point))return view(`${deliveryStatus(state)}. No construction or repair on this crate. Defend beside it.`,0xe6d18d);
+  if(movementFactor(state,point)<1)return view('Wet floor: everyone walks at half speed here. Defender step recovery doubles; attack intervals and path-step support ranges stay unchanged. Dry side posts reinforce sooner.',0x9fd8dc);
   if (door) {
     return door.state === 'closed'
       ? view('Closed Door: blocks most heroes; thieves and wave-4 veteran fighters can open it until the wave ends.', 0xb889ff)

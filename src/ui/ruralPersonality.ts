@@ -6,6 +6,7 @@ import milestoneArt from './milestoneArt.json';
 /** Cosmetic selection has its own stateless key; it never consumes gameplay streams. */
 export function ruralNote(state: GameState): { jan: string; notice: string } {
   const report = state.battleLedger?.report, run = state.survival;
+  if(state.phase==='game-over'&&state.delivery?.hp===0)return {jan:'Jan: “The first delivery complaint has arrived before the vegetables.”',notice:'Village notice: the delivery crate was destroyed. The original Box remains a separate required objective.'};
   if (state.phase === 'game-over') return { jan: 'Jan: “They have seized the vegetables. Naturally, no receipt.”', notice: 'Village notice: the root cellar has been classified as a former root cellar. Review the battle report before rebuilding.' };
   if (state.phase === 'run-won') return run?.retired
     ? { jan: 'Jan: “No dungeon here. Just an enthusiastically defended pantry.”', notice: 'Village notice: retirement accepted. The turnips remain private property.' }

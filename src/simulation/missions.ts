@@ -1,3 +1,4 @@
+import { configureDeliveryIncident, DELIVERY_ID } from './deliveryIncident';
 import { balance } from '../content/balance';
 import type { HeroKind, Resources, WavePlan } from '../gameLogic';
 import { createTutorialWavePlan, type TutorialWavePlan } from './tutorialWavePlan';
@@ -8,7 +9,7 @@ import { createSurvivalRun, survivalMission } from './survivalRun';
 
 export type MissionStatus = 'playable' | 'planned' | 'locked';
 export type MissionChapter = number | 'challenge';
-export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'maintenance-cellar' | 'planned-chapter-one-layout';
+export type MissionLayoutKey = 'current-prologue-root-cellar' | 'treasury-temptation-cellar' | 'trap-workshop-cellar' | 'evidence-office-cellar' | 'door-delay-cellar' | 'chapter-one-finale-cellar' | 'maintenance-cellar' | 'delivery-cellar' | 'planned-chapter-one-layout';
 export type MissionUnlockedAction =
   | 'dig'
   | 'seal'
@@ -29,6 +30,10 @@ export type MissionWavePlanReference =
     }
   | {
       kind: 'visible-wealth';
+      waves: readonly number[];
+    }
+  | {
+      kind: 'delivery';
       waves: readonly number[];
     }
   | {
@@ -66,7 +71,7 @@ export type MissionWinCondition = {
 };
 
 export type MissionLossCondition = {
-  kind: 'turnip-box-destroyed';
+  kind: 'turnip-box-destroyed' | 'turnip-box-or-delivery-destroyed';
 };
 
 export type MissionCopyKeys = {
@@ -231,6 +236,20 @@ export const holdTwentyUnfortunatelyMission = {
   },
 } as const satisfies MissionDefinition;
 
+export const specialDeliveryMission = {
+  id: DELIVERY_ID,
+  title: 'Special Delivery, Unfortunately',
+  chapter: 'challenge', status: 'playable',
+  summary: 'Three waves. Protect the Turnip Box AND an eight-HP delivery crate. Wet floors slow both sides; dry posts keep reinforcements ready.',
+  targetDurationMinutes: { min: 5, max: 9 },
+  startingLayout: 'delivery-cellar', startingResources: { loot: 18, materials: 10, rumor: 0 },
+  initialUnlockedActions: ['dig', 'seal', 'place-creature', 'place-treasury', 'place-lair', 'place-guard-zone', 'place-trap', 'place-door', 'rearm-trap', 'start-wave'],
+  wavePlan: { kind: 'delivery', waves: [1, 2, 3] },
+  winCondition: { kind: 'survive-planned-waves', wavesRequired: 3 },
+  lossCondition: { kind: 'turnip-box-or-delivery-destroyed' },
+  copyKeys: { intro: 'mission.delivery.intro', success: 'mission.delivery.success', failure: 'mission.delivery.failure' },
+} as const satisfies MissionDefinition;
+
 export const missionDefinitions = {
   [rootCellarAllegedlyMission.id]: rootCellarAllegedlyMission,
   [visibleWealthWasAMistakeMission.id]: visibleWealthWasAMistakeMission,
@@ -239,6 +258,7 @@ export const missionDefinitions = {
   [doorWithAspirationsMission.id]: doorWithAspirationsMission,
   [knownNuisanceMission.id]: knownNuisanceMission,
   [holdTwentyUnfortunatelyMission.id]: holdTwentyUnfortunatelyMission,
+  [specialDeliveryMission.id]: specialDeliveryMission,
 } as const satisfies Record<string, MissionDefinition>;
 
 export type MissionId = keyof typeof missionDefinitions;
@@ -302,6 +322,10 @@ const knownNuisanceHeroKinds: Record<number, HeroKind[]> = {
 
 export function createMissionWavePlan(mission: MissionDefinition, wave: number): (TutorialWavePlan | WavePlan) | null {
   if (mission.wavePlan.kind === 'tutorial-prologue') return createTutorialWavePlan(wave);
+  if (mission.wavePlan.kind === 'delivery') {
+    const heroKinds: HeroKind[] | undefined = ({1:['fighter','fighter'],2:['fighter','fighter','scout'],3:['fighter','fighter','fighter','fighter']} as Record<number,HeroKind[]>)[wave];
+    return heroKinds ? {wave, heroesToSpawn:heroKinds.length, heroKinds} : null;
+  }
   if (mission.wavePlan.kind === 'visible-wealth') {
     const heroKinds = visibleWealthHeroKinds[wave];
     if (!heroKinds) return null;
@@ -371,5 +395,6 @@ export function createGameStateForMission(id: string): GameState | null {
   const state = createInitialGameState();
   state.tiles = createScenarioTiles(mission.startingLayout);
   state.resources = { ...mission.startingResources };
+  if (id === DELIVERY_ID) configureDeliveryIncident(state);
   return state;
 }

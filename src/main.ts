@@ -1,3 +1,7 @@
+import { PartyStrip } from './phaser/partyStrip';
+import { partyDetails } from './ui/partyView';
+import { withPausedExit } from './ui/inspectionExit';
+import { createUpgradeImpact, upgradeImpactModal } from './ui/upgradeImpactView';
 import { ruralNote, milestoneIllustration } from './ui/ruralPersonality';
 import { survivalContracts, isSurvivalContract, type SurvivalContractId } from './content/survivalContracts';
 import { payOrdinanceExemption } from './simulation/villagePressure';
@@ -97,6 +101,7 @@ class GameScene extends Phaser.Scene {
   private state = createSceneRunStateForMission(ACTIVE_MISSION_ID)!;
   private interaction = createRunInteractionState();
   private hud!: CellarHud;
+  private partyStrip?: PartyStrip;
   private interfaceChrome!: InterfaceChrome;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
@@ -137,6 +142,11 @@ class GameScene extends Phaser.Scene {
 
     const compact = this.isCompact();
     this.hud = new CellarHud(this);
+    this.partyStrip=new PartyStrip(document.getElementById('game')!,()=>{
+      this.synchronizeRunAt(performance.now(),true);
+      if(!['game-over','run-won'].includes(this.state.phase))this.showPartyDetails();
+    });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.partyStrip?.destroy();this.partyStrip=undefined;});
     this.interfaceChrome = new InterfaceChrome(this);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
       fontFamily: interfaceTheme.fonts.body, fontSize: compact ? '12px' : '14px', color: interfaceTheme.colors.ink,
@@ -701,6 +711,8 @@ class GameScene extends Phaser.Scene {
         this.state.message = event.ability === 'guard-ambush'
           ? `AMBUSH: guarded goblin hit for +${event.damageBonus} damage inside its zone.`
           : `SWARM: rats surrounded a hero for +${event.damageBonus} bite damage.`;
+      } else if (event.type === 'delivery-damaged') {
+        this.state.message=`Delivery crate hit: ${event.hp}/8 HP. Both crates must survive.`;this.redrawTiles();
       } else if (event.type === 'heart-damaged') {
         if (!this.reducedMotion) this.cameras.main.shake(80, 0.004);
       } else if (event.type === 'wave-complete') {
@@ -758,13 +770,14 @@ class GameScene extends Phaser.Scene {
   }
 
   private showCameraControls() {
+    this.pauseForInspection();
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay(); this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
     this.presentModal({ kind:'view',closeLabel:'Return to the cellar',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
         this.reducedMotion ? 'Reduced motion is on: movement snaps to tiles, pose animation and camera shake are off, and Focus fight recenters once.' : 'Full motion is on. Follow fight is optional; pan, zoom, inspection taps or construction tools stop following.',
         'Choose reduced or full motion below. The change applies immediately, keeps combat pause/speed, and lasts until you reload this page. Reload starts with your device preference.'],
-      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'motion:toggle',label:this.reducedMotion?'ALLOW FULL MOTION':'REDUCE MOTION'},{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'}] });
+      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'motion:toggle',label:this.reducedMotion?'ALLOW FULL MOTION':'REDUCE MOTION'},{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},...(this.state.delivery?[{id:'camera:delivery',label:'FIND DELIVERY CRATE'}]:[]),{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'},...(this.interaction.upgradePreviewId?[{id:`preview-upgrade:${this.interaction.upgradePreviewId}`,label:'REVIEW CANDIDATE / FIXED CHOICES'},{id:'upgrade-preview:clear',label:'CLEAR PREVIEW MARKS'}]:[])] });
   }
 
   private relayoutViewport(preserveCamera = false) {
@@ -850,6 +863,8 @@ class GameScene extends Phaser.Scene {
     const compact = this.isCompact();
     const state = this.toSimulationState();
     this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact,this.interaction.playback);
+    this.partyStrip?.render(state,this.currentMission(),compact?10:this.hud.x+6,compact?(this.touchHelper?.y??(this.scale.height-88))-12:this.hud.y+this.hud.height-46,compact?this.uiWidth()-20:this.hud.width-12,!this.interaction.titleOverlayVisible);
+    this.touchHelper?.setVisible(!this.interaction.titleOverlayVisible&&['game-over','run-won'].includes(state.phase));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
       : this.interaction.waveStartConfirmationPending ? createWaveConfirmationPrompt({ compact, state }) : this.state.message;
@@ -1029,18 +1044,21 @@ class GameScene extends Phaser.Scene {
   }
 
   private showBattleReport(filter: BattleReportFilter = 'overview') {
+    this.pauseForInspection();
     cancelRunConfirmations(this.interaction);
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
     this.presentModal(createBattleReportView(this.state,filter,{paused:this.interaction.playback.paused}));
   }
 
   private showMaintenance(feedback?: string, confirm = false) {
+    this.pauseForInspection();
     cancelRunConfirmations(this.interaction);this.clearTitleOverlay();
     this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
     this.presentModal(createMaintenanceView(this.state,this.currentUnlockedActions()??[],feedback,confirm));
   }
 
   private showTacticalMap() {
+    this.pauseForInspection();
     const mission=this.currentMission();if(!mission)return;
     cancelRunConfirmations(this.interaction);this.clearTitleOverlay();this.setMode('inspect');
     this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
@@ -1096,6 +1114,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private showLessonGoal(feedback?: string) {
+    this.pauseForInspection();
     cancelRunConfirmations(this.interaction);
     const mission = this.currentMission();
     if (!mission) return;
@@ -1103,7 +1122,19 @@ class GameScene extends Phaser.Scene {
     this.presentModal(createObjectivesView(this.state, mission, this.isCompact(), feedback));
   }
 
+  private showPartyDetails() {
+    cancelRunConfirmations(this.interaction);this.pauseForInspection();this.clearTitleOverlay();
+    this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';
+    this.presentModal(partyDetails(this.state,this.currentMission()));
+  }
+  private showUpgradeImpact(id:string) {
+    const impact=createUpgradeImpact(this.state,id);if(!impact){this.showSurvivalChoice();return;}
+    this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='upgrade-review';
+    this.presentModal(upgradeImpactModal(impact));
+  }
   private presentModal(view: ModalView) {
+    this.partyStrip?.setVisible(false);
+    if(this.interaction.titleOverlayAction==='dismiss'&&['view','planning'].includes(view.kind??''))view=withPausedExit(view,this.state,this.interaction.playback.paused);
     const handle: ModalHandle = mountModal(document.getElementById('game')!, view,
       () => {
         this.synchronizeRunAt(performance.now(), true);
@@ -1116,6 +1147,21 @@ class GameScene extends Phaser.Scene {
       id => {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
+        if(id==='party:open'){this.showPartyDetails();return;}
+        if(id==='preparation:wave'){this.clearTitleOverlay();this.requestStartWave();return;}
+        if(id==='inspection:resume') {
+          if(this.state.phase!=='wave-active')return;
+          this.clearTitleOverlay();cancelRunConfirmations(this.interaction);this.interaction.playback.paused=false;
+          this.tweens.timeScale=this.interaction.playback.battleSpeed;this.state.message=`Combat resumed at ${this.interaction.playback.battleSpeed}×.`;this.updateHud();return;
+        }
+        if(id.startsWith('preview-upgrade:')){this.showUpgradeImpact(id.slice(16));return;}
+        if(id==='upgrade-preview:clear'){this.interaction.upgradePreviewId=undefined;this.clearTitleOverlay();this.state.message='Upgrade preview cleared. No choice was applied.';this.redrawTiles();this.updateHud();return;}
+        if(id.startsWith('upgrade-map:')) {
+          const impact=createUpgradeImpact(this.state,id.slice(12));if(!impact)return;
+          this.clearTitleOverlay();this.interaction.upgradePreviewId=impact.id;this.setMode('inspect');
+          this.state.message=`PREVIEW ONLY: ${impact.name}. Rings show current eligibility, not applied bonuses. PLAN → waiting improvement returns to the fixed offers.`;
+          this.fitCamera();this.redrawTiles();this.updateHud();return;
+        }
         if(id==='battle:report'){this.showBattleReport();return;}
         if(id==='roster:open'){this.showUnitRoster();return;}
         if(id==='guide:intruders'||id==='guide:defenders'){this.showRoleGuide(id==='guide:intruders'?'intruders':'defenders');return;}
@@ -1177,7 +1223,7 @@ class GameScene extends Phaser.Scene {
         if(id==='survival:copy-seed') {this.showSurvivalSeed();return;}
         if(id.startsWith('upgrade:')) {
           const result=chooseSurvivalUpgrade(this.state,id.slice(8));
-          if(result.ok) {this.clearTitleOverlay();this.state.message=result.message;this.saveSurvivalCheckpoint();this.redrawTiles();this.updateTouchButtons();this.updateHud();}
+          if(result.ok) {this.interaction.upgradePreviewId=undefined;this.clearTitleOverlay();this.state.message=result.message;this.saveSurvivalCheckpoint();this.redrawTiles();this.updateTouchButtons();this.updateHud();}
           return;
         }
         if (id.startsWith('supply:')) {
@@ -1189,7 +1235,7 @@ class GameScene extends Phaser.Scene {
         if (id === 'camera:fit') this.fitCamera();
         else if (id.startsWith('camera:')) {
           this.setMode('inspect');
-          const target=id==='camera:entry'?previewEntry(this.state):id==='camera:box'?boxPoint(this.state):chooseCameraFocus(this.state) ?? primaryEntry(this.state);
+          const target=id==='camera:entry'?previewEntry(this.state):id==='camera:box'?boxPoint(this.state):id==='camera:delivery'&&this.state.delivery?this.state.delivery.at:chooseCameraFocus(this.state) ?? primaryEntry(this.state);
           const pos=this.tileToScreen(target.row,target.col);
           this.cameras.main.setZoom(this.isCompact()?1.25:1.55).centerOn(pos.x,pos.y-20);
           this.interaction.cameraMode=id==='camera:follow'&&!this.reducedMotion?'follow':'manual';
@@ -1212,6 +1258,7 @@ class GameScene extends Phaser.Scene {
 
   private activateTitleOverlayAction() {
     this.ensureAudioUnlocked();
+    if (this.interaction.titleOverlayAction==='upgrade-review') {this.showSurvivalChoice();return;}
     if (this.interaction.titleOverlayAction==='back-to-selector') {this.showIncidentSelector();return;}
     if (this.interaction.titleOverlayAction === 'reset') {
       this.restartCurrentRun();
@@ -1312,11 +1359,12 @@ class GameScene extends Phaser.Scene {
   private setBackgroundHudVisible(visible: boolean) {
     this.worldTools?.setVisible(visible);
     this.hud?.setVisible(visible);
+    this.partyStrip?.setVisible(visible&&!['game-over','run-won'].includes(this.state.phase));
     this.banner?.setVisible(visible&&this.showMapNotice());
     this.dialogue?.setVisible(visible && Boolean(this.dialogue.text)&&!this.isCompactSurvey());
     this.commandLegend?.setVisible(visible && !this.isCompact());
     this.touchButtons.forEach(button => button.setVisible(visible));
-    this.touchHelper?.setVisible(visible);
+    this.touchHelper?.setVisible(visible&&['game-over','run-won'].includes(this.state.phase));
     this.interfaceChrome?.render();
   }
 

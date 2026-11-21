@@ -11,6 +11,7 @@ export const scenarioLayouts: Record<Exclude<MissionLayoutKey, 'planned-chapter-
   'evidence-office-cellar': { purpose: 'An inspection alcove exposes a single guarded return corridor.', corridors: cells([1, 6], [2, 6], [2, 7], [3, 6]) },
   'door-delay-cellar': { purpose: 'A ready-made bypass makes the first Door legal without a digging tax.', corridors: cells([1, 0], [1, 1], [1, 2]) },
   'chapter-one-finale-cellar': { purpose: 'A bait alcove and rear habitat pocket support combined defenses.', corridors: cells([1, 6], [2, 6], [1, 11], [2, 11]) },
+  'delivery-cellar': { purpose: 'Two required crates: a short side branch and a long main route, with three wet stepping tiles.', corridors: cells([1,5],[2,5],[2,6],[2,7],[1,4],[3,5]) },
   'maintenance-cellar': { purpose: 'An extended rear storage pocket leaves room for twenty-wave maintenance.', corridors: cells([1, 11], [1, 12], [2, 12], [3, 12], [3, 11]) },
 };
 export function createScenarioTiles(key: MissionLayoutKey): Tile[][] {

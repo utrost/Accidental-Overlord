@@ -62,6 +62,7 @@ export function createSurvivalChoiceView(state: GameState) {
       'Review the cellar first if needed. These offers stay fixed; the next raid waits for your choice.',
     ],
     buttonLabel: 'REVIEW THE CELLAR FIRST',
+    navigation: state.survival!.pendingOffers.map(id=>({id:`preview-upgrade:${id}`,label:`REVIEW ${survivalUpgradeDefinitions[id].label.toUpperCase()}`})),
     actions: state.survival!.pendingOffers.map((id) => ({
       id: `upgrade:${id}`,
       label: survivalUpgradeDefinitions[id].label,

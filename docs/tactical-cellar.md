@@ -39,3 +39,8 @@ Contributor links inspect the recorded first-participation tile in the current c
 ## Verification boundary
 
 Use renderer-free parity/command tests, native Firefox inputs, all four standard viewports, rotation, both motion settings, and legacy legal transcripts. Record the source revision and artifact separately from older proof. Physical-phone/player observations and public hosting remain unavailable/deferred under the standing local-only instruction.
+
+
+## November 21 inspection and planning update
+
+The [eight-improvement follow-up](eight-cellar-improvements.md) adds concise PLAN priorities, actual NEXT/LIVE party portraits and separate paused-map/resume exits across active inspection cards, including VIEW and reports. Back/Escape retains pause; explicit resume preserves selected speed. Candidate upgrade review uses shared effective/eligibility rules and a separate bounded mark layer. Special Delivery's two target routes and wet movement follow its [authored incident contract](special-delivery.md); this changes neither original mission timing nor seeded content v3.

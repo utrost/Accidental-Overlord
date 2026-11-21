@@ -1,12 +1,12 @@
 # Current Mechanics Reference
 
-Implemented local rules reviewed 2026-11-20. This is the current rulebook; [mechanics direction](mechanics.md) and [economy/combat design](economy-and-combat.md) contain future intentions. Stats/costs are owned by `src/content/`; behavioral contracts are tested without Phaser.
+Implemented local rules updated 2026-11-21. This is the current rulebook; [mechanics direction](mechanics.md) and [economy/combat design](economy-and-combat.md) contain future intentions. Stats/costs are owned by `src/content/`; behavioral contracts are tested without Phaser.
 
 ## Scenarios and completion
 
 The optional [Rumor Economy rulebook](rumor-economy.md) specifies its 12/15/18-raid contracts, deliberate ordinary/Restless continuation up to 240, local checkpoints, authored expansion/events, nine upgrade tradeoffs and finite Fungus/Goose/Priest roles. The ordinary incident rules below remain their baseline; run modifiers are scoped to the optional mode.
 
-The save-free selector exposes every implemented incident. The seven authored incident/challenge maps are deterministic, newly allocated on reset, and distinct. Rumor Economy reuses three of those layouts rather than adding a procedural map generator. The original incidents use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
+The save-free selector exposes every implemented incident. The eight authored incident/challenge maps are deterministic, newly allocated on reset, and distinct. Rumor Economy reuses three of those layouts rather than adding a procedural map generator. The original incidents use a 20×20 logical grid, entry `(0,0)`, and Turnip Box `(10,10)` with 20 HP. Existing baseline corridors remain; authored alcoves/bypasses differ by mission.
 
 | Scenario | Waves | Starting Loot / Materials / Rumor | Starting tools beyond Dig, Rat, Wave | Layout |
 |---|---:|---|---|---|
@@ -17,6 +17,7 @@ The save-free selector exposes every implemented incident. The seven authored in
 | Door With Aspirations | 4 | 18 / 8 / 8 | Seal, Door, Guard Zone | Pre-dug redundant bypass |
 | Known Nuisance | 5 | 24 / 12 / 14 | All Chapter 1 tools | Bait/habitat pockets |
 | Hold Twenty, Unfortunately | 20 | 24 / 12 / 14 | All Chapter 1 tools | Maintenance pocket |
+| Special Delivery, Unfortunately | 3 | 18 / 10 / 0 | All ordinary Chapter 1 tools | Two-crate branch with wet cells |
 | Rumor Economy | Standard 12; short contracts 12/15/18; standard continuation to 240 | Standard 26 / 18 / 0; contract overrides in its rulebook | All Chapter 1 tools, Fungus and Goose | Seed selects one of three authored maps; Split starts with east sector |
 
 Prologue unlocks follow **completed** lessons: Treasury after wave 2, Lair/Guard after 3, Trap/Rearm after 4, Door/Seal after 5. A locked action is rejected at command execution even if stale UI somehow selects it. Focused mission tools remain intentionally limited; for example Mission 3 has no Treasury.
@@ -56,6 +57,8 @@ Digging requires orthogonal adjacency to passable dungeon terrain. Room/trap/Gua
 Orthogonally connected same-type room tiles form a footprint. Each footprint of at least two Treasury tiles adds +1 extra wave-start Rumor. Each footprint of at least two Lair tiles adds +1 extra capacity. Thus total creature capacity is `2 + Lair tiles + connected Lair bonus` (the historical API calls it rat capacity, but it bounds all defender kinds, including optional support roles).
 
 Treasury is not a periodic Loot generator. Loot comes from combat/rewards; Treasury provides bait/attraction and wave-start pressure. Rumor is never a direct payment. The optional quieter finale supply trade lowers it as a pressure consequence.
+
+Special Delivery adds a second required 8-HP crate at `(2,7)` and three wet walking cells. Its three-wave parties, budgets, route validation, timing/stacking and required-objective rules are defined in the [authored incident contract](special-delivery.md). These additions apply only to that save-free incident. Original Chapter 1/Hold 20 and seeded checkpoint/content v3 behavior are unchanged.
 
 ## Guard assignment and attraction
 

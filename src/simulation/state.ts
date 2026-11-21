@@ -57,6 +57,8 @@ export type HeroState = {
 };
 
 export type GameState = {
+  delivery?: { at: GridPoint; hp: number; maximum: number };
+  wetGround?: GridPoint[];
   battleLedger?: BattleLedger;
   board?: Board;
   survival?: SurvivalRun;

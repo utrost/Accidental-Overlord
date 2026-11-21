@@ -1,3 +1,6 @@
+import { createPreparationPriorities } from './preparationPriorities';
+import { personalitySections } from './cellarPersonality';
+import { deliveryStatus } from '../simulation/deliveryIncident';
 import { survivalGoal } from '../simulation/extendedSurvival';
 import { battleReportSummary } from './battleReportView';
 import { ruralNote } from './ruralPersonality';
@@ -34,6 +37,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
   const sections = [
     { title: 'Ledger update', lines: feedback ? [feedback] : [] },
     { title: state.battleLedger?.report.outcome === 'active' ? 'Battle in progress' : 'Last battle', lines: battleReportSummary(state) },
+    ...personalitySections(state),
     { title: 'From the farm', lines: [ruralNote(state).jan, ruralNote(state).notice] },
     { title: 'Run charter', lines: terminal && state.survival ? [
       `Seed: ${state.survival.seed} · ${state.survival.version} · ${survivalContracts[state.survival.contract].label}.`,
@@ -41,6 +45,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     ] : survivalPlanningLines(state) },
     { title: terminal ? 'Incident result' : 'Incident goal', lines: ending ? [ending.title,ending.summary,ending.prompt] : [
       state.survival?.extended?'Completion: retire between raids with the Box intact, or reach the 240-raid session limit.':`Completion: hold ${state.survival?survivalGoal(state):mission.winCondition.wavesRequired} ${state.survival?'raids':'waves'} with the Box intact.`,
+      ...(state.delivery ? [deliveryStatus(state)!, 'Both crates are required. Alternating Fighters target the Box and the short delivery branch. Wet ground halves walking speed on both sides; attacks and support ranges are unchanged.'] : []),
       state.survival ? 'Contract constraints and survival determine this optional run; Chapter 1 lesson mastery is separate.' : lessonGoalSummary(state, mission),
       goal.requiredForCompletion ? 'This survival goal completes the incident.' : 'Lesson mastery is optional and evaluated separately from survival.',
     ] },
@@ -54,7 +59,9 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     kind: 'planning' as const,
     closeLabel: 'Return to the cellar',
     title: 'Cellar objectives', subtitle: mission.title,
+    priorities: createPreparationPriorities(state,mission),
     navigation: [
+      {id:'party:open',label:'INCOMING / LIVE PARTY'},
       {id:'roster:open',label:'UNITS'},
       {id:'guide:intruders',label:'ROLE GUIDE'},
       ...(preparing ? [{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),

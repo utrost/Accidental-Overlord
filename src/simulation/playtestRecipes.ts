@@ -80,6 +80,20 @@ const baselineRecipes: PlaytestRecipe[] = [
     afterWave: (state, wave, execute) => holdTwentyMaintenance(state, wave, execute),
   },
   { ...recipe('hold-20-neglected-control', 'Hold 20 neglected control', 'No setup or injected resources: the exposed Box must fail.', [], 'control', 'hold-20'), maxWaves: 20 },
+  {
+    ...recipe('delivery-front-posts','Delivery: wet approach, dry front posts','Protect both routes before the fork with dry stationed Rats, Lair capacity and paid trap maintenance. This front interception avoids wet walking.',[room(0,3,'lair'),room(0,4,'lair'),trap(0,1),trap(0,6),rat(0,4),rat(1,4),rat(0,5)],'win','special-delivery'),
+    afterWave:(state,_wave,execute)=>[...rearmFired(state,execute),...replaceDefenders(state,execute,[[0,4],[1,4],[0,5],[0,3]])],
+  },
+  {
+    ...recipe('delivery-split-posts','Delivery: split defense','Keep a guarded delivery branch and an unguarded Box Rat. The wet main approach buys travel time before the Box; rearm manually.',[rat(10,9),room(2,5,'lair'),guard(2,6),rat(2,6),rat(2,5),trap(1,5),trap(0,7)],'win','special-delivery'),
+    afterWave:(state,_wave,execute)=>[...rearmFired(state,execute),...replaceDefenders(state,execute,[[0,5],[0,4],[2,6]])],
+  },
+  {
+    ...recipe('delivery-wet-reinforcements','Delivery: wet reinforcement post','A legal wet Guard Zone delays its own walking Rats as well as intruders. Compare actual wet departures with dry front posts; keep a separate delivery defender.',[room(0,4,'lair'),guard(0,6),rat(0,6),rat(0,4),rat(2,6),trap(0,1),trap(1,5)],'win','special-delivery'),
+    afterWave:(state,_wave,execute)=>[...rearmFired(state,execute),...replaceDefenders(state,execute,[[0,5],[0,4],[2,6]])],
+  },
+  recipe('delivery-neglected-control','Delivery: neglected second crate','No setup: the short delivery branch must fail while the original Box remains a separate objective.',[],'control','special-delivery'),
+
 ];
 
 // Each supply branch is a real selected-mission run from the normal budget.

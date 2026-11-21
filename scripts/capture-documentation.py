@@ -85,8 +85,8 @@ def main():
         key('f');capture('view-phone.png','Native VIEW card with motion preference and persistent Back')
         close();key('n');capture('roster-phone.png','Live portrait roster in the same paused partial wave')
         assert browser.js('return window.errors')==[]
-        browser.js('location.reload()')
-        smoke.wait_for(lambda:browser.js('return !!window.Phaser'))
+        browser.js('window.documentationReloadToken=true;location.reload()')
+        smoke.wait_for(lambda:browser.js('return !window.documentationReloadToken&&!!window.Phaser'))
         smoke.wait_for(lambda:browser.js('window.s='+smoke.SCENE+';return !!s?.worldTools&&!!document.querySelector(arguments[0])','[data-action-id="survival:setup"]'))
         browser.js("s.game.loop.sleep();s.audioSettings.enabled=false;window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.errors=[];addEventListener('error',e=>errors.push(e.message));addEventListener('unhandledrejection',e=>errors.push(String(e.reason)))")
         dom('[data-action-id="survival:setup"]')

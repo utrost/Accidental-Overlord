@@ -32,6 +32,8 @@ export type BattleReport = {
   entry: GridPoint;
   before: Resources;
   after: Resources;
+  deliveryBefore?: number;
+  deliveryAfter?: number;
   boxBefore: number;
   boxAfter: number;
   defenses: DefenseContribution[];
@@ -51,6 +53,7 @@ export type BattleLedger = { report: BattleReport; recent: BattleTrend[] };
 export function beginBattleReport(state: GameState, entry: GridPoint): void {
   const recent = state.battleLedger?.recent ?? [];
   state.battleLedger = { recent, report: {
+    ...(state.delivery ? {deliveryBefore:state.delivery.hp,deliveryAfter:state.delivery.hp} : {}),
     wave: state.wave + 1, outcome: 'active', ticks: 0, entry: { ...entry },
     before: { ...state.resources }, after: { ...state.resources }, boxBefore: state.heartHp, boxAfter: state.heartHp,
     defenses: [], intruders: [], trapDisarms: 0, doorsOpened: 0, citations: 0, lootStolen: 0, enemyHealing: 0,
@@ -125,6 +128,7 @@ export function recordBattleEvents(state: GameState, events: readonly SimEvent[]
   }
   report.after = { ...state.resources };
   report.boxAfter = state.heartHp;
+  if(state.delivery)report.deliveryAfter=state.delivery.hp;
   if (state.phase === 'wave-complete' || state.phase === 'run-won' || state.phase === 'game-over') {
     report.outcome = state.phase === 'game-over' ? 'lost' : 'held';
     ledger.recent.push({ wave: state.wave, loot: state.resources.loot, materials: state.resources.materials,
