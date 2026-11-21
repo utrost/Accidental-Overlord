@@ -1,6 +1,6 @@
 # Documentation index
 
-Reviewed 2026-11-20. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
+Index updated 2026-11-21; current-build documentation review remains November 20. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
 
 ## Current contracts and procedures
 
@@ -19,7 +19,7 @@ Reviewed 2026-11-20. Start with [current state](current-prototype.md), [the play
 | Reproducible local builds and rollback | [Local release testing](local-release-testing.md) |
 | Native browser coverage | [Smoke checklist](browser-smoke-checklist.md) |
 | Actual phone/fresh-player study, still unperformed | [Study protocol](chapter-1-device-study.md), [report template](playtest-report-template.md) |
-| Remaining work and issue status | [Active roadmap](roadmap.md), [documentation audit](documentation-audit.md) |
+| Remaining work and issue status | [Active roadmap](roadmap.md), [29 improvement proposals](https://github.com/utrost/Accidental-Overlord/issues/85), [November 20 audit](documentation-audit.md) |
 
 ## Art and presentation
 
