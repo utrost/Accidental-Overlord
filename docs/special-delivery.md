@@ -39,3 +39,6 @@ The legal report recipes start from the normal map and budget, use actual unlock
 Wet travel diagnostics count actual departures from wet coordinates for each side. The split defense lets intruders traverse the wet approach; the wet-post strategy makes its own Rats pay the step-recovery penalty. Isolated timing fixtures compare wet/dry progress and adjacent melee, without presenting injected fixtures as player strategies or claiming that a particular victory was caused by wetness. Complete recipe comparisons cover 30/60/120 FPS and fractional preparation waits. Native browser replay checks both crate HP and ordinary resources/outcomes.
 
 The retained source-specific report linked from [current state](current-prototype.md) records actual results and screenshots. These are deterministic legality/presentation checks, not physical-phone, fresh-player, pacing or enjoyment evidence. Those observation exits remain [#34](https://github.com/utrost/Accidental-Overlord/issues/34) and [#52](https://github.com/utrost/Accidental-Overlord/issues/52).
+
+
+[Retained November 21 validation](playtest-notes/2026-11-21-eight-improvements.md) pins the legal strategies, failure control, actual wet departures, native results and clean local artifact.

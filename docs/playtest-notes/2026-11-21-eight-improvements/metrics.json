@@ -1,0 +1,80 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "84dc4531556bcf5527bc3f88c45ea6754340ae69",
+    "sourceDate": "2026-11-21T22:41:57.000Z"
+  },
+  "artifactId": "3dd8a3dae8399d380a44feefacc16a51e55c2ea480bf0babe7facf120a6b1da2",
+  "applicationTreesUnchanged": true,
+  "campaigns": [
+    {
+      "pack": "campaign-2x",
+      "recipes": 27,
+      "completedNativeWaves": 122,
+      "checks": 69
+    },
+    {
+      "pack": "campaign-reduced",
+      "recipes": 27,
+      "completedNativeWaves": 122,
+      "checks": 69
+    }
+  ],
+  "ui": [
+    {
+      "pack": "tactical-normal",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    },
+    {
+      "pack": "tactical-reduced",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    }
+  ],
+  "features": [
+    {
+      "pack": "features-normal",
+      "checks": 5,
+      "viewports": 5,
+      "completedNativeWaves": 1,
+      "importedMilestonesNotReplayed": 1
+    },
+    {
+      "pack": "features-reduced",
+      "checks": 5,
+      "viewports": 5,
+      "completedNativeWaves": 1,
+      "importedMilestonesNotReplayed": 1
+    }
+  ],
+  "motion": [
+    {
+      "pack": "motion-normal",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    },
+    {
+      "pack": "motion-reduced",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    }
+  ],
+  "completedNativeWavesAndRaids": 250,
+  "partialTrialsExcluded": 7,
+  "measuredMotionToggles": 140,
+  "warmStages": 4,
+  "curatedScreenshots": 22,
+  "legacyRecipesDeepEqual": 23,
+  "hostedSteps": 0,
+  "humanEvidence": false,
+  "physicalDeviceEvidence": false
+}

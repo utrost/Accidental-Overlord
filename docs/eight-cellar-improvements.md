@@ -33,3 +33,6 @@ Classification is derived from current run facts, checked from the highest quali
 | 0 | Ordinary Root Cellar, Allegedly | No higher condition |
 
 Classification changes no stats, party, costs, pressure or unlocks. Fresh run/reset derives from fresh state; compatible restoration derives from restored state. Neither humor feature needs new save fields or a content-version migration. Human comprehension and whether these jokes land remain unmeasured.
+
+
+[Source-specific local validation and release proof](playtest-notes/2026-11-21-eight-improvements.md) records the tested revision, actual native outcomes and observation limits.

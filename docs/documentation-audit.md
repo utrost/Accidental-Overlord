@@ -30,7 +30,7 @@ Broader product/mechanics/economy documents remain design direction, with curren
 
 ## Fresh screenshots and browser checks
 
-The [new gallery](screenshots/README.md) selects 23 unedited captures from the unchanged clean build, with individual hashes and raw metadata. README and player/art/status/release docs now lead to this gallery. Older screenshots remain in their original validation records.
+The [new gallery](screenshots/2026-11-20/README.md) selects 23 unedited captures from the unchanged clean build, with individual hashes and raw metadata. README and player/art/status/release docs now lead to this gallery. Older screenshots remain in their original validation records.
 
 - Ten native fresh-page/campaign/setup captures, with two paid Rats and one partial wave; no injected domain state or completed wave.
 - Tactical/roster/guide runner: sixteen checks, 67 card/viewport cases, and two full native raids with identical 1×/2× state/events/ticks. Imported legal preparation/terminal checkpoints are disclosed. Its separate nine-role layout fixture is excluded from the gallery.

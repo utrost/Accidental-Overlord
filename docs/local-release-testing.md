@@ -127,3 +127,5 @@ Do not replace dated validation screenshots with new-build captures. Add a new d
 
 
 For the eight-improvement slice, also run `scripts/capture-eight-improvements.py --app-url URL --output DIR` under both initial motion preferences. It uses native actions and a retained legal milestone import, verifies five viewport sizes, explicit paused exits, actual party counts, read-only candidate review/map/choice and DOM cleanup, and labels partial play/imported preceding raids. The only `--allow-development` path is dirty discovery, never retained clean-build proof. Read-only comparisons hold the scene clock fixed and exclude the scene-facing message; paused freeze comparisons include complete state, ticks and poses. `browser-smoke.py --all-recipes` compares the second crate HP as well as original counters.
+
+The [November 21 validation](playtest-notes/2026-11-21-eight-improvements.md) pins the current local artifact, new feature probes and actual warm upgrade/rollback/reactivation.

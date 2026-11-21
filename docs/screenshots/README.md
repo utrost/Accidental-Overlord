@@ -1,68 +1,35 @@
 # Current screenshot gallery
 
-Captured **2026-11-20** from the clean local production build at `http://127.0.0.1:5194/overlord/`, application source [`8568b4d08a8abca4dbb9fd51bf8545baf8cf0bd6`](https://github.com/utrost/Accidental-Overlord/commit/8568b4d08a8abca4dbb9fd51bf8545baf8cf0bd6), artifact `f2c427ec1889248fb60fcfa007ac9975b88e15449fbf1666f4ee5e9e5039fc2f`. The current documentation changes do not alter application source/assets. [Source-specific gameplay validation](../playtest-notes/2026-11-19-motion-choice.md), [documentation audit](../documentation-audit.md).
+Captured **2026-11-21** from clean application [`84dc4531556bcf5527bc3f88c45ea6754340ae69`](https://github.com/utrost/Accidental-Overlord/commit/84dc4531556bcf5527bc3f88c45ea6754340ae69), artifact `3dd8a3dae8399d380a44feefacc16a51e55c2ea480bf0babe7facf120a6b1da2`. The tested artifact is active locally at `http://127.0.0.1:5194/overlord/`. [Source-specific validation](../playtest-notes/2026-11-21-eight-improvements.md), [image hashes/dimensions/provenance](2026-11-21/screenshots.json).
 
-These are unedited Firefox 159.0 screenshots at exact emulated CSS viewports, not photos of a phone. No human/device, FPS, loading or touch-comfort claim is made. [Image manifest](2026-11-20/screenshots.json) records SHA-256, dimensions, bytes, original capture filename and evidence type for all **23** selected images.
+These **22 unedited full-frame Firefox 159 screenshots** use exact emulated CSS viewports. They are not photos of a physical phone or observations of a fresh player. No human pacing/enjoyment, device FPS or touch-comfort claim is made.
 
-## Selector and original missions
+## Current incidents and controls
 
-![Desktop selector with all six Chapter 1 missions, Hold 20, seeded survival and saved-run management](2026-11-20/selector-desktop.png)
+![All six Chapter 1 incidents, Hold 20 and Special Delivery, plus seeded survival and saved-run management](2026-11-21/selector-desktop.png)
 
-Fresh-page desktop selector, 1440×900. All original missions remain directly selectable. The displayed 5–8/20–35 minute durations are product targets, not measured human session times.
+Fresh desktop selector, 1440×900. Displayed durations remain product targets, not measured human sessions.
 
-![Known Nuisance map with two paid Rats, resource HUD, route guidance and desktop controls](2026-11-20/known-nuisance-desktop.png)
+![Special Delivery with separate required crate, wet terrain, actual incoming party and original Box](2026-11-21/delivery-desktop.png)
 
-Known Nuisance, 1440×900, after two ordinary paid Rat placements and native Fit. This is the real starting map, with no injected resources or authored-layout changes.
+Untouched three-wave authored map. Wet ripple marks and labels identify half walking speed; both crates must survive. No domain fixtures or injected resources are used.
 
-| Compact and planning views | What the capture establishes |
+| View | What it establishes |
 |---|---|
-| [Phone-size selector](2026-11-20/selector-phone.png) | Scrollable native selection at 390×844 |
-| [Phone-size map](2026-11-20/known-nuisance-phone.png) | Find Box framing, structured HUD and shallow controls |
-| [Planning board](2026-11-20/planning-desktop.png) | Actual next party, optional supplies and navigation |
-| [Paused first-wave encounter](2026-11-20/combat-phone.png) | Native pause after 1.8 simulated seconds; an incomplete wave |
-| [Live intruder roster](2026-11-20/roster-phone.png) | Portraits/HP in that same paused partial encounter |
-| [VIEW and motion choice](2026-11-20/view-phone.png) | Immediate preference action and persistent Back |
+| [Phone selector](2026-11-21/selector-phone.png) | All eight authored incidents remain reachable through scrolling |
+| [390×844 delivery map](2026-11-21/delivery-phone.png), [320×568](2026-11-21/delivery-small-phone.png), [844×390](2026-11-21/delivery-landscape.png) | Required crate, wet cues, portrait counts and shallow controls |
+| [Actual next-wave priorities](2026-11-21/delivery-maintenance-phone.png) | One legally completed wave; actual fired-trap quote and incoming Scout, with ordinary wave confirmation |
+| [Actual survivor reviews](2026-11-21/survivor-reviews-phone.png) | Exactly two escaped Fighters author optional cosmetic reviews; classification explains current furnishings |
+| [Paused guide, small phone](2026-11-21/paused-guide-small-phone.png), [short landscape](2026-11-21/paused-guide-landscape.png) | Native role jump keeps its heading below separate paused-map/resume controls |
+| [Fixed-offer candidate review](2026-11-21/upgrade-review-phone.png), [map eligibility](2026-11-21/upgrade-map-phone.png) | Imported legal v3 milestone, read-only comparisons and current nonqualifying posts; preceding raids not replayed |
+| [Actual delivery success](2026-11-21/delivery-success-phone.png), [failure](2026-11-21/delivery-failure-phone.png) | Complete legal native replays; unattended loss identifies Delivery 0 with Box 20 |
+| [Known Nuisance desktop](2026-11-21/known-nuisance-desktop.png), [phone](2026-11-21/known-nuisance-phone.png) | Original authored map with two ordinary paid Rats, fresh HUD and native Fit/Find Box |
+| [Desktop PLAN](2026-11-21/planning-desktop.png) | Real party, priorities, supply options and navigation |
+| [Paused encounter](2026-11-21/combat-phone.png), [roster](2026-11-21/roster-phone.png), [VIEW](2026-11-21/view-phone.png) | One separately labelled incomplete original-mission encounter; not a completed-wave claim |
+| [Survival setup desktop](2026-11-21/survival-setup-desktop.png), [phone](2026-11-21/survival-setup-phone.png) | Native seed/contract entry; no random state injection |
 
-## Optional survival and tactical tools
+## Capture method and history
 
-![Survival preparation after six raids, with Lair beds, fired traps, living defenders and role-filtered annotations](2026-11-20/survival-tactical-desktop.png)
+The new feature helper uses native controls, paid construction, one fully completed delivery wave and a retained legal milestone import. Its five-slot width stress is DOM-only and is restored before images are captured. The generic documentation helper completes zero waves and labels its one partial encounter. Success/failure images come from full native command replays. Scene time/camera/scroll positions are controlled for reproducibility; no image is cropped, composited or recolored. Runtime/motion/restore evidence and all partial/fixture exclusions are in the [validation record](../playtest-notes/2026-11-21-eight-improvements.md).
 
-Survival, 1440×900. This fresh capture **imports** the compatible preparation checkpoint after raid 6 from the retained legal `reclamation` recipe; those six raids were not replayed for this image. Tool interactions use native controls. The raw report identifies the checkpoint pack and producing revision.
-
-![Maintenance card listing three fired traps, their full Material cost and a wounded defender](2026-11-20/maintenance-phone.png)
-
-Maintenance, 390×844. The shown rearm quote is paid at confirmation; the image does not imply free trap resets or between-raid healing.
-
-| View | What to look for |
-|---|---|
-| [Seed/contract setup, desktop](2026-11-20/survival-setup-desktop.png), [phone](2026-11-20/survival-setup-phone.png) | Explicit optional mode, reproducible seed and short contract choices |
-| [Tactical map, phone](2026-11-20/survival-tactical-phone.png) | Fit overview and bounded annotations |
-| [Role route filters](2026-11-20/tactical-filters-phone.png) | Announced intruder roles and clean-map option |
-| [Live defender roster](2026-11-20/live-defenders-phone.png) | Current HP, intent and FIND actions on a legally derived run |
-| [FIND focus on narrow desktop](2026-11-20/roster-narrow-desktop.png) | 700×720 focused map/keyboard-legend separation |
-| [Battle report](2026-11-20/battle-report-desktop.png) | Bounded recent history and explanatory damage/support/economy data |
-| [Combat time](2026-11-20/combat-time-phone.png) | 1×/2× controls; preparation remains at normal time |
-| [Survival results](2026-11-20/survival-results-phone.png) | Scrolled results from a legal terminal checkpoint imported for result/navigation presentation, not twelve newly played raids |
-
-## Role reference and availability
-
-| Role or availability view | Scope |
-|---|---|
-| [Fungus Tender](2026-11-20/fungus-tender-390x844.png) | Stationary, finite, path-reachable healing; survival-only |
-| [Angry Goose](2026-11-20/angry-goose-390x844.png) | Finite territorial slowing; survival-only |
-| [Priest](2026-11-20/priest-390x844.png) | Party healing and interception counterplay; survival-only |
-| [Mission 3 locks](2026-11-20/mission-locks-phone.png) | Reference does not recruit Goblins or unlock support tools |
-
-These reference views show current effective rules and mission availability. They are separate from live occupant HP and the actual next party.
-
-## Capture and reproduction
-
-[Fresh-page/menu report](2026-11-20/current-report.json.gz): `scripts/capture-documentation.py`, ten captures, zero completed waves, one explicitly partial encounter, no domain fixtures. Paid Rat placements use native canvas input. Loop sleeping/stepping, camera centering for pointer setup, audio muting and exact iframe sizing are diagnostics. A fresh reload opens optional setup.
-
-[Tactical report](2026-11-20/tactical-report.json.gz): `scripts/capture-tactical-controls.py --guide`, sixteen checks, 67 card/viewport cases and two complete 1×/2× comparison raids with matching full state/events/ticks. Imported preparation/terminal checkpoints are from the legal v3 pack named in the report. The full runner also performs an explicitly injected nine-role layout fixture; **none of that fixture's images is selected in this gallery**. Two additional partial combat probes are excluded from completed counts.
-
-[Role-reference report](2026-11-20/roles-report.json.gz): `scripts/capture-guide-portraits.py`, thirteen native role/availability captures, zero purchases, domain fixtures or completed raids. Three are selected above. All runs recorded no runtime errors.
-
-Only the two complete tactical comparison raids are new completed native evidence in this documentation pass. Earlier 116-wave/raid validation retains its own source-specific totals; imported checkpoints and incomplete waves are not added to those totals. The pass used the normal initial device-motion setting; earlier paired-motion proof remains in its dated record.
-
-Run the commands against a retained clean production artifact as described in [local release testing](../local-release-testing.md). Write new captures into a new dated folder and update current links. Preserve earlier screenshots/reports at their original source revisions; do not replace an older proof image with a newer build while keeping its old caption.
+The [November 20 gallery](2026-11-20/README.md) retains its original 23 images, source identity and reports. Earlier art/gameplay proof remains in dated validation records. Run the capture helpers against a clean retained artifact and write a new dated folder when renewing this gallery.

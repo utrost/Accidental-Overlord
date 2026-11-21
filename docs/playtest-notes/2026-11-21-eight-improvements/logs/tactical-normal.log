@@ -1,0 +1,16 @@
+PASS: Preparation roster opens through native PLAN and INFO controls; empty intruders explain the snapshot; stores, layout and health are preserved while idle cooldowns settle normally
+PASS: 320×568: compatible checkpoint, role filters/clean map, unpaid cancellation, one paid batch, report filters and time controls
+PASS: 390×844: compatible checkpoint, role filters/clean map, unpaid cancellation, one paid batch, report filters and time controls
+PASS: 844×390: compatible checkpoint, role filters/clean map, unpaid cancellation, one paid batch, report filters and time controls
+PASS: 1440×900: compatible checkpoint, role filters/clean map, unpaid cancellation, one paid batch, report filters and time controls
+PASS: 1×: 30-second pause freezes complete state and actor poses; time-card Escape keeps pause; held Space toggles once; battle keeps the selected speed
+PASS: 2×: 30-second pause freezes complete state and actor poses; time-card Escape keeps pause; held Space toggles once; battle keeps the selected speed
+PASS: Native 1×/2× raids have identical full domain states, events and combat ticks
+PASS: The selected 2× preference survives maintenance and the next confirmed raid; checkpoint import starts fresh at 1×
+PASS: Legal live roster: native N pauses; both occupant groups/portraits/HP fit five viewports; find uses current identities at readable zoom without spending or advancing state
+PASS: Legal paused guide: nine loaded portraits/counterplay sections fit five viewports; switching groups, returning to live units and Back preserve complete state/events/ticks and pause
+PASS: Native paused trap placement pays ordinary cost, advances no combat ticks and appears immediately in the active report economy
+PASS: Terminal report inspection returns through RESULTS / SPACE without resetting the run
+PASS: Actual legal terminal guide returns to the current results without resetting
+PASS: Explicit nine-role layout fixture: all five intruder/four defender portraits and HP cards fit five viewports; kept separate from legal gameplay evidence
+PASS: Native selection of mission 3 labels Priest/support and Goblin habitat as unavailable; guide navigation does not unlock or purchase tools

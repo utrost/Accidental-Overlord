@@ -1,0 +1,52 @@
+{
+  "run": "https://github.com/utrost/Accidental-Overlord/actions/runs/44958308832",
+  "revision": "84dc4531556bcf5527bc3f88c45ea6754340ae69",
+  "executedSteps": 0,
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/utrost/Accidental-Overlord/blob/84dc4531556bcf5527bc3f88c45ea6754340ae69/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+      "raw_details": ""
+    }
+  ],
+  "jobs": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 137011250063,
+        "run_id": 44958308832,
+        "workflow_name": "CI",
+        "head_branch": "feat/eight-cellar-improvements",
+        "run_url": "https://api.github.com/repos/utrost/Accidental-Overlord/actions/runs/44958308832",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTpYXz88AAAAf5oHDjw",
+        "head_sha": "84dc4531556bcf5527bc3f88c45ea6754340ae69",
+        "url": "https://api.github.com/repos/utrost/Accidental-Overlord/actions/jobs/137011250063",
+        "html_url": "https://github.com/utrost/Accidental-Overlord/actions/runs/44958308832/job/137011250063",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-11-21T22:44:42Z",
+        "started_at": "2026-11-21T22:44:42Z",
+        "completed_at": "2026-11-21T22:44:45Z",
+        "name": "Build web app",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/utrost/Accidental-Overlord/check-runs/137011250063",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  },
+  "settingsChanged": false
+}

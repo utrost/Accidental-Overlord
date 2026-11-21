@@ -91,7 +91,16 @@ def main():
             assert b.js('return s.state.phase==="preparing"&&s.interaction.waveStartConfirmationPending')
             key('i');layouts.append({'viewport':[w,h],'party':strip,'priorities':priorities,'card':g})
         record('Five viewport sizes: native party details and concise prep actions consume input, fit, preserve stores, and retain explicit wave confirmation')
-        resize(390,844);key('e');dom('[data-action-id="time:2"]')
+        resize(390,844)
+        # The front-post recipe uses only paid native keyboard/canvas actions.
+        for mode,row,col in [('l',0,3),('l',0,4),('s',0,1),('s',0,6),('r',0,4),('r',1,4),('r',0,5)]:
+            key(mode)
+            b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.centerOn(p.x,p.y)',row,col);step()
+            point=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
+            b.click(point['x'],point['y']);step(3000)
+        assert b.js('return s.state.creatures.length===3&&s.state.resources.materials===0&&s.state.resources.loot===12&&s.state.traps.flat().filter(Boolean).length===2&&s.state.guardZones.flat().every(x=>!x)')
+        step(3000);key('i');key('f');dom('[data-action-id="camera:fit"]')
+        key('e');dom('[data-action-id="time:2"]')
         for _ in range(6):
             if b.js('return s.state.phase')=='wave-active':break
             if exists('.game-modal'):close()
@@ -119,6 +128,21 @@ def main():
         assert not exists('.game-modal') and b.js('return !s.interaction.playback.paused&&s.interaction.playback.battleSpeed===2')
         step(300);assert domain()!=before
         record('Guide, roster, PLAN/report, VIEW and TIME expose paused Back/Escape and explicit resume; selected 2× speed survives navigation')
+        for _ in range(160):
+            if b.js('return s.state.phase')!='wave-active':break
+            step(350)
+        assert b.js('return s.state.phase==="wave-complete"&&s.state.wave===1&&s.state.delivery.hp===8&&s.state.heartHp===20')
+        resize(390,844);key('o');geometry()
+        reviews=b.js("const group=[...document.querySelectorAll('.game-modal-section')].find(x=>x.querySelector('h2')?.textContent.startsWith('Survivor reviews'));return {text:group?.innerText,escaped:s.state.battleLedger.report.intruders.filter(h=>h.status==='escaped').map(h=>h.kind),priorities:[...document.querySelectorAll('.game-preparation-priorities button')].map(x=>({id:x.dataset.actionId,text:x.textContent}))}")
+        assert reviews['escaped']==['fighter','fighter'] and reviews['text'].count('Escaped Fighter')==2,reviews
+        assert any(x['id']=='maintenance:open' for x in reviews['priorities']),reviews
+        assert any(x['id']=='roster:open' for x in reviews['priorities'])==b.js('return s.state.creatures.some(c=>c.hp<8)'),reviews
+        capture('aftermath-priorities.png','Actual completed delivery wave one: effective paid rearm quote, actual defender condition and two real escaped reviewers')
+        b.js("const card=document.querySelector('.game-modal');[...card.querySelectorAll('.game-modal-section')].find(x=>x.querySelector('h2')?.textContent.startsWith('Survivor reviews')).scrollIntoView({block:'start'});card.scrollTop-=card.querySelector('.game-modal-toolbar').getBoundingClientRect().height+12")
+        capture('survivor-reviews.png','Optional deterministic reviews authored only by the two actual escaped Fighters; classification derives from current furnishings')
+        before=domain();dom('.game-preparation-priorities [data-action-id="maintenance:open"]');assert domain()==before
+        assert 'maintenance' in b.js('return document.querySelector("#game-modal-title").textContent.toLowerCase()');key('\ue00c')
+        record('One legally completed delivery wave refreshes paid rearm/defender priorities and publishes exactly its two escaped Fighters as optional reviewers, without spending on inspection')
         # A retained legal checkpoint exposes actual fixed offers without playing
         # its preceding raids again. Imported completion is never counted here.
         source=Path('docs/playtest-notes/2026-11-19-tactical-cellar/pure/contracts.json.gz')
@@ -160,7 +184,7 @@ def main():
         imports.append({'source':str(source),'revision':pack['revision'],'label':run['label'],'wave':3,'precedingRaidsReplayed':False,'offers':offers,'chosen':offer})
         record('A legal imported milestone keeps all fixed offers and exact domain during review/map preview; existing validated choice applies once and clears marks')
         assert b.js('return window.errors')==[]
-        (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'discoveryOnly':args.allow_development,'reducedMotion':args.reduced_motion,'browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'imports':imports,'completedNativeWaves':0,'partialWaveProbes':1,'domainFixtures':False,'humanEvidence':False,'physicalDeviceEvidence':False,'snapshotRules':'Paused freeze includes complete state/ticks/poses. Read-only comparisons exclude the scene-facing message and hold monotonic scene time fixed, so ordinary preparation cooldown time is not attributed to preview. Five-slot bar stress alters DOM only and restores it before captures.','method':__doc__},indent=2)+'\n')
+        (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'discoveryOnly':args.allow_development,'reducedMotion':args.reduced_motion,'browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'imports':imports,'completedNativeWaves':1,'partialWaveProbes':0,'aftermath':reviews,'domainFixtures':False,'humanEvidence':False,'physicalDeviceEvidence':False,'snapshotRules':'Paused freeze includes complete state/ticks/poses. Read-only comparisons exclude the scene-facing message and hold monotonic scene time fixed, so ordinary preparation cooldown time is not attributed to preview. Five-slot bar stress alters DOM only and restores it before captures.','method':__doc__},indent=2)+'\n')
     finally:b.close()
 
 
