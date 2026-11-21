@@ -1,8 +1,24 @@
 # Active Roadmap
 
-Reconciled 2026-11-20. This is the sole active work sequence. The [current prototype](current-prototype.md) describes implemented behavior; the [documentation index](README.md) separates contracts, design and historical evidence. Completed work is recorded in the [November 19 milestone snapshot](history/2026-11-19-implementation-milestones.md), with source-pinned validation rather than open implementation tasks.
+Updated 2026-11-21. This is the sole active work sequence. The [current prototype](current-prototype.md) describes implemented behavior; the [documentation index](README.md) separates contracts, design and historical evidence. Completed work is recorded in the [November 19 milestone snapshot](history/2026-11-19-implementation-milestones.md), with source-pinned validation rather than open implementation tasks.
 
-## 1. Collect actual player and physical-phone observations
+## 1. Prioritize the published improvement proposals
+
+[Tracking issue #85](https://github.com/utrost/Accidental-Overlord/issues/85) indexes all 29 proposed improvements from the November 21 analysis, with source-pinned context, acceptance criteria and coordination links. These are new enhancement/design proposals; the existing roster, guide, maintenance, tactical routes, pause/speed and survival systems remain completed predecessors.
+
+Recommended first batch:
+
+| Proposal | Issue |
+|---|---|
+| Short actionable preparation summary | [#86](https://github.com/utrost/Accidental-Overlord/issues/86) |
+| Construction blueprints with a cumulative quote | [#88](https://github.com/utrost/Accidental-Overlord/issues/88) |
+| Portrait/count/objective chips for incoming parties | [#95](https://github.com/utrost/Accidental-Overlord/issues/95) |
+| Event-specific reviews by actual escaped intruders | [#101](https://github.com/utrost/Accidental-Overlord/issues/101) |
+| One short second-crate defense incident | [#111](https://github.com/utrost/Accidental-Overlord/issues/111) |
+
+The full backlog covers eight UX, seven UI, seven humor and seven mechanics proposals (#86–#114). Related links coordinate shared transactions, layout, overlays and cosmetic event handling without inventing hard prerequisites. New mechanics require a bounded design contract, legal success/control examples and explicit save/content compatibility before implementation. Creating this backlog does not settle tuning, prove player enjoyment, authorize deployment or create a new timebox.
+
+## 2. Collect actual player and physical-phone observations
 
 [#34](https://github.com/utrost/Accidental-Overlord/issues/34) is open. No phone or fresh player is available under the standing session constraint. Use the [study protocol and evidence form](chapter-1-device-study.md) against a pinned retained build when one becomes available.
 
@@ -10,15 +26,15 @@ Exit: observe first moves, tool/risk discovery, failure/recovery, maintenance, r
 
 [#52](https://github.com/utrost/Accidental-Overlord/issues/52) also retains a fresh-player/device observation exit for optional survival. Its foundation, upgrades, support/territorial roster, authored expansion and checkpoint/extended-session epics #53–57 are implemented and closed. Reuse the optional study addendum; assess upgrade tradeoffs, role comprehension, pressure, save/recovery and the voluntary decision to continue or retire. Human enjoyment and pacing remain unmeasured.
 
-## 2. Release the tested build when hosting is available
+## 3. Release the tested build when hosting is available
 
 [#15](https://github.com/utrost/Accidental-Overlord/issues/15) remains open. Reproducible local artifacts, build identity, byte/cache verification and actual local warm-browser upgrade/rollback are implemented. The user requested local testing; hosting/FTPS configuration is unavailable. Public and Alice uploads remain deferred.
 
 Exit after a separate deployment request: publish the chosen tested artifact to the existing target, verify served revision, HTML/assets, cache behavior, selector/features and live rollback. Use the [local release procedure](local-release-testing.md). The current public-host content was last observed in the November 17 audit; it was not rechecked during this documentation pass.
 
-## 3. Close tracking work only after its remaining exits
+## 4. Close tracking work only after its remaining exits
 
-[#1](https://github.com/utrost/Accidental-Overlord/issues/1) stays open for #34 and #15: 32 of its 34 original child issues are complete. [Graphics #38](https://github.com/utrost/Accidental-Overlord/issues/38) and all its children are closed. #52 stays open for its observation exit. These are the four currently open issues; completed implementation is not a new backlog.
+[#1](https://github.com/utrost/Accidental-Overlord/issues/1) stays open for #34 and #15: 32 of its 34 original child issues are complete. [Graphics #38](https://github.com/utrost/Accidental-Overlord/issues/38) and all its children are closed. #52 stays open for its observation exit. These are the four remaining trackers from the earlier passes. The new improvement tracker #85 and its children are separate; completed implementation is not reopened or counted as missing work.
 
 Hosted CI rejected the November 19 jobs before steps because of an account billing/spending restriction. Keep local gate results separate from hosted status. Restoring account CI service is an external prerequisite to obtaining an executed hosted check, not permission to bypass repository controls.
 
@@ -33,4 +49,4 @@ The [motion validation](playtest-notes/2026-11-19-motion-choice.md) pins the tes
 
 ## Future design decisions
 
-Choose further mechanics after reviewing player findings. Procedural maps, Chapter 2+, campaign/meta progression, production/food/labor chains, physical Jan and painted multi-frame animation atlases are unimplemented design possibilities, with no newly authorized feature scope or delivery date. The current optional mode has a finite 240-raid ceiling; it is not unlimited procedural survival. [Product vision](product-vision.md) preserves longer-term intent.
+The seven new mechanics proposals are indexed in #85; refine their hypotheses with player findings when available. Procedural maps, Chapter 2+, campaign/meta progression, production/food/labor chains, physical Jan and painted multi-frame animation atlases remain unimplemented. A proposal may define a bounded prototype; its implementation and validation are separate work. No delivery date is assigned by the backlog. The current optional mode has a finite 240-raid ceiling; it is not unlimited procedural survival. [Product vision](product-vision.md) preserves longer-term intent.

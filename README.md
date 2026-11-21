@@ -38,7 +38,7 @@ npm run playtest:report -- .tmp/balance.md --json .tmp/replays.json
 |---|---|
 | Implementation status and limits | [Current prototype](docs/current-prototype.md) |
 | Current screenshots and tested build | [Screenshot gallery](docs/screenshots/README.md), [motion-choice validation](docs/playtest-notes/2026-11-19-motion-choice.md) |
-| Work sequence and remaining exit criteria | [Roadmap](docs/roadmap.md) |
+| Work sequence and proposed improvements | [Roadmap](docs/roadmap.md), [29-issue backlog](https://github.com/utrost/Accidental-Overlord/issues/85) |
 | How to play | [Player guide](docs/player-guide.md) |
 | Exact implemented rules | [Mechanics reference](docs/current-mechanics-reference.md) |
 | Mission completion versus optional mastery | [Mission contracts](docs/chapter-1-mission-contracts.md), [P2 decisions](docs/p2-design-decisions.md) |
