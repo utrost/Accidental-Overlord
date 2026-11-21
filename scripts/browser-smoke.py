@@ -161,7 +161,7 @@ def run(args):
         assert browser.js('return !!s.dungeon?.tileGraphics && !!s.entities')
         assert browser.js("return matchMedia('(prefers-reduced-motion: reduce)').matches") == args.reduced_motion
         mission_ids = browser.js("s.showTitleOverlay('start');return [...document.querySelectorAll('[data-mission-id]')].map(b=>b.dataset.missionId)")
-        assert len(mission_ids) == 7
+        assert len(mission_ids) == 8
         for width, height in [(320, 568), (390, 844), (844, 390), (1440, 900)]:
             resize(width, height)
             for mission in mission_ids:
@@ -171,7 +171,7 @@ def run(args):
                     screenshot(f'selector-{width}x{height}.png')
                 browser.dom_click('[data-mission-id="' + mission + '"]')
                 assert browser.js('return [s.state.missionId,s.state.phase,s.interaction.mode]') == [mission, 'preparing', 'dig']
-            record(f'{width}x{height}: all seven mission actions reachable; modal content does not overlap')
+            record(f'{width}x{height}: all eight incident actions reachable; modal content does not overlap')
 
         intro_cases = [('root-cellar-allegedly', 1), ('root-cellar-allegedly', 7), ('visible-wealth-was-a-mistake', 2), ('suspicious-floor-technology', 2), ('municipal-dungeon-rating', 2), ('door-with-aspirations', 1), ('door-with-aspirations', 2), ('known-nuisance', 1), ('hold-20', 4)]
         for width, height in [(320, 568), (844, 390), (1440, 900)]:
@@ -460,10 +460,11 @@ def run(args):
             record('Pending confirmations stay visible through hover; audio and objectives cancel them before another lifecycle action')
 
             browser.js("s.startSelectedMission('visible-wealth-was-a-mistake');s.state.phase='wave-active';s.state.wave=4;s.state.stats.wavesSurvived=3;s.state.heroesScheduled=s.state.heroesSpawnedThisWave=0;s.runtimeClock.lastUpdatedAtMs=performance.now()-20;s.showLessonGoal()")
-            dom_button()
+            assert browser.js('return s.interaction.playback.paused')
+            browser.dom_click('[data-action-id="inspection:resume"]');step(20)
             assert browser.js('return [s.state.phase,s.state.wave,s.interaction.titleOverlayAction]')==['run-won',4,'reset']
             assert 'Visible Wealth' in browser.js("return document.querySelector('#game-modal-title').textContent")
-            record('Returning from objectives at the winning tick preserves the new result card instead of resetting it')
+            record('Explicitly resuming from objectives at the winning tick preserves the new result card instead of resetting it')
 
             for width, height in [(1366, 768), (1440, 720), (1440, 900)]:
                 resize(width, height)
@@ -628,7 +629,7 @@ def run(args):
             assert '20/20 waves held' in browser.js("return document.querySelector('.game-modal-body').textContent")
             assert 'Box 7 HP' in browser.js("return document.querySelector('.game-modal-body').textContent")
             modal_fits(390, 844)
-            record('All seven selected missions show actual win/loss results; final challenge recap retains actual statistics')
+            record('All eight selected incidents show actual win/loss results; final challenge recap retains actual statistics')
         finally:
             browser.js('s.game.loop.wake()')
 
@@ -742,7 +743,7 @@ def run(args):
                             if mission_id=='hold-20' and wave in [1,10,20]:
                                 step(350);screenshot(f'challenge-wave-start-{wave}.png')
                             browser.js('let frames=0;while(s.state.phase==="wave-active"&&frames++<160){auditTime+=350;s.game.step(auditTime,350)}')
-                        result = browser.js('const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated-s.state.heroes.length,ratsLost:s.state.stats.ratsLost}')
+                        result = browser.js('const defeated=s.state.stats.heroesDefeated-defeatedBeforeWave;return {wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,...(s.state.delivery?{deliveryHp:s.state.delivery.hp}:{}),loot:s.state.resources.loot,materials:s.state.resources.materials,rumor:s.state.resources.rumor,spawned:s.state.heroesSpawnedThisWave,defeated,escaped:s.state.heroesSpawnedThisWave-defeated-s.state.heroes.length,ratsLost:s.state.stats.ratsLost}')
                         expected = replay['summaries'][wave - 1]
                         (output / 'last-native-wave.json').write_text(json.dumps({'missionId':mission_id,'wave':wave,'actual':result,'expected':expected},indent=2)+'\n')
                         for key in result:
@@ -754,6 +755,7 @@ def run(args):
                     ending = browser.js('return document.querySelector(".game-modal-body").textContent')
                     expected_lesson = 'Demonstrated' if replay.get('lesson',{}).get('achieved') else 'Not demonstrated'
                     assert ('20/20 waves held' if mission_id == 'hold-20' and replay['finalPhase']=='run-won' else expected_lesson) in ending, (mission_id, ending)
+                    if mission_id=='special-delivery':screenshot(replay['recipe']['id']+'-result.png')
                     profile = browser.js('s.game.events.off(Phaser.Core.Events.POST_STEP,captureNativeProfile);return nativeProfile')
                     assert profile['boundFailures'] == 0, profile
                     frames = sorted(profile.pop('frameMs'))

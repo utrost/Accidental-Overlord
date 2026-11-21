@@ -9,6 +9,7 @@ export type RunInteractionState = {
   cameraMode: 'start' | 'overview' | 'follow' | 'manual';
   cameraFocusId?: string;
   tacticalLens: TacticalLens;
+  upgradePreviewId?: string;
   playback: CombatPlayback;
   mode: Mode;
   activeTouchCategory: MobileCommandCategory;

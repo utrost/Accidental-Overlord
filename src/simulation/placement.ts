@@ -1,3 +1,4 @@
+import { isDeliveryTile } from './deliveryIncident';
 import { activeEntries, boxPoint, escapeEntry, gridContains } from './board';
 import { creatureDefinitions } from '../content/creatures';
 import { roomDefinitions } from '../content/rooms';
@@ -26,6 +27,7 @@ export type PlacementCommand = Extract<
 >;
 
 export type PlacementFailureReason =
+  | 'delivery-tile'
   | 'reserved-entry'
   | 'locked-action'
   | 'terminal-phase'
@@ -52,6 +54,7 @@ export type PlacementFailureReason =
 export type PlacementResult = { ok: true } | { ok: false; reason: PlacementFailureReason };
 
 export const placementFailureMessages: Record<PlacementFailureReason, string> = {
+  'delivery-tile': 'Keep the delivery crate clear. Defend beside it; this crate must survive too.',
   'reserved-entry':'Entrances are reserved for arriving and escaping intruders. Build beside the entrance.',
   'locked-action': 'That tool is not available in this mission yet.',
   'terminal-phase': 'The run is over. Press C or RESET before changing the cellar.',
@@ -110,6 +113,7 @@ export function describePlacementCommandFailure(
   command: PlacementCommand,
   reason: PlacementFailureReason,
 ): string {
+  if (reason === 'turnip-route-blocked' && state.delivery) return 'Keep ordinary routes open to BOTH the Turnip Box and delivery crate, including when every Door closes.';
   if (reason === 'insufficient-materials') return describeMaterialShortage(state, command);
   if (reason === 'insufficient-loot') return describeLootShortage(state,command);
   if (reason === 'not-dug') return describeDugTerrainRequirement(command);
@@ -119,6 +123,7 @@ export function describePlacementCommandFailure(
 export function validatePlacement(state: GameState, command: PlacementCommand): PlacementResult {
   if (state.phase === 'run-won' || state.phase === 'game-over') return fail('terminal-phase');
   if (!gridContains(state.tiles, command.row, command.col)) return fail('out-of-bounds');
+  if(isDeliveryTile(state,command))return fail('delivery-tile');
   if(state.survival&&command.type!=='dig'&&activeEntries(state,Number.MAX_SAFE_INTEGER).some(e=>e.row===command.row&&e.col===command.col))return fail('reserved-entry');
 
   if (command.type === 'dig') return validateDig(state, command.row, command.col);
@@ -165,10 +170,11 @@ function turnipRouteRemainsOpen(state: GameState, row: number, col: number, edit
   if (edit === 'seal') tiles[row][col].kind = 'rock';
   else doors[row][col] = { state: 'closed' };
   // The permanent ordinary route must survive every Door closing at wave end.
-  const hasPermanentRoute = activeEntries(state,Number.MAX_SAFE_INTEGER).every(entry=>findGridPath({
-    start: entry, goal: boxPoint(state), rows: tiles.length, cols: tiles[0].length,
+  const targets = [boxPoint(state), ...(state.delivery ? [state.delivery.at] : [])];
+  const hasPermanentRoute = activeEntries(state,Number.MAX_SAFE_INTEGER).every(entry=>targets.every(goal=>findGridPath({
+    start: entry, goal, rows: tiles.length, cols: tiles[0].length,
     isPassable: point => tiles[point.row][point.col].kind !== 'rock' && !doors[point.row]?.[point.col],
-  }).length > 0);
+  }).length > 0));
   // Active heroes use the actual open/closed states and their own opener ability.
   // Doors only close after all heroes have left, so an open crossing is safe now.
   return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, escapeEntry(state,hero)).length > 0);

@@ -1,3 +1,4 @@
+import { personalitySections } from './cellarPersonality';
 import { canContinueSurvival } from '../simulation/extendedSurvival';
 import { ruralNote, milestoneIllustration } from './ruralPersonality';
 import type { GamePhase } from '../simulation/state';
@@ -6,7 +7,7 @@ import { createGameStateForMission } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import { createRunEndingView } from './runEndingView';
 
-export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss' | 'back-to-selector';
+export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss' | 'back-to-selector' | 'upgrade-review';
 
 export type TitleOverlayView = {
   title: string;
@@ -40,8 +41,8 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
   if (mission && (phase === 'run-won' || phase === 'game-over')) {
     const ending = createRunEndingView(state ?? { ...createGameStateForMission(mission.id)!, phase }, mission);
     return {
-      title: ending.title, subtitle: phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
-      body: [ending.summary, ...(state ? [ruralNote(state).jan, ruralNote(state).notice] : []), ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
+      title: ending.title, subtitle: state?.delivery ? phase==='run-won'?'Both crates held. Jan would like his cellar back.':state.delivery.hp===0?'The delivery did not make it. The Box is still intact.':'The original Box fell; the delivery alone cannot complete the incident.' : phase === 'run-won' ? 'The turnips held. Jan would like his cellar back.' : 'The turnips became public evidence.',
+      body: [ending.summary, ...(state ? [ruralNote(state).jan, ruralNote(state).notice, ...personalitySections(state).flatMap(s=>[s.title,...s.lines])] : []), ending.prompt], buttonLabel: state?.survival ? 'RESTART THE SAME SEED' : 'RESET AND TRY ANOTHER INCIDENT',
       ...(state ? { illustration: milestoneIllustration(state) } : {}),
       ...((state?.survival || state?.battleLedger) ? {actions:[...(state.battleLedger?[{id:'battle:report',label:'BATTLE REPORT · WHAT HAPPENED'}]:[]),...(state.survival?[...(canContinueSurvival(state)?[{id:'survival:continue',label:'CONTINUE · ORDINARY SURVIVAL',description:'Keep capped pressure, later upgrades and retirement up to raid 240.'},{id:'survival:continue-restless',label:'CONTINUE · RESTLESS VILLAGE',description:'Opt into a surplus levy above 40 Loot / 24 Materials and rotating three-raid conditions. PLAN previews conditions and optional paid exemptions.'},{id:'survival:retire',label:'FINISH WITH THE TURNIPS SAFE'}]:[]),{id:'survival:saved',label:'SAVED RUN / EXPORT'},{id:'survival:setup',label:'TRY ANOTHER SEED'},{id:'survival:incidents',label:'BACK TO INCIDENTS'}]:[])]} : {}),
       action: 'reset', backdropAlpha: 0.82, suppressBackgroundHud: true,
@@ -125,6 +126,7 @@ function createMissionButtons(missions: readonly MissionDefinition[]): TitleMiss
 
 function createMissionButtonLabel(mission: MissionDefinition, index: number): string {
   if (index === 0) return 'START PROLOGUE';
+  if (mission.id === 'special-delivery') return 'TRY SPECIAL DELIVERY';
   if (mission.id === 'hold-20') return 'START HOLD 20';
   if (mission.id === 'municipal-dungeon-rating') return 'START MUNICIPAL RATING';
   if (mission.id === 'door-with-aspirations') return 'START DOOR ASPIRATIONS';
@@ -144,9 +146,9 @@ function createMissionStartBody(missions: readonly MissionDefinition[], compact:
   if (compact) {
     if (nextPlayableMissions.length >= 5 && locked.length === 0) {
       return [
-        'Incidents: no saves. Seeded survival: local checkpoints.',
+        'Incidents: no saves. Survival saves prep.',
         '▶ Prologue · 5 more · Finale',
-        ...(playableChallenges.length > 0 ? ['Challenge: Hold 20'] : []),
+        ...(playableChallenges.length > 0 ? [`Challenges: ${playableChallenges.map(m=>m.id==='hold-20'?'Hold 20':m.id==='special-delivery'?'Delivery':m.title).join(' · ')}`] : []),
       ];
     }
 

@@ -35,13 +35,17 @@ export function createRuntimeClock(nextHeroId = 1, lastUpdatedAtMs?: number): Ru
   return { accumulator: 0, elapsedTicks: 0, wave: 0, heroKinds: [], nextHeroId, pendingEvents: [], lastUpdatedAtMs };
 }
 
+function missionTargetLabel(mission: MissionDefinition): string {
+  return mission.lossCondition.kind==='turnip-box-or-delivery-destroyed' ? 'Both required crates' : 'The Turnip Box';
+}
+
 export function runtimeOptionsForMission(mission?: MissionDefinition | null): SimulationRuntimeOptions {
   if (!mission) return {};
   return {
     winWave: mission.winCondition.wavesRequired,
     winMessage: mission.id === 'root-cellar-allegedly'
       ? undefined
-      : `${mission.title} survived. The Turnip Box held ${mission.winCondition.wavesRequired} waves. Press C or RESET.`,
+      : `${mission.title} survived. ${missionTargetLabel(mission)} held ${mission.winCondition.wavesRequired} waves. Press C or RESET.`,
   };
 }
 
@@ -86,7 +90,7 @@ export function spawnRuntimeHero(state: GameState, clock: RuntimeClock, kind: He
     ...(kind === 'priest' ? { supportRemaining: PRIEST_SUPPORT.budget, supportCooldown: 0 } : {}),
     progress: 0,
     ...(state.survival?{entryId:entry.id}:{}),
-    objective: resolveSpawnObjective(state, kind,entry),
+    objective: resolveSpawnObjective(state, kind,entry,fromWave ? state.heroesSpawnedThisWave : 0),
   };
   state.heroes.push(hero);
   registerBattleIntruder(state, hero);

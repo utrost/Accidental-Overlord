@@ -1,11 +1,13 @@
+import { isDeliveryTile } from './deliveryIncident';
 import { boxPoint, escapeEntry, primaryEntry } from './board';
 import { HERO_ENTRY, getTreasuryTargets, manhattanDistance, type GridPoint, type HeroKind, type TrapGrid, type Tile } from '../gameLogic';
 import { findHeroPath, type HeroNavigationState } from './entityRules';
 import type { GameState, HeroState } from './state';
 
-type ObjectiveState = Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'> & HeroNavigationState;
+type ObjectiveState = Pick<GameState, 'tiles' | 'rooms' | 'traps' | 'guardZones'> & HeroNavigationState & Partial<Pick<GameState,'delivery'>>;
 
-export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind, start: GridPoint = primaryEntry(state)): GridPoint {
+export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind, start: GridPoint = primaryEntry(state), partyIndex = 0): GridPoint {
+  if (state.delivery && heroKind === 'fighter' && partyIndex % 2 === 1) return { ...state.delivery.at };
   const targets = heroKind === 'thief' ? getTreasuryTargets(state.rooms)
     : heroKind === 'scout' ? getArmedTrapTargets(state.traps)
       : heroKind === 'inspector' ? getInspectorEvidenceTargets(state) : [];
@@ -16,7 +18,7 @@ export function resolveSpawnObjective(state: ObjectiveState, heroKind: HeroKind,
 export function resolveActiveHeroObjective(state: GameState, hero: HeroState): GridPoint {
   if (hero.escaping) return escapeEntry(state,hero);
   if (findHeroPath(state, hero, hero, hero.objective).length === 0) {
-    hero.objective = resolveSpawnObjective(state, hero.kind, hero);
+    hero.objective = resolveSpawnObjective(state, hero.kind, hero, isDeliveryTile(state,hero.objective) ? 1 : 0);
   }
   return hero.objective;
 }

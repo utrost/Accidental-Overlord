@@ -1,6 +1,6 @@
 # Architecture
 
-The game uses Phaser 3 for browser input/presentation and plain TypeScript for rules. The 2D grid owns positions; isometric coordinates are a projection. This page describes the implementation reviewed on 2026-11-20. The [archived architecture](history/archived-2026-11-18-architecture.md) records earlier design sketches.
+The game uses Phaser 3 for browser input/presentation and plain TypeScript for rules. The 2D grid owns positions; isometric coordinates are a projection. This page describes the implementation updated on 2026-11-21. The [archived architecture](history/archived-2026-11-18-architecture.md) records earlier design sketches.
 
 ## Run ownership
 
@@ -69,3 +69,10 @@ Documentation gates check links/schema, not old prose or source-string counts. R
 `roleGuideView.ts` is a reference view using shared content/effective queries and earned mission unlocks. Its portrait sections reuse modal layout without creating actors or textures. The modal's optional native section index lives in the sticky toolbar and scrolls to a role without invoking scene actions. The guide distinguishes live state, future party previews, passive arrivals and locked roles; all guide navigation uses the same inspection pause and invokes no gameplay commands. [Field-guide contract](field-guide.md).
 
 The page-level motion choice starts from device preference and remains separate from run/checkpoint state. `EntityRenderer.setReducedMotion` tears down its owned actors/tweens/effects and recreates current logical occupants with the same setting in `EntityMotion`; the scene cancels follow/shake on reduction. The choice preserves simulation pause/speed and does not automatically start follow. [Motion contract](motion-choice.md).
+
+
+## Eight-improvement seams
+
+`deliveryIncident.ts` owns optional scenario metadata and wet movement factors; mission/layout/objective registries opt in only Special Delivery. The existing validator preserves routes to both required targets. Runtime/battle reports expose separate crate damage without replacing Box state. No new checkpoint/content version is needed because seeded survival receives neither optional field.
+
+`preparationPriorities.ts`, `partyView.ts`, `upgradeImpactView.ts` and `cellarPersonality.ts` derive read-only presentation from actual state. Candidate upgrade effects use the same effective rules, connected-room and Fungus reach helpers as combat. The party strip is one native scene-owned control; shutdown removes it. DungeonRenderer owns one bounded upgrade-mark layer, cleared on redraw/accepted choice/reset and destroyed with the other world layers. Preview selection is ephemeral interaction state, never a checkpoint claim. `inspectionExit.ts` provides consistent paused-map/resume labels; the scene preserves the shared playback clock and explicit speed controls. [Contracts](eight-cellar-improvements.md).

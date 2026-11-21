@@ -1,6 +1,6 @@
 # Player Guide
 
-Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. Reviewed 2026-11-20. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
+Jan wanted turnips and quiet. Build a cellar that can survive the visitors without aiming attacks yourself. Updated 2026-11-21. This guide describes the current local build; [the rulebook](current-mechanics-reference.md) has exact values.
 
 ## Pick a mission
 
@@ -114,3 +114,14 @@ The economy summary covers WAVE through the battle ending. Paid preparation exem
 PLAN → SAVED RUN exposes selectable export text, validated/confirmed import and explicit deletion. Reloading an interrupted raid returns to its preparation checkpoint, including pre-raid resources and choices. Chapter 1 and Hold 20 remain save-free.
 
 Keep an export before changing builds or browsers. Current v3 rules cannot resume older v1/v2 tuning. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).
+
+
+## Two crates, priorities and readable parties
+
+TRY SPECIAL DELIVERY is a short three-wave challenge. Both the Box and delivery crate must survive. Fighters alternate targets, and wet floor slows walking for both sides. Defend the branch or intercept before the fork; a wet Guard post also delays your own Rats. LOOK, PLAN and the party strip explain actual targets and wet rules. VIEW → FIND DELIVERY CRATE locates the second objective. [Full incident rules](special-delivery.md).
+
+Tap NEXT/LIVE portraits to inspect the actual party, counts, goals and entry. LIVE shows living intruders; `+N due` means visitors still scheduled to enter. PLAN starts with a few current priorities: fired traps, wounded defenders, a breach or the incoming party. These links inspect first; paying and starting a wave retain their ordinary confirmations.
+
+Active inspection pauses the fight. PAUSED MAP / Back / Escape returns with it still paused; RESUME BATTLE continues at your selected speed. Preparation and completed runs have no combat resume. At a survival improvement, REVIEW compares actual values and SHOW ELIGIBILITY ON MAP highlights current positions without applying the choice. VIEW returns to that candidate or clears marks. CHOOSE still applies one of the fixed offers exactly once.
+
+Escaped intruders may leave optional reviews on PLAN/report/results. The village classification explains an actual current milestone. Both are cosmetic, with no hidden stats, rewards or pressure. [Presentation contract](eight-cellar-improvements.md).

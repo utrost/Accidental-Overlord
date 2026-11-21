@@ -1,6 +1,6 @@
 # Documentation index
 
-Index updated 2026-11-21; current-build documentation review remains November 20. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
+Index updated 2026-11-21 for the eight-improvement implementation. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
 
 ## Current contracts and procedures
 
@@ -8,6 +8,7 @@ Index updated 2026-11-21; current-build documentation review remains November 20
 |---|---|
 | Implemented modes, controls, evidence limits | [Current prototype](current-prototype.md) |
 | Player actions and recovery | [Player guide](player-guide.md) |
+| New two-crate incident and eight-improvement UI/humor contracts | [Special Delivery](special-delivery.md), [eight improvements](eight-cellar-improvements.md) |
 | Exact original-scenario rules | [Mechanics reference](current-mechanics-reference.md), [Chapter 1 contracts](chapter-1-mission-contracts.md) |
 | Seeded survival, upgrades, contracts, events, bounds | [Rumor Economy](rumor-economy.md), [decisions follow-up](cellar-decisions.md) |
 | Routes, maintenance, pause and combat playback | [Tactical controls](tactical-cellar.md) |

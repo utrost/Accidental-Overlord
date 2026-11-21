@@ -17,7 +17,7 @@ describe('authored scenario layouts', () => {
       expect(other.tiles).toEqual(state.tiles);
       expect(other.tiles).not.toBe(state.tiles);
     }
-    expect(signatures.size).toBe(7);
+    expect(signatures.size).toBe(8);
   });
 });
 

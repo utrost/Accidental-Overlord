@@ -76,3 +76,13 @@ describe('legal player balance replays', () => {
     expect(report).not.toContain('Setup failures:');
   });
 });
+
+describe('legal delivery defense and wet travel',()=>{
+ it('keeps both objectives alive with distinct defenses, measures friendly wet recovery, and loses the second objective in the unattended control',()=>{
+  for(const id of ['delivery-front-posts','delivery-split-posts','delivery-wet-reinforcements'])expect(find(id).summaries.at(-1)).toMatchObject({phase:'run-won',deliveryHp:8,heartHp:20});
+  expect(find('delivery-split-posts').summaries.reduce((n,s)=>n+(s.wetTravel?.intruderSteps??0),0)).toBeGreaterThan(0);
+  expect(find('delivery-wet-reinforcements').summaries.reduce((n,s)=>n+(s.wetTravel?.defenderSteps??0),0)).toBeGreaterThan(0);
+  expect(find('delivery-front-posts').summaries.reduce((n,s)=>n+(s.wetTravel?.defenderSteps??0),0)).toBe(0);
+  expect(find('delivery-neglected-control').summaries.at(-1)).toMatchObject({phase:'game-over',heartHp:20,deliveryHp:0});
+ });
+});

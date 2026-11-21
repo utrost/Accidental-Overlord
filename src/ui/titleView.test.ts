@@ -73,11 +73,12 @@ describe('title overlay view model', () => {
     });
 
     expect(desktop.body).toContain('Challenge available: Hold Twenty, Unfortunately — 20–35 min');
-    expect(desktop.body.length).toBeLessThanOrEqual(4);
-    expect(desktop.missionButtons?.at(-1)).toEqual({ missionId: 'hold-20', label: 'START HOLD 20', primary: false });
-    expect(compact.body.join('\n')).toContain('Challenge: Hold 20');
+    expect(desktop.body.length).toBeLessThanOrEqual(5);
+    expect(desktop.missionButtons).toContainEqual({ missionId: 'hold-20', label: 'START HOLD 20', primary: false });
+    expect(desktop.missionButtons?.at(-1)).toEqual({missionId:'special-delivery',label:'TRY SPECIAL DELIVERY',primary:false});
+    expect(compact.body.join('\n')).toContain('Challenges: Hold 20 · Delivery');
     expect(compact.body.join('\n').length).toBeLessThanOrEqual(105);
-    expect(compact.missionButtons).toHaveLength(7);
+    expect(compact.missionButtons).toHaveLength(8);
   });
 
   it('keeps the compact mission-start card short while counting playable and locked missions', () => {

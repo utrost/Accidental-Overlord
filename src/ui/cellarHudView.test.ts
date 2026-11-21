@@ -16,7 +16,7 @@ describe('cellar HUD', () => {
     expect(view.progress).toBe('Planning · 12/20');
     expect(view.resources.map(({ label, value }) => [label, value])).toEqual([['Loot', '7'], ['Materials', '0'], ['Rumor', '81'], ['Box HP', '3']]);
     expect(view.detail).toBe('TRAP · Defenders 0/5 · Audio OFF');
-    expect(view.mission).toMatch(/^Next wave/);
+    expect(view.mission).toBe('Hold Twenty, Unfortunately'); // Counts/objectives now live in the accessible portrait strip.
     expect(view.goal).toContain('Hold all 20 challenge waves');
   });
 

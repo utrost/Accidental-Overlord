@@ -191,3 +191,26 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 @media (max-width:600px) {
   .game-modal:not([data-variant="selector"]) .game-modal-actions[data-layout="choices"]:has([data-action-id]) { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Readable next/live party portraits: a single native 44px inspection target. */
+.game-party-strip { position:absolute; z-index:12; height:44px; min-height:44px; display:flex; align-items:center; justify-content:flex-start; gap:5px; box-sizing:border-box; padding:3px 7px; color:#f4e6c9; background:#172b20; border:1px solid #8f8057; border-radius:6px; cursor:pointer; font:12px Arial,sans-serif; overflow:hidden; }
+.game-party-strip[hidden] { display:none; }
+.game-party-strip:focus-visible { outline:3px solid #f1cf7c; outline-offset:1px; }
+.game-party-phase { font-size:10px; font-weight:bold; flex:0 0 auto; }
+.game-party-chip { display:flex; align-items:center; gap:1px; min-width:0; }
+.game-party-chip img { width:30px; height:32px; object-fit:contain; }
+.game-party-chip strong { font-size:11px; }
+.game-party-pending { font-size:10px; margin-left:auto; flex:0 0 auto; white-space:nowrap; }
+.game-preparation-priorities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0 16px; }
+.game-preparation-priorities button { min-height:44px; padding:10px; border:1px solid var(--ui-brass); border-radius:5px; background:#d4b476; color:var(--ui-darkInk); font:700 12px/1.35 var(--ui-body-font); cursor:pointer; }
+.game-preparation-priorities small { display:block; margin-top:4px; font-weight:normal; }
+.game-paused-toolbar { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.game-paused-toolbar .game-modal-eyebrow { display:none; }
+.game-paused-toolbar .game-role-jump { grid-column:1/-1; max-width:none; }
+.game-paused-toolbar .game-modal-back,.game-inspection-resume { min-height:44px; width:100%; margin:0; }
+.game-inspection-resume { background:#d4b476; color:#203427; border:1px solid #8f8057; border-radius:5px; font:700 12px var(--ui-body-font); cursor:pointer; }
+@media(max-width:355px) { .game-party-strip { gap:3px; padding-left:4px; padding-right:4px; }.game-party-chip img { width:26px; }.game-party-phase,.game-party-pending { font-size:9px; } }
+
+.game-party-strip[data-dense="true"] { gap:3px; padding-left:4px; padding-right:4px; }
+.game-party-strip[data-dense="true"] .game-party-chip img { width:24px; }
+.game-party-strip[data-dense="true"] .game-party-phase,.game-party-strip[data-dense="true"] .game-party-pending { font-size:9px; }

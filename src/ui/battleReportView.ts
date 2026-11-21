@@ -1,3 +1,4 @@
+import { personalitySections } from './cellarPersonality';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
 import type { ModalView } from '../phaser/modalPresenter';
@@ -24,6 +25,7 @@ export function battleReportSummary(state: GameState): string[] {
   const after = r.outcome === 'active' ? state.resources : r.after;
   return [
     `${r.outcome === 'active' ? 'Battle so far' : 'Last battle'}: ${r.boxBefore - r.boxAfter ? `Box lost ${r.boxBefore - r.boxAfter} HP` : 'Box untouched'}; ${r.intruders.filter(h => h.status === 'defeated').length} defeated, ${r.intruders.filter(h => h.status === 'escaped').length} escaped; ${r.defenses.filter(d => d.lost).length} defenders lost${r.defenses.length===64?' among recorded participants':''}.`,
+    ...(r.deliveryBefore!==undefined?[`Delivery crate: ${r.deliveryBefore} → ${r.deliveryAfter} HP during this battle. ${r.deliveryAfter===0?'Required delivery lost.':'Both crates must survive.'}`]:[]),
     `Battle economy: ${signed(after.loot - r.before.loot)} Loot, ${signed(after.materials - r.before.materials)} Materials, ${signed(after.rumor - r.before.rumor)} Rumor.`,
   ];
 }
@@ -39,6 +41,8 @@ export function createBattleReportView(state: GameState, filter: BattleReportFil
     : filter === 'overview' ? contributors.filter(hasOutput).slice(0, 6) : contributors;
   const totals = contributors.reduce((sum, d) => ({ damage: sum.damage + d.damage, healing: sum.healing + d.healing, slows: sum.slows + d.slows, materials: sum.materials + d.materialsRecovered }), { damage: 0, healing: 0, slows: 0, materials: 0 });
   const observations = [
+    ...personalitySections(state).flatMap(s=>[s.title,...s.lines]),
+    ...(state.delivery ? [`Delivery crate now ${state.delivery.hp}/${state.delivery.maximum} HP. The crate is a separate required objective; Box damage totals below refer only to the original Box.`] : []),
     ...(breakthroughs.length ? ['Intruders reached the Box. Review the announced entrance and the final approach; damage sources are listed below.'] : ['No Box damage was recorded in this battle.']),
     ...(r.trapDisarms ? [`Scouts disarmed ${r.trapDisarms} trap${r.trapDisarms === 1 ? '' : 's'}. Intercept Scouts before the trap or defend their escape route.`] : []),
     ...(r.enemyHealing ? [`Priests restored ${r.enemyHealing} enemy HP. An adjacent defender interrupts their healing.`] : []),
@@ -72,7 +76,7 @@ export function createBattleReportView(state: GameState, filter: BattleReportFil
   ];
   return {
     kind: 'planning', closeLabel: 'Return to the cellar', title: `Battle report · ${state.survival ? 'raid' : 'wave'} ${r.wave}`,
-    subtitle: r.outcome === 'active' ? `Snapshot at ${(r.ticks/60).toFixed(1)} combat seconds; ${options.paused?'combat is paused.':'the battle continues.'}` : r.outcome === 'held' ? 'The turnips held. Here is why.' : 'The Box fell. Here is what reached it.',
+    subtitle: r.outcome === 'active' ? `Snapshot at ${(r.ticks/60).toFixed(1)} combat seconds; ${options.paused?'combat is paused.':'the battle continues.'}` : r.outcome === 'held' ? 'The turnips held. Here is why.' : state.delivery?.hp===0 ? 'The delivery crate fell. The Box survived.' : 'The Box fell. Here is what reached it.',
     body: sections.flatMap(s => s.lines), sections, buttonLabel: 'RETURN TO THE CELLAR',
     navigation: battleReportFilters.map(id => ({ id: `battle:filter:${id}`, label: ({ overview: 'OVERVIEW', losses: 'LOSSES', support: 'SUPPORT', all: 'ALL POSTS', recent: state.survival ? 'RECENT RAIDS' : 'RECENT WAVES' })[id], selected: filter === id })),
     actions: [

@@ -9,6 +9,7 @@ export type SceneRunState = GameState & {
 };
 
 const missionMessages: Record<string, string> = {
+  'special-delivery':'Three waves; TWO required crates. Wet ground halves walking for both sides. PLAN shows the delivery branch and incoming targets.',
   'root-cellar-allegedly': 'Mission 1: station a Rat, then confirm WAVE twice.',
   'visible-wealth-was-a-mistake': 'Mission 2: build Treasury and guard the valuables.',
   'suspicious-floor-technology': 'Mission 3: trap the route; rearm after it fires.',

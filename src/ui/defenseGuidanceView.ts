@@ -37,6 +37,7 @@ export function createDefenseGuidanceView(state: GameState, mission?: MissionDef
   if (mission?.id === 'municipal-dungeon-rating') return createMunicipalRatingGuidance(state.wave);
   if (mission?.id === 'door-with-aspirations') return createDoorAspirationsGuidance(state.wave);
   if (mission?.id === 'hold-20') return 'Hint: Challenge maintenance — replace defenders, rearm fired traps, inspect open Doors, and guard evidence and escape routes before the next wave.';
+  if (mission?.id === 'special-delivery') return state.wave===1?'Hint: The next party adds a Scout. Rearm paid traps and protect BOTH crates; wet walking delays your reinforcements too.':'Hint: The final party splits four Fighters between the Box and delivery crate. Check both approaches and replace lost defenders before WAVE.';
   if (mission?.id === 'known-nuisance') return createKnownNuisanceGuidance(state.wave);
   return DEFENSE_GUIDANCE_BY_COMPLETED_WAVE.get(state.wave) ?? '';
 }

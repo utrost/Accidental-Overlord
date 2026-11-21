@@ -1,3 +1,5 @@
+import { movementFactor, isDeliveryTile } from '../simulation/deliveryIncident';
+import { createUpgradeImpact } from '../ui/upgradeImpactView';
 import { previewEntry } from '../simulation/survivalPlanner';
 import { boxPoint, activeEntries, escapeEntry } from '../simulation/board';
 import Phaser from 'phaser';
@@ -21,6 +23,7 @@ export class DungeonRenderer {
   readonly tileGraphics: Phaser.GameObjects.Graphics;
   readonly pathGraphics: Phaser.GameObjects.Graphics;
   readonly focusGraphics: Phaser.GameObjects.Graphics;
+  readonly upgradeGraphics: Phaser.GameObjects.Graphics;
   private beds = new Map<string, { prop: Phaser.GameObjects.Graphics; occupied: boolean; variation:number }>();
   private routeLabels: Phaser.GameObjects.Text[] = [];
   private annotationLabels = new Map<string,Phaser.GameObjects.Text>();
@@ -34,7 +37,8 @@ export class DungeonRenderer {
     this.tileGraphics = scene.add.graphics();
     this.pathGraphics = scene.add.graphics().setDepth(1500);
     this.focusGraphics = scene.add.graphics().setDepth(1900);
-    uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics]);
+    this.upgradeGraphics = scene.add.graphics().setDepth(1850);
+    uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics, this.upgradeGraphics]);
     this.annotationLeaders = scene.add.graphics().setDepth(1799);
     uiCamera.ignore(this.annotationLeaders);
   }
@@ -45,13 +49,14 @@ export class DungeonRenderer {
     this.clearTileSprites();
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     this.annotationLabels.clear();
-    this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy();
+    this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
     this.annotationLeaders.destroy();
   }
   redrawTiles() {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
     this.focusGraphics.clear();
+    this.upgradeGraphics.clear();
     this.clearTileSprites();
     this.annotations = [];
     const overlayPlan = createTileOverlayRenderPlan({
@@ -72,12 +77,16 @@ export class DungeonRenderer {
       const pos = this.tileToScreen(row, col);
       if (northWall) drawCellarWall(this.tileGraphics, pos.x, pos.y, 'north', variation);
       if (westWall) drawCellarWall(this.tileGraphics, pos.x, pos.y, 'west', variation);
-      if (tile.kind === 'heart') {
+      if (tile.kind === 'heart' || isDeliveryTile(this.state,tile)) {
         const asset = storybookAssets.crate;
         const prop = this.scene.textures.exists(asset.key)
           ? this.scene.add.image(pos.x, pos.y, asset.key).setOrigin(asset.originX, asset.originY).setDisplaySize(asset.width, asset.height)
           : this.scene.add.graphics();
         if (prop instanceof Phaser.GameObjects.Graphics) drawTurnipCrate(prop, pos.x, pos.y);
+        if(isDeliveryTile(this.state,tile)) {
+          if(prop instanceof Phaser.GameObjects.Image)prop.setTint(0xd1e8d1);
+          this.annotations.push({id:'delivery-crate',x:pos.x,y:pos.y,text:`DELIVERY ${this.state.delivery!.hp}/${this.state.delivery!.maximum} HP · REQUIRED`,color:'#f5dd98',priority:130});
+        }
         prop.setDepth(tileDepth({ row, col }, 180));
         this.uiCamera.ignore(prop); this.tileSprites.push(prop);
       }
@@ -119,6 +128,12 @@ export class DungeonRenderer {
         } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
       }
 
+      if(tile.kind!=='rock'&&movementFactor(this.state,tile)<1) {
+        this.tileGraphics.fillStyle(0x5aa3b5,.55).fillEllipse(pos.x,pos.y+4,35,12);
+        this.tileGraphics.lineStyle(1.5,0xc3edf0,.9).strokeEllipse(pos.x-7,pos.y+3,9,4).strokeEllipse(pos.x+7,pos.y+6,9,4);
+        line(this.tileGraphics,[[pos.x-20,pos.y+2],[pos.x-13,pos.y+5],[pos.x-8,pos.y+2]],0xd5f4f3,1.5);
+        this.annotations.push({id:`wet:${row}:${col}`,x:pos.x,y:pos.y,text:'WET · WALK ½',color:'#c3edf0',priority:85});
+      }
       const prepRiskLabel = this.context.tacticalLens === 'off' ? undefined : overlayPlan.prepRiskLabels.get(`${row},${col}`);
       if (prepRiskLabel) {
         this.annotations.push({ id: `risk:${row}:${col}`, x: pos.x, y: pos.y, ...prepRiskLabel,
@@ -129,6 +144,13 @@ export class DungeonRenderer {
     for (const { tile: { row, col } } of terrain) {
       const zone = this.state.guardZones[row]?.[col];
       if (zone) this.drawGuardTerritory(row, col, zone.radius);
+    }
+    const impact=this.context.upgradePreviewId?createUpgradeImpact(this.state,this.context.upgradePreviewId):null;
+    if(impact)for(const point of impact.points) {
+      const pos=this.tileToScreen(point.row,point.col),color=point.kind==='benefit'?0xa8d18a:point.kind==='drawback'?0xeab489:0xe9dfb5;
+      this.upgradeGraphics.lineStyle(point.kind==='context'?1:3,color,.95).strokeEllipse(pos.x,pos.y,46,24);
+      if(point.kind==='context')this.upgradeGraphics.lineStyle(1,color,.95).lineBetween(pos.x-12,pos.y+6,pos.x+12,pos.y-6);
+      this.annotations.push({id:`upgrade:${point.row}:${point.col}`,x:pos.x,y:pos.y,text:`PREVIEW: ${point.label}`,color:'#f5eccb',priority:120});
     }
     this.drawPathPreview();
     if (this.context.focusedTile && overlayPlan.focus) {
