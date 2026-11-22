@@ -12,7 +12,7 @@ The [November 22 validation](docs/playtest-notes/2026-11-22-next-eight.md) track
 
 The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. The [tactical controls](docs/tactical-cellar.md) add role-filtered routes and a clean map, confirmed paid trap maintenance, combat pause/1×/2× viewing and focused battle-report tabs. Use PLAN/O for routes and maintenance, VIEW/F to find the Box or fit the map, E / INFO → TIME for combat speed, and K or SPACE to pause an active battle. N / INFO → UNITS opens a portrait roster with actual health, intent and FIND actions; opening it pauses combat. PLAN / UNITS → ROLE GUIDE explains all nine roles and mission availability, with a sticky jump control for direct lookup. VIEW also switches full/reduced motion immediately and keeps Back/Escape available.
 
-![Known Nuisance on the preceding November 21 build: warm cellar terrain, painted defenders, resource HUD and grouped planning controls](docs/screenshots/2026-11-21/known-nuisance-desktop.png)
+![Known Nuisance on the November 22 build: warm cellar terrain, painted defenders, resource HUD and grouped planning controls](docs/screenshots/2026-11-22/known-nuisance-desktop.png)
 
 [Current screenshots and capture provenance](docs/screenshots/README.md) · [Documentation index](docs/README.md) · [November 20 documentation/issue audit](docs/documentation-audit.md)
 
@@ -39,7 +39,7 @@ npm run playtest:report -- .tmp/balance.md --json .tmp/replays.json
 | Need | Current document |
 |---|---|
 | Implementation status and limits | [Current prototype](docs/current-prototype.md) |
-| Current screenshots and tested build | [Screenshot gallery](docs/screenshots/README.md), [motion-choice validation](docs/playtest-notes/2026-11-19-motion-choice.md) |
+| Current screenshots and tested build | [Screenshot gallery](docs/screenshots/README.md), [current validation](docs/playtest-notes/2026-11-22-next-eight.md) |
 | Work sequence and proposed improvements | [Roadmap](docs/roadmap.md), [29-issue backlog](https://github.com/utrost/Accidental-Overlord/issues/85) |
 | How to play | [Player guide](docs/player-guide.md) |
 | Exact implemented rules | [Mechanics reference](docs/current-mechanics-reference.md) |

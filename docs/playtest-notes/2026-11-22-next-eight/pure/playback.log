@@ -1,0 +1,2 @@
+restless/adapt run-won 200 HP 20 {"loot":200,"materials":57,"rumor":1854} {"reclaimedMaterials":0,"spatialUpgradeDamage":5164,"threeStepHeals":190,"exemptions":0,"checkpointBytes":33998,"gossipPurchases":0,"projectPurchases":0,"reportParticipants":22} 42055 ms
+Wrote .tmp/next-eight-final/pure/playback.json 400 paired raids

@@ -1,6 +1,6 @@
 # Local Release Testing
 
-Public and Alice uploads remain deferred under the standing local-only instruction. Reviewed 2026-11-20. The existing public target is `https://simiono.com/overlord/`; its older deployment was observed during the November 17 audit and was not rechecked in this documentation pass. It is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
+Public and Alice uploads remain deferred under the standing local-only instruction. Reviewed 2026-11-22. The existing public target is `https://simiono.com/overlord/`; its older deployment was observed during the November 17 audit and was not rechecked in this documentation pass. It is not evidence for the current source tree. Alice/Tailscale preview is a separate optional target.
 
 ## Build identity
 
@@ -72,7 +72,7 @@ Use `--recipe-id municipal-rating-paperwork-escaped` to diagnose one named trans
 
 ## Current seeded and extended survival
 
-From the clean artifact source, generate current v3 transcripts with exact preparation waits:
+From the clean artifact source, generate current v4 transcripts with exact preparation waits:
 
 ```bash
 node scripts/generate-survival-report.mjs .tmp/short-seeded.json
@@ -84,7 +84,7 @@ python3 scripts/capture-extended-proof.py --app-url http://127.0.0.1:5194/overlo
 
 Use `--recover-every 3 --reduced-motion` to exercise actual page reloads and equality of the complete checkpoint domain state, including pending choices, expanded grids, depleted support and allocators. `--interrupt-every 30` abandons active combat, restores the saved preparation and repeats the same committed party; `--restore-results` reloads defeat/retirement cards before reset. Compressed `.json.gz` transcripts are accepted. `--run-index` selects a case; `--real-time` uses normal browser time and never manually advances the replay clock. Camera framing is diagnostic presentation setup; gameplay commands use native canvas/DOM input. The runner selects visible floor edges when a foreground painted defender obscures a destination's center.
 
-`capture-expanded-presentation.py` checks four viewport sizes, role/choice/sector dialogs, native expansion, Fit and picking, import/delete/denied storage. Its smaller-board renderer fixture is explicitly separated from legal balance evidence. `--late-replay-file` restores validated final checkpoints from the legal extended pack through the import UI, then checks retirement/defeat cards, focus, scrolling, action reachability and reset at all four viewports. `capture-storage-recovery.py` separately injects quota/corrupt/incompatible storage faults while using native construction and recovery controls. It checks preserved stored slots, latest in-memory export, fresh-page resume and previous-valid recovery. These fault fixtures are not balance evidence. All tools accept local application/driver URLs and record the actual build. `capture-survival-proof.py` is the historical v1 runner; current v3 transcripts also contain wait, world and defender-management actions and require the extended runner.
+`capture-expanded-presentation.py` checks four viewport sizes, role/choice/sector dialogs, native expansion, Fit and picking, import/delete/denied storage. Its smaller-board renderer fixture is explicitly separated from legal balance evidence. `--late-replay-file` restores validated final checkpoints from the legal extended pack through the import UI, then checks retirement/defeat cards, focus, scrolling, action reachability and reset at all four viewports. `capture-storage-recovery.py` separately injects quota/corrupt/incompatible storage faults while using native construction and recovery controls. It checks preserved stored slots, latest in-memory export, fresh-page resume and previous-valid recovery. These fault fixtures are not balance evidence. All tools accept local application/driver URLs and record the actual build. `capture-survival-proof.py` is the historical v1 runner; current v4 transcripts also contain wait, world and defender-management actions and require the extended runner.
 
 ## Cellar decisions, contracts and reports
 
@@ -128,4 +128,26 @@ Do not replace dated validation screenshots with new-build captures. Add a new d
 
 For the eight-improvement slice, also run `scripts/capture-eight-improvements.py --app-url URL --output DIR` under both initial motion preferences. It uses native actions and a retained legal milestone import, verifies five viewport sizes, explicit paused exits, actual party counts, read-only candidate review/map/choice and DOM cleanup, and labels partial play/imported preceding raids. The only `--allow-development` path is dirty discovery, never retained clean-build proof. Read-only comparisons hold the scene clock fixed and exclude the scene-facing message; paused freeze comparisons include complete state, ticks and poses. `browser-smoke.py --all-recipes` compares the second crate HP as well as original counters.
 
-The [November 21 validation](playtest-notes/2026-11-21-eight-improvements.md) pins the current local artifact, new feature probes and actual warm upgrade/rollback/reactivation.
+The [November 21 validation](playtest-notes/2026-11-21-eight-improvements.md) retains its preceding v3 artifact and compatible warm upgrade/rollback evidence. The [November 22 validation](playtest-notes/2026-11-22-next-eight.md) pins the current v4 artifact and explicit incompatible-content procedure below.
+
+
+## Construction, timeline and voluntary goals — v4
+
+The [second eight-improvement contract](next-eight-improvements.md) defines the current `rumor-economy-v4` content boundary. The checkpoint envelope stays schema 1. Older v3 saves remain preserved/exportable but cannot resume in v4; use the matching retained build or explicitly confirm a new run. No silent conversion is performed. Original incidents remain save-free.
+
+Generate paid-choice success/control policies and the legal disarm-to-breach diagnostic from the clean artifact source:
+
+```bash
+node scripts/generate-cellar-decisions-report.mjs choices .tmp/choices.json
+node scripts/generate-timeline-proof.mjs .tmp/timeline.json
+python3 scripts/capture-extended-proof.py --app-url http://127.0.0.1:5194/overlord/ \
+  --replay-file .tmp/choices.json --output .tmp/choices-native \
+  --battle-speed 2 --pause-every 3 --recover-every 3 --restore-results
+python3 scripts/capture-next-eight.py --app-url http://127.0.0.1:5194/overlord/ \
+  --checkpoint-pack .tmp/choices.json --timeline-pack .tmp/timeline.json \
+  --output .tmp/next-eight-ui
+```
+
+Use the helper's `--help` for browser/driver paths. Repeat feature checks with `--reduced-motion --touch-input`. The feature helper labels four legal checkpoint imports and completes only their one raid-13 suffix; imported prior history does not become native raid coverage. Its grayscale probe changes browser canvas display only, never the retained PNG. Bounded timeline records explain observed ordering, not causal certainty or a rewind.
+
+`verify-content-upgrade.py` exercises a single warm browser across two named artifacts with different content versions: matching native paid checkpoints resume exactly; incompatible exports remain byte-for-byte downloadable; cancelled replacement preserves the old slot; confirmed replacement archives it; rollback and reactivation retain their matching saves. It accepts `--old-artifact`, `--new-artifact`, `--site-root`, `--app-url`, `--webdriver-url` and `--output`; operate only on a managed local root. The [November 22 record](playtest-notes/2026-11-22-next-eight.md) retains its exact invocation, seven stages and byte/cache verification. Public deployment remains deferred.

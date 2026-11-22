@@ -1,0 +1,450 @@
+{
+  "revision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+  "artifactId": "5c0d22e70fe675a636dddde92aa869cf81b86435c109972dcf2cac5bfc58c40e",
+  "capturedOn": "2026-11-22",
+  "method": "Uncropped, uncomposited full-frame Firefox element screenshots at exact emulated CSS dimensions. One explicit browser CSS grayscale/contrast display probe. No post-capture image editing. Native controls/paid commands; legal imports and incomplete encounters labeled. No physical-phone or human evidence.",
+  "screenshots": [
+    {
+      "path": "selector-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-desktop.png",
+      "evidence": "native-controls",
+      "description": "All eight authored incidents plus optional survival and saved-run controls",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 318198,
+      "sha256": "7cf7cf9f0d365d1ba558add0d0dcb3ec1ab88e07ea050cb38f543c0577994bcc"
+    },
+    {
+      "path": "selector-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-phone.png",
+      "evidence": "native-controls",
+      "description": "Scrollable native selector at a phone viewport",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 111954,
+      "sha256": "1242ee42326829179fe09b0f1f0a9ae45fd568b66034210f07b5303e3d4a0514"
+    },
+    {
+      "path": "known-nuisance-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-desktop.png",
+      "evidence": "native-controls",
+      "description": "Original authored map with two ordinary paid Rats and current controls",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 214034,
+      "sha256": "34d3f4019a47767a138addc3d2dffebda9db41ad31c8cca5823d4b219affe196"
+    },
+    {
+      "path": "known-nuisance-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-phone.png",
+      "evidence": "native-controls",
+      "description": "Same ordinary authored map at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 95715,
+      "sha256": "dfd71b266ad8e97ed64f0a579a478adc40a02c6210323cae5aa65577bd83bec9"
+    },
+    {
+      "path": "planning-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "planning-desktop.png",
+      "evidence": "native-controls",
+      "description": "Current preparation board and direct construction/tactical actions",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 347827,
+      "sha256": "77d65400a9079b6c247272f64b3b2c261012170d555f496dcc2c23a4a70ff839"
+    },
+    {
+      "path": "survival-setup-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "survival-setup-desktop.png",
+      "evidence": "native-controls",
+      "description": "Native seed/contract setup",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 355503,
+      "sha256": "4b2d2aa47fa38e68fc1348921fe342ac092a5f97cafa97f57cdc4a2c7a3049de"
+    },
+    {
+      "path": "survival-setup-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "survival-setup-phone.png",
+      "evidence": "native-controls",
+      "description": "Native setup at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 151654,
+      "sha256": "00b3c58231d59be49242ac606891ec6d2e3b7cc32c3a24466b361918a8a2f8bb"
+    },
+    {
+      "path": "combat-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "combat-phone.png",
+      "evidence": "native-partial",
+      "description": "Current paused original-mission encounter; incomplete, not counted as a full wave",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 90699,
+      "sha256": "202639f0c1b025e8d103e72401751718038112203ad2a5400bfe98af62a1c23d"
+    },
+    {
+      "path": "roster-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "roster-phone.png",
+      "evidence": "native-partial",
+      "description": "Current live roster in that incomplete encounter",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 88507,
+      "sha256": "166fcf27bd745e5cd9b437c1df8bd157ecebdace155b3f0b4a3085702e45df61"
+    },
+    {
+      "path": "view-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "view-phone.png",
+      "evidence": "native-partial",
+      "description": "Current map and motion controls in that incomplete encounter",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 117602,
+      "sha256": "e52d6605a81c1aadac25e12dc2ad0925b579d7146f39257bc7ed9fd16958a2ec"
+    },
+    {
+      "path": "blueprint-review-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "blueprint-review-390x844.png",
+      "evidence": "native-controls",
+      "description": "Unpaid exact sequential Dig + Lair quote",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 122838,
+      "sha256": "afc9f7267029f19497a1590429c5dc5c1bcef827e8c7c4e13d015937d0504be9"
+    },
+    {
+      "path": "blueprint-review-small-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "blueprint-review-320x640.png",
+      "evidence": "native-controls",
+      "description": "Same free quote at 320\u00d7640",
+      "dimensions": [
+        320,
+        640
+      ],
+      "bytes": 74072,
+      "sha256": "88922b67109fd608d3d4112ae9fd504e23b3f57ec5129a6cdf092115bc666462"
+    },
+    {
+      "path": "blueprint-review-landscape.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "blueprint-review-844x390.png",
+      "evidence": "native-controls",
+      "description": "Same free quote in short landscape",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 104923,
+      "sha256": "6f0d3cc004fbd2fe3c018517eadcdfc10cc1214035f1d2bdf331ecca894a0fca"
+    },
+    {
+      "path": "contextual-rat-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "contextual-rat.png",
+      "evidence": "native-controls",
+      "description": "Paid Rat selected by stable identity in the reserved compact row",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 127544,
+      "sha256": "53da3f7d95e9466d0a05725abc1bb6a04719331381c1b0e34ca249e900e1dfc4"
+    },
+    {
+      "path": "contextual-expanded-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "contextual-expanded.png",
+      "evidence": "native-controls",
+      "description": "Expanded current HP/intent/name and overlapping-occupant details",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 106633,
+      "sha256": "f55f3f488a1cc3dc03f72114d65c2f077c95a7c05b25372f6b873c5c2ef579b3"
+    },
+    {
+      "path": "named-defender-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "named-defender.png",
+      "evidence": "native-controls",
+      "description": "Role/HP stay primary beside cosmetic identity and latest-encounter record",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 102428,
+      "sha256": "fe6d09bfb9d52f008a0114105c1c787532ab5dee0aaeeeb553e7dbff2be41d7d"
+    },
+    {
+      "path": "tactical-key-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "tactical-key.png",
+      "evidence": "native-controls",
+      "description": "Shape legend and quick layer isolation",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 136678,
+      "sha256": "ad5773c4fb6c5ecb6003e9aa2b4ddba8734061918a22c2eb9be26b70abe4d658"
+    },
+    {
+      "path": "territory-pattern-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "territory-pattern.png",
+      "evidence": "native-controls",
+      "description": "Actual Guard Zone response geometry, separate from reachable paths",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 126993,
+      "sha256": "68593ae32299cb398a9492cb6511620053f4e45d55574e7da1281510912344b4"
+    },
+    {
+      "path": "combined-pattern-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "combined-pattern.png",
+      "evidence": "native-controls",
+      "description": "Actual party route letters and Guard Zone geometry",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 137905,
+      "sha256": "4d69d47ed23031479877f5efda0617ce4404ea43aeacd3174869575abff848d1"
+    },
+    {
+      "path": "support-pattern-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "support-pattern.png",
+      "evidence": "legal-import",
+      "description": "Actual living Fungus found through native FIND; shared support reach visible above room furnishings",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 161818,
+      "sha256": "1f7d13852d1dd1b557627663d321ae952b184a6d84a0e609727674cad40c781a"
+    },
+    {
+      "path": "tactical-grayscale-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "tactical-grayscale.png",
+      "evidence": "legal-import",
+      "description": "All tactical shapes with a browser CSS grayscale/contrast display probe; file itself is unedited",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 113114,
+      "sha256": "6f75d020f151c314af3689301d3421a2b9a63d1aa4246fd10de0a08c5800e6cb"
+    },
+    {
+      "path": "gossip-treasure-review-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "gossip-treasure-review.png",
+      "evidence": "legal-import",
+      "description": "Unpaid exact Thief-party review on a legal imported raid-18 checkpoint",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 138207,
+      "sha256": "83d41dc46b4838c2842d01fb85ae6cc2944efbbb7e5109614057625db60f4223"
+    },
+    {
+      "path": "gossip-safety-review-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "gossip-safety-review.png",
+      "evidence": "legal-import",
+      "description": "Unpaid exact Inspector-party review on a legal imported raid-18 checkpoint",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 133094,
+      "sha256": "506c59baa78c36ed76e662125cedc8fcf1f8e8cc9878f41cc97099a67234c380"
+    },
+    {
+      "path": "farm-project-review-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "farm-project-review.png",
+      "evidence": "legal-import",
+      "description": "Exact voluntary roof cost before native confirmation on imported legal stores",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 128663,
+      "sha256": "13159d7249b7321109257092bd602bdc7d05bd81d39485d2b98712998d4a18b3"
+    },
+    {
+      "path": "farm-project-progress-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "farm-project-progress.png",
+      "evidence": "legal-import",
+      "description": "One native paid project after a legal import, without a combat grant",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 129656,
+      "sha256": "ea94bb96c057a81b3a3fadee0f5ea66fee2d353b634fb1d2cf83ec66874b3fcc"
+    },
+    {
+      "path": "jan-callbacks-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "jan-callbacks.png",
+      "evidence": "legal-import",
+      "description": "Actual construction/payoff history restored from the legal recipe",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 103374,
+      "sha256": "7fe4e434ca1c123a8919701b9736d14df5ba45f2c15bc82b382a03ae8cbdc6e8"
+    },
+    {
+      "path": "moving-scout-small-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "contextual-moving-scout-320x568.png",
+      "evidence": "native-suffix-after-legal-import",
+      "description": "Actual moving Scout selected by identity; paused native raid-13 suffix at 320\u00d7568",
+      "dimensions": [
+        320,
+        568
+      ],
+      "bytes": 83764,
+      "sha256": "0d0abb07de7f75b70eff0d980c40b7a38c6389d035bc9b813c50784040a278a4"
+    },
+    {
+      "path": "moving-scout-landscape.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "contextual-moving-scout-844x390.png",
+      "evidence": "native-suffix-after-legal-import",
+      "description": "Same live identity and world focus after rotation; history before raid 13 imported",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 92847,
+      "sha256": "e12f5cbcecf19ce36127560662645a50c700b334f239d0be8b1939eac0843087"
+    },
+    {
+      "path": "battle-timeline-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "actual-disarm-breach-timeline.png",
+      "evidence": "native-suffix-after-legal-import",
+      "description": "One actual completed native raid-13 suffix: disarm, defender loss and Box breach in order",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 116808,
+      "sha256": "08b927551c6548e074c0f4bc69f0ea3bc340ccca8764e26fff973954821a7274"
+    },
+    {
+      "path": "historical-breach-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "actual-historical-breach.png",
+      "evidence": "native-suffix-after-legal-import",
+      "description": "Actual completed suffix breach opened at its recorded location; current occupants are not past state",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 102762,
+      "sha256": "20f75eda46f0d7ab23da723bbbe963bf5a33f5f0c40c3e572a8666dc00625103"
+    },
+    {
+      "path": "farm-ending-review-phone.png",
+      "sourcePack": "choices-2x",
+      "sourceFile": "06-turnips-supported-defenders-farm-ending-review.png",
+      "evidence": "complete-native-run",
+      "description": "All three projects purchased during a full native run; separate voluntary farm-ending confirmation",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 136274,
+      "sha256": "33a474106cdf15c661ee2d41f85cbced35cc308943b52a798ab17893fab0f2e8"
+    },
+    {
+      "path": "farm-ending-result-phone.png",
+      "sourcePack": "choices-2x",
+      "sourceFile": "06-turnips-supported-defenders-result.png",
+      "evidence": "complete-native-run",
+      "description": "Actual explicit farm ending after 21 complete native raids",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 202198,
+      "sha256": "a65c14652649eb789a6192ca810bd71a1727bb34621ce69e2d990b1e86cd149e"
+    },
+    {
+      "path": "delivery-success-phone.png",
+      "sourcePack": "campaign-2x",
+      "sourceFile": "delivery-front-posts-result.png",
+      "evidence": "complete-native-run",
+      "description": "Actual three-wave Special Delivery success using paid native commands",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 205718,
+      "sha256": "532e8579d44f1d9ec3bddf0a4a1415792658d8ae2a23640ff2ed741463f194b4"
+    },
+    {
+      "path": "delivery-failure-phone.png",
+      "sourcePack": "campaign-2x",
+      "sourceFile": "delivery-neglected-control-result.png",
+      "evidence": "complete-native-run",
+      "description": "Actual one-wave unattended delivery failure, original Box still 20 HP",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 143869,
+      "sha256": "3a86beb76f09dbcd0286ea701d257f09e8b88598025996cf0e3690bfddc3609f"
+    }
+  ]
+}

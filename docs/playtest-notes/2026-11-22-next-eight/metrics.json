@@ -1,0 +1,115 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "sourceDate": "2026-11-22T09:14:38.000Z"
+  },
+  "artifactId": "5c0d22e70fe675a636dddde92aa869cf81b86435c109972dcf2cac5bfc58c40e",
+  "applicationTreesUnchanged": true,
+  "campaigns": [
+    {
+      "pack": "campaign-2x",
+      "recipes": 27,
+      "completedNativeWaves": 122,
+      "checks": 69
+    },
+    {
+      "pack": "campaign-reduced",
+      "recipes": 27,
+      "completedNativeWaves": 122,
+      "checks": 69
+    }
+  ],
+  "choices": {
+    "nativeRuns": 8,
+    "completedNativeRaids": 183,
+    "nativeActions": 518,
+    "battleSpeed": 2,
+    "restoredResults": 8
+  },
+  "ui": [
+    {
+      "pack": "tactical-normal",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    },
+    {
+      "pack": "tactical-reduced",
+      "checks": 16,
+      "cardViewportCases": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    }
+  ],
+  "features": [
+    {
+      "pack": "features-normal",
+      "checks": 9,
+      "viewports": 5,
+      "nativeMapInput": "mouse",
+      "completedNativeRaids": 1,
+      "importedMilestonesNotReplayed": 4,
+      "layerCycleToggles": 40
+    },
+    {
+      "pack": "features-reduced",
+      "checks": 9,
+      "viewports": 5,
+      "nativeMapInput": "touch",
+      "completedNativeRaids": 1,
+      "importedMilestonesNotReplayed": 4,
+      "layerCycleToggles": 40
+    }
+  ],
+  "motion": [
+    {
+      "pack": "motion-normal",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    },
+    {
+      "pack": "motion-reduced",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    }
+  ],
+  "pure": {
+    "choices": {
+      "runs": 8,
+      "baselineRaids": 183,
+      "pairedRecoveryRaids": 366
+    },
+    "styles": {
+      "runs": 3,
+      "baselineRaids": 36,
+      "pairedRecoveryRaids": 72
+    },
+    "contracts": {
+      "runs": 12,
+      "baselineRaids": 138,
+      "pairedRecoveryRaids": 276
+    },
+    "playback": {
+      "runs": 1,
+      "baselineRaids": 200,
+      "pairedRecoveryRaids": 400
+    }
+  },
+  "completedNativeWavesAndRaids": 433,
+  "partialTrialsExcluded": 7,
+  "measuredMotionToggles": 140,
+  "layerCycleToggles": 80,
+  "warmStages": 7,
+  "curatedScreenshots": 34,
+  "campaignRecipesDeepEqual": 27,
+  "noChoiceOptionalRaidsDeepEqual": 374,
+  "hostedSteps": 0,
+  "humanEvidence": false,
+  "physicalDeviceEvidence": false
+}
