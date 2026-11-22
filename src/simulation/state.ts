@@ -46,6 +46,8 @@ export type HeroState = {
   col: number;
   hp: number;
   progress: number;
+  facing?: GridPoint;
+  alarmRemaining?: number;
   objective: GridPoint;
   supportRemaining?: number;
   entryId?: string;

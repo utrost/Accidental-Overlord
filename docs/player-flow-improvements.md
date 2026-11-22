@@ -37,3 +37,5 @@ CONTINUE restores the existing preparation and allocator counters through the or
 ## Evidence boundaries
 
 Native browser validation must exercise real legal purchases/encounters, pure shared-model/validation behavior, larger-text and dock transitions, preference reload/denial/corruption, compatible preparation/result/fallback entry and ownership cleanup. Storage fault fixtures and legal checkpoint imports are explicitly labeled; prior imported history never counts as newly replayed raids. Current-source reports and screenshots belong to their exact retained artifact. Automation cannot establish improved human comprehension, readability, comfort or enjoyment. The [actual player/device protocol](chapter-1-device-study.md) retains those observations under #34/#52; public deployment remains separate under #15.
+
+The subsequent [final-eight contract](final-eight-improvements.md) advances optional gameplay to v5 for map chunks, trap modules and Shieldbearers. This slice’s dated v4 validation remains evidence for its own artifact; use the [current record](playtest-notes/2026-11-22-final-eight.md) for the latest build.

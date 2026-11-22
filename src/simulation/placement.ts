@@ -1,3 +1,4 @@
+import {trapModuleRules} from './trapModules';
 import { isDeliveryTile } from './deliveryIncident';
 import { activeEntries, boxPoint, escapeEntry, gridContains } from './board';
 import { creatureDefinitions } from '../content/creatures';
@@ -224,9 +225,9 @@ function validateTrap(state: GameState, row: number, col: number, trap: TrapKind
 function validateTrapRearm(state: GameState, row: number, col: number): PlacementResult {
   const trap = state.traps[row][col];
   if (!trap) return fail('no-trap-present');
-  const definition = effectiveTrap(state);
-  if (trap.usesRemaining >= definition.usesPerWave) return fail('trap-already-armed');
-  const materialCost = definition.resetCost?.materials ?? 0;
+  const definition = trapModuleRules(state,trap);
+  if (trap.usesRemaining >= definition.uses) return fail('trap-already-armed');
+  const materialCost = definition.resetCost;
   if (state.resources.materials < materialCost) return fail('insufficient-materials');
   return { ok: true };
 }
@@ -256,7 +257,7 @@ export function requiredMaterials(state: GameState, command: PlacementCommand): 
   if (command.type === 'place-trap') return effectiveTrap(state).materialCost;
   if (command.type === 'rearm-trap') {
     const trap = state.traps[command.row][command.col];
-    return trap ? effectiveTrap(state).resetCost.materials : undefined;
+    return trap ? trapModuleRules(state,trap).resetCost : undefined;
   }
   return undefined;
 }

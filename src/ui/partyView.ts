@@ -13,7 +13,7 @@ import type { ModalView } from '../phaser/modalPresenter';
 
 export type PartyRole = {kind:HeroKind;name:string;count:number;objective:string;image:string;key:string};
 export type PartyView = { phase:'Next party'|'In the cellar'|'Run finished';scheduled:number;roles:PartyRole[];entry:string };
-const order:HeroKind[]=['fighter','thief','scout','inspector','priest'];
+const order:HeroKind[]=['fighter','thief','scout','inspector','priest','shieldbearer'];
 export function createPartyView(state:GameState,mission:MissionDefinition|null):PartyView {
   if(['run-won','game-over'].includes(state.phase))return {phase:'Run finished',scheduled:0,roles:[],entry:''};
   const active=state.phase==='wave-active';

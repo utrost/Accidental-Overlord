@@ -1,0 +1,9 @@
+{
+  "mode": "built-in image_gen",
+  "date": "2026-11-22",
+  "asset": "originals/shieldbearer-v1.png",
+  "reference": "originals/fighter-v1.png",
+  "referenceRole": "style and faction only",
+  "transparentBackground": true,
+  "prompt": "Use case: illustration-story. Asset type: transparent game character sprite for Accidental Overlord. Reference image: existing Fighter, style and faction reference only. Create a distinct Shieldbearer intruder in the same warm hand-painted rural storybook style, chunky short adult village guard, battered steel helmet, faded teal quilted tunic, leather boots, comically determined face. Primary silhouette dominated by a very broad tall rectangular wooden pavise shield with iron rim and teal painted vertical band, held protectively in front on the character's right; small baton behind it. Three-quarter isometric view from above, entire character including feet and shield visible, centered with generous transparent margins, ground anchor centered at feet. Compact readable shape at 56 world pixels. Warm left upper light, textured painted material, dark clean outline. No environment, no text, no label, no extra characters, no ground glow, no drop shadow. Genuinely transparent background. This is one new standalone sprite, not a spritesheet. Preserve faction palette and illustration medium of reference; different oversized rectangular shield silhouette from round-shield Fighter."
+}

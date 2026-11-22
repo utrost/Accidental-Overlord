@@ -1,3 +1,5 @@
+import {PreparationUndo} from '../simulation/preparationUndo';
+import {replaceTrapModule,trapModules,type TrapModule} from '../simulation/trapModules';
 import type {ModalView} from './modalPresenter';
 import type {GameState} from '../simulation/state';
 import type {MissionUnlockedAction} from '../simulation/missions';
@@ -13,7 +15,7 @@ import {domainSignature} from '../simulation/transactionSignature';
 import {tacticalLayerIds,type TacticalLayer} from '../ui/tacticalLayers';
 import {applyPlayerPlacementCommand} from '../ui/playerPlacementCommand';
 type WorkflowHost={
- state:()=>GameState&{message:string};interaction:()=>RunInteractionState;unlockedActions:()=>readonly MissionUnlockedAction[]|undefined;
+ history:PreparationUndo;rebuild:()=>void;state:()=>GameState&{message:string};interaction:()=>RunInteractionState;unlockedActions:()=>readonly MissionUnlockedAction[]|undefined;
  show:(view:ModalView)=>void;clearModal:()=>void;setMode:(mode:Mode)=>void;redraw:()=>void;save:()=>void;updateHud:()=>void;
  planning:(feedback?:string)=>void;tactical:()=>void;report:(filter?:BattleReportFilter)=>void;focus:(row:number,col:number)=>void;results:()=>void;
 };
@@ -22,12 +24,13 @@ export class CellarWorkflows {
  private blueprintQuote?:string;
  private gossipQuote?:{direction:GossipDirection;signature:string};
  private farmQuote?:string;
+ private moduleQuote?:{signature:string;row:number;col:number;module:TrapModule};
  private trapQuote?:{signature:string;row:number;col:number};
  constructor(private host:WorkflowHost){}
  private get state(){return this.host.state();}
  private get interaction(){return this.host.interaction();}
   clearQuotes() {
-    this.blueprintQuote=undefined;this.gossipQuote=undefined;this.farmQuote=undefined;this.trapQuote=undefined;
+    this.moduleQuote=undefined;this.blueprintQuote=undefined;this.gossipQuote=undefined;this.farmQuote=undefined;this.trapQuote=undefined;
   }
   showConstruction(feedback?:string) {
     if(!['preparing','wave-complete'].includes(this.state.phase)){this.host.planning('Blueprints are available only during preparation.');return;}
@@ -51,6 +54,11 @@ export class CellarWorkflows {
     this.host.show(farmProjectView(this.state,confirm,feedback));
   }
   handle(id:string):boolean {
+    if(id==='undo:open'){this.host.show({kind:'planning',title:'Undo preparation construction',subtitle:`${this.host.history.count}/20 recent transactions`,body:['Reverts the complete last successful build, paid rearm, module replacement or blueprint. Resources, occupants, allocator and lessons return together.','History stops at raids, progression, reset and save/reload; it is not saved. Other domain changes invalidate earlier builds.'],buttonLabel:'KEEP CURRENT CONSTRUCTION',actions:[{id:'undo:apply',label:'UNDO LAST PREPARATION TRANSACTION',disabled:this.host.history.count===0}]});return true;}
+    if(id==='undo:apply'){const r=this.host.history.undo(this.state);this.host.clearModal();this.state.message=r.message;if(r.ok){this.clearQuotes();this.interaction.blueprint=undefined;this.interaction.focusedTile=undefined;this.interaction.inspectionSelection=undefined;this.host.rebuild();this.host.save();}this.host.planning(r.message);return true;}
+    if(id.startsWith('module:review:')){const [, ,r,c,m]=id.split(':'),row=Number(r),col=Number(c);if(!(trapModules as readonly string[]).includes(m))return true;const module=m as TrapModule,q=replaceTrapModule(structuredClone(this.state),{row,col},module);if(!q.ok){this.host.planning(q.message);return true;}this.moduleQuote={signature:domainSignature(this.state),row,col,module};this.host.show({kind:'planning',title:`Fit ${module} module?`,subtitle:`Tile ${row},${col} · 2 Materials`,body:[`On confirmation: ${q.message}`,'The current module stays unchanged until you confirm payment.','Spring: one legal tile backward, no damage. Alarm: nearby Rat/Goblin response, 3 open steps, 3 seconds, no damage. Spike: existing direct damage. Scouts disarm all modules.','Replacement preserves armed/fired charge; paid rearm is separate. No removal or refund.'],buttonLabel:'CANCEL WITHOUT PAYING',actions:[{id:'module:confirm',label:'CONFIRM · PAY 2 MATERIALS'}]});return true;}
+    if(id==='module:confirm'){const q=this.moduleQuote;this.moduleQuote=undefined;if(!q||q.signature!==domainSignature(this.state)){this.host.planning('The trap quote changed. Nothing spent.');return true;}const before=structuredClone(this.state),r=replaceTrapModule(this.state,q,q.module);if(r.ok){this.host.history.record(before,this.state,'trap module replacement');this.host.redraw();this.host.save();}this.host.planning(r.message);return true;}
+
     if(id==='blueprint:open'||id==='blueprint:tools'||id==='blueprint:review'){this.showConstruction();return true;}
     if(id==='blueprint:cancel'){this.interaction.blueprint=undefined;this.blueprintQuote=undefined;this.host.clearModal();this.state.message='Blueprint cancelled. Nothing spent.';this.host.redraw();this.host.updateHud();return true;}
     if(id==='blueprint:undo'){this.interaction.blueprint?.commands.pop();this.showConstruction();return true;}
@@ -60,9 +68,10 @@ export class CellarWorkflows {
     }
     if(id==='blueprint:commit') {
       const sketch=this.interaction.blueprint;if(!sketch||!this.blueprintQuote)return true;
+      const before=structuredClone(this.state);
       const r=commitBlueprint(this.state,sketch.commands,this.blueprintQuote,this.host.unlockedActions());
       if(!r.ok){this.showConstruction(r.message);return true;}
-      this.interaction.blueprint=undefined;this.blueprintQuote=undefined;this.host.clearModal();this.state.message=r.message;this.host.redraw();this.host.save();this.host.updateHud();return true;
+      this.host.history.record(before,this.state,'blueprint');this.interaction.blueprint=undefined;this.blueprintQuote=undefined;this.host.clearModal();this.state.message=r.message;this.host.redraw();this.host.save();this.host.updateHud();return true;
     }
     if(id==='inspect:details'){this.showInspection();return true;}
     if(id==='inspect:clear'){this.interaction.focusedTile=undefined;this.interaction.inspectionSelection=undefined;this.interaction.historicalFocusNote=undefined;this.host.clearModal();this.host.redraw();this.host.updateHud();return true;}
@@ -76,7 +85,8 @@ export class CellarWorkflows {
     if(id.startsWith('inspect:confirm-rearm:')) {
       const [, ,row,col]=id.split(':');
       if(!this.trapQuote||this.trapQuote.signature!==domainSignature(this.state)||this.trapQuote.row!==Number(row)||this.trapQuote.col!==Number(col)){this.host.planning('The trap quote changed. Nothing spent; inspect again.');return true;}
-      const result=applyPlayerPlacementCommand(this.state,{type:'rearm-trap',row:Number(row),col:Number(col)},this.host.unlockedActions());this.trapQuote=undefined;this.host.clearModal();this.state.message=result.message;if(result.ok){this.host.redraw();this.host.save();}this.host.updateHud();return true;
+      const before=structuredClone(this.state);
+      const result=applyPlayerPlacementCommand(this.state,{type:'rearm-trap',row:Number(row),col:Number(col)},this.host.unlockedActions());this.trapQuote=undefined;this.host.clearModal();this.state.message=result.message;if(result.ok){this.host.history.record(before,this.state,'paid trap rearm');this.host.redraw();this.host.save();}this.host.updateHud();return true;
     }
     if(id.startsWith('layer:')){const layer=id.slice(6);if((tacticalLayerIds as readonly string[]).includes(layer)){this.interaction.tacticalLayer=layer as TacticalLayer;if(this.interaction.tacticalLens==='off')this.interaction.tacticalLens='all';this.host.tactical();}return true;}
     if(id.startsWith('battle:event:')) {

@@ -113,7 +113,7 @@ The economy summary covers WAVE through the battle ending. Paid preparation exem
 
 PLAN → SAVED RUN exposes selectable export text, validated/confirmed import and explicit deletion. Reloading an interrupted raid returns to its preparation checkpoint, including pre-raid resources and choices. Chapter 1 and Hold 20 remain save-free.
 
-Keep an export before changing builds or browsers. Current v4 rules cannot resume older v1/v2/v3 exports. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).
+Keep an export before changing builds or browsers. Current v5 rules cannot resume older v1/v2/v3/v4 exports. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).
 
 
 ## Two crates, priorities and readable parties
@@ -139,7 +139,7 @@ BATTLE REPORT → TIMELINE lists the latest 96 important events in order. SHOW o
 
 ## Give the village a story, or restore the farm
 
-In seeded v4, PLAN → VILLAGE GOSSIP is optional preparation from raid 7 onward on quiet raids. REVIEW TREASURE or REVIEW SAFETY shows the exact replacement party. Confirm spends 3 Loot + 1 Material once; the lead and party size stay fixed. Treasure brings a Thief, safety an Inspector; their normal fallback applies if there is no reachable specialist target. Cancel keeps the ordinary party. Gossip does not waive an ordinance.
+In seeded v5, PLAN → VILLAGE GOSSIP is optional preparation from raid 7 onward on quiet raids. REVIEW TREASURE or REVIEW SAFETY shows the exact replacement party. Confirm spends 3 Loot + 1 Material once; the lead and party size stay fixed. Treasure brings a Thief, safety an Inspector; their normal fallback applies if there is no reachable specialist target. Cancel keeps the ordinary party. Gossip does not waive an ordinance.
 
 After continuing the standard twelve-raid run, PLAN → RESTORE THE FARM offers a roof (12 Loot/8 Materials), fence (20/12), then kitchen (28/16). Each has a separate review and confirmation. Investment consumes defense reserves without granting combat bonuses or income. After all three, separately choose RETURN TO THE FARM to finish, keep defending, or retire normally. Short contracts keep their original endings; no project is compulsory. [Exact rules and compatibility](next-eight-improvements.md).
 
@@ -153,3 +153,11 @@ After a rejected map placement, HELP explains the actual failure and current sho
 On a desktop at least 1100×720, PLAN → DOCK PLAN BESIDE MAP keeps current objectives, coverage and selected-unit details beside the map. The sidebar scrolls; normal map construction still pays its usual costs. Collapse it or use the existing modal board. Compact sizes hide the dock. It shows paused combat when you explicitly open planning; ordinary live combat hides it, and TIME resumes.
 
 The selector now promotes a compatible saved preparation, with actual contract/seed/raid/stores and a small read-only map. CONTINUE restores it; a terminal checkpoint says REVIEW SAVED RESULT. Corrupt/incompatible data is not advertised as resumable, and a previous-valid fallback is identified. Incidents remain save-free and directly selectable. Import/delete/new-run replacement confirmations remain in SAVED RUN.
+
+## More preparation choices
+
+PLAN → UNDO PREPARATION BUILD reviews the latest supported transaction. Up to 20 successful builds/rearms/blueprints/module replacements can be reversed exactly; raids, other domain changes, reset and reload end the history. Undo never heals battle damage or rewinds combat.
+
+In Rumor Economy setup, PREVIEW SEED MAP inspects the exact authored-chunk board before starting. LOOK at a trap → DETAILS offers a 2-Material module replacement. Spring pushes one legal tile backward; Alarm calls nearby Rats/Goblins for 3 seconds; both deal zero damage and require paid 2-Material rearming. Replacement keeps the current charge; it does not refill a fired trap. Shieldbearers from raid 8 reduce frontal melee damage: flank or use spikes. The facing marker, field guide and battle timeline explain actual protection.
+
+READING / MOTION / AUDIO remembers volume independently of mute. Every cue has visible/text state feedback. Quiet preparation routines and crossed defeat props are cosmetic; reduced motion suppresses routines and keeps static defeat feedback. LAST BATTLE → PAPERWORK optionally shows forms from actual recorded citations, beside the real Rumor effects. [Exact limits](final-eight-improvements.md).

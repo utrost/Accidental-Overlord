@@ -51,11 +51,12 @@ def main():
     button(name)
    else:b.key({'dig':'d','lair':'l','treasury':'t','rat':'r','fungus':'u','goose':'j','inspect':'i','guard':'g','trap':'s','seal':'v','door':'b'}[name]);step()
   def point(row,col,inspect=False):
-   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)',row,col);step()
+   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(arguments[2]).centerOn(p.x,p.y)',row,col,1.8 if inspect else 1.1);step()
+   if inspect:time.sleep(.22);step()
    v=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
    zoom=b.js('return s.cameras.main.zoom')
    # Floor corners remain reachable when a foreground painted body covers its center.
-   samples=[(0,-13.5),(26,0),(-26,0),(0,13.5),(0,0)] if inspect else [(0,0)]
+   samples=[(0,-14.5),(28.5,0),(-28.5,0),(0,14.5),(14,-7),(-14,-7),(14,7),(-14,7),(0,0)] if inspect else [(0,0)]
    for dx,dy in samples:
     b.click(v['x']+dx*zoom,v['y']+dy*zoom);step()
     if b.js('return s.interaction.focusedTile')=={'row':row,'col':col}:return
@@ -79,6 +80,9 @@ def main():
    baseline=memory();base_keyboard=baseline['keyboard']
    def perform(action):
     if 'wait' in action:step(action['wait']*1000);return
+    if 'module' in action:
+     if exists('.game-modal'):dom('.game-modal button')
+     mode('inspect');point(action['at']['row'],action['at']['col'],True);dom('[data-action-id="inspect:details"]');dom(f'[data-action-id="module:review:{action["at"]["row"]}:{action["at"]["col"]}:{action["module"]}"]');dom('[data-action-id="module:confirm"]');dom('.game-modal button');return
     if 'gossip' in action:
      plan();dom('[data-action-id="gossip:open"]');dom('[data-action-id="gossip:review:'+action['gossip']+'"]');dom('[data-action-id="gossip:confirm:'+action['gossip']+'"]');dom('.game-modal button');return
     if 'project' in action:
@@ -197,7 +201,11 @@ def main():
     assert b.js('return s.state.phase')==replay['finalPhase'] and exists('.game-modal[data-variant="result"]')
     capture(f'{tag}-restored-result.png')
    # Actual reset must release all unit/motion/effect state and restore the seed.
-   dom('.game-modal button');assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
+   if replay['finalPhase'] in ['run-won','game-over']:dom('.game-modal button')
+   else:
+    if exists('.game-modal'):dom('.game-modal button')
+    b.js('document.querySelector("canvas").focus()');b.key('c');step();b.key('c');step()
+   assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
    reset_metrics=memory();assert reset_metrics['children']==baseline['children'] and reset_metrics['textures']==baseline['textures'] and reset_metrics['keyboard']==base_keyboard,(baseline,reset_metrics)
    run={'label':replay.get('label'), 'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase'],'battleSpeed':a.battle_speed,'pauseEvery':a.pause_every};runs.append(run)
    (out/'native-replays.json').write_text(json.dumps(runs,indent=2)+'\n');print('PASS',tag,len(actual),'raids',flush=True)

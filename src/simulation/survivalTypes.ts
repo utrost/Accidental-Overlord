@@ -36,6 +36,7 @@ export type SurvivalRun = {
   eventHistory:WorldEvent[];
   sectors:('east-store'|'south-burrow')[];
   layout: SurvivalLayout;
+  mapChunks: string[];
   streams: { parties: number; upgrades: number; events: number };
   upgrades: SurvivalUpgradeId[];
   claimedMilestones: number[];

@@ -6,6 +6,7 @@ export const storybookAssets = manifest;
 
 const characterAssets: Record<EntitySilhouette, keyof typeof storybookAssets> = {
   'shield-kite': 'fighter',
+  'shield-wall':'shieldbearer',
   'hooded-diamond': 'thief',
   'scout-triangle': 'scout',
   'inspector-square': 'inspector',

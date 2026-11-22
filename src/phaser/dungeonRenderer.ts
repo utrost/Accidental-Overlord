@@ -139,9 +139,9 @@ export class DungeonRenderer {
           // Shared room/trap tiles keep the bed or valuables visible behind the defense.
           const defense = this.scene.add.graphics({ x: pos.x + 13, y: pos.y + 7 })
             .setScale(.7).setDepth(tileDepth({ row, col }, 182));
-          drawTrap(defense, 0, 0, trap.usesRemaining > 0);
+          drawTrap(defense, 0, 0, trap.usesRemaining > 0,trap.module);
           this.uiCamera.ignore(defense); this.tileSprites.push(defense);
-        } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0);
+        } else if (trap) drawTrap(prop, pos.x, pos.y, trap.usesRemaining > 0,trap.module);
       }
 
       if(tile.kind!=='rock'&&movementFactor(this.state,tile)<1) {
@@ -226,7 +226,7 @@ export class DungeonRenderer {
     this.annotations = this.annotations.filter(a => !a.id.startsWith('route:'));
     const mission=this.getMission();
     if(mission&&['routes','all'].includes(this.context.tacticalLayer)&&this.context.tacticalLens!=='off'&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
-      const colors={priest:0xf4d5a3,fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
+      const colors={shieldbearer:0x6ebdd0,priest:0xf4d5a3,fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
       const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
       for(const route of createPreparationPlan(this.state,mission).routes) {
         if(this.context.tacticalLens!=='all'&&route.kind!==this.context.tacticalLens)continue;
@@ -311,14 +311,14 @@ export class DungeonRenderer {
   }
 
   private drawRoleGlyph(x:number,y:number,role:string,color:number) {
-    const strokes:Record<string,number[][][]>={fighter:[[[0,4],[0,-4],[6,-4]],[[0,0],[4,0]]],thief:[[[-3,-4],[5,-4]],[[1,-4],[1,4]]],scout:[[[5,-4],[-1,-4],[-1,0],[5,0],[5,4],[-1,4]]],inspector:[[[-2,-4],[4,-4]],[[1,-4],[1,4]],[[-2,4],[4,4]]],priest:[[[0,4],[0,-4],[5,-4],[5,0],[0,0]]]};
+    const strokes:Record<string,number[][][]>={fighter:[[[0,4],[0,-4],[6,-4]],[[0,0],[4,0]]],thief:[[[-3,-4],[5,-4]],[[1,-4],[1,4]]],scout:[[[5,-4],[-1,-4],[-1,0],[5,0],[5,4],[-1,4]]],inspector:[[[-2,-4],[4,-4]],[[1,-4],[1,4]],[[-2,4],[4,4]]],shieldbearer:[[[0,-4],[0,4],[5,4],[5,0],[0,0]],[[0,-4],[5,-4],[5,0]]],priest:[[[0,4],[0,-4],[5,-4],[5,0],[0,0]]]};
     for(const stroke of strokes[role]??[])line(this.pathGraphics,stroke.map(([dx,dy])=>[x+dx,y+dy]),color,1.7);
   }
 
   drawTileFocus(tile: GridPoint, color: number) {
     this.focusGraphics.clear();
     const pos = this.tileToScreen(tile.row, tile.col);
-    this.focusGraphics.lineStyle(3, color, 0.95);
+    this.focusGraphics.lineStyle(3, color, 0.95).fillStyle(color, 0);
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 1.08, TILE_H * 1.08);
     this.focusGraphics.lineStyle(1, 0xffffff, 0.55);
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.82, TILE_H * 0.82);

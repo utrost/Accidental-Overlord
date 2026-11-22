@@ -213,9 +213,30 @@
         0.5,
         0.97
       ]
+    },
+    {
+      "kind": "shieldbearer",
+      "sourcePath": "docs/art-sources/originals/shieldbearer-v1.png",
+      "sourceSha256": "ea9a00e1084116b1c2aca9b7f7d486483314cb48244c24420d4101ed23448745",
+      "sourceBytes": 2042045,
+      "path": "public/assets/storybook/shieldbearer-game-v1.png",
+      "dimensions": [
+        216,
+        144
+      ],
+      "bytes": 41176,
+      "sha256": "80cf8ace4615fb73f3dd9a28dc50f1bd2fb2e6dcffc08f2ba5fc8db66ab8d9d9",
+      "worldFrame": [
+        72,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.96
+      ]
     }
   ],
-  "sourceBytes": 17186857,
-  "gameBytes": 363321,
-  "decodedRgbaBytes": 927888
+  "sourceBytes": 19228902,
+  "gameBytes": 404497,
+  "decodedRgbaBytes": 1052304
 }

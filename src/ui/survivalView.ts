@@ -43,7 +43,7 @@ export function createSurvivalSetupView(seed = 'turnips', contract: SurvivalCont
     buttonLabel: 'BACK TO INCIDENTS',
     submitAction: 'survival:start',
     primaryAction: 'survival:start',
-    actions: [{ id: 'survival:start', label: 'START SEEDED RUN' }],
+    actions: [{id:'survival:preview',label:'PREVIEW SEED MAP'},{ id: 'survival:start', label: 'START SEEDED RUN' }],
   };
 }
 export function createSurvivalChoiceView(state: GameState) {
@@ -87,11 +87,13 @@ export function survivalPlanningLines(state: GameState): string[] {
   const run = state.survival,
     trap = effectiveTrap(state);
   return [
-    `Seed: ${run.seed} · ${run.version} · ${run.layout}. Local preparation checkpoints; interrupted raids restart from preparation.`,
+    `Seed: ${run.seed} · ${run.version} · ${run.layout} · chunks ${run.mapChunks.join(" / ")||"authored fallback"}. Local preparation checkpoints; interrupted raids restart from preparation.`,
     `Contract: ${survivalContracts[run.contract].label}. ${survivalContracts[run.contract].description} ${survivalContracts[run.contract].lesson}`,
     ...villagePressureLines(state),
     eventDescription(state),
     `Cellar ${boardForState(state).rows} × ${boardForState(state).cols}; entrances: ${boardForState(state).entries.map(e=>`${e.id} at ${e.row},${e.col}`).join('; ')}. PLAN → EXPAND previews optional pockets after raid 3. At most two sectors, board limit 24 × 24; staying in the original cellar remains legal.`,
+    'Trap workshop: inspect an existing trap → DETAILS to review Spike, Spring or Alarm replacement (2 Materials, charge preserved). Spring pushes once; Alarm calls nearby Rats/Goblins for 3 seconds; both deal zero damage and rearm for 2 Materials. Only spikes receive damage/reset/reclamation upgrades.',
+    'Shieldbearers may join from raid 8. Front-facing melee protection is −1, minimum 1; flank or use traps. Follow the B facing marker and ROLE GUIDE.',
     `Angry Goose: ${effectiveCreature(state,'goose').cost.loot} Loot; stationary territory range 2, ${effectiveGooseBudget(state)} 1-second slowing honks per raid. Place near a defended crossing; distant placement wastes its control. MON/GOOSE or J. Priest parties from raid 7 heal up to 6 HP; adjacent defenders interrupt them.`,
     `Fungus Tender: ${effectiveCreature(state, 'fungus').cost.loot} Loot / ${effectiveCreature(state, 'fungus').hp} maximum HP; stationary Lair support, range 2 through open paths${runUpgradeEffect(state, 'fungusLairRange') ? ', or 3 steps entirely through Lairs' : ''}, ${effectiveFungusBudget(state)} HP healing per raid, no attack. Inspect its tile for remaining healing.`,
     state.survival.extended?'Extended goal: survive and retire when ready, at most 240 raids. One improvement every three raids; party size caps at 5, HP scaling at raid 18, defenders at 24.':`Run goal: hold ${survivalGoal(state)} raids. Choose every three raids before the ending.${run.contract === 'standard' ? ' Then finish or explicitly continue with later choices and optional retirement.' : ' This short contract ends here; start another seed or contract afterward.'}`,

@@ -1,9 +1,9 @@
+import {assembleSurvivalMap} from './mapChunks';
 import { boardForState } from './board';
 import { survivalContracts, type SurvivalContractId } from '../content/survivalContracts';
 import { initializeContractSector } from './cellarExpansion';
 import type { MissionDefinition } from './missions';
 import { createInitialGameState, type GameState } from './state';
-import { createScenarioTiles } from './scenarioLayouts';
 import { seedHash, seededNumber } from './seededRandom';
 import { SURVIVAL_RAIDS, SURVIVAL_VERSION, SURVIVAL_SEED_NAMESPACE, type SurvivalLayout } from './survivalTypes';
 export { seededNumber } from './seededRandom';
@@ -48,7 +48,8 @@ export function createSurvivalRun(seed: string, contract: SurvivalContractId = '
   const prefix = `${SURVIVAL_SEED_NAMESPACE}:${canonical}:`;
   const layout = layouts[Math.floor(seededNumber(seedHash(prefix + 'layout'), 0) * layouts.length)];
   const state = createInitialGameState();
-  state.tiles = createScenarioTiles(layout);
+  const assembly=assembleSurvivalMap(layout,canonical);
+  state.tiles = assembly.tiles;
   state.board=boardForState(state);
   state.resources = { loot: survivalContracts[contract].loot, materials: survivalContracts[contract].materials, rumor: 0 };
   state.survival = {
@@ -62,6 +63,7 @@ export function createSurvivalRun(seed: string, contract: SurvivalContractId = '
     sectors:[],
     eventHistory:[],
     layout,
+    mapChunks:assembly.chunks,
     streams: {
       parties: seedHash(prefix + 'parties'),
       upgrades: seedHash(prefix + 'upgrades'),

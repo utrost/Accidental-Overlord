@@ -10,11 +10,12 @@ import type { CreatureKind, GameState } from '../simulation/state';
 import { GOOSE_CONTROL, PRIEST_SUPPORT } from '../simulation/territorialSupport';
 import type { RosterGroup } from './unitRosterView';
 
-const intruders: HeroKind[] = ['fighter', 'thief', 'scout', 'inspector', 'priest'];
+const intruders: HeroKind[] = ['fighter', 'thief', 'scout', 'inspector', 'priest', 'shieldbearer'];
 const defenders: CreatureKind[] = ['rat', 'goblin', 'fungus', 'goose'];
 
 function intruderNotes(kind: HeroKind): string[] {
   switch (kind) {
+    case 'shieldbearer': return ['Rumor Economy only, from raid 8; at most one per party. Visible facing follows its last actual step.', 'Protects itself and adjacent allies: frontal melee damage −1, minimum 1. No stacking; same-cell, side/rear attacks and traps bypass the shield. Closed Doors block protection.', 'Counterplay: flank from a side alcove or use traps. The shield does not turn to follow attackers.'];
     case 'fighter': return [
       'Goal: reach and damage the Turnip Box. A badly wounded Fighter can flee toward the entrance. Later Fighters can open Doors.',
       'Counterplay: cover the approach with living defenders and maintained traps. Leave an ordinary route to the Box; a closed Door is delay, not a complete defense.',
@@ -51,7 +52,7 @@ export function createRoleGuideView(state: GameState, mission: MissionDefinition
   if (group === 'intruders') {
     for (const kind of intruders) sections.push({ title: heroDefinitions[kind].label,
       portrait: { path: storybookAssets[kind].path, alt: '' },
-      lines: [...(kind === 'priest' ? [state.survival ? 'Mode: Rumor Economy role; check the actual announced party.' : 'Mode: Rumor Economy only; Priests do not appear in this mission.'] : []), ...intruderNotes(kind)] });
+      lines: [...(kind === 'shieldbearer' ? [state.survival ? 'Mode: optional seeded role, from raid 8.' : 'Mode: not present in this incident.'] : kind === 'priest' ? [state.survival ? 'Mode: Rumor Economy role; check the actual announced party.' : 'Mode: Rumor Economy only; Priests do not appear in this mission.'] : []), ...intruderNotes(kind)] });
   } else {
     for (const kind of defenders) {
       const definition = effectiveCreature(state, kind);

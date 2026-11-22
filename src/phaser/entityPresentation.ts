@@ -1,7 +1,7 @@
 import { createHeroIntentView } from '../ui/heroIntentView';
 import type { CreatureKind, HeroState } from '../simulation/state';
 
-export type EntitySilhouette = 'hooded-diamond' | 'shield-kite' | 'scout-triangle' | 'inspector-square' | 'low-slung-rat' | 'pointed-goblin' | 'round-fungus' | 'long-neck-goose' | 'robed-priest';
+export type EntitySilhouette = 'hooded-diamond' | 'shield-kite' | 'shield-wall' | 'scout-triangle' | 'inspector-square' | 'low-slung-rat' | 'pointed-goblin' | 'round-fungus' | 'long-neck-goose' | 'robed-priest';
 
 export type EntitySpriteSpec = {
   yOffset: number;
@@ -36,6 +36,7 @@ export type MovePresentationSpec = {
 
 const heroSilhouettes: Record<HeroState['kind'], EntitySilhouette> = {
   priest:'robed-priest',
+  shieldbearer:'shield-wall',
   fighter: 'shield-kite',
   thief: 'hooded-diamond',
   scout: 'scout-triangle',

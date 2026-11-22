@@ -38,6 +38,8 @@ The reward is finite visible story progress and an optional explicit ending afte
 
 ## Compatibility and evidence
 
-Current seeded content is `rumor-economy-v4`, checkpoint envelope schema 1. The v4 boundary adds validated story continuity, exact gossip-party commitments, finite project progress and bounded event traces. Earlier v3 exports are rejected for resume and preserved for raw export through SAVED RUN. No silent migration. The seed namespace remains `rumor-economy-v2`; no-choice gameplay tuning/streams are unchanged. Original authored incidents and Hold 20 remain save-free.
+This slice introduced seeded content `rumor-economy-v4`, checkpoint envelope schema 1. The v4 boundary adds validated story continuity, exact gossip-party commitments, finite project progress and bounded event traces. Earlier v3 exports are rejected for resume and preserved for raw export through SAVED RUN. No silent migration. The seed namespace remains `rumor-economy-v2`; no-choice gameplay tuning/streams are unchanged. Original authored incidents and Hold 20 remain save-free.
 
 Automated comparisons must distinguish ordinary gameplay projections from newly recorded cosmetic/trace state, paid-choice policies from injected fixtures, native completed raids from imported histories, and browser layouts from actual phone/player observations. The [November 22 validation](playtest-notes/2026-11-22-next-eight.md) retains the clean artifact, legal policy comparisons, native replays and warm-browser compatibility checks. The [current screenshot gallery](screenshots/README.md) records source identity and evidence type for every image.
+
+The subsequent [final-eight contract](final-eight-improvements.md) advances optional gameplay to v5 for map chunks, trap modules and Shieldbearers. This slice’s dated v4 validation remains evidence for its own artifact; use the [current record](playtest-notes/2026-11-22-final-eight.md) for the latest build.

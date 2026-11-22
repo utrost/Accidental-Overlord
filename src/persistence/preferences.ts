@@ -1,10 +1,10 @@
 export const PREFERENCE_KEY='accidental-overlord:presentation:v1';
-export type PresentationSettings={textScale:1|1.2|1.4;motion:'device'|'reduced'|'full';audio:boolean};
+export type PresentationSettings={textScale:1|1.2|1.4;motion:'device'|'reduced'|'full';audio:boolean;volume?:number};
 export const defaultPreferences=():PresentationSettings=>({textScale:1,motion:'device',audio:true});
 export function resolveReducedMotion(settings:PresentationSettings,device:boolean){return settings.motion==='device'?device:settings.motion==='reduced';}
 function parse(text:string|null):PresentationSettings|null {
  if(!text||text.length>512)return null;
- try{const x=JSON.parse(text);return x&&[1,1.2,1.4].includes(x.textScale)&&['device','reduced','full'].includes(x.motion)&&typeof x.audio==='boolean'?{textScale:x.textScale,motion:x.motion,audio:x.audio}:null;}catch{return null;}
+ try{const x=JSON.parse(text);return x&&[1,1.2,1.4].includes(x.textScale)&&['device','reduced','full'].includes(x.motion)&&typeof x.audio==='boolean'&&(x.volume===undefined||[0,.25,.5,.75,1].includes(x.volume))?{textScale:x.textScale,motion:x.motion,audio:x.audio,...(x.volume!==undefined?{volume:x.volume}:{})}:null;}catch{return null;}
 }
 /** Preferences never touch the checkpoint keys. Keep deliberate in-tab choices if storage is denied. */
 export class PreferenceStore {

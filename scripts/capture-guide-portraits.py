@@ -66,13 +66,14 @@ def main():
         if browser.js('return !!document.querySelector(arguments[0])','[data-action-id="survival:new-confirmed"]'): dom('[data-action-id="survival:new-confirmed"]')
         key('o'); dom('[data-action-id="guide:intruders"]')
         before = browser.js('return JSON.stringify([s.state.tiles,s.state.rooms,s.state.traps,s.state.doors,s.state.creatures,s.state.resources])')
-        for group, titles in [('intruders', ['Fighter','Thief','Scout','Inspector','Priest']), ('defenders',['Rat','Goblin Stabber','Fungus Tender','Angry Goose'])]:
+        for group, titles in [('intruders', ['Fighter','Thief','Scout','Inspector','Priest','Shieldbearer']), ('defenders',['Rat','Goblin Stabber','Fungus Tender','Angry Goose'])]:
             for title in titles: role(group,title,title.lower().replace(' ','-')+'-390x844.png')
         assert browser.js('return JSON.stringify([s.state.tiles,s.state.rooms,s.state.traps,s.state.doors,s.state.creatures,s.state.resources])') == before
         close(); key('o'); dom('[data-action-id="survival:setup"]'); close()
         dom('[data-mission-id="suspicious-floor-technology"]'); key('o'); dom('[data-action-id="guide:intruders"]')
         for title in ['Goblin Stabber','Fungus Tender','Angry Goose']: role('defenders',title,'locked-'+title.lower().replace(' ','-')+'-390x844.png')
         role('intruders','Priest','locked-priest-390x844.png')
+        role('intruders','Shieldbearer','locked-shieldbearer-390x844.png')
         assert browser.js('return window.errors') == []
         (out / 'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),
             'build':build,'browser':browser.capabilities,'captures':captures,'completedNativeRaids':0,

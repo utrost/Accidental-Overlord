@@ -7,6 +7,8 @@ import {recordStoryEvents} from './cellarStories';
 export type DefenseContribution = {
   id: string;
   kind: CreatureKind | 'trap';
+  module?:'spike'|'spring'|'alarm';
+  activations?:number;
   at: GridPoint;
   damage: number;
   kills: number;
@@ -28,9 +30,9 @@ export type IntruderRecord = {
   status: 'active' | 'defeated' | 'escaped';
 };
 export const TIMELINE_LIMIT=96;
-export const timelineKinds=['trap-triggered','trap-disarmed','door-opened','evidence-inspected','creature-lost','hero-defeated','hero-escaped','loot-stolen','heart-damaged','delivery-damaged'] as const;
+export const timelineKinds=['trap-triggered','trap-disarmed','door-opened','evidence-inspected','creature-lost','hero-defeated','hero-escaped','loot-stolen','heart-damaged','delivery-damaged','shield-blocked'] as const;
 export type TimelineKind=typeof timelineKinds[number];
-export type BattleTimelineEvent={sequence:number;tick:number;kind:TimelineKind;at:GridPoint;actor?:string;amount?:number};
+export type BattleTimelineEvent={sequence:number;tick:number;kind:TimelineKind;at:GridPoint;actor?:string;amount?:number;evidence?:'trap'|'guard'|'treasury'|'lair';module?:'spike'|'spring'|'alarm'};
 export type BattleReport = {
   timeline:BattleTimelineEvent[];
   timelineDropped:number;
@@ -108,9 +110,9 @@ export function recordBattleEvents(state: GameState, events: readonly SimEvent[]
     if((timelineKinds as readonly string[]).includes(event.type)) {
       const at='at' in event&&event.at?event.at:'from' in event?event.from:event.type==='heart-damaged'?boxPoint(state):event.type==='creature-lost'?damagedAt.get(event.creatureId)??defender?.at:hero?.at;
       if(at) {
-        const amount=event.type==='heart-damaged'?Math.min(boxRemaining,event.amount):'rumorDelta' in event?event.rumorDelta:'amount' in event?event.amount:undefined;
+        const amount=event.type==='heart-damaged'?Math.min(boxRemaining,event.amount):'rumorDelta' in event?event.rumorDelta:'amount' in event?event.amount:event.type==='trap-triggered'?event.damage:undefined;
         if(event.type==='heart-damaged')boxRemaining=Math.max(0,boxRemaining-event.amount);
-        report.timeline.push({sequence:report.timelineDropped+report.timeline.length+1,tick:report.ticks,kind:event.type as TimelineKind,at:{...at},...('heroId' in event?{actor:event.heroId}:'creatureId' in event?{actor:event.creatureId}:{}),...(amount!==undefined?{amount}: {})});
+        report.timeline.push({sequence:report.timelineDropped+report.timeline.length+1,tick:report.ticks,kind:event.type as TimelineKind,at:{...at},...('heroId' in event?{actor:event.heroId}:'creatureId' in event?{actor:event.creatureId}:{}),...(amount!==undefined?{amount}: {}),...(event.type==='evidence-inspected'&&event.evidence?{evidence:event.evidence}:{}),...(event.type==='trap-triggered'&&event.module?{module:event.module}:{})});
         if(report.timeline.length>TIMELINE_LIMIT){report.timeline.shift();report.timelineDropped++;}
       }
     }
@@ -118,10 +120,10 @@ export function recordBattleEvents(state: GameState, events: readonly SimEvent[]
       const id = `trap-${event.at.row}-${event.at.col}`;
       trap = report.defenses.find(d => d.id === id);
       if (!trap && report.defenses.length < 64) {
-        trap = { id, kind: 'trap', at: { ...event.at }, damage: 0, kills: 0, healing: 0, networkHealing: 0, slows: 0, lost: false, remainingHp: 0, materialsRecovered: 0, upgradeDamage: 0 };
+        trap = { id, kind: 'trap',...(event.module?{module:event.module,activations:0}:{}), at: { ...event.at }, damage: 0, kills: 0, healing: 0, networkHealing: 0, slows: 0, lost: false, remainingHp: 0, materialsRecovered: 0, upgradeDamage: 0 };
         report.defenses.push(trap);
       }
-      if (trap) trap.materialsRecovered += event.recoveredMaterials ?? 0;
+      if (trap) {trap.materialsRecovered += event.recoveredMaterials ?? 0;if(event.module&&event.module!=='spike')trap.activations=(trap.activations??0)+1;}
     } else if (event.type === 'hero-damaged' && hero) {
       const actual = Math.min(hero.remainingHp, event.amount);
       hero.damageTaken += actual;

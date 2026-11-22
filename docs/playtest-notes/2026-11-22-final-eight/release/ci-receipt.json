@@ -1,0 +1,1 @@
+{"headRefOid":"4873c8da4da75f8009c35a0b8e59f14ae9e32ce4","number":119,"statusCheckRollup":[{"__typename":"CheckRun","completedAt":"2026-11-22T14:44:51Z","conclusion":"FAILURE","detailsUrl":"https://github.com/utrost/Accidental-Overlord/actions/runs/45034475354/job/137245040037","name":"Build web app","startedAt":"2026-11-22T14:44:49Z","status":"COMPLETED","workflowName":"CI"}]}

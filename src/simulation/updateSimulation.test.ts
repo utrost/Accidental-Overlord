@@ -389,7 +389,7 @@ describe('updateSimulation', () => {
     const events = updateSimulation(state, 0);
 
     expect(state.heroes[0]).toMatchObject({ kind: 'inspector', objective: HERO_ENTRY, escaping: true });
-    expect(events).toContainEqual({ type: 'evidence-inspected', heroId: 'inspector-1', at: { row: 0, col: 2 }, rumorDelta: 1 });
+    expect(events).toContainEqual({ type: 'evidence-inspected', heroId: 'inspector-1', at: { row: 0, col: 2 }, rumorDelta: 1, evidence:'guard' });
   });
 
   it('adds immediate citation rumor when an inspector reaches evidence before escaping', () => {
@@ -400,7 +400,7 @@ describe('updateSimulation', () => {
     const events = updateSimulation(state, 0);
 
     expect(state.resources.rumor).toBe(balance.initialResources.rumor + 1);
-    expect(events).toContainEqual({ type: 'evidence-inspected', heroId: 'inspector-1', at: { row: 0, col: 2 }, rumorDelta: 1 });
+    expect(events).toContainEqual({ type: 'evidence-inspected', heroId: 'inspector-1', at: { row: 0, col: 2 }, rumorDelta: 1, evidence:'treasury' });
     expect(events).toContainEqual({ type: 'message', text: 'Inspector filed a citation. Rumor +1 now; stop the escape before it becomes official.' });
   });
 

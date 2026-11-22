@@ -1,5 +1,5 @@
 /** Content and rule version: bump when seeded outcomes or offer meanings change. */
-export const SURVIVAL_CONTENT_VERSION = 'rumor-economy-v4';
+export const SURVIVAL_CONTENT_VERSION = 'rumor-economy-v5';
 export type SurvivalUpgradeEffects = {
   trapDamage?: number;
   trapMaterialCost?: number;

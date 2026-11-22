@@ -1,3 +1,5 @@
+import {shieldProtection} from './shieldbearer';
+import {alarmResponders,pushbackDestination,trapModuleRules} from './trapModules';
 import { isDeliveryTile, movementFactor } from './deliveryIncident';
 import { survivalGoal } from './extendedSurvival';
 import { survivalContracts } from '../content/survivalContracts';
@@ -49,7 +51,7 @@ function updateCreatures(state: GameState, dt: number, events: SimEvent[]) {
     if (creature.kind === 'fungus') { updateFungusTender(state, creature, dt, events); continue; }
     const definition = effectiveCreature(state,creature.kind);
     creature.cooldown = Math.max(0, creature.cooldown - dt);
-    const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero));
+    const target = state.heroes.find(hero => shouldRatEngageHero(creature, hero))??state.heroes.find(hero=>(hero.alarmRemaining??0)>0&&alarmResponders(state,hero).includes(creature));
 
     if (target && manhattanDistance(creature, target) > 1 && creature.cooldown === 0) {
       const factor = movementFactor(state,creature);
@@ -141,6 +143,7 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
     if (state.phase === 'game-over') break;
     if (!state.heroes.includes(hero)) continue;
 
+    if(hero.alarmRemaining!==undefined)hero.alarmRemaining=Math.max(0,hero.alarmRemaining-dt);
     const wasSlowed = (hero.slowRemaining ?? 0) > 0;
     if (hero.slowRemaining !== undefined) hero.slowRemaining = Math.max(0, hero.slowRemaining - dt);
     if (hero.slowImmunity !== undefined) hero.slowImmunity = Math.max(0, hero.slowImmunity - dt);
@@ -190,11 +193,13 @@ function updateHeroes(state: GameState, dt: number, events: SimEvent[]) {
       const objective = resolveActiveHeroObjective(state, hero);
       const next = getNextHeroStepToward(state, hero, objective);
       if (next) {
+        const previous={row:hero.row,col:hero.col};
+        if(hero.kind==='shieldbearer')hero.facing={row:next.row-hero.row,col:next.col-hero.col};
         hero.row = next.row;
         hero.col = next.col;
         events.push({ type: 'hero-moved', heroId: hero.id, to: next });
         openDoorIfHeroCan(state, hero, events);
-        if (!processScoutObjective(state, hero, events)) triggerTrapOnHeroTile(state, hero, events);
+        if (!processScoutObjective(state, hero, events)) triggerTrapOnHeroTile(state, hero, events,previous);
       } else {
         events.push({ type: 'message', text: 'A hero is lost; your maze is doing actual work.' });
       }
@@ -220,18 +225,20 @@ function processHeroEscape(state: GameState, hero: HeroState, events: SimEvent[]
   return true;
 }
 
-function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEvent[]): void {
+function triggerTrapOnHeroTile(state: GameState, hero: HeroState, events: SimEvent[],previous:{row:number;col:number}): void {
   const trap = state.traps[hero.row]?.[hero.col];
   if (!trap || trap.usesRemaining <= 0) return;
 
-  const definition = effectiveTrap(state);
+  const definition = effectiveTrap(state),module=trapModuleRules(state,trap);
   if (definition.trigger !== 'hero-enters-tile') return;
 
   trap.usesRemaining -= 1;
-  const recoveredMaterials = runUpgradeEffect(state, 'trapMaterialRefund');
+  const recoveredMaterials = module.module==='spike'?runUpgradeEffect(state, 'trapMaterialRefund'):0;
   state.resources.materials += recoveredMaterials;
-  events.push({ type: 'trap-triggered', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col }, damage: definition.damage, ...(recoveredMaterials ? { recoveredMaterials } : {}) });
-  damageHero(state, hero, definition.damage, definition.label, events, 0, 0);
+  events.push({ type: 'trap-triggered', heroId: hero.id, trap: trap.kind, at: { row: hero.row, col: hero.col }, damage: module.damage, ...(module.module!=='spike'?{module:module.module}:{}), ...(recoveredMaterials ? { recoveredMaterials } : {}) });
+  if(module.module==='spring'){const to=pushbackDestination(state,hero,previous);if(to){hero.row=to.row;hero.col=to.col;hero.progress=0;events.push({type:'hero-moved',heroId:hero.id,to});}events.push({type:'message',text:to?'Spring returned the intruder one tile. Charge spent; no damage.':'Spring spent; no legal pushback cell. No damage.'});}
+  else if(module.module==='alarm'){hero.alarmRemaining=3;events.push({type:'message',text:'Alarm rang: nearby Rats and Goblins may respond for 3 seconds. No damage.'});}
+  else damageHero(state, hero, definition.damage, definition.label, events, 0, 0);
 }
 
 function processThiefObjective(state: GameState, hero: HeroState, events: SimEvent[]): boolean {
@@ -316,7 +323,7 @@ function processInspectorObjective(state: GameState, hero: HeroState, events: Si
   hero.progress = 0;
   const rumorDelta = 1;
   state.resources.rumor += rumorDelta;
-  events.push({ type: 'evidence-inspected', heroId: hero.id, at: { row: hero.row, col: hero.col }, rumorDelta });
+  events.push({ type: 'evidence-inspected', heroId: hero.id, at: { row: hero.row, col: hero.col }, rumorDelta,evidence:state.traps[hero.row][hero.col]?'trap':state.guardZones[hero.row][hero.col]?'guard':state.rooms[hero.row][hero.col]==='treasury'?'treasury':'lair' });
   events.push({ type: 'message', text: 'Inspector filed a citation. Rumor +1 now; stop the escape before it becomes official.' });
   return true;
 }
@@ -336,10 +343,13 @@ function moveCreatureToward(state: GameState, creature: CreatureState, target: {
 }
 
 function damageHero(state: GameState, hero: HeroState, amount: number, cause: string, events: SimEvent[], lootReward = 3, rumorReward = 2, attackerId?: EntityId, spatialBonus = 0) {
+  const attacker=attackerId?state.creatures.find(c=>c.id===attackerId):undefined;
+  const protection=shieldProtection(state,hero,attacker,amount);
+  if(protection.prevented){amount=protection.damage;events.push({type:'shield-blocked',heroId:hero.id,shieldId:protection.shieldId!,at:{row:hero.row,col:hero.col},amount:protection.prevented});}
   // Base/ability damage is credited first; unused overkill is never an upgrade contribution.
   const upgradeDamage = Math.min(spatialBonus, Math.max(0, hero.hp - (amount - spatialBonus)));
   hero.hp -= amount;
-  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}), ...(upgradeDamage ? { upgradeDamage } : {}) });
+  events.push({ type: 'hero-damaged', heroId: hero.id, at: { row: hero.row, col: hero.col }, amount, hp: Math.max(0, hero.hp), ...(attackerId ? { attackerId } : {}),...(attacker?{attackerKind:attacker.kind}:{}), ...(upgradeDamage ? { upgradeDamage } : {}) });
   if (hero.hp > 0) {
     triggerMoraleFleeIfNeeded(state,hero, events);
     return;

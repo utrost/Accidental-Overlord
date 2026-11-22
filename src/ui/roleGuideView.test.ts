@@ -11,7 +11,7 @@ it('explains specialist counterplay and distinguishes the guide from the announc
   const state = createSurvivalRun('turnips'), before = structuredClone(state);
   const view = createRoleGuideView(state, survivalMission, 'intruders');
   expect(view.body.join(' ')).toContain('not a party forecast');
-  expect(view.sections!.filter(s => s.portrait)).toHaveLength(5);
+  expect(view.sections!.filter(s => s.portrait)).toHaveLength(6);
   expect(view.sections!.find(s => s.title === 'Scout')!.lines.join(' ')).toContain('living defender');
   expect(view.sections!.find(s => s.title === 'Priest')!.lines.join(' ')).toContain('adjacent living defender interrupts');
   expect(view.sections!.find(s => s.title === 'Inspector')!.lines.join(' ')).toContain('Box is the fallback');

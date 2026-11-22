@@ -670,12 +670,12 @@ def run(args):
                     assert browser.js('return s.state.supplyPlanId')==replay['recipe']['supplyPlanId']
                     browser.dom_click('.game-modal button');step()
                 browser.js("""
-                  window.nativeProfile={frames:0,frameMs:[],maxObjects:0,maxUnits:0,boundFailures:0,previous:performance.now()};
+                  window.nativeProfile={frames:0,frameMs:[],maxObjects:0,maxUnits:0,maxRoutines:0,maxFacings:0,maxEffects:0,boundFailures:0,previous:performance.now()};
                   window.captureNativeProfile=()=>{const p=nativeProfile,now=performance.now();p.frames++;
                     if(p.frames%5===0)p.frameMs.push(now-p.previous);p.previous=now;
                     const units=s.state.heroes.length+s.state.creatures.length;
                     p.maxUnits=Math.max(p.maxUnits,units);p.maxObjects=Math.max(p.maxObjects,s.entities.objectCount);
-                    if(s.entities.objectCount>3*units+12)p.boundFailures++};
+                    const routines=s.entities.routines?.size??0,facings=s.entities.facings?.size??0,effects=s.entities.effects.size;p.maxRoutines=Math.max(p.maxRoutines,routines);p.maxFacings=Math.max(p.maxFacings,facings);p.maxEffects=Math.max(p.maxEffects,effects);if(routines>24||facings>5||effects>12||s.entities.objectCount>3*units+12+routines+facings)p.boundFailures++};
                   s.game.events.on(Phaser.Core.Events.POST_STEP,captureNativeProfile);
                 """)
                 native_started = time.monotonic()

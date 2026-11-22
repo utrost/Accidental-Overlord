@@ -63,7 +63,7 @@ describe('seeded survival contract', () => {
     expect(createWaveTargetPressure(s).reachableArmedTrapCount).toBe(0);
     for (const wave of [3, 5, 7, 9]) {
       s.wave = wave;
-      expect(createNextWavePlan(s, survivalMission).heroKinds.every((k) => k === 'fighter' || k === 'priest')).toBe(true);
+      expect(createNextWavePlan(s, survivalMission).heroKinds.every((k) => k === 'fighter' || k === 'priest' || k === 'shieldbearer')).toBe(true);
     }
     s.doors[1][5]!.state = 'open';
     expect(createWaveTargetPressure(s).reachableArmedTrapCount).toBe(1);
