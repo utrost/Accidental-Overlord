@@ -32,3 +32,6 @@ describe('available repairs and mission boundaries',()=>{
  it('offers only a currently legal corrective brush and explains unlocked-but-impossible work',()=>{const s=state();s.resources.loot=0;s.resources.materials=0;const v=createPlacementRepair(s,{type:'place-room',room:'lair',row:0,col:3},['place-lair','dig'])!;expect(v.reason).toBe('insufficient-materials');expect(v.lines.join(' ')).toMatch(/short 3 Materials/);expect(v.actions.some(a=>a.id==='repair:tool:dig')).toBe(false);s.resources.loot=1;expect(createPlacementRepair(s,{type:'place-room',room:'lair',row:0,col:3},['place-lair','dig'])!.actions.some(a=>a.id==='repair:tool:dig')).toBe(true);});
  it('never treats a locked placement as an unlocked terrain fix',()=>{const s=state();const v=createPlacementRepair(s,{type:'place-room',room:'treasury',row:1,col:1},['dig','place-creature'])!;expect(v.reason).toBe('locked-action');expect(v.actions.every(a=>!a.id.includes('tool:treasury'))).toBe(true);});
 });
+describe('first-move loss review remains about the actual named defender',()=>{
+ it('does not claim inspection when the latest report no longer contains that Rat',()=>{const s=state(),f=createFirstMoves();f.ratId='rat-1';f.encounter=true;const v=firstMoveView(s,f)!;expect(v.actions.some(a=>a.id==='first:report')).toBe(false);expect(v.line).toMatch(/no longer|not retained/);});
+});

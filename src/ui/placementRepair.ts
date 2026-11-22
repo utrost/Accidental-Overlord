@@ -1,6 +1,6 @@
 import {validatePlacement,describePlacementCommandFailure,type PlacementCommand,type PlacementFailureReason} from '../simulation/placement';
 import {requiredPlacementAction} from '../simulation/commands';
-import {requiredMaterials,permanentOrdinaryRoutes} from '../simulation/placement';
+import {requiredMaterials,permanentOrdinaryRoutes,activePlacementEscapeRoutes} from '../simulation/placement';
 import {effectiveCreature} from '../simulation/effectiveRules';
 import {getMission,type MissionUnlockedAction} from '../simulation/missions';
 import type {GameState} from '../simulation/state';
@@ -25,11 +25,11 @@ export function createPlacementRepair(state:GameState&{missionId?:string},c:Plac
  if(['creature-already-present','room-already-present','trap-already-present','door-already-present','guard-zone-already-present','heart-tile','delivery-tile','reserved-entry'].includes(reason)){lines.push('Inspect this cell and choose another compatible floor tile. Occupants are not removed or refunded by guidance.');tool('inspect','dig','INSPECT CELL');}
  let highlight:GridPoint[]=state.tiles[c.row]?.[c.col]?[{row:c.row,col:c.col}]:[];
  if(reason==='turnip-route-blocked'){
-  const routes=protectedPlacementRoutes(state);highlight=[...highlight,...routes];lines.push('Cross marks identify the rejected cell. The highlighted existing ordinary route must remain open, even when every Door closes. Dig an alternate open connection before retrying this edit; any work still needs its normal cost and validation.');tool('dig','dig','CHOOSE DIG');
+  const routes=protectedPlacementRoutes(state);highlight=[...highlight,...routes];lines.push('Cross marks identify the rejected cell. The highlighted existing ordinary route must remain open, even when every Door closes. Current visitor escape paths are also protected and shown when visitors remain. Dig an alternate open connection before retrying this edit; any work still needs its normal cost and validation.');tool('dig','dig','CHOOSE DIG');
  }
  actions.push({id:'repair:focus',label:reason==='turnip-route-blocked'?'SHOW PROTECTED ROUTE':'SHOW REJECTED CELL'},{id:'repair:planning',label:'OPEN PLAN'});
  return{reason,title:'Repair this placement',lines,highlight:highlight.filter((p,i,a)=>a.findIndex(q=>q.row===p.row&&q.col===p.col)===i).slice(0,1296),actions};
 }
 /** Same permanent-ordinary passability query used by edit validation. */
-export function protectedPlacementRoutes(state:GameState):GridPoint[]{return permanentOrdinaryRoutes(state).flat();}
+export function protectedPlacementRoutes(state:GameState):GridPoint[]{return [...permanentOrdinaryRoutes(state),...activePlacementEscapeRoutes(state)].flat();}
 export function placementRepairModal(v:PlacementRepair):ModalView{return{kind:'planning',closeLabel:'Return without spending',eyebrow:'Placement guidance',title:v.title,subtitle:'Read and choose a tool · no automatic correction',body:v.lines,buttonLabel:'RETURN WITHOUT SPENDING',actions:v.actions};}

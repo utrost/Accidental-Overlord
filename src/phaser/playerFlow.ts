@@ -57,7 +57,7 @@ export class PlayerFlow {
   if(id==='first:hide'||id==='first:show'){this.first.dismissed=id==='first:hide';this.host.clear();i.guidanceTiles=undefined;this.host.redraw();this.host.update();return true;}
   if(id==='first:example'&&v.example){this.host.clear();this.host.focus(v.example.row,v.example.col,'rat');i.guidanceTiles=[v.example];i.guidanceRejected=false;this.host.redraw();this.host.update();return true;}
   if(id==='first:inspect'&&v.living){this.host.clear();this.host.find(v.living);recordFirstMoveInspection(this.first,v.living);this.host.update();return true;}
-  if(id==='first:report'){if(this.first.encounter&&!v.living)this.first.inspected=true;this.host.report();return true;}
+  if(id==='first:report'){if(this.first.encounter&&!v.living&&v.lossRetained)this.first.inspected=true;this.host.report();return true;}
   if(id==='first:wave'){this.host.clear();if(s.phase==='wave-active')this.host.time();else this.host.wave();return true;}
   return true;
  }

@@ -173,7 +173,7 @@ function turnipRouteRemainsOpen(state: GameState, row: number, col: number, edit
   const hasPermanentRoute = permanentOrdinaryRoutes({...state,tiles,doors}).every(path=>path.length>0);
   // Active heroes use the actual open/closed states and their own opener ability.
   // Doors only close after all heroes have left, so an open crossing is safe now.
-  return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, escapeEntry(state,hero)).length > 0);
+  return hasPermanentRoute && activePlacementEscapeRoutes({...state,tiles,doors}).every(path=>path.length>0);
 }
 
 function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
@@ -288,3 +288,6 @@ function fail(reason: PlacementFailureReason): PlacementResult {
 export function permanentOrdinaryRoutes(state:GameState) {
  return activeEntries(state,Number.MAX_SAFE_INTEGER).flatMap(entry=>[boxPoint(state),...(state.delivery?[state.delivery.at]:[])].map(goal=>findGridPath({start:entry,goal,rows:state.tiles.length,cols:state.tiles[0].length,isPassable:p=>state.tiles[p.row][p.col].kind!=='rock'&&!state.doors[p.row]?.[p.col]})));
 }
+
+/** Current visitor escape paths use their actual opener abilities and open Door states. */
+export function activePlacementEscapeRoutes(state:GameState) {return state.heroes.map(hero=>findHeroPath(state,hero,hero,escapeEntry(state,hero)));}
