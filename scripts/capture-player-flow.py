@@ -85,9 +85,14 @@ def main():
   pnt=b.js('return s.state.tiles.flatMap((row,r)=>row.map((t,c)=>({row:r,col:c,kind:t.kind}))).find(p=>p.kind==="dug"&&!s.state.board.entries.some(e=>e.row===p.row&&e.col===p.col))');key('r');tile(pnt['row'],pnt['col']);saved=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert saved
   key('f');dom('[data-action-id="preferences:open"]');b.js('document.querySelector("#preference-text").value="1.4";document.querySelector("#preference-motion").value="full";document.querySelector("#preference-audio").value="false"');dom('[data-action-id="preferences:apply"]');close();resize(390,844)
   b.js('window.playerFlowReload=true;location.reload()');smoke.wait_for(lambda:b.js('return !window.playerFlowReload&&!!window.Phaser'));ready();assert b.js('return s.preferences.textScale===1.4&&s.preferences.motion==="full"&&!s.audioSettings.enabled&&!s.reducedMotion');assert exists('.game-continue-card');assert b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")')==saved
-  for w,h in [(390,844),(320,568),(844,390),(1440,900)]:resize(w,h);geometry();capture(f'continue-{w}x{h}.png','Validated compatible v4 preparation promoted ahead of the unchanged incident choices; abstract read-only saved map')
+  for w,h in [(390,844),(320,568),(844,390),(1440,900)]:
+   resize(w,h);geometry()
+   if w==390 and h==844:
+    r=b.js('const c=document.querySelector(".game-modal");c.scrollTop=0;const r=document.querySelector(".game-continue-card button").getBoundingClientRect();return{top:r.top,bottom:r.bottom}');assert r['top']>=0 and r['bottom']<=h,r
+   capture(f'continue-{w}x{h}.png','Validated compatible v4 preparation promoted ahead of the unchanged incident choices; abstract read-only saved map')
   dom('[data-action-id="survival:resume"]');expected=json.loads(saved);assert b.js('const expected=arguments[0];return Object.keys(expected).every(k=>JSON.stringify(s.state[k])===JSON.stringify(expected[k]))',expected['state']);assert b.js('return s.state.nextCreatureId')==expected['nextCreatureId'];record('140% text, explicit Full motion and mute survive actual reload; promoted Continue restores exact v4 preparation and allocators without a checkpoint schema change')
   # Save faults below intentionally edit only browser storage, never gameplay fields.
+  resize(390,844)
   original=b.js('return {current:localStorage.getItem("accidental-overlord:survival:checkpoint"),previous:localStorage.getItem("accidental-overlord:survival:previous"),older:localStorage.getItem("accidental-overlord:survival:older-export")}')
   def storage_fixture(current,previous):
    b.js('for(const [k,v]of [["accidental-overlord:survival:checkpoint",arguments[0]],["accidental-overlord:survival:previous",arguments[1]]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}window.playerFlowReload=true;location.reload()',current,previous);smoke.wait_for(lambda:b.js('return !window.playerFlowReload&&!!window.Phaser'));ready()

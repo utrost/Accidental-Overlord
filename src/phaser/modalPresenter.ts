@@ -90,7 +90,8 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   if(view.continuation) {
     const v=view.continuation,feature=document.createElement('section');feature.className='game-continue-card';
     const heading=document.createElement('h2');heading.textContent=v.title;feature.append(heading);
-    for(const line of v.lines){const p=document.createElement('p');p.textContent=line;feature.append(p);}
+    const button=document.createElement('button');button.type='button';button.className='primary';button.dataset.actionId=v.action.id;button.textContent=v.action.label;button.addEventListener('click',e=>{e.stopPropagation();onAction?.(v.action.id);});
+    for(const [index,line]of v.lines.entries()){const p=document.createElement('p');p.textContent=line;feature.append(p);if(index===1)feature.append(button);}
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.cols} ${v.rows}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Read-only saved preparation map: rock, open floor, rooms and defenders');
     const colors={rock:'#455447',dug:'#c19b68',heart:'#f1cd65',lair:'#6b934e',treasury:'#d0ab44',defender:'#e6e5d6',door:'#8b583f'};
     for(const [kind,color]of Object.entries(colors)){
@@ -99,7 +100,7 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
       path.setAttribute('d',d);path.setAttribute('fill',color);svg.append(path);
     }
     feature.append(svg);const key=document.createElement('small');key.textContent='Abstract saved map · dark rock / earth floor / green Lair / gold Treasury or Box / pale defenders';feature.append(key);
-    const button=document.createElement('button');button.type='button';button.className='primary';button.dataset.actionId=v.action.id;button.textContent=v.action.label;button.addEventListener('click',e=>{e.stopPropagation();onAction?.(v.action.id);});feature.append(button);card.append(feature);
+    card.append(feature);
   }
 
   if(view.priorities?.length) {

@@ -16,7 +16,7 @@ export class PlayerFlow {
  readonly workspace:WorkspacePresenter;
  constructor(parent:HTMLElement,private host:Host){this.workspace=new WorkspacePresenter(parent,id=>{if(this.host.interaction().titleOverlayVisible)return;this.host.action(id);});}
  reset(){this.workspaceOpen=false;this.first=createFirstMoves();this.clearRepair();this.workspace.hide();}
- clearRepair(){this.repair=undefined;this.rejected=undefined;this.host.interaction().guidanceTiles=undefined;this.host.clearGuidance();}
+ clearRepair(){this.repair=undefined;this.rejected=undefined;this.host.interaction().guidanceTiles=undefined;this.host.interaction().guidanceRejected=undefined;this.host.clearGuidance();}
  command(c:PlacementCommand,ok:boolean,id?:string){if(ok){this.clearRepair();recordFirstMoveCommand(this.first,c,ok,id);}else{this.rejected=c;this.repair=createPlacementRepair(this.host.state(),c,this.host.unlocks())??undefined;}}
  events(e:readonly SimEvent[]){recordFirstMoveEvents(this.first,e);if(e.some(x=>['wave-complete','run-won','game-over'].includes(x.type)))this.clearRepair();}
  inspected(id?:string){recordFirstMoveInspection(this.first,id);}
@@ -47,7 +47,7 @@ export class PlayerFlow {
    const current=createPlacementRepair(s,this.rejected,this.host.unlocks());if(!current){this.clearRepair();this.host.update();return true;}this.repair=current;
    if(id==='repair:open'){this.host.show(placementRepairModal(current));return true;}
    if(id==='repair:planning'){this.clearRepair();this.host.planning();return true;}
-   if(id==='repair:focus'){this.host.clear();this.host.focus(this.rejected.row,this.rejected.col,'inspect');i.guidanceTiles=current.highlight;this.host.redraw();this.host.update();return true;}
+   if(id==='repair:focus'){this.host.clear();this.host.focus(this.rejected.row,this.rejected.col,'inspect');i.guidanceTiles=current.highlight;i.guidanceRejected=true;this.host.redraw();this.host.update();return true;}
    if(id.startsWith('repair:tool:')){const mode=id.slice(12) as Mode;this.host.clear();this.host.mode(mode);this.clearRepair();this.host.redraw();this.host.update();return true;}
    return true;
   }
@@ -55,7 +55,7 @@ export class PlayerFlow {
   cancelRunConfirmations(i);const v=firstMoveView(s,this.first);if(!v)return true;
   if(id==='first:open'){const modal=firstMovesModal(s,this.first);if(modal)this.host.show(modal);return true;}
   if(id==='first:hide'||id==='first:show'){this.first.dismissed=id==='first:hide';this.host.clear();i.guidanceTiles=undefined;this.host.redraw();this.host.update();return true;}
-  if(id==='first:example'&&v.example){this.host.clear();this.host.focus(v.example.row,v.example.col,'rat');i.guidanceTiles=[v.example];this.host.redraw();this.host.update();return true;}
+  if(id==='first:example'&&v.example){this.host.clear();this.host.focus(v.example.row,v.example.col,'rat');i.guidanceTiles=[v.example];i.guidanceRejected=false;this.host.redraw();this.host.update();return true;}
   if(id==='first:inspect'&&v.living){this.host.clear();this.host.find(v.living);recordFirstMoveInspection(this.first,v.living);this.host.update();return true;}
   if(id==='first:report'){if(this.first.encounter&&!v.living)this.first.inspected=true;this.host.report();return true;}
   if(id==='first:wave'){this.host.clear();if(s.phase==='wave-active')this.host.time();else this.host.wave();return true;}

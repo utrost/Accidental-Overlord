@@ -7,6 +7,7 @@ import { createCombatPlayback, type CombatPlayback } from '../phaser/playbackClo
 
 export type RunInteractionState = {
   guidanceTiles?:GridPoint[];
+  guidanceRejected?:boolean;
   blueprint?:{commands:import('../simulation/constructionBlueprint').BlueprintCommand[];mode:'dig'|'lair'|'treasury'};
   historicalFocusNote?:string;
   inspectionSelection?:import('./contextualInspection').InspectionSelection;
