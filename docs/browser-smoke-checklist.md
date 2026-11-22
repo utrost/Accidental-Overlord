@@ -164,3 +164,13 @@ Use the matching clean artifact and the [current native/pure procedure](local-re
 - [ ] Only actual escaped survivors review; comic classification explains current facts, resets/restores deterministically and changes no rules.
 - [ ] Delivery teaches both required objectives, alternating targets and wet walking. Reject isolating Door/Seal edits without paying, compare legal distinct defenses, friendly/enemy wet travel and unattended second-crate failure at 30/60/120 FPS and long frames.
 - [ ] Original 23 legal transcripts and compatible seeded v3 recovery remain unchanged. Label clock control, fixtures and imported preceding raids separately from native completions.
+
+
+## Player flow and remembered presentation
+
+- [ ] Prologue optional tasks advance only after actual Rat placement, its encounter and explicit health/loss inspection; finding/hiding/reopening guidance is free. Changing mission/reset clears it.
+- [ ] Real rejected capacity/funds/occupancy/unlock/route placements give current repair guidance; only currently legal available brushes appear. SHOW derives the protected route from shared validation and marks clear on tool/context change.
+- [ ] At 1100×720 and full desktop, dock PLAN in the reserved sidebar, interact legally with the map and inspect current facts. Collapse, resize through 700×720/compact and preserve focus/input/pause boundaries. Live combat hides the dock; paused inspection does not silently resume.
+- [ ] Apply 100/120/140% text at phone, small portrait, short landscape and desktop. Cards/trays reflow, native targets remain at least 44px and map/legend bounds do not overlap.
+- [ ] Remember text/mute/Full or Reduced motion across reload/reset/restore; Follow device and defaults restore device precedence. Denied/corrupt preferences remain usable with truthful feedback and no run-save mutation.
+- [ ] Selector promotes only a validated compatible preparation/result, with bounded preview and correct contract/raid/goal. No-save, terminal, previous-valid, incompatible/corrupt and denied cases remain truthful; original incident actions and import/replacement/deletion confirmations remain available.

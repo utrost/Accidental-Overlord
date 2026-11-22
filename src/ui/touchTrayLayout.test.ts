@@ -14,3 +14,6 @@ describe('touch action geometry', () => {
     }
   });
 });
+describe('larger text reflow',()=>{
+ it.each([1.2,1.4])('reserves more rows and minimum targets at scale %s',scale=>{for(const [w,h]of [[320,568],[390,844],[844,390]]){const l=createTouchTrayLayout(w,h,7,5,scale);for(const b of [...l.actions,...l.tabs])expect(b.width>=44&&b.height>=44&&b.y+b.height<=h).toBe(true);expect(l.actions[0].y).toBeLessThanOrEqual(createTouchTrayLayout(w,h,7).actions[0].y);}});
+});

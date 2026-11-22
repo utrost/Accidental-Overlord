@@ -68,7 +68,7 @@ Documentation gates check links/schema, not old prose or source-string counts. R
 
 `roleGuideView.ts` is a reference view using shared content/effective queries and earned mission unlocks. Its portrait sections reuse modal layout without creating actors or textures. The modal's optional native section index lives in the sticky toolbar and scrolls to a role without invoking scene actions. The guide distinguishes live state, future party previews, passive arrivals and locked roles; all guide navigation uses the same inspection pause and invokes no gameplay commands. [Field-guide contract](field-guide.md).
 
-The page-level motion choice starts from device preference and remains separate from run/checkpoint state. `EntityRenderer.setReducedMotion` tears down its owned actors/tweens/effects and recreates current logical occupants with the same setting in `EntityMotion`; the scene cancels follow/shake on reduction. The choice preserves simulation pause/speed and does not automatically start follow. [Motion contract](motion-choice.md).
+The browser presentation preference defaults to device motion and remembers explicit overrides separately from run/checkpoint state. Renderer initialization applies the remembered setting before showing the map. `EntityRenderer.setReducedMotion` tears down its owned actors/tweens/effects and recreates current logical occupants with the same setting in `EntityMotion`; the scene cancels follow/shake on reduction. The choice preserves simulation pause/speed and does not automatically start follow. [Motion contract](motion-choice.md).
 
 
 ## Eight-improvement seams
@@ -87,3 +87,10 @@ The page-level motion choice starts from device preference and remains separate 
 `battleReport.ts` retains a latest-96 decisive-event trace plus omission count, never a per-frame replay. `battleReportValidation.ts` bounds positions, ordering, IDs and ticks at restore. `cellarCharacters.ts` derives names from a separate stateless ID/seed namespace and reads latest-report personal figures. `cellarStories.ts` advances at most three two-beat cosmetic chains from successful commands and actual events. These strings/records never influence combat or gameplay draws.
 
 `cellarProjects.ts` owns optional gossip and finite farm-restoration charges/eligibility/ending. The seeded planner returns the once-paid exact party for its target raid. Content v4 explicitly validates those commitments, farm progress and story/trace additions; v3 raw exports remain preserved rather than migrated. Original missions remain save-free. [Owning contract](next-eight-improvements.md).
+
+
+## Guidance, workspace and preferences
+
+`PlayerFlow` owns transient first-move/repair/dock coordination. `firstMoves.ts`, `placementRepair.ts`, `workspaceView.ts` and `continuationView.ts` derive renderer-free views. Repair shares the executor lock order, effective cost queries and the validator-owned permanent-route query. First moves use actual successful command/event/inspection hooks, with no domain/save fields. `WorkspacePresenter` owns one optional bounded sidebar with stable native actions; it shares the modal planning/inspection models.
+
+`PreferenceStore` owns one bounded independently versioned presentation key. Device/default/explicit motion precedence, text scale and mute never enter checkpoints. The scene applies settings to fresh renderer initialization, DOM CSS reflow, HUD/tray geometry and viewport reservation; it removes its device listener and owned DOM panels at shutdown. The selector's seven-path SVG uses one already validated checkpoint projection; no second gameplay scene is created. [Owning contract](player-flow-improvements.md).

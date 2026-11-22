@@ -1,3 +1,4 @@
+import type {ContinuationCard} from './continuationView';
 import { personalitySections } from './cellarPersonality';
 import { canContinueSurvival } from '../simulation/extendedSurvival';
 import { ruralNote, milestoneIllustration } from './ruralPersonality';
@@ -7,9 +8,10 @@ import { createGameStateForMission } from '../simulation/missions';
 import type { GameState } from '../simulation/state';
 import { createRunEndingView } from './runEndingView';
 
-export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss' | 'back-to-selector' | 'upgrade-review';
+export type TitleOverlayAction = 'start' | 'reset' | 'start-wave' | 'prepare-wave' | 'dismiss' | 'back-to-selector' | 'upgrade-review' | 'preferences';
 
 export type TitleOverlayView = {
+  continuation?:ContinuationCard;
   title: string;
   subtitle: string;
   body: string[];
@@ -29,6 +31,8 @@ export type TitleMissionButton = {
 };
 
 export type TitleOverlayInput = {
+  continuation?:ContinuationCard|null;
+  savedStatus?:string;
   phase: GamePhase;
   started: boolean;
   compact: boolean;
@@ -37,7 +41,7 @@ export type TitleOverlayInput = {
   state?: GameState;
 };
 
-export function createTitleOverlayView({ phase, compact, missions, mission, state }: TitleOverlayInput): TitleOverlayView {
+export function createTitleOverlayView({ phase, compact, missions, mission, state, continuation,savedStatus }: TitleOverlayInput): TitleOverlayView {
   if (mission && (phase === 'run-won' || phase === 'game-over')) {
     const ending = createRunEndingView(state ?? { ...createGameStateForMission(mission.id)!, phase }, mission);
     return {
@@ -82,10 +86,11 @@ export function createTitleOverlayView({ phase, compact, missions, mission, stat
     return {
       title: 'Accidental Overlord',
       subtitle: 'Chapter 1: Root Cellar Accident',
-      body: createMissionStartBody(missions, compact),
+      body: [...createMissionStartBody(missions, compact),...(!continuation&&savedStatus?[savedStatus]:[])],
+      ...(continuation?{continuation}:{}),
       buttonLabel: 'START PROLOGUE',
       missionButtons: createMissionButtons(missions),
-      actions: [{id:'survival:setup',label:'RUMOR ECONOMY · SEEDED RUN'},{id:'survival:saved',label:'RESUME / MANAGE SAVED RUN'}],
+      actions: [{id:'survival:setup',label:'RUMOR ECONOMY · SEEDED RUN'},{id:'survival:saved',label:'RESUME / MANAGE SAVED RUN'},{id:'preferences:open',label:'READING / MOTION / AUDIO'}],
       action: 'start',
       backdropAlpha: 0.82,
       suppressBackgroundHud: true,

@@ -6,6 +6,7 @@ import type { TacticalLens } from './tacticalView';
 import { createCombatPlayback, type CombatPlayback } from '../phaser/playbackClock';
 
 export type RunInteractionState = {
+  guidanceTiles?:GridPoint[];
   blueprint?:{commands:import('../simulation/constructionBlueprint').BlueprintCommand[];mode:'dig'|'lair'|'treasury'};
   historicalFocusNote?:string;
   inspectionSelection?:import('./contextualInspection').InspectionSelection;

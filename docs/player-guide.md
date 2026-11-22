@@ -75,7 +75,7 @@ The current automated results establish reproducible strategies and responsive b
 
 Start views now focus on the first encounter. Open VIEW, F, or INFO → VIEW to fit the playable map, find the Entrance or Turnip Box, or follow combat. Following is optional; pan, zoom, inspect a tile or choose a building tool to take control again. Reduced motion uses a single focus action.
 
-VIEW also offers REDUCE MOTION / ALLOW FULL MOTION. Reduction immediately stops follow and shake, uses static poses and snaps movement to tiles. Full motion does not automatically turn following on. Your choice keeps the current combat pause/speed and lasts through resets and mission changes until you reload; a fresh page uses the device preference. [Motion details](motion-choice.md).
+VIEW also offers REDUCE MOTION / ALLOW FULL MOTION. Reduction immediately stops follow and shake, uses static poses and snaps movement to tiles. Full motion does not automatically turn following on. Your choice keeps combat pause/speed and is remembered through reload/reset/mission changes. READING / MOTION / AUDIO offers Follow device and RESET TO DEFAULTS, as well as larger UI text and remembered mute. [Motion details](motion-choice.md).
 
 PLAN, O, or INFO → GOAL shows next-wave routes, current defense coverage, gaps, defender budget and rearming costs. TACTICAL MAP filters the announced intruder roles or selects a clean map; hollow rings mark first uncovered tiles. Inspect a route gap or target directly. Coverage is guidance, not a guarantee that defenders survive. MAINTENANCE lists wounded defenders and fired traps. REARM ALL quotes the full current price and asks for confirmation; cancellation or insufficient Materials changes nothing. Use TRAP mode when you want to rearm individual traps first.
 
@@ -142,3 +142,14 @@ BATTLE REPORT → TIMELINE lists the latest 96 important events in order. SHOW o
 In seeded v4, PLAN → VILLAGE GOSSIP is optional preparation from raid 7 onward on quiet raids. REVIEW TREASURE or REVIEW SAFETY shows the exact replacement party. Confirm spends 3 Loot + 1 Material once; the lead and party size stay fixed. Treasure brings a Thief, safety an Inspector; their normal fallback applies if there is no reachable specialist target. Cancel keeps the ordinary party. Gossip does not waive an ordinance.
 
 After continuing the standard twelve-raid run, PLAN → RESTORE THE FARM offers a roof (12 Loot/8 Materials), fence (20/12), then kitchen (28/16). Each has a separate review and confirmation. Investment consumes defense reserves without granting combat bonuses or income. After all three, separately choose RETURN TO THE FARM to finish, keep defending, or retire normally. Short contracts keep their original endings; no project is compulsory. [Exact rules and compatibility](next-eight-improvements.md).
+
+
+## First moves, placement help and a desktop workspace
+
+The prologue offers three optional map tasks: station a Rat, watch it engage, then inspect its health or actual loss record. FIND EXAMPLE marks one currently legal Rat tile for free; you still choose and pay the placement. Other legal positions count. HIDE removes the reminder; PLAN → OPTIONAL FIRST MOVES reopens it. Tasks are not required to survive.
+
+After a rejected map placement, HELP explains the actual failure and current shortfall, occupancy or mission constraint. Choose a currently legal available brush or SHOW the cell. For blocked Door/Seal edits, SHOW also marks the existing protected ordinary route. Nothing is built or refunded automatically; changing tools clears marks.
+
+On a desktop at least 1100×720, PLAN → DOCK PLAN BESIDE MAP keeps current objectives, coverage and selected-unit details beside the map. The sidebar scrolls; normal map construction still pays its usual costs. Collapse it or use the existing modal board. Compact sizes hide the dock. It shows paused combat when you explicitly open planning; ordinary live combat hides it, and TIME resumes.
+
+The selector now promotes a compatible saved preparation, with actual contract/seed/raid/stores and a small read-only map. CONTINUE restores it; a terminal checkpoint says REVIEW SAVED RESULT. Corrupt/incompatible data is not advertised as resumable, and a previous-valid fallback is identified. Incidents remain save-free and directly selectable. Import/delete/new-run replacement confirmations remain in SAVED RUN.

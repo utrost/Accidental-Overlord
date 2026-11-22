@@ -87,3 +87,8 @@ The November 22 implementation adds observable questions; this addendum is a pro
 7. Record spontaneous recognition of named survivors and Jan setup/payoff lines, including repetition or misunderstanding. Names and jokes confer no combat advantage; do not suggest that the player should find them funny.
 
 Retain the same source/device/duration/assistance evidence and actual quotes as above. Public deployment, automated browser duration and imported checkpoint history cannot substitute for these observations.
+
+
+### Player-flow addendum — protocol, no observations yet
+
+On the matching retained build, observe whether a fresh player finds/understands the optional Rat → encounter → inspection task, chooses a legal alternative to its example, hides/reopens it, and repairs a real rejected placement without assistance. Record time, wrong attempts, explanation needed and whether route marks help. Compare desktop dock use with the modal board without assuming the dock is preferable. On a physical phone, observe readable text at 100/120/140%, scrolling, touch comfort, map space and rotation; record the user's preferred setting and device motion behavior. For returning players, test recognition of compatible Continue versus terminal result review, previous-valid recovery wording and remembered settings after reopening. Actual device/human evidence remains open in #34/#52.

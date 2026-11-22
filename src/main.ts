@@ -1,3 +1,7 @@
+import {PlayerFlow} from './phaser/playerFlow';
+import {PreferenceStore,resolveReducedMotion,type PresentationSettings} from './persistence/preferences';
+import {createPreferenceView} from './ui/preferenceView';
+import {createContinuationCard} from './ui/continuationView';
 import {CellarWorkflows} from './phaser/cellarWorkflows';
 import {MapActionBar} from './phaser/mapActionBar';
 import {BLUEPRINT_LIMIT,blueprintCommand} from './simulation/constructionBlueprint';
@@ -109,6 +113,10 @@ class GameScene extends Phaser.Scene {
   private partyStrip?: PartyStrip;
   private mapActionBar?:MapActionBar;
   private workflows?:CellarWorkflows;
+  private flow?:PlayerFlow;
+  private preferenceReturnSelector=false;
+  private preferenceStore=new PreferenceStore();
+  private preferences=this.preferenceStore.read().settings;
   private interfaceChrome!: InterfaceChrome;
   private banner!: Phaser.GameObjects.Text;
   private dialogue!: Phaser.GameObjects.Text;
@@ -122,10 +130,11 @@ class GameScene extends Phaser.Scene {
   private survivalStore=new SurvivalStore();
   private pendingSeed?:string;
   private pendingContract?:SurvivalContractId;
-  private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private deviceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  private reducedMotion = resolveReducedMotion(this.preferences,this.deviceMotion.matches);
   private audioContext?: AudioContext;
   private audioEnabled = false;
-  private audioSettings: AudioSettings = { enabled: true, volume: 1 };
+  private audioSettings: AudioSettings = { enabled: this.preferences.audio, volume: 1 };
 
   preload() {
     for (const asset of Object.values(storybookAssets)) {
@@ -140,6 +149,7 @@ class GameScene extends Phaser.Scene {
     this.entities = new EntityRenderer(this, this.uiCamera, () => this.state, this.isoConfig());
 
     this.loadActiveMissionState();
+    this.entities.setReducedMotion(this.reducedMotion);
     this.configureCamera();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.entities.clear();
@@ -149,24 +159,31 @@ class GameScene extends Phaser.Scene {
 
     const compact = this.isCompact();
     this.hud = new CellarHud(this);
+    document.documentElement.style.setProperty('--ui-scale',String(this.preferences.textScale));
+    document.documentElement.style.setProperty('--map-row-height',`${Math.ceil(44*this.preferences.textScale)}px`);
+    this.flow=new PlayerFlow(document.getElementById('game')!,{state:()=>this.state,interaction:()=>this.interaction,mission:()=>this.currentMission()!,unlocks:()=>this.currentUnlockedActions()??[],show:v=>this.showWorkflow(v),clear:()=>this.clearTitleOverlay(),mode:m=>this.setMode(m),focus:(row,col,mode)=>{this.setMode(mode);this.interaction.focusedTile=undefined;this.focusTile({row,col});const p=this.tileToScreen(row,col);this.cameras.main.centerOn(p.x,p.y);},find:id=>this.findRosterUnit('defenders',id),planning:()=>this.showLessonGoal(),wave:()=>this.requestStartWave(),time:()=>this.showCombatTime(),report:()=>this.showBattleReport(),redraw:()=>this.redrawTiles(),clearGuidance:()=>this.dungeon.guidanceGraphics.clear(),update:()=>this.updateHud(),action:id=>{this.synchronizeRunAt(performance.now(),true);this.pauseForInspection();this.handleInterfaceAction(id);}});
+    const onDeviceMotion=()=>{if(this.preferences.motion==='device')this.applyPresentationPreferences(this.preferences);};
+    this.deviceMotion.addEventListener('change',onDeviceMotion);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.flow?.destroy();this.flow=undefined;this.deviceMotion.removeEventListener('change',onDeviceMotion);});
+
     this.partyStrip=new PartyStrip(document.getElementById('game')!,()=>{
       this.synchronizeRunAt(performance.now(),true);
       if(!['game-over','run-won'].includes(this.state.phase))this.showPartyDetails();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.partyStrip?.destroy();this.partyStrip=undefined;});
     this.workflows=new CellarWorkflows({state:()=>this.state,interaction:()=>this.interaction,unlockedActions:()=>this.currentUnlockedActions(),show:v=>this.showWorkflow(v),clearModal:()=>this.clearTitleOverlay(),setMode:m=>this.setMode(m),redraw:()=>this.redrawTiles(),save:()=>this.saveSurvivalCheckpoint(),updateHud:()=>this.updateHud(),planning:f=>this.showLessonGoal(f),tactical:()=>this.showTacticalMap(),report:f=>this.showBattleReport(f),focus:(r,c)=>this.focusCellarTile(r,c),results:()=>this.showTitleOverlay('reset')});
-    this.mapActionBar=new MapActionBar(document.getElementById('game')!,id=>{this.synchronizeRunAt(performance.now(),true);if(!this.interaction.titleOverlayVisible)this.workflows?.handle(id);});
+    this.mapActionBar=new MapActionBar(document.getElementById('game')!,id=>{this.synchronizeRunAt(performance.now(),true);if(!this.interaction.titleOverlayVisible){if(!this.flow?.handle(id))this.workflows?.handle(id);}});
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.mapActionBar?.destroy();this.mapActionBar=undefined;});
     this.interfaceChrome = new InterfaceChrome(this);
     this.banner = this.add.text(10, compact ? 88 : 120, '', {
       fontFamily: interfaceTheme.fonts.body, fontSize: compact ? '12px' : '14px', color: interfaceTheme.colors.ink,
       padding: { x: compact ? 10 : 14, y: compact ? 7 : 9 },
-      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
+      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height,this.preferences.textScale).hudWidth - 20 },
     }).setScrollFactor(0).setDepth(10_000);
     this.dialogue = this.add.text(10, compact ? 140 : 180, '', {
       fontFamily: interfaceTheme.fonts.body, fontSize: compact ? '12px' : '14px', color: interfaceTheme.colors.ink,
       padding: { x: compact ? 10 : 14, y: compact ? 8 : 10 },
-      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height).hudWidth - 20 },
+      wordWrap: { width: createViewportLayout(this.scale.width, this.scale.height,this.preferences.textScale).hudWidth - 20 },
       lineSpacing: compact ? 4 : 6,
     }).setScrollFactor(0).setDepth(10_000).setInteractive({ useHandCursor: true });
     this.commandLegend = this.add.text(10, this.scale.height - 54, '', {
@@ -264,7 +281,7 @@ class GameScene extends Phaser.Scene {
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips', contract:SurvivalContractId='standard') {
     this.interaction = createRunInteractionState();
-    this.clearWorkflowQuotes();
+    this.clearWorkflowQuotes();this.flow?.reset();
     this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
     this.input.resetPointers();
     const state = missionId==='rumor-economy'?createSceneRunStateForSurvival(seed,contract):createSceneRunStateForMission(missionId);
@@ -298,6 +315,7 @@ class GameScene extends Phaser.Scene {
     if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won')){this.interaction.playback.paused=false;this.interaction.blueprint=undefined;this.clearWorkflowQuotes();}
     this.tweens.timeScale=this.interaction.playback.paused?0:this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;
 
+    this.flow?.events(events);
     this.applySimulationEvents(events);
     this.refreshInspectionFocus();
     if(events.some(e=>e.type==='hero-slowed'||e.type==='creature-healed'||e.type==='creature-lost'||e.type==='creature-attracted'))this.redrawTiles();
@@ -326,6 +344,7 @@ class GameScene extends Phaser.Scene {
     const controls = [this.hud, this.banner, this.dialogue, this.commandLegend, this.touchHelper, this.worldTools?.plan, this.worldTools?.view, ...this.touchButtons];
     const regions = controls.filter((control): control is Phaser.GameObjects.Text | CellarHud => Boolean(control?.visible && control.text))
       .map(control => control.getBounds());
+    for(const element of [this.flow?.workspace.element,this.mapActionBar?.element])if(element&&!element.hidden){const r=element.getBoundingClientRect(),root=document.getElementById('game')!.getBoundingClientRect();regions.push(new Phaser.Geom.Rectangle(r.x-root.x,r.y-root.y,r.width,r.height));}
     return shouldBlockMapPointer(pointer, regions, this.interaction.pointerGestureConsumed);
   }
 
@@ -376,6 +395,7 @@ class GameScene extends Phaser.Scene {
     const tile = (this.interaction.mode === 'inspect' ? this.entities.pickEntityTile(world, pointer.wasTouch ? this.cameras.main.zoom : undefined) : undefined) ?? this.screenToTile(world.x, world.y);
     if (!this.inBounds(tile.row, tile.col)) return;
     if (this.interaction.mode === 'inspect') cancelRunConfirmations(this.interaction);
+    this.flow?.clearRepair();this.interaction.guidanceTiles=undefined;
     this.focusTile(tile);
     if (this.interaction.mode === 'dig') {
       const key = `${tile.row},${tile.col}`;
@@ -426,6 +446,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.focusedTile = tile;
     this.interaction.historicalFocusNote=undefined;
     this.interaction.inspectionSelection=this.interaction.mode==='inspect'?createContextualInspection(this.state,tile)?.selection:undefined;
+    if(this.interaction.mode==='inspect')this.flow?.inspected(this.interaction.inspectionSelection?.id);
     const state = this.toSimulationState();
     if(this.interaction.blueprint){const view=blueprintFocusView(state,this.interaction.blueprint,tile,this.currentUnlockedActions());this.state.message=view.message;this.drawTileFocus(tile,view.highlightColor);this.updateHud();return;}
     if (state.phase === 'run-won' || state.phase === 'game-over') {
@@ -637,7 +658,8 @@ class GameScene extends Phaser.Scene {
     const result = applyPlayerPlacementCommand(state, command, this.currentUnlockedActions(), options);
     this.state.message = describePlayerPlacementResult(state, command, result);
 
-    if (!result.ok) return;
+    this.flow?.command(command,result.ok,result.ok?result.placedCreature?.id:undefined);
+    if (!result.ok){this.updateHud();return;}
     if (command.type === 'dig') this.playAudioCue(resolveAudioCue({ type: 'action', action: 'dig' }, this.audioSettings));
     if (result.placedCreature) {
       this.entities.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
@@ -762,7 +784,7 @@ class GameScene extends Phaser.Scene {
   private drawGuardZoneCoveragePreview(tiles: GridPoint[]) { this.dungeon.drawGuardZoneCoveragePreview(tiles); }
 
   private configureCamera() {
-    const layout = createViewportLayout(this.scale.width, this.scale.height);
+    const layout = createViewportLayout(this.scale.width, this.scale.height,this.preferences.textScale);
     const camera = this.cameras.main;
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     const framing = this.interaction.cameraMode === 'overview'
@@ -802,24 +824,24 @@ class GameScene extends Phaser.Scene {
     this.presentModal({ kind:'view',closeLabel:'Return to the cellar',title:'View the cellar',subtitle:'Choose an overview, a landmark, or the current fight.',
       body:['Start view stays close to the first encounter. Fit shows the whole playable cellar; the Entrance and Box buttons find landmarks even when they are off screen.',
         this.reducedMotion ? 'Reduced motion is on: movement snaps to tiles, pose animation and camera shake are off, and Focus fight recenters once.' : 'Full motion is on. Follow fight is optional; pan, zoom, inspection taps or construction tools stop following.',
-        'Choose reduced or full motion below. The change applies immediately, keeps combat pause/speed, and lasts until you reload this page. Reload starts with your device preference.'],
-      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'motion:toggle',label:this.reducedMotion?'ALLOW FULL MOTION':'REDUCE MOTION'},{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},...(this.state.delivery?[{id:'camera:delivery',label:'FIND DELIVERY CRATE'}]:[]),{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'},...(this.interaction.upgradePreviewId?[{id:`preview-upgrade:${this.interaction.upgradePreviewId}`,label:'REVIEW CANDIDATE / FIXED CHOICES'},{id:'upgrade-preview:clear',label:'CLEAR PREVIEW MARKS'}]:[])] });
+        'Motion choices apply immediately and are remembered separately from your run. Reading / motion / audio offers text size and Follow device defaults.'],
+      buttonLabel:'RETURN TO THE CELLAR',actions:[{id:'preferences:open',label:'READING / MOTION / AUDIO'},{id:'motion:toggle',label:this.reducedMotion?'ALLOW FULL MOTION':'REDUCE MOTION'},{id:'camera:fit',label:'FIT PLAYABLE MAP'},{id:'camera:follow',label:this.reducedMotion?'FOCUS FIGHT':'FOLLOW FIGHT'},{id:'camera:entry',label:'FIND ENTRANCE'},{id:'camera:box',label:'FIND TURNIP BOX'},...(this.state.delivery?[{id:'camera:delivery',label:'FIND DELIVERY CRATE'}]:[]),{id:'show-routes',label:'TACTICAL MAP · ROUTES / CLEAN VIEW'},{id:'time:open',label:'COMBAT TIME · PAUSE / SPEED'},...(this.interaction.upgradePreviewId?[{id:`preview-upgrade:${this.interaction.upgradePreviewId}`,label:'REVIEW CANDIDATE / FIXED CHOICES'},{id:'upgrade-preview:clear',label:'CLEAR PREVIEW MARKS'}]:[])] });
   }
 
   private relayoutViewport(preserveCamera = false) {
     if(preserveCamera&&this.interaction.blueprint){this.interaction.blueprint=undefined;this.workflows?.clearQuotes();this.clearTitleOverlay();this.state.message='Resize cancelled the blueprint without spending.';}
     const camera = this.cameras.main;
     const center = camera.getWorldPoint(camera.x + camera.width / 2, camera.y + camera.height / 2);
-    const layout = createViewportLayout(this.scale.width, this.scale.height);
+    const layout = createViewportLayout(this.scale.width, this.scale.height,this.preferences.textScale);
     camera.setViewport(layout.map.x, layout.map.y, layout.map.width, layout.map.height);
     if (preserveCamera) camera.centerOn(center.x, center.y);
     if (this.interaction.cameraMode === 'overview') this.configureCamera();
     this.uiCamera.setViewport(0, 0, layout.width, layout.height);
-    const fontSize = layout.compact ? 12 : 14;
+    const fontSize = Math.round((layout.compact ? 12 : 14)*this.preferences.textScale);
     for (const text of [this.banner, this.dialogue]) {
       text.setFontSize(fontSize).setWordWrapWidth(layout.hudWidth - (layout.compact ? 20 : 28));
     }
-    this.commandLegend.setWordWrapWidth(layout.width - 40);
+    this.commandLegend.setFontSize(Math.round(12*this.preferences.textScale)).setWordWrapWidth(layout.width - 40);
     this.banner.setMaxLines(layout.compact ? layout.width < 356 ? 2 : 3 : 0);
     this.dialogue.setMaxLines(layout.short ? 1 : 0);
     this.touchButtons.forEach(button => button.destroy());
@@ -898,14 +920,15 @@ class GameScene extends Phaser.Scene {
     this.refreshInspectionFocus();
     const compact = this.isCompact();
     const state = this.toSimulationState();
-    this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact,this.interaction.playback);
+    this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height,this.preferences.textScale).hudWidth, compact,this.interaction.playback,this.preferences.textScale);
     const compactInspection=compact&&this.interaction.mode==='inspect'&&this.interaction.focusedTile&&!this.interaction.titleOverlayVisible?createContextualInspection(state,this.interaction.focusedTile,this.interaction.inspectionSelection,this.currentUnlockedActions()):null;
     if(compact&&this.interaction.inspectionSelection&&!compactInspection&&!this.interaction.titleOverlayVisible){this.interaction.inspectionSelection=undefined;this.interaction.focusedTile=undefined;this.dungeon.focusGraphics.clear();}
-    const sketch=this.interaction.blueprint,barY=compact?(this.touchHelper?.y??(this.scale.height-88))-12:this.hud.y+this.hud.height-46,barWidth=compact?this.uiWidth()-20:this.hud.width-12,barX=compact?10:this.hud.x+6;
+    const sketch=this.interaction.blueprint,barY=compact?(this.touchHelper?.y??(this.scale.height-88))-12-(this.preferences.textScale>1?Math.ceil(44*this.preferences.textScale)-44:0):this.hud.y+this.hud.height-Math.ceil(48*this.preferences.textScale)+2,barWidth=compact?this.uiWidth()-20:this.hud.width-12,barX=compact?10:this.hud.x+6;
     if(sketch)this.mapActionBar?.render({title:`BLUEPRINT · ${sketch.mode.toUpperCase()} · ${sketch.commands.length}`,detail:'Preview only. Tap cells; choose REVIEW to pay.',primary:{id:'blueprint:review',label:'Review blueprint'},actions:[{id:'blueprint:tools',label:'BRUSH'},{id:'blueprint:cancel',label:'CANCEL'}]},barX,barY,barWidth,!this.interaction.titleOverlayVisible);
     else if(compactInspection)this.mapActionBar?.render({title:(this.interaction.historicalFocusNote?'HISTORICAL LOCATION':compactInspection.title)+` · ${compactInspection.point.row},${compactInspection.point.col}`+(compactInspection.occupants>1?` · ${compactInspection.occupants} here`:''),detail:`${this.interaction.historicalFocusNote??''} ${compactInspection.line}`.trim(),portrait:compactInspection.portrait,primary:{id:'inspect:details',label:'Expand inspection'},actions:[compactInspection.action]},barX,barY,barWidth,true);
+    else if(!this.interaction.titleOverlayVisible&&(this.flow?.repairBar()||this.flow?.firstBar()))this.mapActionBar?.render((this.flow.repairBar()??this.flow.firstBar())!,barX,barY,barWidth,true);
     else this.mapActionBar?.hide();
-    this.partyStrip?.render(state,this.currentMission(),compact?10:this.hud.x+6,compact?(this.touchHelper?.y??(this.scale.height-88))-12:this.hud.y+this.hud.height-46,compact?this.uiWidth()-20:this.hud.width-12,!this.interaction.titleOverlayVisible&&!sketch&&!compactInspection);
+    this.partyStrip?.render(state,this.currentMission(),barX,barY,barWidth,!this.interaction.titleOverlayVisible&&!sketch&&!compactInspection&&!this.flow?.repairBar()&&!this.flow?.firstBar());
     this.touchHelper?.setVisible(!this.interaction.titleOverlayVisible&&['game-over','run-won'].includes(state.phase));
     this.banner.setY(this.hud.y + this.hud.height + (compact ? 8 : 12));
     const bannerMessage = this.interaction.resetConfirmationPending ? createResetConfirmationPrompt({ compact })
@@ -932,22 +955,26 @@ class GameScene extends Phaser.Scene {
     this.dialogue.setFixedSize(0, 0).setText(dialogueLines.join('\n'));
     if (dialogueLines.length) this.dialogue.setFixedSize(0, Math.max(44, this.dialogue.height));
     this.dialogue.setVisible(dialogueLines.length > 0 && !this.interaction.titleOverlayVisible&&!this.isCompactSurvey());
+    this.worldTools?.plan.setFontSize(Math.round(11*this.preferences.textScale));this.worldTools?.view.setFontSize(Math.round(11*this.preferences.textScale));
     this.worldTools?.update(this.cameras.main,this.interaction,this.isoConfig(),createViewportLayout(this.scale.width,this.scale.height).sidebar?0:Math.max(this.banner.visible&&this.banner.text?this.banner.y+this.banner.height:0,this.dialogue.visible?this.dialogue.y+this.dialogue.height:0),this.state.heroes,{box:boxPoint(this.state),entries:boardForState(this.state).entries});
     for (const button of this.touchButtons) {
       const id = button.getData('controlId');
       const pending = id === 'wave' && this.interaction.waveStartConfirmationPending || id === 'reset' && this.interaction.resetConfirmationPending;
-      if(id==='wave'){const label=state.phase==='wave-active'?this.interaction.playback.paused?'RESUME':'PAUSE':state.phase==='run-won'||state.phase==='game-over'?'RESULTS':'WAVE';button.setText(label).setFontSize(label.length>5?10:12);}
+      if(id==='wave'){const label=state.phase==='wave-active'?this.interaction.playback.paused?'RESUME':'PAUSE':state.phase==='run-won'||state.phase==='game-over'?'RESULTS':'WAVE';button.setText(label).setFontSize(Math.round((label.length>5?10:12)*this.preferences.textScale));}
       button.setData('interfaceState', pending ? 'pending' : id==='wave'&&this.interaction.playback.paused ? 'selected' : button.getData('interfaceSelected') ? 'selected' : 'default');
     }
     this.banner.setData('interfaceState', this.interaction.waveStartConfirmationPending || this.interaction.resetConfirmationPending ? 'pending' : 'default');
     this.touchHelper?.setText(this.interaction.resetConfirmationPending ? 'CONFIRM RESET · Tap RESET again to discard this cellar.'
       : this.interaction.waveStartConfirmationPending ? 'CONFIRM WAVE · Tap WAVE again to welcome the visitors.' : this.interaction.playback.paused ? 'COMBAT PAUSED · Inspect or build, then tap RESUME. INFO → TIME sets the speed.' : this.touchHelper.getData('helperText'));
+    const docked=this.flow?.render(this.scale.width,this.scale.height,this.hud.y+this.hud.height,this.preferences.textScale);
+    if(docked){this.banner.setVisible(false);this.dialogue.setVisible(false);}
     this.interfaceChrome.render();
   }
 
   private toggleAudio() {
     cancelRunConfirmations(this.interaction);
     this.audioSettings = toggleAudioSettings(this.audioSettings);
+    this.preferences={...this.preferences,audio:this.audioSettings.enabled};this.preferenceStore.write(this.preferences);
     this.state.message = this.audioSettings.enabled
       ? this.isCompact() ? 'Audio on. INFO → MUTE silences cues.' : 'Audio on. Press M to mute cues.'
       : this.isCompact() ? 'Audio off. INFO → UNMUTE restores cues.' : 'Audio off. Press M to restore cues.';
@@ -956,6 +983,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private setMode(mode: Mode) {
+    this.flow?.clearRepair();
     this.interaction.cameraMode = 'manual';
     if (this.touchPointersDown() > 0) cancelTouchMapGesture(this.interaction.touchGesture);
     const unlockedActions = this.currentUnlockedActions();
@@ -994,7 +1022,7 @@ class GameScene extends Phaser.Scene {
     const tray = createMobileCommandTrayView({ mode: this.interaction.mode, activeCategory: this.interaction.activeTouchCategory, unlockedActions });
     const controls = createTouchControlView(this.interaction.mode, this.interaction.activeTouchCategory, unlockedActions);
     const actionCount = tray.actions.length;
-    const layout = createTouchTrayLayout(this.uiWidth(), this.scale.height, actionCount, tray.tabs.length);
+    const layout = createTouchTrayLayout(this.uiWidth(), this.scale.height, actionCount, tray.tabs.length,this.preferences.textScale);
     this.touchHelper = this.add.text(10, layout.helperY, tray.helper, {
       fontFamily: interfaceTheme.fonts.body,
       fontSize: '11px',
@@ -1016,7 +1044,7 @@ class GameScene extends Phaser.Scene {
       const button = this.add.text(bounds.x, bounds.y, label, {
         fontFamily: interfaceTheme.fonts.body,
         fontStyle: 'bold',
-        fontSize: control.label.length > 5 ? '10px' : '12px',
+        fontSize: `${Math.round((control.label.length > 5 ? 10 : 12)*this.preferences.textScale)}px`,
         color: interfaceTheme.colors.ink,
         padding: { x: 4, y: 12 },
         align: 'center',
@@ -1078,7 +1106,8 @@ class GameScene extends Phaser.Scene {
 
   private showTitleOverlay(action: TitleOverlayAction) {
     this.clearTitleOverlay();
-    const view = createTitleOverlayView({ phase: this.state.phase, started: action === 'reset', compact: this.isCompact(), missions: playableMissionDefinitions(), mission: this.currentMission(), state: this.state });
+    const saved=this.survivalStore.read();
+    const view = createTitleOverlayView({ phase: this.state.phase, started: action === 'reset', compact: this.isCompact(), missions: playableMissionDefinitions(), continuation:createContinuationCard(saved),savedStatus:saved.message,mission: this.currentMission(), state: this.state });
     this.interaction.titleOverlayAction = view.action;
     this.interaction.titleOverlayVisible = true;
     this.setBackgroundHudVisible(!view.suppressBackgroundHud);
@@ -1144,7 +1173,7 @@ class GameScene extends Phaser.Scene {
     const target=resolveRosterTarget(this.state,group,id);
     if(!target){this.showUnitRoster(group,'That unit has left the cellar. The roster has been refreshed.');return;}
     this.focusCellarTile(target.row,target.col);
-    this.interaction.inspectionSelection={group,id};
+    this.interaction.inspectionSelection={group,id};if(group==='defenders')this.flow?.inspected(id);
     this.cameras.main.setZoom(Math.max(this.cameras.main.zoom,this.isCompact()?1.1:1.3));
     const p=this.tileToScreen(target.row,target.col);this.cameras.main.centerOn(p.x,p.y-20);
     this.dungeon.refreshAnnotations();
@@ -1181,10 +1210,12 @@ class GameScene extends Phaser.Scene {
     this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='dismiss';this.presentModal(view);
   }
   private presentModal(view: ModalView) {
+    view=this.flow?.decorate(view,this.scale.width,this.scale.height)??view;
+    if(view.eyebrow!=='Placement guidance'){this.interaction.guidanceTiles=undefined;this.dungeon.guidanceGraphics.clear();}
     if(view.eyebrow!=='Construction blueprint'&&this.interaction.blueprint){this.interaction.blueprint=undefined;this.workflows?.clearQuotes();this.redrawTiles();}
     this.mapActionBar?.hide();
     this.partyStrip?.setVisible(false);
-    if(this.interaction.titleOverlayAction==='dismiss'&&['view','planning'].includes(view.kind??''))view=withPausedExit(view,this.state,this.interaction.playback.paused);
+    if(['dismiss','preferences'].includes(this.interaction.titleOverlayAction)&&['view','planning'].includes(view.kind??''))view=withPausedExit(view,this.state,this.interaction.playback.paused);
     const handle: ModalHandle = mountModal(document.getElementById('game')!, view,
       () => {
         this.synchronizeRunAt(performance.now(), true);
@@ -1197,6 +1228,20 @@ class GameScene extends Phaser.Scene {
       id => {
         this.synchronizeRunAt(performance.now(),true);
         if (this.titleOverlay !== handle) return;
+        this.handleInterfaceAction(id);
+      });
+    this.titleOverlay = handle;
+  }
+
+  private handleInterfaceAction(id:string) {
+    if(this.flow?.handle(id))return;
+    if(id==='preferences:open'){this.showPreferences();return;}
+    if(id==='preferences:apply'){
+      const text=Number((document.getElementById('preference-text') as HTMLSelectElement)?.value),motion=(document.getElementById('preference-motion') as HTMLSelectElement)?.value,audio=(document.getElementById('preference-audio') as HTMLSelectElement)?.value==='true';
+      if(![1,1.2,1.4].includes(text)||!['device','reduced','full'].includes(motion))return;
+      const next:PresentationSettings={textScale:text as PresentationSettings['textScale'],motion:motion as PresentationSettings['motion'],audio};const result=this.preferenceStore.write(next);this.applyPresentationPreferences(next);this.showPreferences(result.message);return;
+    }
+    if(id==='preferences:reset'){const result=this.preferenceStore.reset();this.applyPresentationPreferences(this.preferenceStore.read().settings);this.showPreferences(result.message);return;}
         if(this.workflows?.handle(id))return;
         if(id==='party:open'){this.showPartyDetails();return;}
         if(id==='preparation:wave'){this.clearTitleOverlay();this.requestStartWave();return;}
@@ -1217,7 +1262,7 @@ class GameScene extends Phaser.Scene {
         if(id==='roster:open'){this.showUnitRoster();return;}
         if(id==='guide:intruders'||id==='guide:defenders'){this.showRoleGuide(id==='guide:intruders'?'intruders':'defenders');return;}
         if(id==='motion:toggle') {
-          this.reducedMotion=!this.reducedMotion;
+          this.preferences={...this.preferences,motion:this.reducedMotion?'full':'reduced'};this.preferenceStore.write(this.preferences);this.applyPresentationPreferences(this.preferences);
           if(this.reducedMotion){if(this.interaction.cameraMode==='follow')this.interaction.cameraMode='manual';this.interaction.cameraFocusId=undefined;this.cameras.main.shakeEffect.reset();}
           this.entities.setReducedMotion(this.reducedMotion,this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);
           this.showCameraControls();return;
@@ -1293,9 +1338,14 @@ class GameScene extends Phaser.Scene {
           this.interaction.cameraFocusId='id' in target && typeof target.id === 'string' ? target.id : undefined;
         }
         this.updateHud();
-      });
-    this.titleOverlay = handle;
   }
+  private applyPresentationPreferences(settings:PresentationSettings) {
+    this.preferences={...settings};this.audioSettings={...this.audioSettings,enabled:settings.audio};this.reducedMotion=resolveReducedMotion(settings,this.deviceMotion.matches);
+    document.documentElement.style.setProperty('--ui-scale',String(settings.textScale));document.documentElement.style.setProperty('--map-row-height',`${Math.ceil(44*settings.textScale)}px`);
+    if(this.reducedMotion){if(this.interaction.cameraMode==='follow')this.interaction.cameraMode='manual';this.interaction.cameraFocusId=undefined;this.cameras.main.shakeEffect.reset();}
+    this.entities.setReducedMotion(this.reducedMotion,this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);this.relayoutViewport(true);
+  }
+  private showPreferences(message=this.preferenceStore.read().message) {if(this.interaction.titleOverlayAction!=='preferences')this.preferenceReturnSelector=this.titleOverlay!==undefined&&this.interaction.titleOverlayAction==='start';this.pauseForInspection();cancelRunConfirmations(this.interaction);this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='preferences';this.presentModal(createPreferenceView(this.preferences,message));}
 
   private startSelectedMission(missionId: string) {
     this.ensureAudioUnlocked();
@@ -1309,6 +1359,7 @@ class GameScene extends Phaser.Scene {
 
   private activateTitleOverlayAction() {
     this.ensureAudioUnlocked();
+    if(this.interaction.titleOverlayAction==='preferences'){if(this.preferenceReturnSelector)this.showTitleOverlay('start');else{this.clearTitleOverlay();this.redrawTiles();this.updateHud();}return;}
     if (this.interaction.titleOverlayAction==='upgrade-review') {this.showSurvivalChoice();return;}
     if (this.interaction.titleOverlayAction==='back-to-selector') {this.showIncidentSelector();return;}
     if (this.interaction.titleOverlayAction === 'reset') {
@@ -1374,7 +1425,7 @@ class GameScene extends Phaser.Scene {
   }
   private restoreSurvivalCheckpoint(text:string) {
     const restored=restoreCheckpoint(text);if(!restored.ok){this.showSavedRun(restored.message);return;}
-    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.clearWorkflowQuotes();this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
+    this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.flow?.reset();this.clearWorkflowQuotes();this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
     this.state={...restored.state,missionId:'rumor-economy',nextCreatureId:restored.nextCreatureId,message:'Checkpoint restored. Interrupted raids restart from preparation. Inspect the same offers and party before WAVE.'};
     this.runtimeClock=restored.clock;this.runtimeClock.lastUpdatedAtMs=performance.now();
     for(const c of this.state.creatures)this.entities.createCreaturePresentation(c.id,c.kind,c.row,c.col);
