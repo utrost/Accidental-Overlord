@@ -1,6 +1,6 @@
 # Current screenshot gallery
 
-Captured 2026-11-22 from clean application [`4041daf84f68e664f7ac6db22f430a7218fe41ea`](https://github.com/utrost/Accidental-Overlord/commit/4041daf84f68e664f7ac6db22f430a7218fe41ea), artifact `5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e`. Active local preview: `http://127.0.0.1:5194/overlord/`. [Validation](../playtest-notes/2026-11-22-final-eight.md), [image hashes/dimensions/provenance](2026-11-22-final-eight/screenshots.json).
+Captured 2026-11-22 from clean application [`4873c8da4da75f8009c35a0b8e59f14ae9e32ce4`](https://github.com/utrost/Accidental-Overlord/commit/4873c8da4da75f8009c35a0b8e59f14ae9e32ce4), artifact `b09b70b3f9e37a6ae3bb4c55f1df45a322b756257f063ad6386e0a07d2e00602`. Active local preview: `http://127.0.0.1:5194/overlord/`. [Validation](../playtest-notes/2026-11-22-final-eight.md), [image hashes/dimensions/provenance](2026-11-22-final-eight/screenshots.json).
 
 These **38 unedited full-frame Firefox screenshots** establish browser presentation and the explicit recorded checks. Viewports/touch are emulation, not physical-phone performance, comfort or human comprehension. Imported prior raids, partial encounters and one-HP graphics fixtures are not counted as newly completed gameplay.
 

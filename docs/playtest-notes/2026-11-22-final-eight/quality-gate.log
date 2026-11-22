@@ -1,0 +1,212 @@
+
+> accidental-overlord@0.1.0 check
+> npm run check:docs && npm run check:release && npm test && npm run build
+
+
+> accidental-overlord@0.1.0 check:docs
+> python3 scripts/check-markdown-links.py && python3 scripts/check-smoke-checklist.py
+
+Markdown links OK
+Current documentation/checklist structure OK; historical prose is not a gate
+
+> accidental-overlord@0.1.0 check:release
+> python3 -m unittest discover -s scripts -p 'test_release.py'
+
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.142s
+
+OK
+
+> accidental-overlord@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /home/uwe/Developer/Accidental-Overlord
+
+ ✓ src/simulation/cellarCheckpointExtensions.test.ts (12 tests) 147ms
+ ✓ src/phaser/playbackClock.test.ts (4 tests) 214ms
+ ✓ src/simulation/supplyStrategies.test.ts (1 test) 241ms
+ ✓ src/simulation/finalMechanics.test.ts (7 tests) 423ms
+   ✓ authored chunk assembly > produces deterministic validated variety and an exact round-trip board  401ms
+ ✓ src/simulation/chapterMissionContracts.test.ts (16 tests) 635ms
+   ✓ playable mission behavior contracts > 'hold-20' previews the same party the scheduler actually spawns at every wave and pressure boundary  314ms
+ ✓ src/simulation/survivalCheckpoint.test.ts (14 tests) 177ms
+ ✓ src/simulation/runtime.test.ts (9 tests) 146ms
+ ✓ src/simulation/survivalRun.test.ts (7 tests) 198ms
+ ✓ src/simulation/playtestHarness.test.ts (5 tests) 132ms
+ ✓ src/simulation/roomGroupConsistency.test.ts (14 tests) 102ms
+ ✓ src/simulation/deliveryIncident.test.ts (9 tests) 94ms
+ ✓ src/simulation/dogfoodScenarios.test.ts (3 tests) 140ms
+ ✓ src/simulation/routeSafety.test.ts (11 tests) 74ms
+ ✓ src/phaser/cellarWorkflows.test.ts (4 tests) 87ms
+ ✓ src/persistence/survivalStore.test.ts (6 tests) 102ms
+ ✓ src/simulation/survivalContracts.test.ts (9 tests) 99ms
+ ✓ src/ui/improvementViews.test.ts (8 tests) 124ms
+ ✓ src/phaser/dungeonFraming.test.ts (20 tests) 97ms
+ ✓ src/ui/missionGuidance.test.ts (9 tests) 97ms
+ ✓ src/simulation/cellarProjects.test.ts (4 tests) 109ms
+ ✓ src/simulation/cellarExpansion.test.ts (7 tests) 102ms
+ ✓ src/simulation/p2Gameplay.test.ts (7 tests) 78ms
+ ✓ src/simulation/survivalSpecializations.test.ts (6 tests) 61ms
+ ✓ src/simulation/preparationUndo.test.ts (3 tests) 85ms
+ ✓ src/simulation/villagePressure.test.ts (9 tests) 65ms
+ ✓ src/simulation/battleReport.test.ts (3 tests) 65ms
+ ✓ src/simulation/maintenance.test.ts (8 tests) 73ms
+ ✓ src/simulation/constructionBlueprint.test.ts (3 tests) 84ms
+ ✓ src/simulation/updateSimulation.test.ts (43 tests) 54ms
+ ✓ src/simulation/inputTiming.test.ts (2 tests) 62ms
+ ✓ src/simulation/overlayCompatibility.test.ts (8 tests) 53ms
+ ✓ src/ui/optionalRunViews.test.ts (7 tests) 67ms
+ ✓ src/ui/cellarHudView.test.ts (6 tests) 44ms
+ ✓ src/ui/unitRosterView.test.ts (4 tests) 42ms
+ ✓ src/simulation/survivalRecipes.test.ts (6 tests) 3848ms
+   ✓ legal Rumor Economy seed pack > supports three distinct maintained approaches and an unprotected loss on every seed  1900ms
+   ✓ legal Rumor Economy seed pack > matches supported-defenders outcomes and events at 30, 60, 120 FPS and long frames  521ms
+   ✓ legal Rumor Economy seed pack > matches trap-investment outcomes and events at 30, 60, 120 FPS and long frames  522ms
+   ✓ legal Rumor Economy seed pack > matches guard-investment outcomes and events at 30, 60, 120 FPS and long frames  517ms
+ ✓ src/ui/roleGuideView.test.ts (6 tests) 41ms
+ ✓ src/ui/upgradeImpactView.test.ts (4 tests) 37ms
+ ✓ src/simulation/worldEvents.test.ts (4 tests) 51ms
+ ✓ src/simulation/defenderManagement.test.ts (3 tests) 44ms
+ ✓ src/simulation/scenarios.test.ts (7 tests) 43ms
+ ✓ src/simulation/supplyPlans.test.ts (5 tests) 47ms
+ ✓ src/ui/hudView.test.ts (12 tests) 38ms
+ ✓ src/ui/contextualInspection.test.ts (4 tests) 35ms
+ ✓ src/simulation/fungusTender.test.ts (4 tests) 35ms
+ ✓ src/ui/cellarCharacters.test.ts (3 tests) 36ms
+ ✓ src/phaser/cellarTerrainPlan.test.ts (3 tests) 44ms
+ ✓ src/ui/survivalView.test.ts (4 tests) 36ms
+ ✓ src/simulation/effectiveRules.test.ts (4 tests) 39ms
+ ✓ src/simulation/missions.test.ts (22 tests) 43ms
+ ✓ src/ui/ruralPersonality.test.ts (3 tests) 24ms
+ ✓ src/simulation/commandSequences.test.ts (8 tests) 4976ms
+   ✓ deterministic legal command sequences > 'root-cellar-allegedly' preserves ownership, resources, overlay and route invariants across mixed commands and waves  904ms
+   ✓ deterministic legal command sequences > 'visible-wealth-was-a-mistake' preserves ownership, resources, overlay and route invariants across mixed commands and waves  566ms
+   ✓ deterministic legal command sequences > 'suspicious-floor-technology' preserves ownership, resources, overlay and route invariants across mixed commands and waves  652ms
+   ✓ deterministic legal command sequences > 'municipal-dungeon-rating' preserves ownership, resources, overlay and route invariants across mixed commands and waves  533ms
+   ✓ deterministic legal command sequences > 'door-with-aspirations' preserves ownership, resources, overlay and route invariants across mixed commands and waves  603ms
+   ✓ deterministic legal command sequences > 'known-nuisance' preserves ownership, resources, overlay and route invariants across mixed commands and waves  567ms
+   ✓ deterministic legal command sequences > 'hold-20' preserves ownership, resources, overlay and route invariants across mixed commands and waves  611ms
+   ✓ deterministic legal command sequences > 'special-delivery' preserves ownership, resources, overlay and route invariants across mixed commands and waves  536ms
+ ✓ src/simulation/newMechanicsRuntime.test.ts (5 tests) 5001ms
+   ✓ module runtime and paid recovery > reproduces legal paid module policies at 30/60/120 FPS, long frames and checkpoint recovery  4069ms
+   ✓ demonstrates a legally staged Shieldbearer flank against a frontal control with identical resources and preserved health  861ms
+ ✓ src/simulation/graphicsBenchmark.test.ts (2 tests) 25ms
+ ✓ src/ui/constructionView.test.ts (1 test) 27ms
+ ✓ src/ui/playerFlow.test.ts (12 tests) 50ms
+ ✓ src/simulation/playtestReport.test.ts (10 tests) 3708ms
+   ✓ legal player balance replays > matches complete mission and challenge outcomes at 30 FPS  770ms
+   ✓ legal player balance replays > matches complete mission and challenge outcomes at 60 FPS  769ms
+   ✓ legal player balance replays > matches complete mission and challenge outcomes at 120 FPS  710ms
+   ✓ legal player balance replays > keeps recipe outcomes stable with 3.07-second preparation waits  717ms
+   ✓ legal player balance replays > keeps recipe outcomes stable with 3.3-second preparation waits  713ms
+ ✓ src/gameLogic.test.ts (37 tests) 30ms
+ ✓ src/ui/objectivesView.test.ts (3 tests) 28ms
+ ✓ src/simulation/monsterAttraction.test.ts (10 tests) 28ms
+ ✓ src/simulation/territorialSupport.test.ts (5 tests) 29ms
+ ✓ src/ui/prepRiskView.test.ts (15 tests) 42ms
+ ✓ src/simulation/commands.test.ts (15 tests) 22ms
+ ✓ src/ui/battleReportView.test.ts (4 tests) 30ms
+ ✓ src/ui/postWaveDialogueView.test.ts (5 tests) 26ms
+ ✓ src/simulation/board.test.ts (4 tests) 19ms
+ ✓ src/phaser/sceneState.test.ts (5 tests) 21ms
+ ✓ src/ui/playerPlacementCommand.test.ts (5 tests) 22ms
+ ✓ src/simulation/blockedCreatureMovement.test.ts (3 tests) 39ms
+ ✓ src/simulation/extendedSurvival.test.ts (3 tests) 24ms
+ ✓ src/ui/missionEnding.test.ts (16 tests) 17ms
+ ✓ src/simulation/placement.test.ts (14 tests) 19ms
+ ✓ src/simulation/rumorPressure.test.ts (11 tests) 14ms
+ ✓ src/phaser/mapAnnotations.test.ts (2 tests) 25ms
+ ✓ src/ui/tacticalView.test.ts (3 tests) 23ms
+ ✓ src/simulation/entityRules.test.ts (8 tests) 21ms
+ ✓ src/ui/touchTrayLayout.test.ts (5 tests) 21ms
+ ✓ src/simulation/battleTimeline.test.ts (3 tests) 20ms
+ ✓ src/ui/selectedTileActionsView.test.ts (7 tests) 42ms
+ ✓ src/ui/wavePreviewView.test.ts (5 tests) 26ms
+ ✓ src/simulation/objectives.test.ts (11 tests) 24ms
+ ✓ src/ui/guardZoneView.test.ts (11 tests) 21ms
+ ✓ src/phaser/sceneMissionWiring.test.ts (4 tests) 43ms
+ ✓ src/ui/tileFocusView.test.ts (11 tests) 32ms
+ ✓ src/ui/titleView.test.ts (9 tests) 29ms
+ ✓ src/ui/preparationPlan.test.ts (2 tests) 22ms
+ ✓ src/phaser/tileOverlayRenderer.test.ts (3 tests) 35ms
+ ✓ src/ui/placementAffordanceView.test.ts (9 tests) 26ms
+ ✓ src/ui/defenseGuidanceView.test.ts (13 tests) 10ms
+ ✓ src/ui/tutorialView.test.ts (17 tests) 21ms
+ ✓ src/ui/entityInspectionView.test.ts (5 tests) 14ms
+ ✓ src/ui/modeView.test.ts (8 tests) 10ms
+ ✓ src/ui/viewportLayout.test.ts (5 tests) 6ms
+ ✓ src/simulation/abilityTuning.test.ts (2 tests) 19ms
+ ✓ src/ui/mechanicIntroView.test.ts (5 tests) 10ms
+ ✓ src/ui/finalPresentation.test.ts (3 tests) 11ms
+ ✓ src/ui/challengeMilestoneView.test.ts (6 tests) 10ms
+ ✓ src/simulation/roomGroups.test.ts (5 tests) 11ms
+ ✓ src/ui/microTutorialView.test.ts (9 tests) 16ms
+ ✓ src/phaser/spriteRegistry.test.ts (3 tests) 4ms
+ ✓ src/phaser/roomComposition.test.ts (2 tests) 11ms
+ ✓ src/ui/lairBedView.test.ts (4 tests) 8ms
+ ✓ src/content/registry.test.ts (4 tests) 9ms
+ ✓ src/ui/mobileCommandTrayView.test.ts (4 tests) 8ms
+ ✓ src/phaser/audioPresenter.test.ts (3 tests) 11ms
+ ✓ src/simulation/attackAttribution.test.ts (1 test) 5ms
+ ✓ src/iso/coordinates.test.ts (3 tests) 6ms
+ ✓ src/simulation/corridorRules.test.ts (2 tests) 5ms
+ ✓ src/ui/runEndingView.test.ts (3 tests) 7ms
+ ✓ src/phaser/cameraFocus.test.ts (2 tests) 5ms
+ ✓ src/simulation/holdTwentyChallenge.test.ts (3 tests) 10ms
+ ✓ src/simulation/tutorialWavePlan.test.ts (3 tests) 7ms
+ ✓ src/phaser/inputController.test.ts (3 tests) 6ms
+ ✓ src/ui/roomIdentityView.test.ts (3 tests) 9ms
+ ✓ src/phaser/entityPresentation.test.ts (3 tests) 8ms
+ ✓ src/simulation/fiveWaveContract.test.ts (2 tests) 6ms
+ ✓ src/ui/touchMapGesture.test.ts (5 tests) 7ms
+ ✓ src/simulation/pathfinding.test.ts (3 tests) 5ms
+ ✓ src/ui/entityHitTesting.test.ts (3 tests) 6ms
+ ✓ src/ui/audioSettingsView.test.ts (2 tests) 7ms
+ ✓ src/ui/trapView.test.ts (1 test) 5ms
+ ✓ src/ui/runInteraction.test.ts (2 tests) 6ms
+ ✓ src/content/balance.test.ts (2 tests) 6ms
+ ✓ src/ui/heroIntentView.test.ts (8 tests) 12ms
+ ✓ src/phaser/cueMixer.test.ts (2 tests) 4ms
+ ✓ src/ui/inputProtection.test.ts (2 tests) 3ms
+ ✓ src/simulation/events.test.ts (3 tests) 5ms
+ ✓ src/ui/bannerView.test.ts (2 tests) 3ms
+ ✓ src/phaser/cameraViewport.test.ts (3 tests) 4ms
+ ✓ src/phaser/assetPaths.test.ts (2 tests) 4ms
+ ✓ src/ui/resetConfirmationView.test.ts (3 tests) 3ms
+ ✓ src/ui/waveConfirmationView.test.ts (3 tests) 4ms
+ ✓ src/simulation/extendedRecipes.test.ts (5 tests) 13553ms
+   ✓ legal extended survival and role counterplay > continues, adapts, retires and restores the same subsequent transcript  4015ms
+   ✓ legal extended survival and role counterplay > gives useful Goose control on a defended route with a legal distant-post comparison  743ms
+   ✓ legal extended survival and role counterplay > makes early Priest interception prevent healing instead of granting another stat bonus  525ms
+   ✓ legal extended survival and role counterplay > matches two-entry parties, support and events at 30/60/120 FPS and long frames  8200ms
+ ✓ src/simulation/cellarChoiceRecipes.test.ts (3 tests) 14478ms
+   ✓ legal optional-cellar choice policies > steers both threat directions through paid player actions while a no-choice control keeps the same early parties  5878ms
+   ✓ legal optional-cellar choice policies > finishes three costly projects legally while the reserve control retains its stores and can keep defending  4125ms
+   ✓ legal optional-cellar choice policies > matches paid choice transcripts at 30/60/120 FPS, long frames and every-third-raid restoration  4473ms
+
+ Test Files  133 passed (133)
+      Tests  848 passed (848)
+   Start at  15:57:10
+   Duration  15.12s (transform 3.33s, setup 0ms, collect 18.09s, tests 51.81s, environment 32ms, prepare 11.66s)
+
+
+> accidental-overlord@0.1.0 build
+> tsc && vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 170 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/version.json                   0.12 kB │ gzip:   0.13 kB
+dist/index.html                     0.51 kB │ gzip:   0.33 kB
+dist/assets/index-CIElE6q0.css     14.45 kB │ gzip:   3.41 kB
+dist/assets/index-CqWXZmXy.js   1,641.19 kB │ gzip: 470.74 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.57s

@@ -51,7 +51,8 @@ def main():
     button(name)
    else:b.key({'dig':'d','lair':'l','treasury':'t','rat':'r','fungus':'u','goose':'j','inspect':'i','guard':'g','trap':'s','seal':'v','door':'b'}[name]);step()
   def point(row,col,inspect=False):
-   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(1.1).centerOn(p.x,p.y)',row,col);step()
+   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.setZoom(arguments[2]).centerOn(p.x,p.y)',row,col,1.8 if inspect else 1.1);step()
+   if inspect:time.sleep(.22);step()
    v=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
    zoom=b.js('return s.cameras.main.zoom')
    # Floor corners remain reachable when a foreground painted body covers its center.

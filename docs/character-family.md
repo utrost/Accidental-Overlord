@@ -1,6 +1,6 @@
 # Illustrated character family
 
-Implementation of [#42](https://github.com/utrost/Accidental-Overlord/issues/42), following the [playable cellar benchmark](illustrated-cellar-benchmark.md). The original six roles use transparent painted sprites in the same warm storybook family. That original visual pass did not change simulation content or costs. Optional Rumor Economy subsequently adds Fungus Tender, Angry Goose and Priest, with separately documented [rules](rumor-economy.md), [provenance](art-sources/README.md) and [current validation](playtest-notes/2026-11-18-extended-cellar.md); the shared sheet now shows ten roles, including the later Shieldbearer.
+Implementation of [#42](https://github.com/utrost/Accidental-Overlord/issues/42), following the [playable cellar benchmark](illustrated-cellar-benchmark.md). The original six roles use transparent painted sprites in the same warm storybook family. That original visual pass did not change simulation content or costs. Optional Rumor Economy subsequently adds Fungus Tender, Angry Goose and Priest, with separately documented [rules](rumor-economy.md), [provenance](art-sources/README.md) and [original optional-role validation](playtest-notes/2026-11-18-extended-cellar.md); the shared sheet now shows ten roles, including the later Shieldbearer.
 
 ## Size and role cues
 
@@ -23,7 +23,7 @@ The [shared frame manifest](../src/phaser/storybookAssets.json) owns display fra
 
 `EntityRenderer` owns image creation, movement, labels, HP and effects; the UI camera ignores world sprites. Existing isometric depth conventions and transient effect limits remain. Images reuse a shared texture per kind. Hero label anchors move to −65 and HP to −57 world pixels, clear of the Scout's feather and Inspector's hat; Rat/Goblin bars also sit above their bodies. Initial framing reserves 76 pixels above the highest floor for these labels. Visible body height informs inspection, with the existing 44-screen-pixel minimum on touch. When occupants coincide, one body may cover another; tile inspection lists every occupant and HP/intent at that tile.
 
-No new persistent selection glow, attack flash, animation time or simulation state is introduced. Reduced motion retains the existing behavior. The old vector drawings remain explicit missing-texture fallbacks. Resets destroy image instances, bars, labels, effects and tweens while retaining shared game textures. The original six-role pass used seven textures including the Box; the current ten-role family uses eleven.
+The original six-role pass introduced no persistent selection glow, attack flash, animation time or simulation state. Reduced motion retains the existing behavior. The old vector drawings remain explicit missing-texture fallbacks. Resets destroy image instances, bars, labels, effects and tweens while retaining shared game textures. The original six-role pass used seven textures including the Box; the current ten-role family uses eleven.
 
 ## Sources and exports
 
@@ -55,6 +55,6 @@ Keep equipment inside the full frame; use anchor-aligned sibling frames in a fut
 
 ## Optional mode — reviewed 2026-11-20
 
-[Rumor Economy](rumor-economy.md) implements standard twelve-raid play, three short contracts (12/15/18), nine upgrade tradeoffs, finite Fungus/Goose support and Priest healing, authored expansion and announced events. Standard success offers ordinary or Restless continuation up to 240 raids with explicit retirement. Versioned local preparation checkpoints support resume/export/import; interrupted combat returns to preparation. Chapter 1 and Hold 20 remain save-free. Procedural maps, later chapters and permanent campaign progression remain future design. See the [current state](current-prototype.md) and [active roadmap](roadmap.md).
+[Rumor Economy](rumor-economy.md) implements standard twelve-raid play, three short contracts (12/15/18), nine upgrade tradeoffs, finite Fungus/Goose support and Priest healing, authored expansion and announced events. Standard success offers ordinary or Restless continuation up to 240 raids with explicit retirement. Versioned local preparation checkpoints support resume/export/import; interrupted combat returns to preparation. Chapter 1 and Hold 20 remain save-free. Unbounded procedural worlds, later chapters and permanent campaign progression remain future design. See the [current state](current-prototype.md) and [active roadmap](roadmap.md).
 
 The [final-eight pass](final-eight-improvements.md) adds a generated Shieldbearer with a broad rectangular pavise, teal intruder clothing and a live code-drawn direction marker. [Original and prompt](art-sources/shieldbearer-prompt.json) join the same uncropped export pipeline. Idle bedding/spoon/clipboard routines and crossed shield/sack/paper defeat props are authored TypeScript graphics, with no additional textures. They remain cosmetic and bounded; reduced motion suppresses routines and uses static crossed remnants.

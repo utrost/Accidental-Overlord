@@ -1,6 +1,6 @@
 # Playtest Balance Report
 
-Generated: 2026-11-22 · Source revision: 4041daf84f68e664f7ac6db22f430a7218fe41ea
+Generated: 2026-11-22 · Source revision: 4873c8da4da75f8009c35a0b8e59f14ae9e32ce4
 
 Evidence: **player-replay**. All runs start from the selected mission’s normal resources, map, and wave 1. Every command uses the same unlock and placement gates as player input. No resources, HP, wave numbers, or trap states are injected.
 

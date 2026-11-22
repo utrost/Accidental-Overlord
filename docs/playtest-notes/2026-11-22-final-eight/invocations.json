@@ -1,0 +1,27 @@
+{
+  "applicationRevision": "4873c8da4da75f8009c35a0b8e59f14ae9e32ce4",
+  "candidateUrl": "http://127.0.0.1:5214/overlord/",
+  "webdriverEndpoints": "4450\u20134453; the report packs record their source identity and flags. Each browser uses its own profile.",
+  "commands": [
+    "npm run check",
+    "node scripts/export-storybook.mjs --check",
+    "npm run build",
+    "python3 scripts/release.py prepare --dist dist --output .tmp/releases/final-eight-reviewed",
+    "python3 scripts/release.py verify --artifact .tmp/releases/final-eight-reviewed --url http://127.0.0.1:5194/overlord/ --require-cache-policy",
+    "npm run playtest:report -- .tmp/final-eight/pure/campaign.md --json .tmp/final-eight/pure/campaign.json",
+    "node scripts/generate-final-improvements-report.mjs .tmp/final-eight/pure/final.json",
+    "node scripts/generate-map-variety-report.mjs .tmp/final-eight/pure/maps.json",
+    "node scripts/generate-cellar-decisions-report.mjs choices .tmp/final-eight/pure/choices.json",
+    "node scripts/generate-cellar-decisions-report.mjs contracts .tmp/final-eight/pure/contracts.json",
+    "node scripts/generate-cellar-decisions-report.mjs styles .tmp/final-eight/pure/styles.json",
+    "node scripts/generate-cellar-decisions-report.mjs playback .tmp/final-eight/pure/playback.json",
+    "python3 scripts/browser-smoke.py --app-url http://127.0.0.1:5214/overlord/ --replay-file .tmp/final-eight/pure/campaign.json --all-recipes --touch-input --battle-speed 2 --pause-every 3 --output .tmp/final-eight/native/campaign-normal",
+    "python3 scripts/browser-smoke.py --app-url http://127.0.0.1:5214/overlord/ --replay-file .tmp/final-eight/pure/campaign.json --all-recipes --touch-input --reduced-motion --output .tmp/final-eight/native/campaign-reduced",
+    "python3 scripts/verify-content-upgrade.py --old-artifact .tmp/releases/player-flow-complete --new-artifact .tmp/releases/final-eight-reviewed --old-content rumor-economy-v4 --new-content rumor-economy-v5 --site-root .tmp/local-site --app-url http://127.0.0.1:5194/overlord/ --output .tmp/final-eight/release-warm"
+  ],
+  "advancedNative": "capture-extended-proof.py with --battle-speed 2 --pause-every 3 --recover-every 3; terminal module/choice/contract packs also use --restore-results. Contract partitions and flattened module/formation inputs are retained beside canonical pure packs.",
+  "featureNative": "capture-final-eight.py, capture-player-flow.py, capture-motion-choice.py and capture-tactical-controls.py --guide in both motion settings; documentation, guide closeups, workshop and explicitly labeled comic fixtures use their matching capture scripts.",
+  "runnerRevision": "Evidence commit includes the final runner changes; later docs/helper changes leave the application src/public trees unchanged.",
+  "independentRebuild": "Detached /tmp/overlord-final-eight-repro at the application revision, separate dist and prepared release; manifest compared exactly before removing the owned worktree.",
+  "limits": "Clock/camera control only in legal replays; imported history and injected graphics/storage diagnostics are labeled and excluded from completed gameplay."
+}

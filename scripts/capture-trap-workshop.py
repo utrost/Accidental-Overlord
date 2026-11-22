@@ -17,6 +17,8 @@ try:
  for c in [2,3,4]:tile(c)
  for c,module in [(3,'spring'),(4,'alarm')]:
   key('i');tile(c);dom('[data-action-id="inspect:details"]');dom(f'[data-action-id="module:review:0:{c}:{module}"]');dom('[data-action-id="module:confirm"]');dom('.game-modal button')
+ # Native clean-map view reveals state-art silhouettes without role-route glyphs.
+ key('f');dom('[data-action-id="show-routes"]');dom('[data-action-id="tactical:off"]');dom('.game-modal button')
  assert b.js('return s.state.resources.materials')==8
  before=b.js('return JSON.stringify(s.state.resources)');key('i');tile(4);capture('trap-modules-phone.png','Three real paid armed traps: baseline spikes, spring coil and alarm bell. No combat or fixture.')
  b.js('s.game.loop.wake()');b.frame();b.js('document.querySelector("#app").style.cssText="width:1440px;height:900px;border:0"');b.frame(frame);smoke.wait_for(lambda:b.js('return s.scale.width===1440'));b.js('s.game.loop.sleep();s.runtimeClock.lastUpdatedAtMs=artTime');capture('trap-modules-desktop.png','Same three legally fitted armed modules at desktop encounter zoom')

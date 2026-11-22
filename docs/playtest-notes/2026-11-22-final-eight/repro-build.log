@@ -10,10 +10,10 @@ computing gzip size...
 dist/version.json                   0.12 kB │ gzip:   0.13 kB
 dist/index.html                     0.51 kB │ gzip:   0.32 kB
 dist/assets/index-CIElE6q0.css     14.45 kB │ gzip:   3.41 kB
-dist/assets/index-BQ5WdQ08.js   1,641.16 kB │ gzip: 470.72 kB
+dist/assets/index-CT2iheIh.js   1,641.17 kB │ gzip: 470.73 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 5.01s
+✓ built in 4.98s

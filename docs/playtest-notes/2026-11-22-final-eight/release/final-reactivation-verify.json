@@ -1,18 +1,18 @@
 {
-  "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
+  "revision": "4873c8da4da75f8009c35a0b8e59f14ae9e32ce4",
   "dirty": false,
-  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "artifactId": "b09b70b3f9e37a6ae3bb4c55f1df45a322b756257f063ad6386e0a07d2e00602",
   "verified": [
     {
       "path": "version.json",
       "cacheBusted": false,
-      "sha256": "3f814afc832c9bbd8db3fcc421cce4e9d1db43bbbe10c1c6bdbdcb68295c344c",
+      "sha256": "339f624d50204b5debce6d4b2ee0ce82c26075ba72f5232328408d49695318a8",
       "cacheControl": "no-store"
     },
     {
       "path": "index.html",
       "cacheBusted": false,
-      "sha256": "0d14a20a0cafe0cb57a519b5fc6a701913593ed0a1d696e5ada7dc4005f149d6",
+      "sha256": "810e87d2b0d4f99522dd19309c0b32e57b4ae8fbb30ef17a009824f8a215225c",
       "cacheControl": "no-store"
     },
     {
@@ -34,15 +34,15 @@
       "cacheControl": "no-store"
     },
     {
-      "path": "assets/index-BQ5WdQ08.js",
-      "cacheBusted": false,
-      "sha256": "59a88ba4d21dc643e220b52a84abf37e5371b76afe5298e21fc78166d324e16e",
-      "cacheControl": "public, max-age=31536000, immutable"
-    },
-    {
       "path": "assets/index-CIElE6q0.css",
       "cacheBusted": false,
       "sha256": "9c9796ca7e8dcdad6388905fb9ca45f1448112477b0e107b9c93cabd03d9a817",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-CT2iheIh.js",
+      "cacheBusted": false,
+      "sha256": "d3242d7364ec97b79ab0e45b6734f71fb90ad5b904a3593f8d34a000644b5cc1",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
@@ -174,19 +174,19 @@
     {
       "path": "release-manifest.json",
       "cacheBusted": false,
-      "sha256": "f34ab43d768c23375dad4285056eb4d6289361f3833f720c338d2d11153198ac",
+      "sha256": "6048fb392876fa0aa273f2f9c368e953f2d0c737de30a584bd789ff92cf7b0ae",
       "cacheControl": "no-store"
     },
     {
       "path": "version.json",
       "cacheBusted": true,
-      "sha256": "3f814afc832c9bbd8db3fcc421cce4e9d1db43bbbe10c1c6bdbdcb68295c344c",
+      "sha256": "339f624d50204b5debce6d4b2ee0ce82c26075ba72f5232328408d49695318a8",
       "cacheControl": "no-store"
     },
     {
       "path": "index.html",
       "cacheBusted": true,
-      "sha256": "0d14a20a0cafe0cb57a519b5fc6a701913593ed0a1d696e5ada7dc4005f149d6",
+      "sha256": "810e87d2b0d4f99522dd19309c0b32e57b4ae8fbb30ef17a009824f8a215225c",
       "cacheControl": "no-store"
     },
     {
@@ -208,15 +208,15 @@
       "cacheControl": "no-store"
     },
     {
-      "path": "assets/index-BQ5WdQ08.js",
-      "cacheBusted": true,
-      "sha256": "59a88ba4d21dc643e220b52a84abf37e5371b76afe5298e21fc78166d324e16e",
-      "cacheControl": "public, max-age=31536000, immutable"
-    },
-    {
       "path": "assets/index-CIElE6q0.css",
       "cacheBusted": true,
       "sha256": "9c9796ca7e8dcdad6388905fb9ca45f1448112477b0e107b9c93cabd03d9a817",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-CT2iheIh.js",
+      "cacheBusted": true,
+      "sha256": "d3242d7364ec97b79ab0e45b6734f71fb90ad5b904a3593f8d34a000644b5cc1",
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
@@ -348,7 +348,7 @@
     {
       "path": "release-manifest.json",
       "cacheBusted": true,
-      "sha256": "f34ab43d768c23375dad4285056eb4d6289361f3833f720c338d2d11153198ac",
+      "sha256": "6048fb392876fa0aa273f2f9c368e953f2d0c737de30a584bd789ff92cf7b0ae",
       "cacheControl": "no-store"
     }
   ]

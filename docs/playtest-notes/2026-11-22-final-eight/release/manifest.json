@@ -1,16 +1,16 @@
 {
-  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "artifactId": "b09b70b3f9e37a6ae3bb4c55f1df45a322b756257f063ad6386e0a07d2e00602",
   "build": {
     "dirty": false,
-    "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
-    "sourceDate": "2026-11-22T14:16:19.000Z"
+    "revision": "4873c8da4da75f8009c35a0b8e59f14ae9e32ce4",
+    "sourceDate": "2026-11-22T14:42:14.000Z"
   },
   "files": {
     "art/character-frames.json": "2ae2a8fb7e04ccac436150c2a545b9d656e6d0012d2871c2b6acfcfde00c95f0",
     "art/characters.html": "4702ddd55bbec8842d23548001578e620c5abb2ac9f1c846cbc132da16489f11",
     "art/reference.html": "9ed240f6d02757f51d169bdc4509590e53b8aa9103a4c324392fe8a82c8bbb23",
-    "assets/index-BQ5WdQ08.js": "59a88ba4d21dc643e220b52a84abf37e5371b76afe5298e21fc78166d324e16e",
     "assets/index-CIElE6q0.css": "9c9796ca7e8dcdad6388905fb9ca45f1448112477b0e107b9c93cabd03d9a817",
+    "assets/index-CT2iheIh.js": "d3242d7364ec97b79ab0e45b6734f71fb90ad5b904a3593f8d34a000644b5cc1",
     "assets/milestones/paperwork-v1.webp": "b909302a64e9cef75b7632f9ff85913a9e8dc2c88656888b35d8114c1be31f7b",
     "assets/milestones/repairs-v1.webp": "61353054b62e3364d1c5c1a834b0795504b779aa59000ff1849f77c8a0b07e92",
     "assets/milestones/turnips-v1.webp": "c1bee23369411a0642579df0ffd74b3f44cabdc37e30bd2eda17648b4d3a6227",
@@ -32,8 +32,8 @@
     "assets/storybook/shieldbearer-game-v1.png": "80cf8ace4615fb73f3dd9a28dc50f1bd2fb2e6dcffc08f2ba5fc8db66ab8d9d9",
     "assets/storybook/thief-game-v1.png": "d37c337ede698e768a6ab3c8d875747481852b952e4746d17cfa11e0a3eab301",
     "assets/storybook/turnip-crate-game-v1.png": "79291d52f4540d4202fc1a45a08bf990f635c69396815d61d19f0ab161f8e492",
-    "index.html": "0d14a20a0cafe0cb57a519b5fc6a701913593ed0a1d696e5ada7dc4005f149d6",
-    "version.json": "3f814afc832c9bbd8db3fcc421cce4e9d1db43bbbe10c1c6bdbdcb68295c344c"
+    "index.html": "810e87d2b0d4f99522dd19309c0b32e57b4ae8fbb30ef17a009824f8a215225c",
+    "version.json": "339f624d50204b5debce6d4b2ee0ce82c26075ba72f5232328408d49695318a8"
   },
   "schema": 1
 }

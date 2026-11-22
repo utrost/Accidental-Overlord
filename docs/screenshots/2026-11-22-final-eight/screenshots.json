@@ -1,6 +1,6 @@
 {
-  "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
-  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "revision": "4873c8da4da75f8009c35a0b8e59f14ae9e32ce4",
+  "artifactId": "b09b70b3f9e37a6ae3bb4c55f1df45a322b756257f063ad6386e0a07d2e00602",
   "capturedOn": "2026-11-22",
   "method": "Unedited full-frame Firefox screenshots at exact emulated CSS dimensions. Native controls, imported legal histories and explicit presentation fixtures are labeled. No physical phone or human evidence.",
   "screenshots": [
@@ -40,8 +40,8 @@
         1440,
         900
       ],
-      "bytes": 215179,
-      "sha256": "92c32c48062558bba38fcd62426c7e283d5e38dce2fbe2ce485371211f4ef50e"
+      "bytes": 215493,
+      "sha256": "3b29748948598f86bc3c525a791d23299f9b3569cca1adc0f39a22037089fbb1"
     },
     {
       "path": "known-nuisance-phone.png",
@@ -53,8 +53,8 @@
         390,
         844
       ],
-      "bytes": 95814,
-      "sha256": "555a3db3ba62408904fb49466996e2ce4555de1fecc04e93c6f3eadd38bb002d"
+      "bytes": 96106,
+      "sha256": "5c679519b679d9881a2fcd37cc2981e4348a9ee3242df9adbecd803165b5ae85"
     },
     {
       "path": "planning-desktop.png",
@@ -92,8 +92,8 @@
         390,
         844
       ],
-      "bytes": 90696,
-      "sha256": "2ea33b30c93db621ef3e82c4b99ba7a0b9b332287b9be19d6063c975f15293f3"
+      "bytes": 90937,
+      "sha256": "a103362cf1977aa1cf743dc2a9e30748bbebffef7128eee6a868d2eb872b17ac"
     },
     {
       "path": "roster-phone.png",
@@ -105,8 +105,8 @@
         390,
         844
       ],
-      "bytes": 88487,
-      "sha256": "2c5eb09fb6400a4b389879e9fe5864f0ca2df72f6d20a7f9efb7a28170252767"
+      "bytes": 88621,
+      "sha256": "32a25376c4d84510ce7c68f4bd1ba8ab9da605dd8ae559b305fd942d94c593f4"
     },
     {
       "path": "view-phone.png",
@@ -118,8 +118,8 @@
         390,
         844
       ],
-      "bytes": 116143,
-      "sha256": "92b8816ec0c4edd2cbbf85142ad1e062950817f70fb94c7f940bef86c4fd2ccd"
+      "bytes": 116499,
+      "sha256": "d4261e5c561c211181b9858a52af991066ccb337843b625ab652794644e381a8"
     },
     {
       "path": "rat-preparation-phone.png",
@@ -131,8 +131,8 @@
         390,
         844
       ],
-      "bytes": 90873,
-      "sha256": "1ff83783da0c51e844ad9259b39045b0617b161336394832d3a9d1cbc5785256"
+      "bytes": 91035,
+      "sha256": "047ce460d10c3db4f33e23bbd9594b922605ac977daae96e037df9ea55bc9aeb"
     },
     {
       "path": "undo-phone.png",
@@ -144,8 +144,8 @@
         390,
         844
       ],
-      "bytes": 136041,
-      "sha256": "93d3dd89913dbe9320275d0450c910dc81c65bdbd3c74944822bb1e333ea1bd0"
+      "bytes": 136179,
+      "sha256": "4f497e37c2f78e03d35fd96bcc7b5a36e7048047dfcc853feb4bda3058465fab"
     },
     {
       "path": "seed-map-preview-phone.png",
@@ -170,8 +170,8 @@
         390,
         844
       ],
-      "bytes": 143941,
-      "sha256": "16362230fbfa59640c6b90a88647921673abd7926c0355de1155ac240fa5edfd"
+      "bytes": 144052,
+      "sha256": "44ecea5b391bc1259ddb8db60083612ef923cf2fb5eaf8852f18cf51896fc98d"
     },
     {
       "path": "alarm-fired-inspection-phone.png",
@@ -222,8 +222,8 @@
         1440,
         900
       ],
-      "bytes": 333754,
-      "sha256": "4260038beea5b88df64281026a898a466d5b10adc369353043920dc33099ea4f"
+      "bytes": 333741,
+      "sha256": "1990a92f754f39a14b7d0b0e50a166f7a4fe0a6488d9bab960193987243bac71"
     },
     {
       "path": "shield-front-party.png",
@@ -274,8 +274,8 @@
         390,
         844
       ],
-      "bytes": 116369,
-      "sha256": "e50792308bbb5922314731f5b8938eb9664033e49dd163527f7827dbd90d2b6a"
+      "bytes": 116354,
+      "sha256": "0331a1207d63f045cf8a374b71901449b9e0b9afbdc6bcf021f2cb307a2c1521"
     },
     {
       "path": "shield-flank-paperwork.png",
@@ -287,8 +287,8 @@
         390,
         844
       ],
-      "bytes": 121675,
-      "sha256": "c9d0fd27c0279aeebc97a2d4f0b84cda1c35c7183b0ce207dd500d2bc914f303"
+      "bytes": 121831,
+      "sha256": "7d8b0667dca09c4e22371ec4d16608ff859770a73cb7177afba30f5ea8f59ea5"
     },
     {
       "path": "reduced-rat-preparation-phone.png",
@@ -300,8 +300,8 @@
         390,
         844
       ],
-      "bytes": 90862,
-      "sha256": "1cfe4ee52bdbdfde4431362747cd80bd609315133533fa60fdc877bd47feb868"
+      "bytes": 91028,
+      "sha256": "a77a55afdb62268071bf013bba9e909f4510df336661ebc7b9609c2c054f9297"
     },
     {
       "path": "reduced-shield-flank-facing.png",
@@ -339,8 +339,8 @@
         390,
         844
       ],
-      "bytes": 101706,
-      "sha256": "396fdf23feb733dec15168fb924847bc8ccb48f5dd4fc5ae7b49e1a749a3b19f"
+      "bytes": 101763,
+      "sha256": "b786c03efc59c263f71ddf200271f8ce2133b9021bed29fba80c8c60b479383a"
     },
     {
       "path": "full-thief-defeat-fixture.png",
@@ -352,8 +352,8 @@
         390,
         844
       ],
-      "bytes": 104512,
-      "sha256": "3307f83004fa0815b19bbe84ceea6f221cf1157ec5c9f3c85e3c3d12d745d298"
+      "bytes": 104292,
+      "sha256": "fdd7eccbc8b94757209c4fd11e0cfddde9733d7b58fecdf1785637c26da7ff20"
     },
     {
       "path": "full-inspector-defeat-fixture.png",
@@ -365,8 +365,8 @@
         390,
         844
       ],
-      "bytes": 102760,
-      "sha256": "c15de40c328e5b03fd3950ba2f64a065354e4c718a8cff6e4d263f2adb37c27e"
+      "bytes": 102756,
+      "sha256": "fba3a498255d9de684542340ed1baed0b48662e81cddf543cfce5a7d40924fcc"
     },
     {
       "path": "reduced-fighter-defeat-fixture.png",
@@ -417,8 +417,8 @@
         390,
         844
       ],
-      "bytes": 109000,
-      "sha256": "5e7544b566b4b36488e833819b002efdea4fae7370f863ce3262502964c4d61e"
+      "bytes": 100289,
+      "sha256": "5a5a5b7d3c1aab4ef4d25212a007d1aba7970523ede3b0a76289100d2257e9d8"
     },
     {
       "path": "trap-modules-desktop.png",
@@ -430,8 +430,8 @@
         1440,
         900
       ],
-      "bytes": 221185,
-      "sha256": "63137ccf26e6d68db2c99e72149f718498f1698a721e83d3e10883d9ded1ac82"
+      "bytes": 199372,
+      "sha256": "70ef3cfa0b2a1f1078b9c121dabc971e0663bc8efbeee5d9aa96d1c2284c117b"
     },
     {
       "path": "shieldbearer-390x844.png",
@@ -443,8 +443,8 @@
         390,
         844
       ],
-      "bytes": 115163,
-      "sha256": "18eee406ee408c2638ba38c2a1579a12127a5d5f15af89e56551815f2fc5af7a"
+      "bytes": 115343,
+      "sha256": "9fd0e5fe6f76c9caf9afdd7393eb8c7eef39c39faf5e4f9727a91cfccd377a56"
     },
     {
       "path": "locked-shieldbearer-390x844.png",
@@ -456,8 +456,8 @@
         390,
         844
       ],
-      "bytes": 114568,
-      "sha256": "950a450e5197fb35cb54ede29431e0da3a4dd29d0bfeaa75724298739802ff8e"
+      "bytes": 114761,
+      "sha256": "e5e7b8560208193332dcbeb0b1a9aae48e4c3be8ff73b6fad4c7381fc024394c"
     },
     {
       "path": "role-guide-intruders-844x390.png",
@@ -482,8 +482,8 @@
         1440,
         900
       ],
-      "bytes": 241928,
-      "sha256": "99f201e4428314fe9f07a89fc4a5f16e0d2a163bc9f41bd04d2684f3ad6caa26"
+      "bytes": 242606,
+      "sha256": "3068984bdcdff7364b7bae0f6305cb08ec7eb9cb68b5a4f8ce0965ed3c4af6d3"
     },
     {
       "path": "continue-390x844.png",
