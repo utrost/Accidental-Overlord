@@ -1,3 +1,4 @@
+import {blueprintFocusView} from '../ui/constructionView';
 import {createTacticalLayers} from '../ui/tacticalLayers';
 import {quoteBlueprint} from '../simulation/constructionBlueprint';
 import {resolveRunUnlockedActions} from '../simulation/missions';
@@ -163,7 +164,8 @@ export class DungeonRenderer {
     }
     this.drawPathPreview();
     if (this.context.focusedTile && overlayPlan.focus) {
-      this.drawTileFocus(this.context.focusedTile, overlayPlan.focus.highlightColor);
+      const mission=this.getMission(),preview=this.context.blueprint?blueprintFocusView(this.state,this.context.blueprint,this.context.focusedTile,mission?resolveRunUnlockedActions(mission,this.state):undefined):null;
+      this.drawTileFocus(this.context.focusedTile,preview?.highlightColor??overlayPlan.focus.highlightColor);
       if (overlayPlan.focus.coveredTiles.length > 0) {
         this.drawGuardZoneCoveragePreview(overlayPlan.focus.coveredTiles);
       }

@@ -1,6 +1,7 @@
 import {CellarWorkflows} from './phaser/cellarWorkflows';
 import {MapActionBar} from './phaser/mapActionBar';
-import {BLUEPRINT_LIMIT,type BlueprintCommand} from './simulation/constructionBlueprint';
+import {BLUEPRINT_LIMIT,blueprintCommand} from './simulation/constructionBlueprint';
+import {blueprintFocusView} from './ui/constructionView';
 import {createContextualInspection} from './ui/contextualInspection';
 import { PartyStrip } from './phaser/partyStrip';
 import { partyDetails } from './ui/partyView';
@@ -425,6 +426,7 @@ class GameScene extends Phaser.Scene {
     this.interaction.historicalFocusNote=undefined;
     this.interaction.inspectionSelection=this.interaction.mode==='inspect'?createContextualInspection(this.state,tile)?.selection:undefined;
     const state = this.toSimulationState();
+    if(this.interaction.blueprint){const view=blueprintFocusView(state,this.interaction.blueprint,tile,this.currentUnlockedActions());this.state.message=view.message;this.drawTileFocus(tile,view.highlightColor);this.updateHud();return;}
     if (state.phase === 'run-won' || state.phase === 'game-over') {
       this.drawTileFocus(tile, 0xffd86b);
       this.updateHud();
@@ -621,7 +623,7 @@ class GameScene extends Phaser.Scene {
     if(this.interaction.blueprint){
       const sketch=this.interaction.blueprint;
       if(mode!==sketch.mode){this.state.message='Blueprint active: use its brush or CANCEL before ordinary construction.';return;}
-      const command:BlueprintCommand=mode==='dig'?{type:'dig',...tile}:{type:'place-room',room:sketch.mode==='lair'?'lair':'treasury',...tile};
+      const command=blueprintCommand(sketch.mode,tile);
       const index=sketch.commands.findIndex(c=>JSON.stringify(c)===JSON.stringify(command));
       if(index>=0){if(drag)return;sketch.commands.splice(index,1);}else if(sketch.commands.length<BLUEPRINT_LIMIT)sketch.commands.push(command);
       this.workflows?.clearQuotes();this.state.message='Blueprint only. Tap a command again to remove it; REVIEW before paying.';this.redrawTiles();this.updateHud();return;

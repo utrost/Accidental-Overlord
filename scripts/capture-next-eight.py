@@ -13,8 +13,8 @@ smoke=importlib.util.module_from_spec(spec);spec.loader.exec_module(smoke)
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--app-url',required=True);p.add_argument('--webdriver-url',default='http://127.0.0.1:4451');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--output',required=True);p.add_argument('--reduced-motion',action='store_true');p.add_argument('--allow-development',action='store_true');p.add_argument('--checkpoint-pack');p.add_argument('--touch-input',action='store_true')
- a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);checks=[];captures=[];layouts=[];imports=[];bounds=[];started=datetime.now(timezone.utc).isoformat()
+ p.add_argument('--app-url',required=True);p.add_argument('--webdriver-url',default='http://127.0.0.1:4451');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--output',required=True);p.add_argument('--reduced-motion',action='store_true');p.add_argument('--allow-development',action='store_true');p.add_argument('--checkpoint-pack');p.add_argument('--timeline-pack');p.add_argument('--touch-input',action='store_true')
+ a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);checks=[];captures=[];layouts=[];imports=[];bounds=[];native_completed=0;started=datetime.now(timezone.utc).isoformat()
  def record(text):checks.append(text);print('PASS:',text,flush=True)
  try:
   b.call('/window/rect',{'width':1600,'height':1200});b.call('/url',{'url':'about:blank'});b.js("document.body.style.margin='0';const f=document.createElement('iframe');f.id='app';f.src=arguments[0];f.style.cssText='width:390px;height:844px;border:0';document.body.append(f)",a.app_url);frame=b.element('#app');b.frame(frame)
@@ -47,13 +47,13 @@ def main():
    resize(w,h);before=domain();key('o');dom('[data-action-id="blueprint:open"]');geometry();dom('[data-action-id="blueprint:sketch:dig"]');tile(1,2)
    assert b.js('return s.interaction.blueprint.commands.length')==1;assert domain()==before
    tile(1,2);assert b.js('return s.interaction.blueprint.commands.length')==0;tile(1,2)
-   dom('[data-action-id="blueprint:tools"]');dom('[data-action-id="blueprint:sketch:lair"]');tile(1,2)
+   dom('[data-action-id="blueprint:tools"]');dom('[data-action-id="blueprint:sketch:lair"]');assert 'BLUEPRINT' in b.js('return s.state.message');tile(1,2)
    assert b.js('return s.interaction.blueprint.commands.length')==2;assert domain()==before
    dom('[data-action-id="blueprint:review"]');g=geometry();assert '-1 Loot, -1 Materials, 1 Rumor' in b.js('return document.querySelector(".game-modal-body").textContent');capture(f'blueprint-review-{w}x{h}.png','Unpaid sequential Dig + Lair quote; original domain unchanged')
    dom('[data-action-id="blueprint:cancel"]');assert domain()==before;assert b.js('return !s.interaction.blueprint&&s.dungeon.upgradeGraphics.commandBuffer.length===0')
    layouts.append({'viewport':[w,h],'review':g})
   record('Five viewports: native Dig/Lair sketch, repeated-cell editing, sequential exact quote, 44px actions and cancellation preserve the complete domain')
-  resize(390,844);before=b.js('return {...s.state.resources}');key('o');dom('[data-action-id="blueprint:open"]');dom('[data-action-id="blueprint:sketch:dig"]');tile(1,2);dom('[data-action-id="blueprint:tools"]');dom('[data-action-id="blueprint:sketch:lair"]');tile(1,2);dom('[data-action-id="blueprint:review"]');dom('[data-action-id="blueprint:commit"]')
+  resize(390,844);before=b.js('return {...s.state.resources}');key('o');dom('[data-action-id="blueprint:open"]');dom('[data-action-id="blueprint:sketch:dig"]');tile(1,2);dom('[data-action-id="blueprint:tools"]');dom('[data-action-id="blueprint:sketch:lair"]');assert 'BLUEPRINT' in b.js('return s.state.message');tile(1,2);dom('[data-action-id="blueprint:review"]');dom('[data-action-id="blueprint:commit"]')
   assert b.js('return [s.state.tiles[1][2].kind,s.state.rooms[1][2],s.interaction.blueprint??null]')==['dug','lair',None];after=b.js('return {...s.state.resources}');assert after=={'loot':before['loot']-1,'materials':before['materials']-1,'rumor':before['rumor']+1}
   # One paid defender on the constructed tile. No fixture entities are injected.
   key('r');tile(1,2);assert b.js('return s.state.creatures.length')==1;key('i');tile(1,2);before=domain();bar=b.js('const e=document.querySelector(".game-map-action-bar"),r=e.getBoundingClientRect();return {visible:!e.hidden,rect:r.toJSON(),buttons:[...e.querySelectorAll("button")].map(x=>x.getBoundingClientRect().toJSON())}');assert bar['visible'];assert all(x['height']>=44 and x['width']>=44 for x in bar['buttons']);capture('contextual-rat.png','Live paid Rat selected by stable identity in the reserved compact row')
@@ -74,7 +74,7 @@ def main():
   if a.checkpoint_pack:
    source=Path(a.checkpoint_pack);pack=json.loads(gzip.decompress(source.read_bytes()) if source.suffix=='.gz' else source.read_text());control=next(r for r in pack['runs'] if r['label']=='reserves/control');cp=next(c['text'] for c in control['checkpoints'] if c['wave']==18)
    if not a.allow_development:assert pack['revision']==build['revision'] and pack['dirty'] is False
-   def import_checkpoint(text):
+   def import_checkpoint(text,terminal=False):
     if exists('.game-modal'):close()
     key('o')
     if not exists('[data-action-id="survival:saved"]'):
@@ -82,6 +82,7 @@ def main():
      if exists('[data-action-id="survival:new-confirmed"]'):dom('[data-action-id="survival:new-confirmed"]')
      key('o')
     dom('[data-action-id="survival:saved"]');b.js('document.querySelector("#checkpoint-import").value=arguments[0]',text);dom('[data-action-id="survival:import"]');dom('[data-action-id="survival:import-confirmed"]');hold()
+    if terminal:return
     if exists('[data-action-id^="upgrade:"]'):dom('[data-action-id^="upgrade:"]')
     elif exists('.game-modal'):close()
     hold()
@@ -99,10 +100,59 @@ def main():
    key('f');dom('[data-action-id="show-routes"]');before=domain();bounds=[]
    for i in range(40):
     dom('[data-action-id="layer:'+['support','territory','all','routes'][i%4]+'"]');bounds.append(b.js('return {children:s.children.list.length,textures:s.textures.getTextureKeys().length,labels:s.dungeon.annotationLabels.size}'));assert domain()==before
-   close();capture('support-pattern.png','Live shared support ranges after repeated layer isolation on the legal imported cellar')
-   b.js('document.querySelector("canvas").style.filter="grayscale(1) contrast(1.3)"');capture('tactical-grayscale.png','Browser grayscale/contrast presentation probe; the screenshot is unedited and the domain is unchanged');b.js('document.querySelector("canvas").style.filter=""');assert max(x['labels'] for x in bounds)<=64;assert all(len({x['textures'] for i,x in enumerate(bounds) if i%4==layer})==1 for layer in range(4)),bounds
+   dom('[data-action-id="layer:support"]');close();capture('support-pattern.png','Live shared support ranges after repeated layer isolation on the legal imported cellar')
+   key('f');dom('[data-action-id="show-routes"]');dom('[data-action-id="layer:all"]');close();b.js('document.querySelector("canvas").style.filter="grayscale(1) contrast(1.3)"');capture('tactical-grayscale.png','Browser grayscale/contrast presentation probe; the screenshot is unedited and the domain is unchanged');b.js('document.querySelector("canvas").style.filter=""');assert max(x['labels'] for x in bounds)<=64;assert all(len({x['textures'] for i,x in enumerate(bounds) if i%4==layer})==1 for layer in range(4)),bounds
    record('Farm review/cancel is free and one purchase charges exactly once; imported Jan history and timeline focus are factual; forty native layer changes keep bounded labels and stable texture counts per layer')
+  if a.timeline_pack:
+   trace_source=Path(a.timeline_pack);trace=json.loads(gzip.decompress(trace_source.read_bytes()) if trace_source.suffix=='.gz' else trace_source.read_text());assert a.checkpoint_pack
+   if not a.allow_development:assert trace['revision']==build['revision'] and trace['dirty'] is False
+   replay=trace['baseline'];import_checkpoint(replay['importedLegalCheckpoint'],True)
+   for action in replay['commands']:
+    if action.get('world')=='continue':dom('[data-action-id="survival:continue"]');close();continue
+    if 'management' in action:
+     c=action['management']
+     if exists('.game-modal'):close()
+     if c['type']=='repost':key('i');tile(c['to']['row'],c['to']['col'])
+     key('o');dom('[data-action-id="survival:posts"]');dom('[data-action-id="defender:select:'+c['id']+'"]')
+     if c['type']=='dismiss':dom('[data-action-id="defender:dismiss:'+c['id']+'"]');dom('[data-action-id="defender:confirmed:'+c['id']+'"]')
+     else:dom('[data-action-id="defender:repost:'+c['id']+':'+str(c['to']['row'])+':'+str(c['to']['col'])+'"]')
+     close();continue
+    if 'upgrade' in action:key('o');dom('[data-action-id="survival:choices"]');dom('[data-action-id="upgrade:'+action['upgrade']+'"]');continue
+    c=action['command'];key({'dig':'d','place-room':'t','place-trap':'s','rearm-trap':'s'}[c['type']]);tile(c['row'],c['col']);assert b.js('return {...s.state.resources}')==action['resources'];step(3000)
+   step(3000)
+   for _ in range(6):
+    if b.js('return s.state.phase')=='wave-active':break
+    if exists('.game-modal'):close()
+    else:key(' ')
+   assert b.js('return s.state.wave')==13 and b.js('return s.state.phase')=='wave-active'
+   # Exercise the active historical report without advancing state while paused.
+   key('o');dom('[data-action-id="battle:report"]');dom('[data-action-id="battle:filter:timeline"]');frozen=domain();step(30000);assert domain()==frozen;dom('[data-action-id="inspection:resume"]')
+   scout_id=next(h['id'] for h in replay['reports'][-1]['intruders'] if h['kind']=='scout' and h['status']=='escaped')
+   for _ in range(150):
+    if b.js('return s.state.heroes.some(h=>h.id===arguments[0])',scout_id):break
+    step(1000/60)
+   key('n');dom('[data-action-id="roster:focus:intruders:'+scout_id+'"]');origin=b.js('const h=s.state.heroes.find(h=>h.id===arguments[0]);return {row:h.row,col:h.col}',scout_id);key('k')
+   held=b.js('window.heldInspectionButton=document.querySelector(".game-map-action-summary");const r=heldInspectionButton.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}');b.call('/actions',{'actions':[{'type':'pointer','id':'held-inspection','parameters':{'pointerType':'mouse'},'actions':[move(held['x'],held['y']),{'type':'pointerDown','button':0}]}]})
+   for _ in range(50):
+    step(1000/60);moved=b.js('const h=s.state.heroes.find(h=>h.id===arguments[0]);return h&&{row:h.row,col:h.col}',scout_id)
+    if moved!=origin:break
+   assert moved and moved!=origin;assert b.js('return s.interaction.inspectionSelection.id')==scout_id;key('k')
+   stable_button=b.js('return window.heldInspectionButton===document.querySelector(".game-map-action-summary")&&document.activeElement===window.heldInspectionButton');b.call('/actions',{'actions':[{'type':'pointer','id':'held-inspection','parameters':{'pointerType':'mouse'},'actions':[{'type':'pointerUp','button':0}]}]});step();assert stable_button,'Live movement replaced the button while it was held';assert exists('.game-modal');close()
+   for w,h in [(320,568),(844,390),(390,844)]:
+    frozen=domain();resize(w,h);assert domain()==frozen;bar=b.js('const bar=document.querySelector(".game-map-action-bar"),r=bar.getBoundingClientRect();return {hidden:bar.hidden,rect:r.toJSON(),buttons:[...bar.querySelectorAll("button")].map(b=>b.getBoundingClientRect().toJSON()),actionsTop:Math.min(...s.touchButtons.map(b=>b.y))}');assert not bar['hidden'];assert all(x['width']>=44 and x['height']>=44 for x in bar['buttons']);assert bar['rect']['bottom']<=bar['actionsTop'];capture(f'contextual-moving-scout-{w}x{h}.png','Actual moving Scout selected by stable identity; paused native raid 13, overlapping-occupant FIND and rotation retain free compact inspection')
+   key('k')
+   for _ in range(150):
+    if not b.js('return s.state.heroes.some(h=>h.id===arguments[0])',scout_id):break
+    step(1000/60)
+   assert b.js('return !s.interaction.inspectionSelection&&document.querySelector(".game-map-action-bar").hidden');record('Compact card follows an actual moving Scout by ID across three viewport sizes and removes departed-unit actions after its real escape')
+   for _ in range(36):
+    done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}return s.state.phase!=="wave-active"')
+    if done:break
+   assert done;assert b.js('return s.state.battleLedger.report')==replay['reports'][-1];assert b.js('return s.state.phase')==replay['phase'];native_completed=1
+   dom('[data-action-id="battle:report"]');dom('[data-action-id="battle:filter:timeline"]');geometry();capture('actual-disarm-breach-timeline.png','One completed native raid 13 after a legal checkpoint import; actual disarm, defender loss and Box breach in order, prior twelve raids not replayed')
+   event=b.js('return s.state.battleLedger.report.timeline.find(e=>e.kind==="heart-damaged")');dom('[data-action-id="battle:event:'+str(event['sequence'])+'"]');capture('actual-historical-breach.png','Actual completed native failure focused at its recorded breach position; current surviving intruders are not a replay')
+   imports.append({'source':str(trace_source),'revision':trace['revision'],'label':'deliberately weakened legal timeline defense','wave':12,'precedingRaidsReplayed':False,'nativeSuffixRaids':1});record('Native legal raid-13 suffix matches the complete pure trace: Scout disarm → actual defender loss → Box breach; active timeline navigation pauses and resumes explicitly')
   assert b.js('return window.errors')==[],b.js('return window.errors')
-  (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'discoveryOnly':a.allow_development,'reducedMotion':a.reduced_motion,'nativeMapInput':'touch' if a.touch_input else 'mouse','browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'imports':imports,'layerToggleBounds':bounds,'completedNativeWaves':0,'partialWaveProbes':0,'domainFixtures':False,'humanEvidence':False,'physicalDeviceEvidence':False,'snapshotRules':'Complete state excluding scene message; monotonic clock held fixed for read-only comparisons. All paid construction used native keyboard/canvas controls.','method':__doc__},indent=2)+'\n')
+  (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'discoveryOnly':a.allow_development,'reducedMotion':a.reduced_motion,'nativeMapInput':'touch' if a.touch_input else 'mouse','browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'imports':imports,'layerToggleBounds':bounds,'completedNativeWaves':native_completed,'partialWaveProbes':0,'domainFixtures':False,'humanEvidence':False,'physicalDeviceEvidence':False,'snapshotRules':'Complete state excluding scene message; monotonic clock held fixed for read-only comparisons. All paid construction used native keyboard/canvas controls.','method':__doc__},indent=2)+'\n')
  finally:b.close()
 if __name__=='__main__':main()

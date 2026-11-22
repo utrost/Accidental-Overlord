@@ -1,5 +1,5 @@
 import {domainSignature} from './transactionSignature';
-import type { Resources } from '../gameLogic';
+import type { Resources,GridPoint } from '../gameLogic';
 import { applyUnlockedGameCommand } from './commands';
 import { effectiveCapacity, effectiveWaveRumor } from './effectiveRules';
 import type { GameCommand } from './events';
@@ -8,6 +8,8 @@ import type { GameState } from './state';
 
 export type BlueprintCommand = Extract<GameCommand,{type:'dig'|'place-room'}>;
 export const BLUEPRINT_LIMIT=64;
+export type BlueprintBrush='dig'|'lair'|'treasury';
+export function blueprintCommand(mode:BlueprintBrush,point:GridPoint):BlueprintCommand{return mode==='dig'?{type:'dig',...point}:{type:'place-room',room:mode,...point};}
 export function quoteBlueprint(state:GameState,commands:readonly BlueprintCommand[],unlocks?:readonly MissionUnlockedAction[]) {
   const candidate=structuredClone(state),cells:{command:BlueprintCommand;ok:boolean;message:string}[]=[];
   const preparing=['preparing','wave-complete'].includes(state.phase);
