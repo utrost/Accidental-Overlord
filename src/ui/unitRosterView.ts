@@ -1,3 +1,4 @@
+import {defenderName,defenderRecord} from './cellarCharacters';
 import { heroDefinitions } from '../content/heroes';
 import { creatureDefinitions } from '../content/creatures';
 import type { GridPoint } from '../gameLogic';
@@ -28,9 +29,9 @@ export function createUnitRosterView(state: GameState, group: RosterGroup, optio
       action: { id: `roster:focus:intruders:${hero.id}`, label: `FIND ${label.toUpperCase()}` } };
   }) : [...state.creatures].sort((a, b) => a.hp / effectiveCreature(state, a.kind).hp - b.hp / effectiveCreature(state, b.kind).hp || a.id.localeCompare(b.id)).map(creature => {
     const definition = effectiveCreature(state, creature.kind), label = creatureDefinitions[creature.kind].label;
-    return { title: label, position: `Tile ${creature.row},${creature.col}`, image: { path: storybookAssets[creature.kind].path, alt: '' },
+    return { title: label, position: `${defenderName(state,creature)} · Tile ${creature.row},${creature.col}`, image: { path: storybookAssets[creature.kind].path, alt: '' },
       health: { value: Math.max(0, creature.hp), maximum: definition.hp },
-      detail: stripLabel(createCreatureInspectionLine(state, creature), label),
+      detail: `${stripLabel(createCreatureInspectionLine(state, creature), label)} ${defenderRecord(state,creature.id)}`,
       action: { id: `roster:focus:defenders:${creature.id}`, label: `FIND ${label.toUpperCase()}` } };
   });
   const waiting = Math.max(0, state.heroesScheduled - state.heroesSpawnedThisWave);

@@ -57,6 +57,7 @@ export type HeroState = {
 };
 
 export type GameState = {
+  cellarStories?:import('./cellarStories').CellarStory[];
   delivery?: { at: GridPoint; hp: number; maximum: number };
   wetGround?: GridPoint[];
   battleLedger?: BattleLedger;

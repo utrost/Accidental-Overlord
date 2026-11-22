@@ -113,7 +113,7 @@ The economy summary covers WAVE through the battle ending. Paid preparation exem
 
 PLAN → SAVED RUN exposes selectable export text, validated/confirmed import and explicit deletion. Reloading an interrupted raid returns to its preparation checkpoint, including pre-raid resources and choices. Chapter 1 and Hold 20 remain save-free.
 
-Keep an export before changing builds or browsers. Current v3 rules cannot resume older v1/v2 tuning. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).
+Keep an export before changing builds or browsers. Current v4 rules cannot resume older v1/v2/v3 exports. Older stored data remains visible as an export and is archived before a confirmed new run replaces it; use the matching old build to resume that old export. Storage failure keeps the latest valid snapshot exportable in the tab and preserves stored progress. Deletion names both checkpoints and the older export. See the [exact contract and recovery rules](rumor-economy.md).
 
 
 ## Two crates, priorities and readable parties
@@ -125,3 +125,20 @@ Tap NEXT/LIVE portraits to inspect the actual party, counts, goals and entry. LI
 Active inspection pauses the fight. PAUSED MAP / Back / Escape returns with it still paused; RESUME BATTLE continues at your selected speed. Preparation and completed runs have no combat resume. At a survival improvement, REVIEW compares actual values and SHOW ELIGIBILITY ON MAP highlights current positions without applying the choice. VIEW returns to that candidate or clears marks. CHOOSE still applies one of the fixed offers exactly once.
 
 Escaped intruders may leave optional reviews on PLAN/report/results. The village classification explains an actual current milestone. Both are cosmetic, with no hidden stats, rewards or pressure. [Presentation contract](eight-cellar-improvements.md).
+
+
+## Sketch, inspect and read what happened
+
+Open PLAN → CONSTRUCTION BLUEPRINT between encounters. Choose DIG, LAIR or TREASURY, then tap cells. Repeat a command to remove it; switch brushes to put a room after a planned dig. REVIEW shows net stores, capacity, pressure and invalid steps. COMMIT builds the entire valid sketch; CANCEL spends nothing. Pinch, rotation or another menu discards it. BACK from review keeps it. Ordinary tools work after cancellation.
+
+On a compact screen, LOOK shows the selected occupant or tile in the existing row above the command tray. Tap the summary or DETAILS to expand HP, intent, name and all current occupants. Select another occupant by identity from expanded detail or UNITS. Inspection is free; a fired trap’s REARM opens a paid confirmation. Leaving or resetting a run clears the selection.
+
+TACTICAL MAP can isolate ROUTES, TERRITORY or SUPPORT. Read the symbol key: role letters follow routes; a crossed ring marks a gap; brackets/crosses show guard territory; a circled plus shows Fungus reach; double rings show Goose reach. Clean map hides those optional marks. Territory is a response boundary; support follows real open paths and closed Doors.
+
+BATTLE REPORT → TIMELINE lists the latest 96 important events in order. SHOW opens the recorded tile and labels it HISTORICAL: occupants shown there are current, not a replay. Earlier omissions are disclosed. Named defenders’ records describe the latest encounter only. Jan’s optional running complaints refer to actual construction and later encounter events; none changes combat.
+
+## Give the village a story, or restore the farm
+
+In seeded v4, PLAN → VILLAGE GOSSIP is optional preparation from raid 7 onward on quiet raids. REVIEW TREASURE or REVIEW SAFETY shows the exact replacement party. Confirm spends 3 Loot + 1 Material once; the lead and party size stay fixed. Treasure brings a Thief, safety an Inspector; their normal fallback applies if there is no reachable specialist target. Cancel keeps the ordinary party. Gossip does not waive an ordinance.
+
+After continuing the standard twelve-raid run, PLAN → RESTORE THE FARM offers a roof (12 Loot/8 Materials), fence (20/12), then kitchen (28/16). Each has a separate review and confirmation. Investment consumes defense reserves without granting combat bonuses or income. After all three, separately choose RETURN TO THE FARM to finish, keep defending, or retire normally. Short contracts keep their original endings; no project is compulsory. [Exact rules and compatibility](next-eight-improvements.md).

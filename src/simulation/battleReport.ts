@@ -1,6 +1,8 @@
 import type { GridPoint, HeroKind, Resources } from '../gameLogic';
 import type { CreatureKind, CreatureState, GameState, HeroState } from './state';
 import type { SimEvent } from './events';
+import { boxPoint } from './board';
+import {recordStoryEvents} from './cellarStories';
 
 export type DefenseContribution = {
   id: string;
@@ -25,7 +27,13 @@ export type IntruderRecord = {
   damageTaken: number;
   status: 'active' | 'defeated' | 'escaped';
 };
+export const TIMELINE_LIMIT=96;
+export const timelineKinds=['trap-triggered','trap-disarmed','door-opened','evidence-inspected','creature-lost','hero-defeated','hero-escaped','loot-stolen','heart-damaged','delivery-damaged'] as const;
+export type TimelineKind=typeof timelineKinds[number];
+export type BattleTimelineEvent={sequence:number;tick:number;kind:TimelineKind;at:GridPoint;actor?:string;amount?:number};
 export type BattleReport = {
+  timeline:BattleTimelineEvent[];
+  timelineDropped:number;
   wave: number;
   outcome: 'active' | 'held' | 'lost';
   ticks: number;
@@ -49,11 +57,12 @@ export type BattleReport = {
 export type BattleTrend = { wave: number; loot: number; materials: number; boxDamage: number; lost: number; ticks: number };
 export type BattleLedger = { report: BattleReport; recent: BattleTrend[] };
 
-/** Bounded aggregates only. No per-frame/event log is kept in a run or checkpoint. */
+/** Aggregates plus the latest 96 decisive events; no per-frame or full replay log. */
 export function beginBattleReport(state: GameState, entry: GridPoint): void {
   const recent = state.battleLedger?.recent ?? [];
   state.battleLedger = { recent, report: {
     ...(state.delivery ? {deliveryBefore:state.delivery.hp,deliveryAfter:state.delivery.hp} : {}),
+    timeline:[],timelineDropped:0,
     wave: state.wave + 1, outcome: 'active', ticks: 0, entry: { ...entry },
     before: { ...state.resources }, after: { ...state.resources }, boxBefore: state.heartHp, boxAfter: state.heartHp,
     defenses: [], intruders: [], trapDisarms: 0, doorsOpened: 0, citations: 0, lootStolen: 0, enemyHealing: 0,
@@ -90,9 +99,21 @@ export function recordBattleEvents(state: GameState, events: readonly SimEvent[]
   // Damage and defeat events arrive in order. A trap has a coordinate identity;
   // its damage event follows its trigger, while defenders carry an attacker ID.
   let trap: DefenseContribution | undefined;
+  const damagedAt=new Map<string,GridPoint>();
+  let boxRemaining=report.boxAfter;
   for (const event of events) {
     const hero = 'heroId' in event ? report.intruders.find(h => h.id === event.heroId) : undefined;
     const defender = 'creatureId' in event ? report.defenses.find(d => d.id === event.creatureId) : undefined;
+    if(event.type==='creature-damaged')damagedAt.set(event.creatureId,event.at);
+    if((timelineKinds as readonly string[]).includes(event.type)) {
+      const at='at' in event&&event.at?event.at:'from' in event?event.from:event.type==='heart-damaged'?boxPoint(state):event.type==='creature-lost'?damagedAt.get(event.creatureId)??defender?.at:hero?.at;
+      if(at) {
+        const amount=event.type==='heart-damaged'?Math.min(boxRemaining,event.amount):'rumorDelta' in event?event.rumorDelta:'amount' in event?event.amount:undefined;
+        if(event.type==='heart-damaged')boxRemaining=Math.max(0,boxRemaining-event.amount);
+        report.timeline.push({sequence:report.timelineDropped+report.timeline.length+1,tick:report.ticks,kind:event.type as TimelineKind,at:{...at},...('heroId' in event?{actor:event.heroId}:'creatureId' in event?{actor:event.creatureId}:{}),...(amount!==undefined?{amount}: {})});
+        if(report.timeline.length>TIMELINE_LIMIT){report.timeline.shift();report.timelineDropped++;}
+      }
+    }
     if (event.type === 'trap-triggered') {
       const id = `trap-${event.at.row}-${event.at.col}`;
       trap = report.defenses.find(d => d.id === id);
@@ -126,6 +147,7 @@ export function recordBattleEvents(state: GameState, events: readonly SimEvent[]
     else if (event.type === 'evidence-inspected') report.citations++;
     else if (event.type === 'loot-stolen') report.lootStolen += event.amount;
   }
+  recordStoryEvents(state,events);
   report.after = { ...state.resources };
   report.boxAfter = state.heartHp;
   if(state.delivery)report.deliveryAfter=state.delivery.hp;

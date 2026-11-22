@@ -79,6 +79,13 @@ def main():
    baseline=memory();base_keyboard=baseline['keyboard']
    def perform(action):
     if 'wait' in action:step(action['wait']*1000);return
+    if 'gossip' in action:
+     plan();dom('[data-action-id="gossip:open"]');dom('[data-action-id="gossip:review:'+action['gossip']+'"]');dom('[data-action-id="gossip:confirm:'+action['gossip']+'"]');dom('.game-modal button');return
+    if 'project' in action:
+     plan();dom('[data-action-id="farm:open"]')
+     if action['project']=='invest':
+      dom('[data-action-id="farm:review"]');capture(f'{tag}-project-review-{action["wave"]}.png');dom('[data-action-id="farm:confirm"]');capture(f'{tag}-project-paid-{action["wave"]}.png');dom('.game-modal button');return
+     dom('[data-action-id="farm:ending-review"]');capture(f'{tag}-farm-ending-review.png');dom('[data-action-id="farm:ending-confirm"]');return
     if 'upgrade' in action:
      if not exists('[data-action-id^="upgrade:"]'):
       plan();dom('[data-action-id="survival:choices"]')
@@ -108,11 +115,11 @@ def main():
     if a.recover_every and wave>1 and (wave-1)%a.recover_every==0:
      assert not b.js('return proofErrors'),b.js('return proofErrors')
      saved=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert saved
-     before=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})')
+     before=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,cellarStories:s.state.cellarStories,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})')
      healed=b.js('return window.proofHealed');slowed=b.js('return window.proofSlowed')
-     b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
+     b.js('window.proofReloadToken=true;location.reload()');smoke.wait_for(lambda:b.js('return !window.proofReloadToken&&!!window.Phaser'));attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
      b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',healed,slowed)
-     after=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})');assert after==before,(before,after)
+     after=b.js('return JSON.stringify({wave:s.state.wave,phase:s.state.phase,heartHp:s.state.heartHp,resources:s.state.resources,stats:s.state.stats,lessonProgress:s.state.lessonProgress,battleLedger:s.state.battleLedger,cellarStories:s.state.cellarStories,tiles:s.state.tiles,rooms:s.state.rooms,traps:s.state.traps,doors:s.state.doors,guardZones:s.state.guardZones,board:s.state.board,heroes:s.state.heroes,heroesScheduled:s.state.heroesScheduled,heroesSpawnedThisWave:s.state.heroesSpawnedThisWave,creatures:s.state.creatures,survival:s.state.survival,nextCreatureId:s.state.nextCreatureId,nextHeroId:s.runtimeClock.nextHeroId})');assert after==before,(before,after)
      assert b.js('return [s.interaction.mode,s.interaction.waveStartConfirmationPending,s.interaction.resetConfirmationPending]')==['dig',False,False]
      recoveries.append(wave-1)
     for action in [x for x in replay['actions'] if x['wave']==wave-1]:perform(action)
@@ -131,7 +138,7 @@ def main():
      else:b.js('for(let n=0;n<30;n++){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}')
      assert b.js('return s.state.phase')=='wave-active'
      assert not b.js('return window.proofErrors'),b.js('return window.proofErrors')
-     b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
+     b.js('window.proofReloadToken=true;location.reload()');smoke.wait_for(lambda:b.js('return !window.proofReloadToken&&!!window.Phaser'));attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
      assert b.js('const p=JSON.parse(arguments[0]);const actual=Object.fromEntries(Object.keys(p.state).map(k=>[k,s.state[k]]));return JSON.stringify(actual)===JSON.stringify(p.state)&&s.state.nextCreatureId===p.nextCreatureId&&s.runtimeClock.nextHeroId===p.nextHeroId',checkpoint)
      b.js('window.auditTime=s.runtimeClock.lastUpdatedAtMs??performance.now();window.proofHealed=arguments[0];window.proofSlowed=arguments[1]',prior_healed,prior_slowed)
      for _ in range(6):
@@ -179,18 +186,20 @@ def main():
    for action in [x for x in replay['actions'] if x['wave']==replay['raids'][-1]['wave']]:perform(action)
    if 'battleLedger' in replay:assert b.js('return s.state.battleLedger')==replay['battleLedger'],('battle ledger mismatch',tag)
    assert b.js('return s.state.survival.contract')==replay.get('contract','standard')
-   assert b.js('return s.state.phase')==replay['finalPhase'];capture(f'{tag}-result.png')
+   assert b.js('return s.state.phase')==replay['finalPhase'];
+   if 'farmRestoration' in replay:assert b.js('return [s.state.survival.farmRestoration??0,s.state.survival.restorationEnding??false]')==[replay['farmRestoration'],replay['restorationEnding']]
+   capture(f'{tag}-result.png')
    if a.restore_results:
     checkpoint=b.js('return localStorage.getItem("accidental-overlord:survival:checkpoint")');assert checkpoint
     assert not b.js('return window.proofErrors'),b.js('return window.proofErrors')
-    b.js('location.reload()');time.sleep(.1);attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
+    b.js('window.proofReloadToken=true;location.reload()');smoke.wait_for(lambda:b.js('return !window.proofReloadToken&&!!window.Phaser'));attach();dom('[data-action-id="survival:saved"]');dom('[data-action-id="survival:resume"]')
     assert b.js('const p=JSON.parse(arguments[0]);const actual=Object.fromEntries(Object.keys(p.state).map(k=>[k,s.state[k]]));return JSON.stringify(actual)===JSON.stringify(p.state)&&s.state.nextCreatureId===p.nextCreatureId&&s.runtimeClock.nextHeroId===p.nextHeroId',checkpoint)
     assert b.js('return s.state.phase')==replay['finalPhase'] and exists('.game-modal[data-variant="result"]')
     capture(f'{tag}-restored-result.png')
    # Actual reset must release all unit/motion/effect state and restore the seed.
    dom('.game-modal button');assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
    reset_metrics=memory();assert reset_metrics['children']==baseline['children'] and reset_metrics['textures']==baseline['textures'] and reset_metrics['keyboard']==base_keyboard,(baseline,reset_metrics)
-   run={'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase'],'battleSpeed':a.battle_speed,'pauseEvery':a.pause_every};runs.append(run)
+   run={'label':replay.get('label'), 'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase'],'battleSpeed':a.battle_speed,'pauseEvery':a.pause_every};runs.append(run)
    (out/'native-replays.json').write_text(json.dumps(runs,indent=2)+'\n');print('PASS',tag,len(actual),'raids',flush=True)
   assert not b.js('return proofErrors'),b.js('return proofErrors')
   report={'testedAt':datetime.now(timezone.utc).isoformat(),'build':build,'reducedMotion':a.reduced_motion,'realTime':a.real_time,'deviceEvidence':False,'humanEvidence':False,'nativeRuns':len(runs),'nativeRaids':sum(len(r['raids']) for r in runs),'nativeActions':sum(r['actions'] for r in runs),'metrics':metrics,'checks':checks,'captures':captures}

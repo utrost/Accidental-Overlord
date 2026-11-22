@@ -64,7 +64,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
       {id:'party:open',label:'INCOMING / LIVE PARTY'},
       {id:'roster:open',label:'UNITS'},
       {id:'guide:intruders',label:'ROLE GUIDE'},
-      ...(preparing ? [{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),
+      ...(preparing ? [{id:'blueprint:open',label:'CONSTRUCTION BLUEPRINT'},{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),
       ...(terminal ? [{id:'battle:results',label:'RESULTS'}] : []),
       ...(state.phase==='wave-active' ? [{id:'time:open',label:'PAUSE / TIME'}] : []),
       ...(state.battleLedger ? [{id:'battle:report',label:state.battleLedger.report.outcome==='active'?'CURRENT BATTLE':'LAST BATTLE'}] : []),
@@ -73,7 +73,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
     body: sections.flatMap(section => section.lines),
     buttonLabel: 'RETURN TO THE CELLAR',
     actions: [
-      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'},{id:'survival:saved',label:'SAVED RUN / EXPORT / IMPORT'},...(preparing?[{id:'survival:expand',label:'EXPAND THE CELLAR'},{id:'survival:posts',label:'MOVE / DISMISS DEFENDERS'},...(state.survival?.nextEvent?.id==='complaint'&&!state.survival.nextEvent.resolved?[{id:'survival:respond',label:'MEND FENCE · 2 MATERIALS'}]:[])]:[]),...(preparing&&state.survival.contract==='standard'&&state.wave>=12?[{id:'survival:retire',label:'RETIRE WITH THE TURNIPS'}]:[])]:[]),
+      ...(state.survival?[{id:'survival:copy-seed',label:'COPY / VIEW SEED'},{id:'survival:setup',label:'START ANOTHER SEED'},{id:'survival:saved',label:'SAVED RUN / EXPORT / IMPORT'},...(preparing?[{id:'gossip:open',label:'VILLAGE GOSSIP'},{id:'farm:open',label:'RESTORE THE FARM'},{id:'survival:expand',label:'EXPAND THE CELLAR'},{id:'survival:posts',label:'MOVE / DISMISS DEFENDERS'},...(state.survival?.nextEvent?.id==='complaint'&&!state.survival.nextEvent.resolved?[{id:'survival:respond',label:'MEND FENCE · 2 MATERIALS'}]:[])]:[]),...(preparing&&state.survival.contract==='standard'&&state.wave>=12?[{id:'survival:retire',label:'RETIRE WITH THE TURNIPS'}]:[])]:[]),
       ...(preparing&&state.survival?.restless&&state.survival.ordinance&&!state.survival.ordinance.waived?[{id:'survival:exemption',label:`WAIVE NOTICE · ${state.survival.ordinance.price.loot} LOOT + ${state.survival.ordinance.price.materials} MATERIALS`}]:[]),
       ...(needsSurvivalChoice(state)?[{id:'survival:choices',label:'CHOOSE UPGRADE'}]:[]),
       ...(canChoose ? [...choices.map(plan=>({ id:`supply:${plan.id}`,label:plan.label.toUpperCase(),disabled:state.resources.loot+plan.delta.loot<0||state.resources.materials+plan.delta.materials<0 })),{ id:'supply:keep-stores',label:'KEEP CURRENT STORES' }] : [])],

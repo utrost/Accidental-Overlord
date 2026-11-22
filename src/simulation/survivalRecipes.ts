@@ -1,3 +1,4 @@
+import {gossipOffer,commitGossip,projectOffer,purchaseProject,finishRestoration,type GossipDirection} from './cellarProjects';
 import { applyDefenderManagement, type DefenderManagementCommand } from './defenderManagement';
 import { createSurvivalRaidPlan } from './survivalPlanner';
 import { expandCellar, type SectorId } from './cellarExpansion';
@@ -18,8 +19,8 @@ import type { SimEvent } from './events';
 
 export type SurvivalApproach = 'supported-defenders' | 'trap-investment' | 'guard-investment' | 'neglect';
 export const SURVIVAL_SEED_PACK = ['turnips', 'quiet-cellar', 'seed-13'] as const;
-export type SurvivalRecipeAction = {wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'restless'|'exemption'|'retire'|'respond'|SectorId};
-export type ExtendedRecipeOptions={maxRaids:number;captureMilestones?:boolean;specialization?:'reclamation'|'lone-watch'|'spore-network';contract?:SurvivalContractId;restless?:boolean;exemptions?:boolean;preferredUpgrades?:SurvivalUpgradeId[];sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
+export type SurvivalRecipeAction = {wave:number;gossip:GossipDirection}|{wave:number;project:'invest'|'finish'}|{wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'restless'|'exemption'|'retire'|'respond'|SectorId};
+export type ExtendedRecipeOptions={gossip?:GossipDirection;farm?:'invest'|'finish';maxRaids:number;captureMilestones?:boolean;specialization?:'reclamation'|'lone-watch'|'spore-network';contract?:SurvivalContractId;restless?:boolean;exemptions?:boolean;preferredUpgrades?:SurvivalUpgradeId[];sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
 export function runSurvivalRecipe(
   seed: string,
   approach: SurvivalApproach,
@@ -243,6 +244,8 @@ export function runSurvivalRecipe(
       const text=createCheckpoint(state,clock,nextId);if(!text)throw Error(`Checkpoint rejected at raid ${state.wave}`);
       const recovered=restoreCheckpoint(text);if(!recovered.ok)throw Error(recovered.message);state=recovered.state;clock=recovered.clock;nextId=recovered.nextCreatureId;recoveries.push(state.wave);
     }
+    if(extended?.gossip){const offer=gossipOffer(state,extended.gossip);if(offer.ok){const r=commitGossip(state,extended.gossip,offer.signature);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,gossip:extended.gossip});}}
+    if(extended?.farm){const offer=projectOffer(state);if(offer.ok){const r=purchaseProject(state,offer.signature);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,project:'invest'});}if(extended.farm==='finish'&&projectOffer(state).progress===3){const r=finishRestoration(state);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,project:'finish'});break;}}
     const plan = startRuntimeWave(state, clock, survivalMission);
     if (!plan) throw new Error('Unexpected milestone gate');
     let elapsed = 0;
@@ -316,6 +319,7 @@ export function runSurvivalRecipe(
     gooseSlows:events.filter(e=>e.type==='hero-slowed'),
     eventHistory:state.survival!.eventHistory,
     specialization:extended?.specialization??null,contract:state.survival!.contract,restless:state.survival!.restless,battleLedger:state.battleLedger,
+    ...(extended?.farm?{farmRestoration:state.survival!.farmRestoration??0,restorationEnding:state.survival!.restorationEnding??false}:{}),
     finalCheckpoint:createCheckpoint(state,clock,nextId),
     trapsTriggered: events.filter((e) => e.type === 'trap-triggered'),
     healed: events.filter((e) => e.type === 'creature-healed'),

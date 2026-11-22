@@ -20,7 +20,7 @@ describe('validated stable survival checkpoints', () => {
   });
   it('does not serialize active combat and rejects corruption and content mismatches atomically', () => {
     const s = createSurvivalRun('turnips'), text = createCheckpoint(s, createRuntimeClock(), 1)!; s.phase = 'wave-active'; expect(createCheckpoint(s, createRuntimeClock(), 1)).toBeNull();
-    for (const value of ['{broken', text.replace('rumor-economy-v3', 'rumor-economy-v0'), text.replace('"loot":26', '"loot":-1')]) expect(restoreCheckpoint(value).ok).toBe(false);
+    for (const value of ['{broken', text.replace('rumor-economy-v4', 'rumor-economy-v0'), text.replace('"loot":26', '"loot":-1')]) expect(restoreCheckpoint(value).ok).toBe(false);
     const payload = JSON.parse(text); payload.state.tiles[0].pop(); expect(restoreCheckpoint(JSON.stringify(payload)).ok).toBe(false);
     const p = JSON.parse(text); p.state.resources.loot = 'a'; expect(restoreCheckpoint(JSON.stringify(p)).ok).toBe(false);
   });

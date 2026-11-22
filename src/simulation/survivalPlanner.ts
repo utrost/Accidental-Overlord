@@ -8,6 +8,7 @@ import type { SurvivalRaidPlan } from './survivalTypes';
 
 export function createSurvivalRaidPlan(state: GameState): SurvivalRaidPlan {
   const run = state.survival!;
+  if(run.gossip?.raid===state.wave+1)return structuredClone(run.gossip.plan);
   const wave = state.wave + 1,
     targets = createWaveTargetPressure(state);
   const effectiveRumor = Math.max(0, state.resources.rumor + effectiveWaveRumor(state));

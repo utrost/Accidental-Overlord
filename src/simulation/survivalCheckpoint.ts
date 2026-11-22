@@ -16,7 +16,7 @@ import { heroMaximum } from './territorialSupport';
 
 export const CHECKPOINT_SCHEMA = 1;
 export const CHECKPOINT_MAX_BYTES = 1_000_000;
-const stateKeys = ['battleLedger', 'survival', 'board', 'lessonProgress', 'tiles', 'rooms', 'traps', 'doors', 'guardZones', 'resources', 'stats', 'phase', 'wave', 'heartHp', 'heroesScheduled', 'heroesSpawnedThisWave', 'heroes', 'creatures'] as const;
+const stateKeys = ['cellarStories','battleLedger', 'survival', 'board', 'lessonProgress', 'tiles', 'rooms', 'traps', 'doors', 'guardZones', 'resources', 'stats', 'phase', 'wave', 'heartHp', 'heroesScheduled', 'heroesSpawnedThisWave', 'heroes', 'creatures'] as const;
 export type RestoredCheckpoint = { state: GameState; clock: RuntimeClock; nextCreatureId: number };
 export type RestoreResult = ({ ok: true } & RestoredCheckpoint) | { ok: false; message: string };
 /** Only domain state: no scene metadata, Phaser handles, pointer modes, confirmation flags or real-time timestamps. */
@@ -105,8 +105,18 @@ export function restoreCheckpoint(text: string): RestoreResult {
     if (state.phase === 'game-over') demand(state.stats.lastRewardedWave === state.wave - 1);
     if (run.ordinance !== undefined) { const o = object(run.ordinance); demand(run.restless && ['heavy-boots', 'cold-cellar', 'drilled-party'].includes(String(o.id))); number(o.fromRaid, 13, 238, true); demand((Number(o.fromRaid) - 13) % 3 === 0); demand(o.throughRaid === Math.min(240, Number(o.fromRaid) + 2)); boolean(o.waived); const price = object(o.price); number(price.loot, 4, 1e9, true); number(price.materials, 2, 1e9, true); demand(state.wave + 1 >= Number(o.fromRaid) && state.wave <= Number(o.throughRaid)); }
     if (run.nextEvent !== undefined) event(run.nextEvent, state); for (const value of list(run.eventHistory, 16)) event(value, state);
+    if(run.farmRestoration!==undefined){number(run.farmRestoration,0,3,true);demand(run.contract==='standard'&&run.extended&&state.wave>=12);}
+    if(run.restorationEnding!==undefined){boolean(run.restorationEnding);demand(run.restorationEnding===true&&run.farmRestoration===3&&run.retired===true&&state.phase==='run-won');}
+    if(run.gossip!==undefined){
+      const g=object(run.gossip),p=object(g.plan);number(g.raid,7,240,true);demand(g.raid===p.wave&&Number(g.raid)<=state.wave+1&&['treasure','safety'].includes(String(g.direction)));
+      number(p.heroesToSpawn,2,5,true);number(p.budget,2,5,true);number(p.effectiveRumor);demand(p.eventId==='quiet'&&p.budget===p.heroesToSpawn);
+      const kinds=list(p.heroKinds,5);demand(kinds.length===p.heroesToSpawn&&kinds[0]==='fighter'&&kinds.every(k=>typeof k==='string'&&Object.hasOwn(heroDefinitions,k))&&kinds.slice(1).includes(g.direction==='treasure'?'thief':'inspector'));
+      point(p.entry,state);demand(state.board!.entries.some(e=>e.id===p.entryId&&e.row===(p.entry as {row:number}).row&&e.col===(p.entry as {col:number}).col&&e.opensAfter<Number(p.wave)));
+      if(Number(g.raid)===state.wave+1)demand((['preparing','wave-complete'].includes(state.phase)||(state.phase==='run-won'&&run.retired===true))&&(!run.nextEvent||object(run.nextEvent).id==='quiet'));
+    }
     if (run.committedRaid !== undefined) { const p = object(run.committedRaid); number(p.wave, 1, 240, true); number(p.heroesToSpawn, 1, 5, true); number(p.budget, 1, 5, true); number(p.effectiveRumor); demand(['quiet', 'complaint', 'inspection', 'organized-raid'].includes(String(p.eventId))); const kinds = list(p.heroKinds, 5); demand(kinds.length === p.heroesToSpawn && kinds.every(k => typeof k === 'string' && Object.hasOwn(heroDefinitions, k))); point(p.entry, state); demand(entryIds.has(String(p.entryId))); }
     demand(activeEntries(state, Number.MAX_SAFE_INTEGER).every(entry => findGridPath({ start: entry, goal: boardForState(state).box, rows: state.tiles.length, cols: state.tiles[0].length, isPassable: p => state.tiles[p.row][p.col].kind !== 'rock' && !state.doors[p.row][p.col] }).length > 0), 'Checkpoint has a blocked ordinary entrance route.');
+    if(raw.cellarStories!==undefined){const stories=list(raw.cellarStories,3),seen=new Set();for(const value of stories){const st=object(value);demand(['tenants','floor','door'].includes(String(st.id))&&!seen.has(st.id));seen.add(st.id);number(st.setupWave,0,state.wave,true);if(st.payoffWave!==undefined){number(st.payoffWave,Number(st.setupWave),state.wave,true);demand(Number(st.payoffWave)>0);}}}
     if (raw.battleLedger !== undefined) demand(validBattleLedger(raw.battleLedger, state), 'The saved battle report is invalid or too large.');
     number(payload.nextHeroId, 1, 1_000_000_000, true); number(payload.nextCreatureId, 1, 1_000_000_000, true);
     for (const c of state.creatures) { const suffix = /^rat-(\d+)$/.exec(c.id); if (suffix) demand(Number(suffix[1]) < Number(payload.nextCreatureId)); }

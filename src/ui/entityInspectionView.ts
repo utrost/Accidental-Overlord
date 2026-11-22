@@ -1,3 +1,4 @@
+import {defenderName,defenderRecord} from './cellarCharacters';
 import { supportBudgetLabel } from './supportBudgetView';
 import { heroMaximum } from '../simulation/territorialSupport';
 import { chooseFungusTarget } from '../simulation/fungusTender';
@@ -40,6 +41,6 @@ export function createCreatureInspectionLine(state: GameState, c: CreatureState)
 export function createEntityInspectionLines(state: GameState, point: GridPoint): string[] {
   return [
     ...state.heroes.filter(hero => manhattanDistance(hero, point) === 0).map(hero => createHeroInspectionLine(state, hero)),
-    ...state.creatures.filter(c => manhattanDistance(c, point) === 0).map(c => createCreatureInspectionLine(state, c)),
+    ...state.creatures.filter(c => manhattanDistance(c, point) === 0).map(c => `${createCreatureInspectionLine(state,c)} ${defenderName(state,c)}. ${defenderRecord(state,c.id)}`),
   ];
 }

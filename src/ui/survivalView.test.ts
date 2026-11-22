@@ -14,7 +14,7 @@ describe('survival planning and offers', () => {
     expect(view.actions).toHaveLength(3);
     expect(view.actions.every((a) => a.description.length > 30)).toBe(true);
     expect(survivalPlanningLines(state).join(' ')).toContain('turnips');
-    expect(survivalPlanningLines(state).join(' ')).toContain('rumor-economy-v3');
+    expect(survivalPlanningLines(state).join(' ')).toContain('rumor-economy-v4');
     expect(state).toEqual(before);
   });
   it('shows effective healer hiring and durability after both modifiers', () => {

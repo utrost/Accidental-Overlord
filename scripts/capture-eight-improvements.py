@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--reduced-motion',action='store_true')
     parser.add_argument('--allow-development',action='store_true',help='Dirty discovery only, never retained clean-build proof')
     parser.add_argument('--output',required=True)
+    parser.add_argument('--checkpoint-pack',default='docs/playtest-notes/2026-11-22-next-eight/pure/contracts.json.gz')
     args=parser.parse_args();out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     b=smoke.Browser(args.webdriver_url,args.browser_binary,args.reduced_motion,True)
     started=datetime.now(timezone.utc).isoformat();checks=[];captures=[];layouts=[];imports=[]
@@ -145,7 +146,7 @@ def main():
         record('One legally completed delivery wave refreshes paid rearm/defender priorities and publishes exactly its two escaped Fighters as optional reviewers, without spending on inspection')
         # A retained legal checkpoint exposes actual fixed offers without playing
         # its preceding raids again. Imported completion is never counted here.
-        source=Path('docs/playtest-notes/2026-11-19-tactical-cellar/pure/contracts.json.gz')
+        source=Path(args.checkpoint_pack)
         pack=json.loads(gzip.decompress(source.read_bytes()))
         run=next(r for r in pack['runs'] if r['label']=='scrap-shortage/supported-defenders')
         cp=next(c['text'] for c in run['checkpoints'] if c['wave']==3)

@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--reduced-motion', action='store_true')
     parser.add_argument('--allow-dev-build', action='store_true')
     parser.add_argument('--output', required=True)
+    parser.add_argument('--checkpoint-root',default='docs/playtest-notes/2026-11-22-next-eight/pure',help='Compatible current-content contracts/playback packs')
     args = parser.parse_args()
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     browser=smoke.Browser(args.webdriver_url,args.browser_binary,args.reduced_motion,True)
@@ -137,7 +138,7 @@ def main():
         if exists('.game-modal'):close()
         resize(390,844)
         for pack_name,label in [('contracts','split-cellar/guard-investment'),('playback','restless/adapt')]:
-            source=Path(__file__).resolve().parents[1]/f'docs/playtest-notes/2026-11-19-tactical-cellar/pure/{pack_name}.json.gz'
+            source=Path(args.checkpoint_root)/f'{pack_name}.json.gz'
             pack=json.loads(gzip.decompress(source.read_bytes()))
             run=next(r for r in pack['runs'] if r['label']==label)
             held=modes()[0]

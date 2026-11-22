@@ -1,3 +1,4 @@
+import {recordStoryConstruction} from './cellarStories';
 import type { MissionUnlockedAction } from './missions';
 import { recordLessonCommand } from './lessonGoals';
 import { getConnectedRoomGroup, getRoomGroupBonus } from './roomGroups';
@@ -38,7 +39,7 @@ export function applyUnlockedGameCommand(state: GameState, command: PlacementCom
 export function applyGameCommand(state: GameState, command: PlacementCommand, options?: CommandOptions): CommandResult;
 export function applyGameCommand(state: GameState, command: GameCommand, options?: CommandOptions): CommandResult {
   const result = executePlacement(state, command, options);
-  if (result.ok && isPlacementCommand(command)) recordLessonCommand(state, command);
+  if (result.ok && isPlacementCommand(command)) {recordLessonCommand(state, command);recordStoryConstruction(state,command);}
   return result;
 }
 
