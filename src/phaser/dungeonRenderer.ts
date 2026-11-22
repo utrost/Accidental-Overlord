@@ -25,6 +25,7 @@ const TILE_W = 58, TILE_H = 30;
 /** Owns every world layer and transient tile object; gameplay state stays external. */
 export class DungeonRenderer {
   readonly tileGraphics: Phaser.GameObjects.Graphics;
+  readonly symbolGraphics: Phaser.GameObjects.Graphics;
   readonly pathGraphics: Phaser.GameObjects.Graphics;
   readonly focusGraphics: Phaser.GameObjects.Graphics;
   readonly upgradeGraphics: Phaser.GameObjects.Graphics;
@@ -39,10 +40,11 @@ export class DungeonRenderer {
     private getState: () => GameState, private getContext: () => RunInteractionState,
     private getMission: () => MissionDefinition | null, private iso: IsoConfig) {
     this.tileGraphics = scene.add.graphics();
+    this.symbolGraphics=scene.add.graphics().setDepth(1490);
     this.pathGraphics = scene.add.graphics().setDepth(1500);
     this.focusGraphics = scene.add.graphics().setDepth(1900);
     this.upgradeGraphics = scene.add.graphics().setDepth(1850);
-    uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics, this.upgradeGraphics]);
+    uiCamera.ignore([this.tileGraphics,this.symbolGraphics, this.pathGraphics, this.focusGraphics, this.upgradeGraphics]);
     this.annotationLeaders = scene.add.graphics().setDepth(1799);
     uiCamera.ignore(this.annotationLeaders);
   }
@@ -53,12 +55,13 @@ export class DungeonRenderer {
     this.clearTileSprites();
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     this.annotationLabels.clear();
-    this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
+    this.tileGraphics.destroy();this.symbolGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
     this.annotationLeaders.destroy();
   }
   redrawTiles() {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
+    this.symbolGraphics.clear();
     this.focusGraphics.clear();
     this.upgradeGraphics.clear();
     this.clearTileSprites();
@@ -146,8 +149,8 @@ export class DungeonRenderer {
     }
     // Bounded vector marks share pure domain reach queries; they create no per-tile objects.
     const layers=createTacticalLayers(this.state,this.getMission(),this.context.tacticalLens,this.context.tacticalLayer);
-    for(const p of layers.territory){const pos=this.tileToScreen(p.row,p.col),g=this.tileGraphics;g.lineStyle(1.6,0xc3aad7,.9);line(g,[[pos.x-18,pos.y],[pos.x-18,pos.y-5],[pos.x-10,pos.y-9]],0xc3aad7,1.6);line(g,[[pos.x+18,pos.y],[pos.x+18,pos.y+5],[pos.x+10,pos.y+9]],0xc3aad7,1.6);g.lineBetween(pos.x-3,pos.y,pos.x+3,pos.y).lineBetween(pos.x,pos.y-3,pos.x,pos.y+3);}
-    for(const p of layers.support){const pos=this.tileToScreen(p.row,p.col),g=this.tileGraphics;g.lineStyle(1.6,p.kind==='heal'?0xb5d49a:0xf0d18d,.9).strokeEllipse(pos.x,pos.y,22,12);if(p.kind==='heal')g.lineBetween(pos.x-3,pos.y,pos.x+3,pos.y).lineBetween(pos.x,pos.y-3,pos.x,pos.y+3);else g.strokeEllipse(pos.x,pos.y,30,18);}
+    for(const p of layers.territory)this.drawTacticalSymbol(p,'territory');
+    for(const p of layers.support)this.drawTacticalSymbol(p,p.kind);
     if(this.context.blueprint){
       const mission=this.getMission(),quote=quoteBlueprint(this.state,this.context.blueprint.commands,mission?resolveRunUnlockedActions(mission,this.state):undefined);
       for(const cell of quote.cells){const p=this.tileToScreen(cell.command.row,cell.command.col),g=this.upgradeGraphics,color=cell.ok?0xc7e4ad:0xf0a38e;g.lineStyle(2.5,color,.95).strokeEllipse(p.x,p.y,48,24);if(!cell.ok)g.lineBetween(p.x-7,p.y-5,p.x+7,p.y+5).lineBetween(p.x+7,p.y-5,p.x-7,p.y+5);
@@ -278,6 +281,23 @@ export class DungeonRenderer {
     for (const point of path) {
       const pos = this.tileToScreen(point.row, point.col);
       this.pathGraphics.fillStyle(color, alpha * 0.78).fillCircle(pos.x, pos.y + yOffset, dotRadius);
+    }
+  }
+
+  private drawTacticalSymbol(point:GridPoint,kind:'territory'|'heal'|'slow') {
+    const {x,y}=this.tileToScreen(point.row,point.col),g=this.symbolGraphics;
+    const ink=kind==='territory'?0xc3aad7:kind==='heal'?0xb5d49a:0xf0d18d;
+    // A dark rim keeps the shape readable on both parchment-colored beds and dark earth, including grayscale.
+    for(const [color,width]of [[0x15251d,3.8],[ink,1.6]]) {
+      g.lineStyle(width,color,.95);
+      if(kind==='territory'){
+        line(g,[[x-18,y],[x-18,y-5],[x-10,y-9]],color,width);line(g,[[x+18,y],[x+18,y+5],[x+10,y+9]],color,width);
+        g.lineBetween(x-3,y,x+3,y).lineBetween(x,y-3,x,y+3);
+      }else{
+        g.strokeEllipse(x,y,22,12);
+        if(kind==='heal')g.lineBetween(x-3,y,x+3,y).lineBetween(x,y-3,x,y+3);
+        else g.strokeEllipse(x,y,30,18);
+      }
     }
   }
 

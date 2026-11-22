@@ -12,7 +12,7 @@ export const tacticalKey=[
  'ROUTE: solid line with role letters F / T / S / I / P; a crossed hollow ring marks the first uncovered tile. Gold chevrons show current escape routes.',
  'TERRITORY: corner brackets with a short cross mark Guard Zone response area. This is geometric territory, not a promise that a defender can walk through a closed Door.',
  'SUPPORT: + inside a hollow circle shows Fungus healing reach; double hollow circles show Goose slowing reach. Open paths and closed Doors use the actual support rules. Preparation budgets refill at raid start; an active depleted unit has no available support.',
- 'Depth: terrain, territory, support, routes, labels, upgrade preview, selected tile. Symbols stack; isolate a layer for crowded cells. Coverage is not a damage or victory forecast.',
+ 'Ground symbols draw above furnishings and below units/HP. Depth: terrain and props, territory/support, routes, map labels, upgrade preview, selected tile. Symbols stack; isolate a layer for crowded cells. Coverage is not a damage or victory forecast.',
 ];
 export function createTacticalLayers(state:GameState,mission:MissionDefinition|null,lens:TacticalLens,layer:TacticalLayer) {
  const territory=new Map<string,GridPoint>(),support=new Map<string,GridPoint&{kind:'heal'|'slow'}>();
