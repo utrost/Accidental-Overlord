@@ -24,6 +24,7 @@ const TILE_W = 58, TILE_H = 30;
 
 /** Owns every world layer and transient tile object; gameplay state stays external. */
 export class DungeonRenderer {
+  readonly guidanceGraphics:Phaser.GameObjects.Graphics;
   readonly tileGraphics: Phaser.GameObjects.Graphics;
   readonly symbolGraphics: Phaser.GameObjects.Graphics;
   readonly pathGraphics: Phaser.GameObjects.Graphics;
@@ -39,6 +40,8 @@ export class DungeonRenderer {
   constructor(private scene: Phaser.Scene, private uiCamera: Phaser.Cameras.Scene2D.Camera,
     private getState: () => GameState, private getContext: () => RunInteractionState,
     private getMission: () => MissionDefinition | null, private iso: IsoConfig) {
+    this.guidanceGraphics=scene.add.graphics().setDepth(1950);
+    uiCamera.ignore(this.guidanceGraphics);
     this.tileGraphics = scene.add.graphics();
     this.symbolGraphics=scene.add.graphics().setDepth(1490);
     this.pathGraphics = scene.add.graphics().setDepth(1500);
@@ -55,11 +58,17 @@ export class DungeonRenderer {
     this.clearTileSprites();
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     this.annotationLabels.clear();
+    this.guidanceGraphics.destroy();
     this.tileGraphics.destroy();this.symbolGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
     this.annotationLeaders.destroy();
   }
   redrawTiles() {
     if (!this.tileGraphics) return;
+    this.guidanceGraphics.clear().fillStyle(0xb8d49b,.08);
+    for(const [index,p]of (this.context.guidanceTiles??[]).entries()){
+      const pos=this.tileToScreen(p.row,p.col);this.guidanceGraphics.lineStyle(3,index===0&&this.context.guidanceRejected?0xf3c373:0xb8d49b,.95);this.drawDiamond(this.guidanceGraphics,pos.x,pos.y-2,TILE_W*.9,TILE_H*.9);
+      if(index===0&&this.context.guidanceRejected)this.guidanceGraphics.lineBetween(pos.x-5,pos.y-5,pos.x+5,pos.y+5).lineBetween(pos.x+5,pos.y-5,pos.x-5,pos.y+5);
+    }
     this.tileGraphics.clear();
     this.symbolGraphics.clear();
     this.focusGraphics.clear();

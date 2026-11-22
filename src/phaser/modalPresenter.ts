@@ -1,3 +1,4 @@
+import type {ContinuationCard} from '../ui/continuationView';
 import { buildInfo, buildLabel } from '../buildInfo';
 import { resolvePublicAssetPath } from './assetPaths';
 
@@ -11,6 +12,7 @@ export type UnitCard = {
   action: { id: string; label: string };
 };
 export type ModalView = {
+  continuation?:ContinuationCard;
   kind?: 'selector' | 'planning' | 'view' | 'intro' | 'recap' | 'result';
   title: string;
   subtitle: string;
@@ -85,6 +87,22 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
   subtitle.className = 'game-modal-subtitle';
   subtitle.textContent = view.subtitle;
   card.append(title, subtitle);
+  if(view.continuation) {
+    const v=view.continuation,feature=document.createElement('section');feature.className='game-continue-card';
+    const heading=document.createElement('h2');heading.textContent=v.title;feature.append(heading);
+    const button=document.createElement('button');button.type='button';button.className='primary';button.dataset.actionId=v.action.id;button.textContent=v.action.label;button.addEventListener('click',e=>{e.stopPropagation();onAction?.(v.action.id);});
+    for(const [index,line]of v.lines.entries()){const p=document.createElement('p');p.textContent=line;feature.append(p);if(index===1)feature.append(button);}
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.cols} ${v.rows}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Read-only saved preparation map: rock, open floor, rooms and defenders');
+    const colors={rock:'#455447',dug:'#c19b68',heart:'#f1cd65',lair:'#6b934e',treasury:'#d0ab44',defender:'#e6e5d6',door:'#8b583f'};
+    for(const [kind,color]of Object.entries(colors)){
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');let d='';
+      for(const c of v.cells){const k=c.defender?'defender':c.door?'door':c.room??c.kind;if(k===kind)d+=`M${c.col},${c.row}h.92v.92h-.92z`;}
+      path.setAttribute('d',d);path.setAttribute('fill',color);svg.append(path);
+    }
+    feature.append(svg);const key=document.createElement('small');key.textContent='Abstract saved map · dark rock / earth floor / green Lair / gold Treasury or Box / pale defenders';feature.append(key);
+    card.append(feature);
+  }
+
   if(view.priorities?.length) {
     const priorities=document.createElement('nav');priorities.className='game-preparation-priorities';priorities.setAttribute('aria-label','Before the next wave');
     for(const action of view.priorities) {

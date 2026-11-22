@@ -170,14 +170,10 @@ function turnipRouteRemainsOpen(state: GameState, row: number, col: number, edit
   if (edit === 'seal') tiles[row][col].kind = 'rock';
   else doors[row][col] = { state: 'closed' };
   // The permanent ordinary route must survive every Door closing at wave end.
-  const targets = [boxPoint(state), ...(state.delivery ? [state.delivery.at] : [])];
-  const hasPermanentRoute = activeEntries(state,Number.MAX_SAFE_INTEGER).every(entry=>targets.every(goal=>findGridPath({
-    start: entry, goal, rows: tiles.length, cols: tiles[0].length,
-    isPassable: point => tiles[point.row][point.col].kind !== 'rock' && !doors[point.row]?.[point.col],
-  }).length > 0));
+  const hasPermanentRoute = permanentOrdinaryRoutes({...state,tiles,doors}).every(path=>path.length>0);
   // Active heroes use the actual open/closed states and their own opener ability.
   // Doors only close after all heroes have left, so an open crossing is safe now.
-  return hasPermanentRoute && state.heroes.every(hero => findHeroPath({ ...state, tiles, doors }, hero, hero, escapeEntry(state,hero)).length > 0);
+  return hasPermanentRoute && activePlacementEscapeRoutes({...state,tiles,doors}).every(path=>path.length>0);
 }
 
 function isAdjacentToDungeon(state: GameState, row: number, col: number): boolean {
@@ -252,7 +248,7 @@ function describeMaterialShortage(state: GameState, command: PlacementCommand): 
   return required === undefined ? 'Not enough Materials.' : `Not enough Materials: need ${required}.`;
 }
 
-function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
+export function requiredMaterials(state: GameState, command: PlacementCommand): number | undefined {
   if (command.type === 'seal') return SEAL_MATERIAL_COST;
   if (command.type === 'place-door') return DOOR_MATERIAL_COST;
   if (command.type === 'place-room') return effectiveRoomCost(state,command.room);
@@ -287,3 +283,11 @@ function describeDugTerrainRequirement(command: PlacementCommand): string {
 function fail(reason: PlacementFailureReason): PlacementResult {
   return { ok: false, reason };
 }
+
+/** Validator-owned ordinary routes: every active/future entry to each required crate, with all Doors treated closed. */
+export function permanentOrdinaryRoutes(state:GameState) {
+ return activeEntries(state,Number.MAX_SAFE_INTEGER).flatMap(entry=>[boxPoint(state),...(state.delivery?[state.delivery.at]:[])].map(goal=>findGridPath({start:entry,goal,rows:state.tiles.length,cols:state.tiles[0].length,isPassable:p=>state.tiles[p.row][p.col].kind!=='rock'&&!state.doors[p.row]?.[p.col]})));
+}
+
+/** Current visitor escape paths use their actual opener abilities and open Door states. */
+export function activePlacementEscapeRoutes(state:GameState) {return state.heroes.map(hero=>findHeroPath(state,hero,hero,escapeEntry(state,hero)));}

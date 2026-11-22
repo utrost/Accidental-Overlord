@@ -1,0 +1,19 @@
+
+> accidental-overlord@0.1.0 build
+> tsc && vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 162 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/version.json                   0.12 kB │ gzip:   0.13 kB
+dist/index.html                     0.51 kB │ gzip:   0.33 kB
+dist/assets/index-CIElE6q0.css     14.45 kB │ gzip:   3.41 kB
+dist/assets/index-CGTC-OD3.js   1,618.17 kB │ gzip: 463.08 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.80s

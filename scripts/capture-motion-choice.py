@@ -170,11 +170,11 @@ def main():
         assert browser.js('return window.errors')==[]
         resize(390,844);browser.js('window.motionReloadToken=true;location.reload()')
         smoke.wait_for(lambda:browser.js('return !window.motionReloadToken&&!!window.Phaser'))
-        attach();assert modes()==[args.reduced_motion]*3
-        dom('[data-mission-id="suspicious-floor-technology"]');key('f');capture('reload-device-default.png')
+        attach();assert modes()==[override]*3
+        dom('[data-mission-id="suspicious-floor-technology"]');key('f');capture('reload-remembered-choice.png')
         assert browser.js('return document.querySelector(".game-build-marker").dataset.buildRevision')==build['revision']
         assert browser.js('return window.errors')==[]
-        record('A fresh page restores the actual device motion preference; client revision still matches the tested build')
+        record('A fresh page restores the explicit remembered motion choice; client revision still matches the tested build')
         (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,
             'initialReducedMotion':args.reduced_motion,'browser':browser.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'lateRosters':late_rosters,
             'completedNativeRaids':0,'partialNativeRaids':1,'presentationDiagnostic':'An injected camera shake only; no domain injection',

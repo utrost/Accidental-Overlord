@@ -1,0 +1,463 @@
+{
+  "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+  "artifactId": "d8aa1a4f205e31032c2fbf29e2156363275bd7f9a56fe6d6045d62fa4455f6b2",
+  "capturedOn": "2026-11-22",
+  "method": "Uncropped, uncomposited full-frame Firefox screenshots at exact emulated CSS dimensions. No post-capture editing. Ordinary native controls/paid commands; storage faults, incomplete encounters and imported histories labeled. No physical-phone or human evidence.",
+  "screenshots": [
+    {
+      "path": "selector-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-desktop.png",
+      "evidence": "native-controls",
+      "description": "All eight save-free authored incidents and optional seeded entry; no current compatible save",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 326687,
+      "sha256": "5f5d5d04b72885cfb09aa2453e4e6d3b640de2d0ead1cce146bf45431a4d0bf9"
+    },
+    {
+      "path": "selector-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-phone.png",
+      "evidence": "native-controls",
+      "description": "Scrollable native incident selector",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 117200,
+      "sha256": "a810e9a1a6c89c66f623cd2672131951d95837d890e29aac8fe8dd07d3e026f3"
+    },
+    {
+      "path": "known-nuisance-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-desktop.png",
+      "evidence": "native-controls",
+      "description": "Original authored map with two ordinary paid Rats",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 214036,
+      "sha256": "e5fc8d72a4ac54d9076a6a65b111feed80db690df20381ee468520c0374fc1e1"
+    },
+    {
+      "path": "known-nuisance-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-phone.png",
+      "evidence": "native-controls",
+      "description": "Same paid original scenario at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 95715,
+      "sha256": "dfd71b266ad8e97ed64f0a579a478adc40a02c6210323cae5aa65577bd83bec9"
+    },
+    {
+      "path": "planning-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "planning-desktop.png",
+      "evidence": "native-controls",
+      "description": "Shared planning board with optional desktop docking entry",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 345587,
+      "sha256": "228728b15cc3cdbf8f4e16df49aaeb311415fe769303358011e9a3e7c0f5548f"
+    },
+    {
+      "path": "survival-setup-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "survival-setup-desktop.png",
+      "evidence": "native-controls",
+      "description": "Native seed/contract setup",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 352124,
+      "sha256": "a23e098247220847214f7d9804862f3628acab3b1bf94e90488fe8dc2ee09429"
+    },
+    {
+      "path": "survival-setup-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "survival-setup-phone.png",
+      "evidence": "native-controls",
+      "description": "Native setup at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 148504,
+      "sha256": "21d5b6015c8dedf82966b80b17cd0a4c3ffbb8ee2a4c262c19fad4715e2a6c36"
+    },
+    {
+      "path": "combat-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "combat-phone.png",
+      "evidence": "native-partial",
+      "description": "Paused incomplete original-mission encounter, not a completed-wave claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 90696,
+      "sha256": "2ea33b30c93db621ef3e82c4b99ba7a0b9b332287b9be19d6063c975f15293f3"
+    },
+    {
+      "path": "roster-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "roster-phone.png",
+      "evidence": "native-partial",
+      "description": "Current roster during that incomplete encounter",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 88487,
+      "sha256": "2c5eb09fb6400a4b389879e9fe5864f0ca2df72f6d20a7f9efb7a28170252767"
+    },
+    {
+      "path": "view-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "view-phone.png",
+      "evidence": "native-partial",
+      "description": "Current view controls and preference entry during that incomplete encounter",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 116310,
+      "sha256": "3470b5f037f99e00a4ce9713a6ef21f59825ea30aa27c5d63577c60454e89077"
+    },
+    {
+      "path": "preferences-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "preferences-390x844.png",
+      "evidence": "native-controls",
+      "description": "140% text and remembered motion/audio form",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 118333,
+      "sha256": "24bc9af77db76198e9e64f0368cf90a6b069fae2e716d848a051f45071fb8a91"
+    },
+    {
+      "path": "preferences-small-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "preferences-320x568.png",
+      "evidence": "native-controls",
+      "description": "140% native card reflow at 320\u00d7568",
+      "dimensions": [
+        320,
+        568
+      ],
+      "bytes": 80202,
+      "sha256": "0c2ee403a563d4a741fd14b8da9c2556ec40e7226c4bbb89f4ccd7db7e98bf05"
+    },
+    {
+      "path": "preferences-landscape.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "preferences-844x390.png",
+      "evidence": "native-controls",
+      "description": "140% card and scrolling in short landscape",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 122311,
+      "sha256": "f54f697d083c19bc82ada689a670161973451a4e15ef89ff7c38220ce1c3ab74"
+    },
+    {
+      "path": "first-move-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "first-move-phone.png",
+      "evidence": "native-controls",
+      "description": "Optional actual prologue first task, before paying",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 127490,
+      "sha256": "98df4edf76d14e111a21402e91bf8f732a6b3e1a4236a1b41f52d8ffb017e108"
+    },
+    {
+      "path": "first-rat-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "first-rat-phone.png",
+      "evidence": "native-paid-preparation",
+      "description": "One ordinary paid Rat; task now awaits a real encounter",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 75269,
+      "sha256": "9a09131550eb9d2cc06baf1e30bcd762c34bec5b565383c1214bfdca1c819020"
+    },
+    {
+      "path": "large-text-map-small-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "large-text-map-320x568.png",
+      "evidence": "native-paid-preparation",
+      "description": "140% canvas HUD and reflowed controls at 320\u00d7568",
+      "dimensions": [
+        320,
+        568
+      ],
+      "bytes": 56753,
+      "sha256": "82cc61e3d0af51a033a33cd3ebf9bc2a008299209b90f9ffa165ea4c80883f3c"
+    },
+    {
+      "path": "large-text-map-landscape.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "large-text-map-844x390.png",
+      "evidence": "native-paid-preparation",
+      "description": "140% controls and reserved map bounds after rotation",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 72850,
+      "sha256": "ecd9f4a0e934438377ad0ef693a929644c28cdb0447f59748ee46cd821d24b65"
+    },
+    {
+      "path": "workspace-desktop.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "workspace-desktop.png",
+      "evidence": "native-completed-one-wave",
+      "description": "Docked shared planning/current inspection after one real prologue wave",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 239279,
+      "sha256": "81444189fea9298da644c947a6ebd264ef022673e32fa9c7107cf5f4e0180e52"
+    },
+    {
+      "path": "workspace-large-text-desktop.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "workspace-large-text-desktop.png",
+      "evidence": "native-completed-one-wave",
+      "description": "140% dock at its 1100\u00d7720 minimum desktop breakpoint, above the keyboard legend",
+      "dimensions": [
+        1100,
+        720
+      ],
+      "bytes": 167422,
+      "sha256": "16743ad0d82fa70722975321d08f4f08fc2991c6a665c23b0349564d9375cbba"
+    },
+    {
+      "path": "workspace-paused-desktop.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "workspace-paused-desktop.png",
+      "evidence": "native-partial",
+      "description": "Explicitly paused second encounter; excluded from completed-wave count",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 207674,
+      "sha256": "a7f676c996ba894153a628c964fa1a76ad29b84f83e22a5d41a58afc56f45a27"
+    },
+    {
+      "path": "occupied-repair-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "occupied-repair-phone.png",
+      "evidence": "native-rejected-command",
+      "description": "Real occupied-cell rejection, no charge for the review",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 119435,
+      "sha256": "a81e2a8cbfd511f1a1f61c27a4f48c01f615cc5b16bc6422d014de59353ecae2"
+    },
+    {
+      "path": "capacity-repair-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "capacity-repair-phone.png",
+      "evidence": "native-rejected-command",
+      "description": "Real capacity rejection after ordinary paid Rats, with actual available Lair/budget advice",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 126625,
+      "sha256": "de97f6e6515706e7e821bd6f0d6513c01612d74bf91ed5c3fd17ce271999d42c"
+    },
+    {
+      "path": "route-repair-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "route-repair-phone.png",
+      "evidence": "native-rejected-command",
+      "description": "Real route-blocking Seal rejection, no partial payment",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 138672,
+      "sha256": "c191e39c6cc6567afc8cf291e0ff204d97e5bdc44c81f4b7ada1497674fbc212"
+    },
+    {
+      "path": "protected-route-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "protected-route-phone.png",
+      "evidence": "native-rejected-command",
+      "description": "Rejected cell cross and translucent shared-validator route marks, preserving map art",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 133797,
+      "sha256": "189228732f05e19963ae3d4b090cabd264c641f7c5ae88b8ed1d5b5254ffe182"
+    },
+    {
+      "path": "continue-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-390x844.png",
+      "evidence": "native-reload",
+      "description": "Validated paid v4 preparation promoted after real page reload; 140% Continue action precedes map preview",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 111700,
+      "sha256": "89bc6b38dfe6b54c5b01d126e9c193656b0f8da4c67444746eeff4704a86c98a"
+    },
+    {
+      "path": "continue-small-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-320x568.png",
+      "evidence": "native-reload",
+      "description": "Same read-only validated Continue card at 320\u00d7568",
+      "dimensions": [
+        320,
+        568
+      ],
+      "bytes": 66034,
+      "sha256": "cafa51286d8644d0bf571125479ea63e9ca21fa21bb1608156b153a79763c610"
+    },
+    {
+      "path": "continue-landscape.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-844x390.png",
+      "evidence": "native-reload",
+      "description": "Same validated Continue card in short landscape",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 94803,
+      "sha256": "2dee455b2fc2f647ea5558f3d971f2a3384b62e4d8e0f39786ce7de1b36b22a5"
+    },
+    {
+      "path": "continue-desktop.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-1440x900.png",
+      "evidence": "native-reload",
+      "description": "Same validated Continue card at desktop size",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 337608,
+      "sha256": "f8899dca4442d27f75fbdecca8d2aada47517a9703a967eea08e45c6acbda5a5"
+    },
+    {
+      "path": "continue-previous-valid-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-previous-valid-phone.png",
+      "evidence": "storage-fault-fixture",
+      "description": "Explicit corrupt-current fixture with labeled previous-valid fallback",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 116322,
+      "sha256": "289f5846f5a0fa4fbf9a5e45b9814cdd7b8ba53f41522c92c39f50b9743d9246"
+    },
+    {
+      "path": "saved-corrupt-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "saved-corrupt-phone.png",
+      "evidence": "storage-fault-fixture",
+      "description": "Explicit corrupt checkpoint fixture, no false Continue; supplied raw export remains accessible",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 156306,
+      "sha256": "b9e3e588e03185dd6204e6a542867d6b849ecfa1a5ee42ae50506a2490af40ac"
+    },
+    {
+      "path": "saved-incompatible-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "saved-incompatible-phone.png",
+      "evidence": "older-native-checkpoint-import",
+      "description": "Retained native v3 preparation reserialized for import/storage; supplied text remains exportable, not resumable",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 156306,
+      "sha256": "b9e3e588e03185dd6204e6a542867d6b849ecfa1a5ee42ae50506a2490af40ac"
+    },
+    {
+      "path": "preferences-storage-denied.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "preferences-storage-denied.png",
+      "evidence": "storage-fault-fixture",
+      "description": "Explicit denied preference-storage fixture, applied in-tab choice with truthful warning",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 108640,
+      "sha256": "d352ba32f4a49b261e3aa817b4f9f3d4f06d1a65d90f735ac956eb59e9dc35dc"
+    },
+    {
+      "path": "continue-defeat-result-phone.png",
+      "sourcePack": "features-normal",
+      "sourceFile": "continue-defeat-result-phone.png",
+      "evidence": "legal-terminal-import",
+      "description": "Legal 15-raid defeat import is promoted as result review; preceding raids were not replayed",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 112267,
+      "sha256": "c5743a80af78356a925bac031f9579bba02b8e6746d4002932f33d694d8cf660"
+    },
+    {
+      "path": "delivery-success-phone.png",
+      "sourcePack": "campaign-2x",
+      "sourceFile": "delivery-front-posts-result.png",
+      "evidence": "complete-native-run",
+      "description": "Actual complete three-wave Special Delivery success",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 205717,
+      "sha256": "95d5243bf8b0ea461592c9ef06fffbc3e8f4f2b8f3a23ef3a960ecd3ed642250"
+    },
+    {
+      "path": "delivery-failure-phone.png",
+      "sourcePack": "campaign-2x",
+      "sourceFile": "delivery-neglected-control-result.png",
+      "evidence": "complete-native-run",
+      "description": "Actual unattended delivery failure, original Box still 20 HP",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 143869,
+      "sha256": "3a86beb76f09dbcd0286ea701d257f09e8b88598025996cf0e3690bfddc3609f"
+    }
+  ]
+}

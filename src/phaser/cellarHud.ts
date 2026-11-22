@@ -45,15 +45,17 @@ export class CellarHud extends Phaser.GameObjects.Container {
     return output.setTo(this.x, this.y, this.width, this.height);
   }
 
-  render(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean, width: number, compact: boolean, playback?: CombatPlayback) {
+  render(state: GameState, mission: MissionDefinition | null, mode: HudMode, audio: boolean, width: number, compact: boolean, playback?: CombatPlayback,textScale=1) {
     const view = createCellarHudView(state, mission, mode, audio, playback);
-    const key = JSON.stringify([view, width, compact]);
+    const key = JSON.stringify([view, width, compact,textScale]);
     if (key === this.lastKey) return;
     this.lastKey = key;
+    if(textScale>1){this.renderReadable(view,state,mission,width,compact,textScale);return;}
+    this.progress.setOrigin(1,0);
     const narrow = width < 336;
     const dense = compact || width < 400;
     const baseHeight = dense ? narrow ? 94 : 104 : 138;
-    this.goal.setVisible(!compact).setPosition(12, baseHeight + 10).setWordWrapWidth(width - 24).setText(view.goal);
+    this.goal.setFontSize(13).setVisible(!compact).setPosition(12, baseHeight + 10).setWordWrapWidth(width - 24).setText(view.goal);
     const partyHeight = compact||state.phase==='run-won'||state.phase==='game-over' ? 0 : 48;
     const height = (compact ? baseHeight : baseHeight + 24 + this.goal.height) + partyHeight;
     this.setSize(width, height);
@@ -85,6 +87,25 @@ export class CellarHud extends Phaser.GameObjects.Container {
     const waves = state.survival ? survivalGoal(state) : mission?.winCondition.wavesRequired ?? 7;
     g.fillStyle(0x15281f).fillRoundedRect(12, height - 4, width - 24, 2, 1);
     if (state.wave > 0) g.fillStyle(0xd4b476).fillRoundedRect(12, height - 4, (width - 24) * Math.min(1, state.wave / waves), 2, 1);
+  }
+
+  private renderReadable(view:ReturnType<typeof createCellarHudView>,state:GameState,mission:MissionDefinition|null,width:number,compact:boolean,scale:number){
+    const f=(n:number)=>Math.round(n*scale),g=this.panel.clear();let y=8;
+    this.title.setPosition(12,y).setFontSize(f(17)).setText(this.fit(view.title,width-24,this.title));y+=this.title.height+2;
+    this.progress.setOrigin(0,0).setPosition(12,y).setFontSize(f(10)).setText(this.fit(view.progress,width-24,this.progress));y+=this.progress.height+4;
+    this.mission.setPosition(12,y).setFontSize(f(10)).setText(this.fit(view.mission,width-24,this.mission));y+=this.mission.height+5;
+    const gap=4,left=8,cw=(width-left*2-gap*3)/4,ch=f(34),top=y;
+    for(const [index,r]of view.resources.entries()){
+      const x=left+index*(cw+gap);this.labels[index].setFontSize(f(10)).setPosition(x+4,top+3).setText(r.label==='Materials'&&cw<90?'Mat.':r.label);
+      const value=this.values[index].setScale(1).setFontSize(f(17)).setPosition(x+4,top+f(15)).setText(r.value);value.setScale(Math.min(1,(cw-8)/value.width));
+    }
+    y+=ch+5;this.detail.setPosition(12,y).setFontSize(f(10)).setText(this.fit(view.detail,width-24,this.detail));y+=this.detail.height+6;
+    this.goal.setVisible(!compact).setPosition(12,y).setFontSize(f(12)).setWordWrapWidth(width-24).setText(view.goal);if(!compact)y+=this.goal.height+10;
+    if(!compact&&!['run-won','game-over'].includes(state.phase))y+=Math.ceil(48*scale);
+    this.setSize(width,y);this.text=[view.title,view.mission,view.progress,...view.resources.map(r=>`${r.label} ${r.value}`),view.detail,...(!compact?[view.goal]:[])].join('\n');
+    g.fillStyle(0x22372b,.98).fillRoundedRect(0,0,width,y,12).lineStyle(1,0x9b865d,.7).strokeRoundedRect(.5,.5,width-1,y-1,12);
+    for(let i=0;i<4;i++)g.fillStyle(0x14251d,.85).fillRoundedRect(left+i*(cw+gap),top,cw,ch,6);
+    const waves=state.survival?survivalGoal(state):mission?.winCondition.wavesRequired??7;g.fillStyle(0xd4b476).fillRect(12,y-4,(width-24)*Math.min(1,state.wave/waves),2);
   }
 
   private fit(value: string, width: number, text: Phaser.GameObjects.Text) {
