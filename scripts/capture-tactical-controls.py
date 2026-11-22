@@ -3,7 +3,7 @@
 
 Imports compatible current-content checkpoints produced by retained legal player recipes.
 Legal-checkpoint probes inject no gameplay state. --roster additionally includes
-an explicitly labelled nine-role presentation fixture, separate from balance evidence.
+an explicitly labelled ten-role presentation fixture, separate from balance evidence.
 Phone dimensions and TouchEvents are emulation, not physical-device/player evidence.
 """
 import argparse
@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--browser-binary', default='/snap/firefox/current/usr/lib/firefox/firefox')
     parser.add_argument('--checkpoint-pack', default='docs/playtest-notes/2026-11-22-next-eight/pure/styles.json.gz')
     parser.add_argument('--reduced-motion', action='store_true')
-    parser.add_argument('--roster', action='store_true', help='Check live roster focus/pause and an explicit nine-role layout fixture')
+    parser.add_argument('--roster', action='store_true', help='Check live roster focus/pause and an explicit ten-role layout fixture')
     parser.add_argument('--guide', action='store_true', help='Include roster checks and illustrated guide navigation, values and mission locks')
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
@@ -121,13 +121,13 @@ def main():
             for width,height in [(320,568),(390,844),(844,390),(1440,900),(700,720)]:
                 resize(width,height); dom('[data-action-id="guide:'+group+'"]')
                 fits('role-guide-'+group,width,height)
-                assert browser.js('return document.querySelectorAll(".game-guide-heading img").length') == (5 if group=='intruders' else 4)
+                assert browser.js('return document.querySelectorAll(".game-guide-heading img").length') == (6 if group=='intruders' else 4)
                 jump_id=browser.element('.game-role-jump')[smoke.ELEMENT]
                 browser.call('/element/'+jump_id+'/value',{'text':'\ue010'})
                 jump=browser.js('const j=document.querySelector(".game-role-jump"),r=j.getBoundingClientRect(),t=document.querySelector(".game-modal-toolbar").getBoundingClientRect(),h=[...document.querySelectorAll(".game-modal-section h2")].find(h=>h.textContent===j.selectedOptions[0].textContent).getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,bottom:r.bottom,headingTop:h.top,headingBottom:h.bottom,toolbarBottom:t.bottom,role:j.selectedOptions[0].textContent}')
                 assert jump['width']>=44 and jump['height']>=44 and jump['top']>=0 and jump['bottom']<=height,jump
                 assert jump['headingTop']>=jump['toolbarBottom'] and jump['headingBottom']<=height,jump
-                assert jump['role']==('Priest' if group=='intruders' else 'Angry Goose'),jump
+                assert jump['role']==('Shieldbearer' if group=='intruders' else 'Angry Goose'),jump
                 key('n');assert exists('.game-role-jump') and browser.js('return s.interaction.playback.paused')
                 layouts[-1]['roleJump']=jump
                 capture(f'role-guide-{group}-{width}x{height}.png')
@@ -281,7 +281,7 @@ def main():
                 assert snapshot() == frozen
                 dom('[data-action-id="roster:open"]'); close(); step(30_000)
                 assert snapshot() == frozen and browser.js('return s.interaction.playback.paused')
-                record('Legal paused guide: nine loaded portraits/counterplay sections fit five viewports; switching groups, returning to live units and Back preserve complete state/events/ticks and pause')
+                record('Legal paused guide: ten loaded portraits/counterplay sections fit five viewports; switching groups, returning to live units and Back preserve complete state/events/ticks and pause')
                 resize(390,844)
 
         import_checkpoint(preparation)
@@ -323,13 +323,13 @@ def main():
             record('Actual legal terminal guide returns to the current results without resetting')
         if args.roster:
             browser.js('''s.clearTitleOverlay();s.entities.clear();s.state.phase='game-over';s.state.heartHp=0;
-              s.state.heroes=['fighter','thief','scout','inspector','priest'].map((kind,i)=>({id:'fixture-hero-'+kind,kind,row:0,col:i,hp:1,progress:0,objective:{...s.state.board.box},...(kind==='priest'?{supportRemaining:2,supportCooldown:0}:{})}));
+              s.state.heroes=['fighter','thief','scout','inspector','priest','shieldbearer'].map((kind,i)=>({id:'fixture-hero-'+kind,kind,row:0,col:i,hp:1,progress:0,objective:{...s.state.board.box},...(kind==='priest'?{supportRemaining:2,supportCooldown:0}:kind==='shieldbearer'?{facing:{row:0,col:1}}:{})}));
               s.state.creatures=['rat','goblin','fungus','goose'].map((kind,i)=>({id:'fixture-defender-'+kind,kind,row:0,col:i+4,hp:1,cooldown:0,...(kind==='fungus'||kind==='goose'?{supportRemaining:2}:{}),...(kind==='goose'?{home:{row:0,col:7,radius:2,capacity:1}}:{})}));
               s.state.rooms[0][6]='lair';s.runtimeClock.pendingEvents=[];s.runtimeClock.accumulator=0;s.refreshDefenderPresentation();''')
             step();key('n')
-            for group in ['intruders','defenders']:roster_matrix('nine-role-fixture',group)
-            fixtures.append({'id':'nine-role-roster','injected':True,'purpose':'Portrait/HP/card layout and terminal navigation only; not legal gameplay or balance evidence','roles':9,'viewports':5})
-            record('Explicit nine-role layout fixture: all five intruder/four defender portraits and HP cards fit five viewports; kept separate from legal gameplay evidence')
+            for group in ['intruders','defenders']:roster_matrix('ten-role-fixture',group)
+            fixtures.append({'id':'ten-role-roster','injected':True,'purpose':'Portrait/HP/card layout and terminal navigation only; not legal gameplay or balance evidence','roles':10,'viewports':5})
+            record('Explicit ten-role layout fixture: all six intruder/four defender portraits and HP cards fit five viewports; kept separate from legal gameplay evidence')
         if args.guide:
             dom('[data-action-id="guide:defenders"]');close();key('o')
             dom('[data-action-id="survival:setup"]');close()

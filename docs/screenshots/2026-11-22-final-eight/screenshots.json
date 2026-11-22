@@ -1,0 +1,502 @@
+{
+  "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
+  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "capturedOn": "2026-11-22",
+  "method": "Unedited full-frame Firefox screenshots at exact emulated CSS dimensions. Native controls, imported legal histories and explicit presentation fixtures are labeled. No physical phone or human evidence.",
+  "screenshots": [
+    {
+      "path": "selector-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-desktop.png",
+      "evidence": "native-controls",
+      "description": "All eight authored incidents, optional survival, compatible-save management and preferences",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 326687,
+      "sha256": "5f5d5d04b72885cfb09aa2453e4e6d3b640de2d0ead1cce146bf45431a4d0bf9"
+    },
+    {
+      "path": "selector-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "selector-phone.png",
+      "evidence": "native-controls",
+      "description": "Native incident selector at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 117200,
+      "sha256": "a810e9a1a6c89c66f623cd2672131951d95837d890e29aac8fe8dd07d3e026f3"
+    },
+    {
+      "path": "known-nuisance-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-desktop.png",
+      "evidence": "native-controls",
+      "description": "Actual original authored map with two paid Rats, desktop",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 215179,
+      "sha256": "92c32c48062558bba38fcd62426c7e283d5e38dce2fbe2ce485371211f4ef50e"
+    },
+    {
+      "path": "known-nuisance-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "known-nuisance-phone.png",
+      "evidence": "native-controls",
+      "description": "Same paid original incident at phone dimensions",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 95814,
+      "sha256": "555a3db3ba62408904fb49466996e2ce4555de1fecc04e93c6f3eadd38bb002d"
+    },
+    {
+      "path": "planning-desktop.png",
+      "sourcePack": "documentation",
+      "sourceFile": "planning-desktop.png",
+      "evidence": "native-controls",
+      "description": "Shared current planning, undo and workspace entry",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 347626,
+      "sha256": "60c6bc83910fb252ac688d902ae9692e0e16f792e5d621118901f9a529765a72"
+    },
+    {
+      "path": "survival-setup-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "survival-setup-phone.png",
+      "evidence": "native-controls",
+      "description": "Seed/contract setup with free map preview entry",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 148493,
+      "sha256": "24df8a84c8866815ab293fcafe86f2ee519c34a0d7bd418312490e13bedec02a"
+    },
+    {
+      "path": "combat-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "combat-phone.png",
+      "evidence": "partial-native-encounter",
+      "description": "Explicit incomplete original-mission combat probe; no completed waves in this documentation pack",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 90696,
+      "sha256": "2ea33b30c93db621ef3e82c4b99ba7a0b9b332287b9be19d6063c975f15293f3"
+    },
+    {
+      "path": "roster-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "roster-phone.png",
+      "evidence": "partial-native-encounter",
+      "description": "Actual living roster during the separately identified partial probe",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 88487,
+      "sha256": "2c5eb09fb6400a4b389879e9fe5864f0ca2df72f6d20a7f9efb7a28170252767"
+    },
+    {
+      "path": "view-phone.png",
+      "sourcePack": "documentation",
+      "sourceFile": "view-phone.png",
+      "evidence": "partial-native-encounter",
+      "description": "Camera/motion/audio entry during the partial probe",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 116143,
+      "sha256": "92b8816ec0c4edd2cbbf85142ad1e062950817f70fb94c7f940bef86c4fd2ccd"
+    },
+    {
+      "path": "rat-preparation-phone.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "rat-preparation-phone.png",
+      "evidence": "native-controls",
+      "description": "Actual paid Rat, cosmetic bedding; no logical movement or income",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 90873,
+      "sha256": "1ff83783da0c51e844ad9259b39045b0617b161336394832d3a9d1cbc5785256"
+    },
+    {
+      "path": "undo-phone.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "undo-phone.png",
+      "evidence": "native-controls",
+      "description": "Complete preparation transaction undo through native controls",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 136041,
+      "sha256": "93d3dd89913dbe9320275d0450c910dc81c65bdbd3c74944822bb1e333ea1bd0"
+    },
+    {
+      "path": "seed-map-preview-phone.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "seed-map-preview-phone.png",
+      "evidence": "native-controls",
+      "description": "Read-only exact seed-4 authored-chunk board before starting",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 111939,
+      "sha256": "7c234e72794a2d8897b149a83736a4094cf96aecd99e7c0ca56480e367e27f8b"
+    },
+    {
+      "path": "spring-quote-phone.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "spring-quote-phone.png",
+      "evidence": "native-controls",
+      "description": "Unpaid explicit module quote; replacement preserves charge",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 143941,
+      "sha256": "16362230fbfa59640c6b90a88647921673abd7926c0355de1155ac240fa5edfd"
+    },
+    {
+      "path": "alarm-fired-inspection-phone.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "alarm-fired-inspection-phone.png",
+      "evidence": "native-controls",
+      "description": "Real fired alarm after a complete native raid; paid rearm remains separate",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 107873,
+      "sha256": "ed9975daec3992b7983d2a8a6eac54ac1e377cfaeed557a93975200aba1b628b"
+    },
+    {
+      "path": "audio-settings-390x844.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "audio-settings-390x844.png",
+      "evidence": "native-controls",
+      "description": "Independent remembered volume/mute at 140% UI scale",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 117011,
+      "sha256": "be0786dcec147e45ae77878b013176ba2bfc00123fd98ad5d85b89d51ef343a2"
+    },
+    {
+      "path": "audio-settings-844x390.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "audio-settings-844x390.png",
+      "evidence": "native-controls",
+      "description": "140% audio controls in short landscape",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 121567,
+      "sha256": "a0e191692cbcd4fd457762bb24d2d96d382b8a590710f2dfd3198ffb66c82db3"
+    },
+    {
+      "path": "audio-settings-1440x900.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "audio-settings-1440x900.png",
+      "evidence": "native-controls",
+      "description": "Independent volume/mute and text/motion settings on desktop",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 333754,
+      "sha256": "4260038beea5b88df64281026a898a466d5b10adc369353043920dc33099ea4f"
+    },
+    {
+      "path": "shield-front-party.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "shield-front-party.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Actual announced raid-8 party after a legal raid-7 checkpoint import",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 101987,
+      "sha256": "fd192cfc474b0b96b33b1c84b38e02534924f4bfdf5b00e83f263a413031d1cb"
+    },
+    {
+      "path": "shield-front-facing.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "shield-front-facing.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Actual Shieldbearer, paused after two motion rebuilds; direction and domain unchanged",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 148949,
+      "sha256": "60ffc29847bd6ed02104370270acfc4ba115a8de2c41fca48caeac3abb22eb9a"
+    },
+    {
+      "path": "shield-flank-facing.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "shield-flank-facing.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Actual flanking continuation, same announced party and starting stores",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 153525,
+      "sha256": "d951c351284f1492031b6b7e454d8cd998addb40c36fa719a9a1f5b54251bb18"
+    },
+    {
+      "path": "shield-front-timeline.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "shield-front-timeline.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Actual retained damage prevention and decisive event sequence",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 116369,
+      "sha256": "e50792308bbb5922314731f5b8938eb9664033e49dd163527f7827dbd90d2b6a"
+    },
+    {
+      "path": "shield-flank-paperwork.png",
+      "sourcePack": "final-normal",
+      "sourceFile": "shield-flank-paperwork.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Optional forms from recorded evidence citations with real Rumor and escape consequences",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 121675,
+      "sha256": "c9d0fd27c0279aeebc97a2d4f0b84cda1c35c7183b0ce207dd500d2bc914f303"
+    },
+    {
+      "path": "reduced-rat-preparation-phone.png",
+      "sourcePack": "final-reduced",
+      "sourceFile": "rat-preparation-phone.png",
+      "evidence": "native-controls",
+      "description": "Reduced motion suppresses optional routines; the paid Rat remains at its logical tile",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 90862,
+      "sha256": "1cfe4ee52bdbdfde4431362747cd80bd609315133533fa60fdc877bd47feb868"
+    },
+    {
+      "path": "reduced-shield-flank-facing.png",
+      "sourcePack": "final-reduced",
+      "sourceFile": "shield-flank-facing.png",
+      "evidence": "imported-legal-history-new-raid",
+      "description": "Static reduced-motion Shieldbearer and facing during a real paused continuation",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 153525,
+      "sha256": "d951c351284f1492031b6b7e454d8cd998addb40c36fa719a9a1f5b54251bb18"
+    },
+    {
+      "path": "reduced-audio-settings-320x568.png",
+      "sourcePack": "final-reduced",
+      "sourceFile": "audio-settings-320x568.png",
+      "evidence": "native-controls",
+      "description": "140% reading/audio controls fit a small portrait viewport",
+      "dimensions": [
+        320,
+        568
+      ],
+      "bytes": 80153,
+      "sha256": "3e911902fbf88dac1a760fb744b713f84d4b8a7d13172a297eb62b23fe61f562"
+    },
+    {
+      "path": "full-fighter-defeat-fixture.png",
+      "sourcePack": "comic-normal",
+      "sourceFile": "fighter-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual fighter defeat, full motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 101706,
+      "sha256": "396fdf23feb733dec15168fb924847bc8ccb48f5dd4fc5ae7b49e1a749a3b19f"
+    },
+    {
+      "path": "full-thief-defeat-fixture.png",
+      "sourcePack": "comic-normal",
+      "sourceFile": "thief-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual thief defeat, full motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 104512,
+      "sha256": "3307f83004fa0815b19bbe84ceea6f221cf1157ec5c9f3c85e3c3d12d745d298"
+    },
+    {
+      "path": "full-inspector-defeat-fixture.png",
+      "sourcePack": "comic-normal",
+      "sourceFile": "inspector-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual inspector defeat, full motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 102760,
+      "sha256": "c15de40c328e5b03fd3950ba2f64a065354e4c718a8cff6e4d263f2adb37c27e"
+    },
+    {
+      "path": "reduced-fighter-defeat-fixture.png",
+      "sourcePack": "comic-reduced",
+      "sourceFile": "fighter-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual fighter defeat, reduced motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 102951,
+      "sha256": "5b37e967c0848a72b48ac330a86992554750fb98164cba2da0e4ece2c8195ff8"
+    },
+    {
+      "path": "reduced-thief-defeat-fixture.png",
+      "sourcePack": "comic-reduced",
+      "sourceFile": "thief-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual thief defeat, reduced motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 105255,
+      "sha256": "f9c3e938f8bff56478186d78a6a675adfdab46021efe2826a103dcf314cf6d69"
+    },
+    {
+      "path": "reduced-inspector-defeat-fixture.png",
+      "sourcePack": "comic-reduced",
+      "sourceFile": "inspector-defeat-fixture.png",
+      "evidence": "injected-presentation-fixture",
+      "description": "Explicit one-HP presentation fixture: actual inspector defeat, reduced motion; no legal-strategy or completed-raid claim",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 103230,
+      "sha256": "8567a7e3726dbb7bbd55baaf002073acc9c36c87ff87c68907c1c0cddc5ceac8"
+    },
+    {
+      "path": "trap-modules-phone.png",
+      "sourcePack": "trap-workshop",
+      "sourceFile": "trap-modules-phone.png",
+      "evidence": "native-controls",
+      "description": "Three real paid armed traps: spike, spring coil and alarm bell; preparation only",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 109000,
+      "sha256": "5e7544b566b4b36488e833819b002efdea4fae7370f863ce3262502964c4d61e"
+    },
+    {
+      "path": "trap-modules-desktop.png",
+      "sourcePack": "trap-workshop",
+      "sourceFile": "trap-modules-desktop.png",
+      "evidence": "native-controls",
+      "description": "Three real paid armed traps: spike, spring coil and alarm bell; preparation only",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 221185,
+      "sha256": "63137ccf26e6d68db2c99e72149f718498f1698a721e83d3e10883d9ded1ac82"
+    },
+    {
+      "path": "shieldbearer-390x844.png",
+      "sourcePack": "guide-portraits",
+      "sourceFile": "shieldbearer-390x844.png",
+      "evidence": "native-controls",
+      "description": "Current Shieldbearer portrait, facing/protection and flanking reference; not a party forecast",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 115163,
+      "sha256": "18eee406ee408c2638ba38c2a1579a12127a5d5f15af89e56551815f2fc5af7a"
+    },
+    {
+      "path": "locked-shieldbearer-390x844.png",
+      "sourcePack": "guide-portraits",
+      "sourceFile": "locked-shieldbearer-390x844.png",
+      "evidence": "native-controls",
+      "description": "Original mission guide explicitly excludes optional Shieldbearers; no tools or roles unlocked",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 114568,
+      "sha256": "950a450e5197fb35cb54ede29431e0da3a4dd29d0bfeaa75724298739802ff8e"
+    },
+    {
+      "path": "role-guide-intruders-844x390.png",
+      "sourcePack": "tactical-normal",
+      "sourceFile": "role-guide-intruders-844x390.png",
+      "evidence": "native-controls",
+      "description": "Native short-landscape role jump keeps the new Shieldbearer heading and controls reachable",
+      "dimensions": [
+        844,
+        390
+      ],
+      "bytes": 106778,
+      "sha256": "b19a4a2b366d814fc37e19a5bff38a723a5760a0aceb380d998249769cb56516"
+    },
+    {
+      "path": "workspace-desktop.png",
+      "sourcePack": "player-flow-normal",
+      "sourceFile": "workspace-desktop.png",
+      "evidence": "native-controls",
+      "description": "Current native player-flow regression; legal purchases and exact current-content continuation",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "bytes": 241928,
+      "sha256": "99f201e4428314fe9f07a89fc4a5f16e0d2a163bc9f41bd04d2684f3ad6caa26"
+    },
+    {
+      "path": "continue-390x844.png",
+      "sourcePack": "player-flow-normal",
+      "sourceFile": "continue-390x844.png",
+      "evidence": "native-controls",
+      "description": "Current native player-flow regression; legal purchases and exact current-content continuation",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 111565,
+      "sha256": "31a918fc7ca2696f2449ef0b7a3fb4d3e0688e781f81843af2600bd2dab44bd6"
+    }
+  ]
+}

@@ -81,7 +81,10 @@ def main():
      step(50)
      shield=b.js('return s.state.heroes.find(h=>h.kind==="shieldbearer")')
      if shield and shield['row']>=1 and not seen:
-      b.js('const h=s.state.heroes.find(h=>h.kind==="shieldbearer"),p=s.tileToScreen(h.row,h.col);s.cameras.main.setZoom(1.3).centerOn(p.x,p.y)');step();capture(label.replace('/','-')+'-facing.png','Actual Shieldbearer in raid 8; facing marker follows last movement, protection text remains available');seen=True
+      key('k');frozen=domain();ticks=b.js('return s.runtimeClock.elapsedTicks')
+      for _ in range(2):
+       key('f');dom('[data-action-id="motion:toggle"]');close();assert domain()==frozen;assert b.js('return s.runtimeClock.elapsedTicks')==ticks;assert b.js('return s.entities.facings.size')==1
+      b.js('const h=s.state.heroes.find(h=>h.kind==="shieldbearer"),p=s.tileToScreen(h.row,h.col);s.cameras.main.setZoom(1.3).centerOn(p.x,p.y)');step();capture(label.replace('/','-')+'-facing.png','Actual paused Shieldbearer in raid 8 after two motion rebuilds; facing and complete domain stay fixed');key('k');seen=True
      role=b.js('return window.captureMarker')
      if role:
       if exists('.game-modal'):close()
@@ -89,7 +92,7 @@ def main():
       props=b.js('return [...s.entities.effects].filter(x=>x.getData?.("defeatProp")).map(x=>x.getData("defeatProp"))');assert len(props)>0,('Missing defeat prop',role);reactions.add(role);capture(label.replace('/','-')+f'-defeat-{role}.png','Actual defeat reaction during the imported checkpoint continuation; cosmetic prop is not loot or occupancy');b.js('window.captureMarker=null')
     assert seen;assert b.js('return s.state.phase')==run['finalPhase'];assert b.js('return s.state.resources')==run['resources'];assert b.js('return s.state.stats')==run['stats'];completed+=1
     if exists('.game-modal'):close()
-    key('o');dom('[data-action-id="battle:report"]');dom('[data-action-id="battle:filter:timeline"]');capture(label.replace('/','-')+'-timeline.png','Actual retained shield blocks and decisive sequence; imported first seven raids excluded from new completion count');dom('[data-action-id="battle:filter:paperwork"]');capture(label.replace('/','-')+'-paperwork.png','Optional forms derived only from actual recorded evidence citations, with explicit real Rumor effects');close();record(f'{label}: complete native raid 8 matches generated resources/stats; facing, defeat props, historical report and optional forms verified')
+    key('o');dom('[data-action-id="battle:report"]');dom('[data-action-id="battle:filter:timeline"]');capture(label.replace('/','-')+'-timeline.png','Actual retained shield blocks and decisive sequence; imported first seven raids excluded from new completion count');dom('[data-action-id="battle:filter:paperwork"]');capture(label.replace('/','-')+'-paperwork.png','Optional forms derived only from actual recorded evidence citations, with explicit real Rumor effects');close();record(f'{label}: complete native raid 8 matches generated resources/stats; paused facing/motion rebuilds, defeat props, historical report and optional forms verified')
   # Repeated motion changes, pause and reset tear down new objects as well as old ones.
   if exists('.game-modal'):close()
   for _ in range(20):key('f');dom('[data-action-id="motion:toggle"]');close()

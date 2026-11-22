@@ -318,7 +318,7 @@ export class DungeonRenderer {
   drawTileFocus(tile: GridPoint, color: number) {
     this.focusGraphics.clear();
     const pos = this.tileToScreen(tile.row, tile.col);
-    this.focusGraphics.lineStyle(3, color, 0.95);
+    this.focusGraphics.lineStyle(3, color, 0.95).fillStyle(color, 0);
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 1.08, TILE_H * 1.08);
     this.focusGraphics.lineStyle(1, 0xffffff, 0.55);
     this.drawDiamond(this.focusGraphics, pos.x, pos.y - 1, TILE_W * 0.82, TILE_H * 0.82);

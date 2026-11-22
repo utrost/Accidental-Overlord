@@ -1,0 +1,224 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
+    "sourceDate": "2026-11-22T14:16:19.000Z"
+  },
+  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "applicationTreesUnchanged": true,
+  "releaseFiles": 28,
+  "tests": 848,
+  "testFiles": 133,
+  "releaseToolTests": 8,
+  "finalQualityGateRecorded": false,
+  "campaigns": [
+    {
+      "pack": "campaign-normal",
+      "recipes": 27,
+      "completeWaves": 122,
+      "maxRoutines": 8,
+      "maxFacings": 0,
+      "maxEffects": 12
+    },
+    {
+      "pack": "campaign-reduced",
+      "recipes": 27,
+      "completeWaves": 122,
+      "maxRoutines": 0,
+      "maxFacings": 0,
+      "maxEffects": 12
+    }
+  ],
+  "survival": [
+    {
+      "pack": "choices",
+      "policies": 8,
+      "completeRaids": 182,
+      "nativeActions": 523,
+      "terminalRestores": 8
+    },
+    {
+      "pack": "module-replays",
+      "policies": 3,
+      "completeRaids": 36,
+      "nativeActions": 176,
+      "terminalRestores": 3
+    },
+    {
+      "pack": "shield-replays",
+      "policies": 2,
+      "completeRaids": 16,
+      "nativeActions": 136,
+      "terminalRestores": 0
+    },
+    {
+      "pack": "contracts-first-eight",
+      "policies": 8,
+      "completeRaids": 83,
+      "nativeActions": 339,
+      "terminalRestores": 8
+    },
+    {
+      "pack": "contract-split-supported",
+      "policies": 1,
+      "completeRaids": 18,
+      "nativeActions": 107,
+      "terminalRestores": 1
+    },
+    {
+      "pack": "contracts-last-three",
+      "policies": 3,
+      "completeRaids": 37,
+      "nativeActions": 196,
+      "terminalRestores": 3
+    }
+  ],
+  "features": [
+    {
+      "pack": "final-normal",
+      "completeRaids": 3,
+      "checks": 8,
+      "largeTextLayouts": 4,
+      "importedPriorRaidsExcluded": 14,
+      "activeShieldMotionRebuilds": 4,
+      "laterMotionTransitions": 20
+    },
+    {
+      "pack": "final-reduced",
+      "completeRaids": 3,
+      "checks": 8,
+      "largeTextLayouts": 4,
+      "importedPriorRaidsExcluded": 14,
+      "activeShieldMotionRebuilds": 4,
+      "laterMotionTransitions": 20
+    }
+  ],
+  "playerFlow": [
+    {
+      "pack": "player-flow-normal",
+      "completeWaves": 1,
+      "partialWavesExcluded": 1,
+      "checks": 11,
+      "storageFaultFixtures": 3,
+      "importedTerminalHistoriesExcluded": 1
+    },
+    {
+      "pack": "player-flow-reduced",
+      "completeWaves": 1,
+      "partialWavesExcluded": 1,
+      "checks": 11,
+      "storageFaultFixtures": 3,
+      "importedTerminalHistoriesExcluded": 1
+    }
+  ],
+  "tactical": [
+    {
+      "pack": "tactical-normal",
+      "completeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "layouts": 67,
+      "roleLayoutFixtures": 1
+    },
+    {
+      "pack": "tactical-reduced",
+      "completeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "layouts": 67,
+      "roleLayoutFixtures": 1
+    }
+  ],
+  "motion": [
+    {
+      "pack": "motion-normal",
+      "completeRaids": 0,
+      "partialRaidsExcluded": 1,
+      "lateLegalImportsExcluded": 2,
+      "transitions": 70
+    },
+    {
+      "pack": "motion-reduced",
+      "completeRaids": 0,
+      "partialRaidsExcluded": 1,
+      "lateLegalImportsExcluded": 2,
+      "transitions": 70
+    }
+  ],
+  "comicFixtures": [
+    {
+      "pack": "comic-normal",
+      "completeRaids": 0,
+      "fixtureProbes": 3
+    },
+    {
+      "pack": "comic-reduced",
+      "completeRaids": 0,
+      "fixtureProbes": 3
+    }
+  ],
+  "documentation": {
+    "completeWaves": 0,
+    "partialWaveProbes": 1
+  },
+  "nativeCompletedWavesAndRaids": 628,
+  "partialNativeProbesExcluded": 9,
+  "pure": [
+    {
+      "pack": "choices",
+      "policies": 8,
+      "baselineRaids": 182,
+      "pairedRecoveryRaids": 364
+    },
+    {
+      "pack": "contracts",
+      "policies": 12,
+      "baselineRaids": 138,
+      "pairedRecoveryRaids": 276
+    },
+    {
+      "pack": "styles",
+      "policies": 3,
+      "baselineRaids": 36,
+      "pairedRecoveryRaids": 72
+    },
+    {
+      "pack": "playback",
+      "policies": 1,
+      "baselineRaids": 200,
+      "pairedRecoveryRaids": 400
+    },
+    {
+      "pack": "final",
+      "policies": 5,
+      "baselineRaids": 52,
+      "pairedRecoveryRaids": 104
+    }
+  ],
+  "pairedRecoveryRaids": 1216,
+  "campaignRecordsExactlyEqualPriorV4": 27,
+  "mapSweep": {
+    "seeds": 60,
+    "uniqueTopologies": 43,
+    "invalidLibraryFallbacks": 4,
+    "buildableRange": [
+      32,
+      41
+    ],
+    "wideEngagementCellRange": [
+      9,
+      16
+    ]
+  },
+  "warmContentStages": 7,
+  "hostedCI": {
+    "jobId": 137237324954,
+    "executedSteps": 0,
+    "limitation": "Account billing/spending restriction, not an executed test failure"
+  },
+  "screenshots": 38,
+  "limitations": [
+    "No physical phone or fresh player",
+    "Headless generated sound mapping/lifecycle does not assess heard quality",
+    "No public or Alice deployment",
+    "Imported histories, fixtures, partial probes and failed discovery runs excluded from complete counts"
+  ]
+}

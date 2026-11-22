@@ -27,3 +27,5 @@ Preparation routines: Rat bedding, Goblin spoon polishing, Goose clipboard; elig
 Defeats: Fighter/Shieldbearer dropped shield, Thief sack, Inspector scattered forms, generic crossed remnant for other roles. Only actual defeat/loss events create them, never escape; at most 12 effect objects shared with existing feedback, at most 600 ms lifetime. Reduced motion shows a static crossed prop for 240 ms. Effects are cosmetic, below labels and cleared on reset/restore/shutdown.
 
 Optional citation paperwork derives only from recorded evidence-inspected timeline entries and their real tile evidence category. At most three recent forms in the current report, deterministic title variants, no mandatory modal or new resource effect. Every joke states the real immediate Rumor and separate escape consequence. Historical forms remain historical when the map changes; papers have no map occupancy.
+
+Selected-tile focus explicitly uses transparent fill: its outlines remain above props while the selected bell, coil, bedding and other state art remain visible. This corrects the graphics object’s opaque default fill.

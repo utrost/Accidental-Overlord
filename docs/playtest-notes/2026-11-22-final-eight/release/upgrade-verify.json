@@ -1,0 +1,355 @@
+{
+  "revision": "4041daf84f68e664f7ac6db22f430a7218fe41ea",
+  "dirty": false,
+  "artifactId": "5586a56173b15850bbcf94279970c77f1657622c9f9cbdc53660cb026168f74e",
+  "verified": [
+    {
+      "path": "version.json",
+      "cacheBusted": false,
+      "sha256": "3f814afc832c9bbd8db3fcc421cce4e9d1db43bbbe10c1c6bdbdcb68295c344c",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": false,
+      "sha256": "0d14a20a0cafe0cb57a519b5fc6a701913593ed0a1d696e5ada7dc4005f149d6",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/character-frames.json",
+      "cacheBusted": false,
+      "sha256": "2ae2a8fb7e04ccac436150c2a545b9d656e6d0012d2871c2b6acfcfde00c95f0",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/characters.html",
+      "cacheBusted": false,
+      "sha256": "4702ddd55bbec8842d23548001578e620c5abb2ac9f1c846cbc132da16489f11",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/reference.html",
+      "cacheBusted": false,
+      "sha256": "9ed240f6d02757f51d169bdc4509590e53b8aa9103a4c324392fe8a82c8bbb23",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-BQ5WdQ08.js",
+      "cacheBusted": false,
+      "sha256": "59a88ba4d21dc643e220b52a84abf37e5371b76afe5298e21fc78166d324e16e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-CIElE6q0.css",
+      "cacheBusted": false,
+      "sha256": "9c9796ca7e8dcdad6388905fb9ca45f1448112477b0e107b9c93cabd03d9a817",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/milestones/paperwork-v1.webp",
+      "cacheBusted": false,
+      "sha256": "b909302a64e9cef75b7632f9ff85913a9e8dc2c88656888b35d8114c1be31f7b",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/milestones/repairs-v1.webp",
+      "cacheBusted": false,
+      "sha256": "61353054b62e3364d1c5c1a834b0795504b779aa59000ff1849f77c8a0b07e92",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/milestones/turnips-v1.webp",
+      "cacheBusted": false,
+      "sha256": "c1bee23369411a0642579df0ffd74b3f44cabdc37e30bd2eda17648b4d3a6227",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": false,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": false,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": false,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": false,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": false,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": false,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": false,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fighter-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "0ab7cdc1b22f0774daa30967b0a4e7f90528c070820c6e962ba6a569663bdbb9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fungus-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "b5a280300db1b5c613cea78796370c04ad2fcfebdecf81096ba0c999590ffeff",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/goblin-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "72b35a79aed7998dd32641ea8da7789d532ffe98020bb675225f1adfbe9b7686",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/goose-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "d141e98cd9ae0984e7069d29db3c5c9aa69c1280a97e74f8cd4dccd2950c7d6e",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/inspector-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "be4b2e600e324ec83fa63f79a93c5ec9d6812aad12b3c05d29aa7a0ce2afed95",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/priest-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "db58c0f5945835d34c6aa7afd2896be642ffd688adc3e5c33b10640c7f855d28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/rat-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "54099dbe189acdd597158a290c713630158e792db468ff2f5c9f9307b387b8c5",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/scout-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "a8e01c73903c3b8cde5d75f8cfcfdfb3f779168a108fae12fcf5fe22a863350e",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/shieldbearer-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "80cf8ace4615fb73f3dd9a28dc50f1bd2fb2e6dcffc08f2ba5fc8db66ab8d9d9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/thief-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "d37c337ede698e768a6ab3c8d875747481852b952e4746d17cfa11e0a3eab301",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/turnip-crate-game-v1.png",
+      "cacheBusted": false,
+      "sha256": "79291d52f4540d4202fc1a45a08bf990f635c69396815d61d19f0ab161f8e492",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": false,
+      "sha256": "f34ab43d768c23375dad4285056eb4d6289361f3833f720c338d2d11153198ac",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "version.json",
+      "cacheBusted": true,
+      "sha256": "3f814afc832c9bbd8db3fcc421cce4e9d1db43bbbe10c1c6bdbdcb68295c344c",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "index.html",
+      "cacheBusted": true,
+      "sha256": "0d14a20a0cafe0cb57a519b5fc6a701913593ed0a1d696e5ada7dc4005f149d6",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/character-frames.json",
+      "cacheBusted": true,
+      "sha256": "2ae2a8fb7e04ccac436150c2a545b9d656e6d0012d2871c2b6acfcfde00c95f0",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/characters.html",
+      "cacheBusted": true,
+      "sha256": "4702ddd55bbec8842d23548001578e620c5abb2ac9f1c846cbc132da16489f11",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "art/reference.html",
+      "cacheBusted": true,
+      "sha256": "9ed240f6d02757f51d169bdc4509590e53b8aa9103a4c324392fe8a82c8bbb23",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/index-BQ5WdQ08.js",
+      "cacheBusted": true,
+      "sha256": "59a88ba4d21dc643e220b52a84abf37e5371b76afe5298e21fc78166d324e16e",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/index-CIElE6q0.css",
+      "cacheBusted": true,
+      "sha256": "9c9796ca7e8dcdad6388905fb9ca45f1448112477b0e107b9c93cabd03d9a817",
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "assets/milestones/paperwork-v1.webp",
+      "cacheBusted": true,
+      "sha256": "b909302a64e9cef75b7632f9ff85913a9e8dc2c88656888b35d8114c1be31f7b",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/milestones/repairs-v1.webp",
+      "cacheBusted": true,
+      "sha256": "61353054b62e3364d1c5c1a834b0795504b779aa59000ff1849f77c8a0b07e92",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/milestones/turnips-v1.webp",
+      "cacheBusted": true,
+      "sha256": "c1bee23369411a0642579df0ffd74b3f44cabdc37e30bd2eda17648b4d3a6227",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/CREDITS.md",
+      "cacheBusted": true,
+      "sha256": "1f488909be357c94fdb14d1737c84df4325efe3c413377d2b86614dabdc63171",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/cave-extras/hole01.png",
+      "cacheBusted": true,
+      "sha256": "71f489bbafbca5ca7b68b6703f571a432946ec17391bcdbb49da60cbf4dc9e28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/dark-ruins/ruin-corner-10.png",
+      "cacheBusted": true,
+      "sha256": "d7f83002434b663cfea98361e251fb23578f6d3ae262dd2309cea25d7e7cb660",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/boxes01.png",
+      "cacheBusted": true,
+      "sha256": "7cd20f97bb384f4fe9f847ed2a771cca8dca7fcf5f25c62cd29a1996f5c01547",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/chest01.png",
+      "cacheBusted": true,
+      "sha256": "2db1091602abcc2adc9095743a1d76ee0165712bda8a8647a917cefa6a1ab8fc",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/mushroom01.png",
+      "cacheBusted": true,
+      "sha256": "fc22430394450e13fb76bffbb0f18530f543af2d97c6c484872fcbb2caf297b9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/oga/iso-parts/rocks01.png",
+      "cacheBusted": true,
+      "sha256": "d4f3bccbdb664375ecda3ccbe8b5fcd4cca12191a42f0b8c7839db9e23119014",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fighter-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "0ab7cdc1b22f0774daa30967b0a4e7f90528c070820c6e962ba6a569663bdbb9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/fungus-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "b5a280300db1b5c613cea78796370c04ad2fcfebdecf81096ba0c999590ffeff",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/goblin-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "72b35a79aed7998dd32641ea8da7789d532ffe98020bb675225f1adfbe9b7686",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/goose-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "d141e98cd9ae0984e7069d29db3c5c9aa69c1280a97e74f8cd4dccd2950c7d6e",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/inspector-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "be4b2e600e324ec83fa63f79a93c5ec9d6812aad12b3c05d29aa7a0ce2afed95",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/priest-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "db58c0f5945835d34c6aa7afd2896be642ffd688adc3e5c33b10640c7f855d28",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/rat-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "54099dbe189acdd597158a290c713630158e792db468ff2f5c9f9307b387b8c5",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/scout-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "a8e01c73903c3b8cde5d75f8cfcfdfb3f779168a108fae12fcf5fe22a863350e",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/shieldbearer-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "80cf8ace4615fb73f3dd9a28dc50f1bd2fb2e6dcffc08f2ba5fc8db66ab8d9d9",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/thief-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "d37c337ede698e768a6ab3c8d875747481852b952e4746d17cfa11e0a3eab301",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "assets/storybook/turnip-crate-game-v1.png",
+      "cacheBusted": true,
+      "sha256": "79291d52f4540d4202fc1a45a08bf990f635c69396815d61d19f0ab161f8e492",
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "release-manifest.json",
+      "cacheBusted": true,
+      "sha256": "f34ab43d768c23375dad4285056eb4d6289361f3833f720c338d2d11153198ac",
+      "cacheControl": "no-store"
+    }
+  ]
+}

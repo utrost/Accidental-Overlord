@@ -55,7 +55,7 @@ def main():
    v=b.js('const c=s.cameras.main;return {x:c.x+c.width/2,y:c.y+c.height/2}')
    zoom=b.js('return s.cameras.main.zoom')
    # Floor corners remain reachable when a foreground painted body covers its center.
-   samples=[(0,-13.5),(26,0),(-26,0),(0,13.5),(0,0)] if inspect else [(0,0)]
+   samples=[(0,-14.5),(28.5,0),(-28.5,0),(0,14.5),(14,-7),(-14,-7),(14,7),(-14,7),(0,0)] if inspect else [(0,0)]
    for dx,dy in samples:
     b.click(v['x']+dx*zoom,v['y']+dy*zoom);step()
     if b.js('return s.interaction.focusedTile')=={'row':row,'col':col}:return
@@ -200,7 +200,11 @@ def main():
     assert b.js('return s.state.phase')==replay['finalPhase'] and exists('.game-modal[data-variant="result"]')
     capture(f'{tag}-restored-result.png')
    # Actual reset must release all unit/motion/effect state and restore the seed.
-   dom('.game-modal button');assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
+   if replay['finalPhase'] in ['run-won','game-over']:dom('.game-modal button')
+   else:
+    if exists('.game-modal'):dom('.game-modal button')
+    b.js('document.querySelector("canvas").focus()');b.key('c');step();b.key('c');step()
+   assert b.js('return [s.state.wave,s.state.creatures.length,s.entities.objectCount,s.entities.motion.count,s.interaction.mode]')==[0,0,0,0,'dig']
    reset_metrics=memory();assert reset_metrics['children']==baseline['children'] and reset_metrics['textures']==baseline['textures'] and reset_metrics['keyboard']==base_keyboard,(baseline,reset_metrics)
    run={'label':replay.get('label'), 'seed':replay['seed'],'approach':replay['approach'],'raids':actual,'actions':sum('wait' not in x for x in replay['actions']),'recoveries':recoveries,'interruptedRaids':interruptions,'terminalRestored':a.restore_results,'waveWallSeconds':timings,'finalPhase':replay['finalPhase'],'battleSpeed':a.battle_speed,'pauseEvery':a.pause_every};runs.append(run)
    (out/'native-replays.json').write_text(json.dumps(runs,indent=2)+'\n');print('PASS',tag,len(actual),'raids',flush=True)
