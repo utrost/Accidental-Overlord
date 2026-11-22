@@ -136,7 +136,7 @@ def main():
    for _ in range(50):
     step(1000/60);moved=b.js('const h=s.state.heroes.find(h=>h.id===arguments[0]);return h&&{row:h.row,col:h.col}',scout_id)
     if moved!=origin:break
-   assert moved and moved!=origin;assert b.js('return s.interaction.inspectionSelection.id')==scout_id;key('k')
+   assert moved and moved!=origin;assert b.js('return s.interaction.inspectionSelection.id')==scout_id;assert b.js('return s.interaction.focusedTile')==moved;key('k')
    stable_button=b.js('return window.heldInspectionButton===document.querySelector(".game-map-action-summary")&&document.activeElement===window.heldInspectionButton');b.call('/actions',{'actions':[{'type':'pointer','id':'held-inspection','parameters':{'pointerType':'mouse'},'actions':[{'type':'pointerUp','button':0}]}]});step();assert stable_button,'Live movement replaced the button while it was held';assert exists('.game-modal');close()
    for w,h in [(320,568),(844,390),(390,844)]:
     frozen=domain();resize(w,h);assert domain()==frozen;bar=b.js('const bar=document.querySelector(".game-map-action-bar"),r=bar.getBoundingClientRect();return {hidden:bar.hidden,rect:r.toJSON(),buttons:[...bar.querySelectorAll("button")].map(b=>b.getBoundingClientRect().toJSON()),actionsTop:Math.min(...s.touchButtons.map(b=>b.y))}');assert not bar['hidden'];assert all(x['width']>=44 and x['height']>=44 for x in bar['buttons']);assert bar['rect']['bottom']<=bar['actionsTop'];capture(f'contextual-moving-scout-{w}x{h}.png','Actual moving Scout selected by stable identity; paused native raid 13, overlapping-occupant FIND and rotation retain free compact inspection')
@@ -144,7 +144,7 @@ def main():
    for _ in range(150):
     if not b.js('return s.state.heroes.some(h=>h.id===arguments[0])',scout_id):break
     step(1000/60)
-   assert b.js('return !s.interaction.inspectionSelection&&document.querySelector(".game-map-action-bar").hidden');record('Compact card follows an actual moving Scout by ID across three viewport sizes and removes departed-unit actions after its real escape')
+   assert b.js('return !s.interaction.inspectionSelection&&!s.interaction.focusedTile&&s.dungeon.focusGraphics.commandBuffer.length===0&&document.querySelector(".game-map-action-bar").hidden');record('Compact card follows an actual moving Scout by ID across three viewport sizes and removes departed-unit actions after its real escape')
    for _ in range(36):
     done=b.js('let n=0;while(s.state.phase==="wave-active"&&n++<1000){window.auditTime+=1000/60;s.game.step(window.auditTime,1000/60)}return s.state.phase!=="wave-active"')
     if done:break

@@ -2,7 +2,7 @@ import {CellarWorkflows} from './phaser/cellarWorkflows';
 import {MapActionBar} from './phaser/mapActionBar';
 import {BLUEPRINT_LIMIT,blueprintCommand} from './simulation/constructionBlueprint';
 import {blueprintFocusView} from './ui/constructionView';
-import {createContextualInspection} from './ui/contextualInspection';
+import {createContextualInspection,synchronizeInspectionFocus} from './ui/contextualInspection';
 import { PartyStrip } from './phaser/partyStrip';
 import { partyDetails } from './ui/partyView';
 import { withPausedExit } from './ui/inspectionExit';
@@ -299,6 +299,7 @@ class GameScene extends Phaser.Scene {
     this.tweens.timeScale=this.interaction.playback.paused?0:this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;
 
     this.applySimulationEvents(events);
+    this.refreshInspectionFocus();
     if(events.some(e=>e.type==='hero-slowed'||e.type==='creature-healed'||e.type==='creature-lost'||e.type==='creature-attracted'))this.redrawTiles();
     if(events.some(e=>e.type==='wave-complete'||e.type==='game-over'||e.type==='run-won'))this.saveSurvivalCheckpoint();
     this.entities.sync(this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);
@@ -887,12 +888,19 @@ class GameScene extends Phaser.Scene {
     camera.setZoom(next.zoom).setScroll(next.scrollX, next.scrollY);
   }
 
+  private refreshInspectionFocus() {
+    const change=synchronizeInspectionFocus(this.state,this.interaction);
+    if(change==='departed')this.dungeon.focusGraphics.clear();
+    else if(change==='moved'&&this.interaction.focusedTile)this.drawTileFocus(this.interaction.focusedTile,createTileFocusView(this.state,this.interaction.focusedTile).highlightColor);
+  }
+
   private updateHud() {
+    this.refreshInspectionFocus();
     const compact = this.isCompact();
     const state = this.toSimulationState();
     this.hud.render(state, this.currentMission(), this.interaction.mode, this.audioSettings.enabled, createViewportLayout(this.scale.width, this.scale.height).hudWidth, compact,this.interaction.playback);
     const compactInspection=compact&&this.interaction.mode==='inspect'&&this.interaction.focusedTile&&!this.interaction.titleOverlayVisible?createContextualInspection(state,this.interaction.focusedTile,this.interaction.inspectionSelection,this.currentUnlockedActions()):null;
-    if(compact&&this.interaction.inspectionSelection&&!compactInspection&&!this.interaction.titleOverlayVisible){this.interaction.inspectionSelection=undefined;this.interaction.focusedTile=undefined;}
+    if(compact&&this.interaction.inspectionSelection&&!compactInspection&&!this.interaction.titleOverlayVisible){this.interaction.inspectionSelection=undefined;this.interaction.focusedTile=undefined;this.dungeon.focusGraphics.clear();}
     const sketch=this.interaction.blueprint,barY=compact?(this.touchHelper?.y??(this.scale.height-88))-12:this.hud.y+this.hud.height-46,barWidth=compact?this.uiWidth()-20:this.hud.width-12,barX=compact?10:this.hud.x+6;
     if(sketch)this.mapActionBar?.render({title:`BLUEPRINT · ${sketch.mode.toUpperCase()} · ${sketch.commands.length}`,detail:'Preview only. Tap cells; choose REVIEW to pay.',primary:{id:'blueprint:review',label:'Review blueprint'},actions:[{id:'blueprint:tools',label:'BRUSH'},{id:'blueprint:cancel',label:'CANCEL'}]},barX,barY,barWidth,!this.interaction.titleOverlayVisible);
     else if(compactInspection)this.mapActionBar?.render({title:(this.interaction.historicalFocusNote?'HISTORICAL LOCATION':compactInspection.title)+` · ${compactInspection.point.row},${compactInspection.point.col}`+(compactInspection.occupants>1?` · ${compactInspection.occupants} here`:''),detail:`${this.interaction.historicalFocusNote??''} ${compactInspection.line}`.trim(),portrait:compactInspection.portrait,primary:{id:'inspect:details',label:'Expand inspection'},actions:[compactInspection.action]},barX,barY,barWidth,true);

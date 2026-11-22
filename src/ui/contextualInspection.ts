@@ -10,7 +10,17 @@ import {effectiveTrap} from '../simulation/effectiveRules';
 import {createCreatureInspectionLine,createHeroInspectionLine,createEntityInspectionLines} from './entityInspectionView';
 import {createTileFocusView} from './tileFocusView';
 import {defenderName,defenderRecord} from './cellarCharacters';
+import {resolveRosterTarget} from './unitRosterView';
+import type {RunInteractionState} from './runInteraction';
 export type InspectionSelection={group:'intruders'|'defenders';id:string};
+/** Current identity follows its tile without moving the camera; historical locations have no live identity. */
+export function synchronizeInspectionFocus(state:GameState,interaction:RunInteractionState):'moved'|'departed'|'unchanged' {
+ if(interaction.mode!=='inspect'||!interaction.inspectionSelection)return 'unchanged';
+ const selection=interaction.inspectionSelection,point=resolveRosterTarget(state,selection.group,selection.id);
+ if(!point){interaction.inspectionSelection=undefined;interaction.focusedTile=undefined;return 'departed';}
+ if(interaction.focusedTile?.row===point.row&&interaction.focusedTile.col===point.col)return 'unchanged';
+ interaction.focusedTile=point;return 'moved';
+}
 export function createContextualInspection(state:GameState,tile:GridPoint,selection?:InspectionSelection,unlocks?:readonly MissionUnlockedAction[]) {
  const entity=selection?(selection.group==='intruders'?state.heroes:state.creatures).find(e=>e.id===selection.id):state.heroes.find(e=>e.row===tile.row&&e.col===tile.col)??state.creatures.find(e=>e.row===tile.row&&e.col===tile.col);
  if(selection&&!entity)return null;

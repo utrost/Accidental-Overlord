@@ -1,9 +1,16 @@
 import {describe,it,expect} from 'vitest';
 import {createSurvivalRun} from '../simulation/survivalRun';
-import {createContextualInspection} from './contextualInspection';
+import {createContextualInspection,synchronizeInspectionFocus} from './contextualInspection';
+import {createRunInteractionState} from './runInteraction';
 import {createTacticalLayers} from './tacticalLayers';
 import {survivalMission} from '../simulation/survivalRun';
 describe('compact live inspection',()=>{
+ it('keeps the world selection with the moving identity and clears it on departure while historical tiles stay fixed',()=>{
+  const s=createSurvivalRun('turnips'),i=createRunInteractionState();i.mode='inspect';i.focusedTile={row:0,col:2};i.inspectionSelection={group:'defenders',id:'rat-1'};s.creatures=[{id:'rat-1',kind:'rat',row:0,col:3,hp:4,cooldown:0}];
+  expect(synchronizeInspectionFocus(s,i)).toBe('moved');expect(i.focusedTile).toEqual({row:0,col:3});expect(synchronizeInspectionFocus(s,i)).toBe('unchanged');
+  s.creatures=[];expect(synchronizeInspectionFocus(s,i)).toBe('departed');expect(i.focusedTile).toBeUndefined();expect(i.inspectionSelection).toBeUndefined();
+  i.focusedTile={row:0,col:3};i.historicalFocusNote='Recorded breach';expect(synchronizeInspectionFocus(s,i)).toBe('unchanged');expect(i.focusedTile).toEqual({row:0,col:3});
+ });
  it('follows stable identity, exposes all overlapping occupants and clears departed units',()=>{
   const s=createSurvivalRun('turnips');s.creatures=[{id:'rat-1',kind:'rat',row:0,col:2,hp:4,cooldown:0},{id:'rat-2',kind:'rat',row:0,col:2,hp:8,cooldown:0}];
   const first=createContextualInspection(s,{row:0,col:2});expect(first?.occupants).toBe(2);expect(first?.selection).toEqual({group:'defenders',id:'rat-1'});

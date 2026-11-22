@@ -73,3 +73,17 @@ The [November 19 rules](cellar-decisions.md) need a separate observed session on
 5. Record spontaneous reactions to Jan's notes and the three milestone illustrations. Ask whether the notes clarify the current state, interrupt play or become repetitive. Check that a failure never appears to celebrate safe turnips.
 
 Retain seed, contract, continuation, selected improvements, build/artifact, duration, assistance and verbatim explanations with the evidence form above. The automated 200-raid comparisons establish resource and casualty differences; they do not establish difficulty, enjoyment or human maintenance burden.
+
+## Addendum: construction, explanations, gossip and the farm
+
+The November 22 implementation adds observable questions; this addendum is a protocol, not a completed study. Keep #34/#52 open until actual sessions exist.
+
+1. Let the player discover a blueprint. Before confirmation, ask what will be built and what stores will change. Observe whether planned Dig → Lair dependencies, repeated-cell removal, cancellation and rotation are understood without assistance.
+2. On a phone, observe selection of overlapping/moving occupants, recognition of role versus cosmetic name, compact detail expansion, paid rearm confirmation and returning to the paused battle. Record accidental actions or focus/touch failures.
+3. Ask the player to explain route, territory, support and gap symbols before naming them. Repeat with layers isolated; do not assume a successful automated grayscale capture proves comprehension.
+4. After an actual loss, let the player find TIMELINE and focus an event. Ask whether they distinguish historical location from current occupants and sequence from proven causation. Record a concrete defense change they choose afterward.
+5. At an eligible quiet raid, ask what each gossip costs, which visitor changes and what stays fixed. Record a deliberate choice or decision to keep the original party; do not prompt a preferred threat direction.
+6. After standard continuation, show the voluntary farm project only if discovered or when the study reaches that task. Ask what is gained, what defense reserves are sacrificed, whether the player wants another milestone, and why they choose to continue, retire or return upstairs. Observe pacing and whether the fixed goal feels worthwhile; automated legal success does not answer this.
+7. Record spontaneous recognition of named survivors and Jan setup/payoff lines, including repetition or misunderstanding. Names and jokes confer no combat advantage; do not suggest that the player should find them funny.
+
+Retain the same source/device/duration/assistance evidence and actual quotes as above. Public deployment, automated browser duration and imported checkpoint history cannot substitute for these observations.
