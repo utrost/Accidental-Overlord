@@ -1,6 +1,6 @@
 import type { GridPoint } from '../gameLogic';
 import { applyUnlockedGameCommand } from './commands';
-import { effectiveTrap } from './effectiveRules';
+import {trapModuleRules} from './trapModules';
 import type { MissionUnlockedAction } from './missions';
 import type { GameState } from './state';
 
@@ -10,8 +10,8 @@ export type RearmQuote = { tiles: GridPoint[]; materials: number; key: string };
 export function quoteTrapMaintenance(state: GameState): RearmQuote {
   const tiles = state.traps.flatMap((row, r) => row.flatMap((trap, c) =>
     trap && trap.usesRemaining < 1 ? [{ row: r, col: c }] : []));
-  const materials = tiles.length * effectiveTrap(state).resetCost.materials;
-  return { tiles, materials, key: JSON.stringify([tiles, materials]) };
+  const materials = tiles.reduce((sum,p)=>sum+trapModuleRules(state,state.traps[p.row][p.col]!).resetCost,0);
+  return { tiles, materials, key: JSON.stringify([tiles.map(p=>[p,state.traps[p.row][p.col]]), materials]) };
 }
 
 /** A deliberate preparation action, with the same cost and lesson credit as single-tile rearming. */

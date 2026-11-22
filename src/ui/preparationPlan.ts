@@ -1,3 +1,4 @@
+import {trapModuleRules} from '../simulation/trapModules';
 import { createSurvivalRaidPlan } from '../simulation/survivalPlanner';
 import { boxPoint, primaryEntry } from '../simulation/board';
 import { effectiveCapacity, effectiveCreature, effectiveRoomCost, effectiveTrap, effectiveDigMaterials } from '../simulation/effectiveRules';
@@ -23,14 +24,14 @@ export function createPreparationPlan(state: GameState, mission: MissionDefiniti
     const objective = state.delivery && target.row===state.delivery.at.row && target.col===state.delivery.at.col ? 'Delivery crate' : kind === 'fighter' || kind==='priest' || (target.row===boxPoint(state).row && target.col===boxPoint(state).col) ? 'Turnip Box' : kind==='thief' ? 'Treasury' : kind==='scout' ? 'armed trap' : 'evidence';
     return { kind, target, path, covered, firstGap, objective, count:groups.filter(g=>g.kind===kind&&g.target.row===target.row&&g.target.col===target.col).length };
   });
-  const maintenanceCost = state.traps.flat().reduce((sum,trap)=>sum+(trap && trap.usesRemaining<1 ? effectiveTrap(state).resetCost.materials : 0),0);
+  const maintenanceCost = state.traps.flat().reduce((sum,trap)=>sum+(trap && trap.usesRemaining<1 ? trapModuleRules(state,trap).resetCost : 0),0);
   const maintenanceShortfall = Math.max(0,maintenanceCost-state.resources.materials);
   const unlocked = resolveRunUnlockedActions(mission,state);
   const capacity = Math.max(0,effectiveCapacity(state)-state.creatures.length);
   return { routes, maintenanceCost, maintenanceShortfall, lines: [
     `Next wave ${state.wave+1}${state.survival?` from ${entry.row},${entry.col}`:''}: ${routes.map(route=>`${route.count} ${heroDefinitions[route.kind].label}${route.count>1?'s':''}`).join(' · ')}.`,
     ...routes.map(route=>`${heroDefinitions[route.kind].label} → ${route.objective} (${route.target.row},${route.target.col}): ${Math.max(0,route.path.length-1)} steps; ${route.covered}/${route.path.length} route tiles have current defender or trap coverage.${route.firstGap ? ` First gap: ${route.firstGap.row},${route.firstGap.col}.` : ''}`),
-    'Coverage shows current posts and armed traps, not a damage or victory forecast. Guards may need time to walk; Scouts disarm traps. Inspect individual tiles for occupants and HP.',
+    'Coverage shows current posts and armed trap triggers, not a damage or victory forecast. Guards may need time to walk; Scouts disarm traps. Inspect individual tiles for occupants and HP.',
     ...(state.wetGround ? [`Wet walking: ${state.wetGround.map(p=>`${p.row},${p.col}`).join(' · ')}. Half walking speed for both sides; ordinary shortest routes are retained.`] : []),
     `Budget: ${state.resources.loot} Loot can station ${Math.min(capacity,Math.floor(state.resources.loot/(effectiveCreature(state,'rat').cost.loot??2)))} more Rats within current capacity. ${state.resources.materials} Materials available.`,
     ...(unlocked.includes('rearm-trap') ? [`Maintenance: ${maintenanceCost} Materials to rearm fired traps; ${maintenanceShortfall ? `${maintenanceShortfall} Materials short` : `${state.resources.materials-maintenanceCost} left for construction`}.`] : []),

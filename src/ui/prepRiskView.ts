@@ -1,5 +1,5 @@
+import {trapModuleRules} from '../simulation/trapModules';
 import { primaryEntry } from '../simulation/board';
-import { effectiveTrap } from '../simulation/effectiveRules';
 import { findPath, getGuardZoneForPoint, getRoomCounts, type GridPoint } from '../gameLogic';
 import { findHeroPath } from '../simulation/entityRules';
 import { createNextWavePlan } from '../simulation/wavePlanning';
@@ -35,7 +35,7 @@ export function createPrepRiskView(state: GameState, options: PrepRiskViewOption
   const firedTrapCount = firedTraps.length;
   const materialsToRearm = firedTraps.reduce((total, trap) => {
     if (!trap) return total;
-    return total + (effectiveTrap(state).resetCost.materials);
+    return total + (trapModuleRules(state,trap).resetCost);
   }, 0);
 
   const parts: string[] = [];
@@ -119,7 +119,7 @@ function createTileLabels(state: GameState, roster: HeroKind[]): PrepRiskTileLab
       }
       const trap = state.traps[row]?.[col];
       if (trap && trap.usesRemaining <= 0) {
-        const resetCost = effectiveTrap(state).resetCost.materials;
+        const resetCost = trapModuleRules(state,trap).resetCost;
         labels.push({ row, col, text: `REARM ${resetCost}M`, color: '#b8b1ff' });
       } else if (trap && trap.usesRemaining > 0 && roster.some(kind => (kind === 'thief' || kind === 'scout') && findHeroPath({ ...state, wave: state.wave + 1 }, { kind }, primaryEntry(state), { row, col }).length > 0)) {
         labels.push({ row, col, text: 'PATH +', color: '#ff8f70' });

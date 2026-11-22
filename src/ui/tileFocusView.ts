@@ -1,7 +1,8 @@
+import {trapModuleRules} from '../simulation/trapModules';
 import { isDeliveryTile, movementFactor, deliveryStatus } from '../simulation/deliveryIncident';
 import { previewEntry } from '../simulation/survivalPlanner';
 import { boxPoint } from '../simulation/board';
-import { effectiveTrap, runUpgradeEffect } from '../simulation/effectiveRules';
+import { runUpgradeEffect } from '../simulation/effectiveRules';
 import { type GridPoint } from '../gameLogic';
 import type { GameState } from '../simulation/state';
 import { findGridPath } from '../simulation/pathfinding';
@@ -32,10 +33,10 @@ export function createTileFocusView(state: GameState, point: GridPoint): TileFoc
   }
 
   if (trap) {
-    const definition = effectiveTrap(state);
-    const resetCost = definition.resetCost?.materials ?? 0;
+    const definition = trapModuleRules(state,trap);
+    const resetCost = definition.resetCost;
     return trap.usesRemaining > 0
-      ? view(`Armed ${definition.label}: hurts heroes; Scouts try to disarm it.${state.survival ? ` ${definition.damage} damage.${runUpgradeEffect(state,'trapMaterialRefund') ? ' Recovers 1 Material when fired; none when disarmed.' : ''}` : ''}`, 0xff6b6b)
+      ? view(`Armed ${definition.label}: ${definition.module==='spring'?'pushes an entering intruder one legal tile backward, no damage':definition.module==='alarm'?'calls nearby Rats/Goblins within 3 open steps for 3s, no damage':'hurts heroes'}; Scouts try to disarm it.${state.survival ? ` ${definition.damage} damage.${definition.module==='spike'&&runUpgradeEffect(state,'trapMaterialRefund') ? ' Recovers 1 Material when fired; none when disarmed.' : ''}` : ''}`, 0xff6b6b)
       : view(`Fired ${definition.label}: safe until rearmed for ${resetCost} Material.`, 0x8f8a96);
   }
 

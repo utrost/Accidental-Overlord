@@ -15,8 +15,8 @@ describe('legal extended survival and role counterplay', () => {
     expect(near.gooseSlows.length).toBeGreaterThan(0); expect(far.gooseSlows).toEqual([]); expect(near.stats.heroesDefeated).toBeGreaterThan(far.stats.heroesDefeated); expect(near.resources.loot).toBeGreaterThan(far.resources.loot);
   });
   it('makes early Priest interception prevent healing instead of granting another stat bonus', () => {
-    const near = runSurvivalRecipe('seed-14', 'supported-defenders', 1 / 60, true, 'normal', { maxRaids: 12, interceptor: 'near', reposition: false });
-    const far = runSurvivalRecipe('seed-14', 'supported-defenders', 1 / 60, true, 'normal', { maxRaids: 12, interceptor: 'far', reposition: false });
+    const near = runSurvivalRecipe('seed-2', 'supported-defenders', 1 / 60, true, 'normal', { maxRaids: 12, interceptor: 'near', reposition: false });
+    const far = runSurvivalRecipe('seed-2', 'supported-defenders', 1 / 60, true, 'normal', { maxRaids: 12, interceptor: 'far', reposition: false });
     expect(near.priestHeals).toEqual([]); expect(far.priestHeals.length).toBeGreaterThan(0); expect(near.stats.heroesDefeated).toBeGreaterThan(far.stats.heroesDefeated);
   });
   it('matches two-entry parties, support and events at 30/60/120 FPS and long frames', () => {

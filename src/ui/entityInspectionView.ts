@@ -25,6 +25,7 @@ export function createHeroInspectionLine(state: GameState, hero: HeroState): str
         : hero.kind === 'inspector' ? 'Escaping with filed paperwork' : 'Escaping with trap notes'
       : state.creatures.some(creature => manhattanDistance(creature, hero) <= 1) ? `Fighting a defender; next ${createHeroIntentView(hero,state).intent}`
         : `Heading for ${createHeroIntentView(hero,state).intent}`;
+    if(hero.kind==='shieldbearer')return `${label} · ${hero.hp}/${heroHealthMaximum(state,hero)} HP · facing ${hero.facing?.row===1?'south':hero.facing?.row===-1?'north':hero.facing?.col===-1?'west':'east'}. Front melee −1 (minimum 1), adjacent allies included; side/rear, same-cell and traps bypass. ${intent}.`;
     if(hero.kind==='priest') return `${label} · ${Math.max(0,hero.hp)}/${heroHealthMaximum(state,hero)} HP${status} · ${hero.supportRemaining??0}/6 healing left · range 2, interrupted by adjacent defenders; cannot heal priests. Advances to the Box when no patient is available.`;
     return `${label} · ${Math.max(0, hero.hp)}/${heroHealthMaximum(state, hero)} HP${status} · ${intent}.`;
 }

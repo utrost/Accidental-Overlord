@@ -30,6 +30,7 @@ export function createSurvivalRaidPlan(state: GameState): SurvivalRaidPlan {
   // From raid two, seeds also vary the lead specialist when an eligible objective exists.
   if (budget === 1 && wave > 1 && pool.length > 1)
     heroKinds[0] = pool[Math.floor(seededNumber(run.streams.parties, wave * 16) * pool.length)];
+  if(wave>=8&&seededNumber(run.streams.parties,wave*16+13)<.6){const index=heroKinds.findIndex((kind,i)=>i>0&&kind==='fighter');if(index>=0)heroKinds[index]='shieldbearer';}
   const entries=activeEntries(state,wave);
   const event=run.nextEvent?.raid===wave?run.nextEvent:undefined;
   if(event?.id==='inspection')heroKinds[heroKinds.length-1]=targets.reachableEvidenceCount>0?'inspector':'fighter';

@@ -15,6 +15,7 @@ export type GameCommand =
   | { type: 'reset' };
 
 export type SimEvent =
+  | {type:'shield-blocked';heroId:EntityId;shieldId:EntityId;at:GridPoint;amount:number}
   | { type: 'hero-slowed'; heroId: EntityId; creatureId: EntityId; at: GridPoint; duration: number; remaining: number }
   | { type: 'hero-healed'; healerId: EntityId; heroId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number }
   | { type: 'creature-healed'; healerId: EntityId; creatureId: EntityId; at: GridPoint; amount: number; hp: number; remaining: number; networkSteps?: number }
@@ -22,13 +23,13 @@ export type SimEvent =
   | { type: 'hero-spawned'; heroId: EntityId }
   | { type: 'hero-moved'; heroId: EntityId; to: GridPoint }
   | { type: 'hero-defeated'; heroId: EntityId; cause: string; heroKind?: HeroKind; wasEscaping?: boolean }
-  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId; upgradeDamage?: number }
+  | { type: 'hero-damaged'; heroId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId; attackerKind?:CreatureKind; upgradeDamage?: number }
   | { type: 'creature-damaged'; creatureId: EntityId; at: GridPoint; amount: number; hp: number; attackerId?: EntityId }
   | { type: 'hero-fleeing'; heroId: EntityId; heroKind: HeroKind; at: GridPoint; hp: number }
-  | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number; recoveredMaterials?: number }
+  | { type: 'trap-triggered'; heroId: EntityId; trap: TrapKind; at: GridPoint; damage: number; module?: 'spike'|'spring'|'alarm'; recoveredMaterials?: number }
   | { type: 'trap-disarmed'; heroId: EntityId; trap: TrapKind; at: GridPoint }
   | { type: 'door-opened'; heroId: EntityId; heroKind: HeroKind; at: GridPoint }
-  | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number }
+  | { type: 'evidence-inspected'; heroId: EntityId; at: GridPoint; rumorDelta: number; evidence?:'trap'|'guard'|'treasury'|'lair' }
   | { type: 'hero-escaped'; at?:GridPoint; heroId: EntityId; heroKind: HeroKind; stolenLoot: number; rumorDelta: number }
   | { type: 'loot-stolen'; heroId: EntityId; amount: number; from: GridPoint }
   | { type: 'creature-lost'; creatureId: EntityId }

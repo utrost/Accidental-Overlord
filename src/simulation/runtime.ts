@@ -1,3 +1,4 @@
+import {getNextHeroStepToward} from './entityRules';
 import { heroWaveLevel } from './extendedSurvival';
 import { beginBattleReport, registerBattleIntruder } from './battleReport';
 import { prepareWorldEvent, applyWorldEvent } from './worldEvents';
@@ -92,6 +93,7 @@ export function spawnRuntimeHero(state: GameState, clock: RuntimeClock, kind: He
     ...(state.survival?{entryId:entry.id}:{}),
     objective: resolveSpawnObjective(state, kind,entry,fromWave ? state.heroesSpawnedThisWave : 0),
   };
+  if(kind==='shieldbearer'){const next=getNextHeroStepToward(state,hero,hero.objective);hero.facing=next?{row:next.row-hero.row,col:next.col-hero.col}:{row:0,col:1};}
   state.heroes.push(hero);
   registerBattleIntruder(state, hero);
   if (fromWave) state.heroesSpawnedThisWave += 1;

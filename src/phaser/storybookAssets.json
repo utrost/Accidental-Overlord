@@ -88,5 +88,14 @@
     "height": 56,
     "originX": 0.5,
     "originY": 0.97
+  },
+  "shieldbearer": {
+    "key": "storybook-shieldbearer-game-v1",
+    "path": "assets/storybook/shieldbearer-game-v1.png",
+    "source": "shieldbearer-v1.png",
+    "width": 72,
+    "height": 48,
+    "originX": 0.5,
+    "originY": 0.96
   }
 }

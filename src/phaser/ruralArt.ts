@@ -315,11 +315,13 @@ export function drawDoor(g: G, x: number, y: number, open: boolean) {
     g.fillStyle(0xf2c84b).fillCircle(x + 8, y - 12, 2);
   }
 }
-export function drawTrap(g: G, x: number, y: number, armed: boolean) {
+export function drawTrap(g: G, x: number, y: number, armed: boolean,module:'spike'|'spring'|'alarm'='spike') {
   const p = cellarPalette;
   diamond(g, x, y + 2, 40, 20, p.woodDark);
   diamond(g, x, y, 37, 18, p.wood);
   line(g, [[x - 16, y], [x, y + 8], [x + 16, y]], p.woodLight, 2);
+  if(module==='spring') {line(g,[[x-11,y+1],[x-5,y-3],[x+1,y+1],[x+7,y-3],[x+12,y+1]],armed?0xe6d4a8:0x91846d,2);line(g,[[x-8,y-6],[x+8,y-6],[x+13,y-11]],armed?0xb9d4d7:0x77888a,3);if(!armed)line(g,[[x-8,y-5],[x+8,y+6]],p.woodDark,2);return;}
+  if(module==='alarm') {timber(g,x-2,y-21,4,22);g.fillStyle(armed?0xd7b266:0x8a806c).fillEllipse(x,y-16,19,15);line(g,[[x-10,y-11],[x+10,y-11]],p.woodDark,2);g.fillStyle(p.woodDark).fillCircle(x,y-8,2);if(!armed)line(g,[[x-7,y-21],[x+7,y-8]],p.woodDark,2);return;}
   for (const [dx, dy] of [[-9, 0], [0, -4], [9, 0], [0, 5]]) {
     if (armed) {
       polygon(g, [[x + dx - 4, y + dy], [x + dx + 1, y + dy - 15], [x + dx + 5, y + dy]], 0xb7c4c6);

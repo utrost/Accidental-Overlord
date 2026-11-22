@@ -7,7 +7,7 @@ describe('audio presenter spike', () => {
       status: 'go-generated-cues',
       startupPolicy: 'muted-until-start-overlay',
       license: 'Generated WebAudio oscillator envelopes; no external audio asset license required.',
-      cueIds: ['dig', 'wave-start', 'trap', 'steal', 'ending'],
+      cueIds: ['dig', 'wave-start', 'trap', 'steal', 'ending', 'door', 'spoon', 'honk', 'citation'],
     });
   });
 

@@ -174,3 +174,12 @@ Use the matching clean artifact and the [current native/pure procedure](local-re
 - [ ] Apply 100/120/140% text at phone, small portrait, short landscape and desktop. Cards/trays reflow, native targets remain at least 44px and map/legend bounds do not overlap.
 - [ ] Remember text/mute/Full or Reduced motion across reload/reset/restore; Follow device and defaults restore device precedence. Denied/corrupt preferences remain usable with truthful feedback and no run-save mutation.
 - [ ] Selector promotes only a validated compatible preparation/result, with bounded preview and correct contract/raid/goal. No-save, terminal, previous-valid, incompatible/corrupt and denied cases remain truthful; original incident actions and import/replacement/deletion confirmations remain available.
+
+## Final eight improvements
+
+- [ ] Undo ordinary builds, creature placement, atomic blueprint and module replacement completely; rejected commands add no history. Verify 20-entry bound, raid/progression/reset/reload boundaries and stale quote rejection.
+- [ ] Preview multiple actual seeded maps without saving/replacing; start the reviewed map and inspect both expansion seams, picking and fit. Original authored missions keep their terrain.
+- [ ] Fit Spike/Spring/Alarm through native confirmed payments, preserve fired/armed charge, compare real rearm prices in planning/maintenance/inspection and replay finite spring/alarm encounters.
+- [ ] Inspect the actual Shieldbearer party, portrait/facing and recorded prevention; compare legal frontal/flanking raid-8 continuations, both motion settings and crowded cells.
+- [ ] Verify independent volume/mute reload and zero active voices on mute/reset; silent play retains all information. Check idle routine eligibility, static defeat equivalents, real citation forms, all object limits and teardown.
+- [ ] Test explicit v4→v5 raw-export preservation, cancellation, matching-build rollback and native import. No silent content migration.

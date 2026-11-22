@@ -1,3 +1,4 @@
+import {trapModuleRules} from './trapModules';
 import {recordStoryConstruction} from './cellarStories';
 import type { MissionUnlockedAction } from './missions';
 import { recordLessonCommand } from './lessonGoals';
@@ -88,10 +89,10 @@ function executePlacement(state: GameState, command: GameCommand, options?: Comm
 
   if (command.type === 'rearm-trap') {
     const trap = state.traps[command.row][command.col]!;
-    const definition = effectiveTrap(state);
-    const materialCost = definition.resetCost?.materials ?? 0;
+    const definition = trapModuleRules(state,trap);
+    const materialCost = definition.resetCost;
     state.resources.materials -= materialCost;
-    trap.usesRemaining = definition.usesPerWave;
+    trap.usesRemaining = definition.uses;
     return success(`${definition.label} rearmed. -${materialCost} materials.`);
   }
 

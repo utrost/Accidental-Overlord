@@ -92,14 +92,14 @@ export function mountModal(parent: HTMLElement, view: ModalView, onActivate: () 
     const heading=document.createElement('h2');heading.textContent=v.title;feature.append(heading);
     const button=document.createElement('button');button.type='button';button.className='primary';button.dataset.actionId=v.action.id;button.textContent=v.action.label;button.addEventListener('click',e=>{e.stopPropagation();onAction?.(v.action.id);});
     for(const [index,line]of v.lines.entries()){const p=document.createElement('p');p.textContent=line;feature.append(p);if(index===1)feature.append(button);}
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.cols} ${v.rows}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Read-only saved preparation map: rock, open floor, rooms and defenders');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.cols} ${v.rows}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',v.mapCaption);
     const colors={rock:'#455447',dug:'#c19b68',heart:'#f1cd65',lair:'#6b934e',treasury:'#d0ab44',defender:'#e6e5d6',door:'#8b583f'};
     for(const [kind,color]of Object.entries(colors)){
       const path=document.createElementNS('http://www.w3.org/2000/svg','path');let d='';
       for(const c of v.cells){const k=c.defender?'defender':c.door?'door':c.room??c.kind;if(k===kind)d+=`M${c.col},${c.row}h.92v.92h-.92z`;}
       path.setAttribute('d',d);path.setAttribute('fill',color);svg.append(path);
     }
-    feature.append(svg);const key=document.createElement('small');key.textContent='Abstract saved map · dark rock / earth floor / green Lair / gold Treasury or Box / pale defenders';feature.append(key);
+    feature.append(svg);const key=document.createElement('small');key.textContent=v.mapCaption;feature.append(key);
     card.append(feature);
   }
 

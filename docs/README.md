@@ -1,11 +1,12 @@
 # Documentation index
 
-Index updated 2026-11-22 for the second eight-improvement implementation. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
+Index updated 2026-11-22 for the completed 29-improvement implementation. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
 
 ## Current contracts and procedures
 
 | Subject | Document |
 |---|---|
+| Undo, trap modules, Shieldbearer, chunks, audio and cosmetic personality | [Final eight improvements](final-eight-improvements.md) |
 | Implemented modes, controls, evidence limits | [Current prototype](current-prototype.md) |
 | Player actions and recovery | [Player guide](player-guide.md) |
 | Construction, timeline, compact inspection, layers, names, Jan, gossip and projects | [Second eight improvements](next-eight-improvements.md) |

@@ -18,7 +18,7 @@ it('shows all intruder portraits, actual HP and intent without changing the run'
   } as HeroState));
   const before = structuredClone(state);
   const view = createUnitRosterView(state, 'intruders', { paused: true });
-  expect(view.units).toHaveLength(5);
+  expect(view.units).toHaveLength(6);
   for (const unit of view.units!) {
     const hero = state.heroes.find(h => unit.action.id.endsWith(h.id))!;
     expect(unit.image.path).toBe(storybookAssets[hero.kind].path);

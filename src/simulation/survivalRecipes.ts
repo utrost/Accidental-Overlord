@@ -1,3 +1,4 @@
+import {replaceTrapModule,type TrapModule} from './trapModules';
 import {gossipOffer,commitGossip,projectOffer,purchaseProject,finishRestoration,type GossipDirection} from './cellarProjects';
 import { applyDefenderManagement, type DefenderManagementCommand } from './defenderManagement';
 import { createSurvivalRaidPlan } from './survivalPlanner';
@@ -19,8 +20,8 @@ import type { SimEvent } from './events';
 
 export type SurvivalApproach = 'supported-defenders' | 'trap-investment' | 'guard-investment' | 'neglect';
 export const SURVIVAL_SEED_PACK = ['turnips', 'quiet-cellar', 'seed-13'] as const;
-export type SurvivalRecipeAction = {wave:number;gossip:GossipDirection}|{wave:number;project:'invest'|'finish'}|{wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'restless'|'exemption'|'retire'|'respond'|SectorId};
-export type ExtendedRecipeOptions={gossip?:GossipDirection;farm?:'invest'|'finish';maxRaids:number;captureMilestones?:boolean;specialization?:'reclamation'|'lone-watch'|'spore-network';contract?:SurvivalContractId;restless?:boolean;exemptions?:boolean;preferredUpgrades?:SurvivalUpgradeId[];sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
+export type SurvivalRecipeAction = {wave:number;module:TrapModule;at:{row:number;col:number}}|{wave:number;gossip:GossipDirection}|{wave:number;project:'invest'|'finish'}|{wave:number;wait:number} | { wave: number; command: PlacementCommand; createdId?:string } | { wave: number; upgrade: string } | {wave:number;management:DefenderManagementCommand} | {wave:number;world:'continue'|'restless'|'exemption'|'retire'|'respond'|SectorId};
+export type ExtendedRecipeOptions={trapModule?:TrapModule;shieldPosts?:'front'|'flank';gossip?:GossipDirection;farm?:'invest'|'finish';maxRaids:number;captureMilestones?:boolean;specialization?:'reclamation'|'lone-watch'|'spore-network';contract?:SurvivalContractId;restless?:boolean;exemptions?:boolean;preferredUpgrades?:SurvivalUpgradeId[];sectors?:SectorId[];goose?:'near'|'far';restoreEvery?:number;ignoreEvents?:boolean;maintainUntil?:number;rearDefense?:boolean;reposition?:boolean;interceptor?:'near'|'far';ignoreOrganized?:boolean};
 export function runSurvivalRecipe(
   seed: string,
   approach: SurvivalApproach,
@@ -74,7 +75,7 @@ export function runSurvivalRecipe(
   const room = (row: number, col: number) => execute({ type: 'place-room', room: 'lair', row, col });
   const rat = (row: number, col: number) => execute({ type: 'place-creature', creature: 'rat', row, col });
   const maintain = () => {
-    if (approach === 'neglect' || (extended?.maintainUntil!==undefined&&state.wave>=extended.maintainUntil)) return;
+    if (approach === 'neglect' || extended?.shieldPosts&&state.wave>=7 || (extended?.maintainUntil!==undefined&&state.wave>=extended.maintainUntil)) return;
     if (supportPlacement !== 'normal' && state.wave > 0) return;
     if (state.wave === 0) {
       if (supportPlacement !== 'normal') {
@@ -233,7 +234,16 @@ export function runSurvivalRecipe(
     if(extended&&state.wave>=3){
       for(const sector of extended.sectors??[]){if(!state.survival!.sectors.includes(sector)&&expandCellar(state,sector).ok){actions.push({wave:state.wave,world:sector});maintain();}}
     }
-    consolidateDefense();
+    if(extended?.shieldPosts&&state.wave===7){
+      // A paid, reproducible formation experiment; no terrain, HP or reserve injection.
+      const selectedDamage=state.creatures.filter(c=>c.kind==='rat'||c.kind==='goblin').sort((a,b)=>b.hp-a.hp||a.id.localeCompare(b.id)).slice(0,4),selectedSupport=state.creatures.filter(c=>c.kind==='fungus').sort((a,b)=>b.hp-a.hp||a.id.localeCompare(b.id)).slice(0,2),selected=new Set([...selectedDamage,...selectedSupport].map(c=>c.id));
+      for(const c of [...state.creatures])if(!selected.has(c.id)){const management={type:'dismiss' as const,id:c.id};if(!applyDefenderManagement(state,management).ok)throw Error('Experiment dismissal failed');actions.push({wave:state.wave,management});}
+      for(const row of [2,3,4,5])for(const col of [9,11]){if(state.tiles[row][col].kind==='rock')execute({type:'dig',row,col});if(!state.rooms[row][col])room(row,col);}
+      const positions=[...selectedDamage.map((c,i)=>({id:c.id,row:2+i,col:extended.shieldPosts==='front'?10:11})),...selectedSupport.map((c,i)=>({id:c.id,row:3+i,col:9}))];
+      for(const p of positions){const management={type:'repost' as const,id:p.id,to:{row:p.row,col:p.col}};const r=applyDefenderManagement(state,management);if(!r.ok)throw Error(r.message);actions.push({wave:state.wave,management});settle();}
+    }else consolidateDefense();
+    if(extended?.shieldPosts&&state.wave===7&&extended.captureMilestones){const text=createCheckpoint(state,clock,nextId);if(!text)throw Error('Formation checkpoint rejected');checkpoints.push({wave:7,phase:state.phase,text});}
+    if(extended?.trapModule)for(let row=0;row<state.traps.length;row++)for(let col=0;col<state.traps[row].length;col++){const trap=state.traps[row][col];if(trap&&(trap.module??'spike')!==extended.trapModule&&replaceTrapModule(state,{row,col},extended.trapModule).ok){actions.push({wave:state.wave,module:extended.trapModule,at:{row,col}});settle();}}
     if(extended?.ignoreOrganized&&state.survival!.nextEvent?.id==='organized-raid'){
       const entry=createSurvivalRaidPlan(state).entryId;
       for(const c of [...state.creatures])if(entry==='south'?c.row>=9:c.col>=9){const command:DefenderManagementCommand={type:'dismiss',id:c.id};if(applyDefenderManagement(state,command).ok)actions.push({wave:state.wave,management:command});}
@@ -321,6 +331,7 @@ export function runSurvivalRecipe(
     specialization:extended?.specialization??null,contract:state.survival!.contract,restless:state.survival!.restless,battleLedger:state.battleLedger,
     ...(extended?.farm?{farmRestoration:state.survival!.farmRestoration??0,restorationEnding:state.survival!.restorationEnding??false}:{}),
     finalCheckpoint:createCheckpoint(state,clock,nextId),
+    shieldBlocks:events.filter(e=>e.type==='shield-blocked'),
     trapsTriggered: events.filter((e) => e.type === 'trap-triggered'),
     healed: events.filter((e) => e.type === 'creature-healed'),
     spatialHits: events.filter((e) => e.type === 'hero-damaged' && (e.upgradeDamage ?? 0) > 0),

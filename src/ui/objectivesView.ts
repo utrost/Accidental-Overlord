@@ -64,7 +64,7 @@ export function createObjectivesView(state: GameState, mission: MissionDefinitio
       {id:'party:open',label:'INCOMING / LIVE PARTY'},
       {id:'roster:open',label:'UNITS'},
       {id:'guide:intruders',label:'ROLE GUIDE'},
-      ...(preparing ? [{id:'blueprint:open',label:'CONSTRUCTION BLUEPRINT'},{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),
+      ...(preparing ? [{id:'undo:open',label:'UNDO PREPARATION BUILD'},{id:'blueprint:open',label:'CONSTRUCTION BLUEPRINT'},{id:'show-routes',label:'TACTICAL MAP'},{id:'maintenance:open',label:'MAINTENANCE'}] : []),
       ...(terminal ? [{id:'battle:results',label:'RESULTS'}] : []),
       ...(state.phase==='wave-active' ? [{id:'time:open',label:'PAUSE / TIME'}] : []),
       ...(state.battleLedger ? [{id:'battle:report',label:state.battleLedger.report.outcome==='active'?'CURRENT BATTLE':'LAST BATTLE'}] : []),

@@ -1,6 +1,7 @@
 import type { ContentRegistry, HeroDefinition } from './schema';
 
 export const heroDefinitions = {
+  shieldbearer: {id:'shieldbearer',label:'Shieldbearer',hp:7,hpPerWave:1,moveRate:1.35,attackDamage:1,attackInterval:.9,objective:'turnip-box',escapeRumor:1,abilities:['melee-attack'],presentation:{color:0x74b9d1,strokeColor:0xd4edf0}},
   priest: { id:'priest', label:'Priest', hp:5, hpPerWave:1, moveRate:1.45, attackDamage:1, attackInterval:0.9, objective:'turnip-box', escapeRumor:0, abilities:['melee-attack','party-mend'], presentation:{color:0x74b9d1,strokeColor:0xd4edf0} },
   fighter: {
     id: 'fighter',

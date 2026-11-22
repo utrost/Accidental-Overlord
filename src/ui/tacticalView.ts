@@ -7,7 +7,7 @@ import type { GameState } from '../simulation/state';
 import { createPreparationPlan } from './preparationPlan';
 
 export type TacticalLens = 'all' | 'off' | HeroKind;
-export const tacticalLenses: readonly TacticalLens[] = ['all', 'off', 'fighter', 'thief', 'scout', 'inspector', 'priest'];
+export const tacticalLenses: readonly TacticalLens[] = ['all', 'off', 'fighter', 'thief', 'scout', 'inspector', 'priest', 'shieldbearer'];
 export function isTacticalLens(value: string): value is TacticalLens { return tacticalLenses.includes(value as TacticalLens); }
 
 export function createTacticalView(state: GameState, mission: MissionDefinition, lens: TacticalLens,layer:TacticalLayer='all'): ModalView {

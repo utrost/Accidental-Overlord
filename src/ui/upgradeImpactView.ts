@@ -29,7 +29,7 @@ export function createUpgradeImpact(state:GameState,id:string):UpgradeImpact|nul
     `Capacity ${effectiveCapacity(state)} → ${effectiveCapacity(candidate)}. Existing defenders keep their beds.`,
   );
   if (before.damage !== after.damage || before.materialCost !== after.materialCost || before.resetCost.materials !== after.resetCost.materials) lines.push(
-    `Trap damage ${before.damage} → ${after.damage}; new trap ${before.materialCost} → ${after.materialCost}, rearm ${before.resetCost.materials} → ${after.resetCost.materials} Materials.`,
+    `Spike damage ${before.damage} → ${after.damage}; new trap ${before.materialCost} → ${after.materialCost}, rearm ${before.resetCost.materials} → ${after.resetCost.materials} Materials.`,
   );
   if (effectiveRoomCost(state,'lair') !== effectiveRoomCost(candidate,'lair') || effectiveRoomCost(state,'treasury') !== effectiveRoomCost(candidate,'treasury')) lines.push(
     `Future Lair ${effectiveRoomCost(state,'lair')} → ${effectiveRoomCost(candidate,'lair')}; future Treasury ${effectiveRoomCost(state,'treasury')} → ${effectiveRoomCost(candidate,'treasury')} Materials. Existing construction is not refunded.`,
@@ -42,6 +42,7 @@ export function createUpgradeImpact(state:GameState,id:string):UpgradeImpact|nul
   );
   const ordinance = activeOrdinance(state);
   lines.push(ordinance ? `Comparisons include the current ${ordinance.replaceAll('-',' ')} ordinance and effective limits.` : 'No active next-raid ordinance. Other effective costs and values are unchanged.');
+  if(state.traps.flat().some(t=>t?.module&&t.module!=='spike'))lines.push('Spring and Alarm modules keep zero damage, 2 Material rearms and no reclamation refund. New traps still start as spikes.');
   lines.push('This candidate is not applied. Map marks explain current eligibility, not guaranteed damage, healing or victory.');
   const points:UpgradePoint[]=[];
   const add=(point:GridPoint,label:string,kind:UpgradePoint['kind'])=>{const duplicate=points.find(p=>p.row===point.row&&p.col===point.col);if(duplicate){if(!duplicate.label.includes(label))duplicate.label+=' · '+label;}else points.push({...point,label,kind});};
@@ -66,7 +67,7 @@ export function createUpgradeImpact(state:GameState,id:string):UpgradeImpact|nul
   }
   for(let row=0;row<state.tiles.length;row++)for(let col=0;col<state.tiles[row].length;col++) {
     const at={row,col};
-    if(state.traps[row]?.[col]&&['sharp-scrap','salvaged-springs','quiet-ledger','reclamation-club'].includes(key)) {
+    if(state.traps[row]?.[col]&&(!state.traps[row][col]?.module||state.traps[row][col]?.module==='spike')&&['sharp-scrap','salvaged-springs','quiet-ledger','reclamation-club'].includes(key)) {
       const delta=after.damage-before.damage;
       add(at,key==='reclamation-club'?`${delta} damage · recover 1M only if fired`:`${delta>=0?'+':''}${delta} damage · rearm ${after.resetCost.materials}M`,delta<0?'drawback':'benefit');
     }

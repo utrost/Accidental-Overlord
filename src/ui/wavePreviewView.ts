@@ -23,19 +23,21 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
   const effectiveRumor = Math.max(0,state.resources.rumor + roomRumor);
   const plan = createNextWavePlan(state, mission);
   const tutorialPlan = 'lesson' in plan ? plan : null;
+  const shieldCount=plan.heroKinds.filter(kind=>kind==='shieldbearer').length;
   const priestCount = plan.heroKinds.filter(kind=>kind==='priest').length;
   const fighterCount = plan.heroKinds.filter(kind => kind === 'fighter').length;
   const thiefCount = plan.heroKinds.filter(kind => kind === 'thief').length;
   const scoutCount = plan.heroKinds.filter(kind => kind === 'scout').length;
   const inspectorCount = plan.heroKinds.filter(kind => kind === 'inspector').length;
   const composition = [
+    formatCount(shieldCount,'Shieldbearer','Shieldbearers'),
     formatCount(priestCount,'priest','priests'),
     formatCount(fighterCount, 'fighter', 'fighters'),
     formatCount(thiefCount, 'thief', 'thieves'),
     formatCount(scoutCount, 'scout', 'scouts'),
     formatCount(inspectorCount, 'inspector', 'inspectors'),
   ].filter(Boolean).join(', ');
-  const compactSummary = `${state.survival?`Raid ${nextWave} · ${plan.heroesToSpawn}`:`Next wave ${plan.heroesToSpawn}`}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount], ['P',priestCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}${state.survival?` · ${createSurvivalRaidPlan(state).entryId} entry`:''}`;
+  const compactSummary = `${state.survival?`Raid ${nextWave} · ${plan.heroesToSpawn}`:`Next wave ${plan.heroesToSpawn}`}: ${[['F', fighterCount], ['T', thiefCount], ['S', scoutCount], ['I', inspectorCount], ['P',priestCount],['B',shieldCount]].filter(([, count]) => Number(count) > 0).map(([role, count]) => `${role}${count}`).join(' ')}${plan.pressure?.addedRole ? ' · Rumor +1' : ''}${state.survival?` · ${createSurvivalRaidPlan(state).entryId} entry`:''}`;
   const rumorText = roomRumor > 0
     ? `effective Rumor ${effectiveRumor} after Treasury pressure`
     : `Rumor ${effectiveRumor}`;
@@ -52,7 +54,7 @@ export function createWavePreviewView(state: GameState, mission?: MissionDefinit
   return {
     compactSummary,
     summary: `Next wave: ${plan.heroesToSpawn} ${pluralize('hero', plan.heroesToSpawn)} — ${composition}.${plan.pressure?.addedRole ? ' Rumor +1 visitor.' : ''}`,
-    bark: priestCount>0 ? 'Bark: A Priest can mend 6 HP across the party, range 2 through open paths. Intercept beside the Priest to interrupt healing; it cannot heal itself.' : createWaveBark({
+    bark: shieldCount>0?'Bark: Shieldbearer protection reduces frontal melee by 1. Flank from the sides or use traps; the arrow shows its last step.':priestCount>0 ? 'Bark: A Priest can mend 6 HP across the party, range 2 through open paths. Intercept beside the Priest to interrupt healing; it cannot heal itself.' : createWaveBark({
       fighterCount,
       thiefCount,
       scoutCount,

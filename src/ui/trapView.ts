@@ -6,7 +6,7 @@ export type TrapMarkerView = {
   strokeColor: number;
   fillAlpha: number;
   strokeAlpha: number;
-  label: 'ARMED' | 'FIRED';
+  label: string;
   labelColor: string;
 };
 
@@ -19,7 +19,7 @@ export function createTrapMarkerView(trap: NonNullable<TrapCell>): TrapMarkerVie
     strokeColor: definition.presentation.strokeColor ?? 0xffffff,
     fillAlpha: armed ? 0.76 : 0.22,
     strokeAlpha: armed ? 0.95 : 0.35,
-    label: armed ? 'ARMED' : 'FIRED',
+    label: `${trap.module==='spring'?'SPRING ':trap.module==='alarm'?'ALARM ':''}${armed?'ARMED':'FIRED'}`,
     labelColor: armed ? '#ffe27a' : '#9aa0ad',
   };
 }

@@ -25,7 +25,7 @@ describe('objectives and maintenance card', () => {
   });
   it('keeps tactical work within immediate reach and returns terminal planning to the actual result',()=>{
     const mission=getMission('known-nuisance')!,state=createGameStateForMission(mission.id)!;
-    expect(createObjectivesView(state,mission,true).navigation?.map(a=>a.id)).toEqual(['party:open','roster:open','guide:intruders','blueprint:open','show-routes','maintenance:open']);
+    expect(createObjectivesView(state,mission,true).navigation?.map(a=>a.id)).toEqual(['party:open','roster:open','guide:intruders','undo:open', 'blueprint:open','show-routes','maintenance:open']);
     const s=createSurvivalRun('turnips');s.survival!.extended=true;s.survival!.restless=true;s.phase='game-over';s.wave=20;s.heartHp=0;
     const view=createObjectivesView(s,survivalMission,true);
     expect(view.navigation?.some(a=>a.id==='battle:results')).toBe(true);

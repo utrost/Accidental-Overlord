@@ -1,3 +1,6 @@
+import {PreparationUndo} from './simulation/preparationUndo';
+import {survivalMapPreview} from './ui/survivalMapPreview';
+import {CueMixer} from './phaser/cueMixer';
 import {PlayerFlow} from './phaser/playerFlow';
 import {PreferenceStore,resolveReducedMotion,type PresentationSettings} from './persistence/preferences';
 import {createPreferenceView} from './ui/preferenceView';
@@ -132,9 +135,9 @@ class GameScene extends Phaser.Scene {
   private pendingContract?:SurvivalContractId;
   private deviceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   private reducedMotion = resolveReducedMotion(this.preferences,this.deviceMotion.matches);
-  private audioContext?: AudioContext;
-  private audioEnabled = false;
-  private audioSettings: AudioSettings = { enabled: this.preferences.audio, volume: 1 };
+  private readonly preparationUndo=new PreparationUndo();
+  private readonly cueMixer=new CueMixer();
+  private audioSettings: AudioSettings = { enabled: this.preferences.audio, volume: this.preferences.volume??1 };
 
   preload() {
     for (const asset of Object.values(storybookAssets)) {
@@ -153,6 +156,7 @@ class GameScene extends Phaser.Scene {
     this.configureCamera();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.entities.clear();
+      this.cueMixer.destroy();
       this.dungeon.destroy();
       this.clearTitleOverlay();
     });
@@ -171,7 +175,7 @@ class GameScene extends Phaser.Scene {
       if(!['game-over','run-won'].includes(this.state.phase))this.showPartyDetails();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.partyStrip?.destroy();this.partyStrip=undefined;});
-    this.workflows=new CellarWorkflows({state:()=>this.state,interaction:()=>this.interaction,unlockedActions:()=>this.currentUnlockedActions(),show:v=>this.showWorkflow(v),clearModal:()=>this.clearTitleOverlay(),setMode:m=>this.setMode(m),redraw:()=>this.redrawTiles(),save:()=>this.saveSurvivalCheckpoint(),updateHud:()=>this.updateHud(),planning:f=>this.showLessonGoal(f),tactical:()=>this.showTacticalMap(),report:f=>this.showBattleReport(f),focus:(r,c)=>this.focusCellarTile(r,c),results:()=>this.showTitleOverlay('reset')});
+    this.workflows=new CellarWorkflows({history:this.preparationUndo,rebuild:()=>{this.flow?.reset();this.refreshDefenderPresentation();},state:()=>this.state,interaction:()=>this.interaction,unlockedActions:()=>this.currentUnlockedActions(),show:v=>this.showWorkflow(v),clearModal:()=>this.clearTitleOverlay(),setMode:m=>this.setMode(m),redraw:()=>this.redrawTiles(),save:()=>this.saveSurvivalCheckpoint(),updateHud:()=>this.updateHud(),planning:f=>this.showLessonGoal(f),tactical:()=>this.showTacticalMap(),report:f=>this.showBattleReport(f),focus:(r,c)=>this.focusCellarTile(r,c),results:()=>this.showTitleOverlay('reset')});
     this.mapActionBar=new MapActionBar(document.getElementById('game')!,id=>{this.synchronizeRunAt(performance.now(),true);if(!this.interaction.titleOverlayVisible){if(!this.flow?.handle(id))this.workflows?.handle(id);}});
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.mapActionBar?.destroy();this.mapActionBar=undefined;});
     this.interfaceChrome = new InterfaceChrome(this);
@@ -280,6 +284,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private loadActiveMissionState(missionId = ACTIVE_MISSION_ID, seed='turnips', contract:SurvivalContractId='standard') {
+    this.preparationUndo.clear('New run: preparation history cleared.');this.cueMixer.clear();
     this.interaction = createRunInteractionState();
     this.clearWorkflowQuotes();this.flow?.reset();
     this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
@@ -596,6 +601,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private startWave() {
+    this.preparationUndo.clear('Raid started: earlier construction is committed.');
     this.interaction.blueprint=undefined;this.clearWorkflowQuotes();
     if (this.state.phase === 'game-over' || this.state.phase === 'run-won') return;
     if (this.state.phase === 'wave-active') {
@@ -651,6 +657,7 @@ class GameScene extends Phaser.Scene {
       this.workflows?.clearQuotes();this.state.message='Blueprint only. Tap a command again to remove it; REVIEW before paying.';this.redrawTiles();this.updateHud();return;
     }
     const state = this.toSimulationState();
+    const before=structuredClone(this.state);
     const command = createPlayerPlacementCommand(state, mode, tile);
     const options = command.type === 'place-creature'
       ? { entityId: `rat-${this.state.nextCreatureId}` }
@@ -660,14 +667,17 @@ class GameScene extends Phaser.Scene {
 
     this.flow?.command(command,result.ok,result.ok?result.placedCreature?.id:undefined);
     if (!result.ok){this.updateHud();return;}
+    if(command.type==='place-door')this.playAudioCue(resolveAudioCue({type:'action',action:'door'},this.audioSettings));
     if (command.type === 'dig') this.playAudioCue(resolveAudioCue({ type: 'action', action: 'dig' }, this.audioSettings));
     if (result.placedCreature) {
       this.entities.createCreaturePresentation(result.placedCreature.id, result.placedCreature.kind, tile.row, tile.col);
       this.state.nextCreatureId += 1;
       this.saveSurvivalCheckpoint();
       if(result.placedCreature.kind==='goose'&&!this.state.survival?.taughtRoles.includes('goose'))this.showSurvivalRoleLesson('goose');
+      this.preparationUndo.record(before,this.state,command.type);
       return;
     }
+    this.preparationUndo.record(before,this.state,command.type);
     this.redrawTiles();
     this.saveSurvivalCheckpoint();
   }
@@ -681,6 +691,7 @@ class GameScene extends Phaser.Scene {
       this.playAudioCue(resolveAudioCue({ type: 'event', event }, this.audioSettings));
       if (event.type === 'hero-damaged' || event.type === 'creature-damaged') {
         this.entities.damage(event);
+      } else if(event.type==='shield-blocked'){this.entities.showAlert(event.at.row,event.at.col,`SHIELD −${event.amount}`);
       } else if (event.type === 'hero-slowed') {
         this.entities.act(event.creatureId,'honk');this.entities.showAlert(event.at.row,event.at.col,'SLOWED');
       } else if (event.type === 'hero-healed') {
@@ -713,6 +724,7 @@ class GameScene extends Phaser.Scene {
         this.entities.showAlert(event.at.row, event.at.col, 'FLEE');
         this.state.message = 'A badly hurt fighter is fleeing. Stop them before panic becomes rumor.';
       } else if (event.type === 'trap-triggered') {
+        this.entities.showAlert(event.at.row,event.at.col,event.module==='spring'?'SPRING':event.module==='alarm'?'ALARM':'TRAP');
         if (!this.reducedMotion) this.cameras.main.shake(50, 0.002);
         this.redrawTiles();
       } else if (event.type === 'door-opened') {
@@ -917,6 +929,7 @@ class GameScene extends Phaser.Scene {
   }
 
   private updateHud() {
+    this.preparationUndo.reconcile(this.state);
     this.refreshInspectionFocus();
     const compact = this.isCompact();
     const state = this.toSimulationState();
@@ -974,6 +987,7 @@ class GameScene extends Phaser.Scene {
   private toggleAudio() {
     cancelRunConfirmations(this.interaction);
     this.audioSettings = toggleAudioSettings(this.audioSettings);
+    if(!this.audioSettings.enabled)this.cueMixer.clear();
     this.preferences={...this.preferences,audio:this.audioSettings.enabled};this.preferenceStore.write(this.preferences);
     this.state.message = this.audioSettings.enabled
       ? this.isCompact() ? 'Audio on. INFO → MUTE silences cues.' : 'Audio on. Press M to mute cues.'
@@ -1239,7 +1253,8 @@ class GameScene extends Phaser.Scene {
     if(id==='preferences:apply'){
       const text=Number((document.getElementById('preference-text') as HTMLSelectElement)?.value),motion=(document.getElementById('preference-motion') as HTMLSelectElement)?.value,audio=(document.getElementById('preference-audio') as HTMLSelectElement)?.value==='true';
       if(![1,1.2,1.4].includes(text)||!['device','reduced','full'].includes(motion))return;
-      const next:PresentationSettings={textScale:text as PresentationSettings['textScale'],motion:motion as PresentationSettings['motion'],audio};const result=this.preferenceStore.write(next);this.applyPresentationPreferences(next);this.showPreferences(result.message);return;
+      const volume=Number((document.getElementById('preference-volume') as HTMLSelectElement)?.value??1);if(![0,.25,.5,.75,1].includes(volume))return;
+      const next:PresentationSettings={volume,textScale:text as PresentationSettings['textScale'],motion:motion as PresentationSettings['motion'],audio};const result=this.preferenceStore.write(next);this.applyPresentationPreferences(next);this.showPreferences(result.message);return;
     }
     if(id==='preferences:reset'){const result=this.preferenceStore.reset();this.applyPresentationPreferences(this.preferenceStore.read().settings);this.showPreferences(result.message);return;}
         if(this.workflows?.handle(id))return;
@@ -1279,12 +1294,13 @@ class GameScene extends Phaser.Scene {
         if(id.startsWith('tactical:')){const lens=id.slice(9);if(isTacticalLens(lens)){this.interaction.tacticalLens=lens;this.showTacticalMap();}return;}
         if(id==='maintenance:open'){this.showMaintenance();return;}
         if(id==='maintenance:review'){this.showMaintenance(undefined,true);return;}
-        if(id.startsWith('maintenance:confirm:')){const r=rearmAllTraps(this.state,id.slice(20),this.currentUnlockedActions()??[]);this.state.message=r.message;if(r.ok){this.redrawTiles();this.saveSurvivalCheckpoint();}this.showMaintenance(r.message);return;}
+        if(id.startsWith('maintenance:confirm:')){const before=structuredClone(this.state);const r=rearmAllTraps(this.state,id.slice(20),this.currentUnlockedActions()??[]);this.state.message=r.message;if(r.ok){this.preparationUndo.record(before,this.state,'paid trap maintenance');this.redrawTiles();this.saveSurvivalCheckpoint();}this.showMaintenance(r.message);return;}
         if(id==='time:open'){this.showCombatTime();return;}
         if(id==='time:1'||id==='time:2'){this.interaction.playback={paused:false,battleSpeed:id==='time:2'?2:1};this.tweens.timeScale=this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1;this.clearTitleOverlay();this.state.message=`Combat set to ${this.interaction.playback.battleSpeed}×. Preparation uses normal time.`;this.updateHud();return;}
         if(id==='survival:incidents') {this.showIncidentSelector();return;}
         if(id==='survival:setup') {this.showSurvivalSetup();return;}
-        if(id==='survival:start') {
+        if(id==='survival:preview-start'){if(this.pendingSeed)this.beginNewSurvival(this.pendingSeed,this.pendingContract??'standard');return;}
+        if(id==='survival:start'||id==='survival:preview') {
           const input=document.getElementById('survival-seed') as HTMLInputElement|null;
           if (!input)return;
           input.value=input.value.trim();
@@ -1292,9 +1308,8 @@ class GameScene extends Phaser.Scene {
           const seed=normalizeSurvivalSeed(input.value);if(!seed)return;
           const selected=(document.getElementById('survival-contract') as HTMLSelectElement|null)?.value??'standard';
           if(!isSurvivalContract(selected))return;
-          const saved=this.survivalStore.read();
-          if(saved.checkpoint||saved.preserved){this.pendingSeed=seed;this.pendingContract=selected;this.showNewSurvivalConfirmation();return;}
-          this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,selected);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;
+          if(id==='survival:preview'){this.pendingSeed=seed;this.pendingContract=selected;this.showWorkflow(survivalMapPreview(seed,selected));return;}
+          this.beginNewSurvival(seed,selected);return;
         }
         if(id==='survival:new-confirmed'){const seed=this.pendingSeed,contract=this.pendingContract??'standard';if(!seed)return;this.pendingSeed=undefined;this.pendingContract=undefined;this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,contract);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();return;}
         if(id==='survival:saved'){this.showSavedRun();return;}
@@ -1340,7 +1355,8 @@ class GameScene extends Phaser.Scene {
         this.updateHud();
   }
   private applyPresentationPreferences(settings:PresentationSettings) {
-    this.preferences={...settings};this.audioSettings={...this.audioSettings,enabled:settings.audio};this.reducedMotion=resolveReducedMotion(settings,this.deviceMotion.matches);
+    if(!settings.audio||(settings.volume??1)===0)this.cueMixer.clear();
+    this.preferences={...settings};this.audioSettings={...this.audioSettings,enabled:settings.audio,volume:settings.volume??1};this.reducedMotion=resolveReducedMotion(settings,this.deviceMotion.matches);
     document.documentElement.style.setProperty('--ui-scale',String(settings.textScale));document.documentElement.style.setProperty('--map-row-height',`${Math.ceil(44*settings.textScale)}px`);
     if(this.reducedMotion){if(this.interaction.cameraMode==='follow')this.interaction.cameraMode='manual';this.interaction.cameraFocusId=undefined;this.cameras.main.shakeEffect.reset();}
     this.entities.setReducedMotion(this.reducedMotion,this.interaction.focusedTile,this.interaction.playback.paused,this.state.phase==='wave-active'?this.interaction.playback.battleSpeed:1);this.relayoutViewport(true);
@@ -1394,6 +1410,11 @@ class GameScene extends Phaser.Scene {
     this.clearTitleOverlay();this.loadActiveMissionState();this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();this.showTitleOverlay('start');
   }
 
+  private beginNewSurvival(seed:string,contract:SurvivalContractId){
+    const saved=this.survivalStore.read();this.pendingSeed=seed;this.pendingContract=contract;
+    if(saved.checkpoint||saved.preserved){this.showNewSurvivalConfirmation();return;}
+    this.clearTitleOverlay();this.loadActiveMissionState('rumor-economy',seed,contract);this.configureCamera();this.redrawTiles();this.updateTouchButtons();this.updateHud();
+  }
   private showSurvivalSetup() {
     this.clearTitleOverlay();this.interaction.titleOverlayVisible=true;this.interaction.titleOverlayAction='back-to-selector';
     this.presentModal(createSurvivalSetupView(this.state.survival?.seed??'turnips',this.state.survival?.contract??'standard'));
@@ -1425,6 +1446,7 @@ class GameScene extends Phaser.Scene {
   }
   private restoreSurvivalCheckpoint(text:string) {
     const restored=restoreCheckpoint(text);if(!restored.ok){this.showSavedRun(restored.message);return;}
+    this.preparationUndo.clear('Restored checkpoint: history is not saved.');this.cueMixer.clear();
     this.clearTitleOverlay();this.entities.clear();this.input.resetPointers();this.interaction=createRunInteractionState();this.flow?.reset();this.clearWorkflowQuotes();this.pendingSeed=undefined;this.pendingContract=undefined;this.pendingImport=undefined;
     this.state={...restored.state,missionId:'rumor-economy',nextCreatureId:restored.nextCreatureId,message:'Checkpoint restored. Interrupted raids restart from preparation. Inspect the same offers and party before WAVE.'};
     this.runtimeClock=restored.clock;this.runtimeClock.lastUpdatedAtMs=performance.now();
@@ -1470,29 +1492,9 @@ class GameScene extends Phaser.Scene {
     this.interfaceChrome?.render();
   }
 
-  private ensureAudioUnlocked() {
-    this.audioEnabled = true;
-    if (this.audioContext) return;
-    const AudioContextCtor = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (AudioContextCtor) this.audioContext = new AudioContextCtor();
-  }
+  private ensureAudioUnlocked() { this.cueMixer.unlock(); }
 
-  private playAudioCue(cue: AudioCue | null) {
-    if (!cue || !this.audioEnabled) return;
-    this.ensureAudioUnlocked();
-    const context = this.audioContext;
-    if (!context) return;
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = cue.waveType;
-    oscillator.frequency.value = cue.frequencyHz;
-    gain.gain.setValueAtTime(0.0001, context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(cue.gain, context.currentTime + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + cue.durationMs / 1000);
-    oscillator.connect(gain).connect(context.destination);
-    oscillator.start();
-    oscillator.stop(context.currentTime + cue.durationMs / 1000 + 0.02);
-  }
+  private playAudioCue(cue:AudioCue|null) {this.cueMixer.play(cue);}
 
   private updateTouchButtons() {
     if (!this.isCompact()) return;

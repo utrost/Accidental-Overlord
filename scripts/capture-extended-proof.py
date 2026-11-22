@@ -79,6 +79,9 @@ def main():
    baseline=memory();base_keyboard=baseline['keyboard']
    def perform(action):
     if 'wait' in action:step(action['wait']*1000);return
+    if 'module' in action:
+     if exists('.game-modal'):dom('.game-modal button')
+     mode('inspect');point(action['at']['row'],action['at']['col'],True);dom('[data-action-id="inspect:details"]');dom(f'[data-action-id="module:review:{action["at"]["row"]}:{action["at"]["col"]}:{action["module"]}"]');dom('[data-action-id="module:confirm"]');dom('.game-modal button');return
     if 'gossip' in action:
      plan();dom('[data-action-id="gossip:open"]');dom('[data-action-id="gossip:review:'+action['gossip']+'"]');dom('[data-action-id="gossip:confirm:'+action['gossip']+'"]');dom('.game-modal button');return
     if 'project' in action:
