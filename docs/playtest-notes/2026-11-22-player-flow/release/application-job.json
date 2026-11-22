@@ -1,0 +1,27 @@
+{
+  "id": 137201297306,
+  "run_id": 45020241809,
+  "workflow_name": "CI",
+  "head_branch": "feat/five-player-flow",
+  "run_url": "https://api.github.com/repos/utrost/Accidental-Overlord/actions/runs/45020241809",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOTpYXz88AAAAf8dWnmg",
+  "head_sha": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+  "url": "https://api.github.com/repos/utrost/Accidental-Overlord/actions/jobs/137201297306",
+  "html_url": "https://github.com/utrost/Accidental-Overlord/actions/runs/45020241809/job/137201297306",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-11-22T12:02:30Z",
+  "started_at": "2026-11-22T12:02:30Z",
+  "completed_at": "2026-11-22T12:02:32Z",
+  "name": "Build web app",
+  "steps": [],
+  "check_run_url": "https://api.github.com/repos/utrost/Accidental-Overlord/check-runs/137201297306",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 0,
+  "runner_name": "",
+  "runner_group_id": 0,
+  "runner_group_name": ""
+}

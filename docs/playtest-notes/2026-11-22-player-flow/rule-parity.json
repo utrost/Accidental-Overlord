@@ -1,0 +1,42 @@
+[
+  {
+    "group": "campaign",
+    "runs": 27,
+    "deeplyEqual": true,
+    "previousRevision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "runsSha256": "456d5f306453b7a2c0707e75dbd263d0f05d29019bb44a40735027f0ad731637"
+  },
+  {
+    "group": "choices",
+    "runs": 8,
+    "deeplyEqual": true,
+    "previousRevision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "runsSha256": "f1cceaaef920a43e94b06afdcb96a0b5a503cdf867fab7ae2e105e070fe6267c"
+  },
+  {
+    "group": "contracts",
+    "runs": 12,
+    "deeplyEqual": true,
+    "previousRevision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "runsSha256": "fcc7826bb8917cf2deedd8dbe56e7ef802c5fb9c5d300b05f04dcc690d9bd965"
+  },
+  {
+    "group": "styles",
+    "runs": 3,
+    "deeplyEqual": true,
+    "previousRevision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "runsSha256": "607a943bbd75f6569a26eeb8fcb44036dde8a57ce29a572c92d1fb6f6b62bc9c"
+  },
+  {
+    "group": "playback",
+    "runs": 1,
+    "deeplyEqual": true,
+    "previousRevision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "runsSha256": "fee025dad3b7a823bc6e004c2c903fc9effeb1b2b860c9992be7b1f8643ba489"
+  }
+]

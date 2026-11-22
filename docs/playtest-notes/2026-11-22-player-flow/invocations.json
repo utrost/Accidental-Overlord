@@ -1,0 +1,64 @@
+{
+  "applicationRevision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+  "artifactId": "d8aa1a4f205e31032c2fbf29e2156363275bd7f9a56fe6d6045d62fa4455f6b2",
+  "node": "24.22.3",
+  "candidateUrl": "http://127.0.0.1:5213/overlord/",
+  "activeLocalUrl": "http://127.0.0.1:5194/overlord/",
+  "pure": [
+    [
+      "npm",
+      "run",
+      "playtest:report",
+      "--",
+      "campaign.md",
+      "--json",
+      "campaign.json"
+    ],
+    [
+      "node",
+      "scripts/generate-cellar-decisions-report.mjs",
+      "choices",
+      "choices.json"
+    ],
+    [
+      "node",
+      "scripts/generate-cellar-decisions-report.mjs",
+      "contracts",
+      "contracts.json"
+    ],
+    [
+      "node",
+      "scripts/generate-cellar-decisions-report.mjs",
+      "styles",
+      "styles.json"
+    ],
+    [
+      "node",
+      "scripts/generate-cellar-decisions-report.mjs",
+      "playback",
+      "playback.json"
+    ]
+  ],
+  "native": {
+    "campaigns": [
+      "browser-smoke.py --all-recipes --touch-input --battle-speed 2 --pause-every 3",
+      "browser-smoke.py --all-recipes --touch-input --battle-speed 1 --pause-every 3 --reduced-motion"
+    ],
+    "features": [
+      "capture-player-flow.py --checkpoint-pack choices.json.gz --legacy-checkpoint-report docs/playtest-notes/2026-11-22-next-eight/release/warm-browser.json.gz",
+      "capture-player-flow.py --checkpoint-pack choices.json.gz --legacy-checkpoint-report docs/playtest-notes/2026-11-22-next-eight/release/warm-browser.json.gz --reduced-motion --touch-input"
+    ],
+    "tactical": [
+      "capture-tactical-controls.py --checkpoint-pack styles.json.gz --guide",
+      "capture-tactical-controls.py --checkpoint-pack styles.json.gz --guide --reduced-motion"
+    ],
+    "motion": [
+      "capture-motion-choice.py --checkpoint-root PURE",
+      "capture-motion-choice.py --checkpoint-root PURE --reduced-motion"
+    ],
+    "choices": "capture-extended-proof.py --replay-file choices.json --battle-speed 2 --pause-every 3 --recover-every 3 --restore-results",
+    "documentation": "capture-documentation.py",
+    "warm": "verify-compatible-release.py --old-artifact .tmp/releases/next-eight-complete --new-artifact .tmp/releases/player-flow-complete --site-root .tmp/local-site --app-url http://127.0.0.1:5194/overlord/"
+  },
+  "method": "Commands use current retained candidate app URL, local WebDriver endpoint, Firefox binary and separate output folders. Capture helpers accept their own --help. Independent emulated browser profiles; manual scene clock/camera, never injected gameplay for legal replays. Storage/layout fault fixtures and imported histories are recorded separately. No remote upload."
+}

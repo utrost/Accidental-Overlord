@@ -1,0 +1,121 @@
+{
+  "build": {
+    "dirty": false,
+    "revision": "42d0577ba9745d41962e34680e68a2ed831d0bf6",
+    "sourceDate": "2026-11-22T12:02:23.000Z"
+  },
+  "artifactId": "d8aa1a4f205e31032c2fbf29e2156363275bd7f9a56fe6d6045d62fa4455f6b2",
+  "applicationTreesUnchanged": true,
+  "campaigns": [
+    {
+      "pack": "campaign-2x",
+      "completedNativeWaves": 122,
+      "recipes": 27,
+      "checks": 69
+    },
+    {
+      "pack": "campaign-reduced",
+      "completedNativeWaves": 122,
+      "recipes": 27,
+      "checks": 69
+    }
+  ],
+  "choices": {
+    "nativeRuns": 8,
+    "completedNativeRaids": 183,
+    "nativeActions": 518,
+    "restoredResults": 8
+  },
+  "features": [
+    {
+      "pack": "features-normal",
+      "checks": 11,
+      "readingCardViewportCases": 5,
+      "nativeMapInput": "mouse",
+      "completedNativeWaves": 1,
+      "partialNativeWavesExcluded": 1,
+      "storageFaultFixtures": 3,
+      "importedTerminalHistoriesNotReplayed": 1,
+      "olderNativeCheckpointPreserved": true,
+      "dockCycles": 12
+    },
+    {
+      "pack": "features-reduced",
+      "checks": 11,
+      "readingCardViewportCases": 5,
+      "nativeMapInput": "touch",
+      "completedNativeWaves": 1,
+      "partialNativeWavesExcluded": 1,
+      "storageFaultFixtures": 3,
+      "importedTerminalHistoriesNotReplayed": 1,
+      "olderNativeCheckpointPreserved": true,
+      "dockCycles": 12
+    }
+  ],
+  "tactical": [
+    {
+      "pack": "tactical-normal",
+      "checks": 16,
+      "layouts": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    },
+    {
+      "pack": "tactical-reduced",
+      "checks": 16,
+      "layouts": 67,
+      "completedNativeRaids": 2,
+      "partialRaidsExcluded": 2,
+      "explicitLayoutFixtures": 1
+    }
+  ],
+  "motion": [
+    {
+      "pack": "motion-normal",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    },
+    {
+      "pack": "motion-reduced",
+      "checks": 8,
+      "toggles": 70,
+      "partialRaidsExcluded": 1
+    }
+  ],
+  "pure": {
+    "choices": {
+      "runs": 8,
+      "baselineRaids": 183,
+      "pairedRecoveryRaids": 366
+    },
+    "contracts": {
+      "runs": 12,
+      "baselineRaids": 138,
+      "pairedRecoveryRaids": 276
+    },
+    "styles": {
+      "runs": 3,
+      "baselineRaids": 36,
+      "pairedRecoveryRaids": 72
+    },
+    "playback": {
+      "runs": 1,
+      "baselineRaids": 200,
+      "pairedRecoveryRaids": 400
+    }
+  },
+  "completedNativeWavesAndRaids": 433,
+  "partialTrialsExcluded": 9,
+  "measuredMotionToggles": 140,
+  "warmStages": 4,
+  "compatibleContent": "rumor-economy-v4",
+  "curatedScreenshots": 35,
+  "exactPreviousCampaignRecipes": 27,
+  "exactPreviousSurvivalPolicies": 24,
+  "exactPreviousSurvivalRaids": 557,
+  "hostedSteps": 0,
+  "humanEvidence": false,
+  "physicalDeviceEvidence": false
+}

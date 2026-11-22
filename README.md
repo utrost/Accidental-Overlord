@@ -14,7 +14,7 @@ The [player-flow validation](docs/playtest-notes/2026-11-22-player-flow.md) trac
 
 The [playability pass](docs/playability-pass.md) adds close encounter views, optional fight following, readable combat motion, inhabited connected rooms, one preparation board and competing supply choices in later missions. The [tactical controls](docs/tactical-cellar.md) add role-filtered routes and a clean map, confirmed paid trap maintenance, combat pause/1×/2× viewing and focused battle-report tabs. Use PLAN/O for routes and maintenance, VIEW/F to find the Box or fit the map, E / INFO → TIME for combat speed, and K or SPACE to pause an active battle. N / INFO → UNITS opens a portrait roster with actual health, intent and FIND actions; opening it pauses combat. PLAN / UNITS → ROLE GUIDE explains all nine roles and mission availability, with a sticky jump control for direct lookup. VIEW also switches full/reduced motion immediately and keeps Back/Escape available.
 
-![Known Nuisance on the November 22 build: warm cellar terrain, painted defenders, resource HUD and grouped planning controls](docs/screenshots/2026-11-22/known-nuisance-desktop.png)
+![Known Nuisance on the November 22 player-flow build: warm cellar terrain, painted defenders, resource HUD and grouped planning controls](docs/screenshots/2026-11-22-player-flow/known-nuisance-desktop.png)
 
 [Current screenshots and capture provenance](docs/screenshots/README.md) · [Documentation index](docs/README.md) · [November 20 documentation/issue audit](docs/documentation-audit.md)
 

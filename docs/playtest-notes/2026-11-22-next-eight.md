@@ -1,6 +1,6 @@
 # Second eight improvements — local validation, 2026-11-22
 
-Implemented for [PR #117](https://github.com/utrost/Accidental-Overlord/pull/117), within the requested four-hour budget: two more issues from each group in [#85](https://github.com/utrost/Accidental-Overlord/issues/85). [Owning rule/presentation contract](../next-eight-improvements.md), [current gallery](../screenshots/README.md).
+Implemented for [PR #117](https://github.com/utrost/Accidental-Overlord/pull/117), within the requested four-hour budget: two more issues from each group in [#85](https://github.com/utrost/Accidental-Overlord/issues/85). [Owning rule/presentation contract](../next-eight-improvements.md), [archived source-specific gallery](../screenshots/2026-11-22/README.md).
 
 ## Tested release and identity
 

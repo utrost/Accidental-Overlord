@@ -1,0 +1,4 @@
+reclamation run-won 12 HP 20 {"loot":31,"materials":3,"rumor":66} {"reclaimedMaterials":14,"spatialUpgradeDamage":0,"threeStepHeals":0,"exemptions":0,"checkpointBytes":29468,"gossipPurchases":0,"projectPurchases":0,"reportParticipants":19} 253 ms
+lone-watch run-won 12 HP 20 {"loot":79,"materials":14,"rumor":54} {"reclaimedMaterials":0,"spatialUpgradeDamage":108,"threeStepHeals":0,"exemptions":0,"checkpointBytes":26660,"gossipPurchases":0,"projectPurchases":0,"reportParticipants":9} 101 ms
+spore-network run-won 12 HP 20 {"loot":76,"materials":20,"rumor":62} {"reclaimedMaterials":0,"spatialUpgradeDamage":44,"threeStepHeals":40,"exemptions":0,"checkpointBytes":29735,"gossipPurchases":0,"projectPurchases":0,"reportParticipants":21} 265 ms
+Wrote .tmp/player-flow-complete/pure/styles.json 72 paired raids

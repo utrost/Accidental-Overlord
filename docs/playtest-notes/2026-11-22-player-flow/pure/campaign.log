@@ -1,0 +1,5 @@
+
+> accidental-overlord@0.1.0 playtest:report
+> node scripts/generate-playtest-report.mjs .tmp/player-flow-complete/pure/campaign.md --json .tmp/player-flow-complete/pure/campaign.json
+
+Wrote .tmp/player-flow-complete/pure/campaign.md

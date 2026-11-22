@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('smoke',Path(__file__).with_name('browser-smoke.py'));smoke=importlib.util.module_from_spec(spec);spec.loader.exec_module(smoke)
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app-url',required=True);p.add_argument('--webdriver-url',default='http://127.0.0.1:4450');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--output',required=True);p.add_argument('--allow-development',action='store_true');p.add_argument('--reduced-motion',action='store_true');p.add_argument('--checkpoint-pack');p.add_argument('--legacy-checkpoint-report');a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);checks=[];captures=[];layouts=[];started=datetime.now(timezone.utc).isoformat();completed=0
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--app-url',required=True);p.add_argument('--webdriver-url',default='http://127.0.0.1:4450');p.add_argument('--browser-binary',default='/snap/firefox/current/usr/lib/firefox/firefox');p.add_argument('--output',required=True);p.add_argument('--allow-development',action='store_true');p.add_argument('--reduced-motion',action='store_true');p.add_argument('--touch-input',action='store_true');p.add_argument('--checkpoint-pack');p.add_argument('--legacy-checkpoint-report');a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True);b=smoke.Browser(a.webdriver_url,a.browser_binary,a.reduced_motion,True);checks=[];captures=[];layouts=[];started=datetime.now(timezone.utc).isoformat();completed=0
  def record(s):checks.append(s);print('PASS:',s,flush=True)
  try:
   b.call('/window/rect',{'width':1600,'height':1200});b.call('/url',{'url':'about:blank'});b.js("document.body.style.margin='0';const f=document.createElement('iframe');f.id='app';f.src=arguments[0];f.style.cssText='width:390px;height:844px;border:0';document.body.append(f)",a.app_url);frame=b.element('#app');b.frame(frame)
@@ -30,7 +30,10 @@ def main():
   def geometry():
    r=b.js('const c=document.querySelector(".game-modal");return{viewport:[innerWidth,innerHeight],scrollWidth:c.scrollWidth,clientWidth:c.clientWidth,targets:[...c.querySelectorAll("button,select")].map(x=>{const r=x.getBoundingClientRect();return{height:r.height,width:r.width}})}');assert r['scrollWidth']<=r['clientWidth']+1,r;assert all(x['height']>=43 and x['width']>=43 for x in r['targets']),r;return r
   def tile(row,col):
-   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.centerOn(p.x,p.y)',row,col);step();v=b.js('const c=s.cameras.main;return{x:c.x+c.width/2,y:c.y+c.height/2}');b.click(v['x'],v['y']);step();hold()
+   b.js('const p=s.tileToScreen(arguments[0],arguments[1]);s.cameras.main.centerOn(p.x,p.y)',row,col);step();v=b.js('const c=s.cameras.main;return{x:c.x+c.width/2,y:c.y+c.height/2}')
+   if a.touch_input:b.call('/actions',{'actions':[{'type':'pointer','id':'flow-finger','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'origin':'viewport','x':round(v['x']),'y':round(v['y'])},{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}]}]})
+   else:b.click(v['x'],v['y'])
+   step();hold()
   ready();build=b.js("return fetch('version.json',{cache:'no-store'}).then(r=>r.json())") if not a.allow_development else b.js('return {revision:document.querySelector(".game-build-marker").dataset.buildRevision,dirty:true}')
   if not a.allow_development:assert build['dirty'] is False
   dom('[data-action-id="preferences:open"]');before=domain();b.js('document.querySelector("#preference-text").value="1.4";document.querySelector("#preference-motion").value="reduced";document.querySelector("#preference-audio").value="false"');dom('[data-action-id="preferences:apply"]');assert domain()==before
@@ -39,6 +42,11 @@ def main():
   resize(390,844);dom('[data-mission-id="root-cellar-allegedly"]');before=domain();dom('[data-action-id="first:open"]');geometry();capture('first-move-phone.png','Optional current prologue task; no purchase made');dom('[data-action-id="first:example"]');assert domain()==before;point=b.js('return s.interaction.guidanceTiles[0]');assert point
   tile(point['row'],point['col']);assert b.js('return !!s.flow.first.ratId');assert b.js('return s.state.creatures.length')==1;record('Native first-move example spends nothing; explicit map purchase creates one Rat and advances task')
   capture('first-rat-phone.png','Actual paid Rat; task now awaits its encounter; 140% map controls')
+  for w,h in [(320,568),(844,390),(390,844)]:
+   resize(w,h);r=b.js('const c=s.cameras.main,bar=s.mapActionBar.element.getBoundingClientRect(),buttons=s.touchButtons.map(b=>b.getBounds());return{map:[c.x,c.y,c.width,c.height],hudBottom:s.hud.y+s.hud.height,barTop:bar.top,buttons:buttons.map(b=>({x:b.x,y:b.y,width:b.width,height:b.height}))}');assert r['map'][2]>0 and r['map'][3]>=80,r;assert r['map'][1]+r['map'][3]<=r['barTop']+1,r;assert all(b['width']>=44 and b['height']>=44 and b['y']+b['height']<=h for b in r['buttons']),r
+   if w<700:assert r['hudBottom']<=r['map'][1],r
+   capture(f'large-text-map-{w}x{h}.png','140% actual paid-Rat map: reflowed 44px-or-larger controls and reserved encounter bounds')
+
   # The next tap on the occupied tile is rejected by ordinary validation.
   before=domain();tile(point['row'],point['col']);assert domain()==before;dom('[data-action-id="repair:open"]');geometry();capture('occupied-repair-phone.png','Actual rejected occupied placement and available inspection action');dom('[data-action-id="repair:tool:inspect"]');assert domain()==before
   key('o');dom('[data-action-id="first:open"]');dom('[data-action-id="first:hide"]');assert not b.js('return s.flow.firstBar()');key('o');dom('[data-action-id="first:open"]');dom('[data-action-id="first:show"]');record('Tasks hide/reopen without changing the run; rejected placement guidance and tool choice are free')
@@ -126,6 +134,6 @@ def main():
    before=domain();dom('[data-action-id="repair:open"]');capture('route-repair-phone.png','Actual route-blocking Seal rejected without spending');dom('[data-action-id="repair:focus"]');assert domain()==before;assert b.js('return s.interaction.guidanceTiles.length')>1;capture('protected-route-phone.png','Rejected cell and validator-owned permanent route, with no automatic edit');key('d');assert b.js('return !s.interaction.guidanceTiles');record('Real capacity and protected-route failures disclose legal remedies and clear route marks when the tool changes')
   else:raise AssertionError(('Expected protected-route failure',b.js('return s.flow.repair?.reason'),b.js('return s.state.message')))
   assert b.js('return window.errors')==[]
-  (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'completedNativeWaves':completed,'partialNativeWavesExcluded':1,'storageFaultFixtures':3,'olderNativeCheckpointPreservation':bool(a.legacy_checkpoint_report),'importedTerminalHistoriesNotReplayed':1 if a.checkpoint_pack else 0,'humanEvidence':False,'physicalDeviceEvidence':False,'discoveryOnly':a.allow_development,'method':__doc__},indent=2)+'\n')
+  (out/'report.json').write_text(json.dumps({'startedAt':started,'completedAt':datetime.now(timezone.utc).isoformat(),'build':build,'nativeMapInput':'touch' if a.touch_input else 'mouse','browser':b.capabilities,'checks':checks,'layouts':layouts,'captures':captures,'completedNativeWaves':completed,'partialNativeWavesExcluded':1,'storageFaultFixtures':3,'olderNativeCheckpointPreservation':bool(a.legacy_checkpoint_report),'importedTerminalHistoriesNotReplayed':1 if a.checkpoint_pack else 0,'humanEvidence':False,'physicalDeviceEvidence':False,'discoveryOnly':a.allow_development,'method':__doc__},indent=2)+'\n')
  finally:b.close()
 if __name__=='__main__':main()
