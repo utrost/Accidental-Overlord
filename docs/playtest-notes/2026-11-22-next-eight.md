@@ -1,0 +1,74 @@
+# Second eight improvements — local validation, 2026-11-22
+
+Implemented for [PR #117](https://github.com/utrost/Accidental-Overlord/pull/117), within the requested four-hour budget: two more issues from each group in [#85](https://github.com/utrost/Accidental-Overlord/issues/85). [Owning rule/presentation contract](../next-eight-improvements.md), [current gallery](../screenshots/README.md).
+
+## Tested release and identity
+
+- Clean application revision: [`f36a601323965a2e12bb3726a81c1deeaa933dff`](https://github.com/utrost/Accidental-Overlord/commit/f36a601323965a2e12bb3726a81c1deeaa933dff).
+- Artifact: `5c0d22e70fe675a636dddde92aa869cf81b86435c109972dcf2cac5bfc58c40e`, retained locally at `.tmp/releases/next-eight-complete`.
+- Active local preview: `http://127.0.0.1:5194/overlord/`. The isolated candidate used port 38249. No public/Alice upload was performed.
+- [Complete manifest](2026-11-22-next-eight/release/manifest.json), [candidate served-byte/cache check](2026-11-22-next-eight/release/candidate-verify.json), [active primary verification](2026-11-22-next-eight/release/primary-final-verify.json), [independent clean rebuild](2026-11-22-next-eight/release/repro-comparison.json): all **27 files** match byte-for-byte, including source timestamp and build metadata.
+- Later documentation/evidence commits preserve the tested `src/` and `public/` trees. The quality gate's working-tree build is separate from the retained clean distributable. Dirty development captures and intermediate artifacts are excluded from this record.
+
+## Implemented behavior
+
+| Group | Issues and verified result |
+|---|---|
+| UX | [#88](https://github.com/utrost/Accidental-Overlord/issues/88): ordered Dig/Lair/Treasury sketches quote cumulative changes on a candidate and commit atomically after fresh validation. [#89](https://github.com/utrost/Accidental-Overlord/issues/89): latest 96 decisive battle events retain tick/order/location; historical focus is separate from current occupants. |
+| UI | [#96](https://github.com/utrost/Accidental-Overlord/issues/96): reserved compact inspection follows stable identity, preserves an active button press and keyboard focus, and clears stale actions on departure. [#97](https://github.com/utrost/Accidental-Overlord/issues/97): role letters and distinct route/gap/territory/support shapes, legend and isolated layers; marks draw above furnishings and below units/health. |
+| Humor | [#102](https://github.com/utrost/Accidental-Overlord/issues/102): deterministic cosmetic defender names and bounded latest-battle records survive FIND/restore/death reporting. [#106](https://github.com/utrost/Accidental-Overlord/issues/106): three optional two-beat Jan chains pay off only after their actual construction/battle events. |
+| Mechanics | [#112](https://github.com/utrost/Accidental-Overlord/issues/112): reviewed 3 Loot + 1 Material gossip substitutes one eligible non-lead role in a quiet future party exactly once. [#113](https://github.com/utrost/Accidental-Overlord/issues/113): three voluntary late-run farm milestones cost 60 Loot + 36 Materials in total, grant no combat bonus, and offer a separate explicit ending. |
+
+The full local gate passes **813 tests across 127 files**, eight Python release-tool tests, documentation checks, TypeScript and production build. [Application gate](2026-11-22-next-eight/application-gate.log), [final repository gate](2026-11-22-next-eight/quality-gate.log). The known Phaser bundle-size advisory remains non-failing. The [proof verifier](2026-11-22-next-eight/summarize.py) recomputes identities, counts and image hashes; [metrics](2026-11-22-next-eight/metrics.json), [bundle hash manifest](2026-11-22-next-eight/sha256.json).
+
+## Unchanged rules and legal policy comparisons
+
+All **27 authored campaign recipes** deeply equal the preceding clean `84dc453` build, covering 122 waves. [Parity receipt](2026-11-22-next-eight/campaign-parity.json), [human-readable report](2026-11-22-next-eight/pure/campaign.md), [complete transcripts](2026-11-22-next-eight/pure/campaign.json.gz). Seeded content has a deliberate version boundary, but the seed namespace and no-choice gameplay streams remain unchanged. A further **16 no-choice policies / 374 raids** deeply match the preceding recorded gameplay fields for short contracts, spatial styles and a 200-raid run. Newly recorded cosmetic chains, event traces, version identifiers and checkpoint bytes are explicitly excluded from that latter comparison. [Field-by-field scope](2026-11-22-next-eight/optional-parity.json).
+
+The new legal choice pack compares these reproducible policies on the same standard seed, with actual prices, preparation waits and normal unlocks. Results are examples of resource/survival consequences, not a human balance or enjoyment study. Different raid counts are disclosed rather than presented as a controlled survival-rate estimate.
+
+| Policy | Completed raids | Ending | Box | Loot / Materials | Rumor | Paid choices |
+|---|---:|---|---:|---|---:|---|
+| Preserve reserves | 30 | Ordinary retirement | 20 | 329 / 75 | 213 | None |
+| Treasure gossip, maintained | 24 | Ordinary retirement | 20 | 200 / 40 | 154 | 10 gossip |
+| Safety gossip, maintained | 24 | Ordinary retirement | 20 | 209 / 43 | 155 | 10 gossip |
+| Treasure gossip, undermaintained | 15 | Defeat | 0 | 64 / 23 | 61 | 6 gossip |
+| Safety gossip, undermaintained | 15 | Defeat | 0 | 67 / 23 | 66 | 6 gossip |
+| Restore farm, keep defending | 30 | Ordinary retirement | 20 | 269 / 39 | 213 | 3 projects |
+| Restore farm, return upstairs | 21 | Explicit farm ending | 20 | 111 / 2 | 125 | 3 projects |
+| Treasure gossip + farm | 24 | Ordinary retirement | 20 | 140 / 4 | 154 | 10 gossip + 3 projects |
+
+The 30-raid farm/control pair retains the same Box, Rumor and outcome, with exactly **60 Loot / 36 Materials** less in reserves after projects. No project grant replenishes them. Cancellation, stale quotes, repeated confirmation, quiet-event eligibility, old-incident locks, finite limits and terminal unused gossip are covered by behavioral tests. No paid choice is necessary to continue or retire.
+
+Pure packs compare **557 baseline raids / 1,114 paired recovery raids**: choices (8 runs, 183/366), styles (3, 36/72), contracts (12, 138/276) and long playback (1, 200/400). These are pure-model counts, separate from native browser completions. The paid-policy tests also compare 30/60/120 FPS and five-second-frame recovery. [Choices](2026-11-22-next-eight/pure/choices.json.gz), [styles](2026-11-22-next-eight/pure/styles.json.gz), [contracts](2026-11-22-next-eight/pure/contracts.json.gz), [playback](2026-11-22-next-eight/pure/playback.json.gz).
+
+## Native browser coverage and exclusions
+
+Final-source packs complete **433 native waves/raids**:
+
+- Two full campaign packs: 27 success/control recipes and **122 waves each**, native touch commands, periodic pauses, ordinary 2× and reduced-motion 1× playback. Every summary matches the legal pure transcript. [Normal](2026-11-22-next-eight/native/campaign-2x/results.json.gz), [reduced](2026-11-22-next-eight/native/campaign-reduced/results.json.gz).
+- Eight full paid-choice policies: **183 raids / 518 native actions**, 2× viewing, every-third-raid pause/reload recovery, exact final outcomes/battle reports, and all eight terminal cards restored before reset. No imported preceding raids count toward this pack. [Report](2026-11-22-next-eight/native/choices-2x/report.json.gz), [native command/results](2026-11-22-next-eight/native/choices-2x/native-replays.json.gz).
+- Paired tactical packs: **four complete comparison raids**, with full state/events/ticks equal at 1×/2×. Each also includes one explicitly injected nine-role presentation fixture and two partial probes, excluded from completion counts. Role guides, paid maintenance, keyboard handling, terminal/reset paths and bounded annotations remain covered. [Normal](2026-11-22-next-eight/native/tactical-normal/report.json.gz), [reduced](2026-11-22-next-eight/native/tactical-reduced/report.json.gz).
+- Paired new-feature packs: **one real raid-13 suffix each**, after a legal raid-12 checkpoint import. Each imports four legal milestone histories for gossip, farm and failure tracing; their previous raids are not replayed or counted. Normal map input uses mouse; reduced map input uses native emulated TouchEvents. Both cover five viewport cases, atomic/cancelled sketches, repeated-cell removal, planned Dig-before-room previews, pinch/rotation cancellation, exact reviewed payments and 40 repeated tactical-layer cycle toggles without owned object/texture growth. [Normal](2026-11-22-next-eight/native/features-normal/report.json.gz), [reduced](2026-11-22-next-eight/native/features-reduced/report.json.gz).
+
+The failure diagnostic starts from an ordinary legal undermaintained raid-12 checkpoint, explicitly continues, dismisses all but its weakest Rat without refund, reassigns that living Rat, builds an unguarded Treasury and a side trap, selects actual offers and pays rearming when required. This deliberate weak-defense example injects no game state or resources. In native raid 13 the actual Scout disarms at tick **150**, the defender dies at **571**, and Box damage begins at **1,027**. Complete trace/actions/outcome/checkpoint match at 30/60/120 FPS and five-second frames. [Reproducible diagnostic](2026-11-22-next-eight/pure/timeline.json.gz). The timeline states observed order, counts omitted records and does not claim causal certainty.
+
+Compact inspection is checked while the Scout moves: an already-held mouse press and keyboard focus stay on the same native button while its text updates; opening details remains possible. Selection and world outline follow its actual tile without moving the camera. Departure clears the live row/actions/outline, while a chosen historical breach stays at its recorded location. Paused rotation at 320×568, 844×390 and 390×844 preserves 44px controls and reserved bounds. Expanded detail identifies overlapping current occupants. Active timeline/guide inspection freezes the complete simulation and resumes only explicitly.
+
+Paired motion packs exercise **140 preference switches**, including legal 24-/17-defender checkpoint imports, stable domain/objects/textures/tweens and reset/restore preference behavior. Their imported 18-/200-raid histories are not replayed here. [Normal](2026-11-22-next-eight/native/motion-normal/report.json.gz), [reduced](2026-11-22-next-eight/native/motion-reduced/report.json.gz). Together with the tactical packs and one documentation encounter, **seven partial probes are excluded** from the 433 total. Warm-release preparation checks and layout/storage fixtures add zero completed raids.
+
+## Checkpoint boundary and warm local release
+
+Current content is `rumor-economy-v4`, checkpoint envelope schema 1. Story continuity, committed gossip, partial/completed farm projects and event traces are validated. Old v3 exports cannot resume in v4 and are preserved verbatim for download; there is no silent migration. Original incidents and Hold 20 remain save-free. Restoring exact matching v4 state retains allocators, depleted support, choices, latest report and cosmetic identity. Incompatible data is never reinterpreted as an empty successful run.
+
+A single warm browser performs **seven stages**: old v3 native paid Rat save; v4 rejection with exact v3 export; actual old-build rollback/resume plus paid trap save; cancelled then confirmed new-run replacement with verbatim v3 archive and a native v4 Rat/trap save; exact warm v4 reload; old-build rejection of v4 with exact export and native import of matching v3; final v4 reactivation and exact native matching import. HTML, executing client and version endpoint agree; served assets/cache policies are verified across switches. The final v4 artifact remains active locally. [Warm report](2026-11-22-next-eight/release/warm-browser.json.gz), [upgrade verification](2026-11-22-next-eight/release/upgrade-verify.json), [rollback verification](2026-11-22-next-eight/release/rollback-verify.json), [reactivation verification](2026-11-22-next-eight/release/reactivation-verify.json).
+
+## Screenshots, external limits and reproduction
+
+The gallery retains **34 unedited full-frame Firefox 159 images**, with exact emulated CSS dimensions, hashes, source packs and evidence labels. They show current controls, blueprints, stable inspection, tactical shapes above furniture, actual imported gossip/farm reviews, the real failure suffix, and full-native farm/delivery endings. One explicitly labeled browser CSS grayscale/contrast display probe demonstrates shape recognition; no saved PNG is cropped, composited or edited after capture. [Image manifest](2026-11-22-next-eight/screenshots.json), [documentation capture report](2026-11-22-next-eight/native/documentation/report.json.gz). The [November 21 gallery](../screenshots/2026-11-21/README.md) keeps its own original bytes/source and is archived.
+
+No physical phone or fresh player is available. Automated headless Firefox, touch emulation, manual-clock playback, imported histories and grayscale inspection do not establish human comprehension, pacing, enjoyment, device FPS or touch comfort. Farm feedback is implemented; whether players find that goal worthwhile remains part of the [later study protocol](../chapter-1-device-study.md), not a completed observation. #34/#52 stay open, and the actual public release #15 stays deferred.
+
+Hosted CI [run 45006590782](https://github.com/utrost/Accidental-Overlord/actions/runs/45006590782) executed **zero steps**: GitHub rejected job startup because account payments/spending limits require attention. [Job/annotation receipt](2026-11-22-next-eight/release/application-ci.json), [full job](2026-11-22-next-eight/release/application-job.json), [annotations](2026-11-22-next-eight/release/application-annotations.json). This is separate from passing local checks. No billing/protection settings were changed.
+
+Use the [local release procedure](../local-release-testing.md). Reproduce pure reports from the tested clean source using `playtest:report`, `generate-cellar-decisions-report.mjs` groups `choices/styles/contracts/playback`, and `generate-timeline-proof.mjs`; serve the retained artifact. Run the full campaign under both motion preferences, the paid-choice native pack with `--battle-speed 2 --pause-every 3 --recover-every 3 --restore-results`, paired tactical/motion helpers and `capture-next-eight.py` with the legal choice/timeline packs. Then capture current documentation and run `verify-content-upgrade.py` against the two retained local artifacts. Run `python3 docs/playtest-notes/2026-11-22-next-eight/summarize.py` to recompute identities/counts/image hashes. Its application-tree guard compares the current source with the tested application commit; it does not rebuild or deploy.

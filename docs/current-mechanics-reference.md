@@ -1,6 +1,6 @@
 # Current Mechanics Reference
 
-Implemented local rules updated 2026-11-21. This is the current rulebook; [mechanics direction](mechanics.md) and [economy/combat design](economy-and-combat.md) contain future intentions. Stats/costs are owned by `src/content/`; behavioral contracts are tested without Phaser.
+Implemented local rules updated 2026-11-22. This is the current rulebook; [mechanics direction](mechanics.md) and [economy/combat design](economy-and-combat.md) contain future intentions. Stats/costs are owned by `src/content/`; behavioral contracts are tested without Phaser.
 
 ## Scenarios and completion
 
@@ -38,6 +38,8 @@ Compact groups: `BUILD` contains unlocked `DIG`, `SEAL`, `DOOR`, `TRAP`, `GUARD`
 
 Planning collapses without spending resources. Short landscape planning is a dismissible scrollable card. Dialogs/HUD/tray consume input before map commands. `LOOK` or I selects visible unit bodies or floor tiles without spending and shows live occupant HP and actual intent. Unit inspection expands touch targets to at least 44 screen pixels and prefers a visible body or the nearest expanded target. N / INFO → UNITS opens a bounded portrait roster with actual HP/intent and identity-based FIND; opening during combat pauses it. PLAN / UNITS → ROLE GUIDE explains all nine roles and mission locks with a sticky role index; it cannot recruit or unlock content. The objectives card and results expose battle reports with actual HP damage, support/spatial contributions, losses and charges; long cards have a persistent Back control. The objectives card distinguishes required survival from optional mastery and shows pressure reasons in preparation.
 
+PLAN → CONSTRUCTION BLUEPRINT sketches ordered Dig/Lair/Treasury work during preparation and quotes it without spending. Commit revalidates the entire candidate and applies all work or none. Compact inspection expands live identity/HP/intent; any paid rearm has a separate confirmation. Tactical layers use role letters, crossed gap rings, territory brackets and distinct support circles/plus signs; the legend explains geometric territory versus open-path reach. Reports retain the latest 96 decisive events with simulation times, recorded locations and omission counts. [Full control/bounds contract](next-eight-improvements.md).
+
 ## Resources and construction
 
 | Action | Cost | Result / restriction |
@@ -58,7 +60,7 @@ Orthogonally connected same-type room tiles form a footprint. Each footprint of 
 
 Treasury is not a periodic Loot generator. Loot comes from combat/rewards; Treasury provides bait/attraction and wave-start pressure. Rumor is never a direct payment. The optional quieter finale supply trade lowers it as a pressure consequence.
 
-Special Delivery adds a second required 8-HP crate at `(2,7)` and three wet walking cells. Its three-wave parties, budgets, route validation, timing/stacking and required-objective rules are defined in the [authored incident contract](special-delivery.md). These additions apply only to that save-free incident. Original Chapter 1/Hold 20 and seeded checkpoint/content v3 behavior are unchanged.
+Special Delivery adds a second required 8-HP crate at `(2,7)` and three wet walking cells. Its three-wave parties, budgets, route validation, timing/stacking and required-objective rules are defined in the [authored incident contract](special-delivery.md). These additions apply only to that save-free incident. Original Chapter 1/Hold 20 behavior is unchanged. The separately scoped [second improvement contract](next-eight-improvements.md) adds optional seeded v4 gossip/projects and cosmetic/trace checkpoint fields.
 
 ## Guard assignment and attraction
 

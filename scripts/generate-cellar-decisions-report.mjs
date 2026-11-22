@@ -33,11 +33,21 @@ if (group === 'contracts') {
   add('restless/east', 'quiet-cellar', 'trap-investment', { maxRaids: 120, restless: true, sectors: ['east-store'], goose: 'near' });
   add('restless/south', 'seed-13', 'guard-investment', { maxRaids: 120, restless: true, sectors: ['south-burrow'], goose: 'near' });
   add('uncovered/south', 'seed-13', 'guard-investment', { maxRaids: 60, restless: true, sectors: ['south-burrow'], rearDefense: false, goose: 'near' }, 'game-over');
+} else if (group === 'choices') {
+  const common={maxRaids:30,goose:'near',captureMilestones:true};
+  add('reserves/control','turnips','supported-defenders',common);
+  add('gossip/treasure','turnips','supported-defenders',{...common,maxRaids:24,gossip:'treasure'});
+  add('gossip/safety','turnips','supported-defenders',{...common,maxRaids:24,gossip:'safety'});
+  add('gossip/treasure-undermaintained','turnips','supported-defenders',{...common,maxRaids:24,gossip:'treasure',maintainUntil:6,reposition:false},'game-over');
+  add('gossip/safety-undermaintained','turnips','supported-defenders',{...common,maxRaids:24,gossip:'safety',maintainUntil:6,reposition:false},'game-over');
+  add('farm/invest','turnips','supported-defenders',{...common,farm:'invest'});
+  add('farm/finish','turnips','supported-defenders',{...common,farm:'finish'});
+  add('combined/gossip-project','turnips','supported-defenders',{...common,maxRaids:24,gossip:'treasure',farm:'invest'});
 } else if (group === 'playback') {
   add('restless/adapt', 'turnips', 'supported-defenders', { maxRaids: 200, restless: true, goose: 'near', captureMilestones: true });
 } else if (group === 'ceiling') {
   add('restless/ceiling', 'turnips', 'supported-defenders', { maxRaids: 240, restless: true, goose: 'near', captureMilestones: true });
-} else throw new Error('Choose contracts, styles, extended, playback, or ceiling.');
+} else throw new Error('Choose contracts, styles, extended, playback, ceiling, or choices.');
 
 const runs = [], comparisons = [];
 for (const spec of specs) {
@@ -45,7 +55,8 @@ for (const spec of specs) {
   const baseline = runSurvivalRecipe(spec.seed, spec.approach, 1 / 60, true, 'normal', spec.options);
   assert.equal(baseline.finalPhase, spec.expected, spec.label);
   assert(baseline.finalCheckpoint, `Missing final checkpoint: ${spec.label}`);
-  if (spec.expected === 'run-won') assert.equal(baseline.raids.length, spec.options.maxRaids, spec.label);
+  if (spec.expected === 'run-won'&&spec.options.farm!=='finish') assert.equal(baseline.raids.length, spec.options.maxRaids, spec.label);
+  if(spec.options.farm==='finish')assert(baseline.restorationEnding&&baseline.farmRestoration===3&&baseline.raids.length<spec.options.maxRaids);
   const resumed = runSurvivalRecipe(spec.seed, spec.approach, 1 / 60, true, 'normal', { ...spec.options, restoreEvery: 3 });
   assert.deepEqual({ ...resumed, recoveries: [] }, baseline, `Restored future differed: ${spec.label}`);
   const recoveredRaids = resumed.recoveries;
@@ -56,6 +67,7 @@ for (const spec of specs) {
     threeStepHeals: baseline.healed.filter(e => e.networkSteps === 3).length,
     exemptions: baseline.actions.filter(a => a.world === 'exemption').length,
     checkpointBytes: Buffer.byteLength(baseline.finalCheckpoint),
+    gossipPurchases:baseline.actions.filter(a=>'gossip' in a).length,projectPurchases:baseline.actions.filter(a=>a.project==='invest').length,
     reportParticipants: baseline.battleLedger.report.defenses.length + baseline.battleLedger.report.intruders.length,
   };
   if (spec.label === 'reclamation') assert(metrics.reclaimedMaterials > 0);

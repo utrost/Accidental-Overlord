@@ -6,6 +6,10 @@ import type { TacticalLens } from './tacticalView';
 import { createCombatPlayback, type CombatPlayback } from '../phaser/playbackClock';
 
 export type RunInteractionState = {
+  blueprint?:{commands:import('../simulation/constructionBlueprint').BlueprintCommand[];mode:'dig'|'lair'|'treasury'};
+  historicalFocusNote?:string;
+  inspectionSelection?:import('./contextualInspection').InspectionSelection;
+  tacticalLayer:import('./tacticalLayers').TacticalLayer;
   cameraMode: 'start' | 'overview' | 'follow' | 'manual';
   cameraFocusId?: string;
   tacticalLens: TacticalLens;
@@ -33,7 +37,7 @@ export type RunInteractionState = {
 export function createRunInteractionState(): RunInteractionState {
   return {
     cameraMode: 'start',
-    tacticalLens: 'all',
+    tacticalLens: 'all',tacticalLayer:'all',
     playback: createCombatPlayback(),
     mode: 'dig', activeTouchCategory: 'build', lastDugKey: '',
     waveStartConfirmationPending: false, resetConfirmationPending: false,

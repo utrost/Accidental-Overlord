@@ -1,0 +1,7 @@
+{
+  "revision": "f36a601323965a2e12bb3726a81c1deeaa933dff",
+  "artifactId": "5c0d22e70fe675a636dddde92aa869cf81b86435c109972dcf2cac5bfc58c40e",
+  "wholeManifestEqual": true,
+  "files": 27,
+  "method": "Separate detached checkout and clean build with installed locked dependencies; complete release-manifest comparison."
+}

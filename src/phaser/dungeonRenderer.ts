@@ -1,3 +1,7 @@
+import {blueprintFocusView} from '../ui/constructionView';
+import {createTacticalLayers} from '../ui/tacticalLayers';
+import {quoteBlueprint} from '../simulation/constructionBlueprint';
+import {resolveRunUnlockedActions} from '../simulation/missions';
 import { movementFactor, isDeliveryTile } from '../simulation/deliveryIncident';
 import { createUpgradeImpact } from '../ui/upgradeImpactView';
 import { previewEntry } from '../simulation/survivalPlanner';
@@ -21,6 +25,7 @@ const TILE_W = 58, TILE_H = 30;
 /** Owns every world layer and transient tile object; gameplay state stays external. */
 export class DungeonRenderer {
   readonly tileGraphics: Phaser.GameObjects.Graphics;
+  readonly symbolGraphics: Phaser.GameObjects.Graphics;
   readonly pathGraphics: Phaser.GameObjects.Graphics;
   readonly focusGraphics: Phaser.GameObjects.Graphics;
   readonly upgradeGraphics: Phaser.GameObjects.Graphics;
@@ -35,10 +40,11 @@ export class DungeonRenderer {
     private getState: () => GameState, private getContext: () => RunInteractionState,
     private getMission: () => MissionDefinition | null, private iso: IsoConfig) {
     this.tileGraphics = scene.add.graphics();
+    this.symbolGraphics=scene.add.graphics().setDepth(1490);
     this.pathGraphics = scene.add.graphics().setDepth(1500);
     this.focusGraphics = scene.add.graphics().setDepth(1900);
     this.upgradeGraphics = scene.add.graphics().setDepth(1850);
-    uiCamera.ignore([this.tileGraphics, this.pathGraphics, this.focusGraphics, this.upgradeGraphics]);
+    uiCamera.ignore([this.tileGraphics,this.symbolGraphics, this.pathGraphics, this.focusGraphics, this.upgradeGraphics]);
     this.annotationLeaders = scene.add.graphics().setDepth(1799);
     uiCamera.ignore(this.annotationLeaders);
   }
@@ -49,12 +55,13 @@ export class DungeonRenderer {
     this.clearTileSprites();
     this.routeLabels.forEach(label=>label.destroy());this.routeLabels=[];
     this.annotationLabels.clear();
-    this.tileGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
+    this.tileGraphics.destroy();this.symbolGraphics.destroy(); this.pathGraphics.destroy(); this.focusGraphics.destroy(); this.upgradeGraphics.destroy();
     this.annotationLeaders.destroy();
   }
   redrawTiles() {
     if (!this.tileGraphics) return;
     this.tileGraphics.clear();
+    this.symbolGraphics.clear();
     this.focusGraphics.clear();
     this.upgradeGraphics.clear();
     this.clearTileSprites();
@@ -134,16 +141,22 @@ export class DungeonRenderer {
         line(this.tileGraphics,[[pos.x-20,pos.y+2],[pos.x-13,pos.y+5],[pos.x-8,pos.y+2]],0xd5f4f3,1.5);
         this.annotations.push({id:`wet:${row}:${col}`,x:pos.x,y:pos.y,text:'WET · WALK ½',color:'#c3edf0',priority:85});
       }
-      const prepRiskLabel = this.context.tacticalLens === 'off' ? undefined : overlayPlan.prepRiskLabels.get(`${row},${col}`);
+      const prepRiskLabel = this.context.tacticalLens === 'off'||!['routes','all'].includes(this.context.tacticalLayer) ? undefined : overlayPlan.prepRiskLabels.get(`${row},${col}`);
       if (prepRiskLabel) {
         this.annotations.push({ id: `risk:${row}:${col}`, x: pos.x, y: pos.y, ...prepRiskLabel,
           priority: prepRiskLabel.text.startsWith('REARM') ? 80 : prepRiskLabel.text.startsWith('RISK') ? 60 : 10 });
       }
     }
-    // Territory comes after all terrain so later cells cannot paint over its edges.
-    for (const { tile: { row, col } } of terrain) {
-      const zone = this.state.guardZones[row]?.[col];
-      if (zone) this.drawGuardTerritory(row, col, zone.radius);
+    // Bounded vector marks share pure domain reach queries; they create no per-tile objects.
+    const layers=createTacticalLayers(this.state,this.getMission(),this.context.tacticalLens,this.context.tacticalLayer);
+    for(const p of layers.territory)this.drawTacticalSymbol(p,'territory');
+    for(const p of layers.support)this.drawTacticalSymbol(p,p.kind);
+    if(this.context.blueprint){
+      const mission=this.getMission(),quote=quoteBlueprint(this.state,this.context.blueprint.commands,mission?resolveRunUnlockedActions(mission,this.state):undefined);
+      for(const cell of quote.cells){const p=this.tileToScreen(cell.command.row,cell.command.col),g=this.upgradeGraphics,color=cell.ok?0xc7e4ad:0xf0a38e;g.lineStyle(2.5,color,.95).strokeEllipse(p.x,p.y,48,24);if(!cell.ok)g.lineBetween(p.x-7,p.y-5,p.x+7,p.y+5).lineBetween(p.x+7,p.y-5,p.x-7,p.y+5);
+        const x=p.x+(cell.command.type==='dig'?-12:8),y=p.y-3;
+        const glyph=cell.command.type==='dig'?[[0,4],[0,-4],[4,-4],[7,0],[4,4],[0,4]]:cell.command.room==='lair'?[[0,-4],[0,4],[6,4]]:[[-3,-4],[5,-4],[1,-4],[1,4]];
+        line(g,glyph.map(([dx,dy])=>[x+dx,y+dy]),color,1.8);}
     }
     const impact=this.context.upgradePreviewId?createUpgradeImpact(this.state,this.context.upgradePreviewId):null;
     if(impact)for(const point of impact.points) {
@@ -154,7 +167,8 @@ export class DungeonRenderer {
     }
     this.drawPathPreview();
     if (this.context.focusedTile && overlayPlan.focus) {
-      this.drawTileFocus(this.context.focusedTile, overlayPlan.focus.highlightColor);
+      const mission=this.getMission(),preview=this.context.blueprint?blueprintFocusView(this.state,this.context.blueprint,this.context.focusedTile,mission?resolveRunUnlockedActions(mission,this.state):undefined):null;
+      this.drawTileFocus(this.context.focusedTile,preview?.highlightColor??overlayPlan.focus.highlightColor);
       if (overlayPlan.focus.coveredTiles.length > 0) {
         this.drawGuardZoneCoveragePreview(overlayPlan.focus.coveredTiles);
       }
@@ -179,18 +193,6 @@ export class DungeonRenderer {
       } else line(g, [[ax, ay], [bx, by]], cellarPalette.woodLight, 3);
     }
   }
-  private drawGuardTerritory(row: number, col: number, radius: number) {
-    for (let dr = -radius; dr <= radius; dr++) for (let dc = -radius; dc <= radius; dc++) {
-      if (Math.abs(dr) + Math.abs(dc) > radius) continue;
-      const tile = this.state.tiles[row + dr]?.[col + dc];
-      if (!tile || tile.kind === 'rock') continue;
-      const p = this.tileToScreen(tile.row, tile.col);
-      this.tileGraphics.lineStyle(1.5, 0xc3aad7, .65).fillStyle(0xa98ac4, .06);
-      this.drawDiamond(this.tileGraphics, p.x, p.y, 48, 24);
-      if (Math.abs(dr) + Math.abs(dc) === radius) line(this.tileGraphics, [[p.x - 3, p.y + 7], [p.x - 3, p.y + 1]], cellarPalette.woodLight, 2);
-    }
-  }
-
   /** Beds reflect actual occupants, independently of expensive terrain redraws. */
   syncBeds() {
     const occupiedTiles = new Set(this.state.creatures.map(c => `${c.row},${c.col}`));
@@ -214,13 +216,14 @@ export class DungeonRenderer {
     this.pathGraphics.clear();
     this.annotations = this.annotations.filter(a => !a.id.startsWith('route:'));
     const mission=this.getMission();
-    if(mission&&this.context.tacticalLens!=='off'&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
+    if(mission&&['routes','all'].includes(this.context.tacticalLayer)&&this.context.tacticalLens!=='off'&&this.context.mode==='inspect'&&(this.state.phase==='preparing'||this.state.phase==='wave-complete')) {
       const colors={priest:0xf4d5a3,fighter:0x8ac9e1,thief:0xf3d27e,scout:0xb4d892,inspector:0xcbb0e3};
       const endpoints=new Map<string,{row:number;col:number;roles:string[];objective:string}>();
       for(const route of createPreparationPlan(this.state,mission).routes) {
         if(this.context.tacticalLens!=='all'&&route.kind!==this.context.tacticalLens)continue;
         if(route.path.length>1)this.drawPathLine(route.path,colors[route.kind],.7,-3-Object.keys(colors).indexOf(route.kind)*3,1.5+Object.keys(colors).indexOf(route.kind)*.5);
-        if(route.firstGap){const gap=this.tileToScreen(route.firstGap.row,route.firstGap.col);this.pathGraphics.lineStyle(2.5,colors[route.kind],.9).strokeEllipse(gap.x,gap.y,24,12);}
+        for(const [index,point] of route.path.entries())if(index%3===0){const pos=this.tileToScreen(point.row,point.col);this.drawRoleGlyph(pos.x,pos.y-12,route.kind,colors[route.kind]);}
+        if(route.firstGap){const gap=this.tileToScreen(route.firstGap.row,route.firstGap.col);this.pathGraphics.lineStyle(2.5,colors[route.kind],.9).strokeEllipse(gap.x,gap.y,24,12).lineBetween(gap.x-7,gap.y+6,gap.x+7,gap.y-6);}
         const key=`${route.target.row},${route.target.col}`,endpoint=endpoints.get(key)??{...route.target,roles:[],objective:route.objective};
         endpoint.roles.push(route.kind.toUpperCase());endpoints.set(key,endpoint);
       }
@@ -230,14 +233,14 @@ export class DungeonRenderer {
       }
     }
     const path = findHeroPath({ ...this.state, wave: this.state.phase === 'wave-active' ? this.state.wave : this.state.wave + 1 }, { kind: 'fighter' }, previewEntry(this.state), boxPoint(this.state));
-    if (path.length >= 2 && this.context.tacticalLens !== 'off' && (this.context.mode !== 'inspect' || this.context.tacticalLens === 'all' || this.context.tacticalLens === 'fighter')) {
+    if (['routes','all'].includes(this.context.tacticalLayer)&&path.length >= 2 && this.context.tacticalLens !== 'off' && (this.context.mode !== 'inspect' || this.context.tacticalLens === 'all' || this.context.tacticalLens === 'fighter')) {
       this.drawPathLine(path, 0x6db7ff, 0.44, -3);
     }
 
     const escapingHeroes = this.state.heroes.filter(hero => hero.escaping);
-    for (const hero of escapingHeroes) {
+    for (const hero of this.context.tacticalLens!=='off'&&['routes','all'].includes(this.context.tacticalLayer)?escapingHeroes:[]) {
       const escapePath = findHeroPath(this.state, hero, hero, escapeEntry(this.state,hero));
-      if (escapePath.length >= 2) this.drawPathLine(escapePath, 0xffc857, 0.62, -7, 3.2);
+      if (escapePath.length >= 2){this.drawPathLine(escapePath,0xffc857,.62,-7,3.2);for(const [index,point] of escapePath.entries())if(index%3===0){const p=this.tileToScreen(point.row,point.col);line(this.pathGraphics,[[p.x-4,p.y-13],[p.x+2,p.y-9],[p.x-4,p.y-5]],0xffdb8c,2);}}
     }
     this.annotationKey = '';
     this.refreshAnnotations();
@@ -279,6 +282,28 @@ export class DungeonRenderer {
       const pos = this.tileToScreen(point.row, point.col);
       this.pathGraphics.fillStyle(color, alpha * 0.78).fillCircle(pos.x, pos.y + yOffset, dotRadius);
     }
+  }
+
+  private drawTacticalSymbol(point:GridPoint,kind:'territory'|'heal'|'slow') {
+    const {x,y}=this.tileToScreen(point.row,point.col),g=this.symbolGraphics;
+    const ink=kind==='territory'?0xc3aad7:kind==='heal'?0xb5d49a:0xf0d18d;
+    // A dark rim keeps the shape readable on both parchment-colored beds and dark earth, including grayscale.
+    for(const [color,width]of [[0x15251d,3.8],[ink,1.6]]) {
+      g.lineStyle(width,color,.95);
+      if(kind==='territory'){
+        line(g,[[x-18,y],[x-18,y-5],[x-10,y-9]],color,width);line(g,[[x+18,y],[x+18,y+5],[x+10,y+9]],color,width);
+        g.lineBetween(x-3,y,x+3,y).lineBetween(x,y-3,x,y+3);
+      }else{
+        g.strokeEllipse(x,y,22,12);
+        if(kind==='heal')g.lineBetween(x-3,y,x+3,y).lineBetween(x,y-3,x,y+3);
+        else g.strokeEllipse(x,y,30,18);
+      }
+    }
+  }
+
+  private drawRoleGlyph(x:number,y:number,role:string,color:number) {
+    const strokes:Record<string,number[][][]>={fighter:[[[0,4],[0,-4],[6,-4]],[[0,0],[4,0]]],thief:[[[-3,-4],[5,-4]],[[1,-4],[1,4]]],scout:[[[5,-4],[-1,-4],[-1,0],[5,0],[5,4],[-1,4]]],inspector:[[[-2,-4],[4,-4]],[[1,-4],[1,4]],[[-2,4],[4,4]]],priest:[[[0,4],[0,-4],[5,-4],[5,0],[0,0]]]};
+    for(const stroke of strokes[role]??[])line(this.pathGraphics,stroke.map(([dx,dy])=>[x+dx,y+dy]),color,1.7);
   }
 
   drawTileFocus(tile: GridPoint, color: number) {

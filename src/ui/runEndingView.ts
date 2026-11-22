@@ -17,8 +17,8 @@ export function createRunEndingView(state: GameState, mission?: MissionDefinitio
   if (state.survival) {
     const run = state.survival, contract = survivalContracts[run.contract];
     return {
-      title: run.retired ? 'Jan retired with the turnips safe' : state.phase === 'game-over' ? `${contract.label} overrun` : run.extended ? `${run.restless ? 'Restless' : 'Extended'} cellar held` : `${contract.label} · ${contract.raids} raids held`,
-      summary: `${state.stats.wavesSurvived} raids held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} intruders defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
+      title: run.restorationEnding?'Jan returned to the restored farm':run.retired ? 'Jan retired with the turnips safe' : state.phase === 'game-over' ? `${contract.label} overrun` : run.extended ? `${run.restless ? 'Restless' : 'Extended'} cellar held` : `${contract.label} · ${contract.raids} raids held`,
+      summary: `${run.farmRestoration?`Farm restoration ${run.farmRestoration}/3 · `:''}${state.stats.wavesSurvived} raids held · Box ${state.heartHp} HP · ${state.stats.heroesDefeated} intruders defeated · ${state.stats.ratsLost} defenders lost · Loot ${state.resources.loot} · Rumor ${state.resources.rumor}.`,
       prompt: `Seed ${run.seed} · ${run.version} · ${contract.label}. ${run.upgrades.length} improvements chosen: ${run.upgrades.slice(-6).map(id => survivalUpgradeDefinitions[id].label).join(', ') || 'none'}. ${canContinueSurvival(state) ? `Finish here or choose ordinary continuation or Restless village; later improvements every three raids, retirement between raids, session limit ${SURVIVAL_LIMIT}.` : `${contract.lesson} Resume/export a checkpoint or start another seed or contract.`}`,
     };
   }

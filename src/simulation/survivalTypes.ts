@@ -26,6 +26,9 @@ export type SurvivalRun = {
   contract: SurvivalContractId;
   restless: boolean;
   ordinance?: VillageOrdinance;
+  gossip?: {raid:number;direction:'treasure'|'safety';plan:SurvivalRaidPlan};
+  farmRestoration?:number;
+  restorationEnding?:boolean;
   extended:boolean;
   retired:boolean;
   taughtRoles:('goose'|'priest')[];

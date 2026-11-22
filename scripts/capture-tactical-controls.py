@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native Firefox proof for tactical lenses, atomic upkeep and combat playback.
 
-Imports compatible v3 checkpoints produced by retained legal player recipes.
+Imports compatible current-content checkpoints produced by retained legal player recipes.
 Legal-checkpoint probes inject no gameplay state. --roster additionally includes
 an explicitly labelled nine-role presentation fixture, separate from balance evidence.
 Phone dimensions and TouchEvents are emulation, not physical-device/player evidence.
@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--app-url', default='http://127.0.0.1:5197/overlord/')
     parser.add_argument('--webdriver-url', default='http://127.0.0.1:4450')
     parser.add_argument('--browser-binary', default='/snap/firefox/current/usr/lib/firefox/firefox')
-    parser.add_argument('--checkpoint-pack', default='docs/playtest-notes/2026-11-19-cellar-decisions/pure/styles.json.gz')
+    parser.add_argument('--checkpoint-pack', default='docs/playtest-notes/2026-11-22-next-eight/pure/styles.json.gz')
     parser.add_argument('--reduced-motion', action='store_true')
     parser.add_argument('--roster', action='store_true', help='Check live roster focus/pause and an explicit nine-role layout fixture')
     parser.add_argument('--guide', action='store_true', help='Include roster checks and illustrated guide navigation, values and mission locks')

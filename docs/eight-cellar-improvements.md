@@ -36,3 +36,6 @@ Classification changes no stats, party, costs, pressure or unlocks. Fresh run/re
 
 
 [Source-specific local validation and release proof](playtest-notes/2026-11-21-eight-improvements.md) records the tested revision, actual native outcomes and observation limits.
+
+
+The [November 22 follow-up](next-eight-improvements.md) adds construction blueprints, compact identity-based inspection, patterned tactical layers, historical event timelines, named defender records and Jan callbacks. Its separately scoped paid gossip/farm projects use explicit seeded content v4; v3 statements above describe the earlier slice. [Current-source validation](playtest-notes/2026-11-22-next-eight.md) is separate from earlier evidence.

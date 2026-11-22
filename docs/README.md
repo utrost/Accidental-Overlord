@@ -1,6 +1,6 @@
 # Documentation index
 
-Index updated 2026-11-21 for the eight-improvement implementation. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
+Index updated 2026-11-22 for the second eight-improvement implementation. Start with [current state](current-prototype.md), [the player guide](player-guide.md), [current screenshots](screenshots/README.md) and [the active roadmap](roadmap.md). A document's date and evidence type matter: design intent is not an implemented rule, and earlier validation is not proof of a later application revision.
 
 ## Current contracts and procedures
 
@@ -8,6 +8,7 @@ Index updated 2026-11-21 for the eight-improvement implementation. Start with [c
 |---|---|
 | Implemented modes, controls, evidence limits | [Current prototype](current-prototype.md) |
 | Player actions and recovery | [Player guide](player-guide.md) |
+| Construction, timeline, compact inspection, layers, names, Jan, gossip and projects | [Second eight improvements](next-eight-improvements.md) |
 | New two-crate incident and eight-improvement UI/humor contracts | [Special Delivery](special-delivery.md), [eight improvements](eight-cellar-improvements.md) |
 | Exact original-scenario rules | [Mechanics reference](current-mechanics-reference.md), [Chapter 1 contracts](chapter-1-mission-contracts.md) |
 | Seeded survival, upgrades, contracts, events, bounds | [Rumor Economy](rumor-economy.md), [decisions follow-up](cellar-decisions.md) |
@@ -50,6 +51,6 @@ Index updated 2026-11-21 for the eight-improvement implementation. Start with [c
 
 ## Validation records
 
-The [November 21 eight-improvement record](playtest-notes/2026-11-21-eight-improvements.md) pins the current clean artifact, 777-test gate, 250 native completions, original-rule parity and warm-browser recovery. The [current gallery](screenshots/README.md) retains 22 unedited source-pinned images. The [November 20 audit](documentation-audit.md) and [archived gallery](screenshots/2026-11-20/README.md) remain dated evidence for the preceding source.
+The [November 22 record](playtest-notes/2026-11-22-next-eight.md) tracks the new retained artifact and its own proof. The preceding [November 21 eight-improvement record](playtest-notes/2026-11-21-eight-improvements.md) pins its own clean artifact, 777-test gate, 250 native completions, original-rule parity and warm-browser recovery. Those totals do not validate later code. The [current gallery](screenshots/README.md) retains 34 unedited source-pinned images. The [November 20 audit](documentation-audit.md) and [archived gallery](screenshots/2026-11-20/README.md) remain dated evidence for the preceding source.
 
 The earlier [guide](playtest-notes/2026-11-19-field-guide.md), [roster](playtest-notes/2026-11-19-live-roster.md), [tactical](playtest-notes/2026-11-19-tactical-cellar.md), [v3 decisions](playtest-notes/2026-11-19-cellar-decisions.md), [v2 extended-cellar](playtest-notes/2026-11-18-extended-cellar.md), [v1 survival](playtest-notes/2026-11-18-rumor-economy.md), [rural interface](playtest-notes/2026-11-18-rural-interface.md), [five improvements](playtest-notes/2026-11-18-five-improvements.md), [character family](playtest-notes/2026-11-18-character-family.md), [benchmark](playtest-notes/2026-11-18-illustrated-benchmark.md), [room grouping](playtest-notes/2026-11-18-room-group-consolidation.md), [P2](playtest-notes/2026-11-18-p2-local-validation.md) and [P1](playtest-notes/2026-11-17-p1-local-validation.md) records each belong to their own tested revisions. August/September notes and [the historical “latest” balance report](playtest-notes/latest-balance-report.md) remain dated observations, not current-build claims. Counts from different revisions must not be added together as current coverage.

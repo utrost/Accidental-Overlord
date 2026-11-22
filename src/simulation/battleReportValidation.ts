@@ -1,4 +1,5 @@
 import type { GameState } from './state';
+import {timelineKinds,TIMELINE_LIMIT} from './battleReport';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
 /** Imported evidence is bounded independently of combat rules. */
@@ -15,6 +16,8 @@ export function validBattleLedger(value: unknown, state: GameState): boolean {
   if (!num(r.boxBefore, 20) || !num(r.boxAfter, Number(r.boxBefore))) return false;
   if (!obj(r.levy) || !num(r.levy.loot) || !num(r.levy.materials) || !num(r.complaintLevy, 1)) return false;
   if (!Array.isArray(r.defenses) || r.defenses.length > 64 || !Array.isArray(r.intruders) || r.intruders.length > 10) return false;
+  if(!Array.isArray(r.timeline)||r.timeline.length>TIMELINE_LIMIT||!Number.isSafeInteger(r.timelineDropped)||!num(r.timelineDropped))return false;
+  let tick=0;for(let i=0;i<r.timeline.length;i++){const e=r.timeline[i];if(!obj(e)||e.sequence!==Number(r.timelineDropped)+i+1||!Number.isSafeInteger(e.tick)||!num(e.tick,Number(r.ticks))||Number(e.tick)<tick||!(timelineKinds as readonly unknown[]).includes(e.kind)||!point(e.at)||(e.actor!==undefined&&(typeof e.actor!=='string'||!/^[-a-zA-Z0-9_]{1,64}$/.test(e.actor)))||(e.amount!==undefined&&!num(e.amount)))return false;tick=Number(e.tick);}
   const ids = new Set<string>();
   for (const d of [...r.defenses, ...r.intruders]) {
     if (!obj(d) || typeof d.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(d.id) || ids.has(d.id) || !point(d.at) || !num(d.remainingHp, 100)) return false;

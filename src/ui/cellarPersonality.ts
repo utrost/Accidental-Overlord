@@ -1,3 +1,4 @@
+import {janStorySections} from './cellarCharacters';
 import type { GameState } from '../simulation/state';
 import { heroDefinitions } from '../content/heroes';
 
@@ -25,5 +26,5 @@ export function cellarClassification(state:GameState):{rank:number;title:string;
 }
 export function personalitySections(state:GameState) {
   const c=cellarClassification(state),reviews=survivorReviews(state);
-  return [{title:'Village classification · cosmetic',lines:[c.title,c.reason,'Classification changes no costs, parties, Rumor or abilities.']},...(reviews.length?[{title:'Survivor reviews · last completed encounter',lines:reviews.map(r=>`${'★'.repeat(r.stars)} · ${r.author}: “${r.text}”`)}]:[])];
+  return [...janStorySections(state),{title:'Village classification · cosmetic',lines:[c.title,c.reason,'Classification changes no costs, parties, Rumor or abilities.']},...(reviews.length?[{title:'Survivor reviews · last completed encounter',lines:reviews.map(r=>`${'★'.repeat(r.stars)} · ${r.author}: “${r.text}”`)}]:[])];
 }

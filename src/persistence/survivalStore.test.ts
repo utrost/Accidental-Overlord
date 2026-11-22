@@ -11,7 +11,7 @@ describe('safe local checkpoint store', () => {
   it('explains denied storage and can export an in-memory valid checkpoint', () => { const m = memory(), store = new SurvivalStore(() => m); store.write(save()); m.getItem = () => { throw Error('denied'); }; expect(store.read().checkpoint).toBe(save()); expect(store.read().message).toContain('unavailable'); });
   it('requires explicit deletion and handles absent saves and inaccessible providers', () => { const m = memory(), store = new SurvivalStore(() => m); expect(store.read().checkpoint).toBeNull(); store.write(save()); expect(store.clear().ok).toBe(true); expect(m.data.size).toBe(0); const denied = new SurvivalStore(() => { throw Error('denied'); }); expect(denied.read().checkpoint).toBeNull(); expect(denied.write(save()).ok).toBe(false); });
   it('keeps an incompatible export visible and archives it before a new-version write', () => {
-    const m = memory(), old = save().replaceAll('rumor-economy-v3', 'rumor-economy-v2');
+    const m = memory(), old = save().replaceAll('rumor-economy-v4', 'rumor-economy-v2');
     m.data.set(SAVE_KEY, old);
     const store = new SurvivalStore(() => m);
     expect(store.read()).toMatchObject({ checkpoint: null, preserved: old });
@@ -22,7 +22,7 @@ describe('safe local checkpoint store', () => {
     store.clear(); expect(m.data.size).toBe(0);
   });
   it('keeps older data if its archival write hits quota', () => {
-    const m = memory(), old = save().replaceAll('rumor-economy-v3', 'rumor-economy-v2');
+    const m = memory(), old = save().replaceAll('rumor-economy-v4', 'rumor-economy-v2');
     m.data.set(SAVE_KEY, old);
     m.setItem = () => { throw Error('quota'); };
     const store = new SurvivalStore(() => m);

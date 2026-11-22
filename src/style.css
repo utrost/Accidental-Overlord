@@ -214,3 +214,15 @@ canvas:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: -4px;
 .game-party-strip[data-dense="true"] { gap:3px; padding-left:4px; padding-right:4px; }
 .game-party-strip[data-dense="true"] .game-party-chip img { width:24px; }
 .game-party-strip[data-dense="true"] .game-party-phase,.game-party-strip[data-dense="true"] .game-party-pending { font-size:9px; }
+
+/* Context inspection and blueprints reuse the reserved party row, including short landscape. */
+.game-map-action-bar { position:absolute;z-index:13;display:flex;height:44px;gap:4px;box-sizing:border-box;color:#f4e6c9;font:11px Arial,sans-serif; }
+.game-map-action-bar[hidden] { display:none; }
+.game-map-action-bar button { min-height:44px;min-width:44px;border:1px solid #8f8057;border-radius:5px;background:#172b20;color:#f4e6c9;padding:3px 7px;font:700 10px Arial,sans-serif;cursor:pointer;flex:0 0 auto; }
+.game-map-action-bar button:focus-visible { outline:3px solid #f1cf7c;outline-offset:1px; }
+.game-map-action-bar .game-map-action-summary { display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;text-align:left;overflow:hidden; }
+.game-map-action-summary img { width:32px;height:34px;object-fit:contain;flex:0 0 32px; }
+.game-map-action-summary span { min-width:0; }
+.game-map-action-summary strong,.game-map-action-summary small { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.game-map-action-summary strong { font-size:11px; }
+.game-map-action-summary small { font-size:10px;font-weight:normal;margin-top:3px; }

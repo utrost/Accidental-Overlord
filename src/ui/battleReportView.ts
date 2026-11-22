@@ -1,3 +1,4 @@
+import {defenderName} from './cellarCharacters';
 import { personalitySections } from './cellarPersonality';
 import { creatureDefinitions } from '../content/creatures';
 import { heroDefinitions } from '../content/heroes';
@@ -6,18 +7,18 @@ import type { GameState } from '../simulation/state';
 import type { DefenseContribution } from '../simulation/battleReport';
 
 const signed = (value: number) => `${value >= 0 ? '+' : ''}${value}`;
-const name = (d: DefenseContribution) => `${d.kind === 'trap' ? 'Spike Trap' : creatureDefinitions[d.kind].label} at ${d.at.row},${d.at.col}`;
-export type BattleReportFilter = 'overview' | 'losses' | 'support' | 'all' | 'recent';
-export const battleReportFilters: readonly BattleReportFilter[] = ['overview', 'losses', 'support', 'all', 'recent'];
+const name = (state:GameState,d: DefenseContribution) => `${d.kind === 'trap' ? 'Spike Trap' : creatureDefinitions[d.kind].label} at ${d.at.row},${d.at.col}${d.kind==='trap'?'':` · ${defenderName(state,{id:d.id,kind:d.kind})}`}`;
+export type BattleReportFilter = 'overview' | 'losses' | 'support' | 'all' | 'recent' | 'timeline';
+export const battleReportFilters: readonly BattleReportFilter[] = ['overview', 'losses', 'support', 'all', 'recent', 'timeline'];
 const hasOutput = (d: DefenseContribution) => Boolean(d.damage || d.healing || d.slows || d.materialsRecovered);
-function contributionLine(d: DefenseContribution): string {
+function contributionLine(state:GameState,d: DefenseContribution): string {
   const details: string[] = [];
   if(d.kind!=='fungus'&&d.kind!=='goose')details.push(`${d.damage} damage${d.upgradeDamage ? ` (${d.upgradeDamage} from spatial upgrades)` : ''}`, `${d.kills} finishing blows`);
   if (d.healing || d.kind==='fungus') details.push(`${d.healing} HP healed${d.networkHealing ? ` (${d.networkHealing} through the Lair network)` : ''}`);
   if (d.slows || d.kind==='goose') details.push(`${d.slows} slowing honks`);
   if (d.materialsRecovered) details.push(`${d.materialsRecovered} Materials reclaimed`);
   if(d.kind!=='trap'&&!d.lost)details.push(`${d.remainingHp} HP at report time`);
-  return `${name(d)}: ${details.join(', ')}${d.lost ? ' · LOST' : ''}.`;
+  return `${name(state,d)}: ${details.join(', ')}${d.lost ? ' · LOST' : ''}.`;
 }
 export function battleReportSummary(state: GameState): string[] {
   const r = state.battleLedger?.report;
@@ -59,7 +60,11 @@ export function createBattleReportView(state: GameState, filter: BattleReportFil
     { title: 'What happened', lines: [...battleReportSummary(state), `Entrance ${r.entry.row},${r.entry.col}; ${(r.ticks / 60).toFixed(1)} simulated combat seconds. ${r.doorsOpened} Doors opened by intruders.`, ...charges] },
     ...(breakthroughs.length ? [{ title: 'Box damage sources', lines: breakthroughs.map(h => `${heroDefinitions[h.kind].label} ${h.id}: ${h.boxDamage} Box damage; ${h.status === 'active' ? 'still present when the Box fell' : h.status}.`) }] : []),
   ];
-  const sections = filter === 'recent' ? [
+  const sections = filter === 'timeline' ? [{title:'Decisive event sequence · historical locations',lines:[
+    'This is an ordered sequence, not proof that one event caused the next. Locations and times were recorded during combat; current occupants may differ. Times use the fixed simulation clock.',
+    `${r.timelineDropped} earlier events omitted. Latest ${r.timeline.length}/${96} events retained for this battle only.`,
+    ...(r.timeline.length?r.timeline.map(t=>`${(t.tick/60).toFixed(1)}s · #${t.sequence} · ${t.kind.replaceAll('-', ' ')}${t.actor?` · ${t.actor}`:''}${t.amount!==undefined?` · ${t.amount}${t.kind==='evidence-inspected'?' Rumor':t.kind==='heart-damaged'||t.kind==='delivery-damaged'?' HP':''}`:''} · tile ${t.at.row},${t.at.col}.`):['No decisive events recorded yet.']),
+  ]}] : filter === 'recent' ? [
     { title: 'Recent completed battles · up to 24', lines: [
       'Stores are measured at the end of each battle. Preparation purchases and income between battles can affect the next row; these are not per-battle profits.',
       ...(state.battleLedger?.recent.length ? [...state.battleLedger.recent].reverse().map(t => `${state.survival ? 'Raid' : 'Wave'} ${t.wave}: Box −${t.boxDamage} HP · ${t.lost} defenders lost · stores ${t.loot} Loot / ${t.materials} Materials · ${(t.ticks / 60).toFixed(1)} combat seconds.`) : ['No completed battles recorded yet. The active battle appears after it ends.']),
@@ -71,17 +76,18 @@ export function createBattleReportView(state: GameState, filter: BattleReportFil
       `${quiet} recorded participants had no attack, healing, honk or reclamation output. A quiet post is not proof that it was useless.`,
       ...(selected.length ? ['Showing up to six contributors by damage, then healing and honks. Use SUPPORT, LOSSES or ALL POSTS for the full picture.'] : []),
     ] }] : []),
-    { title: `${filter === 'losses' ? 'Lost defenders' : filter === 'support' ? 'Support defenders' : filter === 'overview' ? 'Leading contributions' : 'All defense contributions'} · posts at first participation`, lines: selected.length ? selected.map(contributionLine) : [filter === 'losses' ? 'No recorded defenders were lost.' : filter === 'support' ? 'No support defenders participated.' : 'No defender attacks, healing, honks or trap damage recorded.'] },
+    { title: `${filter === 'losses' ? 'Lost defenders' : filter === 'support' ? 'Support defenders' : filter === 'overview' ? 'Leading contributions' : 'All defense contributions'} · posts at first participation`, lines: selected.length ? selected.map(d=>contributionLine(state,d)) : [filter === 'losses' ? 'No recorded defenders were lost.' : filter === 'support' ? 'No support defenders participated.' : 'No defender attacks, healing, honks or trap damage recorded.'] },
     ...(filter === 'overview' ? [{ title: 'What to review', lines: observations }] : [{ title: 'Reading the posts', lines: ['Coordinates show the post at first participation. Inspect opens that tile in the current cellar; defenders may have moved or died since then.'] }]),
   ];
   return {
     kind: 'planning', closeLabel: 'Return to the cellar', title: `Battle report · ${state.survival ? 'raid' : 'wave'} ${r.wave}`,
     subtitle: r.outcome === 'active' ? `Snapshot at ${(r.ticks/60).toFixed(1)} combat seconds; ${options.paused?'combat is paused.':'the battle continues.'}` : r.outcome === 'held' ? 'The turnips held. Here is why.' : state.delivery?.hp===0 ? 'The delivery crate fell. The Box survived.' : 'The Box fell. Here is what reached it.',
     body: sections.flatMap(s => s.lines), sections, buttonLabel: 'RETURN TO THE CELLAR',
-    navigation: battleReportFilters.map(id => ({ id: `battle:filter:${id}`, label: ({ overview: 'OVERVIEW', losses: 'LOSSES', support: 'SUPPORT', all: 'ALL POSTS', recent: state.survival ? 'RECENT RAIDS' : 'RECENT WAVES' })[id], selected: filter === id })),
+    navigation: battleReportFilters.map(id => ({ id: `battle:filter:${id}`, label: ({ overview: 'OVERVIEW', losses: 'LOSSES', support: 'SUPPORT', all: 'ALL POSTS', timeline:'TIMELINE', recent: state.survival ? 'RECENT RAIDS' : 'RECENT WAVES' })[id], selected: filter === id })),
     actions: [
       { id: terminal ? 'battle:results' : 'battle:planning', label: terminal ? 'BACK TO RESULTS' : 'PLAN THE NEXT DEFENSE' },
-      ...(filter === 'recent' ? [] : (filter === 'overview' && !selected.length ? contributors : selected).slice(0, 6)).map(d => ({ id: `battle:focus:${d.at.row}:${d.at.col}`, label: `INSPECT ${name(d).toUpperCase()}` })),
+      ...(filter==='timeline'?r.timeline.map(t=>({id:`battle:event:${t.sequence}`,label:`SHOW #${t.sequence} · ${t.kind.replaceAll('-',' ').toUpperCase()} · ${(t.tick/60).toFixed(1)}s` })):[]),
+      ...(filter === 'recent'||filter==='timeline' ? [] : (filter === 'overview' && !selected.length ? contributors : selected).slice(0, 6)).map(d => ({ id: `battle:focus:${d.at.row}:${d.at.col}`, label: `INSPECT ${name(state,d).toUpperCase()}` })),
       ...(state.phase === 'preparing' || state.phase === 'wave-complete' ? [{ id: 'maintenance:open', label: 'REVIEW MAINTENANCE' }] : []),
     ],
   };

@@ -303,7 +303,8 @@ def run(args):
             wait_for(lambda: browser.js('return s.interaction.titleOverlayVisible&&s.state.wave===0'))
             browser.dom_click('[data-mission-id="known-nuisance"]')
         assert browser.js('return s.input.manager.pointers.length') == pointer_count
-        record('Repeated resets keep the pointer pool bounded and confirmation cancellation works')
+        assert browser.js('return document.querySelectorAll(".game-map-action-bar").length')==1
+        record('Repeated resets keep pointer/native-row ownership bounded and confirmation cancellation works')
 
 
         browser.js("s.showTitleOverlay('start')")
@@ -371,7 +372,7 @@ def run(args):
                       const time=frame*1000/arguments[0];
                       if(!applied&&time>=620){
                         const c=s.cameras.main;
-                        s.handlePointer({x:c.x+c.width/2,y:c.y+c.height/2,isDown:true,event:{timeStamp:origin+620},
+                        s.handlePointer({x:c.x+c.width/2,y:c.y+c.height/2,isDown:true,event:{type:'pointerdown',timeStamp:origin+620},
                           positionToCamera(camera){return camera.getWorldPoint(this.x,this.y)}});
                         applied=true;
                       }

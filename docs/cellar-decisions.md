@@ -16,3 +16,6 @@ Optional-mode content changes receive a new version. Older exports remain recove
 ## Validation
 
 Use the full repository gate, legal success/control recipes, frame-rate comparisons, checkpoint/interruption recovery and native browser input. Retain the measured baseline and new resource curves, screenshots at phone/landscape/desktop sizes, and art provenance. Keep physical-phone/human observations and public deployment as their existing unresolved exits; neither is available or authorized during this local pass.
+
+
+The [November 22 follow-up](next-eight-improvements.md) adds construction blueprints, compact identity-based inspection, patterned tactical layers, historical event timelines, named defender records and Jan callbacks. Its separately scoped paid gossip/farm projects use explicit seeded content v4; v3 statements above describe the earlier slice. [Current-source validation](playtest-notes/2026-11-22-next-eight.md) is separate from earlier evidence.

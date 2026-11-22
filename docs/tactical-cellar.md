@@ -44,3 +44,6 @@ Use renderer-free parity/command tests, native Firefox inputs, all four standard
 ## November 21 inspection and planning update
 
 The [eight-improvement follow-up](eight-cellar-improvements.md) adds concise PLAN priorities, actual NEXT/LIVE party portraits and separate paused-map/resume exits across active inspection cards, including VIEW and reports. Back/Escape retains pause; explicit resume preserves selected speed. Candidate upgrade review uses shared effective/eligibility rules and a separate bounded mark layer. Special Delivery's two target routes and wet movement follow its [authored incident contract](special-delivery.md); this changes neither original mission timing nor seeded content v3.
+
+
+The [November 22 follow-up](next-eight-improvements.md) adds construction blueprints, compact identity-based inspection, patterned tactical layers, historical event timelines, named defender records and Jan callbacks. Its separately scoped paid gossip/farm projects use explicit seeded content v4; v3 statements above describe the earlier slice. [Current-source validation](playtest-notes/2026-11-22-next-eight.md) is separate from earlier evidence.
